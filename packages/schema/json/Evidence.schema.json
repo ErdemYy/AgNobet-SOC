@@ -1,0 +1,153 @@
+{
+  "$defs": {
+    "EvidenceKind": {
+      "enum": [
+        "network_event",
+        "detection_signal",
+        "pcap_reference",
+        "analyst_note",
+        "external_report"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "Origin": {
+      "description": "Where a record ultimately came from.",
+      "enum": [
+        "live_capture",
+        "pcap_replay",
+        "lab_simulation",
+        "external_feed",
+        "analyst",
+        "derived"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Explicit record of who produced a record, from what, and when.",
+      "properties": {
+        "is_synthetic": {
+          "description": "True only for lab-generated data. Cannot be overridden by producers.",
+          "readOnly": true,
+          "title": "Is Synthetic",
+          "type": "boolean"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "produced_at": {
+          "format": "date-time",
+          "title": "Produced At",
+          "type": "string"
+        },
+        "producer": {
+          "description": "Component or person id that produced the record.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Producer",
+          "type": "string"
+        },
+        "producer_version": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producer Version"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "produced_at",
+        "is_synthetic"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "$id": "https://schemas.agnobet.local/v1.0/Evidence.json",
+  "additionalProperties": false,
+  "description": "An item attached to an incident. ``reference`` points at the artefact; the\noptional ``sha256`` pins its content for integrity checks.",
+  "properties": {
+    "collected_at": {
+      "format": "date-time",
+      "title": "Collected At",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "incident_id": {
+      "format": "uuid",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/EvidenceKind"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "reference": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "title": "Reference",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sha256"
+    }
+  },
+  "required": [
+    "id",
+    "incident_id",
+    "kind",
+    "reference",
+    "collected_at",
+    "provenance"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

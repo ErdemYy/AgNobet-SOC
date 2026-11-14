@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "SensorKind": {
+      "enum": [
+        "suricata",
+        "zeek"
+      ],
+      "title": "SensorKind",
+      "type": "string"
+    },
+    "SensorStatus": {
+      "enum": [
+        "registered",
+        "active",
+        "degraded",
+        "offline"
+      ],
+      "title": "SensorStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://schemas.agnobet.local/v1.0/Sensor.json",
+  "additionalProperties": false,
+  "description": "A registered traffic sensor. Its status is reported, not assumed.",
+  "properties": {
+    "hostname": {
+      "maxLength": 253,
+      "minLength": 1,
+      "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$",
+      "title": "Hostname",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/SensorKind"
+    },
+    "last_seen_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Seen At"
+    },
+    "name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Name",
+      "type": "string"
+    },
+    "registered_at": {
+      "format": "date-time",
+      "title": "Registered At",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "software_version": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Software Version"
+    },
+    "status": {
+      "$ref": "#/$defs/SensorStatus",
+      "default": "registered"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "hostname",
+    "registered_at"
+  ],
+  "title": "Sensor",
+  "type": "object"
+}

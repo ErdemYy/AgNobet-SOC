@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "NetworkEventKind": {
+      "enum": [
+        "flow",
+        "dns",
+        "http",
+        "tls",
+        "ids_alert",
+        "other"
+      ],
+      "title": "NetworkEventKind",
+      "type": "string"
+    },
+    "Origin": {
+      "description": "Where a record ultimately came from.",
+      "enum": [
+        "live_capture",
+        "pcap_replay",
+        "lab_simulation",
+        "external_feed",
+        "analyst",
+        "derived"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Explicit record of who produced a record, from what, and when.",
+      "properties": {
+        "is_synthetic": {
+          "description": "True only for lab-generated data. Cannot be overridden by producers.",
+          "readOnly": true,
+          "title": "Is Synthetic",
+          "type": "boolean"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "produced_at": {
+          "format": "date-time",
+          "title": "Produced At",
+          "type": "string"
+        },
+        "producer": {
+          "description": "Component or person id that produced the record.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Producer",
+          "type": "string"
+        },
+        "producer_version": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producer Version"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "produced_at",
+        "is_synthetic"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "TransportProtocol": {
+      "enum": [
+        "tcp",
+        "udp",
+        "icmp",
+        "other"
+      ],
+      "title": "TransportProtocol",
+      "type": "string"
+    }
+  },
+  "$id": "https://schemas.agnobet.local/v1.0/NetworkEvent.json",
+  "additionalProperties": false,
+  "description": "A single raw observation reported by a sensor.\n\n``observed_at`` is when the traffic happened (sensor clock); ``ingested_at`` is\nwhen AgNobet accepted it. Both are UTC.",
+  "properties": {
+    "app_protocol": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "App Protocol"
+    },
+    "attributes": {
+      "maxProperties": 64,
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9._:-]*$": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        }
+      },
+      "propertyNames": {
+        "maxLength": 128,
+        "minLength": 1
+      },
+      "title": "Attributes",
+      "type": "object"
+    },
+    "community_id": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Community Id"
+    },
+    "dst_ip": {
+      "format": "ipvanyaddress",
+      "title": "Dst Ip",
+      "type": "string"
+    },
+    "dst_port": {
+      "anyOf": [
+        {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dst Port"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "ingested_at": {
+      "format": "date-time",
+      "title": "Ingested At",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/NetworkEventKind"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sensor_id": {
+      "format": "uuid",
+      "title": "Sensor Id",
+      "type": "string"
+    },
+    "src_ip": {
+      "format": "ipvanyaddress",
+      "title": "Src Ip",
+      "type": "string"
+    },
+    "src_port": {
+      "anyOf": [
+        {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Src Port"
+    },
+    "transport": {
+      "$ref": "#/$defs/TransportProtocol"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "sensor_id",
+    "observed_at",
+    "ingested_at",
+    "provenance",
+    "src_ip",
+    "dst_ip",
+    "transport"
+  ],
+  "title": "NetworkEvent",
+  "type": "object"
+}

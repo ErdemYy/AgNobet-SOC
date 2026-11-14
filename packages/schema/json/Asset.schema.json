@@ -1,0 +1,99 @@
+{
+  "$defs": {
+    "AssetCriticality": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "AssetCriticality",
+      "type": "string"
+    }
+  },
+  "$id": "https://schemas.agnobet.local/v1.0/Asset.json",
+  "additionalProperties": false,
+  "description": "A host on the monitored network, as currently known.",
+  "properties": {
+    "criticality": {
+      "$ref": "#/$defs/AssetCriticality",
+      "default": "medium"
+    },
+    "first_seen": {
+      "format": "date-time",
+      "title": "First Seen",
+      "type": "string"
+    },
+    "hostname": {
+      "anyOf": [
+        {
+          "maxLength": 253,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hostname"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "ip_addresses": {
+      "items": {
+        "format": "ipvanyaddress",
+        "type": "string"
+      },
+      "maxItems": 64,
+      "title": "Ip Addresses",
+      "type": "array"
+    },
+    "last_seen": {
+      "format": "date-time",
+      "title": "Last Seen",
+      "type": "string"
+    },
+    "mac_address": {
+      "anyOf": [
+        {
+          "pattern": "^([0-9a-f]{2}:){5}[0-9a-f]{2}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mac Address"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Tags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "first_seen",
+    "last_seen"
+  ],
+  "title": "Asset",
+  "type": "object"
+}

@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "IncidentStatus": {
+      "enum": [
+        "open",
+        "investigating",
+        "resolved",
+        "closed"
+      ],
+      "title": "IncidentStatus",
+      "type": "string"
+    },
+    "IncidentVerdict": {
+      "enum": [
+        "unconfirmed",
+        "true_positive",
+        "false_positive",
+        "benign"
+      ],
+      "title": "IncidentVerdict",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "$id": "https://schemas.agnobet.local/v1.0/Incident.json",
+  "additionalProperties": false,
+  "description": "A correlated case. Verdicts other than ``unconfirmed`` require an analyst.",
+  "properties": {
+    "asset_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Asset Ids",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "mitre_techniques": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Mitre Techniques",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "signal_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Signal Ids",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/IncidentStatus",
+      "default": "open"
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Summary"
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/IncidentVerdict",
+      "default": "unconfirmed"
+    },
+    "verdict_by": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Analyst id that set the verdict. Required unless unconfirmed.",
+      "title": "Verdict By"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "severity",
+    "signal_ids",
+    "created_at",
+    "updated_at"
+  ],
+  "title": "Incident",
+  "type": "object"
+}

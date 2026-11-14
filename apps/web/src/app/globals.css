@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/*
+ * AğNöbet design tokens. Canonical reference: docs/design/design-tokens.md.
+ * Tailwind v4 exposes each --color-* / --font-* token as a utility
+ * (e.g. bg-surface, text-muted, font-display).
+ */
+@theme {
+  --color-bg: #000000;
+  --color-surface: #151515;
+  --color-surface-2: #1b1b1b;
+  --color-fg: #e4e8ec;
+  --color-muted: #9a9aa6;
+  --color-primary: #5b78ff;
+  --color-cyan: #3a9bff;
+  --color-violet: #9b54ff;
+  --color-success: #37e0a6;
+  --color-danger: #ff6b81;
+  --color-warning: #ffc062;
+  --color-line: rgb(228 232 236 / 0.09);
+  --color-line-strong: rgb(228 232 236 / 0.2);
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-poppins), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Code", monospace;
+
+  --radius-card: 14px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(91 120 255 / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card-surface {
+    background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+
+  .section-index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, rgb(228 232 236 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(228 232 236 / 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-fg) 20%, var(--color-cyan) 60%, var(--color-violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-pulse {
+  50% {
+    stroke-opacity: 0.25;
+  }
+}
+
+.orbit-spin,
+.orbit-spin-slow {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: orbit-spin 24s linear infinite;
+}
+
+.orbit-spin-slow {
+  animation-duration: 140s;
+}
+
+.orbit-pulse {
+  animation: orbit-pulse 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

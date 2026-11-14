@@ -1,0 +1,70 @@
+"use client";
+
+import type { ComponentState, ConnectionState } from "@/lib/health";
+
+import { useHealth } from "./health-provider";
+import { STATE_TONE } from "./status-pill";
+
+export interface StatusPanelLabels {
+  states: Record<ConnectionState, string>;
+  stateHints: Record<ConnectionState, string>;
+  components: { api: string; database: string; redis: string };
+  componentStates: Record<ComponentState, string>;
+  lastChecked: string;
+  never: string;
+  retry: string;
+}
+
+const COMPONENT_TONE: Record<ComponentState, string> = {
+  up: "text-success",
+  degraded: "text-warning",
+  down: "text-danger",
+  unknown: "text-muted",
+};
+
+export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; locale: string }) {
+  const { health, refresh } = useHealth();
+  const checked = health.checkedAt
+    ? new Intl.DateTimeFormat(locale, { timeStyle: "medium" }).format(new Date(health.checkedAt))
+    : labels.never;
+
+  const rows = [
+    { key: "api", name: labels.components.api, state: health.api },
+    { key: "database", name: labels.components.database, state: health.database },
+    { key: "redis", name: labels.components.redis, state: health.redis },
+  ] as const;
+
+  return (
+    <div className="card-surface overflow-hidden" data-testid="status-panel" data-state={health.state}>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line p-5 sm:p-6">
+        <div className="flex items-center gap-3" role="status" aria-live="polite">
+          <span className={`size-2.5 rounded-full ${STATE_TONE[health.state]}`} aria-hidden />
+          <div>
+            <p className="font-display text-lg font-semibold text-fg">{labels.states[health.state]}</p>
+            <p className="text-sm text-muted">{labels.stateHints[health.state]}</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={refresh}
+          className="rounded-md border border-line px-3 py-1.5 font-mono text-xs tracking-wide text-fg uppercase transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          {labels.retry}
+        </button>
+      </div>
+      <dl className="divide-y divide-line">
+        {rows.map((row) => (
+          <div key={row.key} className="flex items-center justify-between px-5 py-3.5 sm:px-6">
+            <dt className="text-sm text-fg">{row.name}</dt>
+            <dd className={`font-mono text-xs tracking-wide uppercase ${COMPONENT_TONE[row.state]}`} data-testid={`component-${row.key}`}>
+              {labels.componentStates[row.state]}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="border-t border-line px-5 py-3 font-mono text-[11px] text-muted sm:px-6">
+        {labels.lastChecked}: <time dateTime={health.checkedAt ?? undefined}>{checked}</time>
+      </p>
+    </div>
+  );
+}

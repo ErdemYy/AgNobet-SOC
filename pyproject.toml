@@ -1,0 +1,58 @@
+# uv workspace root for AğNöbet Python components.
+# This root is not a distributable package; it only pins shared tooling.
+[project]
+name = "agnobet-workspace"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["apps/api", "packages/schema"]
+
+[tool.uv.sources]
+agnobet-schema = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4",
+  "pytest-asyncio>=1.2",
+  "httpx>=0.28",
+  "ruff>=0.14",
+  "mypy>=1.18",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["apps/api/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "SIM", "RUF", "N", "PT"]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["agnobet_api", "agnobet_schema"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["apps/api/src", "apps/api/tests", "packages/schema/src", "packages/schema/tests"]
+mypy_path = ["apps/api/src", "packages/schema/src"]
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["packages/schema/tests", "apps/api/tests"]
+markers = [
+  "integration: requires running PostgreSQL and Redis (docker compose up)",
+]
+addopts = "--import-mode=importlib"

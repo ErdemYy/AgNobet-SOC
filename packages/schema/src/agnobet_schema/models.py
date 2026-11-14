@@ -1,0 +1,392 @@
+"""Core security data contracts (schema version 1.0).
+
+The model deliberately separates three layers that must never be conflated:
+
+1. **Observations** — :class:`NetworkEvent`: what a sensor saw. Facts, not judgements.
+2. **Signals** — :class:`DetectionSignal`: a detector's *hypothesis* derived from one
+   or more observations. A signal is never a confirmed attack; it has no verdict.
+3. **Incidents** — :class:`Incident`: a correlated case built from signals. Only an
+   analyst can set a non-``unconfirmed`` verdict.
+
+Supporting entities: :class:`Sensor`, :class:`Asset`, :class:`ThreatIndicator`,
+:class:`Evidence`, :class:`AuditEvent`. Semantics are documented in
+``docs/architecture/event-pipeline.md``.
+"""
+
+from __future__ import annotations
+
+import ipaddress
+import re
+from enum import StrEnum
+from typing import Annotated, Self
+from uuid import UUID
+
+from pydantic import Field, IPvAnyAddress, StringConstraints, model_validator
+
+from agnobet_schema.common import (
+    Attributes,
+    Confidence,
+    ContractModel,
+    Identifier,
+    LongText,
+    MitreTechniqueId,
+    Origin,
+    Port,
+    Provenance,
+    Severity,
+    ShortText,
+    UtcDatetime,
+)
+
+Sha256Hex = Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}$")]
+MacAddress = Annotated[str, StringConstraints(pattern=r"^([0-9a-f]{2}:){5}[0-9a-f]{2}$")]
+Hostname = Annotated[
+    str,
+    StringConstraints(
+        to_lower=True,
+        max_length=253,
+        min_length=1,
+        pattern=r"^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$",
+    ),
+]
+ActionName = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$")]
+
+
+# --------------------------------------------------------------------------- sensors
+
+
+class SensorKind(StrEnum):
+    SURICATA = "suricata"
+    ZEEK = "zeek"
+
+
+class SensorStatus(StrEnum):
+    REGISTERED = "registered"
+    ACTIVE = "active"
+    DEGRADED = "degraded"
+    OFFLINE = "offline"
+
+
+class Sensor(ContractModel):
+    """A registered traffic sensor. Its status is reported, not assumed."""
+
+    id: UUID
+    name: Identifier
+    kind: SensorKind
+    hostname: Hostname
+    software_version: ShortText | None = None
+    status: SensorStatus = SensorStatus.REGISTERED
+    registered_at: UtcDatetime
+    last_seen_at: UtcDatetime | None = None
+
+    @model_validator(mode="after")
+    def _check_times(self) -> Self:
+        if self.last_seen_at is not None and self.last_seen_at < self.registered_at:
+            raise ValueError("last_seen_at cannot precede registered_at")
+        return self
+
+
+# --------------------------------------------------------------------------- observations
+
+
+class NetworkEventKind(StrEnum):
+    FLOW = "flow"
+    DNS = "dns"
+    HTTP = "http"
+    TLS = "tls"
+    IDS_ALERT = "ids_alert"
+    """Raw IDS output (e.g. Suricata EVE ``alert``). Still an observation until normalised."""
+    OTHER = "other"
+
+
+class TransportProtocol(StrEnum):
+    TCP = "tcp"
+    UDP = "udp"
+    ICMP = "icmp"
+    OTHER = "other"
+
+
+class NetworkEvent(ContractModel):
+    """A single raw observation reported by a sensor.
+
+    ``observed_at`` is when the traffic happened (sensor clock); ``ingested_at`` is
+    when AgNobet accepted it. Both are UTC.
+    """
+
+    id: UUID
+    kind: NetworkEventKind
+    sensor_id: UUID
+    observed_at: UtcDatetime
+    ingested_at: UtcDatetime
+    provenance: Provenance
+    src_ip: IPvAnyAddress
+    dst_ip: IPvAnyAddress
+    src_port: Port | None = None
+    dst_port: Port | None = None
+    transport: TransportProtocol
+    app_protocol: Identifier | None = None
+    community_id: Annotated[str, StringConstraints(max_length=64)] | None = None
+    attributes: Attributes = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if self.provenance.origin not in {
+            Origin.LIVE_CAPTURE,
+            Origin.PCAP_REPLAY,
+            Origin.LAB_SIMULATION,
+        }:
+            raise ValueError("network events must originate from capture, replay or lab")
+        if self.transport in {TransportProtocol.ICMP} and (self.src_port or self.dst_port):
+            raise ValueError("ICMP events do not carry ports")
+        if self.ingested_at < self.observed_at:
+            # Allow small sensor clock skew but not wholesale backdating.
+            skew = (self.observed_at - self.ingested_at).total_seconds()
+            if skew > 300:
+                raise ValueError("observed_at is more than 5 minutes after ingested_at")
+        return self
+
+
+# --------------------------------------------------------------------------- signals
+
+
+class DetectionMethod(StrEnum):
+    SIGNATURE = "signature"
+    BEHAVIORAL = "behavioral"
+    THREAT_INTEL = "threat_intel"
+    ML_ANOMALY = "ml_anomaly"
+    """Statistical/ML anomaly. Indicates *unusual*, never *malicious* on its own."""
+
+
+class DetectionSignal(ContractModel):
+    """A detector's hypothesis about one or more observations.
+
+    Signals intentionally have **no verdict field**. They are inputs to
+    correlation and analyst review, not conclusions.
+    """
+
+    id: UUID
+    method: DetectionMethod
+    detector: Identifier
+    detector_version: ShortText
+    rule_id: Identifier | None = None
+    title: ShortText
+    description: LongText | None = None
+    severity: Severity
+    confidence: Confidence
+    anomaly_score: float | None = Field(
+        default=None, description="Raw model score. Only meaningful for ml_anomaly."
+    )
+    event_ids: Annotated[list[UUID], Field(min_length=1, max_length=1000)]
+    mitre_techniques: Annotated[list[MitreTechniqueId], Field(max_length=20)] = Field(
+        default_factory=list
+    )
+    detected_at: UtcDatetime
+    provenance: Provenance
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if self.anomaly_score is not None and self.method is not DetectionMethod.ML_ANOMALY:
+            raise ValueError("anomaly_score is only valid for ml_anomaly signals")
+        if self.method is DetectionMethod.ML_ANOMALY and self.anomaly_score is None:
+            raise ValueError("ml_anomaly signals must report anomaly_score")
+        if self.provenance.origin is not Origin.DERIVED and not self.provenance.is_synthetic:
+            raise ValueError("detection signals must be derived (or lab-simulated)")
+        return self
+
+
+# --------------------------------------------------------------------------- incidents
+
+
+class IncidentStatus(StrEnum):
+    OPEN = "open"
+    INVESTIGATING = "investigating"
+    RESOLVED = "resolved"
+    CLOSED = "closed"
+
+
+class IncidentVerdict(StrEnum):
+    UNCONFIRMED = "unconfirmed"
+    TRUE_POSITIVE = "true_positive"
+    FALSE_POSITIVE = "false_positive"
+    BENIGN = "benign"
+
+
+class Incident(ContractModel):
+    """A correlated case. Verdicts other than ``unconfirmed`` require an analyst."""
+
+    id: UUID
+    title: ShortText
+    summary: LongText | None = None
+    status: IncidentStatus = IncidentStatus.OPEN
+    verdict: IncidentVerdict = IncidentVerdict.UNCONFIRMED
+    verdict_by: Identifier | None = Field(
+        default=None, description="Analyst id that set the verdict. Required unless unconfirmed."
+    )
+    severity: Severity
+    signal_ids: Annotated[list[UUID], Field(min_length=1)]
+    asset_ids: list[UUID] = Field(default_factory=list)
+    mitre_techniques: Annotated[list[MitreTechniqueId], Field(max_length=50)] = Field(
+        default_factory=list
+    )
+    created_at: UtcDatetime
+    updated_at: UtcDatetime
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if self.updated_at < self.created_at:
+            raise ValueError("updated_at cannot precede created_at")
+        confirmed = self.verdict is not IncidentVerdict.UNCONFIRMED
+        if confirmed and self.verdict_by is None:
+            raise ValueError("a verdict other than unconfirmed requires verdict_by (analyst)")
+        if not confirmed and self.verdict_by is not None:
+            raise ValueError("verdict_by must be empty while the verdict is unconfirmed")
+        return self
+
+
+class EvidenceKind(StrEnum):
+    NETWORK_EVENT = "network_event"
+    DETECTION_SIGNAL = "detection_signal"
+    PCAP_REFERENCE = "pcap_reference"
+    ANALYST_NOTE = "analyst_note"
+    EXTERNAL_REPORT = "external_report"
+
+
+class Evidence(ContractModel):
+    """An item attached to an incident. ``reference`` points at the artefact; the
+    optional ``sha256`` pins its content for integrity checks."""
+
+    id: UUID
+    incident_id: UUID
+    kind: EvidenceKind
+    reference: Annotated[str, StringConstraints(min_length=1, max_length=2048)]
+    sha256: Sha256Hex | None = None
+    note: LongText | None = None
+    collected_at: UtcDatetime
+    provenance: Provenance
+
+
+# --------------------------------------------------------------------------- intel & assets
+
+
+class IndicatorType(StrEnum):
+    IPV4 = "ipv4"
+    IPV6 = "ipv6"
+    DOMAIN = "domain"
+    URL = "url"
+    SHA256 = "sha256"
+
+
+class TrafficLightProtocol(StrEnum):
+    CLEAR = "clear"
+    GREEN = "green"
+    AMBER = "amber"
+    AMBER_STRICT = "amber+strict"
+    RED = "red"
+
+
+_DOMAIN = re.compile(r"^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$")
+
+
+class ThreatIndicator(ContractModel):
+    """An indicator of compromise from an external or analyst source."""
+
+    id: UUID
+    type: IndicatorType
+    value: Annotated[str, StringConstraints(min_length=1, max_length=2048)]
+    source: Identifier
+    confidence: Confidence
+    tlp: TrafficLightProtocol = TrafficLightProtocol.AMBER
+    first_seen: UtcDatetime
+    last_seen: UtcDatetime
+    expires_at: UtcDatetime | None = None
+    provenance: Provenance
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if self.last_seen < self.first_seen:
+            raise ValueError("last_seen cannot precede first_seen")
+        if self.provenance.origin not in {
+            Origin.EXTERNAL_FEED,
+            Origin.ANALYST,
+            Origin.LAB_SIMULATION,
+        }:
+            raise ValueError("indicators come from external feeds, analysts or the lab")
+        v = self.value
+        match self.type:
+            case IndicatorType.IPV4:
+                if not isinstance(ipaddress.ip_address(v), ipaddress.IPv4Address):
+                    raise ValueError("value is not an IPv4 address")
+            case IndicatorType.IPV6:
+                if not isinstance(ipaddress.ip_address(v), ipaddress.IPv6Address):
+                    raise ValueError("value is not an IPv6 address")
+            case IndicatorType.DOMAIN:
+                if len(v) > 253 or not _DOMAIN.fullmatch(v):
+                    raise ValueError("value is not a lowercase domain name")
+            case IndicatorType.URL:
+                if not v.startswith(("http://", "https://")):
+                    raise ValueError("url indicators must be http(s)")
+            case IndicatorType.SHA256:
+                if not re.fullmatch(r"[a-f0-9]{64}", v):
+                    raise ValueError("value is not a lowercase sha256 hex digest")
+        return self
+
+
+class AssetCriticality(StrEnum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+    CRITICAL = "critical"
+
+
+class Asset(ContractModel):
+    """A host on the monitored network, as currently known."""
+
+    id: UUID
+    hostname: Hostname | None = None
+    ip_addresses: Annotated[list[IPvAnyAddress], Field(max_length=64)] = Field(default_factory=list)
+    mac_address: MacAddress | None = None
+    criticality: AssetCriticality = AssetCriticality.MEDIUM
+    tags: Annotated[list[Identifier], Field(max_length=32)] = Field(default_factory=list)
+    first_seen: UtcDatetime
+    last_seen: UtcDatetime
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if self.last_seen < self.first_seen:
+            raise ValueError("last_seen cannot precede first_seen")
+        if self.hostname is None and not self.ip_addresses and self.mac_address is None:
+            raise ValueError("an asset needs at least one of hostname, ip_addresses, mac_address")
+        return self
+
+
+# --------------------------------------------------------------------------- audit
+
+
+class ActorType(StrEnum):
+    USER = "user"
+    SERVICE = "service"
+    SYSTEM = "system"
+
+
+class AuditOutcome(StrEnum):
+    SUCCESS = "success"
+    FAILURE = "failure"
+    DENIED = "denied"
+
+
+class AuditEvent(ContractModel):
+    """An append-only record of a security-relevant action.
+
+    ``details`` must never contain secrets, tokens or raw credentials.
+    """
+
+    id: UUID
+    occurred_at: UtcDatetime
+    actor_type: ActorType
+    actor_id: Identifier
+    action: ActionName = Field(description="Dotted verb, e.g. 'incident.verdict.set'.")
+    target_type: Identifier | None = None
+    target_id: Identifier | None = None
+    outcome: AuditOutcome
+    request_id: Identifier | None = None
+    details: Attributes = Field(default_factory=dict)

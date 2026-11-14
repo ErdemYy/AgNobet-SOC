@@ -1,0 +1,7 @@
+packages:
+  - apps/web
+  - packages/config
+
+# Supply-chain guard: never auto-exempt freshly published versions from pnpm's
+# minimum release age; pin an older version instead.
+minimumReleaseAgeStrict: true

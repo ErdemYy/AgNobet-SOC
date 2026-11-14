@@ -1,0 +1,17 @@
+{
+  "name": "agnobet",
+  "private": true,
+  "description": "AğNöbet — Network Detection & Response platform (monorepo root).",
+  "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @agnobet/web dev",
+    "build": "pnpm --filter @agnobet/web build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "e2e": "pnpm --filter @agnobet/web e2e"
+  }
+}

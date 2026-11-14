@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "IndicatorType": {
+      "enum": [
+        "ipv4",
+        "ipv6",
+        "domain",
+        "url",
+        "sha256"
+      ],
+      "title": "IndicatorType",
+      "type": "string"
+    },
+    "Origin": {
+      "description": "Where a record ultimately came from.",
+      "enum": [
+        "live_capture",
+        "pcap_replay",
+        "lab_simulation",
+        "external_feed",
+        "analyst",
+        "derived"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Explicit record of who produced a record, from what, and when.",
+      "properties": {
+        "is_synthetic": {
+          "description": "True only for lab-generated data. Cannot be overridden by producers.",
+          "readOnly": true,
+          "title": "Is Synthetic",
+          "type": "boolean"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "produced_at": {
+          "format": "date-time",
+          "title": "Produced At",
+          "type": "string"
+        },
+        "producer": {
+          "description": "Component or person id that produced the record.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Producer",
+          "type": "string"
+        },
+        "producer_version": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producer Version"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "produced_at",
+        "is_synthetic"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "TrafficLightProtocol": {
+      "enum": [
+        "clear",
+        "green",
+        "amber",
+        "amber+strict",
+        "red"
+      ],
+      "title": "TrafficLightProtocol",
+      "type": "string"
+    }
+  },
+  "$id": "https://schemas.agnobet.local/v1.0/ThreatIndicator.json",
+  "additionalProperties": false,
+  "description": "An indicator of compromise from an external or analyst source.",
+  "properties": {
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expires At"
+    },
+    "first_seen": {
+      "format": "date-time",
+      "title": "First Seen",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "last_seen": {
+      "format": "date-time",
+      "title": "Last Seen",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Source",
+      "type": "string"
+    },
+    "tlp": {
+      "$ref": "#/$defs/TrafficLightProtocol",
+      "default": "amber"
+    },
+    "type": {
+      "$ref": "#/$defs/IndicatorType"
+    },
+    "value": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "title": "Value",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "value",
+    "source",
+    "confidence",
+    "first_seen",
+    "last_seen",
+    "provenance"
+  ],
+  "title": "ThreatIndicator",
+  "type": "object"
+}
