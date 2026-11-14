@@ -86,7 +86,7 @@
       "type": "string"
     }
   },
-  "$id": "https://schemas.agnobet.local/v1.0/ThreatIndicator.json",
+  "$id": "https://schemas.agnobet.local/v1.1/ThreatIndicator.json",
   "additionalProperties": false,
   "description": "An indicator of compromise from an external or analyst source.",
   "properties": {
@@ -128,8 +128,11 @@
       "$ref": "#/$defs/Provenance"
     },
     "schema_version": {
-      "const": "1.0",
-      "default": "1.0",
+      "default": "1.1",
+      "enum": [
+        "1.0",
+        "1.1"
+      ],
       "title": "Schema Version",
       "type": "string"
     },

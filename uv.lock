@@ -9,6 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "agnobet-api",
+    "agnobet-ingest",
     "agnobet-schema",
     "agnobet-workspace",
 ]
@@ -40,6 +41,31 @@ requires-dist = [
     { name = "redis", specifier = ">=6.4" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.44,<2.1" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.38" },
+]
+
+[[package]]
+name = "agnobet-ingest"
+version = "0.1.0"
+source = { editable = "apps/ingest" }
+dependencies = [
+    { name = "agnobet-api" },
+    { name = "agnobet-schema" },
+    { name = "asyncpg" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "redis" },
+    { name = "sqlalchemy", extra = ["asyncio"] },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "agnobet-api", editable = "apps/api" },
+    { name = "agnobet-schema", editable = "packages/schema" },
+    { name = "asyncpg", specifier = ">=0.30" },
+    { name = "pydantic", specifier = ">=2.12,<3" },
+    { name = "pydantic-settings", specifier = ">=2.11,<3" },
+    { name = "redis", specifier = ">=6.4" },
+    { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.44,<2.1" },
 ]
 
 [[package]]

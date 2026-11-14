@@ -17,12 +17,21 @@ from __future__ import annotations
 import re
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, computed_field
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    computed_field,
+    model_validator,
+)
 
-SCHEMA_VERSION: Literal["1.0"] = "1.0"
-SchemaVersion = Literal["1.0"]
+SCHEMA_VERSION: Literal["1.1"] = "1.1"
+SchemaVersion = Literal["1.0", "1.1"]
+"""1.0: Phase 0. 1.1: NetworkEvent.source + ssh kind (additive; 1.0 still accepted)."""
 
 
 def _require_utc(value: datetime) -> datetime:
@@ -95,6 +104,19 @@ class Provenance(BaseModel):
     producer: Identifier = Field(description="Component or person id that produced the record.")
     producer_version: ShortText | None = None
     produced_at: UtcDatetime
+
+    @model_validator(mode="before")
+    @classmethod
+    def _verify_synthetic_flag(cls, data: Any) -> Any:
+        """Accept a serialised ``is_synthetic`` (for JSON round-trips) only if it
+        matches what ``origin`` implies; it can never override the origin."""
+        if isinstance(data, dict) and "is_synthetic" in data:
+            data = dict(data)
+            claimed = data.pop("is_synthetic")
+            expected = str(data.get("origin")) == Origin.LAB_SIMULATION.value
+            if claimed is not expected:
+                raise ValueError("is_synthetic does not match origin")
+        return data
 
     @computed_field  # type: ignore[prop-decorator]
     @property

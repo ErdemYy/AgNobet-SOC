@@ -32,7 +32,7 @@
       "type": "string"
     }
   },
-  "$id": "https://schemas.agnobet.local/v1.0/Incident.json",
+  "$id": "https://schemas.agnobet.local/v1.1/Incident.json",
   "additionalProperties": false,
   "description": "A correlated case. Verdicts other than ``unconfirmed`` require an analyst.",
   "properties": {
@@ -63,8 +63,11 @@
       "type": "array"
     },
     "schema_version": {
-      "const": "1.0",
-      "default": "1.0",
+      "default": "1.1",
+      "enum": [
+        "1.0",
+        "1.1"
+      ],
       "title": "Schema Version",
       "type": "string"
     },

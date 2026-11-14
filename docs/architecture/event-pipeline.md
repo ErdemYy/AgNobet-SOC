@@ -1,9 +1,11 @@
 # Event pipeline and data model
 
-> **Implemented in Phase 0:** the typed contracts (`packages/schema`, schema
-> version `1.0`) and their validation rules, plus PostgreSQL persistence of
-> `AuditEvent`. **Not implemented:** any ingestion, stream, detector or
-> correlation code. Nothing below runs yet unless marked otherwise.
+> **Implemented in Phase 0:** typed contracts (`packages/schema`) and
+> `AuditEvent` persistence. **Implemented in Phase 1:** schema `1.1`, offline
+> PCAP analysis with real Suricata and Zeek, normalisation, Redis Streams
+> transport with recovery, PostgreSQL storage and a read-only telemetry API
+> (see [ADR-003](../adr/ADR-003-telemetry-pipeline.md)). **Not implemented:**
+> live capture, sensor shipping/auth, detectors and correlation.
 
 ## Three layers that must never be conflated
 
@@ -24,7 +26,35 @@
    starts as `unconfirmed`; any other verdict **requires** `verdict_by`
    (an analyst id). The contract rejects a confirmed verdict without one.
 
-## Planned flow (Phases 1–4)
+## Implemented flow (Phase 1, offline PCAP only)
+
+```
+ operator-selected PCAP/PCAPNG
+   | validate (magic, structure, size, no symlink) -> copy + re-hash
+   v
+ data/runs/<run>/input/capture.pcap --+--> Suricata 8.0.8 (docker, --network none) -> suricata/eve.json
+                                      +--> Zeek 9.0.1     (docker, --network none) -> zeek/*.log (JSON)
+   v normalise (agnobet_ingest.normalize) -> NetworkEvent 1.1 + SourceRecord
+ Redis Stream agnobet:network-events:v1 --(group persisters, XACK after commit)--> consumer
+   |  invalid / poison / max_deliveries --> agnobet:network-events:dlq:v1 + ingestion_failures
+   v
+ PostgreSQL network_observations (+ analysis_runs) --> FastAPI /api/v1/telemetry/* (GET, loopback only)
+                                                   --> web /telemetry
+```
+
+### Normalisation rules
+
+| Rule | Detail |
+|---|---|
+| Copy, never invent | Missing/invalid timestamp, IP or port rejects the record with a code (`invalid_timestamp`, `invalid_ip`, ...); nothing is defaulted. |
+| Traceable | `source = {engine, engine_version, engine_event_type, engine_record_id (Zeek uid / Suricata flow_id), run_id, log_file, line_number, record_sha256, pcap_sha256, ruleset}`. |
+| Deterministic ids | `id = UUIDv5(run_id, engine, log_file, sha256(line))`, so redelivery and re-insert are idempotent. |
+| Supported records | Suricata `alert, flow, dns, http, tls, ssh, anomaly`; Zeek `conn, dns, http, ssl (as tls), ssh`. Other types are counted as *skipped*, not errors. |
+| Bounded attributes | Engine sub-objects flattened to <= 64 scalar `prefix.key` attributes, values <= 512 chars; `payload*`, `packet*`, HTTP bodies are never copied. |
+| Provenance | origin from the run classification (`lab_fixture` -> `lab_simulation`, synthetic; `authorized_capture` -> `pcap_replay`). |
+| ICMP | Ports set to null; Zeek's ICMP type/code (carried in its port fields) moved to `icmp.type` / `icmp.code`. |
+
+## Planned flow (Phases 2–4)
 
 ```
  Suricata EVE ─┐                       ┌─▶ detector (signature/behavioural/intel/ML)
@@ -36,7 +66,9 @@
                                                                  (+ ClickHouse for raw events, TBD)
 ```
 
-Stream names, consumer groups, retention and back-pressure are decided in Phase 2.
+Stream names, consumer group, retention, back-pressure and dead-lettering were
+decided in Phase 1 (ADR-003). Phase 2 adds the HTTP shipper path, sensor auth
+and throughput testing.
 
 ## Contract rules (enforced by `packages/schema`, tested)
 
@@ -44,10 +76,11 @@ Stream names, consumer groups, retention and back-pressure are decided in Phase 
 |---|---|
 | Stable identifiers | `id: UUID` on every entity. |
 | UTC timestamps | `UtcDatetime` rejects naive datetimes and normalises offsets to UTC. |
-| Versioned schemas | `schema_version: Literal["1.0"]`; other versions are rejected. |
+| Versioned schemas | `schema_version: Literal["1.0", "1.1"]`; new payloads are `1.1`; other versions are rejected. |
+| 1.1 source record | `NetworkEvent` 1.1 **requires** `source`; 1.0 payloads must not carry `source` or the `ssh` kind (backward compatible). |
 | No silent extra data | `extra="forbid"`, models are frozen (immutable). |
 | Explicit provenance | `Provenance{origin, producer, producer_version, produced_at}`. |
-| Synthetic data is labelled | `Provenance.is_synthetic` is **computed** from `origin == lab_simulation`; producers cannot set it. |
+| Synthetic data is labelled | `Provenance.is_synthetic` is **computed** from `origin == lab_simulation`; a serialised value is accepted on input only if it matches the origin (JSON round-trip), never as an override. Also enforced by a DB CHECK. |
 | Observations come from sensors | `NetworkEvent` origin must be `live_capture`, `pcap_replay` or `lab_simulation`. |
 | Signals are derived | `DetectionSignal` origin must be `derived` (or lab). |
 | ML ≠ attack | `anomaly_score` only on `ml_anomaly` signals (and required there); signals carry no verdict. |
@@ -60,7 +93,7 @@ Stream names, consumer groups, retention and back-pressure are decided in Phase 
 | Entity | Meaning | Key fields |
 |---|---|---|
 | `Sensor` | A registered capture point (Suricata or Zeek). Status is reported, not assumed. | `kind`, `hostname`, `status`, `last_seen_at` |
-| `NetworkEvent` | One raw observation (flow, dns, http, tls, ids_alert, other). `observed_at` = sensor time; `ingested_at` = acceptance time (≤5 min skew tolerated). | `sensor_id`, `src_ip/dst_ip`, ports, `transport`, `community_id`, `attributes` |
+| `NetworkEvent` | One raw observation (flow, dns, http, tls, ssh *(1.1)*, ids_alert, other). `observed_at` = sensor time; `ingested_at` = acceptance time (≤5 min skew tolerated). | `sensor_id`, `src_ip/dst_ip`, ports, `transport`, `community_id`, `attributes` |
 | `DetectionSignal` | Hypothesis from a detector, with `method` (signature, behavioral, threat_intel, ml_anomaly), `severity`, `confidence` ∈ [0,1], referenced `event_ids`, optional MITRE technique ids. | `method`, `confidence`, `anomaly_score`, `event_ids` |
 | `Incident` | Correlated case with status workflow and analyst verdict. | `status`, `verdict`, `verdict_by`, `signal_ids` |
 | `Evidence` | Artefact attached to an incident, optionally pinned by sha256. | `kind`, `reference`, `sha256` |

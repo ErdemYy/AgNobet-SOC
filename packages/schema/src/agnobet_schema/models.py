@@ -94,6 +94,8 @@ class NetworkEventKind(StrEnum):
     DNS = "dns"
     HTTP = "http"
     TLS = "tls"
+    SSH = "ssh"
+    """Added in schema 1.1."""
     IDS_ALERT = "ids_alert"
     """Raw IDS output (e.g. Suricata EVE ``alert``). Still an observation until normalised."""
     OTHER = "other"
@@ -106,11 +108,36 @@ class TransportProtocol(StrEnum):
     OTHER = "other"
 
 
+LogFileName = Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9_.-]{0,63}$")]
+
+
+class SourceRecord(ContractModel):
+    """Exact pointer back to the engine record an observation was normalised from
+    (schema 1.1). Lets an analyst open the raw engine log at ``log_file`` line
+    ``line_number`` and verify it by ``record_sha256``."""
+
+    engine: SensorKind
+    engine_version: ShortText
+    engine_event_type: Identifier = Field(description="EVE event_type or Zeek log stream.")
+    engine_record_id: Annotated[str, StringConstraints(min_length=1, max_length=128)] | None = (
+        Field(default=None, description="Zeek uid or Suricata flow_id, when the engine emits one.")
+    )
+    run_id: UUID = Field(description="Analysis run that produced the record.")
+    log_file: LogFileName
+    line_number: Annotated[int, Field(ge=1)]
+    record_sha256: Sha256Hex = Field(description="SHA-256 of the raw log line (UTF-8, no newline).")
+    pcap_sha256: Sha256Hex
+    ruleset: ShortText | None = Field(default=None, description="IDS ruleset id, if any.")
+
+
 class NetworkEvent(ContractModel):
     """A single raw observation reported by a sensor.
 
     ``observed_at`` is when the traffic happened (sensor clock); ``ingested_at`` is
     when AgNobet accepted it. Both are UTC.
+
+    Schema 1.1 adds ``source`` (required in 1.1) and the ``ssh`` kind; 1.0
+    payloads without ``source`` remain valid.
     """
 
     id: UUID
@@ -127,9 +154,15 @@ class NetworkEvent(ContractModel):
     app_protocol: Identifier | None = None
     community_id: Annotated[str, StringConstraints(max_length=64)] | None = None
     attributes: Attributes = Field(default_factory=dict)
+    source: SourceRecord | None = None
 
     @model_validator(mode="after")
     def _check(self) -> Self:
+        if self.schema_version == "1.0":
+            if self.source is not None or self.kind is NetworkEventKind.SSH:
+                raise ValueError("source and the ssh kind require schema_version 1.1")
+        elif self.source is None:
+            raise ValueError("schema 1.1 network events must carry a source record")
         if self.provenance.origin not in {
             Origin.LIVE_CAPTURE,
             Origin.PCAP_REPLAY,

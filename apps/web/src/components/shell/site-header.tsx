@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 
 import type { Locale } from "@/i18n/config";
@@ -9,7 +11,7 @@ import { Logo } from "./logo";
 import { LanguageSwitcher } from "./language-switcher";
 
 export interface HeaderLabels {
-  nav: { label: string; platform: string; status: string; roadmap: string; openMenu: string; closeMenu: string };
+  nav: { label: string; platform: string; status: string; roadmap: string; telemetry: string; openMenu: string; closeMenu: string };
   language: { label: string } & Record<Locale, string>;
   status: StatusLabels;
 }
@@ -17,6 +19,7 @@ export interface HeaderLabels {
 export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: Locale }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -26,25 +29,26 @@ export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: L
   }, [open]);
 
   const links = [
-    { href: "#platform", label: labels.nav.platform },
-    { href: "#durum", label: labels.nav.status },
-    { href: "#yol-haritasi", label: labels.nav.roadmap },
+    { href: "/#platform", label: labels.nav.platform },
+    { href: "/#durum", label: labels.nav.status },
+    { href: "/#yol-haritasi", label: labels.nav.roadmap },
+    { href: "/telemetry", label: labels.nav.telemetry },
   ];
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <a href="#" className="shrink-0" aria-label="AğNöbet">
+        <Link href="/" className="shrink-0" aria-label="AğNöbet">
           <Logo />
-        </a>
+        </Link>
 
         <nav aria-label={labels.nav.label} className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm text-muted">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="transition-colors hover:text-fg">
+                <Link href={l.href} aria-current={l.href === pathname ? "page" : undefined} className="transition-colors hover:text-fg aria-[current=page]:text-fg">
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -75,13 +79,13 @@ export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: L
           <ul className="flex flex-col gap-1">
             {links.map((l) => (
               <li key={l.href}>
-                <a
+                <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
                   className="block rounded-md px-2 py-3 text-base text-fg hover:bg-surface"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

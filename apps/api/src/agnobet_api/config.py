@@ -19,6 +19,12 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
 PLACEHOLDER_MARKER = "CHANGE_ME"
 
 Environment = Literal["development", "test", "production"]
+TelemetryAccess = Literal["local_only", "disabled"]
+
+# Redis Streams names shared by the API (read-only inspection) and agnobet-ingest.
+TELEMETRY_STREAM = "agnobet:network-events:v1"
+TELEMETRY_DLQ = "agnobet:network-events:dlq:v1"
+TELEMETRY_GROUP = "persisters"
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
 
@@ -37,6 +43,28 @@ class Settings(BaseSettings):
     redis_url: SecretStr
     cors_origins: Annotated[tuple[str, ...], NoDecode] = ()
     dependency_timeout_seconds: float = Field(default=2.0, gt=0, le=10)
+    allowed_hosts: Annotated[tuple[str, ...], NoDecode] = ("127.0.0.1", "localhost")
+    """Accepted ``Host`` header values (DNS-rebinding protection)."""
+    telemetry_access: TelemetryAccess = "local_only"
+    """``local_only``: telemetry routes answer loopback clients only.
+    ``disabled``: telemetry routes always refuse (fail closed)."""
+    stream: str = Field(default=TELEMETRY_STREAM, pattern=r"^[a-z0-9:._-]{1,128}$")
+    dead_letter_stream: str = Field(default=TELEMETRY_DLQ, pattern=r"^[a-z0-9:._-]{1,128}$")
+    consumer_group: str = Field(default=TELEMETRY_GROUP, pattern=r"^[a-z0-9._-]{1,64}$")
+
+    @field_validator("allowed_hosts", mode="before")
+    @classmethod
+    def _split_hosts(cls, value: object) -> object:
+        if isinstance(value, str):
+            return tuple(h.strip() for h in value.split(",") if h.strip())
+        return value
+
+    @field_validator("allowed_hosts")
+    @classmethod
+    def _validate_hosts(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        if not value or any("*" in h for h in value):
+            raise ValueError("allowed_hosts must be an explicit, non-empty list without wildcards")
+        return value
 
     @field_validator("cors_origins", mode="before")
     @classmethod
@@ -86,6 +114,11 @@ class Settings(BaseSettings):
             raise ValueError("production CORS origins must use https")
         if not urlsplit(self.redis_url.get_secret_value()).password:
             raise ValueError("production redis_url must include a password")
+        if self.telemetry_access != "disabled":
+            # There is no authentication yet (threat model R-01): fail closed.
+            raise ValueError(
+                "production requires AGNOBET_TELEMETRY_ACCESS=disabled until auth exists"
+            )
         return self
 
     @property

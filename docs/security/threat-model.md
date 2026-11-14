@@ -1,4 +1,4 @@
-# Initial threat model (Phase 0)
+# Threat model (Phase 0, updated for Phase 1)
 
 Scope: the Phase 0 foundation — web shell, control-plane API, PostgreSQL,
 Redis, local developer environment. Method: STRIDE over the components in
@@ -38,11 +38,29 @@ implemented and what is **not**; it does not claim production readiness.
 | Redis requires a password; all container ports bound to 127.0.0.1 | `docker-compose.yml` | compose config |
 | Locale cookie: httpOnly, SameSite=Lax, strict value validation | `i18n/actions.ts` | `dictionaries.test.ts` |
 
+## Controls added in Phase 1
+
+| Control | Where | Verified by |
+|---|---|---|
+| Host allow-list (DNS-rebinding), explicit, wildcards rejected; `X-Forwarded-Host`/`Forwarded` ignored | `main.py`, `config.py` | `test_unexpected_host_rejected`, `test_forwarded_host_does_not_bypass`, `test_allowed_hosts_explicit` |
+| Telemetry served to loopback peers only (socket address; `X-Forwarded-For` ignored) | `telemetry.py` | `test_non_loopback_client_refused`, `test_forwarded_for_does_not_grant_local_access` |
+| Production fail-closed: refuses to start unless `TELEMETRY_ACCESS=disabled`; disabled mode answers 503 | `config.py`, `telemetry.py` | `test_production_rules`, `test_disabled_mode_fails_closed` |
+| Telemetry API is GET-only | `telemetry.py` | `test_write_methods_not_allowed`, OpenAPI method test |
+| Query input validated; submitted values never echoed | `telemetry.py`, `main.py` | `test_query_validation` |
+| Engines: no network, read-only FS, no caps, no-new-privileges, non-root, pids/mem/cpu limits, timeout kill, argv only, 3 fixed mounts, pinned images | `engines.py` | `test_command_is_locked_down`, `test_exactly_three_bind_mounts`, real runs |
+| PCAP validated before analysis (magic/structure/size/symlink); engines see a fixed file name | `pcap.py` | `test_ingest_pcap.py` |
+| No packet payloads copied to events, stream or DB | `normalize.py`, EVE config `payload: no` | `test_attributes_are_bounded`, `test_payload_never_contains_raw_packets` |
+| Synthetic lab data cannot be stored as real (DB CHECK) | migration `0002` | `test_db_enforces_synthetic_matches_origin` |
+| Run artefacts (`/data/`) git-ignored | `.gitignore` | `git check-ignore` |
+
 ## Risks and unresolved controls
 
 | ID | Risk | STRIDE | Priority | Status / plan |
 |---|---|---|---|---|
-| R-01 | **No authentication or authorisation** on the API. Acceptable only because the API exposes health/info and binds to loopback. | S, E | **Critical before any data endpoint** | Planned: OIDC (analyst SSO) for humans, mTLS or signed tokens for sensors, RBAC (viewer / analyst / admin). No data or admin endpoint may ship before this. |
+| R-01 | **No authentication or authorisation** on the API. **Phase 1 deviation:** read-only telemetry endpoints now exist without auth. Mitigation: loopback bind, loopback-peer check, Host allow-list, production refuses to start with telemetry enabled. Any local process/user on the machine can still read telemetry. | S, E, I | **Critical before any non-loopback use** | Must be explicitly accepted with Phase 1. Planned (Phase 2): OIDC for humans, mTLS/signed tokens for sensors, RBAC. |
+| R-12 | Analysed PCAPs and engine logs on disk (`data/runs/`) may contain sensitive traffic of authorised captures. | I | Medium | Git-ignored, local only. Add retention/deletion policy and access controls before analysing real captures at scale. |
+| R-13 | A malicious PCAP could exploit an engine parser. | E, D | Medium | Engines are isolated (no network, no caps, read-only, non-root, limits, timeout). Keep images patched; Suricata runs as image uid 998, not `nobody` (ADR-003). |
+| R-14 | Launching engines via the Docker CLI implies the operator controls the Docker daemon (root-equivalent on the host). | E | Medium | Inherent to local container execution; use a dedicated operator account; evaluate rootless Docker/Podman. |
 | R-02 | Sensor ingest will accept attacker-influenced data (spoofed fields, oversized payloads, log injection). | T, D | High | Contracts already bound sizes and formats; add per-sensor auth, rate limits, payload size caps, and back-pressure in Phase 1–2. |
 | R-03 | Incident verdict / response actions could be abused to disrupt the network. | T, E | High | Contract requires an analyst for verdicts; response actions will require explicit analyst approval + audit event + dry-run. |
 | R-04 | ML anomaly scores misread as confirmed attacks. | — (safety) | High | Enforced in schema (signals have no verdict); UI must label ML signals as "anomaly" when built. |

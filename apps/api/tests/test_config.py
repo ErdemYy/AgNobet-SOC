@@ -59,8 +59,19 @@ def test_production_rules() -> None:
         make(env="production", cors_origins="http://app.example.org")
     with pytest.raises(ValidationError, match="password"):
         make(env="production", redis_url="redis://localhost:6379/0")
-    prod = make(env="production", cors_origins="https://app.example.org")
+    # Phase 1: unauthenticated telemetry must be explicitly disabled in production.
+    with pytest.raises(ValidationError, match="TELEMETRY_ACCESS"):
+        make(env="production", cors_origins="https://app.example.org")
+    prod = make(
+        env="production", cors_origins="https://app.example.org", telemetry_access="disabled"
+    )
     assert prod.docs_enabled is False
+
+
+@pytest.mark.parametrize("hosts", ["", "*", "*.example.org"])
+def test_allowed_hosts_explicit(hosts: str) -> None:
+    with pytest.raises(ValidationError):
+        make(allowed_hosts=hosts)
 
 
 def test_redact_url() -> None:

@@ -26,7 +26,9 @@ def prov(origin: Origin = Origin.LIVE_CAPTURE) -> Provenance:
 
 
 def event(**over: Any) -> NetworkEvent:
+    """A schema-1.0 event (Phase 0 semantics). 1.1 rules are tested in test_schema_v1_1.py."""
     data: dict[str, Any] = {
+        "schema_version": "1.0",
         "id": uuid4(),
         "kind": "flow",
         "sensor_id": uuid4(),

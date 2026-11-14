@@ -35,9 +35,13 @@ async def test_system_info(offline_client: AsyncClient) -> None:
     body = r.json()
     assert body["name"] == "AgNobet"
     assert body["api_version"] == "v1"
-    assert body["schema_version"] == "1.0"
+    # Schema 1.1 since Phase 1 (NetworkEvent.source, ssh kind); 1.0 payloads stay valid.
+    assert body["schema_version"] == "1.1"
     ids = {c["id"]: c["status"] for c in body["capabilities"]}
     assert ids["health_checks"] == "implemented"
+    # Phase 1 (verified with real engines): offline PCAP analysis only.
+    for implemented in ("offline_pcap_analysis", "suricata_integration", "zeek_integration"):
+        assert ids[implemented] == "implemented"
     # No detection capability may be advertised before it exists.
     for planned in (
         "traffic_ingestion",
@@ -79,4 +83,18 @@ async def test_docs_hidden_outside_development(offline_client: AsyncClient) -> N
 async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
     assert (await dev_client.get("/docs")).status_code == 200
     spec = (await dev_client.get("/openapi.json")).json()
-    assert set(spec["paths"]) == {"/health/live", "/health/ready", "/api/v1/system/info"}
+    telemetry = "/api/v1/telemetry"
+    assert set(spec["paths"]) == {
+        "/health/live",
+        "/health/ready",
+        "/api/v1/system/info",
+        # Phase 1: read-only telemetry routes (all GET, local-only).
+        f"{telemetry}/events",
+        f"{telemetry}/events/{{event_id}}",
+        f"{telemetry}/runs",
+        f"{telemetry}/runs/{{run_id}}",
+        f"{telemetry}/summary",
+        f"{telemetry}/health",
+    }
+    methods = {m for ops in spec["paths"].values() for m in ops}
+    assert methods == {"get"}

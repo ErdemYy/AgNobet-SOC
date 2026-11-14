@@ -88,7 +88,7 @@ async def test_ready_endpoint_with_real_dependencies(live_settings: Settings) ->
     transport = ASGITransport(app=app)
     async with (
         app.router.lifespan_context(app),
-        AsyncClient(transport=transport, base_url="http://t") as c,
+        AsyncClient(transport=transport, base_url="http://127.0.0.1") as c,
     ):
         r = await c.get("/health/ready")
     assert r.status_code == 200, r.json()

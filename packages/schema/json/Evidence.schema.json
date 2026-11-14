@@ -75,7 +75,7 @@
       "type": "object"
     }
   },
-  "$id": "https://schemas.agnobet.local/v1.0/Evidence.json",
+  "$id": "https://schemas.agnobet.local/v1.1/Evidence.json",
   "additionalProperties": false,
   "description": "An item attached to an incident. ``reference`` points at the artefact; the\noptional ``sha256`` pins its content for integrity checks.",
   "properties": {
@@ -121,8 +121,11 @@
       "type": "string"
     },
     "schema_version": {
-      "const": "1.0",
-      "default": "1.0",
+      "default": "1.1",
+      "enum": [
+        "1.0",
+        "1.1"
+      ],
       "title": "Schema Version",
       "type": "string"
     },

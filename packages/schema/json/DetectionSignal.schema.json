@@ -85,7 +85,7 @@
       "type": "string"
     }
   },
-  "$id": "https://schemas.agnobet.local/v1.0/DetectionSignal.json",
+  "$id": "https://schemas.agnobet.local/v1.1/DetectionSignal.json",
   "additionalProperties": false,
   "description": "A detector's hypothesis about one or more observations.\n\nSignals intentionally have **no verdict field**. They are inputs to\ncorrelation and analyst review, not conclusions.",
   "properties": {
@@ -185,8 +185,11 @@
       "title": "Rule Id"
     },
     "schema_version": {
-      "const": "1.0",
-      "default": "1.0",
+      "default": "1.1",
+      "enum": [
+        "1.0",
+        "1.1"
+      ],
       "title": "Schema Version",
       "type": "string"
     },

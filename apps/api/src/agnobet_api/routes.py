@@ -59,9 +59,13 @@ CAPABILITIES: tuple[Capability, ...] = (
     Capability(id="audit_log_persistence", status="implemented"),
     Capability(id="authentication", status="planned"),
     Capability(id="sensor_registration", status="planned"),
+    # Phase 1: offline analysis of explicitly selected PCAP files only.
+    Capability(id="offline_pcap_analysis", status="implemented"),
+    Capability(id="suricata_integration", status="implemented"),
+    Capability(id="zeek_integration", status="implemented"),
+    Capability(id="telemetry_read_api", status="implemented"),
+    # Live capture from network interfaces is not implemented.
     Capability(id="traffic_ingestion", status="planned"),
-    Capability(id="suricata_integration", status="planned"),
-    Capability(id="zeek_integration", status="planned"),
     Capability(id="behavioral_detection", status="planned"),
     Capability(id="threat_intel_enrichment", status="planned"),
     Capability(id="ml_anomaly_signals", status="planned"),

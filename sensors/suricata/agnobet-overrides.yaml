@@ -1,0 +1,39 @@
+%YAML 1.1
+---
+# AgNobet Suricata overrides — version agnobet-suricata-config-v1.
+# Loaded with `--include` on top of the image's stock suricata.yaml.
+# Offline PCAP analysis only: no capture interfaces are configured or used.
+
+vars:
+  address-groups:
+    HOME_NET: "[10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fc00::/7]"
+    EXTERNAL_NET: "!$HOME_NET"
+
+# Exactly one output: EVE JSON written to the per-run output directory.
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      community-id: true
+      types:
+        - alert:
+            payload: no
+            payload-printable: no
+            packet: no
+            metadata: yes
+            http-body: no
+            http-body-printable: no
+        - flow
+        - dns
+        - http:
+            extended: yes
+        - tls:
+            extended: yes
+        - ssh
+        - anomaly:
+            enabled: yes
+
+# Never persist packets or files from analysed captures.
+pcap-log:
+  enabled: no

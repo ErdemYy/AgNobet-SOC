@@ -19,7 +19,7 @@
       "type": "string"
     }
   },
-  "$id": "https://schemas.agnobet.local/v1.0/AuditEvent.json",
+  "$id": "https://schemas.agnobet.local/v1.1/AuditEvent.json",
   "additionalProperties": false,
   "description": "An append-only record of a security-relevant action.\n\n``details`` must never contain secrets, tokens or raw credentials.",
   "properties": {
@@ -95,8 +95,11 @@
       "title": "Request Id"
     },
     "schema_version": {
-      "const": "1.0",
-      "default": "1.0",
+      "default": "1.1",
+      "enum": [
+        "1.0",
+        "1.1"
+      ],
       "title": "Schema Version",
       "type": "string"
     },

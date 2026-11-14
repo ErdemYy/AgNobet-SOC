@@ -11,7 +11,7 @@
       "type": "string"
     }
   },
-  "$id": "https://schemas.agnobet.local/v1.0/Asset.json",
+  "$id": "https://schemas.agnobet.local/v1.1/Asset.json",
   "additionalProperties": false,
   "description": "A host on the monitored network, as currently known.",
   "properties": {
@@ -72,8 +72,11 @@
       "title": "Mac Address"
     },
     "schema_version": {
-      "const": "1.0",
-      "default": "1.0",
+      "default": "1.1",
+      "enum": [
+        "1.0",
+        "1.1"
+      ],
       "title": "Schema Version",
       "type": "string"
     },

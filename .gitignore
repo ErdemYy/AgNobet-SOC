@@ -34,6 +34,9 @@ __pycache__/
 *.pem
 *.key
 
+# Local analysis runs, generated fixtures and engine output (may contain traffic)
+/data/
+
 # Graphify derived output (regenerated locally; see docs/reports/phase-0-foundation.md)
 graphify-out/
 

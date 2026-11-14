@@ -7,16 +7,21 @@ It is planned to ingest Suricata and Zeek telemetry, run signature,
 behavioural, threat-intelligence and ML-assisted detection, correlate signals
 into incidents mapped to MITRE ATT&CK, and support analyst-approved response.
 
-> **Current state: Phase 0 (foundation).** This build does **not** capture or
-> analyse traffic and does **not** produce detections. See
-> [What works today](#what-works-today) and the
-> [Phase 0 report](docs/reports/phase-0-foundation.md).
+> **Current state: Phase 1 (offline telemetry pipeline, awaiting acceptance).**
+> Explicitly selected PCAP files are analysed by the **real** Suricata 8.0.8 and
+> Zeek 9.0.1 engines; their output is normalised, queued through Redis Streams,
+> stored in PostgreSQL and shown read-only. There is **no live capture** and
+> **no detection/correlation** yet. See [What works today](#what-works-today),
+> the [Phase 0 report](docs/reports/phase-0-foundation.md) and the
+> [Phase 1 report](docs/reports/phase-1-telemetry.md).
 
 ## Architecture
 
 ```
 apps/web          Next.js 16 (App Router, TS strict, Tailwind v4) — branded shell, TR/EN, live health
-apps/api          FastAPI control-plane API — health, system info, audit persistence
+apps/api          FastAPI control-plane API — health, system info, audit persistence, read-only telemetry
+apps/ingest       agnobet-ingest CLI — PCAP validation, lab fixture, Suricata/Zeek adapters, Redis Streams pipeline
+sensors/          Versioned Suricata / Zeek configuration (offline analysis)
 packages/schema   Versioned Pydantic v2 contracts + exported JSON Schema
 packages/config   Shared TypeScript config
 docker-compose.yml PostgreSQL 17 + Redis 8 (loopback only, password-protected)
@@ -26,6 +31,7 @@ docs/             Architecture, ADRs, design, security, roadmap, reports
 Details: [system overview](docs/architecture/system-overview.md) ·
 [event pipeline & data model](docs/architecture/event-pipeline.md) ·
 [ADR-001](docs/adr/ADR-001-architecture.md) · [ADR-002](docs/adr/ADR-002-backend-stack.md) ·
+[ADR-003](docs/adr/ADR-003-telemetry-pipeline.md) ·
 [design reference](docs/design/design-reference.md) · [design tokens](docs/design/design-tokens.md) ·
 [threat model](docs/security/threat-model.md) · [roadmap](docs/roadmap/development-phases.md)
 
@@ -62,6 +68,40 @@ pnpm dev
 
 Stop infrastructure with `docker compose down` (add `-v` to delete local data).
 
+## Offline PCAP analysis (Phase 1)
+
+Engine images (pulled once, exact tags; never `latest`):
+
+```powershell
+docker pull jasonish/suricata:8.0.8
+docker pull zeek/zeek:9.0.1
+```
+
+```powershell
+# 1. Deterministic synthetic lab PCAP (36 packets: DNS v4/v6, HTTP, TLS, SSH, ICMP)
+uv run agnobet-ingest fixture            # -> data/fixtures/agnobet-lab-fixture.pcap
+
+# 2. Analyse one explicitly selected file with both real engines and publish to Redis
+uv run agnobet-ingest analyze data/fixtures/agnobet-lab-fixture.pcap --classification lab_fixture
+#    use --classification authorized_capture only for real captures you are allowed to analyse
+
+# 3. Persist from the stream into PostgreSQL (long-running; --until-idle exits when drained)
+uv run agnobet-ingest consume --until-idle --name local-1
+
+# 4. Inspect stream, consumer group, pending entries and dead-letter stream
+uv run agnobet-ingest pending
+
+# 5. Query the API (loopback only) or open http://127.0.0.1:3000/telemetry
+curl.exe http://127.0.0.1:8000/api/v1/telemetry/health
+curl.exe "http://127.0.0.1:8000/api/v1/telemetry/events?engine=suricata&kind=ids_alert"
+```
+
+Exit codes of `analyze`: `0` published, `2` input rejected, `3` engine/analysis
+failure, `4` Redis unavailable. Every run keeps its verified input, genuine
+engine output and a `manifest.json` under `data/runs/<run id>/` (git-ignored).
+Generated lab traffic is always labelled **synthetic** (`lab_simulation`), even
+though real engines analysed it.
+
 ## Tests and quality gates
 
 ```powershell
@@ -70,6 +110,9 @@ uv run ruff format --check .
 uv run ruff check .
 uv run mypy
 uv run pytest                        # set AGNOBET_SKIP_INTEGRATION=1 to skip DB/Redis tests
+uv run pytest -m "not engines"       # skip the tests that run real Suricata/Zeek containers
+uv run pytest -m engines             # only the real-engine end-to-end tests
+uv run pytest apps/ingest/tests      # ingestion package only
 
 # Web
 pnpm typecheck
@@ -97,6 +140,10 @@ All API settings use the `AGNOBET_` prefix and are validated at startup
 | `AGNOBET_DATABASE_URL` | `postgresql+asyncpg://…` (required) |
 | `AGNOBET_REDIS_URL` | `redis://` or `rediss://` (required) |
 | `AGNOBET_CORS_ORIGINS` | Comma-separated explicit origins; `*` is rejected |
+| `AGNOBET_ALLOWED_HOSTS` | Accepted `Host` headers (default `127.0.0.1,localhost`); wildcards rejected |
+| `AGNOBET_TELEMETRY_ACCESS` | `local_only` (default: loopback clients only) \| `disabled` (503). Production requires `disabled` until auth exists |
+| `AGNOBET_MAX_PCAP_BYTES`, `AGNOBET_ANALYSIS_TIMEOUT_SECONDS`, `AGNOBET_ENGINE_MEMORY`, `AGNOBET_ENGINE_CPUS` | Ingestion limits (`apps/ingest/src/agnobet_ingest/config.py`) |
+| `AGNOBET_DATA_DIR` | Run artefacts directory (default `./data`) |
 | `POSTGRES_*`, `REDIS_PASSWORD`, `*_PORT` | Used by `docker-compose.yml` |
 | `NEXT_PUBLIC_AGNOBET_API_URL` | API base URL used by the browser (public, never a secret) |
 
@@ -116,17 +163,29 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
 * Web: Turkish-default branded home page, navigation shell (mobile menu),
   EN translation, dark design tokens, and a backend connectivity indicator
   driven by the real readiness response (checking / connected / degraded / disconnected).
+* **Phase 1:** offline PCAP/PCAPNG validation; deterministic synthetic lab fixture;
+  real Suricata 8.0.8 and Zeek 9.0.1 runs in isolated containers (`--network none`,
+  read-only, no capabilities, non-root); normalisation into `NetworkEvent` schema
+  1.1 with an exact source pointer (log file, line, SHA-256); Redis Streams with
+  ack-after-commit, pending recovery, retry limit, dead-letter queue and
+  back-pressure; idempotent PostgreSQL storage; six read-only telemetry endpoints
+  (loopback only); TR/EN telemetry page labelling lab data as
+  "Laboratuvar / PCAP Kaydı".
 
 ## Planned (not implemented)
 
-Authentication & RBAC, sensor registration, Suricata/Zeek ingestion, Redis
-Streams pipeline, behavioural detection, threat-intel enrichment, ML anomaly
+Authentication & RBAC, sensor registration, live capture and log shipping,
+behavioural detection, threat-intel enrichment, ML anomaly
 signals, incident correlation, MITRE mapping UI, response actions, SOC
 dashboard, 3D Orbital Threat Map, cinematic landing page, ClickHouse.
 
 ## Security limitations
 
 * **No authentication.** The API must stay on loopback until auth lands (threat model R-01).
+  Phase 1 telemetry endpoints are readable by any local process; production
+  configuration refuses to start with them enabled.
+* Analysed captures and engine logs are stored unencrypted under `data/runs/`.
+* Engines are launched through the Docker daemon (root-equivalent on the host, R-14).
 * No TLS, no CSP, no rate limiting yet. Local development only.
 * The API connects to PostgreSQL as the schema owner; least-privilege runtime role pending (R-10).
 * Full list: [docs/security/threat-model.md](docs/security/threat-model.md).

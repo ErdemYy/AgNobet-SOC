@@ -1,0 +1,9 @@
+# AgNobet local fixture ruleset — id: agnobet-local-fixture-v1
+#
+# A single, harmless rule that matches the synthetic canary URI emitted by the
+# deterministic lab fixture (agnobet_ingest.fixture). It exists ONLY to prove
+# that Suricata really inspected the PCAP and that alert records flow through
+# the pipeline. Matching it says nothing about real-world attack detection.
+#
+# Local sid range 9000000-9099999 is reserved for AgNobet test rules.
+alert http any any -> any any (msg:"AGNOBET FIXTURE canary URI (harmless local test rule)"; flow:established,to_server; http.uri; content:"/agnobet-fixture-canary"; startswith; classtype:misc-activity; sid:9000001; rev:1; metadata:agnobet_ruleset agnobet-local-fixture-v1;)

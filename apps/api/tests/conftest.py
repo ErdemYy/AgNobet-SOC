@@ -11,6 +11,9 @@ from agnobet_api.config import Settings
 from agnobet_api.main import create_app
 
 # Port 1 on loopback is never listening: a real, fast connection failure.
+TEST_BASE_URL = "http://127.0.0.1"
+"""Loopback name on the default Host allow-list; tests never widen the list."""
+
 UNREACHABLE = Settings(
     _env_file=None,
     env="test",
@@ -25,8 +28,14 @@ async def _client(settings: Settings) -> AsyncIterator[AsyncClient]:
     app = create_app(settings)
     async with app.router.lifespan_context(app):
         transport = ASGITransport(app=app)
-        async with AsyncClient(transport=transport, base_url="http://testserver") as client:
+        async with AsyncClient(transport=transport, base_url=TEST_BASE_URL) as client:
             yield client
+
+
+@pytest.fixture
+def unreachable_settings() -> Settings:
+    """Test settings whose dependencies are unreachable (fast, real failures)."""
+    return UNREACHABLE
 
 
 @pytest.fixture

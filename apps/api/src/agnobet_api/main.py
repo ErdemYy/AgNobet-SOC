@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from redis.asyncio import Redis
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from agnobet_api import __version__
 from agnobet_api.config import Settings, get_settings
@@ -20,6 +21,16 @@ from agnobet_api.db import create_engine
 from agnobet_api.log import configure_logging, get_logger
 from agnobet_api.readiness import expected_schema_revision
 from agnobet_api.routes import api_router, health_router
+from agnobet_api.telemetry import router as telemetry_router
+
+# HTTPException details that are fixed, non-sensitive codes safe to return.
+SAFE_ERROR_CODES = {
+    "not_found",
+    "telemetry_disabled",
+    "local_access_only",
+    "invalid_cursor",
+    "invalid_time_range",
+}
 
 log = get_logger("app")
 
@@ -99,6 +110,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         code = {404: "not_found", 405: "method_not_allowed"}.get(exc.status_code, "http_error")
+        if isinstance(exc.detail, str) and exc.detail in SAFE_ERROR_CODES:
+            code = exc.detail
         return JSONResponse({"error": code}, status_code=exc.status_code)
 
     @app.exception_handler(RequestValidationError)
@@ -107,6 +120,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         fields = [".".join(str(p) for p in e.get("loc", ())) for e in exc.errors()]
         return JSONResponse({"error": "validation_error", "fields": fields}, status_code=422)
 
+    # Outermost: reject unexpected Host headers (DNS-rebinding protection).
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
+
     app.include_router(health_router)
     app.include_router(api_router)
+    app.include_router(telemetry_router)
     return app
