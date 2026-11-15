@@ -24,6 +24,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, IPvAnyAddress, StringConstraints, model_validator
 
 from agnobet_schema.common import (
+    INCIDENT_SCHEMA_VERSION,
     Attributes,
     Confidence,
     ContractModel,
@@ -158,8 +159,8 @@ class NetworkEvent(ContractModel):
 
     @model_validator(mode="after")
     def _check(self) -> Self:
-        if self.schema_version == "1.2":
-            raise ValueError("schema 1.2 only revises detection signals; events are 1.1")
+        if self.schema_version in {"1.2", "1.3"}:
+            raise ValueError("schema 1.2/1.3 revise signals and incidents; events are 1.1")
         if self.schema_version == "1.0":
             if self.source is not None or self.kind is NetworkEventKind.SSH:
                 raise ValueError("source and the ssh kind require schema_version 1.1")
@@ -328,6 +329,8 @@ class DetectionSignal(ContractModel):
 
     @model_validator(mode="after")
     def _check(self) -> Self:
+        if self.schema_version == "1.3":
+            raise ValueError("schema 1.3 is defined for incident cases only")
         if self.context is not None:
             if self.schema_version != "1.2":
                 raise ValueError("context requires schema_version 1.2")
@@ -366,7 +369,10 @@ class IncidentVerdict(StrEnum):
 
 
 class Incident(ContractModel):
-    """A correlated case. Verdicts other than ``unconfirmed`` require an analyst."""
+    """Phase 0 placeholder for a correlated case (schema 1.0-1.2), kept for
+    compatibility. Superseded by :class:`IncidentCase` (1.3), which is what the
+    Phase 2C correlator persists. Verdicts other than ``unconfirmed`` require
+    an analyst."""
 
     id: UUID
     title: ShortText
@@ -394,6 +400,94 @@ class Incident(ContractModel):
             raise ValueError("a verdict other than unconfirmed requires verdict_by (analyst)")
         if not confirmed and self.verdict_by is not None:
             raise ValueError("verdict_by must be empty while the verdict is unconfirmed")
+        return self
+
+
+class IncidentLifecycle(StrEnum):
+    """Case lifecycle (schema 1.3). There is deliberately no ``contained`` state:
+    AgNobet performs no containment, so no state may imply that a host was
+    isolated or traffic blocked."""
+
+    NEW = "new"
+    TRIAGED = "triaged"
+    INVESTIGATING = "investigating"
+    RESOLVED = "resolved"
+    CLOSED = "closed"
+
+
+class IncidentDisposition(StrEnum):
+    """An analyst's conclusion. Never set by a detector or the correlator."""
+
+    TRUE_POSITIVE = "true_positive"
+    FALSE_POSITIVE = "false_positive"
+    BENIGN_AUTHORIZED = "benign_authorized"
+    INCONCLUSIVE = "inconclusive"
+
+
+class CorrelationBasis(_Part):
+    """Why the case exists: the rule, its version and the observable relation
+    between at least two signals."""
+
+    rule: Identifier
+    rule_version: ShortText
+    config_version: ShortText
+    relation: Identifier = Field(description="Entity relation that satisfied the rule.")
+    explanation: BilingualText
+    signal_ids: Annotated[list[UUID], Field(min_length=2, max_length=1000)]
+
+    @model_validator(mode="after")
+    def _distinct(self) -> Self:
+        if len(set(self.signal_ids)) != len(self.signal_ids):
+            raise ValueError("basis signals must be distinct")
+        return self
+
+
+class IncidentCase(ContractModel):
+    """A correlated investigation case (schema 1.3).
+
+    An incident is a hypothesis worth investigating, **not** proof of
+    compromise. It must carry a documented :class:`CorrelationBasis`; its
+    disposition can only be set by an analyst and is required before the case
+    is resolved or closed. ``risk_score`` is a deterministic heuristic, not a
+    calibrated probability.
+    """
+
+    schema_version: Literal["1.3"] = INCIDENT_SCHEMA_VERSION
+    id: UUID
+    title: BilingualText
+    summary: BilingualText
+    basis: CorrelationBasis
+    status: IncidentLifecycle = IncidentLifecycle.NEW
+    severity: Severity
+    risk_score: Annotated[float, Field(ge=0.0, le=100.0)]
+    evidence_strength: Confidence
+    signal_ids: Annotated[list[UUID], Field(min_length=2, max_length=10_000)]
+    mitre_techniques: Annotated[list[MitreTechniqueId], Field(max_length=50)] = Field(
+        default_factory=list
+    )
+    first_observed_at: UtcDatetime
+    last_observed_at: UtcDatetime
+    created_at: UtcDatetime
+    updated_at: UtcDatetime
+    disposition: IncidentDisposition | None = None
+    disposition_by: UUID | None = Field(default=None, description="Analyst user id.")
+    provenance: Provenance
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if self.first_observed_at > self.last_observed_at:
+            raise ValueError("first_observed_at cannot follow last_observed_at")
+        if self.updated_at < self.created_at:
+            raise ValueError("updated_at cannot precede created_at")
+        if not set(self.basis.signal_ids) <= set(self.signal_ids):
+            raise ValueError("every basis signal must belong to the incident")
+        if (self.disposition is None) != (self.disposition_by is None):
+            raise ValueError("a disposition requires the analyst who set it")
+        done = {IncidentLifecycle.RESOLVED, IncidentLifecycle.CLOSED}
+        if self.status in done and self.disposition is None:
+            raise ValueError("resolved or closed incidents need an analyst disposition")
+        if self.provenance.origin not in {Origin.DERIVED, Origin.LAB_SIMULATION}:
+            raise ValueError("incidents are derived (or lab-simulated)")
         return self
 
 

@@ -1,6 +1,7 @@
 """AgNobet shared data contracts."""
 
 from agnobet_schema.common import (
+    INCIDENT_SCHEMA_VERSION,
     SCHEMA_VERSION,
     SIGNAL_SCHEMA_VERSION,
     Origin,
@@ -13,6 +14,7 @@ from agnobet_schema.models import (
     DetectionSignal,
     Evidence,
     Incident,
+    IncidentCase,
     NetworkEvent,
     Sensor,
     ThreatIndicator,
@@ -23,6 +25,7 @@ CONTRACTS = (
     NetworkEvent,
     DetectionSignal,
     Incident,
+    IncidentCase,
     Evidence,
     ThreatIndicator,
     Asset,
@@ -31,6 +34,7 @@ CONTRACTS = (
 
 __all__ = [
     "CONTRACTS",
+    "INCIDENT_SCHEMA_VERSION",
     "SCHEMA_VERSION",
     "SIGNAL_SCHEMA_VERSION",
     "Asset",
@@ -38,6 +42,7 @@ __all__ = [
     "DetectionSignal",
     "Evidence",
     "Incident",
+    "IncidentCase",
     "NetworkEvent",
     "Origin",
     "Provenance",

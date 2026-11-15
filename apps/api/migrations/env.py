@@ -11,6 +11,7 @@ from sqlalchemy.engine import Connection
 from agnobet_api import (  # noqa: F401 - registers tables
     auth_models,
     detection_models,
+    incident_models,
     telemetry_models,
 )
 from agnobet_api.config import get_settings

@@ -50,6 +50,9 @@ async def test_system_info(offline_client: AsyncClient) -> None:
         "authentication",
     ):
         assert ids[planned] == "planned"
+    # Phase 2C: correlation into incidents works end to end (real-engine test).
+    assert ids["incident_correlation"] == "implemented"
+    assert ids["response_actions"] == "planned"  # nothing is ever contained or blocked
     assert len(ids) == len(CAPABILITIES)
 
 
@@ -114,8 +117,26 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
         "/api/v1/detections/signals/{signal_id}",
         "/api/v1/detections/summary",
         "/api/v1/detections/detectors",
+        # Phase 2C: incident case management (same gates; writes are analyst actions).
+        "/api/v1/incidents",
+        "/api/v1/incidents/summary",
+        "/api/v1/incidents/assignees",
+        "/api/v1/incidents/{incident_id}",
+        "/api/v1/incidents/{incident_id}/timeline",
+        "/api/v1/incidents/{incident_id}/evidence",
+        "/api/v1/incidents/{incident_id}/assign",
+        "/api/v1/incidents/{incident_id}/transition",
+        "/api/v1/incidents/{incident_id}/notes",
+        "/api/v1/incidents/{incident_id}/disposition",
+        "/api/v1/incidents/{incident_id}/severity",
     }
     # Telemetry stays read-only; writes exist only for auth and administration.
     for path, ops in spec["paths"].items():
         if path.startswith((telemetry, "/api/v1/sensors", "/api/v1/detections")):
             assert set(ops) == {"get"}, path
+    # Incidents: reads are GET; the five analyst actions are POST; nothing deletes.
+    writes = {"assign", "transition", "notes", "disposition", "severity"}
+    for path, ops in spec["paths"].items():
+        if path.startswith("/api/v1/incidents"):
+            expected = {"post"} if path.rsplit("/", 1)[-1] in writes else {"get"}
+            assert set(ops) == expected, path

@@ -58,6 +58,9 @@ describe("loginUrl / isProtectedPath", () => {
     expect(isProtectedPath("/telemetry")).toBe(true);
     expect(isProtectedPath("/detections")).toBe(true);
     expect(isProtectedPath("/detectionsx")).toBe(false);
+    expect(isProtectedPath("/incidents")).toBe(true);
+    expect(isProtectedPath("/incidents/a1111111-1111-4111-8111-111111111111")).toBe(true);
+    expect(isProtectedPath("/incidentsx")).toBe(false);
     expect(isProtectedPath("/sensors")).toBe(true);
     expect(isProtectedPath("/sensors/123")).toBe(true);
     expect(isProtectedPath("/admin/users")).toBe(true);

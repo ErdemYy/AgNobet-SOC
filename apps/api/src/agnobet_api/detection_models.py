@@ -66,6 +66,7 @@ class DetectionSignalRecord(Base):
         Index("ix_detection_signals_detected_at", "detected_at"),
         Index("ix_detection_signals_detector", "detector_id", "window_end"),
         Index("ix_detection_signals_src_ip", "src_ip"),
+        Index("ix_detection_signals_dst_ip", "dst_ip"),  # added in 0005 (correlation)
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True)

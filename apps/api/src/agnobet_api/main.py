@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from redis.asyncio import Redis
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from agnobet_api import __version__
 from agnobet_api.auth import UNSAFE_METHODS
@@ -21,6 +22,7 @@ from agnobet_api.auth_routes import admin_router, auth_router
 from agnobet_api.config import Settings, get_settings
 from agnobet_api.db import create_engine
 from agnobet_api.detections import router as detections_router
+from agnobet_api.incidents import router as incidents_router
 from agnobet_api.log import configure_logging, get_logger
 from agnobet_api.readiness import expected_schema_revision
 from agnobet_api.routes import api_router, health_router
@@ -51,7 +53,20 @@ SAFE_ERROR_CODES = {
     "invalid_cursor",
     "invalid_time_range",
     "detections_unavailable",
+    "incidents_unavailable",
+    "incident_conflict",
+    "invalid_transition",
+    "disposition_required",
+    "reason_required",
+    "not_assignee",
+    "assignee_invalid",
+    "incident_closed",
+    "note_conflict",
+    "payload_too_large",
 }
+
+MAX_API_BODY_BYTES = 64 * 1024
+"""Upper bound for any API request body (the largest legitimate one is far smaller)."""
 
 log = get_logger("app")
 
@@ -168,7 +183,69 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(admin_router)
     app.include_router(sensors_router)
     app.include_router(detections_router)
+    app.include_router(incidents_router)
+    # Outermost of all: refuse oversized bodies while they stream in, before any
+    # parsing (FastAPI decodes JSON bodies before route dependencies run).
+    app.add_middleware(BodyLimit, limit=MAX_API_BODY_BYTES)
     return app
+
+
+class BodyLimit:
+    """Pure ASGI middleware: 413 when a request body exceeds ``limit`` bytes, by
+    declared ``Content-Length`` or by the bytes actually received (chunked).
+
+    Bodies of unsafe methods are read up front (bounded by ``limit``) and
+    replayed to the application, so an oversized body is refused before any
+    parsing and the client gets a clear 413 rather than a parse error."""
+
+    def __init__(self, app: ASGIApp, limit: int) -> None:
+        self.app = app
+        self.limit = limit
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope.get("method") not in UNSAFE_METHODS:
+            await self.app(scope, receive, send)
+            return
+        for name, value in scope.get("headers", []):
+            if name == b"content-length" and (not value.isdigit() or int(value) > self.limit):
+                await self._reject(scope, send)
+                return
+        chunks: list[bytes] = []
+        size = 0
+        while True:
+            message = await receive()
+            if message["type"] != "http.request":  # client went away
+                return
+            body = message.get("body", b"")
+            size += len(body)
+            if size > self.limit:
+                await self._reject(scope, send)
+                return
+            chunks.append(body)
+            if not message.get("more_body", False):
+                break
+        buffered: list[Message] = [
+            {"type": "http.request", "body": b"".join(chunks), "more_body": False}
+        ]
+
+        async def replay() -> Message:
+            if buffered:
+                return buffered.pop()
+            return await receive()
+
+        await self.app(scope, replay, send)
+
+    @staticmethod
+    async def _reject(scope: Scope, send: Send) -> None:
+        response = JSONResponse({"error": "payload_too_large"}, status_code=413)
+        response.headers.update(SECURITY_HEADERS)
+        response.headers["Content-Security-Policy"] = API_CSP
+        response.headers["Cache-Control"] = "no-store"
+        await response(scope, _empty_receive, send)
+
+
+async def _empty_receive() -> Message:
+    return {"type": "http.request", "body": b"", "more_body": False}
 
 
 def _origin_violation(request: Request, settings: Settings) -> str | None:

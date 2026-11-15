@@ -144,6 +144,28 @@ group with `uv run agnobet-detect detach --confirm`, otherwise publishing
 eventually stops (fail-loud, no silent loss). Benchmark:
 `uv run python scripts/bench_detection.py`.
 
+## Incident correlation (Phase 2C)
+
+```powershell
+# Correlate persisted signals into incidents (one worker; PostgreSQL only)
+uv run agnobet-correlate run --until-idle
+uv run agnobet-correlate status                       # pending signals, outcomes, incidents
+uv run agnobet-correlate replay --run <run id> [--dry-run]   # idempotent re-evaluation
+
+# Deterministic correlation lab scenario (3 positive chains + 6 negatives)
+uv run agnobet-correlate scenario --out data/fixtures/agnobet-correlation-scenarios.pcap
+uv run agnobet-ingest analyze data/fixtures/agnobet-correlation-scenarios.pcap --classification lab_fixture
+uv run agnobet-ingest consume --until-idle --name local-1
+uv run agnobet-detect run --until-idle
+uv run agnobet-correlate run --until-idle
+```
+
+Rules, entity lists (e.g. NAT/proxy `shared_addresses`) and score weights live
+in the versioned `apps/correlator/config/correlation.toml`. An incident is an
+investigation case, never proof of compromise, and AğNöbet takes no
+containment action. Design: [ADR-006](docs/adr/ADR-006-incident-correlation.md).
+Benchmark: `uv run python scripts/bench_correlation.py`.
+
 ## Tests and quality gates
 
 ```powershell
@@ -260,17 +282,30 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
   and pointers to the evidence observations. `/detections` page (TR/EN) with
   summary, filters, detail and detector catalog; lab signals are labelled.
 
+* **Phase 2C:** incident correlation (`agnobet-correlate`): six versioned
+  rules over explicit entity relations (scan target, internal host identity,
+  target-becomes-source, DNS answer link, repeated entity); NAT/shared-address
+  refusal; lab/real and per-capture isolation; replay-safe deduplication;
+  explainable 0–100 heuristic risk score with overlap-aware independence;
+  lifecycle `new → triaged → investigating → resolved → closed` with analyst
+  dispositions, assignment, severity override, append-only notes and history,
+  optimistic concurrency; `/incidents` list and case pages (TR/EN) with risk
+  breakdown, timeline (event / processing / analyst time) and evidence chain.
+
 ## Planned (not implemented)
 
 SSO/MFA, sensor enrollment (machine auth), live capture and log shipping,
-threat-intel enrichment, ML anomaly
-signals, incident correlation, MITRE mapping UI, response actions, SOC
-dashboard, 3D Orbital Threat Map, cinematic landing page, ClickHouse.
+threat-intel enrichment, ML anomaly signals, response/containment actions,
+automatic incident merging, SOC metrics dashboard, 3D Orbital Threat Map,
+cinematic landing page, ClickHouse.
 
 ## Security limitations
 
 * Detection signals are heuristic hypotheses, validated on synthetic lab
   traffic only; expect false positives and false negatives (ADR-005 §7).
+* Incidents are correlated hypotheses with a heuristic (uncalibrated) risk
+  score; validated on synthetic lab traffic only (ADR-006 §11). Nothing is
+  blocked or contained.
 
 * Authentication exists (Phase 2A) but is local-account only: no SSO/MFA yet,
   no TLS. Keep everything on loopback; production configuration refuses to

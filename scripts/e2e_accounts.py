@@ -10,7 +10,9 @@ state file (credentials + what was created) must live in a git-ignored
 directory; ``teardown`` deletes exactly what ``setup`` created and the file.
 
 Audit rows written by e2e logins stay (the audit table is append-only); they
-are attributable through the ``e2e-`` user-name prefix.
+are attributable through the ``e2e-`` user-name prefix. Accounts that authored
+incident notes (append-only, the author must stay resolvable) are deactivated
+and their sessions revoked instead of deleted.
 """
 
 from __future__ import annotations
@@ -25,13 +27,14 @@ from pathlib import Path
 from typing import Any
 from uuid import UUID, uuid4
 
-from sqlalchemy import delete
+from sqlalchemy import delete, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from agnobet_api.auth import hash_password
-from agnobet_api.auth_models import SensorRecord, User
+from agnobet_api.auth_models import SensorRecord, User, UserSession
 from agnobet_api.config import get_settings
 from agnobet_api.db import create_engine
+from agnobet_api.incident_models import IncidentNote
 from agnobet_api.sensor_ids import offline_sensor_id
 
 
@@ -85,7 +88,20 @@ async def teardown(data: dict[str, Any]) -> None:
     try:
         async with AsyncSession(engine) as s, s.begin():
             ids = [UUID(a["id"]) for a in data["accounts"].values()]
-            await s.execute(delete(User).where(User.id.in_(ids)))  # sessions cascade
+            authors = set(
+                (
+                    await s.scalars(
+                        select(IncidentNote.author_id).where(IncidentNote.author_id.in_(ids))
+                    )
+                ).all()
+            )
+            keep = [i for i in ids if i in authors]
+            if keep:
+                await s.execute(update(User).where(User.id.in_(keep)).values(is_active=False))
+                await s.execute(delete(UserSession).where(UserSession.user_id.in_(keep)))
+            gone = [i for i in ids if i not in authors]
+            if gone:
+                await s.execute(delete(User).where(User.id.in_(gone)))  # sessions cascade
             sensors = [UUID(x) for x in data["created_sensors"]]
             if sensors:
                 await s.execute(delete(SensorRecord).where(SensorRecord.id.in_(sensors)))

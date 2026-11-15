@@ -34,7 +34,7 @@
   },
   "$id": "https://schemas.agnobet.local/v1.1/Incident.json",
   "additionalProperties": false,
-  "description": "A correlated case. Verdicts other than ``unconfirmed`` require an analyst.",
+  "description": "Phase 0 placeholder for a correlated case (schema 1.0-1.2), kept for\ncompatibility. Superseded by :class:`IncidentCase` (1.3), which is what the\nPhase 2C correlator persists. Verdicts other than ``unconfirmed`` require\nan analyst.",
   "properties": {
     "asset_ids": {
       "items": {
@@ -67,7 +67,8 @@
       "enum": [
         "1.0",
         "1.1",
-        "1.2"
+        "1.2",
+        "1.3"
       ],
       "title": "Schema Version",
       "type": "string"

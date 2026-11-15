@@ -73,6 +73,12 @@ avoid empty placeholders. See [ADR-001](../adr/ADR-001-architecture.md).
                                   ├── PostgreSQL: reads persisted runs (evaluate_run), writes
                                   │   detection_signals / checkpoints / late observations / detectors
                                   └── Redis: XREADGROUP/XACK, detection DLQ, advisory lock in PostgreSQL
+ agnobet-correlate run (Phase 2C) ── PostgreSQL only (no Redis): detection_signals without a
+                                    │   correlation_processed row (anti-join), one transaction per signal →
+                                    │   incidents / incident_signals / incident_entities / incident_history /
+                                    │   correlation_processed; correlation_state heartbeat; advisory lock
+                                    └── reads network_observations (scan destinations, DNS answers) and
+                                        analysis_runs (PCAP hash = observation domain)
  agnobet-ingest analyze ── Docker: Suricata 8.0.8 / Zeek 9.0.1 containers (--network none)
  Shell ── agnobet-admin (bootstrap / recovery) ──▶ PostgreSQL directly (audited; never via HTTP)
 ```
@@ -91,6 +97,14 @@ Runtime links that static analysis (Graphify) cannot see:
   back-pressure ⇄ lag of *all* groups (`max_group_lag`); web `/detections` →
   `/api/v1/detections/*` through the Next.js rewrite. `detection_signals.event_ids`
   → `network_observations.id` is a logical reference (no FK).
+* Phase 2C: `agnobet-correlate` → PostgreSQL only (SQL anti-join on
+  `correlation_processed`, `SELECT … FOR UPDATE` on `incidents`, advisory lock
+  `agnobet-correlator`); it reads `network_observations.attributes`
+  (`dns.answers`) and `dst_ip` for evidence relations and `analysis_runs.pcap_sha256`
+  for the observation domain. API writes and correlator writes meet on the
+  `incidents.version` column (optimistic concurrency). Web `/incidents` and
+  `/incidents/[id]` → `/api/v1/incidents/*` through the Next.js rewrite.
+  `incident_signals.signal_id` → `detection_signals.id` is a real FK (RESTRICT).
 
 ## Module boundaries
 
@@ -102,8 +116,12 @@ Runtime links that static analysis (Graphify) cannot see:
   `agnobet_api.config`.
 * `packages/schema` has no I/O and depends only on Pydantic. Every Python
   service imports contracts from it; non-Python consumers use the JSON Schema.
-* Future `apps/detector` will read from Redis Streams and write signals back;
-  it will not expose HTTP to the browser.
+* `apps/detector` reads Redis Streams and PostgreSQL and writes signals; it
+  exposes no HTTP.
+* `apps/correlator` reads signals/observations and writes incidents; it
+  imports API models but the API never imports it. Lifecycle rules for analyst
+  actions live in the API (`incident_lifecycle.py`); the correlator never
+  changes a status, assignment or disposition.
 
 ## Planned target architecture
 

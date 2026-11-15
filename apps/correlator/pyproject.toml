@@ -1,0 +1,25 @@
+[project]
+name = "agnobet-correlator"
+version = "0.1.0"
+description = "AgNobet incident correlation engine (Phase 2C): versioned rules, explainable risk scoring, idempotent PostgreSQL worker."
+requires-python = ">=3.12"
+dependencies = [
+  "agnobet-schema",
+  "agnobet-api",
+  "agnobet-ingest",
+  "agnobet-detector",
+  "pydantic>=2.12,<3",
+  "pydantic-settings>=2.11,<3",
+  "sqlalchemy[asyncio]>=2.0.44,<2.1",
+  "asyncpg>=0.30",
+]
+
+[project.scripts]
+agnobet-correlate = "agnobet_correlator.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agnobet_correlator"]

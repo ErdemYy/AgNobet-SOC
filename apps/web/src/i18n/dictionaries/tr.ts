@@ -1,10 +1,12 @@
 /** Turkish (default) UI strings. This file defines the dictionary shape. */
 import { appTr } from "./app-tr";
 import { detectTr } from "./detect-tr";
+import { incidentTr } from "./incident-tr";
 
 export const tr = {
   ...appTr,
   ...detectTr,
+  ...incidentTr,
   meta: {
     title: "AğNöbet — Ağ Tespit ve Müdahale Platformu",
     description:
@@ -21,6 +23,7 @@ export const tr = {
     skipToContent: "İçeriğe geç",
     sensors: "Sensörler",
     detections: "Tespitler",
+    incidents: "Olaylar",
     users: "Kullanıcılar",
     audit: "Denetim kaydı",
   },

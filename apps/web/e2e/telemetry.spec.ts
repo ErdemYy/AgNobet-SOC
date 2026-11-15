@@ -59,8 +59,9 @@ test("totals shown match the real API summary", async ({ page }) => {
   await openReady(page);
   const shown = (await page.getByTestId("total-observations-value").innerText()).replace(/\D/g, "");
   expect(Number(shown)).toBe(summary.total_events);
-  await expect(page.getByTestId("count-suricata")).toContainText(String(summary.by_engine.suricata));
-  await expect(page.getByTestId("count-zeek")).toContainText(String(summary.by_engine.zeek));
+  // The page formats counts for its locale (Turkish default: 1.199).
+  await expect(page.getByTestId("count-suricata")).toContainText((summary.by_engine.suricata ?? 0).toLocaleString("tr"));
+  await expect(page.getByTestId("count-zeek")).toContainText((summary.by_engine.zeek ?? 0).toLocaleString("tr"));
 });
 
 test("lists real event rows from the database", async ({ page }) => {

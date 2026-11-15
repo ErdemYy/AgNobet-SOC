@@ -87,6 +87,22 @@ implemented and what is **not**; it does not claim production readiness.
 | Poison/invalid entries dead-lettered; single worker (advisory lock, explicit unlock) | `worker.py` | `test_poison_and_invalid_entries_are_dead_lettered`, `test_only_one_worker_per_group` |
 | Back-pressure waits for the slowest group (no silent trimming of unread entries) | `streams.max_group_lag` | `test_backpressure_waits_for_the_slowest_group` |
 
+## Controls added in Phase 2C
+
+Threats to the new incident actions (STRIDE) and their controls:
+
+| Threat | Control | Where | Verified by |
+|---|---|---|---|
+| S/E: unauthenticated or cross-role mutation | session + CSRF Origin + session-bound token on every POST; status/disposition/severity only by admin or assignee; analysts only claim/release; reopening a closed case admin-only | `incidents.py`, `incident_lifecycle.py` | `test_every_incident_route_requires_a_session`, `test_mutations_require_csrf_token_and_trusted_origin`, `test_assignment_rules`, `test_state_machine_and_dispositions`, `test_severity_override` |
+| I: cross-sensor leakage / id enumeration | visible only if every contributing sensor is analyst-visible; out-of-scope ≡ nonexistent (404) on all routes; excluded from lists, counts, summary, recent changes; assignee directory admin-only | `incident_scope()` | `test_analyst_cannot_see_incidents_from_hidden_sensors`, e2e "unknown or malformed ids" |
+| T: lost update (analyst vs analyst / correlator) | `expected_version` + row lock → 409 `incident_conflict` | `_Mutation.locked` | `test_concurrent_updates_never_overwrite_silently`, e2e conflict test |
+| T/R: history rewriting | `incident_history`, `incident_notes` append-only (DB triggers); every write audited (success/denied/failure, never note text) | migration `0005` | `test_history_is_append_only`, `test_every_mutation_is_audited_without_note_content` |
+| T: stored XSS / content injection | notes/reasons stored verbatim, rendered as React text only, control and bidi-override characters rejected, JSON + `nosniff` + API CSP | `incidents.py`, timeline UI | `test_notes_are_text_idempotent_and_bounded`, Vitest XSS test, e2e workflow (`window.__xss` unset) |
+| D: oversized bodies | 64 KiB pre-parse limit (also chunked) + field bounds | `main.BodyLimit` | `test_chunked_oversized_body_is_refused` |
+| Replayed requests | stale `expected_version` → 409; notes idempotent per `client_request_id` | | idem |
+| Unfounded incidents / misleading claims | `IncidentCase` needs a ≥ 2-signal basis; explicit relations; shared/NAT addresses refused; no `contained` state; wording forbids compromise/containment claims | `rules.py`, `entities.py`, `text.py`, schema 1.3 | `test_core.py`, `test_scenario_correlates_through_real_engines` |
+| Score inflation by replay | fingerprint dedup (weight 0), overlap-aware independence | `scoring.py` | `test_duplicates_add_nothing`, `test_same_pcap_analyzed_again_yields_duplicates_only` |
+
 ## Risks and unresolved controls
 
 | ID | Risk | STRIDE | Priority | Status / plan |
@@ -99,11 +115,14 @@ implemented and what is **not**; it does not claim production readiness.
 | R-19 | Behavioral signals are heuristic: false positives (periodic software, scanners, backups) and false negatives (slow/low scans, encrypted tunnels, NAT) are expected. | — | Medium | Signals are hypotheses, labelled heuristic; no automatic action. Precision/recall on labelled data is planned (Phase 3). Allow-lists per detector. |
 | R-20 | A stopped detection worker eventually blocks publishing (back-pressure on the slowest group). | D | Low | Fail-loud by design (no silent loss); `agnobet-detect detach --confirm` when detection is intentionally off; `status` shows lag. |
 | R-21 | High-cardinality input can hit state caps, so some entities or records are not evaluated. | D, I | Medium | Caps are counted (`overflow`), shown on the detector status; tune caps or partition before large captures. |
+| R-22 | Rules can link unrelated activity of one internal address (DHCP reuse in a long capture, shared hosts not listed in `shared_addresses`) or miss activity split across captures. | — | Medium | Explicit relations, NAT/proxy list, per-capture domains; incidents are analyst hypotheses (ADR-006 §11); labelled real data needed. |
+| R-23 | Risk score read as a probability of attack. | — (safety) | Medium | Labelled heuristic in API (`score_basis`), UI and docs; full breakdown shown. |
+| R-24 | One correlation worker (~28 ms/signal on dev hardware) can lag behind large bursts. | D | Low now | Lag visible in `agnobet-correlate status`; batch queries / partitioned workers before production volumes. |
+| R-03 | Incident dispositions / future response actions could be abused. | T, E | Medium | Phase 2C: dispositions only via authenticated, authorized, audited analyst actions; no response actions exist. Phase 5 response actions require approval + audit + dry-run. |
 | R-12 | Analysed PCAPs and engine logs on disk (`data/runs/`) may contain sensitive traffic of authorised captures. | I | Medium | Git-ignored, local only. Add retention/deletion policy and access controls before analysing real captures at scale. |
 | R-13 | A malicious PCAP could exploit an engine parser. | E, D | Medium | Engines are isolated (no network, no caps, read-only, non-root, limits, timeout). Keep images patched; Suricata runs as image uid 998, not `nobody` (ADR-003). |
 | R-14 | Launching engines via the Docker CLI implies the operator controls the Docker daemon (root-equivalent on the host). | E | Medium | Inherent to local container execution; use a dedicated operator account; evaluate rootless Docker/Podman. |
 | R-02 | Sensor ingest will accept attacker-influenced data (spoofed fields, oversized payloads, log injection). | T, D | High | Contracts already bound sizes and formats; add per-sensor auth, rate limits, payload size caps, and back-pressure in Phase 1–2. |
-| R-03 | Incident verdict / response actions could be abused to disrupt the network. | T, E | High | Contract requires an analyst for verdicts; response actions will require explicit analyst approval + audit event + dry-run. |
 | R-04 | ML anomaly scores misread as confirmed attacks. | — (safety) | High | Enforced in schema (signals have no verdict); UI must label ML signals as "anomaly" when built. |
 | R-05 | Dependency supply chain (npm, PyPI, container images). | T | Medium | Lockfiles committed (`pnpm-lock.yaml`, `uv.lock`), exact image tags. Add `pnpm audit`, `pip-audit`, Dependabot/Renovate and image digest pinning in CI. |
 | R-06 | No TLS anywhere (local only). | I | Medium | Required for any non-loopback deployment; terminate at reverse proxy, `rediss://`, Postgres `sslmode=verify-full`. |

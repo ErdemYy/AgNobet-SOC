@@ -1,0 +1,124 @@
+# AğNöbet incident correlation configuration (ADR-006).
+#
+# Versioned: bump `config_version` whenever a rule, threshold or score weight
+# changes. The version is stored on every incident, every processed signal
+# and every score breakdown. Each rule also carries its own `version`, part of
+# the deterministic incident key.
+#
+# Data only: rule parameters, entity-resolution lists and score weights. The
+# relation types themselves are implemented in code (agnobet_correlator.rules)
+# and cannot be invented here; unknown keys and unknown relations are
+# rejected.
+
+config_version = "2026.11.1"
+
+[entity]
+# Hosts in these ranges count as identifiable internal hosts. Host identity
+# outside them (public / unknown) is "weak" and never sufficient on its own.
+internal_networks = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"]
+# NAT gateways, proxies, VPN concentrators, shared jump hosts (CIDR). Many
+# hosts share these addresses, so they are never accepted as a correlation
+# anchor: activity "from" them cannot be attributed to one machine.
+shared_addresses = []
+
+[processing]
+stale_after_seconds = 604800     # 7 days (event time) behind the newest signal of the same scope
+max_candidates = 500             # partner signals considered per signal
+max_signals_per_incident = 1000
+
+[scoring]
+# Deterministic, explainable heuristic (0-100). NOT a probability.
+severity_points = { info = 5, low = 15, medium = 25, high = 40, critical = 55 }
+confidence_points = 15           # x weighted mean detector confidence
+independent_signal_points = 5    # per additional *independent* signal
+independent_signal_cap = 15
+detector_diversity_points = 4    # per additional distinct detector
+detector_diversity_cap = 8
+temporal_points = 5              # x closeness of the best-matching sequence
+repetition_points = 2            # per repeated (non-duplicate) window of one entity
+repetition_cap = 6
+external_anchor_factor = 0.85    # anchor host outside internal_networks
+
+[scoring.bands]                  # lower bounds of each band (score >= bound)
+low = 20.0
+medium = 40.0
+high = 60.0
+critical = 80.0
+
+# --------------------------------------------------------------------- rules
+# antecedent/consequent: detector rule ids (detector.rule). `order`:
+#   antecedent_first  the antecedent must start no later than the consequent
+#   any               either order
+# max_gap_seconds: event-time gap between the end of one signal's
+# observations and the start of the other's (overlap = 0).
+# strength: points added for the correlation relation itself (0-15).
+
+[[rules]]
+id = "recon_to_ssh"
+version = "1.0.0"
+antecedent = ["port_scan.vertical", "port_scan.horizontal"]
+consequent = ["ssh_bruteforce.failed_authentication", "ssh_bruteforce.connection_burst"]
+relation = "scan_target_match"
+order = "antecedent_first"
+max_gap_seconds = 3600
+strength = 10
+
+[[rules]]
+id = "recon_to_suspicious_comm"
+version = "1.0.0"
+antecedent = ["port_scan.vertical", "port_scan.horizontal"]
+consequent = ["beaconing.periodic", "outbound_transfer.unusual_upload"]
+relation = "same_internal_host"
+order = "antecedent_first"
+max_gap_seconds = 7200
+strength = 8
+
+[[rules]]
+id = "ssh_to_beacon"
+version = "1.0.0"
+antecedent = ["ssh_bruteforce.failed_authentication", "ssh_bruteforce.connection_burst"]
+consequent = ["beaconing.periodic"]
+relation = "target_becomes_source"
+order = "antecedent_first"
+max_gap_seconds = 7200
+strength = 12
+
+[[rules]]
+id = "dns_tunnel_to_outbound"
+version = "1.0.0"
+antecedent = ["dns_tunneling.encoded_queries"]
+consequent = ["outbound_transfer.unusual_upload", "beaconing.periodic"]
+relation = "same_internal_host"
+order = "any"
+max_gap_seconds = 7200
+strength = 8
+
+[[rules]]
+id = "dga_to_beacon"
+version = "1.0.0"
+antecedent = ["dga.dga_like_burst"]
+consequent = ["beaconing.periodic"]
+relation = "dns_resolution"
+order = "antecedent_first"
+max_gap_seconds = 7200
+strength = 14
+
+[[rules]]
+id = "repeated_activity"
+version = "1.0.0"
+antecedent = [
+  "port_scan.vertical", "port_scan.horizontal",
+  "ssh_bruteforce.failed_authentication", "ssh_bruteforce.connection_burst",
+  "beaconing.periodic", "dns_tunneling.encoded_queries",
+  "dga.dga_like_burst", "outbound_transfer.unusual_upload",
+]
+consequent = [
+  "port_scan.vertical", "port_scan.horizontal",
+  "ssh_bruteforce.failed_authentication", "ssh_bruteforce.connection_burst",
+  "beaconing.periodic", "dns_tunneling.encoded_queries",
+  "dga.dga_like_burst", "outbound_transfer.unusual_upload",
+]
+relation = "same_entity"
+order = "any"
+max_gap_seconds = 21600
+strength = 6

@@ -31,10 +31,13 @@ from pydantic import (
 
 SCHEMA_VERSION: Literal["1.1"] = "1.1"
 SIGNAL_SCHEMA_VERSION: Literal["1.2"] = "1.2"
-SchemaVersion = Literal["1.0", "1.1", "1.2"]
+INCIDENT_SCHEMA_VERSION: Literal["1.3"] = "1.3"
+SchemaVersion = Literal["1.0", "1.1", "1.2", "1.3"]
 """1.0: Phase 0. 1.1: NetworkEvent.source + ssh kind (additive; 1.0 still accepted).
 1.2: DetectionSignal.context (behavioral window, entity, conditions, bilingual
-explanation; Phase 2B). Additive: observations stay 1.1, older signals stay valid."""
+explanation; Phase 2B). Additive: observations stay 1.1, older signals stay valid.
+1.3: IncidentCase (correlated case with a documented basis, lifecycle and
+analyst disposition; Phase 2C). Only IncidentCase uses 1.3."""
 
 
 def _require_utc(value: datetime) -> datetime:

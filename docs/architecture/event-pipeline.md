@@ -79,7 +79,34 @@
 * Signal id = `uuid5(detector | config_version | rule | partition | entity |
   window_start)`. Replay and redelivery cannot duplicate.
 
-## Planned flow (Phases 2C–4)
+## Implemented correlation flow (Phase 2C, ADR-006)
+
+```
+ PostgreSQL detection_signals (committed by agnobet-detect)
+   | anti-join: no correlation_processed row (ordered by window_end)
+   v
+ agnobet-correlate run (one worker, advisory lock), per signal ONE transaction:
+   scope  = origin + capture (lab|real:pcap:<sha256> / lab|real:live:<sensors>)
+   dedup  = behavior fingerprint (scope, detector, rule, entity, window) -> duplicate (weight 0)
+   stale? = event time > 7 d behind the domain's newest processed signal
+   candidates (same scope, time-bounded, related addresses) + evidence facts
+     (scan destinations, DNS answers from network_observations)
+   rules -> created | attached | closed_related | duplicate | no_correlation | stale | capped
+   incidents / incident_signals / incident_entities / incident_history + correlation_processed
+   v
+ FastAPI /api/v1/incidents/* (loopback, session, CSRF, object scope, optimistic concurrency)
+   v
+ web /incidents, /incidents/[id]  (analyst actions -> incident_history + audit_events)
+```
+
+Traceability: PCAP (sha256) → Suricata/Zeek record (log file, line, sha256) →
+NetworkEvent (`network_observations`) → DetectionSignal (`event_ids`) →
+incident (`incident_signals`) → analyst action (`incident_history`,
+`audit_events`). Event time (sensor clock), processing time (when AgNobet
+derived something) and analyst time are separate fields, labelled in the
+timeline.
+
+## Planned flow (Phases 2D–4)
 
 ```
  Suricata EVE ─┐                       ┌─▶ detector (signature/behavioural/intel/ML)
@@ -93,8 +120,9 @@
 
 Stream names, consumer group, retention, back-pressure and dead-lettering were
 decided in Phase 1 (ADR-003). Phase 2B added the detection consumer group
-(ADR-005). Phase 2C adds the HTTP shipper path, sensor auth and throughput
-testing. Correlation into incidents is Phase 4.
+(ADR-005). Phase 2C added correlation directly from PostgreSQL (ADR-006), so
+the `signals.v1` stream above is not needed. Phase 2D adds the HTTP shipper
+path, sensor auth and throughput testing.
 
 ## Contract rules (enforced by `packages/schema`, tested)
 

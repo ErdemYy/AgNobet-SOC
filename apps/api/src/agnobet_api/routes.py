@@ -69,7 +69,7 @@ CAPABILITIES: tuple[Capability, ...] = (
     Capability(id="behavioral_detection", status="planned"),
     Capability(id="threat_intel_enrichment", status="planned"),
     Capability(id="ml_anomaly_signals", status="planned"),
-    Capability(id="incident_correlation", status="planned"),
+    Capability(id="incident_correlation", status="implemented"),  # Phase 2C (ADR-006)
     Capability(id="response_actions", status="planned"),
 )
 

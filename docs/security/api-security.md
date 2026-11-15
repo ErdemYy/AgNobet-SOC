@@ -34,6 +34,11 @@ and what production still requires. Design rationale: [ADR-004](../adr/ADR-004-a
 | `GET /api/v1/telemetry/{events,events/{id},runs,runs/{id},summary,health}` | 401 | ✓ scoped | ✓ |
 | `GET /api/v1/sensors`, `GET /api/v1/sensors/{id}` | 401 | ✓ visible only | ✓ |
 | `GET /api/v1/detections/{signals,signals/{id},summary,detectors}` (loopback, telemetry access mode) | 401 | ✓ signals whose sensors are all visible; no detector config | ✓ incl. config |
+| `GET /api/v1/incidents`, `…/summary`, `…/{id}`, `…/{id}/timeline`, `…/{id}/evidence` (loopback, telemetry access mode) | 401 | ✓ incidents whose sensors are all visible (others 404, excluded from counts) | ✓ |
+| `GET /api/v1/incidents/assignees` | 401 | ✓ only self | ✓ all active users |
+| `POST /api/v1/incidents/{id}/notes` | 401 | ✓ visible incidents | ✓ |
+| `POST /api/v1/incidents/{id}/assign` | 401 | ✓ claim unassigned / release own | ✓ any active user |
+| `POST /api/v1/incidents/{id}/{transition,disposition,severity}` | 401 | ✓ assignee only; reopening a closed case → 403 | ✓ |
 | `POST /api/v1/admin/sensors`, `PATCH /api/v1/admin/sensors/{id}` | 401 | 403 | ✓ |
 | `GET/POST /api/v1/admin/users`, `PATCH /api/v1/admin/users/{id}` | 401 | 403 | ✓ |
 | `POST /api/v1/admin/users/{id}/password`, `…/sessions/revoke`, `GET …/sessions` | 401 | 403 | ✓ |
@@ -60,7 +65,12 @@ enumerates all routes from the OpenAPI model and fails on any gap.
 | 409 | `last_admin`, `username_taken`, `sensor_conflict` | conflicts |
 | 422 | `password_too_short`, `password_too_long`, `password_contains_username`, `password_too_common`, `validation_error`, `no_changes` | invalid input |
 | 429 | `too_many_attempts` | login throttled (`Retry-After` header) |
-| 503 | `detections_unavailable` | detection tables unreachable |
+| 403 | `not_assignee` | incident action reserved for the assignee or an admin |
+| 409 | `incident_conflict` | stale `expected_version` (someone, or the correlator, changed the incident) |
+| 409 | `invalid_transition`, `disposition_required`, `incident_closed`, `no_changes`, `note_conflict` | lifecycle conflicts |
+| 413 | `payload_too_large` | request body over 64 KiB (checked before parsing) |
+| 422 | `reason_required`, `assignee_invalid` | missing reason / unknown or inactive assignee |
+| 503 | `detections_unavailable` / `incidents_unavailable` | detection / incident tables unreachable |
 | 503 | `auth_unavailable` / `telemetry_disabled` | Redis or DB unavailable for auth (fail closed) / telemetry disabled |
 
 ## Local procedures

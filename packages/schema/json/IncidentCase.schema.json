@@ -1,0 +1,307 @@
+{
+  "$defs": {
+    "BilingualText": {
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "En",
+          "type": "string"
+        },
+        "tr": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Tr",
+          "type": "string"
+        }
+      },
+      "required": [
+        "en",
+        "tr"
+      ],
+      "title": "BilingualText",
+      "type": "object"
+    },
+    "CorrelationBasis": {
+      "additionalProperties": false,
+      "description": "Why the case exists: the rule, its version and the observable relation\nbetween at least two signals.",
+      "properties": {
+        "config_version": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Config Version",
+          "type": "string"
+        },
+        "explanation": {
+          "$ref": "#/$defs/BilingualText"
+        },
+        "relation": {
+          "description": "Entity relation that satisfied the rule.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Relation",
+          "type": "string"
+        },
+        "rule": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Rule",
+          "type": "string"
+        },
+        "rule_version": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "signal_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 1000,
+          "minItems": 2,
+          "title": "Signal Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule",
+        "rule_version",
+        "config_version",
+        "relation",
+        "explanation",
+        "signal_ids"
+      ],
+      "title": "CorrelationBasis",
+      "type": "object"
+    },
+    "IncidentDisposition": {
+      "description": "An analyst's conclusion. Never set by a detector or the correlator.",
+      "enum": [
+        "true_positive",
+        "false_positive",
+        "benign_authorized",
+        "inconclusive"
+      ],
+      "title": "IncidentDisposition",
+      "type": "string"
+    },
+    "IncidentLifecycle": {
+      "description": "Case lifecycle (schema 1.3). There is deliberately no ``contained`` state:\nAgNobet performs no containment, so no state may imply that a host was\nisolated or traffic blocked.",
+      "enum": [
+        "new",
+        "triaged",
+        "investigating",
+        "resolved",
+        "closed"
+      ],
+      "title": "IncidentLifecycle",
+      "type": "string"
+    },
+    "Origin": {
+      "description": "Where a record ultimately came from.",
+      "enum": [
+        "live_capture",
+        "pcap_replay",
+        "lab_simulation",
+        "external_feed",
+        "analyst",
+        "derived"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Explicit record of who produced a record, from what, and when.",
+      "properties": {
+        "is_synthetic": {
+          "description": "True only for lab-generated data. Cannot be overridden by producers.",
+          "readOnly": true,
+          "title": "Is Synthetic",
+          "type": "boolean"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "produced_at": {
+          "format": "date-time",
+          "title": "Produced At",
+          "type": "string"
+        },
+        "producer": {
+          "description": "Component or person id that produced the record.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Producer",
+          "type": "string"
+        },
+        "producer_version": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producer Version"
+        }
+      },
+      "required": [
+        "origin",
+        "producer",
+        "produced_at",
+        "is_synthetic"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "$id": "https://schemas.agnobet.local/v1.1/IncidentCase.json",
+  "additionalProperties": false,
+  "description": "A correlated investigation case (schema 1.3).\n\nAn incident is a hypothesis worth investigating, **not** proof of\ncompromise. It must carry a documented :class:`CorrelationBasis`; its\ndisposition can only be set by an analyst and is required before the case\nis resolved or closed. ``risk_score`` is a deterministic heuristic, not a\ncalibrated probability.",
+  "properties": {
+    "basis": {
+      "$ref": "#/$defs/CorrelationBasis"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "disposition": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IncidentDisposition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "disposition_by": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Analyst user id.",
+      "title": "Disposition By"
+    },
+    "evidence_strength": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Evidence Strength",
+      "type": "number"
+    },
+    "first_observed_at": {
+      "format": "date-time",
+      "title": "First Observed At",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "last_observed_at": {
+      "format": "date-time",
+      "title": "Last Observed At",
+      "type": "string"
+    },
+    "mitre_techniques": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Mitre Techniques",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "risk_score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Risk Score",
+      "type": "number"
+    },
+    "schema_version": {
+      "const": "1.3",
+      "default": "1.3",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "signal_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "minItems": 2,
+      "title": "Signal Ids",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/IncidentLifecycle",
+      "default": "new"
+    },
+    "summary": {
+      "$ref": "#/$defs/BilingualText"
+    },
+    "title": {
+      "$ref": "#/$defs/BilingualText"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "basis",
+    "severity",
+    "risk_score",
+    "evidence_strength",
+    "signal_ids",
+    "first_observed_at",
+    "last_observed_at",
+    "created_at",
+    "updated_at",
+    "provenance"
+  ],
+  "title": "IncidentCase",
+  "type": "object"
+}

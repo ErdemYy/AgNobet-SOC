@@ -44,8 +44,8 @@ async def _count(db: AsyncEngine, run_id: object) -> int:
         )
 
 
-# Latest Alembic revision (0004 = Phase 2B detection signals, checkpoints, detectors).
-HEAD_REVISION = "0004"
+# Latest Alembic revision (0005 = Phase 2C incidents, history, notes, correlation state).
+HEAD_REVISION = "0005"
 
 
 async def test_schema_is_at_head(db: AsyncEngine) -> None:
@@ -246,6 +246,15 @@ async def test_migration_roundtrip_in_scratch_database(live_settings: Settings) 
             )
             assert trig
             assert trig >= 1
+            for table in ("incident_history", "incident_notes"):  # Phase 2C append-only
+                n = await c.scalar(
+                    text(
+                        "select count(*) from pg_trigger where tgrelid = cast(:t as regclass)"
+                        " and not tgisinternal"
+                    ),
+                    {"t": table},
+                )
+                assert n == 1, table
         await eng.dispose()
     finally:
         async with admin.connect() as c:
