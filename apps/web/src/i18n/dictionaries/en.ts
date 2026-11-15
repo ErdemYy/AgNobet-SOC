@@ -1,6 +1,9 @@
 import type { Dictionary } from "./tr";
 
+import { appEn } from "./app-en";
+
 export const en: Dictionary = {
+  ...appEn,
   meta: {
     title: "AğNöbet — Network Detection & Response",
     description:
@@ -15,6 +18,9 @@ export const en: Dictionary = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     skipToContent: "Skip to content",
+    sensors: "Sensors",
+    users: "Users",
+    audit: "Audit log",
   },
   language: {
     label: "Language",
@@ -128,6 +134,9 @@ export const en: Dictionary = {
       emptyBody:
         "There is no telemetry stored in the database. To analyse a lab PCAP recording and push it through the pipeline, run these commands in order:",
       emptySteps: ["agnobet-ingest fixture", "agnobet-ingest analyze", "agnobet-ingest consume"],
+      emptyAnalystTitle: "No observations from sensors visible to you",
+      emptyAnalystBody:
+        "The analyst role only sees observations from sensors registered as analyst-visible. This does not mean there are no observations from other sensors; an administrator can make sensors visible to you.",
       errorTitle: "Telemetry could not be retrieved",
       errorCode: "Error code",
       errorHints: {
@@ -136,6 +145,10 @@ export const en: Dictionary = {
         malformed_response: "The API returned a response in an unexpected shape.",
         validation_error: "The API rejected the request as invalid.",
         invalid_cursor: "The pagination cursor is invalid.",
+        not_authenticated: "You are not signed in.",
+        session_expired: "Your session has expired.",
+        forbidden: "You do not have access to this data.",
+        auth_unavailable: "The authentication service is currently unavailable.",
         invalid_time_range: "The time range is invalid: the start must be before the end.",
         unknown: "The API reported an error.",
       },
@@ -233,6 +246,7 @@ export const en: Dictionary = {
       tableLabel: "Telemetry observations",
       loadedCount: "Loaded observations",
       filterEmpty: "No observations match these filters.",
+      filterEmptyAnalyst: "No observations from sensors visible to you match these filters.",
       loadMore: "Load more",
       loadingMore: "Loading…",
       allLoaded: "All observations loaded.",

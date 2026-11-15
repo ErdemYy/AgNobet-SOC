@@ -95,6 +95,22 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
         f"{telemetry}/runs/{{run_id}}",
         f"{telemetry}/summary",
         f"{telemetry}/health",
+        # Phase 2A: authentication, administration and the sensor registry.
+        "/api/v1/auth/login",
+        "/api/v1/auth/logout",
+        "/api/v1/auth/session",
+        "/api/v1/admin/users",
+        "/api/v1/admin/users/{user_id}",
+        "/api/v1/admin/users/{user_id}/password",
+        "/api/v1/admin/users/{user_id}/sessions",
+        "/api/v1/admin/users/{user_id}/sessions/revoke",
+        "/api/v1/admin/audit",
+        "/api/v1/admin/sensors",
+        "/api/v1/admin/sensors/{sensor_id}",
+        "/api/v1/sensors",
+        "/api/v1/sensors/{sensor_id}",
     }
-    methods = {m for ops in spec["paths"].values() for m in ops}
-    assert methods == {"get"}
+    # Telemetry stays read-only; writes exist only for auth and administration.
+    for path, ops in spec["paths"].items():
+        if path.startswith(telemetry) or path.startswith("/api/v1/sensors"):
+            assert set(ops) == {"get"}, path

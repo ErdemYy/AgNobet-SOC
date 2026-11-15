@@ -14,7 +14,8 @@ interface HealthContextValue {
 const HealthContext = createContext<HealthContextValue | null>(null);
 
 /** Polls the API readiness endpoint and shares the result with all consumers. */
-export function HealthProvider({ apiUrl, children }: { apiUrl: string; children: ReactNode }) {
+/** `apiUrl` defaults to "" = same-origin (the BFF rewrite forwards `/health/*` to the API). */
+export function HealthProvider({ apiUrl = "", children }: { apiUrl?: string; children: ReactNode }) {
   const [health, setHealth] = useState<BackendHealth>(INITIAL_HEALTH);
   const controller = useRef<AbortController | null>(null);
 

@@ -13,10 +13,12 @@ dependencies = [
   "asyncpg>=0.30",
   "alembic>=1.17",
   "redis>=6.4",
+  "argon2-cffi>=25.1",
 ]
 
 [project.scripts]
 agnobet-api = "agnobet_api.__main__:main"
+agnobet-admin = "agnobet_api.admin_cli:main"
 
 [build-system]
 requires = ["hatchling>=1.27"]

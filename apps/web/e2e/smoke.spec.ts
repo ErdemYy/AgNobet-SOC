@@ -1,16 +1,29 @@
 import { expect, test } from "@playwright/test";
 
+import { watchCsp } from "./helpers";
+
 const VIEWPORTS = [
   { name: "mobile", width: 375, height: 812 },
   { name: "tablet", width: 768, height: 1024 },
   { name: "desktop", width: 1440, height: 900 },
 ] as const;
 
-test("renders the Turkish home page by default", async ({ page }) => {
+test("renders the Turkish home page by default, without CSP violations", async ({ page }) => {
+  const violations = watchCsp(page);
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Ağını izle.");
   await expect(page).toHaveTitle(/AğNöbet/);
+  await page.waitForLoadState("networkidle");
+  expect(violations, violations.join("\n")).toEqual([]);
+});
+
+test("the anonymous header offers sign-in and no protected modules", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Giriş yap" }).first()).toBeVisible();
+  await expect(page.getByTestId("nav-telemetry")).toHaveCount(0);
+  await expect(page.getByTestId("user-menu")).toHaveCount(0);
 });
 
 test("reports a real connected state from the running API", async ({ page }) => {
@@ -48,7 +61,8 @@ for (const vp of VIEWPORTS) {
     expect(overflow).toBeLessThanOrEqual(0);
 
     const menuButton = page.getByRole("button", { name: "Menüyü aç" });
-    if (vp.width < 768) {
+    // The inline nav needs the lg breakpoint (1024px); below it the drawer is used.
+    if (vp.width < 1024) {
       await expect(menuButton).toBeVisible();
       await menuButton.click();
       await expect(page.getByRole("link", { name: "Yol haritası" }).last()).toBeVisible();

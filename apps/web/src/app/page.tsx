@@ -1,9 +1,11 @@
+import { SessionProvider } from "@/components/auth/session-provider";
 import { HealthProvider } from "@/components/health/health-provider";
 import { StatusPanel } from "@/components/health/status-panel";
 import { SiteHeader } from "@/components/shell/site-header";
 import { OrbitalField } from "@/components/visual/orbital-field";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { publicEnv } from "@/lib/env";
+import { getServerSession } from "@/lib/server-session";
 
 function SectionHeading({ index, label, title, lead }: { index: string; label: string; title: string; lead?: string }) {
   return (
@@ -22,16 +24,19 @@ function SectionHeading({ index, label, title, lead }: { index: string; label: s
 export default async function HomePage() {
   const locale = await getLocale();
   const t = getDictionary(locale);
+  // The home page is public; the header only reflects an existing, API-verified session.
+  const current = await getServerSession();
 
   return (
-    <HealthProvider apiUrl={publicEnv.apiUrl}>
+    <SessionProvider initialSession={current.status === "ok" ? current.session : null}>
+    <HealthProvider>
       <a
         href="#icerik"
         className="sr-only z-[60] rounded-md bg-fg px-3 py-2 text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         {t.nav.skipToContent}
       </a>
-      <SiteHeader locale={locale} labels={{ nav: t.nav, language: t.language, status: t.status }} />
+      <SiteHeader locale={locale} labels={{ nav: t.nav, language: t.language, status: t.status, auth: t.auth }} />
 
       <main id="icerik">
         {/* ---------------------------------------------------------- hero */}
@@ -138,5 +143,6 @@ export default async function HomePage() {
         </div>
       </footer>
     </HealthProvider>
+    </SessionProvider>
   );
 }

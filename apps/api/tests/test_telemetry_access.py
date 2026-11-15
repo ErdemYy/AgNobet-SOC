@@ -96,45 +96,43 @@ async def test_disabled_mode_fails_closed(unreachable_settings: Settings) -> Non
             assert r.json() == {"error": "telemetry_disabled"}
 
 
-async def test_write_methods_not_allowed(local: AsyncClient) -> None:
+async def test_write_methods_need_trusted_origin_then_are_not_allowed(local: AsyncClient) -> None:
     for method in ("POST", "PUT", "PATCH", "DELETE"):
+        # No Origin: the CSRF origin gate answers before any routing.
         r = await local.request(method, f"{T}/events")
+        assert r.status_code == 403
+        assert r.json() == {"error": "csrf_origin"}
+        # Trusted origin: the telemetry API is still read-only.
+        r = await local.request(method, f"{T}/events", headers={"Origin": "http://localhost:3000"})
         assert r.status_code == 405
 
 
-async def test_health_reports_disconnected_when_dependencies_down(local: AsyncClient) -> None:
-    r = await local.get(f"{T}/health")
-    assert r.status_code == 200
-    body = r.json()
-    assert body["state"] == "disconnected"
-    assert body["database"] == "down"
-    assert body["stream"]["reachable"] is False
-    assert body["mode"] == "offline_pcap"
-    assert "127.0.0.1:1" not in r.text
-    assert "asyncpg" not in r.text
-
-
 @pytest.mark.parametrize(
-    ("query", "error"),
+    "path",
     [
-        ("cursor=@@@", "invalid_cursor"),
-        ("cursor=" + "bm90LWEtY3Vyc29y", "invalid_cursor"),
-        ("since=2026-02-01T00:00:00Z&until=2026-01-01T00:00:00Z", "invalid_time_range"),
-        ("engine=snort", "validation_error"),
-        ("kind=attack", "validation_error"),
-        ("limit=1000", "validation_error"),
-        ("ip=not-an-ip", "validation_error"),
-        ("app_protocol=DROP%20TABLE", "validation_error"),
-        ("since=2026-01-01T00:00:00", "validation_error"),  # naive datetime refused
+        "/events",
+        "/events?engine=snort&app_protocol=DROP%20TABLE",
+        "/events/not-a-uuid",
+        "/runs",
+        "/summary",
+        "/health",
     ],
 )
-async def test_query_validation(local: AsyncClient, query: str, error: str) -> None:
-    r = await local.get(f"{T}/events?{query}")
-    assert r.status_code == 422
-    assert r.json()["error"] == error
-    assert "DROP" not in r.text  # submitted values are never echoed
+async def test_unauthenticated_local_request_is_rejected_first(
+    local: AsyncClient, path: str
+) -> None:
+    """Phase 2A (R-01): loopback alone no longer grants access. Authentication is
+    checked before input validation, so nothing about the query is revealed."""
+    r = await local.get(T + path)
+    assert r.status_code == 401
+    assert r.json() == {"error": "not_authenticated"}
+    assert "DROP" not in r.text
 
 
-async def test_invalid_uuid_path(local: AsyncClient) -> None:
-    r = await local.get(f"{T}/events/not-a-uuid")
-    assert r.status_code == 422
+async def test_session_check_fails_closed_when_database_is_down(local: AsyncClient) -> None:
+    local.cookies.set("__Host-agnobet_session", "x" * 43)
+    r = await local.get(f"{T}/summary")
+    assert r.status_code == 503
+    assert r.json() == {"error": "auth_unavailable"}
+    assert "127.0.0.1:1" not in r.text
+    assert "asyncpg" not in r.text

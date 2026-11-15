@@ -1,7 +1,8 @@
 /**
  * Telemetry API client (Phase 1: offline PCAP analysis, NOT a live feed).
  *
- * The browser calls `${apiUrl}/api/v1/telemetry/*` directly. Every payload is
+ * The browser calls `/api/v1/telemetry/*` on its own origin (the Next.js BFF
+ * rewrite forwards it to the API; the session cookie travels implicitly). Every payload is
  * validated defensively: a malformed body yields a typed failure instead of
  * partially trusted data, and nothing here ever fabricates a value.
  */
@@ -409,7 +410,7 @@ async function request<T>(
     response = await fetchImpl(`${baseUrl.replace(/\/+$/, "")}${TELEMETRY_PREFIX}${path}`, {
       method: "GET",
       cache: "no-store",
-      credentials: "omit",
+      credentials: "same-origin",
       headers: { Accept: "application/json" },
       signal: AbortSignal.any(signals),
     });

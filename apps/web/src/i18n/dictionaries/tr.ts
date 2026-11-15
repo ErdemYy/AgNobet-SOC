@@ -1,5 +1,8 @@
 /** Turkish (default) UI strings. This file defines the dictionary shape. */
+import { appTr } from "./app-tr";
+
 export const tr = {
+  ...appTr,
   meta: {
     title: "AğNöbet — Ağ Tespit ve Müdahale Platformu",
     description:
@@ -14,6 +17,9 @@ export const tr = {
     openMenu: "Menüyü aç",
     closeMenu: "Menüyü kapat",
     skipToContent: "İçeriğe geç",
+    sensors: "Sensörler",
+    users: "Kullanıcılar",
+    audit: "Denetim kaydı",
   },
   language: {
     label: "Dil",
@@ -127,6 +133,9 @@ export const tr = {
       emptyBody:
         "Veritabanında kayıtlı telemetri bulunmuyor. Bir laboratuvar PCAP kaydını analiz edip veri hattından geçirmek için sırasıyla şu komutları çalıştırın:",
       emptySteps: ["agnobet-ingest fixture", "agnobet-ingest analyze", "agnobet-ingest consume"],
+      emptyAnalystTitle: "Size görünür sensörlerden gözlem yok",
+      emptyAnalystBody:
+        "Analist rolü yalnızca analistlere görünür olarak kaydedilmiş sensörlerin gözlemlerini görür. Bu, başka sensörlerden gözlem bulunmadığı anlamına gelmez; bir yönetici sensörleri size görünür yapabilir.",
       errorTitle: "Telemetri alınamadı",
       errorCode: "Hata kodu",
       errorHints: {
@@ -136,6 +145,10 @@ export const tr = {
         validation_error: "API isteği geçersiz bulundu.",
         invalid_cursor: "Sayfalama imleci geçersiz.",
         invalid_time_range: "Zaman aralığı geçersiz: başlangıç, bitişten önce olmalı.",
+        not_authenticated: "Oturum açılmamış.",
+        session_expired: "Oturumun süresi doldu.",
+        forbidden: "Bu veriye erişim yetkiniz yok.",
+        auth_unavailable: "Kimlik doğrulama hizmeti şu anda kullanılamıyor.",
         unknown: "API bir hata bildirdi.",
       },
       disconnectedTitle: "API'ye ulaşılamıyor",
@@ -232,6 +245,7 @@ export const tr = {
       tableLabel: "Telemetri gözlemleri",
       loadedCount: "Yüklenen gözlem",
       filterEmpty: "Bu filtrelerle eşleşen gözlem yok.",
+      filterEmptyAnalyst: "Bu filtrelerle, size görünür sensörlerden eşleşen gözlem yok.",
       loadMore: "Daha fazla yükle",
       loadingMore: "Yükleniyor…",
       allLoaded: "Tüm gözlemler yüklendi.",

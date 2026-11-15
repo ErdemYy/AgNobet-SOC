@@ -44,15 +44,27 @@ async def _count(db: AsyncEngine, run_id: object) -> int:
         )
 
 
+# Latest Alembic revision (0003 = Phase 2A users, sessions, sensor registry).
+HEAD_REVISION = "0003"
+
+
 async def test_schema_is_at_head(db: AsyncEngine) -> None:
     async with db.connect() as c:
-        assert (await c.scalar(text("select version_num from alembic_version"))) == "0002"
+        assert (await c.scalar(text("select version_num from alembic_version"))) == HEAD_REVISION
         tables = set(
             (
                 await c.execute(text("select tablename from pg_tables where schemaname = 'public'"))
             ).scalars()
         )
-    assert {"audit_events", "analysis_runs", "network_observations", "ingestion_failures"} <= tables
+    assert {
+        "audit_events",
+        "analysis_runs",
+        "network_observations",
+        "ingestion_failures",
+        "users",
+        "user_sessions",
+        "sensors",
+    } <= tables
 
 
 async def test_idempotent_insert(db: AsyncEngine, runs: RunFactory) -> None:
@@ -223,7 +235,9 @@ async def test_migration_roundtrip_in_scratch_database(live_settings: Settings) 
             assert proc.returncode == 0, proc.stderr[-2000:]
         eng = create_async_engine(scratch_url)
         async with eng.connect() as c:
-            assert (await c.scalar(text("select version_num from alembic_version"))) == "0002"
+            assert (
+                await c.scalar(text("select version_num from alembic_version"))
+            ) == HEAD_REVISION
             trig = await c.scalar(
                 text(
                     "select count(*) from pg_trigger where tgrelid = 'audit_events'::regclass"

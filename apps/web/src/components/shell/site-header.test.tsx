@@ -1,0 +1,128 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { HealthProvider } from "@/components/health/health-provider";
+import { en } from "@/i18n/dictionaries/en";
+import { tr } from "@/i18n/dictionaries/tr";
+import { headerOf, json, renderWithSession, stubFetch } from "@/test-utils";
+
+import { SiteHeader } from "./site-header";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/telemetry",
+  useRouter: () => ({ refresh: vi.fn(), replace: vi.fn(), push: vi.fn() }),
+}));
+vi.mock("@/i18n/actions", () => ({ setLocale: vi.fn() }));
+
+const labels = (dict = tr) => ({ nav: dict.nav, language: dict.language, status: dict.status, auth: dict.auth });
+
+function ui(role: "admin" | "analyst" | null, fetchImpl?: typeof fetch, dict = tr) {
+  return renderWithSession(
+    <HealthProvider>
+      <SiteHeader locale={dict === tr ? "tr" : "en"} labels={labels(dict)} />
+    </HealthProvider>,
+    role,
+    fetchImpl,
+  );
+}
+
+const navIds = () =>
+  ["nav-telemetry", "nav-sensors", "nav-users", "nav-audit"].filter((id) => screen.queryAllByTestId(id).length > 0);
+
+describe("SiteHeader: role-gated navigation", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("anonymous visitors only see the public anchors and a sign-in link", () => {
+    ui(null);
+    expect(navIds()).toEqual([]);
+    expect(screen.getAllByTestId("nav-platform").length).toBeGreaterThan(0);
+    expect(screen.getAllByTestId("login-link")[0]).toHaveTextContent(tr.auth.header.signIn);
+    expect(screen.getAllByTestId("login-link")[0]).toHaveAttribute("href", "/login");
+    expect(screen.queryByTestId("user-menu")).toBeNull();
+    expect(screen.queryByTestId("logout")).toBeNull();
+  });
+
+  it("analysts get telemetry + sensors and NO admin links", () => {
+    ui("analyst");
+    expect(navIds()).toEqual(["nav-telemetry", "nav-sensors"]);
+    expect(screen.queryAllByTestId("nav-users")).toHaveLength(0);
+    expect(screen.queryAllByTestId("nav-audit")).toHaveLength(0);
+    expect(screen.getByTestId("user-name")).toHaveTextContent("Ana Analist");
+    expect(screen.getAllByTestId("role-badge")[0]).toHaveTextContent(tr.auth.roles.analyst);
+    expect(screen.getAllByTestId("role-badge")[0]).toHaveAttribute("data-role", "analyst");
+  });
+
+  it("admins additionally get users and audit", () => {
+    ui("admin");
+    expect(navIds()).toEqual(["nav-telemetry", "nav-sensors", "nav-users", "nav-audit"]);
+    expect(screen.getAllByTestId("nav-users")[0]).toHaveAttribute("href", "/admin/users");
+    expect(screen.getAllByTestId("nav-audit")[0]).toHaveAttribute("href", "/admin/audit");
+    expect(screen.getAllByTestId("role-badge")[0]).toHaveTextContent(tr.auth.roles.admin);
+  });
+
+  it("marks the current page", () => {
+    ui("admin");
+    expect(screen.getAllByTestId("nav-telemetry")[0]).toHaveAttribute("aria-current", "page");
+    expect(screen.getAllByTestId("nav-sensors")[0]).not.toHaveAttribute("aria-current");
+  });
+
+  it("uses English labels in the English dictionary", () => {
+    ui("analyst", undefined, en);
+    expect(screen.getAllByTestId("role-badge")[0]).toHaveTextContent("Analyst");
+    expect(screen.getAllByTestId("nav-sensors")[0]).toHaveTextContent("Sensors");
+  });
+
+  it("the mobile menu button toggles the drawer", () => {
+    ui("analyst");
+    const toggle = screen.getByRole("button", { name: tr.nav.openMenu });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: tr.nav.closeMenu })).toHaveAttribute("aria-expanded", "true");
+  });
+});
+
+describe("SiteHeader: sign out", () => {
+  const original = window.location;
+
+  beforeEach(() => {
+    Object.defineProperty(window, "location", { configurable: true, value: { ...original, assign: vi.fn() } });
+    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
+  });
+  afterEach(() => {
+    Object.defineProperty(window, "location", { configurable: true, value: original });
+    vi.unstubAllGlobals();
+  });
+
+  it("POSTs the logout with the CSRF token, then goes to /login", async () => {
+    const f = stubFetch({ "POST /api/v1/auth/logout": () => json(204, null) });
+    ui("analyst", f as unknown as typeof fetch);
+    fireEvent.click(screen.getAllByRole("button", { name: tr.auth.header.signOut })[0]!);
+    await waitFor(() => expect(window.location.assign).toHaveBeenCalledWith("/login"));
+    const [url, init] = f.mock.calls[0]!;
+    expect(url).toBe("/api/v1/auth/logout");
+    expect(init?.method).toBe("POST");
+    expect(headerOf(init, "X-CSRF-Token")).toBe("csrf-analyst");
+  });
+
+  it("stays put and shows an error when the server could not close the session", async () => {
+    const f = stubFetch({ "POST /api/v1/auth/logout": () => json(503, { error: "auth_unavailable" }) });
+    ui("admin", f as unknown as typeof fetch);
+    fireEvent.click(screen.getAllByRole("button", { name: tr.auth.header.signOut })[0]!);
+    expect(await screen.findByTestId("logout-error")).toHaveTextContent(tr.auth.header.signOutFailed);
+    expect(window.location.assign).not.toHaveBeenCalled();
+  });
+
+  it("renders without a provider as anonymous (never as an admin)", () => {
+    render(
+      <HealthProvider>
+        <SiteHeader locale="tr" labels={labels()} />
+      </HealthProvider>,
+    );
+    expect(screen.queryAllByTestId("nav-users")).toHaveLength(0);
+  });
+});

@@ -8,7 +8,13 @@ from pathlib import Path
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from agnobet_api.config import REPO_ROOT, TELEMETRY_DLQ, TELEMETRY_GROUP, TELEMETRY_STREAM
+from agnobet_api.config import (
+    ENV_FILES,
+    REPO_ROOT,
+    TELEMETRY_DLQ,
+    TELEMETRY_GROUP,
+    TELEMETRY_STREAM,
+)
 
 # Pinned engine images. Change only together with docs/reports and the ADR.
 SURICATA_IMAGE = "jasonish/suricata:8.0.8"
@@ -18,7 +24,7 @@ ZEEK_IMAGE = "zeek/zeek:9.0.1"
 class IngestSettings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="AGNOBET_",
-        env_file=REPO_ROOT / ".env",
+        env_file=ENV_FILES,
         env_file_encoding="utf-8",
         extra="ignore",
         frozen=True,

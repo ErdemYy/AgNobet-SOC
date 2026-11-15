@@ -1,18 +1,17 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { apiFetch, signIn, VIEWPORTS } from "./helpers";
+
 /**
  * Telemetry page against the REAL API and REAL database rows (offline Suricata +
- * Zeek analysis of the synthetic lab PCAP). Only the disconnected-state test
+ * Zeek analysis of the synthetic lab PCAP), signed in as the random e2e ADMIN
+ * (admins see every sensor's observations). Only the disconnected-state test
  * intercepts network calls, mirroring smoke.spec.ts.
  */
 
-const API = process.env.NEXT_PUBLIC_AGNOBET_API_URL ?? "http://127.0.0.1:8000";
-
-const VIEWPORTS = [
-  { name: "mobile", width: 375, height: 812 },
-  { name: "tablet", width: 768, height: 1024 },
-  { name: "desktop", width: 1440, height: 900 },
-] as const;
+test.beforeEach(async ({ page }) => {
+  await signIn(page, "admin");
+});
 
 async function openReady(page: Page) {
   await page.goto("/telemetry");
@@ -48,8 +47,11 @@ test("renders the Turkish telemetry page with real data and provenance", async (
   await expect(page.getByText(/canlı bir ağ akışı değildir/i).first()).toBeVisible();
 });
 
-test("totals shown match the real API summary", async ({ page, request }) => {
-  const summary = await (await request.get(`${API}/api/v1/telemetry/summary`)).json();
+test("totals shown match the real API summary", async ({ page }) => {
+  const summary = (await apiFetch(page, "/api/v1/telemetry/summary")).body as {
+    total_events: number;
+    by_engine: Record<string, number>;
+  };
   await openReady(page);
   const shown = (await page.getByTestId("total-observations-value").innerText()).replace(/\D/g, "");
   expect(Number(shown)).toBe(summary.total_events);
@@ -57,8 +59,8 @@ test("totals shown match the real API summary", async ({ page, request }) => {
   await expect(page.getByTestId("count-zeek")).toContainText(String(summary.by_engine.zeek));
 });
 
-test("lists real event rows from the database", async ({ page, request }) => {
-  const events = await (await request.get(`${API}/api/v1/telemetry/events?limit=200`)).json();
+test("lists real event rows from the database", async ({ page }) => {
+  const events = (await apiFetch(page, "/api/v1/telemetry/events?limit=200")).body as { items: unknown[] };
   await openReady(page);
   const rows = page.getByTestId("event-row");
   expect(await rows.count()).toBe(Math.min(50, events.items.length));
@@ -139,7 +141,7 @@ test("shows a disconnected state when the telemetry API cannot be reached", asyn
   await expect(page.getByTestId("event-row")).toHaveCount(0);
 });
 
-test("header links to the telemetry page from the home page", async ({ page }) => {
+test("header links to the telemetry page from the home page (signed in)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.getByRole("navigation").first().getByRole("link", { name: "Telemetri" }).click();

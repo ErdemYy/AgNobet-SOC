@@ -153,13 +153,13 @@ describe("filters and query builder", () => {
 });
 
 describe("request client", () => {
-  it("returns parsed data and calls the telemetry prefix with safe fetch options", async () => {
+  it("returns parsed data and calls the same-origin telemetry prefix with safe fetch options", async () => {
     const fetchImpl = respond(200, HEALTH);
-    const result = await fetchTelemetryHealth("http://api.test/", { fetchImpl });
+    const result = await fetchTelemetryHealth("", { fetchImpl });
     expect(result).toEqual({ ok: true, data: HEALTH });
     const [url, init] = vi.mocked(fetchImpl).mock.calls[0]!;
-    expect(url).toBe("http://api.test/api/v1/telemetry/health");
-    expect(init).toMatchObject({ method: "GET", cache: "no-store", credentials: "omit" });
+    expect(url).toBe("/api/v1/telemetry/health");
+    expect(init).toMatchObject({ method: "GET", cache: "no-store", credentials: "same-origin" });
   });
 
   it("passes the cursor through to /events", async () => {

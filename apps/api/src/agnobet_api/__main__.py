@@ -1,7 +1,13 @@
 """Development entrypoint: ``uv run agnobet-api``.
 
 Binds to 127.0.0.1 only. Production serving (TLS, workers, reverse proxy) is
-out of scope for Phase 0.
+not configured here.
+
+Forwarded headers: ``X-Forwarded-For`` is honoured **only** from the peers in
+``AGNOBET_FORWARDED_ALLOW_IPS`` (default ``127.0.0.1`` = the local Next.js BFF
+that proxies ``/api/*``). From any other peer the header is ignored, so it can
+never turn a remote client into "loopback". Login throttling and the audit
+trail therefore see the browser's address, not the proxy's.
 """
 
 from __future__ import annotations
@@ -23,6 +29,8 @@ def main() -> None:
         reload=settings.env == "development",
         log_level="info",
         server_header=False,
+        proxy_headers=True,
+        forwarded_allow_ips=os.environ.get("AGNOBET_FORWARDED_ALLOW_IPS", "127.0.0.1"),
     )
 
 

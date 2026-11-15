@@ -14,5 +14,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    // jsdom suites run in parallel workers; on a loaded Windows dev host a
+    // file can take 2–3x its isolated time. Assertions are unchanged.
+    testTimeout: 15_000,
   },
 });

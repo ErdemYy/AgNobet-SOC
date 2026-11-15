@@ -7,7 +7,13 @@ It is planned to ingest Suricata and Zeek telemetry, run signature,
 behavioural, threat-intelligence and ML-assisted detection, correlate signals
 into incidents mapped to MITRE ATT&CK, and support analyst-approved response.
 
-> **Current state: Phase 1 (offline telemetry pipeline, awaiting acceptance).**
+> **Current state: Phase 2A (authentication, authorization, sensor registry; awaiting
+> acceptance)** on top of Phase 1's offline telemetry pipeline. Every telemetry,
+> sensor and admin API requires a signed-in ADMIN or ANALYST (see
+> [API security](docs/security/api-security.md) and the
+> [Phase 2A report](docs/reports/phase-2a-security.md)).
+>
+> **Phase 1 (offline telemetry pipeline, accepted).**
 > Explicitly selected PCAP files are analysed by the **real** Suricata 8.0.8 and
 > Zeek 9.0.1 engines; their output is normalised, queued through Redis Streams,
 > stored in PostgreSQL and shown read-only. There is **no live capture** and
@@ -31,7 +37,8 @@ docs/             Architecture, ADRs, design, security, roadmap, reports
 Details: [system overview](docs/architecture/system-overview.md) ·
 [event pipeline & data model](docs/architecture/event-pipeline.md) ·
 [ADR-001](docs/adr/ADR-001-architecture.md) · [ADR-002](docs/adr/ADR-002-backend-stack.md) ·
-[ADR-003](docs/adr/ADR-003-telemetry-pipeline.md) ·
+[ADR-003](docs/adr/ADR-003-telemetry-pipeline.md) · [ADR-004](docs/adr/ADR-004-authentication-authorization.md) ·
+[API security](docs/security/api-security.md) ·
 [design reference](docs/design/design-reference.md) · [design tokens](docs/design/design-tokens.md) ·
 [threat model](docs/security/threat-model.md) · [roadmap](docs/roadmap/development-phases.md)
 
@@ -51,17 +58,21 @@ Details: [system overview](docs/architecture/system-overview.md) ·
 # 1. Configuration (once). Replace every CHANGE_ME — the API refuses to start otherwise.
 Copy-Item .env.example .env
 
-# 2. Infrastructure
+# 2. Infrastructure (add `--env-file .env --env-file .env.local` if you use a
+#    .env.local override, e.g. REDIS_PORT=6380 when 6379 is taken)
 docker compose up -d --wait
 
 # 3. Python deps + database schema
 uv sync --all-packages
 uv run alembic -c apps/api/alembic.ini upgrade head
 
-# 4. API  → http://127.0.0.1:8000  (Swagger UI at /docs in development only)
+# 4. First administrator (once; prompts for the password without echo)
+uv run agnobet-admin bootstrap --username <name> --display-name "Your Name"
+
+# 5. API  → http://127.0.0.1:8000  (Swagger UI at /docs in development only)
 uv run agnobet-api
 
-# 5. Web  → http://127.0.0.1:3000   (second terminal)
+# 6. Web  → http://127.0.0.1:3000, sign in at /login   (second terminal)
 pnpm install
 pnpm dev
 ```
@@ -119,11 +130,34 @@ pnpm typecheck
 pnpm lint
 pnpm test                            # Vitest + React Testing Library
 pnpm build
-pnpm exec playwright install chromium   # once
+pnpm exec playwright install chromium   # once (or use an installed browser: $env:PW_CHANNEL='msedge')
 pnpm e2e                             # starts API + `next start`; needs a prior `pnpm build`
+                                     # 4 workers locally (PW_WORKERS=n to change; every sign-in is an Argon2id hash)
 
 # Everything in order
 pwsh -File scripts/check.ps1
+```
+
+### Isolated test database (recommended)
+
+Integration tests and Playwright create rows: test runs, temporary accounts
+(`e2e-*`), sensors and append-only audit events. Everything they create is
+removed again, except audit events and the users and sensors the e2e tests
+create through the UI. To keep your development data untouched, point a test
+session at a separate database and Redis index. Process environment variables
+take precedence over `.env` / `.env.local`.
+
+```powershell
+docker compose exec postgres createdb -U <POSTGRES_USER> agnobet_test   # once
+$env:AGNOBET_DATABASE_URL = 'postgresql+asyncpg://<user>:<password>@127.0.0.1:5432/agnobet_test'
+$env:AGNOBET_REDIS_URL    = 'redis://:<password>@127.0.0.1:<REDIS_PORT>/1'
+uv run alembic -c apps/api/alembic.ini upgrade head
+uv run pytest
+# Playwright needs telemetry in the test DB (run outputs go to a git-ignored folder):
+$env:AGNOBET_DATA_DIR = "$PWD/data/e2e-test"
+uv run agnobet-ingest analyze data/fixtures/agnobet-lab-fixture.pcap --classification lab_fixture
+uv run agnobet-ingest consume --until-idle --name e2e-1
+pnpm e2e
 ```
 
 Regenerate JSON Schemas after editing contracts: `uv run python -m agnobet_schema.export`.
@@ -140,6 +174,12 @@ All API settings use the `AGNOBET_` prefix and are validated at startup
 | `AGNOBET_DATABASE_URL` | `postgresql+asyncpg://…` (required) |
 | `AGNOBET_REDIS_URL` | `redis://` or `rediss://` (required) |
 | `AGNOBET_CORS_ORIGINS` | Comma-separated explicit origins; `*` is rejected |
+| `AGNOBET_SESSION_IDLE_MINUTES` / `AGNOBET_SESSION_ABSOLUTE_HOURS` | Session lifetime (defaults 30 min sliding / 12 h absolute) |
+| `AGNOBET_SESSION_COOKIE_SECURE` | Keep `true` (works on http://127.0.0.1 in Chromium); production refuses `false` |
+| `AGNOBET_LOGIN_MAX_FAILURES_PER_ACCOUNT` / `_PER_CLIENT` / `AGNOBET_LOGIN_FAILURE_WINDOW_SECONDS` | Login throttling (5 / 20 per 15 min) |
+| `AGNOBET_FORWARDED_ALLOW_IPS` | Peers whose `X-Forwarded-For` is trusted (default `127.0.0.1`, the Next.js BFF) |
+| `AGNOBET_API_INTERNAL_URL` | Where Next.js forwards `/api/*` and `/health/*` (server-side, default `http://127.0.0.1:8000`) |
+| `.env.local` | Optional git-ignored overrides of `.env`, read by the API, ingest CLI and Next.js |
 | `AGNOBET_ALLOWED_HOSTS` | Accepted `Host` headers (default `127.0.0.1,localhost`); wildcards rejected |
 | `AGNOBET_TELEMETRY_ACCESS` | `local_only` (default: loopback clients only) \| `disabled` (503). Production requires `disabled` until auth exists |
 | `AGNOBET_MAX_PCAP_BYTES`, `AGNOBET_ANALYSIS_TIMEOUT_SECONDS`, `AGNOBET_ENGINE_MEMORY`, `AGNOBET_ENGINE_CPUS` | Ingestion limits (`apps/ingest/src/agnobet_ingest/config.py`) |
@@ -172,18 +212,26 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
   (loopback only); TR/EN telemetry page labelling lab data as
   "Laboratuvar / PCAP Kaydı".
 
+* **Phase 2A:** sign-in (`/login`) with Argon2id-hashed local accounts and
+  server-side sessions (HttpOnly `__Host-` cookie, CSRF protection, login
+  throttling); ADMIN / ANALYST roles enforced by the API on every non-public
+  route; user administration, password reset and session revocation; a
+  persisted sensor registry whose status is derived from real evidence; a
+  security audit history; `agnobet-admin` bootstrap/recovery CLI; nonce-based
+  CSP on the web app.
+
 ## Planned (not implemented)
 
-Authentication & RBAC, sensor registration, live capture and log shipping,
+SSO/MFA, sensor enrollment (machine auth), live capture and log shipping,
 behavioural detection, threat-intel enrichment, ML anomaly
 signals, incident correlation, MITRE mapping UI, response actions, SOC
 dashboard, 3D Orbital Threat Map, cinematic landing page, ClickHouse.
 
 ## Security limitations
 
-* **No authentication.** The API must stay on loopback until auth lands (threat model R-01).
-  Phase 1 telemetry endpoints are readable by any local process; production
-  configuration refuses to start with them enabled.
+* Authentication exists (Phase 2A) but is local-account only: no SSO/MFA yet,
+  no TLS. Keep everything on loopback; production configuration refuses to
+  start with telemetry enabled or without Secure cookies.
 * Analysed captures and engine logs are stored unencrypted under `data/runs/`.
 * Engines are launched through the Docker daemon (root-equivalent on the host, R-14).
 * No TLS, no CSP, no rate limiting yet. Local development only.

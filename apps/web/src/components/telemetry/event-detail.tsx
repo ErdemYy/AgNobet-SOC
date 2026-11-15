@@ -38,15 +38,18 @@ function errorHint(labels: TelemetryLabels, code: string): string {
  * dialog, Tab is trapped, Esc closes and focus returns to the opener.
  */
 export function EventDetailDrawer({
-  apiUrl,
+  apiUrl = "",
   eventId,
   labels,
   onClose,
+  onUnauthorized,
 }: {
-  apiUrl: string;
+  apiUrl?: string;
   eventId: string;
   labels: TelemetryLabels;
   onClose: () => void;
+  /** Called when the API answers 401 (session ended). */
+  onUnauthorized?: () => void;
 }) {
   const [state, setState] = useState<DetailState>({ status: "loading" });
   const panelRef = useRef<HTMLDivElement>(null);
@@ -97,9 +100,14 @@ export function EventDetailDrawer({
     const ctrl = new AbortController();
     void fetchEventDetail(apiUrl, eventId, { signal: ctrl.signal }).then((result) => {
       if (ctrl.signal.aborted) return;
+      if (!result.ok && result.failure.kind === "api" && result.failure.status === 401) {
+        onUnauthorized?.();
+        return;
+      }
       setState(result.ok ? { status: "ready", detail: result.data } : { status: "error", failure: result.failure });
     });
     return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apiUrl, eventId]);
 
   const dash = t.none;

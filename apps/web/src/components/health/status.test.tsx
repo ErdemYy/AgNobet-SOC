@@ -9,7 +9,7 @@ import { StatusPill } from "./status-pill";
 
 function ui() {
   return render(
-    <HealthProvider apiUrl="http://api.test">
+    <HealthProvider>
       <StatusPill labels={tr.status} />
       <StatusPanel labels={tr.status} locale="tr" />
     </HealthProvider>,

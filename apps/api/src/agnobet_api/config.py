@@ -18,6 +18,11 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 REPO_ROOT = Path(__file__).resolve().parents[4]
 PLACEHOLDER_MARKER = "CHANGE_ME"
 
+# `.env` is the shared local configuration; the optional, git-ignored
+# `.env.local` overrides it (same convention as Next.js). Real environment
+# variables override both.
+ENV_FILES = (REPO_ROOT / ".env", REPO_ROOT / ".env.local")
+
 Environment = Literal["development", "test", "production"]
 TelemetryAccess = Literal["local_only", "disabled"]
 
@@ -31,7 +36,7 @@ LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="AGNOBET_",
-        env_file=REPO_ROOT / ".env",
+        env_file=ENV_FILES,
         env_file_encoding="utf-8",
         extra="ignore",
         frozen=True,
@@ -49,6 +54,21 @@ class Settings(BaseSettings):
     """``local_only``: telemetry routes answer loopback clients only.
     ``disabled``: telemetry routes always refuse (fail closed)."""
     stream: str = Field(default=TELEMETRY_STREAM, pattern=r"^[a-z0-9:._-]{1,128}$")
+
+    # ---- authentication / sessions (Phase 2A, ADR-004) ---------------------
+    session_idle_minutes: int = Field(default=30, ge=5, le=240)
+    """A session expires after this much inactivity (sliding)."""
+    session_absolute_hours: int = Field(default=12, ge=1, le=72)
+    """Hard upper bound on a session's lifetime, regardless of activity."""
+    session_cookie_secure: bool = True
+    """``Secure`` cookie flag (+ ``__Host-`` prefix). Only ``false`` for plain-HTTP
+    development on a non-loopback host; production refuses ``false``."""
+    login_max_failures_per_account: int = Field(default=5, ge=1, le=100)
+    login_max_failures_per_client: int = Field(default=20, ge=1, le=1000)
+    login_failure_window_seconds: int = Field(default=900, ge=60, le=86_400)
+    sensor_active_window_minutes: int = Field(default=15, ge=1, le=1440)
+    """A sensor is ``active`` if it produced persisted data within this window."""
+
     dead_letter_stream: str = Field(default=TELEMETRY_DLQ, pattern=r"^[a-z0-9:._-]{1,128}$")
     consumer_group: str = Field(default=TELEMETRY_GROUP, pattern=r"^[a-z0-9._-]{1,64}$")
 
@@ -114,12 +134,25 @@ class Settings(BaseSettings):
             raise ValueError("production CORS origins must use https")
         if not urlsplit(self.redis_url.get_secret_value()).password:
             raise ValueError("production redis_url must include a password")
+        if not self.cors_origins:
+            raise ValueError("production requires explicit trusted origins (AGNOBET_CORS_ORIGINS)")
+        if not self.session_cookie_secure:
+            raise ValueError("production requires AGNOBET_SESSION_COOKIE_SECURE=true")
         if self.telemetry_access != "disabled":
-            # There is no authentication yet (threat model R-01): fail closed.
-            raise ValueError(
-                "production requires AGNOBET_TELEMETRY_ACCESS=disabled until auth exists"
-            )
+            # Phase 2A: telemetry is authenticated but still must not be served
+            # beyond the local machine until TLS deployment is reviewed (ADR-004).
+            raise ValueError("production requires AGNOBET_TELEMETRY_ACCESS=disabled in this phase")
         return self
+
+    @property
+    def session_cookie_name(self) -> str:
+        # ``__Host-`` binds the cookie to this exact host, path=/ and Secure.
+        return "__Host-agnobet_session" if self.session_cookie_secure else "agnobet_session"
+
+    @property
+    def trusted_origins(self) -> frozenset[str]:
+        """Origins allowed to send state-changing requests (CSRF origin check)."""
+        return frozenset(self.cors_origins)
 
     @property
     def docs_enabled(self) -> bool:

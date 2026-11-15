@@ -1,4 +1,4 @@
-# Threat model (Phase 0, updated for Phase 1)
+# Threat model (Phase 0, updated for Phase 1 and Phase 2A)
 
 Scope: the Phase 0 foundation — web shell, control-plane API, PostgreSQL,
 Redis, local developer environment. Method: STRIDE over the components in
@@ -53,11 +53,37 @@ implemented and what is **not**; it does not claim production readiness.
 | Synthetic lab data cannot be stored as real (DB CHECK) | migration `0002` | `test_db_enforces_synthetic_matches_origin` |
 | Run artefacts (`/data/`) git-ignored | `.gitignore` | `git check-ignore` |
 
+## Controls added in Phase 2A
+
+| Control | Where | Verified by |
+|---|---|---|
+| Local accounts with Argon2id hashes (DB CHECK `$argon2id$`), length-based password policy | `auth.py`, migration `0003` | `test_password_policy`, `test_bootstrap_creates_first_admin_once` |
+| Opaque server-side sessions; only SHA-256 of the token stored; idle 30 min (sliding) + absolute 12 h | `auth.py` | `test_successful_login_sets_hardened_cookie`, `test_idle_expiry`, `test_absolute_expiry_caps_sliding_renewal`, `test_sliding_renewal` |
+| Cookie `__Host-` + HttpOnly + Secure + SameSite=Strict + Path=/, no Domain | `auth.py` | `test_successful_login_sets_hardened_cookie` |
+| Server-side logout / revocation on password reset, role change, deactivation | `auth.py`, `auth_routes.py` | `test_logout_invalidates_server_side`, `test_admin_user_lifecycle`, `test_deactivated_user_loses_access_immediately` |
+| CSRF: trusted-Origin gate on all unsafe methods + session-bound HMAC token | `main.py`, `auth.py` | `test_csrf_origin_required_for_state_changes`, `test_csrf_token_required_for_authenticated_writes` |
+| No user enumeration (identical 401, dummy-hash timing, identical throttling) | `auth.py`, `auth_routes.py` | `test_invalid_password_and_unknown_account_look_identical`, `test_unknown_account_costs_a_real_hash_verification`, `test_unknown_accounts_are_throttled_identically` |
+| Login throttling per account and per client; fails closed without Redis | `auth.py` | `test_bruteforce_is_throttled_per_account`, `…_per_client`, `test_login_fails_closed_without_throttle_store` |
+| Password hashing off the event loop, at most 4 concurrent (login floods cannot stall the API or exhaust memory) | `auth.py`, `auth_routes.py` | `test_password_hashing_does_not_block_the_event_loop` |
+| Web CSP: per-request nonce, `strict-dynamic`, no inline script in any mode; dev-only `unsafe-eval` and inline `<style>` | `apps/web/src/lib/csp.ts`, `proxy.ts` | `csp.test.ts`, e2e `Content-Security-Policy` |
+| Deny-by-default route inventory | `auth.PUBLIC_ROUTES` | `test_every_non_public_route_requires_a_session` |
+| RBAC (ADMIN / ANALYST), server-side only; escalation via payload impossible (`extra=forbid`) | `auth.py`, routers | `test_analyst_write_attempts_are_forbidden_and_audited`, `test_payload_cannot_smuggle_privileges` |
+| Last-admin guard (row-locked) | `auth_routes.py` | `test_last_admin_cannot_be_removed` |
+| Analyst telemetry scope = analyst-visible registered sensors (deny by default) | `telemetry.py`, `sensors.py` | `test_analyst_telemetry_scope_follows_sensor_visibility` |
+| Security audit trail (auth, admin, sensor actions, every 403), no secrets in details | `audit.py` | `test_authentication_is_audited_without_secrets`, `test_admin_user_lifecycle` |
+| Bootstrap only via CLI, only while no admin exists, no echo, no default credentials | `admin_cli.py` | `test_admin_cli.py` |
+| API CSP `default-src 'none'`, `Cache-Control: no-store` on `/api/*` | `main.py` | `test_security_headers_on_api` |
+| Production fail-closed: Secure cookies, trusted origins, telemetry disabled | `config.py` | `test_production_requires_secure_session_cookie`, `…_trusted_origins`, `…_keeps_telemetry_disabled_in_phase_2a` |
+
 ## Risks and unresolved controls
 
 | ID | Risk | STRIDE | Priority | Status / plan |
 |---|---|---|---|---|
-| R-01 | **No authentication or authorisation** on the API. **Phase 1 deviation:** read-only telemetry endpoints now exist without auth. Mitigation: loopback bind, loopback-peer check, Host allow-list, production refuses to start with telemetry enabled. Any local process/user on the machine can still read telemetry. | S, E, I | **Critical before any non-loopback use** | Must be explicitly accepted with Phase 1. Planned (Phase 2): OIDC for humans, mTLS/signed tokens for sensors, RBAC. |
+| R-01 | ~~No authentication or authorisation on the API~~ | S, E, I | — | **Resolved in Phase 2A for API access** (ADR-004): every telemetry, sensor and admin route requires a valid session, roles are enforced server-side, and unauthenticated requests are rejected even from localhost (verified by the route-inventory test). Still open, tracked separately: SSO/MFA and sensor (machine) authentication; see R-15 and R-16. |
+| R-15 | Local password accounts without MFA; no SSO. | S | Medium | Argon2id, throttling, audit and session revocation are in place. Add OIDC + MFA for ADMIN before shared use. Local accounts remain as break-glass. |
+| R-16 | No machine authentication for sensors. | S, T | High before remote sensors | No remote enrollment or ingestion path exists (`remote` sensors are inventory only). mTLS or signed rotatable credentials are required first. |
+| R-17 | Anyone with shell + DB credentials can create or recover admins (`agnobet-admin`). | E | Low (by design) | Equivalent to controlling the deployment; every use is audited. Protect DB credentials (R-09, R-10). |
+| R-18 | Expired/revoked session rows accumulate. | D | Low | Retained for forensics; add a retention job before production. |
 | R-12 | Analysed PCAPs and engine logs on disk (`data/runs/`) may contain sensitive traffic of authorised captures. | I | Medium | Git-ignored, local only. Add retention/deletion policy and access controls before analysing real captures at scale. |
 | R-13 | A malicious PCAP could exploit an engine parser. | E, D | Medium | Engines are isolated (no network, no caps, read-only, non-root, limits, timeout). Keep images patched; Suricata runs as image uid 998, not `nobody` (ADR-003). |
 | R-14 | Launching engines via the Docker CLI implies the operator controls the Docker daemon (root-equivalent on the host). | E | Medium | Inherent to local container execution; use a dedicated operator account; evaluate rootless Docker/Podman. |
@@ -70,7 +96,7 @@ implemented and what is **not**; it does not claim production readiness.
 | R-08 | Readiness endpoint is unauthenticated and reveals dependency up/down + latency. | I | Low | Acceptable on loopback; restrict to internal network/probe identity in deployment. |
 | R-09 | Local DB/Redis passwords stored in plain `.env`. | I | Low (dev) | Use a secret manager in any shared environment. |
 | R-10 | Audit trigger can be dropped by a DB superuser; the app currently connects as the owner role. | T, R | Medium | Separate migration (owner) and runtime (least-privilege, INSERT/SELECT only) roles before production. |
-| R-11 | No rate limiting on the API. | D | Low now / High later | Add at reverse proxy and per-sensor in Phase 1. |
+| R-11 | No general rate limiting on the API (login is throttled since Phase 2A). | D | Low now / High later | Add at the reverse proxy; per-sensor limits with sensor enrollment. |
 
 ## Not in scope of Phase 0
 

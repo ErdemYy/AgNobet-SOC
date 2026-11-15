@@ -74,7 +74,7 @@ export async function probeBackend(baseUrl: string, options: ProbeOptions = {}):
     response = await fetchImpl(`${baseUrl.replace(/\/+$/, "")}/health/ready`, {
       method: "GET",
       cache: "no-store",
-      credentials: "omit",
+      credentials: "same-origin",
       headers: { Accept: "application/json" },
       signal: AbortSignal.any(signals),
     });

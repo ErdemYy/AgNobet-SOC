@@ -16,8 +16,12 @@ function Step([string]$name, [scriptblock]$cmd) {
   if ($LASTEXITCODE -ne 0) { throw "FAILED: $name (exit $LASTEXITCODE)" }
 }
 
-Step 'docker compose config'   { docker compose config --quiet }
-Step 'docker compose up'       { docker compose up -d --wait }
+# `.env.local` (git-ignored, optional) overrides `.env`, e.g. REDIS_PORT=6380.
+$envFiles = @('--env-file', '.env')
+if (Test-Path '.env.local') { $envFiles += @('--env-file', '.env.local') }
+
+Step 'docker compose config'   { docker compose @envFiles config --quiet }
+Step 'docker compose up'       { docker compose @envFiles up -d --wait }
 Step 'uv sync'                 { uv sync --all-packages }
 Step 'ruff format'             { uv run ruff format --check . }
 Step 'ruff lint'               { uv run ruff check . }

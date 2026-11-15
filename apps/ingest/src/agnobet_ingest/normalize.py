@@ -31,10 +31,10 @@ from uuid import UUID, uuid5
 
 from pydantic import ValidationError
 
+from agnobet_api.sensor_ids import NAMESPACE, offline_sensor_id
 from agnobet_schema import NetworkEvent, Origin, Provenance
 from agnobet_schema.models import NetworkEventKind, SensorKind, SourceRecord, TransportProtocol
 
-NAMESPACE = UUID("6d1f3b8e-2a4c-5b7d-9e0f-1a2b3c4d5e6f")
 MAX_LINE_BYTES = 1024 * 1024
 MAX_ATTRIBUTES = 64
 MAX_VALUE_CHARS = 512
@@ -64,8 +64,9 @@ APP_PROTOCOL_ALIASES = {"ssl": "tls"}
 
 
 def sensor_id(engine: SensorKind) -> UUID:
-    """Stable id of the local offline-PCAP sensor for ``engine``."""
-    return uuid5(NAMESPACE, f"sensor|{engine.value}|offline-pcap")
+    """Stable id of the local offline-PCAP sensor for ``engine`` (shared with the
+    API's sensor registry, see ``agnobet_api.sensor_ids``)."""
+    return offline_sensor_id(engine.value)
 
 
 @dataclass(frozen=True, slots=True)

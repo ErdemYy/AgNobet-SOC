@@ -6,13 +6,14 @@ from __future__ import annotations
 from collections.abc import AsyncIterator, Callable
 from datetime import UTC, datetime
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from agnobet_api.auth import Principal, require_user
 from agnobet_api.config import Settings
 from agnobet_api.main import create_app
 from agnobet_ingest.config import IngestSettings
@@ -41,7 +42,20 @@ async def stored_run(
 
 @pytest.fixture
 async def api(live_settings: Settings) -> AsyncIterator[AsyncClient]:
+    """In-process API acting as an authenticated ADMIN (full telemetry scope).
+
+    These tests verify pipeline -> API *data* correctness; authentication and
+    authorization are covered by ``apps/api/tests/test_auth.py`` / ``test_rbac.py``.
+    The override replaces only the session lookup; loopback and Host checks
+    still apply.
+    """
     app = create_app(live_settings)
+    now = datetime.now(UTC)
+    admin = Principal(
+        user_id=uuid4(), username="pipeline-test", display_name="Pipeline test", role="admin",
+        session_id="0" * 64, csrf_token="0" * 64, idle_expires_at=now, absolute_expires_at=now,
+    )  # fmt: skip
+    app.dependency_overrides[require_user] = lambda: admin
     async with app.router.lifespan_context(app):
         transport = ASGITransport(app=app, client=("127.0.0.1", 5555))
         async with AsyncClient(transport=transport, base_url="http://127.0.0.1") as c:

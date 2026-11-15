@@ -1,0 +1,334 @@
+"""Sensor registry (Phase 2A): persisted inventory and lifecycle.
+
+Status is **derived from evidence** on every read, never stored:
+
+==============  ==========================================================
+``disabled``    ``enabled`` is false (administrative state wins).
+``error``       offline-PCAP sensor whose most recent analysis run reported
+                its engine as failed / timed out / unavailable, and no data
+                has been persisted since that run started.
+``active``      observations attributed to the sensor were persisted within
+                ``sensor_active_window_minutes``.
+``inactive``    observations exist, but none inside that window.
+``registered``  no observation has ever been attributed to the sensor.
+==============  ==========================================================
+
+``remote`` sensors are inventory only: there is no remote enrollment or
+ingestion path in this phase, so they can only ever be ``registered`` or
+``disabled``. Analysts see only sensors marked ``analyst_visible``; anything
+else answers 404 to them (existence is not revealed).
+"""
+
+from __future__ import annotations
+
+import ipaddress
+from datetime import UTC, datetime, timedelta
+from typing import Annotated, Literal
+from uuid import UUID, uuid4
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
+from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.sql.elements import ColumnElement
+
+from agnobet_api.audit import audit_request
+from agnobet_api.auth import CurrentAdmin, CurrentUser, Principal, require_user
+from agnobet_api.auth_models import SensorRecord
+from agnobet_api.sensor_ids import offline_sensor_id
+from agnobet_api.telemetry_models import AnalysisRun, NetworkObservation
+from agnobet_schema.models import AuditOutcome, Hostname
+
+SensorStatus = Literal["registered", "active", "inactive", "disabled", "error"]
+Kind = Literal["suricata", "zeek"]
+Mode = Literal["offline_pcap", "remote"]
+SensorName = Annotated[
+    str, StringConstraints(strip_whitespace=True, pattern=r"^[A-Za-z0-9][A-Za-z0-9 ._-]{1,63}$")
+]
+Version = Annotated[
+    str, StringConstraints(strip_whitespace=True, pattern=r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$")
+]
+Description = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
+ENGINE_FAILURES = ("failed", "timed_out", "unavailable")
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+def _cidr(value: str | None) -> str | None:
+    if value is None:
+        return None
+    try:
+        return str(ipaddress.ip_network(value.strip(), strict=True))
+    except ValueError as exc:
+        raise ValueError("network_scope must be a CIDR network, e.g. 10.20.0.0/16") from exc
+
+
+class SensorCreate(_Strict):
+    name: SensorName
+    kind: Kind
+    mode: Mode
+    engine_version: Version | None = None
+    config_version: Version | None = None
+    description: Description | None = None
+    hostname: Hostname | None = None
+    network_scope: str | None = None
+    enabled: bool = True
+    analyst_visible: bool = True
+
+    @field_validator("network_scope")
+    @classmethod
+    def _scope(cls, value: str | None) -> str | None:
+        return _cidr(value)
+
+    @field_validator("hostname", mode="before")
+    @classmethod
+    def _host_case(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
+
+class SensorUpdate(_Strict):
+    """Only these fields can change; id, kind, mode and timestamps cannot."""
+
+    name: SensorName | None = None
+    engine_version: Version | None = None
+    config_version: Version | None = None
+    description: Description | None = None
+    hostname: Hostname | None = None
+    network_scope: str | None = None
+    enabled: bool | None = None
+    analyst_visible: bool | None = None
+
+    @field_validator("network_scope")
+    @classmethod
+    def _scope(cls, value: str | None) -> str | None:
+        return _cidr(value)
+
+    @field_validator("hostname", mode="before")
+    @classmethod
+    def _host_case(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
+
+class SensorOut(BaseModel):
+    id: UUID
+    name: str
+    kind: str
+    mode: str
+    status: SensorStatus
+    status_reason: str
+    enabled: bool
+    analyst_visible: bool
+    engine_version: str | None
+    config_version: str | None
+    description: str | None
+    hostname: str | None
+    network_scope: str | None
+    registered_at: datetime
+    updated_at: datetime
+    last_activity_at: datetime | None
+    """When data attributed to this sensor was last persisted (evidence of activity)."""
+    last_traffic_at: datetime | None
+    """Newest traffic timestamp seen by the engine (may be old for recorded PCAPs)."""
+    observation_count: int
+
+
+class SensorList(BaseModel):
+    items: list[SensorOut]
+    active_window_minutes: int
+
+
+async def _evidence(
+    session: AsyncSession, ids: list[UUID]
+) -> dict[UUID, tuple[datetime | None, datetime | None, int]]:
+    if not ids:
+        return {}
+    obs = NetworkObservation
+    rows = await session.execute(
+        select(obs.sensor_id, func.max(obs.persisted_at), func.max(obs.observed_at), func.count())
+        .where(obs.sensor_id.in_(ids))
+        .group_by(obs.sensor_id)
+    )
+    return {r[0]: (r[1], r[2], int(r[3])) for r in rows}
+
+
+async def _last_engine_failure(session: AsyncSession, kind: str) -> datetime | None:
+    status_col = AnalysisRun.suricata_status if kind == "suricata" else AnalysisRun.zeek_status
+    latest = (
+        await session.execute(
+            select(AnalysisRun.started_at, status_col)
+            .where(status_col.is_not(None))
+            .order_by(AnalysisRun.started_at.desc())
+            .limit(1)
+        )
+    ).first()
+    if latest is not None and latest[1] in ENGINE_FAILURES:
+        started: datetime = latest[0]
+        return started
+    return None
+
+
+def derive_status(
+    record: SensorRecord,
+    last_activity: datetime | None,
+    failure_at: datetime | None,
+    now: datetime,
+    window: timedelta,
+) -> tuple[SensorStatus, str]:
+    if not record.enabled:
+        return "disabled", "administratively_disabled"
+    if failure_at is not None and (last_activity is None or last_activity < failure_at):
+        return "error", "last_analysis_engine_failed"
+    if last_activity is None:
+        reason = "no_ingestion_path" if record.mode == "remote" else "no_data_yet"
+        return "registered", reason
+    if now - last_activity <= window:
+        return "active", "recent_data"
+    return "inactive", "no_recent_data"
+
+
+async def _render(
+    request: Request, session: AsyncSession, records: list[SensorRecord]
+) -> list[SensorOut]:
+    settings = request.app.state.settings
+    window = timedelta(minutes=settings.sensor_active_window_minutes)
+    now = datetime.now(UTC)
+    evidence = await _evidence(session, [r.id for r in records])
+    failures = {
+        kind: await _last_engine_failure(session, kind)
+        for kind in {r.kind for r in records if r.mode == "offline_pcap"}
+    }
+    out = []
+    for r in records:
+        last_activity, last_traffic, count = evidence.get(r.id, (None, None, 0))
+        status, reason = derive_status(r, last_activity, failures.get(r.kind), now, window)
+        out.append(
+            SensorOut(
+                id=r.id,
+                name=r.name,
+                kind=r.kind,
+                mode=r.mode,
+                status=status,
+                status_reason=reason,
+                enabled=r.enabled,
+                analyst_visible=r.analyst_visible,
+                engine_version=r.engine_version,
+                config_version=r.config_version,
+                description=r.description,
+                hostname=r.hostname,
+                network_scope=str(r.network_scope) if r.network_scope else None,
+                registered_at=r.registered_at,
+                updated_at=r.updated_at,
+                last_activity_at=last_activity,
+                last_traffic_at=last_traffic,
+                observation_count=count,
+            )
+        )
+    return out
+
+
+def visible_to(principal: Principal) -> list[ColumnElement[bool]]:
+    """SQL conditions restricting sensors to what ``principal`` may see."""
+    return [] if principal.is_admin else [SensorRecord.analyst_visible.is_(True)]
+
+
+# --------------------------------------------------------------------------- routes
+
+router = APIRouter(prefix="/api/v1", tags=["sensors"], dependencies=[Depends(require_user)])
+
+
+@router.get("/sensors", response_model=SensorList)
+async def list_sensors(request: Request, principal: CurrentUser) -> SensorList:
+    async with AsyncSession(request.app.state.engine) as session:
+        records = list(
+            (
+                await session.scalars(
+                    select(SensorRecord).where(*visible_to(principal)).order_by(SensorRecord.name)
+                )
+            ).all()
+        )
+        items = await _render(request, session, records)
+    return SensorList(
+        items=items, active_window_minutes=request.app.state.settings.sensor_active_window_minutes
+    )
+
+
+@router.get("/sensors/{sensor_id}", response_model=SensorOut)
+async def get_sensor(request: Request, sensor_id: UUID, principal: CurrentUser) -> SensorOut:
+    async with AsyncSession(request.app.state.engine) as session:
+        record = await session.scalar(
+            select(SensorRecord).where(SensorRecord.id == sensor_id, *visible_to(principal))
+        )
+        if record is None:
+            raise HTTPException(status_code=404, detail="not_found")
+        [item] = await _render(request, session, [record])
+    return item
+
+
+@router.post("/admin/sensors", response_model=SensorOut, status_code=201)
+async def register_sensor(
+    request: Request, body: SensorCreate, admin: CurrentAdmin, response: Response
+) -> SensorOut:
+    now = datetime.now(UTC)
+    # Offline-PCAP sensors reuse the deterministic id stamped on their
+    # observations; remote sensors get a random id (inventory only).
+    sensor_id = offline_sensor_id(body.kind) if body.mode == "offline_pcap" else uuid4()
+    record = SensorRecord(
+        id=sensor_id,
+        registered_at=now,
+        updated_at=now,
+        registered_by=admin.user_id,
+        **body.model_dump(),
+    )
+    try:
+        async with AsyncSession(request.app.state.engine) as session, session.begin():
+            session.add(record)
+    except IntegrityError as exc:
+        await audit_request(
+            request, "sensor.register", AuditOutcome.FAILURE,
+            target_type="sensor", details={"reason": "conflict", "kind": body.kind,
+                                           "mode": body.mode},
+        )  # fmt: skip
+        raise HTTPException(status_code=409, detail="sensor_conflict") from exc
+    await audit_request(
+        request, "sensor.register", AuditOutcome.SUCCESS,
+        target_type="sensor", target_id=str(sensor_id),
+        details={"kind": body.kind, "mode": body.mode, "name": body.name},
+    )  # fmt: skip
+    response.headers["Location"] = f"/api/v1/sensors/{sensor_id}"
+    async with AsyncSession(request.app.state.engine) as session:
+        fresh = await session.get(SensorRecord, sensor_id)
+        assert fresh is not None  # noqa: S101 - just committed
+        [item] = await _render(request, session, [fresh])
+    return item
+
+
+@router.patch("/admin/sensors/{sensor_id}", response_model=SensorOut)
+async def update_sensor(
+    request: Request, sensor_id: UUID, body: SensorUpdate, admin: CurrentAdmin
+) -> SensorOut:
+    changes = body.model_dump(exclude_unset=True)
+    if not changes:
+        raise HTTPException(status_code=422, detail="no_changes")
+    try:
+        async with AsyncSession(request.app.state.engine) as session, session.begin():
+            record = await session.get(SensorRecord, sensor_id, with_for_update=True)
+            if record is None:
+                raise HTTPException(status_code=404, detail="not_found")
+            for key, value in changes.items():
+                setattr(record, key, value)
+            record.updated_at = datetime.now(UTC)
+    except IntegrityError as exc:
+        raise HTTPException(status_code=409, detail="sensor_conflict") from exc
+    await audit_request(
+        request, "sensor.update", AuditOutcome.SUCCESS,
+        target_type="sensor", target_id=str(sensor_id),
+        details={f"changed.{k}": True for k in sorted(changes)},
+    )  # fmt: skip
+    async with AsyncSession(request.app.state.engine) as session:
+        fresh = await session.get(SensorRecord, sensor_id)
+        assert fresh is not None  # noqa: S101
+        [item] = await _render(request, session, [fresh])
+    return item

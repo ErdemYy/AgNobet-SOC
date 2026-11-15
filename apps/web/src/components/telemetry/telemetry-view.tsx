@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { useSession } from "@/components/auth/session-provider";
+
 import {
   buildEventsQuery,
   EMPTY_FILTERS,
@@ -64,7 +66,11 @@ function LoadingSkeleton({ label }: { label: string }) {
   );
 }
 
-export function TelemetryView({ apiUrl, labels, locale }: { apiUrl: string; labels: TelemetryLabels; locale: string }) {
+const isUnauthorized = (f: TelemetryFailure) => f.kind === "api" && f.status === 401;
+
+/** `apiUrl` defaults to "" = same-origin: the BFF rewrite forwards `/api/*` to the API. */
+export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string; labels: TelemetryLabels; locale: string }) {
+  const { expire, role } = useSession();
   const [overview, setOverview] = useState<Overview>({ status: "loading" });
   const [filters, setFilters] = useState<EventFilters>(EMPTY_FILTERS);
   const [events, setEvents] = useState<EventsState | null>(null);
@@ -87,12 +93,17 @@ export function TelemetryView({ apiUrl, labels, locale }: { apiUrl: string; labe
         return;
       }
       const failures = [health, summary].flatMap((r) => (r.ok ? [] : [r.failure]));
+      if (failures.some(isUnauthorized)) {
+        // The session ended: the AuthGate replaces this view with the expired state.
+        expire();
+        return;
+      }
       // An unreachable API takes precedence over an API-reported error.
       if (failures.some((f) => f.kind === "network")) setOverview({ status: "disconnected" });
       else setOverview({ status: "error", code: failureCode(failures[0]!) });
     })();
     return () => ctrl.abort();
-  }, [apiUrl, reload]);
+  }, [apiUrl, reload, expire]);
 
   // Events: first page for the current filters. Filter changes refetch from scratch.
   const currentKey = useMemo(() => eventsKey(filters, reload), [filters, reload]);
@@ -101,6 +112,10 @@ export function TelemetryView({ apiUrl, labels, locale }: { apiUrl: string; labe
     const key = eventsKey(filters, reload);
     void fetchEvents(apiUrl, filters, {}, { signal: ctrl.signal }).then((result) => {
       if (ctrl.signal.aborted) return;
+      if (!result.ok && isUnauthorized(result.failure)) {
+        expire();
+        return;
+      }
       moreController.current?.abort();
       setMore({ loading: false, failure: null });
       setEvents(
@@ -110,7 +125,7 @@ export function TelemetryView({ apiUrl, labels, locale }: { apiUrl: string; labe
       );
     });
     return () => ctrl.abort();
-  }, [apiUrl, filters, reload]);
+  }, [apiUrl, filters, reload, expire]);
 
   const refresh = useCallback(() => {
     setOverview((prev) => (prev.status === "ready" ? prev : { status: "loading" }));
@@ -127,6 +142,10 @@ export function TelemetryView({ apiUrl, labels, locale }: { apiUrl: string; labe
     const result = await fetchEvents(apiUrl, filters, { cursor: events.nextCursor }, { signal: ctrl.signal });
     if (ctrl.signal.aborted) return;
     if (!result.ok) {
+      if (isUnauthorized(result.failure)) {
+        expire();
+        return;
+      }
       setMore({ loading: false, failure: result.failure });
       return;
     }
@@ -137,7 +156,7 @@ export function TelemetryView({ apiUrl, labels, locale }: { apiUrl: string; labe
       return { key, items: [...cur.items, ...page.items.filter((e) => !seen.has(e.id))], nextCursor: page.next_cursor };
     });
     setMore({ loading: false, failure: null });
-  }, [apiUrl, events, filters]);
+  }, [apiUrl, events, filters, expire]);
 
   const closeDetail = useCallback(() => setSelected(null), []);
 
@@ -198,18 +217,30 @@ export function TelemetryView({ apiUrl, labels, locale }: { apiUrl: string; labe
 
           {state === "empty" ? (
             <section className="card-surface p-6 sm:p-8" data-testid="telemetry-empty">
-              <p className="font-display text-xl font-semibold text-fg">{t.states.emptyTitle}</p>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t.states.emptyBody}</p>
-              <ol className="mt-5 max-w-full space-y-2">
-                {t.states.emptySteps.map((step, i) => (
-                  <li key={step} className="flex min-w-0 items-center gap-3">
-                    <span className="font-mono text-xs text-muted">{i + 1}.</span>
-                    <code className="min-w-0 rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-xs break-all text-fg">
-                      {step}
-                    </code>
-                  </li>
-                ))}
-              </ol>
+              {role === "analyst" ? (
+                // Analysts only see sensors marked visible to them: never claim that no data exists.
+                <>
+                  <p className="font-display text-xl font-semibold text-fg" data-testid="telemetry-empty-analyst">
+                    {t.states.emptyAnalystTitle}
+                  </p>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t.states.emptyAnalystBody}</p>
+                </>
+              ) : (
+                <>
+                  <p className="font-display text-xl font-semibold text-fg">{t.states.emptyTitle}</p>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t.states.emptyBody}</p>
+                  <ol className="mt-5 max-w-full space-y-2">
+                    {t.states.emptySteps.map((step, i) => (
+                      <li key={step} className="flex min-w-0 items-center gap-3">
+                        <span className="font-mono text-xs text-muted">{i + 1}.</span>
+                        <code className="min-w-0 rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-xs break-all text-fg">
+                          {step}
+                        </code>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
             </section>
           ) : (
             <>
@@ -248,7 +279,7 @@ export function TelemetryView({ apiUrl, labels, locale }: { apiUrl: string; labe
                   </div>
                 ) : current.items.length === 0 ? (
                   <p className="card-surface p-6 text-sm text-muted" data-testid="events-empty" role="status">
-                    {t.events.filterEmpty}
+                    {role === "analyst" ? t.events.filterEmptyAnalyst : t.events.filterEmpty}
                   </p>
                 ) : (
                   <>
@@ -283,7 +314,7 @@ export function TelemetryView({ apiUrl, labels, locale }: { apiUrl: string; labe
         </>
       )}
 
-      {selected && <EventDetailDrawer key={selected} apiUrl={apiUrl} eventId={selected} labels={t} onClose={closeDetail} />}
+      {selected && <EventDetailDrawer key={selected} apiUrl={apiUrl} eventId={selected} labels={t} onClose={closeDetail} onUnauthorized={expire} />}
     </div>
   );
 }

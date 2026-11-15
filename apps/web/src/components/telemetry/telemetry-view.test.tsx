@@ -15,7 +15,7 @@ const json = (status: number, body: unknown) =>
 /** Routes mocked fetch calls by telemetry path. Mocks live only in unit tests. */
 function mockApi(routes: Record<string, Handler>) {
   const fn = vi.fn(async (input: RequestInfo | URL) => {
-    const url = new URL(String(input));
+    const url = new URL(String(input), "http://localhost");
     const path = url.pathname.replace("/api/v1/telemetry", "");
     const handler = routes[path] ?? (path.startsWith("/events/") ? routes["/events/:id"] : undefined);
     if (!handler) return json(404, { error: "not_found" });
@@ -33,7 +33,7 @@ const readyRoutes = (): Record<string, Handler> => ({
 });
 
 function ui(labels = tr.telemetry) {
-  return render(<TelemetryView apiUrl="http://api.test" labels={labels} locale="tr" />);
+  return render(<TelemetryView labels={labels} locale="tr" />);
 }
 
 const state = () => screen.getByTestId("telemetry-state");

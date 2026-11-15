@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { loadEnvConfig } from "@next/env";
 import type { NextConfig } from "next";
 
+import { resolveApiOrigin } from "./src/lib/api-origin";
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../..");
 
@@ -15,13 +17,23 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  // A nonce-based Content-Security-Policy is tracked in docs/security/threat-model.md (R-07).
+  // The nonce-based Content-Security-Policy is added per request by src/proxy.ts.
 ];
+
+// BFF: the browser only talks to this origin; `/api/*` and `/health/*` are
+// forwarded to the API (server-only address, never NEXT_PUBLIC_*).
+const apiOrigin = resolveApiOrigin(process.env.AGNOBET_API_INTERNAL_URL);
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: { root: repoRoot },
+  async rewrites() {
+    return [
+      { source: "/api/:path*", destination: `${apiOrigin}/api/:path*` },
+      { source: "/health/:path*", destination: `${apiOrigin}/health/:path*` },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

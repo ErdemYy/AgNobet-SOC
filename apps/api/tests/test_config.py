@@ -49,7 +49,11 @@ def test_wrong_driver_rejected() -> None:
         make(database_url="postgresql://u:p@localhost/db")
 
 
-def test_missing_required_rejected() -> None:
+def test_missing_required_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    # `_env_file=None` only disables the dotenv files; process environment
+    # variables (e.g. an isolated test database URL) would still satisfy them.
+    for name in ("AGNOBET_DATABASE_URL", "AGNOBET_REDIS_URL"):
+        monkeypatch.delenv(name, raising=False)
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
 
@@ -78,3 +82,43 @@ def test_redact_url() -> None:
     assert redact_url("redis://:pw@h:1/0") == "redis://:***@h:1/0"
     assert redact_url("postgresql+asyncpg://u:pw@h/db") == "postgresql+asyncpg://u:***@h/db"
     assert redact_url("redis://h:1/0") == "redis://h:1/0"
+
+
+def test_production_requires_secure_session_cookie() -> None:
+    with pytest.raises(ValidationError, match="SESSION_COOKIE_SECURE"):
+        make(
+            env="production",
+            cors_origins="https://app.example.org",
+            telemetry_access="disabled",
+            session_cookie_secure=False,
+        )
+
+
+def test_production_requires_trusted_origins() -> None:
+    with pytest.raises(ValidationError, match="trusted origins"):
+        make(env="production", cors_origins="", telemetry_access="disabled")
+
+
+def test_production_keeps_telemetry_disabled_in_phase_2a() -> None:
+    with pytest.raises(ValidationError, match="TELEMETRY_ACCESS=disabled"):
+        make(
+            env="production", cors_origins="https://app.example.org", telemetry_access="local_only"
+        )
+
+
+def test_cookie_name_follows_secure_flag() -> None:
+    assert make().session_cookie_name == "__Host-agnobet_session"
+    assert make(session_cookie_secure=False).session_cookie_name == "agnobet_session"
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("session_idle_minutes", 1),
+        ("session_absolute_hours", 0),
+        ("login_max_failures_per_account", 0),
+    ],
+)
+def test_session_settings_bounded(field: str, value: int) -> None:
+    with pytest.raises(ValidationError):
+        make(**{field: value})

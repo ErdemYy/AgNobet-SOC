@@ -42,12 +42,12 @@ describe("probeBackend", () => {
     });
   });
 
-  it("calls the readiness endpoint without credentials", async () => {
+  it("calls the readiness endpoint same-origin", async () => {
     const fetchImpl = respond(200, ready);
     await probeBackend("http://api.test/", { fetchImpl, now: NOW });
     const [url, init] = vi.mocked(fetchImpl).mock.calls[0]!;
     expect(url).toBe("http://api.test/health/ready");
-    expect(init).toMatchObject({ credentials: "omit", cache: "no-store", method: "GET" });
+    expect(init).toMatchObject({ credentials: "same-origin", cache: "no-store", method: "GET" });
   });
 
   it("reports degraded when a dependency is down", async () => {

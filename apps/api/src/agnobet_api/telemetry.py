@@ -1,12 +1,14 @@
 """Read-only telemetry API (Phase 1).
 
-Access policy (no authentication exists yet — threat model R-01):
+Access policy (Phase 2A, ADR-004) — all of these apply, in this order:
 
-* ``AGNOBET_TELEMETRY_ACCESS=local_only`` (default): only loopback clients are
-  served; everyone else gets ``403 local_access_only``. Combined with the
-  127.0.0.1 bind and the Host allow-list this keeps telemetry on the machine.
-* ``disabled``: every telemetry route answers ``503 telemetry_disabled``.
-  Production configuration is *required* to use this until auth exists.
+1. ``AGNOBET_TELEMETRY_ACCESS``: ``disabled`` answers ``503 telemetry_disabled``
+   (production is required to use it in this phase); ``local_only`` (default)
+   serves loopback peers only (``403 local_access_only`` otherwise).
+2. A valid session is required (``401 not_authenticated`` / ``session_expired``).
+3. Scope: admins see all observations; analysts only observations from
+   sensors registered with ``analyst_visible`` (deny by default — data from
+   unregistered or hidden sensors is invisible to them and answers 404).
 
 Responses never include raw packet payloads or raw engine lines; they expose
 normalised fields, bounded attributes and the pointer to the engine record.
@@ -26,7 +28,10 @@ from redis.exceptions import RedisError, ResponseError
 from sqlalchemy import DateTime, Select, Uuid, and_, func, literal, or_, select, tuple_
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.sql.elements import ColumnElement
 
+from agnobet_api.auth import CurrentUser, Principal, require_user
+from agnobet_api.auth_models import SensorRecord
 from agnobet_api.log import get_logger
 from agnobet_api.telemetry_models import AnalysisRun, NetworkObservation
 from agnobet_schema.common import UtcDatetime
@@ -52,7 +57,7 @@ def require_local_access(request: Request) -> None:
 router = APIRouter(
     prefix="/api/v1/telemetry",
     tags=["telemetry"],
-    dependencies=[Depends(require_local_access)],
+    dependencies=[Depends(require_local_access), Depends(require_user)],
 )
 
 Engine = Literal["suricata", "zeek"]
@@ -205,6 +210,14 @@ class TelemetryHealth(BaseModel):
 # --------------------------------------------------------------------------- helpers
 
 
+def scope(principal: Principal) -> list[ColumnElement[bool]]:
+    """Observation filter for ``principal`` (empty = unrestricted)."""
+    if principal.is_admin:
+        return []
+    visible = select(SensorRecord.id).where(SensorRecord.analyst_visible.is_(True))
+    return [NetworkObservation.sensor_id.in_(visible)]
+
+
 def _session(request: Request) -> AsyncSession:
     return AsyncSession(request.app.state.engine)
 
@@ -264,8 +277,10 @@ async def _persisted_counts(session: AsyncSession, run_ids: list[UUID]) -> dict[
     return {r[0]: r[1] for r in rows}
 
 
-async def _counts(session: AsyncSession, column: Any) -> dict[Any, Any]:
-    stmt = select(column, func.count()).group_by(column)
+async def _counts(
+    session: AsyncSession, column: Any, conds: list[ColumnElement[bool]]
+) -> dict[Any, Any]:
+    stmt = select(column, func.count()).where(*conds).group_by(column)
     return dict((await session.execute(stmt)).tuples().all())
 
 
@@ -275,6 +290,7 @@ async def _counts(session: AsyncSession, column: Any) -> dict[Any, Any]:
 @router.get("/events", response_model=EventPage)
 async def list_events(
     request: Request,
+    principal: CurrentUser,
     engine: Engine | None = None,
     kind: Kind | None = None,
     transport: Transport | None = None,
@@ -290,7 +306,7 @@ async def list_events(
     if since and until and since > until:
         raise HTTPException(status_code=422, detail="invalid_time_range")
     stmt: Select[tuple[NetworkObservation]] = select(NetworkObservation)
-    conds = []
+    conds = scope(principal)
     if engine:
         conds.append(NetworkObservation.engine == engine)
     if kind:
@@ -327,9 +343,11 @@ async def list_events(
 
 
 @router.get("/events/{event_id}", response_model=EventDetail)
-async def get_event(request: Request, event_id: UUID) -> EventDetail:
+async def get_event(request: Request, event_id: UUID, principal: CurrentUser) -> EventDetail:
     async with _session(request) as session:
-        row = await session.get(NetworkObservation, event_id)
+        row = await session.scalar(
+            select(NetworkObservation).where(NetworkObservation.id == event_id, *scope(principal))
+        )
         if row is None:
             raise HTTPException(status_code=404, detail="not_found")
         run = await session.get(AnalysisRun, row.run_id)
@@ -406,28 +424,24 @@ async def get_run(request: Request, run_id: UUID) -> RunDetail:
 
 
 @router.get("/summary", response_model=Summary)
-async def summary(request: Request) -> Summary:
+async def summary(request: Request, principal: CurrentUser) -> Summary:
     obs = NetworkObservation
+    conds = scope(principal)
     async with _session(request) as session:
-        total = await session.scalar(select(func.count()).select_from(obs)) or 0
+        total = await session.scalar(select(func.count()).select_from(obs).where(*conds)) or 0
         synthetic = (
-            await session.scalar(select(func.count()).select_from(obs).where(obs.is_synthetic)) or 0
+            await session.scalar(
+                select(func.count()).select_from(obs).where(obs.is_synthetic, *conds)
+            )
+            or 0
         )
-        by_engine = dict(
-            (await session.execute(select(obs.engine, func.count()).group_by(obs.engine)))
-            .tuples()
-            .all()
-        )
-        by_kind = dict(
-            (await session.execute(select(obs.kind, func.count()).group_by(obs.kind)))
-            .tuples()
-            .all()
-        )
+        by_engine = await _counts(session, obs.engine, conds)
+        by_kind = await _counts(session, obs.kind, conds)
         by_app = dict(
             (
                 await session.execute(
                     select(obs.app_protocol, func.count())
-                    .where(obs.app_protocol.is_not(None))
+                    .where(obs.app_protocol.is_not(None), *conds)
                     .group_by(obs.app_protocol)
                     .order_by(func.count().desc())
                     .limit(10)
@@ -437,7 +451,9 @@ async def summary(request: Request) -> Summary:
             .all()
         )
         first, last = (
-            await session.execute(select(func.min(obs.observed_at), func.max(obs.observed_at)))
+            await session.execute(
+                select(func.min(obs.observed_at), func.max(obs.observed_at)).where(*conds)
+            )
         ).one()
         runs_total = await session.scalar(select(func.count()).select_from(AnalysisRun)) or 0
         last_run = await session.scalar(
@@ -458,15 +474,23 @@ async def summary(request: Request) -> Summary:
 
 
 @router.get("/health", response_model=TelemetryHealth)
-async def telemetry_health(request: Request) -> TelemetryHealth:
+async def telemetry_health(request: Request, principal: CurrentUser) -> TelemetryHealth:
     """Pipeline state from real dependency reads (never assumed)."""
     state = request.app.state
     settings = state.settings
     db_up, total, last_persisted = True, None, None
     try:
         async with _session(request) as session:
-            total = await session.scalar(select(func.count()).select_from(NetworkObservation)) or 0
-            last_persisted = await session.scalar(select(func.max(NetworkObservation.persisted_at)))
+            conds = scope(principal)
+            total = (
+                await session.scalar(
+                    select(func.count()).select_from(NetworkObservation).where(*conds)
+                )
+                or 0
+            )
+            last_persisted = await session.scalar(
+                select(func.max(NetworkObservation.persisted_at)).where(*conds)
+            )
     except (SQLAlchemyError, OSError) as exc:
         db_up = False
         log.warning("telemetry db read failed", extra={"error_type": type(exc).__name__})

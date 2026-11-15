@@ -1,0 +1,96 @@
+import type { ReactNode } from "react";
+
+import { getDictionary, getLocale } from "@/i18n/server";
+import type { Role, Session } from "@/lib/auth";
+import { publicEnv } from "@/lib/env";
+import { guardPage } from "@/lib/server-session";
+
+import { AuthGate } from "../auth/auth-gate";
+import { SessionProvider } from "../auth/session-provider";
+import { AuthUnavailable, Forbidden } from "../auth/states";
+import { HealthProvider } from "../health/health-provider";
+import { SiteHeader } from "./site-header";
+
+/** Shared page chrome: skip link, header (session aware), content column, footer. */
+export async function PageFrame({ session, children }: { session: Session | null; children: ReactNode }) {
+  const locale = await getLocale();
+  const t = getDictionary(locale);
+
+  return (
+    <SessionProvider initialSession={session}>
+      <HealthProvider>
+        <a
+          href="#icerik"
+          className="sr-only z-[60] rounded-md bg-fg px-3 py-2 text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          {t.nav.skipToContent}
+        </a>
+        <SiteHeader locale={locale} labels={{ nav: t.nav, language: t.language, status: t.status, auth: t.auth }} />
+
+        <main id="icerik" className="relative isolate pt-16">
+          <div className="grid-backdrop absolute inset-x-0 top-0 -z-10 h-[420px]" aria-hidden />
+          <div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 lg:px-8">{children}</div>
+        </main>
+
+        <footer className="border-t border-line">
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <p className="font-display text-fg">{t.footer.tagline}</p>
+            <p className="font-mono text-[11px] tracking-wide">
+              {t.footer.build} {publicEnv.version} · {t.footer.notice}
+            </p>
+          </div>
+        </footer>
+      </HealthProvider>
+    </SessionProvider>
+  );
+}
+
+export function PageHeading({ eyebrowIndex, eyebrow, title, lead }: { eyebrowIndex: string; eyebrow: string; title: string; lead: string }) {
+  return (
+    <header className="max-w-3xl">
+      <p className="section-index">
+        <span className="text-primary">{eyebrowIndex}</span> <span aria-hidden>/</span> {eyebrow}
+      </p>
+      <h1 className="mt-4 font-display text-4xl leading-tight font-semibold tracking-tight text-balance text-fg sm:text-5xl">{title}</h1>
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{lead}</p>
+    </header>
+  );
+}
+
+/**
+ * Wraps a protected page. The API session is verified server-side first:
+ * no session -> redirect to /login; wrong role -> a 403 view that never
+ * renders (or fetches) the protected module; API down -> an explicit notice.
+ */
+export async function ProtectedFrame({
+  path,
+  role = "any",
+  children,
+}: {
+  path: string;
+  role?: Role | "any";
+  children: ReactNode;
+}) {
+  const access = await guardPage(path, role);
+  const t = getDictionary(await getLocale());
+
+  if (access.kind === "unavailable") {
+    return (
+      <PageFrame session={null}>
+        <AuthUnavailable labels={t.auth.states} retryHref={path} />
+      </PageFrame>
+    );
+  }
+  if (access.kind === "forbidden") {
+    return (
+      <PageFrame session={access.session}>
+        <Forbidden labels={t.auth.states} />
+      </PageFrame>
+    );
+  }
+  return (
+    <PageFrame session={access.session}>
+      <AuthGate labels={t.auth.states}>{children}</AuthGate>
+    </PageFrame>
+  );
+}

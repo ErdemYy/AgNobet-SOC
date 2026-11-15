@@ -6,8 +6,11 @@
 AğNöbet is a Network Detection & Response (NDR) platform. Phase 0 delivered the
 foundation. Phase 1 adds **offline** analysis of explicitly selected PCAP files
 with real Suricata and Zeek engines, a Redis Streams -> PostgreSQL pipeline and
-a read-only telemetry API/page. **Nothing is captured live and nothing is
-detected or correlated yet**; IDS alerts are stored as observations only.
+a read-only telemetry API/page. Phase 2A adds local accounts, server-side
+sessions, ADMIN/ANALYST authorization on every non-public route, a security
+audit trail and a persisted sensor registry (ADR-004). **Nothing is captured
+live and nothing is detected or correlated yet**; IDS alerts are stored as
+observations only.
 
 ## Components
 
@@ -53,6 +56,30 @@ avoid empty placeholders. See [ADR-001](../adr/ADR-001-architecture.md).
                                                                                       ^
  Browser /telemetry --GET /api/v1/telemetry/* (loopback + Host allow-list)--> FastAPI -+
 ```
+
+## Runtime topology (Phase 2A)
+
+```
+ Browser ──(same origin, cookie __Host-agnobet_session)──▶ Next.js 127.0.0.1:3000
+                                                            │  proxy.ts: CSP nonce, login redirect (UX)
+                                                            │  rewrites /api/* and /health/*
+                                                            ▼
+                                       FastAPI 127.0.0.1:8000  (Host allow-list → CSRF Origin gate →
+                                                                session 401 → role 403 → scope)
+                                         ├── PostgreSQL: users, user_sessions, sensors, audit_events,
+                                         │               analysis_runs, network_observations
+                                         └── Redis: login-failure counters (fail closed), telemetry streams
+ Shell ── agnobet-admin (bootstrap / recovery) ──▶ PostgreSQL directly (audited; never via HTTP)
+```
+
+Runtime links that static analysis (Graphify) cannot see:
+
+* browser → Next.js rewrite → API (HTTP; configured in `apps/web/next.config.ts`);
+* Next.js server components → `GET /api/v1/auth/session` with the forwarded cookie;
+* API → Redis keys `agnobet:auth:fail:*` (throttling);
+* `sensors.id` ⇄ `network_observations.sensor_id` (deterministic UUIDv5, no FK
+  because observations may predate registration);
+* `agnobet-admin` → database (no API involvement).
 
 ## Module boundaries
 
