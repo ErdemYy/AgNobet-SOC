@@ -160,6 +160,15 @@ score. **The score is not a calibrated probability of attack.**
 
 `evidence_strength` = weighted mean confidence × min(1, effective / 2).
 
+**Addendum (Phase 3A, ADR-007 §8) — score model 2 (`agnobet-risk-2`).**
+Independence is computed over *flow identity* (Community ID, Zeek uid,
+Suricata flow_id) instead of observation ids, and behavioral signals are
+credited before intelligence signals. Two log records of one session (e.g.
+Zeek `conn.log` and `http.log`) are one piece of evidence. Incidents are
+rescored with model 2 when evidence is next attached; the breakdown records
+which model produced it. Correlation config `2026.11.2` adds the two
+intelligence corroboration rules and `min_behavioral_partners_to_create`.
+
 ## 7. Lifecycle and authorization
 
 | From | To | Extra requirement |

@@ -8,8 +8,12 @@ from typing import Literal
 
 from fastapi import APIRouter, Request, Response, status
 from pydantic import BaseModel
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 from agnobet_api import __version__
+from agnobet_api.capabilities import Capability, Probe, resolve
 from agnobet_api.readiness import CheckResult, CheckStatus, check_database, check_redis
 from agnobet_schema import SCHEMA_VERSION
 
@@ -34,14 +38,6 @@ class ReadyResponse(BaseModel):
     checks: dict[Literal["database", "redis"], DependencyStatus]
 
 
-CapabilityStatus = Literal["implemented", "planned"]
-
-
-class Capability(BaseModel):
-    id: str
-    status: CapabilityStatus
-
-
 class SystemInfo(BaseModel):
     name: Literal["AgNobet"]
     version: str
@@ -49,29 +45,6 @@ class SystemInfo(BaseModel):
     schema_version: str
     environment: str
     capabilities: list[Capability]
-
-
-# Single source of truth for what the platform can actually do. Only flip a
-# capability to "implemented" when it works end-to-end and is tested.
-CAPABILITIES: tuple[Capability, ...] = (
-    Capability(id="health_checks", status="implemented"),
-    Capability(id="data_contracts_v1", status="implemented"),
-    Capability(id="audit_log_persistence", status="implemented"),
-    Capability(id="authentication", status="planned"),
-    Capability(id="sensor_registration", status="planned"),
-    # Phase 1: offline analysis of explicitly selected PCAP files only.
-    Capability(id="offline_pcap_analysis", status="implemented"),
-    Capability(id="suricata_integration", status="implemented"),
-    Capability(id="zeek_integration", status="implemented"),
-    Capability(id="telemetry_read_api", status="implemented"),
-    # Live capture from network interfaces is not implemented.
-    Capability(id="traffic_ingestion", status="planned"),
-    Capability(id="behavioral_detection", status="planned"),
-    Capability(id="threat_intel_enrichment", status="planned"),
-    Capability(id="ml_anomaly_signals", status="planned"),
-    Capability(id="incident_correlation", status="implemented"),  # Phase 2C (ADR-006)
-    Capability(id="response_actions", status="planned"),
-)
 
 
 def _dep(result: CheckResult) -> DependencyStatus:
@@ -110,14 +83,44 @@ async def ready(request: Request, response: Response) -> ReadyResponse:
     )
 
 
+async def _intel_enabled(engine: AsyncEngine, limit_s: float) -> int | None:
+    async def run() -> int:
+        async with engine.connect() as conn:
+            return int(
+                await conn.scalar(text("SELECT count(*) FROM intel_providers WHERE enabled")) or 0
+            )
+
+    try:
+        return await asyncio.wait_for(run(), timeout=limit_s)
+    except (SQLAlchemyError, OSError, TimeoutError):
+        return None
+
+
+async def probe(request: Request) -> Probe:
+    state = request.app.state
+    timeout = state.settings.dependency_timeout_seconds
+    db, rd = await asyncio.gather(
+        check_database(state.engine, state.expected_revision, timeout),
+        check_redis(state.redis, timeout),
+    )
+    db_ok = db.status == "up"
+    return Probe(
+        deps={"database": db_ok, "redis": rd.status == "up"},
+        telemetry_access=state.settings.telemetry_access,
+        intel_providers_enabled=await _intel_enabled(state.engine, timeout) if db_ok else None,
+    )
+
+
 @api_router.get("/system/info", response_model=SystemInfo)
 async def system_info(request: Request) -> SystemInfo:
-    """Non-sensitive build and capability information."""
+    """Non-sensitive build and capability information. Capability states are
+    derived per request from configuration and live dependency checks
+    (``agnobet_api.capabilities``)."""
     return SystemInfo(
         name="AgNobet",
         version=__version__,
         api_version="v1",
         schema_version=SCHEMA_VERSION,
         environment=request.app.state.settings.env,
-        capabilities=list(CAPABILITIES),
+        capabilities=resolve(await probe(request)),
     )

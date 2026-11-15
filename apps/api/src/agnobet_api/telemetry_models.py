@@ -27,6 +27,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import INET, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
@@ -34,6 +35,16 @@ from sqlalchemy.orm import Mapped, mapped_column
 from agnobet_api.db import Base
 
 RUN_STATUSES = ("running", "failed", "published", "persisted")
+
+OBSERVABLE_SQL = {
+    "dns_query": "lower(rtrim(coalesce(attributes->>'dns.query', "
+    "attributes->>'dns.queries.0.rrname'), '.'))",
+    "http_host": "lower(split_part(coalesce(attributes->>'http.host', "
+    "attributes->>'http.hostname'), ':', 1))",
+    "tls_sni": "lower(rtrim(attributes->>'ssl.server_name', '.'))",
+}
+"""Normalized observable names (Phase 3A). The matcher queries these exact
+expressions so PostgreSQL uses the expression indexes of migration 0006."""
 CLASSIFICATIONS = ("lab_fixture", "authorized_capture")
 
 
@@ -126,6 +137,12 @@ class NetworkObservation(Base):
         Index("ix_obs_src_ip", "src_ip"),
         Index("ix_obs_dst_ip", "dst_ip"),
         Index("ix_obs_community_id", "community_id"),
+        # Added in 0006 (threat-intelligence matching): persisted-at watermark and
+        # normalized observables (see migration for the exact expressions).
+        Index("ix_obs_persisted", "persisted_at"),
+        Index("ix_obs_dns_query", text(OBSERVABLE_SQL["dns_query"])),
+        Index("ix_obs_http_host", text(OBSERVABLE_SQL["http_host"])),
+        Index("ix_obs_tls_sni", text(OBSERVABLE_SQL["tls_sni"])),
     )
 
 

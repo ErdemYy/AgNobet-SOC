@@ -39,6 +39,8 @@ and what production still requires. Design rationale: [ADR-004](../adr/ADR-004-a
 | `POST /api/v1/incidents/{id}/notes` | 401 | ✓ visible incidents | ✓ |
 | `POST /api/v1/incidents/{id}/assign` | 401 | ✓ claim unassigned / release own | ✓ any active user |
 | `POST /api/v1/incidents/{id}/{transition,disposition,severity}` | 401 | ✓ assignee only; reopening a closed case → 403 | ✓ |
+| `GET /api/v1/intelligence/{summary,providers,providers/{id},indicators,indicators/{id},matches,vulnerabilities}` | 401 | ✓ feed data; matches/counts sensor-scoped; no provider URL/config/history | ✓ incl. refresh history |
+| `POST /api/v1/intelligence/providers/{id}/refresh` (queues only) | 401 | 403 | ✓ |
 | `POST /api/v1/admin/sensors`, `PATCH /api/v1/admin/sensors/{id}` | 401 | 403 | ✓ |
 | `GET/POST /api/v1/admin/users`, `PATCH /api/v1/admin/users/{id}` | 401 | 403 | ✓ |
 | `POST /api/v1/admin/users/{id}/password`, `…/sessions/revoke`, `GET …/sessions` | 401 | 403 | ✓ |
@@ -70,7 +72,8 @@ enumerates all routes from the OpenAPI model and fails on any gap.
 | 409 | `invalid_transition`, `disposition_required`, `incident_closed`, `no_changes`, `note_conflict` | lifecycle conflicts |
 | 413 | `payload_too_large` | request body over 64 KiB (checked before parsing) |
 | 422 | `reason_required`, `assignee_invalid` | missing reason / unknown or inactive assignee |
-| 503 | `detections_unavailable` / `incidents_unavailable` | detection / incident tables unreachable |
+| 409 | `provider_disabled`, `provider_unconfigured`, `refresh_in_progress` | intel refresh cannot be queued |
+| 503 | `detections_unavailable` / `incidents_unavailable` / `intelligence_unavailable` | tables unreachable |
 | 503 | `auth_unavailable` / `telemetry_disabled` | Redis or DB unavailable for auth (fail closed) / telemetry disabled |
 
 ## Local procedures

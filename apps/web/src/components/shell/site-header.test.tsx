@@ -27,7 +27,7 @@ function ui(role: "admin" | "analyst" | null, fetchImpl?: typeof fetch, dict = t
 }
 
 const navIds = () =>
-  ["nav-telemetry", "nav-detections", "nav-incidents", "nav-sensors", "nav-users", "nav-audit"].filter((id) => screen.queryAllByTestId(id).length > 0);
+  ["nav-telemetry", "nav-detections", "nav-incidents", "nav-intelligence", "nav-sensors", "nav-users", "nav-audit"].filter((id) => screen.queryAllByTestId(id).length > 0);
 
 describe("SiteHeader: role-gated navigation", () => {
   beforeEach(() => {
@@ -49,7 +49,7 @@ describe("SiteHeader: role-gated navigation", () => {
 
   it("analysts get telemetry + sensors and NO admin links", () => {
     ui("analyst");
-    expect(navIds()).toEqual(["nav-telemetry", "nav-detections", "nav-incidents", "nav-sensors"]);
+    expect(navIds()).toEqual(["nav-telemetry", "nav-detections", "nav-incidents", "nav-intelligence", "nav-sensors"]);
     expect(screen.queryAllByTestId("nav-users")).toHaveLength(0);
     expect(screen.queryAllByTestId("nav-audit")).toHaveLength(0);
     expect(screen.getByTestId("user-name")).toHaveTextContent("Ana Analist");
@@ -59,7 +59,7 @@ describe("SiteHeader: role-gated navigation", () => {
 
   it("admins additionally get users and audit", () => {
     ui("admin");
-    expect(navIds()).toEqual(["nav-telemetry", "nav-detections", "nav-incidents", "nav-sensors", "nav-users", "nav-audit"]);
+    expect(navIds()).toEqual(["nav-telemetry", "nav-detections", "nav-incidents", "nav-intelligence", "nav-sensors", "nav-users", "nav-audit"]);
     expect(screen.getAllByTestId("nav-users")[0]).toHaveAttribute("href", "/admin/users");
     expect(screen.getAllByTestId("nav-audit")[0]).toHaveAttribute("href", "/admin/audit");
     expect(screen.getAllByTestId("role-badge")[0]).toHaveTextContent(tr.auth.roles.admin);
@@ -76,6 +76,21 @@ describe("SiteHeader: role-gated navigation", () => {
     expect(screen.getAllByTestId("role-badge")[0]).toHaveTextContent("Analyst");
     expect(screen.getAllByTestId("nav-sensors")[0]).toHaveTextContent("Sensors");
     expect(screen.getAllByTestId("nav-incidents")[0]).toHaveTextContent("Incidents");
+    expect(screen.getAllByTestId("nav-intelligence")[0]).toHaveTextContent("Intelligence");
+  });
+
+  it("offers the intelligence link to every signed-in role, in Turkish by default", () => {
+    for (const role of ["analyst", "admin"] as const) {
+      const view = ui(role);
+      expect(screen.getAllByTestId("nav-intelligence")[0]).toHaveAttribute("href", "/intelligence");
+      expect(screen.getAllByTestId("nav-intelligence")[0]).toHaveTextContent(tr.nav.intelligence);
+      view.unmount();
+    }
+  });
+
+  it("does not offer the intelligence link to anonymous visitors", () => {
+    ui(null);
+    expect(screen.queryAllByTestId("nav-intelligence")).toHaveLength(0);
   });
 
   it("offers the incidents link to every signed-in role, in Turkish by default", () => {

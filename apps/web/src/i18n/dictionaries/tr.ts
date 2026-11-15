@@ -2,11 +2,13 @@
 import { appTr } from "./app-tr";
 import { detectTr } from "./detect-tr";
 import { incidentTr } from "./incident-tr";
+import { intelTr } from "./intel-tr";
 
 export const tr = {
   ...appTr,
   ...detectTr,
   ...incidentTr,
+  ...intelTr,
   meta: {
     title: "AğNöbet — Ağ Tespit ve Müdahale Platformu",
     description:
@@ -24,6 +26,7 @@ export const tr = {
     sensors: "Sensörler",
     detections: "Tespitler",
     incidents: "Olaylar",
+    intelligence: "İstihbarat",
     users: "Kullanıcılar",
     audit: "Denetim kaydı",
   },

@@ -30,16 +30,20 @@ from pydantic import (
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from agnobet_api.config import ENV_FILES, REPO_ROOT
-from agnobet_schema.detectors import DETECTOR_CATALOG
+from agnobet_schema.detectors import DETECTOR_CATALOG, INTEL_SIGNAL_RULES
 
 DEFAULT_CONFIG_PATH = REPO_ROOT / "apps" / "correlator" / "config" / "correlation.toml"
-KNOWN_SIGNAL_RULES = frozenset(f"{d['id']}.{r}" for d in DETECTOR_CATALOG for r in d["rules"])
+KNOWN_SIGNAL_RULES = frozenset(
+    {f"{d['id']}.{r}" for d in DETECTOR_CATALOG for r in d["rules"]} | set(INTEL_SIGNAL_RULES)
+)
 Relation = Literal[
     "scan_target_match",
     "same_internal_host",
     "target_becomes_source",
     "dns_resolution",
     "same_entity",
+    "intel_destination",
+    "intel_source",
 ]
 Version = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$")]
 SEVERITY_ORDER = ("info", "low", "medium", "high", "critical")
@@ -120,6 +124,10 @@ class RuleConfig(_Strict):
     order: Literal["antecedent_first", "any"]
     max_gap_seconds: int = Field(ge=1, le=7 * 86_400)
     strength: float = Field(ge=0, le=15)
+    min_behavioral_partners_to_create: int = Field(default=0, ge=0, le=10)
+    """Phase 3A: when > 0 and every match of a signal comes from this kind of rule,
+    a *new* incident needs at least this many behavioral (non-intel) signals.
+    Attaching to an open incident is unaffected."""
 
     @field_validator("antecedent", "consequent")
     @classmethod

@@ -22,6 +22,11 @@ relation                   minimum evidence (all required)
 ``same_entity``            identical detector rule and entity key (same host pair /
                            service / domain), a *different* window, and a different
                            behavior fingerprint (a replayed duplicate is not repetition).
+``intel_destination``      (Phase 3A) the same acting host (not shared) contacted the
+                           listed address, or the listed name, that the behavioral
+                           signal is about (same destination IP or domain).
+``intel_source``           (Phase 3A) the behavioral signal's acting address is itself
+                           the listed address of the intelligence signal.
 =========================  ==============================================================
 """
 
@@ -99,6 +104,18 @@ def _relation(
             if b.dst_ip not in facts.resolved.get(a.id, frozenset()):
                 return None
             return {"actor": a.src_ip, "destination": b.dst_ip}
+        case "intel_destination":
+            if a.src_ip != b.src_ip or actor == "refused":
+                return None
+            same_ip = a.dst_ip is not None and a.dst_ip == b.dst_ip
+            same_name = a.domain is not None and a.domain == b.domain
+            if not (same_ip or same_name):
+                return None
+            return {"actor": a.src_ip, "destination": b.domain or b.dst_ip or "?"}
+        case "intel_source":
+            if a.src_ip != b.src_ip or actor == "refused":
+                return None
+            return {"actor": a.src_ip}
         case "same_entity":
             if a.rule_id != b.rule_id or a.entity_key != b.entity_key:
                 return None

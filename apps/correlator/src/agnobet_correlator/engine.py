@@ -149,6 +149,17 @@ def decide(
         return Decision("attached", hits=hits, incident_id=target, primary=hits[0], attach=attach)
 
     primary = hits[0]
+    guard = max((h.rule.min_behavioral_partners_to_create for h in hits), default=0)
+    if guard and all(h.rule.min_behavioral_partners_to_create for h in hits):
+        behavioral = {
+            v.id
+            for v in [signal, *(p for p, _ in partners.values())]
+            if v.detector != "threat_intel"
+        }
+        if len(behavioral) < guard:
+            # Intelligence on its own (or with a single behavioral signal on the same
+            # traffic) corroborates; it does not open a case.
+            return Decision("no_correlation", hits=hits)
     key = incident_key(primary)
     seed = primary.antecedent
     attach = [Attach(seed, "seed", None)]

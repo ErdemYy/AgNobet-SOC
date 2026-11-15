@@ -3,11 +3,13 @@ import type { Dictionary } from "./tr";
 import { appEn } from "./app-en";
 import { detectEn } from "./detect-en";
 import { incidentEn } from "./incident-en";
+import { intelEn } from "./intel-en";
 
 export const en: Dictionary = {
   ...appEn,
   ...detectEn,
   ...incidentEn,
+  ...intelEn,
   meta: {
     title: "AğNöbet — Network Detection & Response",
     description:
@@ -25,6 +27,7 @@ export const en: Dictionary = {
     sensors: "Sensors",
     detections: "Detections",
     incidents: "Incidents",
+    intelligence: "Intelligence",
     users: "Users",
     audit: "Audit log",
   },

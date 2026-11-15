@@ -1,0 +1,94 @@
+# AğNöbet threat-intelligence configuration (ADR-007).
+#
+# Versioned: bump `config_version` when a provider setting or a signal rule
+# changes (it is part of the deterministic intel signal id).
+#
+# Data only. Provider URLs must match the per-kind outbound allowlist compiled
+# into agnobet_intel.fetch (scheme, host and path prefix); anything else is
+# rejected at load time. API keys are NEVER configured here: they come from
+# git-ignored environment variables (see README → Threat intelligence).
+
+config_version = "2026.11.1"
+
+[matching]
+min_active_sources = 1            # sources that must currently assert the indicator
+medium_min_providers = 2          # independent providers needed for "medium"
+medium_min_provider_confidence = 75.0   # or one provider publishing >= this (0-100 scale)
+max_evidence_ids = 200
+observation_overlap_seconds = 300 # re-scan margin behind the watermark (idempotent)
+
+[retention]
+inactive_source_days = 365        # expired/revoked source records kept this long, then pruned
+                                   # (never while a match still references the indicator)
+
+# abuse.ch Feodo Tracker — botnet C2 IPs seen in the past 30 days (full snapshot).
+# Public download, CC0 (https://abuse.ch/terms-of-use/). Regenerated every 5 min;
+# abuse.ch recommends fetching at most every 5 min — we default to 15 min.
+[[providers]]
+id = "abusech-feodo"
+kind = "feodo"
+name = "abuse.ch Feodo Tracker (botnet C2 IPs)"
+enabled = true
+url = "https://feodotracker.abuse.ch/downloads/ipblocklist.json"
+refresh_interval_seconds = 900
+stale_after_seconds = 86400
+
+# abuse.ch ThreatFox — community IOCs (ip:port, domain, url, hashes).
+# Requires an abuse.ch Auth-Key (AGNOBET_INTEL_ABUSECH_AUTH_KEY). Non-commercial
+# use free under fair use; commercial use may need a Spamhaus subscription.
+[[providers]]
+id = "abusech-threatfox"
+kind = "threatfox"
+name = "abuse.ch ThreatFox (IOCs)"
+enabled = true
+url = "https://threatfox-api.abuse.ch/api/v1/"
+refresh_interval_seconds = 3600
+stale_after_seconds = 172800
+days = 1
+
+# AlienVault / LevelBlue OTX — indicators from the account's subscribed pulses.
+# Requires an OTX API key (AGNOBET_INTEL_OTX_API_KEY).
+[[providers]]
+id = "alienvault-otx"
+kind = "otx"
+name = "AlienVault OTX (subscribed pulses)"
+enabled = true
+url = "https://otx.alienvault.com/api/v1/pulses/subscribed"
+refresh_interval_seconds = 3600
+stale_after_seconds = 172800
+max_pages = 20
+
+# CISA Known Exploited Vulnerabilities — a VULNERABILITY catalog (CVE ids),
+# never network indicators. Fetched from CISA's official GitHub mirror
+# (cisagov/kev-data, CC0) because cisa.gov answers 403 to automated clients.
+[[providers]]
+id = "cisa-kev"
+kind = "kev"
+name = "CISA Known Exploited Vulnerabilities"
+enabled = true
+url = "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+refresh_interval_seconds = 21600
+stale_after_seconds = 259200
+
+# SYNTHETIC laboratory provider (committed fixture, RFC 5737 / .test values).
+# Disabled by default; enable for lab verification with
+# AGNOBET_INTEL_LAB_FIXTURE=true. Its indicators only ever match lab
+# (lab_simulation) observations.
+[[providers]]
+id = "lab-fixture"
+kind = "lab_fixture"
+name = "AğNöbet laboratory fixture (synthetic)"
+enabled = false
+url = "fixture:lab-indicators-v1.json"
+refresh_interval_seconds = 3600
+stale_after_seconds = 31536000
+
+# Second, independent SYNTHETIC provider (multi-source and subdomain semantics tests).
+[[providers]]
+id = "lab-fixture-b"
+kind = "lab_fixture"
+name = "AğNöbet laboratory fixture B (synthetic)"
+enabled = false
+url = "fixture:lab-indicators-b-v1.json"
+refresh_interval_seconds = 3600
+stale_after_seconds = 31536000

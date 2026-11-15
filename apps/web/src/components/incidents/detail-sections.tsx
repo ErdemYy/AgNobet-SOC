@@ -29,16 +29,12 @@ export function SignalsSection({ detail, labels, locale }: { detail: IncidentDet
       ),
     },
     {
-      key: "role",
-      header: t.columns.role,
-      cell: (s) => <Chip tone={s.role === "duplicate" ? "muted" : "primary"}>{roles[s.role] ?? s.role}</Chip>,
-    },
-    {
       key: "relation",
-      header: t.columns.relation,
+      header: `${t.columns.role} · ${t.columns.relation}`,
       className: "text-xs",
       cell: (s) => (
-        <span className="min-w-0 text-right md:text-left">
+        <span className="flex min-w-0 flex-col items-end gap-1 text-right md:items-start md:text-left">
+          <Chip tone={s.role === "duplicate" ? "muted" : "primary"}>{roles[s.role] ?? s.role}</Chip>
           {s.rule_id ? (
             <>
               <span className="block text-fg">{rules[s.rule_id] ?? s.rule_id}</span>
@@ -69,28 +65,21 @@ export function SignalsSection({ detail, labels, locale }: { detail: IncidentDet
       cell: (s) => <span className="min-w-0 text-right break-all md:text-left">{flowText(s)}</span>,
     },
     {
-      key: "observed",
-      header: t.columns.observed,
-      className: "font-mono text-xs",
-      cell: (s) => (
-        <span className="text-right md:text-left">
-          <span className="block lg:whitespace-nowrap">{formatDateTime(s.first_observed_at)}</span>
-          <span className="block text-muted lg:whitespace-nowrap">→ {formatDateTime(s.last_observed_at)}</span>
-        </span>
-      ),
-    },
-    {
       key: "independence",
-      header: t.columns.independence,
+      header: `${t.columns.observed} · ${t.columns.independence}`,
       className: "font-mono text-xs",
       cell: (s) => {
         const sc = scored.get(s.id);
         const value = sc ? sc.independence : s.independence;
         const counted = sc ? sc.counted : s.role !== "duplicate" && value > 0;
         return (
-          <span className="text-right md:text-left" data-testid="incident-signal-independence" data-counted={counted ? "true" : "false"}>
-            <span className="block text-fg">{value.toFixed(2)}</span>
-            {!counted && <span className="block text-warning">{s.role === "duplicate" ? labels.risk.duplicateNotCounted : labels.risk.notCounted}</span>}
+          <span className="min-w-0 text-right md:text-left">
+            <span className="block">{formatDateTime(s.first_observed_at)}</span>
+            <span className="block text-muted">→ {formatDateTime(s.last_observed_at)}</span>
+            <span className="mt-1 block" data-testid="incident-signal-independence" data-counted={counted ? "true" : "false"}>
+              <span className="block text-fg">{value.toFixed(2)}</span>
+              {!counted && <span className="block text-warning">{s.role === "duplicate" ? labels.risk.duplicateNotCounted : labels.risk.notCounted}</span>}
+            </span>
           </span>
         );
       },

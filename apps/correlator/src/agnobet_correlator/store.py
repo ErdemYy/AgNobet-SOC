@@ -245,11 +245,34 @@ def _closeness(a: SignalView, b: SignalView, max_gap: int) -> float:
     return max(0.0, 1.0 - gap / max_gap) if max_gap else 0.0
 
 
+async def flow_keys(conn: AsyncConnection, views: list[SignalView]) -> dict[UUID, frozenset[str]]:
+    """Flow identifiers of the members' evidence observations (one query)."""
+    ids = list({e for v in views for e in v.event_ids})
+    if not ids:
+        return {}
+    O = NetworkObservation  # noqa: E741, N806
+    rows = (
+        await conn.execute(
+            select(O.id, O.community_id, O.engine, O.engine_record_id).where(O.id.in_(ids))
+        )
+    ).all()
+    out: dict[UUID, frozenset[str]] = {}
+    for oid, community, engine, record in rows:
+        k = {f"obs:{oid}"}
+        if community:
+            k.add(f"cid:{community}")
+        if record:
+            k.add(f"{engine}:{record}")
+        out[oid] = frozenset(k)
+    return out
+
+
 def _score(
     members: list[tuple[SignalView, str, str | None, UUID | None]],
     anchor: str,
     loaded: LoadedConfig,
     resolver: EntityResolver,
+    keys: dict[UUID, frozenset[str]] | None = None,
 ) -> Score:
     views = {v.id: v for v, *_ in members}
     built: list[Member] = []
@@ -259,7 +282,7 @@ def _score(
         if rule is not None and partner in views:
             close = _closeness(views[partner], view, rule.max_gap_seconds)
         built.append(Member(view, role, rule_id, close))
-    return score(built, resolver.internal(anchor), loaded.config)
+    return score(built, resolver.internal(anchor), loaded.config, keys)
 
 
 def _entities(views: list[SignalView], resolver: EntityResolver) -> set[tuple[str, str, str]]:
@@ -362,7 +385,7 @@ async def _refresh(
 ) -> tuple[Score, dict[str, Any], list[SignalView]]:
     rows = await _members(conn, incident_id)
     members = [(v, r.role, r.rule_id, r.partner_signal_id) for v, r in rows]
-    result = _score(members, anchor, loaded, resolver)
+    result = _score(members, anchor, loaded, resolver, await flow_keys(conn, [v for v, _ in rows]))
     stored = {v.id: r.stored_independence for v, r in rows}
     for sid, ind in result.independence.items():
         if stored.get(sid) != ind:  # only rows whose weight actually changed
@@ -409,7 +432,7 @@ async def _create(
         )
         for a in d.attach
     ]
-    sc = _score(members, anchor, loaded, resolver)
+    sc = _score(members, anchor, loaded, resolver, await flow_keys(conn, views))
     agg = _aggregate(views)
     title_en, title_tr = text.title(primary)
     summary_en, summary_tr = text.summary(d.hits)

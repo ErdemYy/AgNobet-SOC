@@ -13,6 +13,7 @@ members = [
     "agnobet-correlator",
     "agnobet-detector",
     "agnobet-ingest",
+    "agnobet-intel",
     "agnobet-schema",
     "agnobet-workspace",
 ]
@@ -124,6 +125,33 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "pydantic-settings", specifier = ">=2.11,<3" },
     { name = "redis", specifier = ">=6.4" },
+    { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.44,<2.1" },
+]
+
+[[package]]
+name = "agnobet-intel"
+version = "0.1.0"
+source = { editable = "apps/intel" }
+dependencies = [
+    { name = "agnobet-api" },
+    { name = "agnobet-detector" },
+    { name = "agnobet-schema" },
+    { name = "asyncpg" },
+    { name = "httpx" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "sqlalchemy", extra = ["asyncio"] },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "agnobet-api", editable = "apps/api" },
+    { name = "agnobet-detector", editable = "apps/detector" },
+    { name = "agnobet-schema", editable = "packages/schema" },
+    { name = "asyncpg", specifier = ">=0.30" },
+    { name = "httpx", specifier = ">=0.28" },
+    { name = "pydantic", specifier = ">=2.12,<3" },
+    { name = "pydantic-settings", specifier = ">=2.11,<3" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.44,<2.1" },
 ]
 

@@ -1,0 +1,9 @@
+{
+  "schema": "agnobet-lab-intel/1",
+  "notice": "SYNTHETIC laboratory provider B (independent of A) for AgNobet tests. Documentation addresses and reserved .test names only.",
+  "indicators": [
+    {"id": "lab-b-001", "type": "ipv4", "value": "203.0.113.20", "classification": "lab_c2", "confidence": 70, "tags": ["lab"]},
+    {"id": "lab-b-002", "type": "domain", "value": "tunnel2c-lab.test", "classification": "lab_tunnel", "match_subdomains": true, "tags": ["lab"]},
+    {"id": "lab-b-003", "type": "ipv4", "value": "203.0.113.30", "classification": "lab_expired", "expires_at": "2026-01-01T00:00:00Z"}
+  ]
+}

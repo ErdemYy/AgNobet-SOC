@@ -1,0 +1,25 @@
+{
+  "schema": "agnobet-lab-intel/1",
+  "notice": "SYNTHETIC laboratory provider A for AgNobet tests. RFC 5737 documentation addresses and reserved .test names only. Not real threat intelligence.",
+  "indicators": [
+    {"id": "lab-a-001", "type": "ipv4", "value": "203.0.113.20", "classification": "lab_c2", "confidence": 60, "tags": ["lab", "beacon"], "first_seen": "2026-02-01T00:00:00Z", "last_seen": "2026-03-01T08:00:00Z"},
+    {"id": "lab-a-002", "type": "domain", "value": "beacon-lab.test", "classification": "lab_c2", "confidence": 50, "tags": ["lab"], "first_seen": "2026-02-01T00:00:00Z"},
+    {"id": "lab-a-003", "type": "domain", "value": "figm0ybdny8cmvoy.test", "classification": "lab_dga", "confidence": 40, "tags": ["lab", "dga"]},
+    {"id": "lab-a-004", "type": "url", "value": "http://beacon-lab.test/check-in", "classification": "lab_c2", "tags": ["lab"]},
+    {"id": "lab-a-005", "type": "ipv4", "value": "198.51.100.77", "classification": "lab_scanner", "confidence": 55, "tags": ["lab", "scanner"]},
+    {"id": "lab-a-006", "type": "domain", "value": "tunnel2c-lab.test", "classification": "lab_tunnel", "tags": ["lab"]},
+    {"id": "lab-a-007", "type": "ipv4", "value": "203.0.113.30", "classification": "lab_expired", "tags": ["lab"], "expires_at": "2026-01-01T00:00:00Z"},
+    {"id": "lab-a-008", "type": "ipv4", "value": "198.51.100.40", "classification": "lab_revoked", "tags": ["lab"], "revoked": true},
+    {"id": "lab-a-009", "type": "domain", "value": "beacon-lab-cdn.test", "classification": "lab_lookalike", "tags": ["lab"]},
+    {"id": "lab-a-010", "type": "ja3", "value": "e7d705a3286e19ea42f587b344ee6865", "classification": "lab_unobservable", "tags": ["lab"]},
+    {"id": "lab-a-011", "type": "cidr", "value": "192.0.2.0/24", "classification": "lab_range", "tags": ["lab"]},
+    {"id": "lab-a-001", "type": "ipv4", "value": "203.0.113.20", "classification": "lab_c2", "confidence": 60, "tags": ["lab", "beacon"], "first_seen": "2026-02-01T00:00:00Z", "last_seen": "2026-03-01T08:00:00Z"},
+    {"id": "lab-a-p01", "type": "ipv4", "value": "10.40.0.66", "classification": "poisoning_attempt"},
+    {"id": "lab-a-p02", "type": "url", "value": "javascript:alert(1)", "classification": "hostile"},
+    {"id": "lab-a-p03", "type": "domain", "value": "evil\u202etset.test", "classification": "hostile"},
+    {"id": "lab-a-p04", "type": "url", "value": "http://user:pw@beacon-lab.test/", "classification": "hostile"},
+    {"id": "lab-a-p05", "type": "domain", "value": "<script>alert(1)</script>.test", "classification": "hostile"},
+    {"id": "lab-a-p06", "type": "cidr", "value": "203.0.0.0/8", "classification": "too_broad"},
+    {"id": "lab-a-p07", "type": "ipv4", "value": "203.0.113.21", "classification": "<img src=x onerror=alert(1)>", "tags": ["<script>", "lab"]}
+  ]
+}

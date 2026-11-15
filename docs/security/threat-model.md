@@ -103,6 +103,25 @@ Threats to the new incident actions (STRIDE) and their controls:
 | Unfounded incidents / misleading claims | `IncidentCase` needs a ≥ 2-signal basis; explicit relations; shared/NAT addresses refused; no `contained` state; wording forbids compromise/containment claims | `rules.py`, `entities.py`, `text.py`, schema 1.3 | `test_core.py`, `test_scenario_correlates_through_real_engines` |
 | Score inflation by replay | fingerprint dedup (weight 0), overlap-aware independence | `scoring.py` | `test_duplicates_add_nothing`, `test_same_pcap_analyzed_again_yields_duplicates_only` |
 
+## Controls added in Phase 3A
+
+| Threat | Control | Verified by |
+|---|---|---|
+| SSRF via provider URLs | per-kind allowlist checked at config load and per request; admins cannot change URLs via the API | `TestFetch::test_allowlist`, `TestConfig::test_invalid_configs` |
+| Private-address / metadata-service fetch | resolve first, refuse if any address is non-global | `test_private_resolution_is_refused` |
+| Redirect abuse | 3xx refused | `test_redirects_are_refused`, integration outage test |
+| Oversized feeds, decompression bombs | declared and decoded byte caps while streaming | `test_size_limits_and_decompression_bomb` |
+| Hostile JSON (depth, encoding) | depth pre-scan, strict UTF-8, bounded records | `test_json_depth_encoding_and_repairs`, `test_corrupt_documents` |
+| Feed poisoning (private IPs, broad CIDRs, wildcard domains, hostile metadata) | rejected with counted reasons; metadata reduced to bounded scalars | `test_non_global_or_invalid_ips…`, `test_lab_fixture_rejections` |
+| Provider outage / corrupt feed deletes intelligence | failures change no data; degraded/failed status | `test_outage_and_corrupt_feeds_keep_previous_intelligence` |
+| Stale/expired/revoked intelligence treated as current | active = not revoked, not expired, provider fresh | `test_expired_revoked_and_stale_sources_never_match` |
+| Credential exposure | keys only from env, `SecretStr`, never stored/logged/returned | `test_secret_never_in_error`, `test_providers_…_never_expose_keys`, `test_unconfigured_provider_is_never_contacted` |
+| Unauthorized refresh / CSRF | admin-only, CSRF token, audited | `test_refresh_is_admin_only_csrf_protected_queued_and_audited` |
+| Cross-sensor leakage | matches and match counts sensor-scoped | `test_matches_and_counts_follow_sensor_visibility` |
+| Stored XSS from feed metadata | rendered as text only | API returns verbatim; Vitest XSS test |
+| Duplicate/replay signal inflation | deterministic ids, flow-identity independence | `test_refresh_match_signal_and_idempotent_replay`, `test_same_flow_adds_no_independent_evidence`, real-engine chain test |
+| Lab data contaminating real data | synthetic sources only match lab observations | `test_lab_fixture_domains_dns_side_and_origin_isolation` |
+
 ## Risks and unresolved controls
 
 | ID | Risk | STRIDE | Priority | Status / plan |
@@ -119,6 +138,9 @@ Threats to the new incident actions (STRIDE) and their controls:
 | R-23 | Risk score read as a probability of attack. | — (safety) | Medium | Labelled heuristic in API (`score_basis`), UI and docs; full breakdown shown. |
 | R-24 | One correlation worker (~28 ms/signal on dev hardware) can lag behind large bursts. | D | Low now | Lag visible in `agnobet-correlate status`; batch queries / partitioned workers before production volumes. |
 | R-03 | Incident dispositions / future response actions could be abused. | T, E | Medium | Phase 2C: dispositions only via authenticated, authorized, audited analyst actions; no response actions exist. Phase 5 response actions require approval + audit + dry-run. |
+| R-25 | DNS rebinding between the resolver check and httpx's own resolution. | T | Low | Fixed allowlisted provider hosts; pin connections to the checked address before adding user-configurable sources. |
+| R-26 | Reputation feeds list shared/reassigned infrastructure (false positives) or miss new infrastructure. | — | Medium | Low severity by default, corroboration-only correlation, provenance and limitations shown. |
+| R-27 | Optional providers' terms restrict redistribution. | — (legal) | Medium | Documented in intel-sources-and-licensing.md; data stays local. |
 | R-12 | Analysed PCAPs and engine logs on disk (`data/runs/`) may contain sensitive traffic of authorised captures. | I | Medium | Git-ignored, local only. Add retention/deletion policy and access controls before analysing real captures at scale. |
 | R-13 | A malicious PCAP could exploit an engine parser. | E, D | Medium | Engines are isolated (no network, no caps, read-only, non-root, limits, timeout). Keep images patched; Suricata runs as image uid 998, not `nobody` (ADR-003). |
 | R-14 | Launching engines via the Docker CLI implies the operator controls the Docker daemon (root-equivalent on the host). | E | Medium | Inherent to local container execution; use a dedicated operator account; evaluate rootless Docker/Podman. |

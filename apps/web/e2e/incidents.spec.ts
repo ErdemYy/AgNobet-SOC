@@ -184,7 +184,10 @@ test("a concurrent change shows the conflict notice instead of overwriting", asy
   expect(r.status).toBe(200);
   // This (stale) page now tries its own change.
   await page.getByTestId("action-note-body").fill("conflict probe");
-  await page.getByTestId("action-severity-select").selectOption({ index: 1 });
+  const select = page.getByTestId("action-severity-select");
+  const currentSeverity = await select.inputValue();
+  const values = await select.locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+  await select.selectOption(values.find((v) => v !== currentSeverity)!); // a real change, so Save is enabled
   await page.getByTestId("action-severity-reason").fill("e2e conflict probe");
   await page.getByTestId("action-severity-submit").click();
   await expect(page.getByTestId("incident-conflict")).toBeVisible();

@@ -13,7 +13,12 @@ confidence         ``confidence_points`` x independence-weighted mean detector
                    confidence (heuristic confidences, ADR-005)
 independent        ``independent_signal_points`` x (effective signals - 1),
                    capped. A signal's *independence* is the share of its
-                   evidence observations not already used by an earlier
+                   evidence observations whose *flow* was not already used by an
+                   earlier counted signal (model 2: an observation's flow keys are
+                   its Community ID and its engine record id — Zeek uid shared by
+                   conn/http/dns logs, Suricata flow_id — so two records of the
+                   same session, e.g. a beacon flow and the HTTP log line an intel
+                   match points at, are one piece of evidence)
                    counted signal; duplicates (same behavior fingerprint,
                    e.g. a replayed PCAP) have independence 0.
 diversity          ``detector_diversity_points`` x (distinct detectors - 1), capped
@@ -32,6 +37,7 @@ amount scaled by how much new evidence it brings.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
@@ -39,7 +45,8 @@ from uuid import UUID
 from agnobet_correlator.config import SEVERITY_ORDER, CorrelationConfig
 from agnobet_correlator.model import SEVERITY_RANK, SignalView
 
-SCORE_MODEL = "agnobet-risk-1"
+SCORE_MODEL = "agnobet-risk-2"
+"""1: overlap by observation id (Phase 2C). 2: overlap by flow identity (Phase 3A)."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,10 +85,27 @@ def _component(cid: str, points: float, maximum: float, **inputs: Any) -> dict[s
     return {"id": cid, "points": round(points, 2), "max": round(maximum, 2), "inputs": inputs}
 
 
-def score(members: list[Member], anchor_internal: bool, config: CorrelationConfig) -> Score:
+def score(
+    members: list[Member],
+    anchor_internal: bool,
+    config: CorrelationConfig,
+    flow_keys: Mapping[UUID, frozenset[str]] | None = None,
+) -> Score:
+    """``flow_keys`` maps an observation id to its flow identifiers; unknown ids
+    count as their own flow (pure tests, deleted observations)."""
+    keys = flow_keys or {}
     sc = config.scoring
-    ordered = sorted(members, key=lambda m: (m.signal.first_observed_at, str(m.signal.id)))
-    used: set[UUID] = set()
+    # Behavioral evidence claims its flows first; intelligence signals (reputation
+    # about the same traffic) only add flows no behavioral member covers.
+    ordered = sorted(
+        members,
+        key=lambda m: (
+            m.signal.detector == "threat_intel",
+            m.signal.first_observed_at,
+            str(m.signal.id),
+        ),
+    )
+    used: set[str] = set()
     independence: dict[UUID, float] = {}
     counted: list[Member] = []
     for m in ordered:
@@ -89,9 +113,12 @@ def score(members: list[Member], anchor_internal: bool, config: CorrelationConfi
             independence[m.signal.id] = 0.0
             continue
         events = set(m.signal.event_ids)
-        fresh = len(events - used) / len(events) if events else 0.0
+        per_event = [keys.get(e) or frozenset({f"obs:{e}"}) for e in events]
+        new = sum(1 for k in per_event if not (k & used))
+        fresh = new / len(events) if events else 0.0
         independence[m.signal.id] = round(fresh, 4)
-        used |= events
+        for k in per_event:
+            used |= k
         if fresh > 0:
             counted.append(m)
 

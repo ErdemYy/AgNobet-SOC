@@ -1,0 +1,25 @@
+[project]
+name = "agnobet-intel"
+version = "0.1.0"
+description = "AgNobet threat intelligence (Phase 3A): provider adapters, safe fetching, indicator normalization, matching against persisted telemetry."
+requires-python = ">=3.12"
+dependencies = [
+  "agnobet-schema",
+  "agnobet-api",
+  "agnobet-detector",
+  "httpx>=0.28",
+  "pydantic>=2.12,<3",
+  "pydantic-settings>=2.11,<3",
+  "sqlalchemy[asyncio]>=2.0.44,<2.1",
+  "asyncpg>=0.30",
+]
+
+[project.scripts]
+agnobet-intel = "agnobet_intel.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agnobet_intel"]

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from httpx import AsyncClient
 
-from agnobet_api.routes import CAPABILITIES
+from agnobet_api.capabilities import REGISTRY, Probe, resolve
 
 
 async def test_live_ok_without_dependencies(offline_client: AsyncClient) -> None:
@@ -29,7 +29,9 @@ async def test_ready_leaks_no_connection_details(offline_client: AsyncClient) ->
         assert needle not in text
 
 
-async def test_system_info(offline_client: AsyncClient) -> None:
+async def test_system_info_reports_unreachable_dependencies(offline_client: AsyncClient) -> None:
+    """Dependencies genuinely down: built capabilities that need them are
+    ``unavailable`` (never "implemented"), dependency-free ones stay implemented."""
     r = await offline_client.get("/api/v1/system/info")
     assert r.status_code == 200
     body = r.json()
@@ -37,23 +39,74 @@ async def test_system_info(offline_client: AsyncClient) -> None:
     assert body["api_version"] == "v1"
     # Schema 1.1 since Phase 1 (NetworkEvent.source, ssh kind); 1.0 payloads stay valid.
     assert body["schema_version"] == "1.1"
-    ids = {c["id"]: c["status"] for c in body["capabilities"]}
-    assert ids["health_checks"] == "implemented"
-    # Phase 1 (verified with real engines): offline PCAP analysis only.
-    for implemented in ("offline_pcap_analysis", "suricata_integration", "zeek_integration"):
-        assert ids[implemented] == "implemented"
-    # No detection capability may be advertised before it exists.
+    caps = {c["id"]: c for c in body["capabilities"]}
+    assert {c["id"] for c in body["capabilities"]} == {s.id for s in REGISTRY}
+    assert caps["health_checks"]["status"] == "implemented"
+    assert caps["data_contracts_v1"]["status"] == "implemented"
+    for needs_db in (
+        "authentication",
+        "behavioral_detection",
+        "incident_correlation",
+        "telemetry_read_api",
+        "threat_intel_enrichment",
+        "audit_log_persistence",
+    ):
+        assert caps[needs_db]["status"] == "unavailable", needs_db
+        assert caps[needs_db]["detail"] == "database_unavailable"
     for planned in (
         "traffic_ingestion",
-        "behavioral_detection",
         "ml_anomaly_signals",
-        "authentication",
+        "response_actions",
+        "sensor_enrollment",
     ):
-        assert ids[planned] == "planned"
-    # Phase 2C: correlation into incidents works end to end (real-engine test).
-    assert ids["incident_correlation"] == "implemented"
-    assert ids["response_actions"] == "planned"  # nothing is ever contained or blocked
-    assert len(ids) == len(CAPABILITIES)
+        assert caps[planned]["status"] == "planned", planned
+    # Worker/Docker dependencies cannot be seen by the API and say so.
+    assert caps["behavioral_detection"]["runtime_check"] == "not_observable"
+    assert "detection_worker" in caps["behavioral_detection"]["depends_on"]
+    text = r.text
+    for needle in ("127.0.0.1", "asyncpg", "redis://", "Errno"):
+        assert needle not in text
+
+
+def _probe(**over: object) -> Probe:
+    base: dict[str, object] = {
+        "deps": {"database": True, "redis": True},
+        "telemetry_access": "local_only",
+        "intel_providers_enabled": 1,
+    }
+    base.update(over)
+    return Probe(**base)  # type: ignore[arg-type]
+
+
+def test_capability_resolution_follows_configuration_and_dependencies() -> None:
+    def status(p: Probe) -> dict[str, tuple[str, str | None]]:
+        return {c.id: (c.status, c.detail) for c in resolve(p)}
+
+    up = status(_probe())
+    for built in (
+        "authentication",
+        "rbac",
+        "behavioral_detection",
+        "incident_correlation",
+        "telemetry_read_api",
+        "threat_intel_enrichment",
+        "offline_pcap_analysis",
+    ):
+        assert up[built] == ("implemented", None), built
+    assert up["response_actions"] == ("planned", None)
+
+    off = status(_probe(telemetry_access="disabled"))
+    assert off["telemetry_read_api"] == ("disabled", "telemetry_access_disabled")
+    assert off["incident_management_api"] == ("disabled", "telemetry_access_disabled")
+    assert off["behavioral_detection"][0] == "implemented"
+
+    no_intel = status(_probe(intel_providers_enabled=0))
+    assert no_intel["threat_intel_enrichment"] == ("disabled", "no_provider_enabled")
+
+    no_redis = status(_probe(deps={"database": True, "redis": False}))
+    assert no_redis["authentication"] == ("unavailable", "redis_unavailable")
+    assert no_redis["behavioral_detection"] == ("unavailable", "redis_unavailable")
+    assert no_redis["incident_correlation"] == ("implemented", None)  # PostgreSQL only
 
 
 async def test_security_headers_and_request_id(offline_client: AsyncClient) -> None:
@@ -129,6 +182,15 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
         "/api/v1/incidents/{incident_id}/notes",
         "/api/v1/incidents/{incident_id}/disposition",
         "/api/v1/incidents/{incident_id}/severity",
+        # Phase 3A: threat intelligence (reads for every user; refresh queueing is admin-only).
+        "/api/v1/intelligence/summary",
+        "/api/v1/intelligence/providers",
+        "/api/v1/intelligence/providers/{provider_id}",
+        "/api/v1/intelligence/providers/{provider_id}/refresh",
+        "/api/v1/intelligence/indicators",
+        "/api/v1/intelligence/indicators/{indicator_id}",
+        "/api/v1/intelligence/matches",
+        "/api/v1/intelligence/vulnerabilities",
     }
     # Telemetry stays read-only; writes exist only for auth and administration.
     for path, ops in spec["paths"].items():
@@ -139,4 +201,9 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
     for path, ops in spec["paths"].items():
         if path.startswith("/api/v1/incidents"):
             expected = {"post"} if path.rsplit("/", 1)[-1] in writes else {"get"}
+            assert set(ops) == expected, path
+    # Intelligence: the only write queues a refresh; nothing modifies feed data via HTTP.
+    for path, ops in spec["paths"].items():
+        if path.startswith("/api/v1/intelligence"):
+            expected = {"post"} if path.endswith("/refresh") else {"get"}
             assert set(ops) == expected, path

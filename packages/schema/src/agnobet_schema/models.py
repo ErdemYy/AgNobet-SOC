@@ -334,14 +334,19 @@ class DetectionSignal(ContractModel):
         if self.context is not None:
             if self.schema_version != "1.2":
                 raise ValueError("context requires schema_version 1.2")
-            if self.method is not DetectionMethod.BEHAVIORAL:
-                raise ValueError("context is defined for behavioral signals only")
+            if self.method not in {DetectionMethod.BEHAVIORAL, DetectionMethod.THREAT_INTEL}:
+                # Phase 3A: indicator-match signals use the same explainable context
+                # (conditions, window, entity, bilingual explanation). ML signals do not.
+                raise ValueError("context is defined for behavioral and threat_intel signals")
             if self.mitre_techniques != [m.technique for m in self.context.mitre]:
                 raise ValueError("mitre_techniques must match context.mitre")
             if self.context.evidence_count < len(self.event_ids):
                 raise ValueError("evidence_count cannot be below the listed event ids")
-        elif self.schema_version == "1.2" and self.method is DetectionMethod.BEHAVIORAL:
-            raise ValueError("behavioral signals at schema 1.2 must carry context")
+        elif self.schema_version == "1.2" and self.method in {
+            DetectionMethod.BEHAVIORAL,
+            DetectionMethod.THREAT_INTEL,
+        }:
+            raise ValueError("behavioral and threat_intel signals at schema 1.2 must carry context")
         if self.anomaly_score is not None and self.method is not DetectionMethod.ML_ANOMALY:
             raise ValueError("anomaly_score is only valid for ml_anomaly signals")
         if self.method is DetectionMethod.ML_ANOMALY and self.anomaly_score is None:

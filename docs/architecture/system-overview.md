@@ -79,6 +79,11 @@ avoid empty placeholders. See [ADR-001](../adr/ADR-001-architecture.md).
                                     │   correlation_processed; correlation_state heartbeat; advisory lock
                                     └── reads network_observations (scan destinations, DNS answers) and
                                         analysis_runs (PCAP hash = observation domain)
+ agnobet-intel run (Phase 3A) ── the ONLY outbound HTTPS client (allowlisted provider hosts)
+                                │   intel_providers / intel_refreshes / intel_indicators /
+                                │   intel_indicator_sources / intel_vulnerabilities / intel_matches
+                                └── reads network_observations; writes threat_intel signals into
+                                    detection_signals (picked up by agnobet-correlate)
  agnobet-ingest analyze ── Docker: Suricata 8.0.8 / Zeek 9.0.1 containers (--network none)
  Shell ── agnobet-admin (bootstrap / recovery) ──▶ PostgreSQL directly (audited; never via HTTP)
 ```
@@ -105,6 +110,13 @@ Runtime links that static analysis (Graphify) cannot see:
   `incidents.version` column (optimistic concurrency). Web `/incidents` and
   `/incidents/[id]` → `/api/v1/incidents/*` through the Next.js rewrite.
   `incident_signals.signal_id` → `detection_signals.id` is a real FK (RESTRICT).
+
+* Phase 3A: API `POST /intelligence/providers/{id}/refresh` → `intel_refreshes`
+  row `queued` → `agnobet-intel run` claims it (`FOR UPDATE SKIP LOCKED`) and
+  fetches; the API itself never connects out. Matching joins
+  `network_observations` (btree/GiST/expression indexes) in SQL; the
+  correlator reads flow keys (`community_id`, `engine_record_id`) for
+  independence. `/api/v1/system/info` runs live dependency checks.
 
 ## Module boundaries
 

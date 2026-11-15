@@ -10,7 +10,7 @@ export const SESSION_COOKIE = "__Host-agnobet_session";
 export const DEFAULT_AFTER_LOGIN = "/telemetry";
 
 /** Routes that require a session (the proxy redirects anonymous visitors from these). */
-export const PROTECTED_PREFIXES = ["/telemetry", "/detections", "/incidents", "/sensors", "/admin"] as const;
+export const PROTECTED_PREFIXES = ["/telemetry", "/detections", "/incidents", "/intelligence", "/sensors", "/admin"] as const;
 
 export function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));

@@ -10,7 +10,7 @@
 # and cannot be invented here; unknown keys and unknown relations are
 # rejected.
 
-config_version = "2026.11.1"
+config_version = "2026.11.2"   # 2026.11.2: Phase 3A intel corroboration rules
 
 [entity]
 # Hosts in these ranges count as identifiable internal hosts. Host identity
@@ -102,6 +102,40 @@ relation = "dns_resolution"
 order = "antecedent_first"
 max_gap_seconds = 7200
 strength = 14
+
+# Phase 3A: threat-intelligence corroboration. Intel signals annotate the same
+# traffic as behavioral ones, so they usually add 0 independent evidence (flow
+# identity) and never inflate scores on their own. They may attach to an open
+# incident; they create one only when they link >= 2 behavioral signals.
+[[rules]]
+id = "intel_destination_corroboration"
+version = "1.0.0"
+antecedent = [
+  "beaconing.periodic", "outbound_transfer.unusual_upload",
+  "ssh_bruteforce.failed_authentication", "ssh_bruteforce.connection_burst",
+  "port_scan.vertical", "dga.dga_like_burst", "dns_tunneling.encoded_queries",
+]
+consequent = ["threat_intel.listed_destination"]
+relation = "intel_destination"
+order = "any"
+max_gap_seconds = 7200
+strength = 4
+min_behavioral_partners_to_create = 2
+
+[[rules]]
+id = "intel_source_corroboration"
+version = "1.0.0"
+antecedent = [
+  "port_scan.vertical", "port_scan.horizontal",
+  "ssh_bruteforce.failed_authentication", "ssh_bruteforce.connection_burst",
+  "beaconing.periodic", "outbound_transfer.unusual_upload",
+]
+consequent = ["threat_intel.listed_source"]
+relation = "intel_source"
+order = "any"
+max_gap_seconds = 7200
+strength = 4
+min_behavioral_partners_to_create = 2
 
 [[rules]]
 id = "repeated_activity"

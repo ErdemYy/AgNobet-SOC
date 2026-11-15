@@ -166,6 +166,31 @@ investigation case, never proof of compromise, and AğNöbet takes no
 containment action. Design: [ADR-006](docs/adr/ADR-006-incident-correlation.md).
 Benchmark: `uv run python scripts/bench_correlation.py`.
 
+## Threat intelligence (Phase 3A)
+
+```powershell
+uv run agnobet-intel providers                       # registry, status, licensing (never keys)
+uv run agnobet-intel refresh --provider abusech-feodo # real public feed (CC0)
+uv run agnobet-intel refresh --provider cisa-kev      # CISA KEV vulnerability catalog (CC0)
+uv run agnobet-intel match                            # match indicators against persisted telemetry
+uv run agnobet-intel run                              # scheduler: queued (admin) + due refreshes, matching
+uv run agnobet-intel status
+
+# Lab verification with the synthetic providers (documentation addresses only)
+$env:AGNOBET_INTEL_LAB_FIXTURE = "true"
+uv run agnobet-intel refresh --provider lab-fixture; uv run agnobet-intel refresh --provider lab-fixture-b
+uv run agnobet-intel match; uv run agnobet-correlate run --until-idle
+```
+
+ThreatFox and OTX are optional and need keys in `.env.local`
+(`AGNOBET_INTEL_ABUSECH_AUTH_KEY`, `AGNOBET_INTEL_OTX_API_KEY`); without them
+they stay `unconfigured` and are never contacted. The API never connects to
+providers: an admin refresh from the UI is queued for the worker. A match is
+reputation context, never proof. Design: [ADR-007](docs/adr/ADR-007-threat-intelligence.md);
+licensing: [sources and licensing](docs/security/intel-sources-and-licensing.md).
+Benchmark: `uv run python scripts/bench_intel.py`. Opt-in live provider tests:
+`$env:AGNOBET_LIVE_TESTS = "1"; uv run pytest -m live`.
+
 ## Tests and quality gates
 
 ```powershell
@@ -292,10 +317,20 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
   optimistic concurrency; `/incidents` list and case pages (TR/EN) with risk
   breakdown, timeline (event / processing / analyst time) and evidence chain.
 
+* **Phase 3A:** threat intelligence (`agnobet-intel`): abuse.ch Feodo Tracker
+  and CISA KEV fetched live (KEV as a vulnerability catalog only), optional
+  ThreatFox and OTX adapters, hardened fetching (allowlist, private-address
+  refusal, no redirects, size caps, retries, conditional requests),
+  normalized indicators with per-source provenance, expiry and revocation,
+  set-based matching of IPs, CIDRs, DNS names, HTTP hosts/URLs and TLS SNI,
+  conservative intel signals, flow-aware correlation without score
+  inflation, admin-queued refreshes, `/intelligence` page (TR/EN), and an
+  accurate capability registry in `/api/v1/system/info`.
+
 ## Planned (not implemented)
 
 SSO/MFA, sensor enrollment (machine auth), live capture and log shipping,
-threat-intel enrichment, ML anomaly signals, response/containment actions,
+JA3/JA4 and file-hash matching (no telemetry field yet), ML anomaly signals, response/containment actions,
 automatic incident merging, SOC metrics dashboard, 3D Orbital Threat Map,
 cinematic landing page, ClickHouse.
 

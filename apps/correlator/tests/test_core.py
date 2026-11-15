@@ -345,7 +345,8 @@ class TestConfig:
         assert isinstance(CFG, CorrelationConfig)
         assert {r.id for r in CFG.rules} == {
             "recon_to_ssh", "recon_to_suspicious_comm", "ssh_to_beacon",
-            "dns_tunnel_to_outbound", "dga_to_beacon", "repeated_activity"}  # fmt: skip
+            "dns_tunnel_to_outbound", "dga_to_beacon", "repeated_activity",
+            "intel_destination_corroboration", "intel_source_corroboration"}  # fmt: skip
 
     @pytest.mark.parametrize(
         ("old", "new"),
@@ -368,3 +369,101 @@ class TestConfig:
     def test_oversized_config_is_rejected(self) -> None:
         with pytest.raises(ValueError, match="256 KiB"):
             parse_config(b"#" * (256 * 1024 + 1))
+
+
+# --------------------------------------------------------------------------- Phase 3A
+
+
+def intel(
+    src: str,
+    dst: str,
+    *,
+    rule: str = "listed_destination",
+    at: float = 600,
+    events: tuple[UUID, ...] | None = None,
+) -> SignalView:
+    return sig(
+        "threat_intel",
+        rule,
+        src,
+        start=at,
+        end=at + 600,
+        dst=dst,
+        severity="low",
+        confidence=0.45,
+        window=3600,
+        events=events,
+    )
+
+
+class TestIntelCorroboration:
+    def test_destination_relation_needs_same_actor_and_destination(self) -> None:
+        b = beacon("10.40.0.80", dst="203.0.113.20")
+        assert rules_of(intel("10.40.0.80", "203.0.113.20"), b) == {
+            "intel_destination_corroboration"
+        }
+        assert rules_of(intel("10.40.0.80", "203.0.113.99"), b) == set()  # other destination
+        assert rules_of(intel("10.40.0.81", "203.0.113.20"), b) == set()  # other host
+
+    def test_source_relation_links_the_listed_actor(self) -> None:
+        s = scan(src="198.51.100.77", dst="10.40.0.95")
+        listed = intel("198.51.100.77", "10.40.0.95", rule="listed_source", at=0)
+        assert rules_of(listed, s) == {"intel_source_corroboration"}
+
+    def test_intel_never_opens_a_case_from_one_behavioral_signal(self) -> None:
+        b = beacon("10.40.0.89", dst="203.0.113.31")
+        d = decide(intel("10.40.0.89", "203.0.113.31"), [b], Facts(), {}, CFG, ENT)
+        assert d.outcome == "no_correlation"
+
+    def test_intel_attaches_to_an_open_incident(self) -> None:
+        b = beacon("10.40.0.80", dst="203.0.113.20")
+        iid = uuid4()
+        d = decide(intel("10.40.0.80", "203.0.113.20"), [b], Facts(), {b.id: [membership(iid)]},
+                   CFG, ENT)  # fmt: skip
+        assert (d.outcome, d.incident_id) == ("attached", iid)
+
+    def test_intel_may_link_two_behavioral_signals_of_a_listed_actor(self) -> None:
+        s = scan(src="198.51.100.77", dst="10.40.0.95", at=10)
+        h = ssh(src="198.51.100.77", dst="10.40.0.96", at=120)
+        assert rules_of(h, s) == set()  # without intel these are not related
+        listed = intel("198.51.100.77", "10.40.0.95", rule="listed_source", at=0)
+        d = decide(listed, [s, h], Facts(), {}, CFG, ENT)
+        assert d.outcome == "created"
+        assert {a.signal.id for a in d.attach} == {listed.id, s.id, h.id}
+
+    def test_same_flow_adds_no_independent_evidence(self) -> None:
+        flows = (uuid4(), uuid4())
+        http_records = (uuid4(), uuid4())
+        b = replace(beacon("10.40.0.80"), event_ids=flows)
+        i = intel("10.40.0.80", "203.0.113.20", events=http_records, at=700)
+        keys = {
+            flows[0]: frozenset({"cid:A", "zeek:U1"}),
+            flows[1]: frozenset({"cid:B", "zeek:U2"}),
+            http_records[0]: frozenset({"zeek:U1"}),
+            http_records[1]: frozenset({"cid:B"}),
+        }
+        members = [
+            Member(b, "seed", None, None),
+            Member(i, "member", "intel_destination_corroboration", 1.0),
+        ]
+        by_flow = score(members, True, CFG, keys)
+        by_id = score(members, True, CFG)
+        assert by_flow.independence[i.id] == 0.0  # the HTTP log lines describe the beacon flows
+        assert by_id.independence[i.id] == 1.0  # model 1 would have counted them as new
+        assert by_flow.value < by_id.value
+        assert by_flow.breakdown["model"] == "agnobet-risk-2"
+
+
+def test_behavioral_evidence_is_credited_before_intelligence() -> None:
+    flows = (uuid4(), uuid4())
+    b = replace(beacon("10.40.0.80"), event_ids=flows)
+    i = intel("10.40.0.80", "203.0.113.20", events=flows, at=0)  # starts earlier, same flows
+    members = [
+        Member(i, "member", "intel_destination_corroboration", 1.0),
+        Member(b, "seed", None, None),
+    ]
+    s = score(members, True, CFG)
+    assert s.independence[b.id] == 1.0
+    assert s.independence[i.id] == 0.0
+    alone = score([Member(b, "seed", None, None)], True, CFG)
+    assert s.value == alone.value  # reputation on the same traffic adds nothing

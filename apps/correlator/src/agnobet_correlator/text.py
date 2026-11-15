@@ -16,6 +16,7 @@ DETECTOR_NAMES = {
     "dns_tunneling": ("DNS tunneling indicator", "DNS tünelleme göstergesi"),
     "dga": ("DGA-like DNS", "DGA benzeri DNS"),
     "outbound_transfer": ("unusual outbound transfer", "olağandışı dışa aktarım"),
+    "threat_intel": ("threat-intelligence", "tehdit istihbaratı"),
 }
 
 TITLES: dict[str, tuple[str, str]] = {
@@ -38,6 +39,14 @@ TITLES: dict[str, tuple[str, str]] = {
     "dga_to_beacon": (
         "DGA-like queries and beacon-like connections to a resolved address ({actor})",
         "DGA benzeri sorgular ve çözümlenen adrese beacon benzeri bağlantılar ({actor})",
+    ),
+    "intel_destination_corroboration": (
+        "Suspicious activity toward a listed destination ({destination})",
+        "Listelenmiş bir hedefe yönelik şüpheli etkinlik ({destination})",
+    ),
+    "intel_source_corroboration": (
+        "Activity from a listed address ({actor})",
+        "Listelenmiş bir adresten etkinlik ({actor})",
     ),
     "repeated_activity": (
         "Repeated {detector_en} activity: {entity}",
@@ -67,6 +76,18 @@ RELATIONS: dict[str, tuple[str, str]] = {
         "to it (within {gap}).",
         "{actor}, DNS yanıtlarında {destination} bulunan adları çözümledi ve ardından bu "
         "adrese bağlandı ({gap} içinde).",
+    ),
+    "intel_destination": (
+        "{actor} also contacted {destination}, which threat intelligence lists (reputation "
+        "context, not proof; it adds no independent evidence for the same traffic).",
+        "{actor} ayrıca tehdit istihbaratının listelediği {destination} hedefiyle iletişim "
+        "kurdu (itibar bağlamıdır, kanıt değildir; aynı trafik için bağımsız kanıt eklemez).",
+    ),
+    "intel_source": (
+        "{actor} is listed by threat intelligence and is the acting address of this "
+        "behavior (reputation context, not proof).",
+        "{actor} tehdit istihbaratında listeleniyor ve bu davranışın kaynağı (itibar "
+        "bağlamıdır, kanıt değildir).",
     ),
     "same_entity": (
         "The same {detector_en} pattern for {entity} recurred in a separate window (within {gap}).",

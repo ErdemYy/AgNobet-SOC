@@ -27,6 +27,14 @@ class DetectorInfo(TypedDict):
     """Techniques the detector *may* map to, when its evidence supports it."""
 
 
+INTEL_SIGNAL_RULES: Final[tuple[str, ...]] = (
+    "threat_intel.listed_destination",
+    "threat_intel.listed_source",
+)
+"""Phase 3A intelligence signal rules (``agnobet-intel``): a monitored host contacted
+a listed address/name, or a listed address acted. Not behavioral detectors, so not
+part of the behavioral catalog below."""
+
 DETECTOR_CATALOG: Final[list[DetectorInfo]] = [
     {
         "id": "port_scan",

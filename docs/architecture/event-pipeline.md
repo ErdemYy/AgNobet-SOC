@@ -106,6 +106,17 @@ incident (`incident_signals`) → analyst action (`incident_history`,
 derived something) and analyst time are separate fields, labelled in the
 timeline.
 
+## Implemented intelligence flow (Phase 3A, ADR-007)
+
+```
+ provider (allowlisted HTTPS) --SafeFetcher--> adapter (validate, normalize) --one transaction-->
+   intel_indicators + intel_indicator_sources (per-provider provenance) | intel_vulnerabilities (KEV)
+ network_observations --SQL join (exact / subdomain* / network)--> intel_matches (enrichment)
+   --justified, grouped per host/counterpart/hour--> detection_signals (threat_intel.*)
+   --> agnobet-correlate (flow-identity independence; corroborates, rarely creates)
+   --> FastAPI /api/v1/intelligence/* --> web /intelligence
+```
+
 ## Planned flow (Phases 2D–4)
 
 ```
