@@ -69,6 +69,11 @@ avoid empty placeholders. See [ADR-001](../adr/ADR-001-architecture.md).
                                          ├── PostgreSQL: users, user_sessions, sensors, audit_events,
                                          │               analysis_runs, network_observations
                                          └── Redis: login-failure counters (fail closed), telemetry streams
+ agnobet-detect run (Phase 2B) ── consumer group "detectors" on agnobet:network-events:v1
+                                  ├── PostgreSQL: reads persisted runs (evaluate_run), writes
+                                  │   detection_signals / checkpoints / late observations / detectors
+                                  └── Redis: XREADGROUP/XACK, detection DLQ, advisory lock in PostgreSQL
+ agnobet-ingest analyze ── Docker: Suricata 8.0.8 / Zeek 9.0.1 containers (--network none)
  Shell ── agnobet-admin (bootstrap / recovery) ──▶ PostgreSQL directly (audited; never via HTTP)
 ```
 
@@ -80,6 +85,12 @@ Runtime links that static analysis (Graphify) cannot see:
 * `sensors.id` ⇄ `network_observations.sensor_id` (deterministic UUIDv5, no FK
   because observations may predate registration);
 * `agnobet-admin` → database (no API involvement).
+* Phase 2B: `agnobet-detect` ⇄ Redis consumer group `detectors` (stream entries are
+  triggers for recordings); `agnobet-detect` → PostgreSQL `network_observations`
+  (evaluation of persisted runs) and the four detection tables; publisher
+  back-pressure ⇄ lag of *all* groups (`max_group_lag`); web `/detections` →
+  `/api/v1/detections/*` through the Next.js rewrite. `detection_signals.event_ids`
+  → `network_observations.id` is a logical reference (no FK).
 
 ## Module boundaries
 

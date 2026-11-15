@@ -81,6 +81,34 @@ async def group_lag(redis: Redis, settings: IngestSettings) -> int:
     return int(await redis.xlen(settings.stream))
 
 
+async def max_group_lag(redis: Redis, settings: IngestSettings) -> int:
+    """Largest lag over *all* consumer groups of the stream (Phase 2B).
+
+    The persister and the detection worker read the same stream through
+    separate groups. Back-pressure must wait for the slowest of them:
+    otherwise ``MAXLEN`` trimming could silently drop entries a lagging group
+    has not read yet. A stopped detector therefore eventually blocks
+    publishing (``BackpressureTimeout``, fail loud); ``agnobet-detect detach``
+    removes its group when detection is intentionally disabled.
+    """
+    try:
+        groups = await redis.xinfo_groups(settings.stream)
+    except ResponseError:
+        return 0
+    if not groups:
+        return 0
+    worst = 0
+    length: int | None = None
+    for g in groups:
+        lag = g.get("lag")
+        if not isinstance(lag, int):  # unknown after deletions/trimming: assume worst case
+            if length is None:
+                length = int(await redis.xlen(settings.stream))
+            lag = length
+        worst = max(worst, lag)
+    return worst
+
+
 def _s(value: Any) -> str:
     return value.decode() if isinstance(value, bytes) else str(value)
 
@@ -121,7 +149,7 @@ async def publish_events(
     async def flush() -> None:
         nonlocal published
         waited = 0.0
-        while await group_lag(redis, settings) >= settings.backpressure_max_lag:
+        while await max_group_lag(redis, settings) >= settings.backpressure_max_lag:
             if waited >= settings.backpressure_wait_seconds:
                 raise BackpressureTimeout("consumer group lag stayed above the limit")
             await asyncio.sleep(0.5)

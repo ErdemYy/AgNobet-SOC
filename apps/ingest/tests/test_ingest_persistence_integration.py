@@ -44,8 +44,8 @@ async def _count(db: AsyncEngine, run_id: object) -> int:
         )
 
 
-# Latest Alembic revision (0003 = Phase 2A users, sessions, sensor registry).
-HEAD_REVISION = "0003"
+# Latest Alembic revision (0004 = Phase 2B detection signals, checkpoints, detectors).
+HEAD_REVISION = "0004"
 
 
 async def test_schema_is_at_head(db: AsyncEngine) -> None:

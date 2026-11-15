@@ -18,10 +18,10 @@ from __future__ import annotations
 import ipaddress
 import re
 from enum import StrEnum
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 from uuid import UUID
 
-from pydantic import Field, IPvAnyAddress, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, IPvAnyAddress, StringConstraints, model_validator
 
 from agnobet_schema.common import (
     Attributes,
@@ -158,6 +158,8 @@ class NetworkEvent(ContractModel):
 
     @model_validator(mode="after")
     def _check(self) -> Self:
+        if self.schema_version == "1.2":
+            raise ValueError("schema 1.2 only revises detection signals; events are 1.1")
         if self.schema_version == "1.0":
             if self.source is not None or self.kind is NetworkEventKind.SSH:
                 raise ValueError("source and the ssh kind require schema_version 1.1")
@@ -190,11 +192,118 @@ class DetectionMethod(StrEnum):
     """Statistical/ML anomaly. Indicates *unusual*, never *malicious* on its own."""
 
 
+class _Part(BaseModel):
+    """Nested, versionless part of a contract (frozen, no unknown keys)."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", str_strip_whitespace=True)
+
+
+DomainText = Annotated[str, StringConstraints(min_length=1, max_length=253)]
+"""Untrusted domain name as observed (never resolved; rendered as text only)."""
+
+EntityKind = Literal["host", "host_pair", "host_service", "host_domain"]
+
+
+class SignalEntity(_Part):
+    """What a behavioral signal is about. ``src_ip`` is always the acting host."""
+
+    kind: EntityKind
+    src_ip: IPvAnyAddress
+    dst_ip: IPvAnyAddress | None = None
+    dst_port: Port | None = None
+    domain: DomainText | None = None
+
+
+class SignalWindow(_Part):
+    """Event-time window ``[start, end)`` the detector evaluated (UTC)."""
+
+    start: UtcDatetime
+    end: UtcDatetime
+    first_observed_at: UtcDatetime
+    last_observed_at: UtcDatetime
+
+    @model_validator(mode="after")
+    def _order(self) -> Self:
+        if not self.start < self.end:
+            raise ValueError("window start must precede its end")
+        if not self.start <= self.first_observed_at <= self.last_observed_at < self.end:
+            raise ValueError("observations must lie inside the window")
+        return self
+
+
+ConditionOperator = Literal[">=", "<=", ">", "<", "=="]
+
+
+class TriggeredCondition(_Part):
+    """One evaluated rule: ``observed <operator> threshold``."""
+
+    id: Identifier
+    metric: Identifier
+    operator: ConditionOperator
+    threshold: float
+    observed: float
+    met: bool
+    required: bool = Field(description="Required for the rule (vs. a supporting indicator).")
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        o, t = self.observed, self.threshold
+        actual = {">=": o >= t, "<=": o <= t, ">": o > t, "<": o < t, "==": o == t}[self.operator]
+        if actual is not self.met:
+            raise ValueError("met does not match observed/operator/threshold")
+        return self
+
+
+class BilingualText(_Part):
+    en: LongText
+    tr: LongText
+
+
+class MitreMapping(_Part):
+    technique: MitreTechniqueId
+    rationale: BilingualText
+
+
+class BehavioralContext(_Part):
+    """Explainable context of a behavioral signal (schema 1.2).
+
+    ``confidence_basis`` is always ``heuristic``: confidence is a documented
+    rule-based score, not a statistical probability.
+    """
+
+    rule: Identifier = Field(description="Detector variant that fired, e.g. 'vertical'.")
+    config_version: ShortText
+    entity: SignalEntity
+    window: SignalWindow
+    conditions: Annotated[list[TriggeredCondition], Field(min_length=1, max_length=32)]
+    metrics: Attributes = Field(default_factory=dict)
+    title: BilingualText
+    explanation: BilingualText
+    mitre: Annotated[list[MitreMapping], Field(max_length=10)] = Field(default_factory=list)
+    mitre_note: BilingualText | None = Field(
+        default=None, description="Why no (or no stronger) technique is asserted."
+    )
+    evidence_count: Annotated[int, Field(ge=1)]
+    confidence_basis: Literal["heuristic"] = "heuristic"
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if not any(c.required and c.met for c in self.conditions):
+            raise ValueError("a signal needs at least one met required condition")
+        if any(c.required and not c.met for c in self.conditions):
+            raise ValueError("every required condition of a fired rule must be met")
+        if not self.mitre and self.mitre_note is None:
+            raise ValueError("signals without a technique must explain why")
+        return self
+
+
 class DetectionSignal(ContractModel):
     """A detector's hypothesis about one or more observations.
 
     Signals intentionally have **no verdict field**. They are inputs to
     correlation and analyst review, not conclusions.
+
+    Schema 1.2 adds ``context``, required for behavioral signals at 1.2.
     """
 
     id: UUID
@@ -215,9 +324,21 @@ class DetectionSignal(ContractModel):
     )
     detected_at: UtcDatetime
     provenance: Provenance
+    context: BehavioralContext | None = None
 
     @model_validator(mode="after")
     def _check(self) -> Self:
+        if self.context is not None:
+            if self.schema_version != "1.2":
+                raise ValueError("context requires schema_version 1.2")
+            if self.method is not DetectionMethod.BEHAVIORAL:
+                raise ValueError("context is defined for behavioral signals only")
+            if self.mitre_techniques != [m.technique for m in self.context.mitre]:
+                raise ValueError("mitre_techniques must match context.mitre")
+            if self.context.evidence_count < len(self.event_ids):
+                raise ValueError("evidence_count cannot be below the listed event ids")
+        elif self.schema_version == "1.2" and self.method is DetectionMethod.BEHAVIORAL:
+            raise ValueError("behavioral signals at schema 1.2 must carry context")
         if self.anomaly_score is not None and self.method is not DetectionMethod.ML_ANOMALY:
             raise ValueError("anomaly_score is only valid for ml_anomaly signals")
         if self.method is DetectionMethod.ML_ANOMALY and self.anomaly_score is None:

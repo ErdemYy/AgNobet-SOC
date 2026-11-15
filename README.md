@@ -7,17 +7,23 @@ It is planned to ingest Suricata and Zeek telemetry, run signature,
 behavioural, threat-intelligence and ML-assisted detection, correlate signals
 into incidents mapped to MITRE ATT&CK, and support analyst-approved response.
 
-> **Current state: Phase 2A (authentication, authorization, sensor registry; awaiting
-> acceptance)** on top of Phase 1's offline telemetry pipeline. Every telemetry,
-> sensor and admin API requires a signed-in ADMIN or ANALYST (see
-> [API security](docs/security/api-security.md) and the
+> **Current state: Phase 2B (behavioral detection signals; awaiting acceptance).**
+> Six explainable detectors turn persisted Suricata/Zeek observations into
+> **signals**: hypotheses with evidence, thresholds and ATT&CK rationale.
+> Signals are not incidents, nothing is blocked, and validation so far uses
+> synthetic lab traffic only. See [ADR-005](docs/adr/ADR-005-behavioral-detection.md)
+> and the [Phase 2B report](docs/reports/phase-2b-detection.md).
+>
+> **Phase 2A (authentication, authorization, sensor registry; accepted).** Every
+> telemetry, detection, sensor and admin API requires a signed-in ADMIN or
+> ANALYST (see [API security](docs/security/api-security.md) and the
 > [Phase 2A report](docs/reports/phase-2a-security.md)).
 >
 > **Phase 1 (offline telemetry pipeline, accepted).**
 > Explicitly selected PCAP files are analysed by the **real** Suricata 8.0.8 and
 > Zeek 9.0.1 engines; their output is normalised, queued through Redis Streams,
 > stored in PostgreSQL and shown read-only. There is **no live capture** and
-> **no detection/correlation** yet. See [What works today](#what-works-today),
+> **no incident correlation** yet. See [What works today](#what-works-today),
 > the [Phase 0 report](docs/reports/phase-0-foundation.md) and the
 > [Phase 1 report](docs/reports/phase-1-telemetry.md).
 
@@ -27,6 +33,7 @@ into incidents mapped to MITRE ATT&CK, and support analyst-approved response.
 apps/web          Next.js 16 (App Router, TS strict, Tailwind v4) — branded shell, TR/EN, live health
 apps/api          FastAPI control-plane API — health, system info, audit persistence, read-only telemetry
 apps/ingest       agnobet-ingest CLI — PCAP validation, lab fixture, Suricata/Zeek adapters, Redis Streams pipeline
+apps/detector     agnobet-detect — behavioral detection worker (consumer group "detectors"), replay, lab scenario PCAP
 sensors/          Versioned Suricata / Zeek configuration (offline analysis)
 packages/schema   Versioned Pydantic v2 contracts + exported JSON Schema
 packages/config   Shared TypeScript config
@@ -113,6 +120,30 @@ engine output and a `manifest.json` under `data/runs/<run id>/` (git-ignored).
 Generated lab traffic is always labelled **synthetic** (`lab_simulation`), even
 though real engines analysed it.
 
+## Behavioral detection (Phase 2B)
+
+```powershell
+# Run the detection worker next to the persister (separate consumer groups).
+uv run agnobet-ingest consume --until-idle --name local-1   # persists; runs become "persisted"
+uv run agnobet-detect run --until-idle                      # evaluates persisted runs, writes signals
+uv run agnobet-detect status                                # group lag, checkpoint, dead letters
+
+# Re-evaluate a persisted run (idempotent: existing signal ids are kept)
+uv run agnobet-detect replay --run <run id> [--dry-run]
+
+# Deterministic lab scenarios (scan, SSH burst, beacon, DNS tunnel, DGA, upload
+# + negatives) through the REAL engines; results are synthetic (lab_simulation)
+uv run agnobet-detect scenario --out data/fixtures/agnobet-detection-scenarios.pcap
+uv run agnobet-ingest analyze data/fixtures/agnobet-detection-scenarios.pcap --classification lab_fixture
+```
+
+Thresholds live in the versioned `apps/detector/config/detectors.toml`
+(bump `config_version` on change). Publisher back-pressure waits for the
+slowest consumer group. If detection is intentionally disabled, remove its
+group with `uv run agnobet-detect detach --confirm`, otherwise publishing
+eventually stops (fail-loud, no silent loss). Benchmark:
+`uv run python scripts/bench_detection.py`.
+
 ## Tests and quality gates
 
 ```powershell
@@ -122,6 +153,7 @@ uv run ruff check .
 uv run mypy
 uv run pytest                        # set AGNOBET_SKIP_INTEGRATION=1 to skip DB/Redis tests
 uv run pytest -m "not engines"       # skip the tests that run real Suricata/Zeek containers
+uv run pytest apps/detector/tests    # detectors, engine, worker reliability, scenario PCAP
 uv run pytest -m engines             # only the real-engine end-to-end tests
 uv run pytest apps/ingest/tests      # ingestion package only
 
@@ -220,14 +252,25 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
   security audit history; `agnobet-admin` bootstrap/recovery CLI; nonce-based
   CSP on the web app.
 
+* **Phase 2B:** behavioral detection (`agnobet-detect`): port scanning, SSH
+  brute force (Zeek-inferred failures, else a suspected burst), C2-like
+  beaconing, DNS tunneling indicators, DGA-like DNS and unusual outbound
+  transfers. Signals carry evaluated conditions, thresholds, bilingual
+  explanations, heuristic confidence, ATT&CK mappings (or a reason for none)
+  and pointers to the evidence observations. `/detections` page (TR/EN) with
+  summary, filters, detail and detector catalog; lab signals are labelled.
+
 ## Planned (not implemented)
 
 SSO/MFA, sensor enrollment (machine auth), live capture and log shipping,
-behavioural detection, threat-intel enrichment, ML anomaly
+threat-intel enrichment, ML anomaly
 signals, incident correlation, MITRE mapping UI, response actions, SOC
 dashboard, 3D Orbital Threat Map, cinematic landing page, ClickHouse.
 
 ## Security limitations
+
+* Detection signals are heuristic hypotheses, validated on synthetic lab
+  traffic only; expect false positives and false negatives (ADR-005 §7).
 
 * Authentication exists (Phase 2A) but is local-account only: no SSO/MFA yet,
   no TLS. Keep everything on loopback; production configuration refuses to

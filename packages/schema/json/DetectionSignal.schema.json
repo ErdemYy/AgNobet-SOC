@@ -1,5 +1,139 @@
 {
   "$defs": {
+    "BehavioralContext": {
+      "additionalProperties": false,
+      "description": "Explainable context of a behavioral signal (schema 1.2).\n\n``confidence_basis`` is always ``heuristic``: confidence is a documented\nrule-based score, not a statistical probability.",
+      "properties": {
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/TriggeredCondition"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "confidence_basis": {
+          "const": "heuristic",
+          "default": "heuristic",
+          "title": "Confidence Basis",
+          "type": "string"
+        },
+        "config_version": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Config Version",
+          "type": "string"
+        },
+        "entity": {
+          "$ref": "#/$defs/SignalEntity"
+        },
+        "evidence_count": {
+          "minimum": 1,
+          "title": "Evidence Count",
+          "type": "integer"
+        },
+        "explanation": {
+          "$ref": "#/$defs/BilingualText"
+        },
+        "metrics": {
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9._:-]*$": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          },
+          "propertyNames": {
+            "maxLength": 128,
+            "minLength": 1
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "mitre": {
+          "items": {
+            "$ref": "#/$defs/MitreMapping"
+          },
+          "maxItems": 10,
+          "title": "Mitre",
+          "type": "array"
+        },
+        "mitre_note": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BilingualText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why no (or no stronger) technique is asserted."
+        },
+        "rule": {
+          "description": "Detector variant that fired, e.g. 'vertical'.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Rule",
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/BilingualText"
+        },
+        "window": {
+          "$ref": "#/$defs/SignalWindow"
+        }
+      },
+      "required": [
+        "rule",
+        "config_version",
+        "entity",
+        "window",
+        "conditions",
+        "title",
+        "explanation",
+        "evidence_count"
+      ],
+      "title": "BehavioralContext",
+      "type": "object"
+    },
+    "BilingualText": {
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "En",
+          "type": "string"
+        },
+        "tr": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Tr",
+          "type": "string"
+        }
+      },
+      "required": [
+        "en",
+        "tr"
+      ],
+      "title": "BilingualText",
+      "type": "object"
+    },
     "DetectionMethod": {
       "enum": [
         "signature",
@@ -9,6 +143,24 @@
       ],
       "title": "DetectionMethod",
       "type": "string"
+    },
+    "MitreMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "rationale": {
+          "$ref": "#/$defs/BilingualText"
+        },
+        "technique": {
+          "title": "Technique",
+          "type": "string"
+        }
+      },
+      "required": [
+        "technique",
+        "rationale"
+      ],
+      "title": "MitreMapping",
+      "type": "object"
     },
     "Origin": {
       "description": "Where a record ultimately came from.",
@@ -83,11 +235,172 @@
       ],
       "title": "Severity",
       "type": "string"
+    },
+    "SignalEntity": {
+      "additionalProperties": false,
+      "description": "What a behavioral signal is about. ``src_ip`` is always the acting host.",
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "maxLength": 253,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "dst_ip": {
+          "anyOf": [
+            {
+              "format": "ipvanyaddress",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dst Ip"
+        },
+        "dst_port": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dst Port"
+        },
+        "kind": {
+          "enum": [
+            "host",
+            "host_pair",
+            "host_service",
+            "host_domain"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "src_ip": {
+          "format": "ipvanyaddress",
+          "title": "Src Ip",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "src_ip"
+      ],
+      "title": "SignalEntity",
+      "type": "object"
+    },
+    "SignalWindow": {
+      "additionalProperties": false,
+      "description": "Event-time window ``[start, end)`` the detector evaluated (UTC).",
+      "properties": {
+        "end": {
+          "format": "date-time",
+          "title": "End",
+          "type": "string"
+        },
+        "first_observed_at": {
+          "format": "date-time",
+          "title": "First Observed At",
+          "type": "string"
+        },
+        "last_observed_at": {
+          "format": "date-time",
+          "title": "Last Observed At",
+          "type": "string"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "first_observed_at",
+        "last_observed_at"
+      ],
+      "title": "SignalWindow",
+      "type": "object"
+    },
+    "TriggeredCondition": {
+      "additionalProperties": false,
+      "description": "One evaluated rule: ``observed <operator> threshold``.",
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "met": {
+          "title": "Met",
+          "type": "boolean"
+        },
+        "metric": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Metric",
+          "type": "string"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "number"
+        },
+        "operator": {
+          "enum": [
+            ">=",
+            "<=",
+            ">",
+            "<",
+            "=="
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "required": {
+          "description": "Required for the rule (vs. a supporting indicator).",
+          "title": "Required",
+          "type": "boolean"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "metric",
+        "operator",
+        "threshold",
+        "observed",
+        "met",
+        "required"
+      ],
+      "title": "TriggeredCondition",
+      "type": "object"
     }
   },
   "$id": "https://schemas.agnobet.local/v1.1/DetectionSignal.json",
   "additionalProperties": false,
-  "description": "A detector's hypothesis about one or more observations.\n\nSignals intentionally have **no verdict field**. They are inputs to\ncorrelation and analyst review, not conclusions.",
+  "description": "A detector's hypothesis about one or more observations.\n\nSignals intentionally have **no verdict field**. They are inputs to\ncorrelation and analyst review, not conclusions.\n\nSchema 1.2 adds ``context``, required for behavioral signals at 1.2.",
   "properties": {
     "anomaly_score": {
       "anyOf": [
@@ -107,6 +420,17 @@
       "minimum": 0.0,
       "title": "Confidence",
       "type": "number"
+    },
+    "context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BehavioralContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "description": {
       "anyOf": [
@@ -188,7 +512,8 @@
       "default": "1.1",
       "enum": [
         "1.0",
-        "1.1"
+        "1.1",
+        "1.2"
       ],
       "title": "Schema Version",
       "type": "string"

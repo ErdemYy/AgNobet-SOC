@@ -56,6 +56,8 @@ describe("loginUrl / isProtectedPath", () => {
 
   it("knows which routes need a session", () => {
     expect(isProtectedPath("/telemetry")).toBe(true);
+    expect(isProtectedPath("/detections")).toBe(true);
+    expect(isProtectedPath("/detectionsx")).toBe(false);
     expect(isProtectedPath("/sensors")).toBe(true);
     expect(isProtectedPath("/sensors/123")).toBe(true);
     expect(isProtectedPath("/admin/users")).toBe(true);

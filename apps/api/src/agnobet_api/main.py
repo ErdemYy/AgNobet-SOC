@@ -20,6 +20,7 @@ from agnobet_api.auth import UNSAFE_METHODS
 from agnobet_api.auth_routes import admin_router, auth_router
 from agnobet_api.config import Settings, get_settings
 from agnobet_api.db import create_engine
+from agnobet_api.detections import router as detections_router
 from agnobet_api.log import configure_logging, get_logger
 from agnobet_api.readiness import expected_schema_revision
 from agnobet_api.routes import api_router, health_router
@@ -49,6 +50,7 @@ SAFE_ERROR_CODES = {
     "local_access_only",
     "invalid_cursor",
     "invalid_time_range",
+    "detections_unavailable",
 }
 
 log = get_logger("app")
@@ -165,6 +167,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_router)
     app.include_router(admin_router)
     app.include_router(sensors_router)
+    app.include_router(detections_router)
     return app
 
 

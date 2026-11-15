@@ -8,7 +8,11 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy.engine import Connection
 
-from agnobet_api import auth_models, telemetry_models  # noqa: F401 - registers tables
+from agnobet_api import (  # noqa: F401 - registers tables
+    auth_models,
+    detection_models,
+    telemetry_models,
+)
 from agnobet_api.config import get_settings
 from agnobet_api.db import Base, create_engine
 

@@ -49,3 +49,8 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Next.js 16 `next dev` writes and re-adds generic AI-agent guidance here
+# (node_modules/next/dist/server/lib/generate-agent-files.js). It is not a
+# project instruction file, so it stays local and untracked.
+/apps/web/AGENTS.md

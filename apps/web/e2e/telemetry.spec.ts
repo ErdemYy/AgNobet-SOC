@@ -38,8 +38,12 @@ test("renders the Turkish telemetry page with real data and provenance", async (
   await expect(source).toHaveAttribute("data-state", "connected");
   await expect(page.getByTestId("source-mode")).toHaveText("Çevrimdışı PCAP analizi");
 
+  // The newest analysis run in the database (the lab fixture, or a later lab
+  // scenario such as the Phase 2B detection PCAP): exactly what the API reports.
+  const summary = (await apiFetch(page, "/api/v1/telemetry/summary")).body as { last_run: { pcap_name: string } | null };
+  expect(summary.last_run?.pcap_name).toMatch(/\.pcap$/);
   const run = page.getByTestId("last-run");
-  await expect(run).toContainText("agnobet-lab-fixture.pcap");
+  await expect(run).toContainText(summary.last_run!.pcap_name);
   await expect(run).toContainText("Suricata");
   await expect(run).toContainText("Zeek");
 

@@ -54,7 +54,32 @@
 | Provenance | origin from the run classification (`lab_fixture` -> `lab_simulation`, synthetic; `authorized_capture` -> `pcap_replay`). |
 | ICMP | Ports set to null; Zeek's ICMP type/code (carried in its port fields) moved to `icmp.type` / `icmp.code`. |
 
-## Planned flow (Phases 2–4)
+## Implemented detection flow (Phase 2B, ADR-005)
+
+```
+ Redis Stream agnobet:network-events:v1
+   |-- group persisters (Phase 1) --> PostgreSQL network_observations, run -> "persisted"
+   '-- group detectors  (Phase 2B) --> agnobet-detect run
+         | recordings (pcap_replay / lab_simulation): entry = trigger only, run id noted
+         |     when the run is "persisted": evaluate_run() reads it from PostgreSQL
+         |     (same code path as `agnobet-detect replay`; window state never checkpointed)
+         | live sensors: streaming engine, event-time watermark (max ts - 120 s)
+         |   invalid / poison / detector error --> agnobet:detections:dlq:v1
+         v
+ one PostgreSQL transaction per checkpoint, then XACK:
+   detection_signals (ON CONFLICT DO NOTHING, deterministic ids)
+   detection_late_observations, detection_checkpoints, detectors counters
+         v
+ FastAPI /api/v1/detections/* (GET, loopback, session, sensor-visibility scope) --> web /detections
+```
+
+* Signals are hypotheses (schema 1.2 `DetectionSignal.context`), never incidents.
+* Publisher back-pressure waits for the slowest consumer group
+  (`max_group_lag`), so trimming cannot drop entries the detector has not read.
+* Signal id = `uuid5(detector | config_version | rule | partition | entity |
+  window_start)`. Replay and redelivery cannot duplicate.
+
+## Planned flow (Phases 2C–4)
 
 ```
  Suricata EVE ─┐                       ┌─▶ detector (signature/behavioural/intel/ML)
@@ -67,8 +92,9 @@
 ```
 
 Stream names, consumer group, retention, back-pressure and dead-lettering were
-decided in Phase 1 (ADR-003). Phase 2 adds the HTTP shipper path, sensor auth
-and throughput testing.
+decided in Phase 1 (ADR-003). Phase 2B added the detection consumer group
+(ADR-005). Phase 2C adds the HTTP shipper path, sensor auth and throughput
+testing. Correlation into incidents is Phase 4.
 
 ## Contract rules (enforced by `packages/schema`, tested)
 

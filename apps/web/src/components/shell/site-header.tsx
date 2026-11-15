@@ -65,6 +65,7 @@ export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: L
   const links: NavLink[] = authenticated
     ? [
         { href: "/telemetry", label: labels.nav.telemetry, match: "/telemetry", testId: "nav-telemetry" },
+        { href: "/detections", label: labels.nav.detections, match: "/detections", testId: "nav-detections" },
         { href: "/sensors", label: labels.nav.sensors, match: "/sensors", testId: "nav-sensors" },
         ...(isAdmin
           ? [

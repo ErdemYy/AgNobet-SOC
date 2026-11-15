@@ -75,6 +75,18 @@ implemented and what is **not**; it does not claim production readiness.
 | API CSP `default-src 'none'`, `Cache-Control: no-store` on `/api/*` | `main.py` | `test_security_headers_on_api` |
 | Production fail-closed: Secure cookies, trusted origins, telemetry disabled | `config.py` | `test_production_requires_secure_session_cookie`, `…_trusted_origins`, `…_keeps_telemetry_disabled_in_phase_2a` |
 
+## Controls added in Phase 2B
+
+| Control | Where | Verified by |
+|---|---|---|
+| Detection API behind telemetry gates; analysts see a signal only if every contributing sensor is visible; config admin-only; read-only | `detections.py` | `test_detections_api.py` (`test_analyst_scope_follows_sensor_visibility`, `test_detections_are_read_only`, route inventory) |
+| Signals cannot claim verdicts; synthetic evidence ⇒ `lab_simulation`; required conditions must hold | schema 1.2, migration `0004` checks | `test_contract_rejects_inconsistent_conditions`, `test_lab_signals_are_marked_synthetic` |
+| Deterministic signal ids + one-transaction checkpoint before XACK (no duplicates, no loss on crash) | `engine.py`, `store.py`, `worker.py` | `test_crash_before_commit_*`, `test_crash_after_commit_*`, `test_replay_reproduces_the_same_signal_ids` |
+| Bounded state (entities, records, partitions, pending/evaluated runs), overflow counted | `base.py`, `engine.py`, `worker.py` | `test_state_is_bounded` |
+| Untrusted DNS names normalized (printable ASCII, ≤ 253); config is validated data only | `observations.py`, `config.py` | `test_invalid_config_is_rejected` |
+| Poison/invalid entries dead-lettered; single worker (advisory lock, explicit unlock) | `worker.py` | `test_poison_and_invalid_entries_are_dead_lettered`, `test_only_one_worker_per_group` |
+| Back-pressure waits for the slowest group (no silent trimming of unread entries) | `streams.max_group_lag` | `test_backpressure_waits_for_the_slowest_group` |
+
 ## Risks and unresolved controls
 
 | ID | Risk | STRIDE | Priority | Status / plan |
@@ -84,6 +96,9 @@ implemented and what is **not**; it does not claim production readiness.
 | R-16 | No machine authentication for sensors. | S, T | High before remote sensors | No remote enrollment or ingestion path exists (`remote` sensors are inventory only). mTLS or signed rotatable credentials are required first. |
 | R-17 | Anyone with shell + DB credentials can create or recover admins (`agnobet-admin`). | E | Low (by design) | Equivalent to controlling the deployment; every use is audited. Protect DB credentials (R-09, R-10). |
 | R-18 | Expired/revoked session rows accumulate. | D | Low | Retained for forensics; add a retention job before production. |
+| R-19 | Behavioral signals are heuristic: false positives (periodic software, scanners, backups) and false negatives (slow/low scans, encrypted tunnels, NAT) are expected. | — | Medium | Signals are hypotheses, labelled heuristic; no automatic action. Precision/recall on labelled data is planned (Phase 3). Allow-lists per detector. |
+| R-20 | A stopped detection worker eventually blocks publishing (back-pressure on the slowest group). | D | Low | Fail-loud by design (no silent loss); `agnobet-detect detach --confirm` when detection is intentionally off; `status` shows lag. |
+| R-21 | High-cardinality input can hit state caps, so some entities or records are not evaluated. | D, I | Medium | Caps are counted (`overflow`), shown on the detector status; tune caps or partition before large captures. |
 | R-12 | Analysed PCAPs and engine logs on disk (`data/runs/`) may contain sensitive traffic of authorised captures. | I | Medium | Git-ignored, local only. Add retention/deletion policy and access controls before analysing real captures at scale. |
 | R-13 | A malicious PCAP could exploit an engine parser. | E, D | Medium | Engines are isolated (no network, no caps, read-only, non-root, limits, timeout). Keep images patched; Suricata runs as image uid 998, not `nobody` (ADR-003). |
 | R-14 | Launching engines via the Docker CLI implies the operator controls the Docker daemon (root-equivalent on the host). | E | Medium | Inherent to local container execution; use a dedicated operator account; evaluate rootless Docker/Podman. |

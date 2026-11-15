@@ -1,0 +1,79 @@
+# AğNöbet behavioral detector configuration (ADR-005).
+#
+# Versioned: bump `config_version` whenever a threshold changes. The version
+# and the SHA-256 of this file are stored on every signal, and the version is
+# part of the deterministic signal id. Replaying the same observations with a
+# changed configuration therefore yields new, separately attributable signals.
+#
+# Values are data only: thresholds, windows and allow-lists. Every key is
+# validated (ranges, no unknown keys). Defaults are starting points for
+# baselining, not tuned production values.
+
+config_version = "2026.11.1"
+
+[time]
+allowed_lateness_seconds = 120   # live sensors: lateness tolerated before a window closes
+idle_flush_seconds = 30          # offline runs: fallback finalization after silence
+
+[detectors.port_scan]
+window_seconds = 60
+vertical_min_ports = 25          # distinct ports on ONE destination
+horizontal_min_hosts = 20        # distinct destinations on ONE port
+min_failed_ratio = 0.6           # rejected or unanswered share of those attempts
+allow_sources = []               # authorised scanners (CIDR)
+
+[detectors.ssh_bruteforce]
+window_seconds = 300
+ssh_ports = [22]
+min_failed_attempts = 10         # explicit (Zeek-inferred) failed authentications
+min_burst_sessions = 20          # sessions when the outcome is not observable
+allow_sources = []
+
+[detectors.beaconing]
+window_seconds = 3600
+min_connections = 8
+min_interval_seconds = 10
+jitter_tolerance = 0.2
+min_regular_fraction = 0.8
+max_cv = 0.15
+max_size_cv = 0.25
+allow_destinations = []
+allow_ports = [123]              # NTP
+
+[detectors.dns_tunneling]
+window_seconds = 300
+min_queries = 30
+min_unique_subdomain_ratio = 0.8
+min_mean_subdomain_length = 24
+min_mean_entropy = 3.6
+min_unusual_qtype_ratio = 0.3
+min_nxdomain_ratio = 0.5
+min_indicators = 3
+unusual_qtypes = ["TXT", "NULL", "ANY"]
+allow_domains = []
+
+[detectors.dga]
+window_seconds = 600
+min_label_length = 8
+min_dga_domains = 10
+min_domain_indicators = 3
+min_entropy = 3.3
+max_vowel_ratio = 0.25
+min_consonant_run = 5
+min_digit_ratio = 0.15
+max_digit_ratio = 0.6
+long_label_length = 14
+min_nxdomain_ratio = 0.5
+allow_domains = []
+
+[detectors.outbound_transfer]
+window_seconds = 3600
+internal_networks = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"]
+min_outbound_bytes = 10485760    # 10 MiB to one external destination per window
+min_upload_ratio = 10            # outbound / inbound bytes
+baseline_windows = 24
+min_baseline_windows = 12
+baseline_z = 3.0
+max_known_destinations = 512
+max_baseline_hosts = 10000
+allow_destinations = []          # backup / file-sync targets (CIDR)

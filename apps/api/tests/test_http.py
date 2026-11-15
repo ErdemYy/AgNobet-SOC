@@ -109,8 +109,13 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
         "/api/v1/admin/sensors/{sensor_id}",
         "/api/v1/sensors",
         "/api/v1/sensors/{sensor_id}",
+        # Phase 2B: read-only detection signals (all GET, same gates as telemetry).
+        "/api/v1/detections/signals",
+        "/api/v1/detections/signals/{signal_id}",
+        "/api/v1/detections/summary",
+        "/api/v1/detections/detectors",
     }
     # Telemetry stays read-only; writes exist only for auth and administration.
     for path, ops in spec["paths"].items():
-        if path.startswith(telemetry) or path.startswith("/api/v1/sensors"):
+        if path.startswith((telemetry, "/api/v1/sensors", "/api/v1/detections")):
             assert set(ops) == {"get"}, path

@@ -10,11 +10,12 @@ dependencies = []
 package = false
 
 [tool.uv.workspace]
-members = ["apps/api", "apps/ingest", "packages/schema"]
+members = ["apps/api", "apps/ingest", "apps/detector", "packages/schema"]
 
 [tool.uv.sources]
 agnobet-schema = { workspace = true }
 agnobet-api = { workspace = true }
+agnobet-ingest = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -36,24 +37,27 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "SIM", "RUF", "N", "PT"]
 ignore = ["N818"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["agnobet_api", "agnobet_ingest", "agnobet_schema"]
+known-first-party = ["agnobet_api", "agnobet_detector", "agnobet_ingest", "agnobet_schema"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101"]
+# Turkish localization strings contain letters such as "ı" by design.
+"apps/detector/src/agnobet_detector/explain.py" = ["RUF001", "E501"]
+"packages/schema/src/agnobet_schema/detectors.py" = ["RUF001"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["apps/api/src", "apps/api/tests", "apps/ingest/src", "apps/ingest/tests", "packages/schema/src", "packages/schema/tests"]
-mypy_path = ["apps/api/src", "apps/ingest/src", "packages/schema/src"]
+files = ["apps/api/src", "apps/api/tests", "apps/ingest/src", "apps/ingest/tests", "apps/detector/src", "apps/detector/tests", "packages/schema/src", "packages/schema/tests"]
+mypy_path = ["apps/api/src", "apps/ingest/src", "apps/detector/src", "packages/schema/src"]
 explicit_package_bases = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
-testpaths = ["packages/schema/tests", "apps/api/tests", "apps/ingest/tests"]
+testpaths = ["packages/schema/tests", "apps/api/tests", "apps/ingest/tests", "apps/detector/tests"]
 markers = [
   "integration: requires running PostgreSQL and Redis (docker compose up)",
   "engines: runs the real Suricata and Zeek containers (docker images pulled)",

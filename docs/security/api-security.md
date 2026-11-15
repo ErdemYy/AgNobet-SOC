@@ -33,6 +33,7 @@ and what production still requires. Design rationale: [ADR-004](../adr/ADR-004-a
 | `POST /api/v1/auth/logout`, `GET /api/v1/auth/session` | ✓ (no-op / 401) | ✓ | ✓ |
 | `GET /api/v1/telemetry/{events,events/{id},runs,runs/{id},summary,health}` | 401 | ✓ scoped | ✓ |
 | `GET /api/v1/sensors`, `GET /api/v1/sensors/{id}` | 401 | ✓ visible only | ✓ |
+| `GET /api/v1/detections/{signals,signals/{id},summary,detectors}` (loopback, telemetry access mode) | 401 | ✓ signals whose sensors are all visible; no detector config | ✓ incl. config |
 | `POST /api/v1/admin/sensors`, `PATCH /api/v1/admin/sensors/{id}` | 401 | 403 | ✓ |
 | `GET/POST /api/v1/admin/users`, `PATCH /api/v1/admin/users/{id}` | 401 | 403 | ✓ |
 | `POST /api/v1/admin/users/{id}/password`, `…/sessions/revoke`, `GET …/sessions` | 401 | 403 | ✓ |
@@ -59,6 +60,7 @@ enumerates all routes from the OpenAPI model and fails on any gap.
 | 409 | `last_admin`, `username_taken`, `sensor_conflict` | conflicts |
 | 422 | `password_too_short`, `password_too_long`, `password_contains_username`, `password_too_common`, `validation_error`, `no_changes` | invalid input |
 | 429 | `too_many_attempts` | login throttled (`Retry-After` header) |
+| 503 | `detections_unavailable` | detection tables unreachable |
 | 503 | `auth_unavailable` / `telemetry_disabled` | Redis or DB unavailable for auth (fail closed) / telemetry disabled |
 
 ## Local procedures
