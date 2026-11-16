@@ -22,7 +22,7 @@ export function StartSection({
   cta: { href: string; label: string };
 }) {
   return (
-    <section id="baslangic" className="lp-section" aria-labelledby="start-title">
+    <section id="baslangic" data-tone="void" className="lp-section" aria-labelledby="start-title">
       <div className="lp-container">
         <SectionHead id="start-title" index={t.index} label={t.label} title={t.title} lead={t.lead} />
         <div className="mt-16 grid gap-14 lg:mt-24 lg:grid-cols-[1.5fr_1fr] lg:gap-20">

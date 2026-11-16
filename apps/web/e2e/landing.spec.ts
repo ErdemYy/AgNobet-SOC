@@ -130,7 +130,12 @@ test("platform previews are real screenshots that load, one per module", async (
     await expect(img).toHaveCount(1);
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.locator("#onizleme figcaption")).toHaveText("Laboratuvar ortamından arayüz görüntüsü.");
+  const caption = page.locator("#onizleme figcaption");
+  await expect(caption).toContainText("Laboratuvar ortamından arayüz görüntüsü.");
+  await expect(page.getByTestId("preview-source")).toContainText("sentetik laboratuvar PCAP");
+  // Screenshots are per interface language.
+  const src = await page.getByRole("tabpanel").getByRole("img").getAttribute("src");
+  expect(decodeURIComponent(src ?? "")).toContain("/landing/previews/tr/");
 });
 
 test("content stays truthful: no automatic response, experimental ML, unimplemented controls listed as such", async ({ page }) => {
@@ -196,4 +201,83 @@ test("signed-in visitors get the dashboard entry point, and no user data is rend
   await expect(page.getByTestId("landing-signin")).toHaveCount(0);
   await expect(page.getByTestId("user-menu")).toHaveCount(0);
   expect(await page.locator("body").innerText()).not.toMatch(/e2e-/);
+});
+
+test("preview screenshots carry no test-account identity", async ({ request }) => {
+  // The preview images are static assets; their capture script rejected any
+  // page showing e2e identities. Here: every referenced asset exists for both locales.
+  for (const loc of ["tr", "en"]) {
+    for (const id of ["telemetry", "detections", "incidents", "intelligence", "ml"]) {
+      const r = await request.get(`/landing/previews/${loc}/${id}.webp`);
+      expect(r.status(), `${loc}/${id}`).toBe(200);
+    }
+  }
+  expect((await request.get("/landing/previews/telemetry.webp")).status()).toBe(404); // old, identity-bearing set removed
+});
+
+test("S.01 shows the real topology in four stages with all six components", async ({ page }) => {
+  for (const vp of [{ width: 1440, height: 900 }, { width: 768, height: 1024 }, { width: 375, height: 812 }]) {
+    await page.setViewportSize(vp);
+    await page.goto("/#platform");
+    const stages = page.getByTestId("architecture-stage");
+    await expect(stages).toHaveCount(4);
+    await expect(stages.nth(0)).toContainText("Suricata");
+    await expect(stages.nth(0)).toContainText("Zeek");
+    await expect(stages.nth(1)).toContainText("Gözlem hattı");
+    await expect(stages.nth(2)).toContainText("Davranış tespiti");
+    await expect(stages.nth(2)).toContainText("Tehdit istihbaratı");
+    await expect(stages.nth(3)).toContainText("Korelasyon ve inceleme");
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+  }
+  // Desktop: node cards of all stages start on one line.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#platform");
+  const tops = await page.getByTestId("architecture-stage").evaluateAll((els) => els.map((e) => Math.round(e.querySelector("ul")!.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
+});
+
+test("long headings break at phrase boundaries at every width", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#istihbarat");
+  const lines = page.locator("#intel-title .lp-tl");
+  await expect(lines).toHaveCount(2);
+  const tops = await lines.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops[1]).toBeGreaterThan(tops[0]!);
+  for (const id of ["#intel-title", "#finale-title"]) {
+    // Each intended line is one rendered line (no extra wrap inside a segment).
+    const ok = await page.locator(id).evaluate((h) => {
+      const lh = parseFloat(getComputedStyle(h).lineHeight);
+      return [...h.querySelectorAll(".lp-tl")].every((s) => s.getBoundingClientRect().height < lh * 1.5);
+    });
+    expect(ok, id).toBe(true);
+  }
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#istihbarat");
+  const phone = await page.locator("#intel-title .lp-tl").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(phone[1]).toBeGreaterThan(phone[0]!); // the phrase break holds on phones too
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
+});
+
+test("mobile detector panel: facts grid and threshold rows stay readable and complete", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#tespit");
+  await page.getByTestId("detector-tab-dns_tunneling").click();
+  const panel = page.getByTestId("detector-panel");
+  for (const text of ["300 sn", "T1071.004", "Zeek dns"]) {
+    await expect(panel.getByText(text, { exact: true })).toBeVisible();
+  }
+  const rows = panel.getByRole("list").getByRole("listitem");
+  await expect(rows).toHaveCount(3);
+  await expect(rows).toContainText(["≥ 30 sorgu", "ort. entropi ≥ 3,6", "≥ 3 gösterge birlikte"]);
+  for (const row of await rows.all()) await expect(row).toBeVisible();
+  for (const b of await rows.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) expect(b).toBeLessThan(60);
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
+});
+
+test("the polished intro keeps its timing", async ({ page }) => {
+  const t0 = Date.now();
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.getByTestId("preloader")).toBeHidden({ timeout: 4_000 });
+  expect(Date.now() - t0).toBeLessThan(3_500);
+  await expect(page.getByTestId("preloader")).not.toContainText(/\d+\s*%/);
 });

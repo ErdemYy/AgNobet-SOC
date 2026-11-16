@@ -37,7 +37,7 @@ export const landingTr = {
     platform: {
       index: "S.01",
       label: "PLATFORM",
-      title: "TEK BİR ALARM DEĞİL. BÜTÜN AĞIN HİKÂYESİ.",
+      title: "TEK BİR ALARM DEĞİL. | BÜTÜN AĞIN HİKÂYESİ.",
       lead: "Yetkili PCAP kayıtları iki bağımsız motordan geçer; her gözlem kaynağı ve kimliğiyle saklanır. Davranış tespiti, tehdit istihbaratı ve korelasyon aynı kanıt zinciri üzerinde çalışır — sonunda karar her zaman bir analiste aittir.",
       layers: [
         { code: "01", name: "Suricata", role: "İmza ve protokol olayları", detail: "Konteyner içinde, ağ erişimi olmadan çalışır." },
@@ -47,12 +47,18 @@ export const landingTr = {
         { code: "05", name: "Tehdit istihbaratı", role: "Gösterge eşleştirme ve zenginleştirme", detail: "Kaynak, son kullanma ve iptal bilgisi korunur." },
         { code: "06", name: "Korelasyon ve inceleme", role: "Olay dosyası, risk açıklaması, analist kararı", detail: "Otomatik engelleme veya izolasyon yoktur." },
       ],
+      stages: [
+        { k: "MOTORLAR", v: "İki bağımsız motor aynı kaydı okur", codes: ["01", "02"] },
+        { k: "HAT", v: "Tek şema, kalıcı kayıt", codes: ["03"] },
+        { k: "ANALİZ", v: "Davranış ve istihbarat yan yana", codes: ["04", "05"] },
+        { k: "KARAR", v: "Olay dosyası ve analist", codes: ["06"] },
+      ],
       footnote: "Canlı ağ yakalama ve sensör kaydı bu sürümde yoktur; analiz, yetkili kayıtlar üzerinde yapılır.",
     },
     detection: {
       index: "S.02",
       label: "TEHDİT TESPİTİ",
-      title: "ŞÜPHEYİ SAYILARLA ANLATAN ALTI DEDEKTÖR.",
+      title: "ŞÜPHEYİ SAYILARLA | ANLATAN ALTI DEDEKTÖR.",
       lead: "Her dedektör bir göstergedir, kesin bir saldırı hükmü değildir. Eşikler, pencere süreleri ve gerekçeler açıkça kayıtlıdır; analist neden alarm verildiğini görür.",
       listLabel: "Dedektörler",
       metaWindow: "Pencere",
@@ -126,7 +132,7 @@ export const landingTr = {
     evidence: {
       index: "S.03",
       label: "KANITTAN OLAYA",
-      title: "HER OLAY, GERİYE DOĞRU İZLENEBİLİR.",
+      title: "HER OLAY, GERİYE | DOĞRU İZLENEBİLİR.",
       lead: "Bir olay dosyası, onu oluşturan sinyallere; her sinyal de motorların ürettiği gözlemlere bağlıdır. Zincirin hiçbir halkası kopyalanmaz veya kaybolmaz.",
       schemaNote: "Örnek şema — alan adları platformdaki gerçek kayıt yapısını yansıtır.",
       steps: [
@@ -140,7 +146,7 @@ export const landingTr = {
     intel: {
       index: "S.04",
       label: "TEHDİT İSTİHBARATI",
-      title: "BAĞLAM, KAYNAĞIYLA BİRLİKTE GELİR.",
+      title: "BAĞLAM, | KAYNAĞIYLA GELİR.",
       lead: "Göstergeler normalize edilir, her kaynağın kaydı ayrı tutulur ve süresi dolan bilgi eşleşme üretmez. Bir eşleşme itibar bağlamıdır; tek başına ihlal kanıtı değildir.",
       sources: [
         { name: "abuse.ch Feodo Tracker", kind: "Botnet C2 IP göstergeleri", state: "Etkin — herkese açık akış" },
@@ -157,7 +163,7 @@ export const landingTr = {
     ml: {
       index: "S.05",
       label: "MAKİNE ÖĞRENMESİ",
-      title: "ARAŞTIRMA DÜZEYİNDE, GÖLGE MODDA.",
+      title: "ARAŞTIRMA DÜZEYİNDE, | GÖLGE MODDA.",
       lead: "ML katmanı ölçülebilir ve açıklanabilir olacak şekilde kuruldu; ancak operasyonel model etkinleştirme şu anda kapalıdır. Hiçbir model sinyal veya olay üretmez.",
       status: "Durum: deneysel · operasyonel etkinleştirme kapalı",
       items: [
@@ -177,9 +183,11 @@ export const landingTr = {
     preview: {
       index: "S.06",
       label: "PLATFORM ÖNİZLEME",
-      title: "GERÇEK ARAYÜZ. LABORATUVAR VERİSİ.",
+      title: "GERÇEK ARAYÜZ. | LABORATUVAR VERİSİ.",
       lead: "Aşağıdaki görüntüler uygulamanın yerel olarak çalıştırılmış sayfalarından alınmıştır; veriler sentetik laboratuvar kayıtlarından gelir.",
       caption: "Laboratuvar ortamından arayüz görüntüsü.",
+      source: "Kaynak: sentetik laboratuvar PCAP kaydı · yalıtılmış yerel test veritabanı · analist rolü",
+      tabsLabel: "Modüller",
       tabs: [
         { id: "telemetry", name: "Telemetri", alt: "Telemetri sayfası: laboratuvar PCAP analizinden ağ olayları listesi" },
         { id: "detections", name: "Tespitler", alt: "Tespitler sayfası: davranış dedektörlerinin ürettiği sinyaller" },
@@ -191,7 +199,7 @@ export const landingTr = {
     trust: {
       index: "S.07",
       label: "GÜVEN VE MİMARİ",
-      title: "GÜVENLİK, ÜRÜNÜN KENDİSİNDEN BAŞLAR.",
+      title: "GÜVENLİK, ÜRÜNÜN | KENDİSİNDEN BAŞLAR.",
       lead: "Uygulanan korumalar ve henüz olmayanlar aynı açıklıkla listelenir.",
       implementedLabel: "Uygulandı",
       plannedLabel: "Henüz yok",
@@ -209,7 +217,7 @@ export const landingTr = {
     start: {
       index: "S.08",
       label: "BAŞLANGIÇ",
-      title: "KENDİ MAKİNENİZDE ÇALIŞTIRIN.",
+      title: "KENDİ MAKİNENİZDE | ÇALIŞTIRIN.",
       lead: "AğNöbet yerel geliştirme için hazırlanmıştır. Kaynak koddaki belgeler kurulumdan mimariye kadar her adımı anlatır.",
       paths: [
         { k: "Teknik dokümantasyon", v: "Mimari kararlar, güvenlik modeli ve faz raporları.", files: ["README.md", "docs/adr/", "docs/security/threat-model.md"] },
@@ -233,7 +241,7 @@ export const landingTr = {
     },
     finale: {
       index: "S.10",
-      title: "TEHDİTLERİ GÖRÜNÜR KILIN.",
+      title: "TEHDİTLERİ | GÖRÜNÜR KILIN.",
       lead: "Kayıttan karara kadar her adımı izlenebilir bir ağ görünürlüğü.",
     },
     footer: {

@@ -3,43 +3,77 @@ import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 
 import { ArrowIcon, BrandMark, Glyph, type GlyphName, Wordmark } from "./brand";
-import { SectionHead } from "./section-head";
+import { SectionHead, Title } from "./section-head";
 
 type L = Dictionary["landing"];
 
 /* ------------------------------------------------------------------ S.01 */
 
-export function PlatformSection({ t }: { t: L["platform"] }) {
+type Layer = L["platform"]["layers"][number];
+
+function LayerNode({ layer, final }: { layer: Layer; final: boolean }) {
   return (
-    <section id="platform" className="lp-section" aria-labelledby="platform-title">
+    <li className={`lp-panel relative p-5 sm:p-6 ${final ? "border-success/40" : ""}`}>
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="font-display text-[22px] leading-tight font-medium text-fg-strong xl:text-2xl">{layer.name}</h3>
+        <span className={`font-mono text-[11px] ${final ? "text-success" : "text-cyan"}`}>{layer.code}</span>
+      </div>
+      <p className="mt-2 font-mono text-[12px] leading-relaxed text-fg/85">{layer.role}</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted">{layer.detail}</p>
+    </li>
+  );
+}
+
+/**
+ * The real topology in four stages: two parallel engines -> one pipeline ->
+ * two parallel analytics -> one decision. Desktop: four columns joined by
+ * connectors; tablet: 2 x 2; mobile: a rail grouped by stage.
+ */
+export function PlatformSection({ t }: { t: L["platform"] }) {
+  const byCode = new Map(t.layers.map((l) => [l.code, l]));
+  return (
+    <section id="platform" data-tone="stage" className="lp-section" aria-labelledby="platform-title">
       <div className="lp-container">
         <SectionHead id="platform-title" index={t.index} label={t.label} title={t.title} lead={t.lead} />
 
-        <div className="lp-reveal relative mt-16 lg:mt-24" data-testid="architecture">
-          {/* rail (desktop: horizontal, mobile: vertical) with a travelling pulse */}
-          <div aria-hidden className="absolute top-0 bottom-0 left-[7px] w-px bg-line-strong lg:top-[7px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto">
-            <span className="lp-travel absolute inset-x-0 top-[-3px] hidden lg:block">
-              <span className="block size-[7px] rounded-full bg-cyan shadow-[0_0_14px_var(--color-cyan)]" />
-            </span>
-          </div>
-          <ol className="grid gap-10 lg:grid-cols-6 lg:gap-6">
-            {t.layers.map((layer, i) => (
-              <li key={layer.code} className="relative pl-9 lg:pt-12 lg:pl-0">
+        <ol className="lp-reveal mt-16 grid gap-x-12 gap-y-12 md:grid-cols-2 lg:mt-24 xl:grid-cols-4" data-testid="architecture">
+          {t.stages.map((stage, si) => {
+            const last = si === t.stages.length - 1;
+            return (
+              <li key={stage.k} className="relative pl-8 md:pl-0" data-testid="architecture-stage">
+                {/* mobile rail */}
+                <span aria-hidden className={`absolute top-2 left-[5px] w-px bg-line-strong md:hidden ${last ? "h-3" : "-bottom-12"}`} />
                 <span
                   aria-hidden
-                  className={`absolute top-1.5 left-0 size-[15px] rounded-full border lg:top-0 ${
-                    i === t.layers.length - 1 ? "border-success bg-success/20" : "border-line-strong bg-black"
-                  }`}
+                  className={`absolute top-1.5 left-0 size-[11px] rounded-full border md:hidden ${last ? "border-success bg-success/30" : "border-cyan bg-black"}`}
                 />
-                <p className="lp-mono text-[10px] text-cyan">{layer.code}</p>
-                <h3 className="mt-3 font-display text-xl font-medium text-fg-strong lg:text-[22px]">{layer.name}</h3>
-                <p className="mt-2 font-mono text-[12px] leading-relaxed text-fg/80">{layer.role}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{layer.detail}</p>
+                <header className="relative xl:min-h-[4.75rem]">
+                  <p className="lp-mono flex items-center gap-3 text-[10px] text-fg-strong">
+                    <span className="text-muted">{String(si + 1).padStart(2, "0")}</span>
+                    {stage.k}
+                  </p>
+                  <p className="mt-2 max-w-[24ch] text-sm text-muted">{stage.v}</p>
+                  {/* desktop connector to the next stage */}
+                  {!last && (
+                    <span aria-hidden className="absolute top-1.5 -right-10 hidden w-7 xl:block">
+                      <span className="block h-px w-full bg-line-strong" />
+                      <span className="lp-travel absolute inset-x-0 -top-[3px]">
+                        <span className="block size-[7px] rounded-full bg-cyan shadow-[0_0_12px_var(--color-cyan)]" />
+                      </span>
+                    </span>
+                  )}
+                </header>
+                <ul className="mt-6 grid gap-4">
+                  {stage.codes.map((c) => {
+                    const layer = byCode.get(c);
+                    return layer ? <LayerNode key={c} layer={layer} final={last} /> : null;
+                  })}
+                </ul>
               </li>
-            ))}
-          </ol>
-        </div>
-        <p className="lp-reveal mt-16 max-w-2xl border-l border-line-strong pl-4 font-mono text-xs leading-relaxed text-muted">{t.footnote}</p>
+            );
+          })}
+        </ol>
+        <p className="lp-reveal mt-14 max-w-2xl border-l border-line-strong pl-4 font-mono text-xs leading-relaxed text-muted">{t.footnote}</p>
       </div>
     </section>
   );
@@ -49,9 +83,9 @@ export function PlatformSection({ t }: { t: L["platform"] }) {
 
 export function EvidenceSection({ t }: { t: L["evidence"] }) {
   return (
-    <section id="kanit" className="lp-section" aria-labelledby="evidence-title">
+    <section id="kanit" data-tone="ink" data-fade="top" className="lp-section" aria-labelledby="evidence-title">
       <div className="lp-container">
-        <SectionHead id="evidence-title" index={t.index} label={t.label} title={t.title} lead={t.lead} />
+        <SectionHead id="evidence-title" index={t.index} label={t.label} title={t.title} lead={t.lead} variant="split" />
         <ol className="mt-16 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-2 lg:mt-24 xl:grid-cols-4" data-testid="evidence-chain">
           {t.steps.map((s, i) => (
             <li key={s.code} className="lp-reveal relative flex flex-col bg-ink/95 p-6 sm:p-8">
@@ -91,9 +125,9 @@ export function EvidenceSection({ t }: { t: L["evidence"] }) {
 
 export function IntelSection({ t }: { t: L["intel"] }) {
   return (
-    <section id="istihbarat" className="lp-section" aria-labelledby="intel-title">
+    <section id="istihbarat" data-tone="void" className="lp-section" aria-labelledby="intel-title">
       <div className="lp-container">
-        <SectionHead id="intel-title" index={t.index} label={t.label} title={t.title} lead={t.lead} />
+        <SectionHead id="intel-title" index={t.index} label={t.label} title={t.title} lead={t.lead} variant="split" />
         <div className="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <ul className="lp-reveal border-t border-line" data-testid="intel-sources">
             {t.sources.map((s, i) => {
@@ -143,9 +177,9 @@ const SHAP_TOP = [
 export function MlSection({ t }: { t: L["ml"] }) {
   const max = SHAP_TOP[0].v;
   return (
-    <section id="ml" className="lp-section" aria-labelledby="ml-title">
+    <section id="ml" data-tone="void" data-glow="violet" data-fade="bottom" className="lp-section" aria-labelledby="ml-title">
       <div className="lp-container">
-        <SectionHead id="ml-title" index={t.index} label={t.label} title={t.title} lead={t.lead} />
+        <SectionHead id="ml-title" index={t.index} label={t.label} title={t.title} lead={t.lead} variant="stack" />
         <p className="lp-reveal mt-8 inline-flex items-center gap-2 rounded-full border border-warning/40 px-3 py-1.5 font-mono text-[11px] tracking-wide text-warning" data-testid="ml-status">
           <span className="inline-block size-1.5 rounded-full bg-warning" aria-hidden />
           {t.status}
@@ -197,9 +231,9 @@ export function MlSection({ t }: { t: L["ml"] }) {
 
 export function TrustSection({ t }: { t: L["trust"] }) {
   return (
-    <section id="guven" className="lp-section" aria-labelledby="trust-title">
+    <section id="guven" data-tone="ink" data-fade="top" className="lp-section" aria-labelledby="trust-title">
       <div className="lp-container">
-        <SectionHead id="trust-title" index={t.index} label={t.label} title={t.title} lead={t.lead} />
+        <SectionHead id="trust-title" index={t.index} label={t.label} title={t.title} lead={t.lead} variant="split" />
         <div className="mt-16 grid gap-14 lg:mt-24 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
           <div className="lp-reveal">
             <p className="lp-mono flex items-center gap-2 text-[10px] text-success">
@@ -240,7 +274,7 @@ const FAQ_GLYPHS: GlyphName[] = ["node", "scan", "pulse", "shield", "dice", "che
 
 export function FaqSection({ t }: { t: L["faq"] }) {
   return (
-    <section id="sss" className="lp-section" aria-labelledby="faq-title">
+    <section id="sss" data-tone="void" data-fade="bottom" className="lp-section" aria-labelledby="faq-title">
       <div className="lp-container">
         <SectionHead id="faq-title" index={t.index} label={t.label} title={t.title} />
         <div className="lp-reveal mt-14 border-t border-line lg:mt-20" data-testid="faq">
@@ -269,18 +303,21 @@ export function FaqSection({ t }: { t: L["faq"] }) {
 
 export function FinaleSection({ t, primary, docsLabel }: { t: L["finale"]; primary: { href: string; label: string }; docsLabel: string }) {
   return (
-    <section id="son" className="relative flex min-h-[86svh] items-end overflow-hidden border-t border-line" aria-labelledby="finale-title">
-      <div className="lp-hero-shade absolute inset-0 -z-10" aria-hidden />
-      <div className="lp-container pt-40 pb-20 lg:pb-28">
-        <div className="lp-reveal flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <span className="lp-index">{t.index}</span>
-            <h2 id="finale-title" className="lp-display lp-h1 mt-6 max-w-[14ch]">
-              {t.title}
-            </h2>
-            <p className="lp-lead mt-6 max-w-xl">{t.lead}</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+    <section
+      id="son"
+      data-tone="stage"
+      className="relative flex min-h-[88svh] items-center overflow-hidden border-t border-line"
+      aria-labelledby="finale-title"
+    >
+      <div className="lp-finale-shade absolute inset-0 -z-10" aria-hidden />
+      <div className="lp-container py-28 lg:py-36">
+        <div className="lp-reveal mx-auto flex max-w-5xl flex-col items-center text-center">
+          <span className="lp-index">{t.index}</span>
+          <h2 id="finale-title" className="lp-display lp-h-finale mt-7">
+            <Title text={t.title} />
+          </h2>
+          <p className="lp-lead mt-7 max-w-2xl text-balance">{t.lead}</p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             <Link href={primary.href} className="lp-btn lp-btn-primary" data-testid="finale-primary">
               {primary.label}
               <span className="lp-btn-arrow">

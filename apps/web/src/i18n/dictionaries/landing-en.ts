@@ -35,7 +35,7 @@ export const landingEn: typeof landingTr = {
     platform: {
       index: "S.01",
       label: "PLATFORM",
-      title: "NOT A SINGLE ALERT. THE WHOLE NETWORK'S STORY.",
+      title: "NOT A SINGLE ALERT. | THE WHOLE NETWORK'S STORY.",
       lead: "Authorised PCAP captures pass through two independent engines; every observation is stored with its origin and identity. Behavioural detection, threat intelligence and correlation all work on the same evidence chain — and the final call always belongs to an analyst.",
       layers: [
         { code: "01", name: "Suricata", role: "Signature and protocol events", detail: "Runs in a container with no network access." },
@@ -45,12 +45,18 @@ export const landingEn: typeof landingTr = {
         { code: "05", name: "Threat intelligence", role: "Indicator matching and enrichment", detail: "Provenance, expiry and revocation are preserved." },
         { code: "06", name: "Correlation and review", role: "Incident case, risk explanation, analyst decision", detail: "No automatic blocking or isolation." },
       ],
+      stages: [
+        { k: "ENGINES", v: "Two independent engines read the same capture", codes: ["01", "02"] },
+        { k: "PIPELINE", v: "One schema, persisted records", codes: ["03"] },
+        { k: "ANALYSIS", v: "Behaviour and intelligence side by side", codes: ["04", "05"] },
+        { k: "DECISION", v: "Incident case and analyst", codes: ["06"] },
+      ],
       footnote: "Live capture and sensor enrolment are not part of this release; analysis runs on authorised captures.",
     },
     detection: {
       index: "S.02",
       label: "THREAT DETECTION",
-      title: "SIX DETECTORS THAT EXPLAIN SUSPICION WITH NUMBERS.",
+      title: "SIX DETECTORS THAT | EXPLAIN SUSPICION | WITH NUMBERS.",
       lead: "Each detector is an indicator, not a verdict of attack. Thresholds, window lengths and rationale are recorded explicitly, so an analyst can see why an alert fired.",
       listLabel: "Detectors",
       metaWindow: "Window",
@@ -124,7 +130,7 @@ export const landingEn: typeof landingTr = {
     evidence: {
       index: "S.03",
       label: "EVIDENCE TO INCIDENT",
-      title: "EVERY INCIDENT TRACES BACK TO ITS EVIDENCE.",
+      title: "EVERY INCIDENT | TRACES BACK | TO ITS EVIDENCE.",
       lead: "An incident case links to the signals that created it; every signal links to the observations the engines produced. No link in the chain is copied or lost.",
       schemaNote: "Example schema — field names reflect the platform's real record structure.",
       steps: [
@@ -138,7 +144,7 @@ export const landingEn: typeof landingTr = {
     intel: {
       index: "S.04",
       label: "THREAT INTELLIGENCE",
-      title: "CONTEXT ARRIVES WITH ITS SOURCE.",
+      title: "CONTEXT ARRIVES | WITH ITS SOURCE.",
       lead: "Indicators are normalised, each source's record is kept separately and expired information never matches. A match is reputation context; on its own it is not proof of compromise.",
       sources: [
         { name: "abuse.ch Feodo Tracker", kind: "Botnet C2 IP indicators", state: "Active — public feed" },
@@ -155,7 +161,7 @@ export const landingEn: typeof landingTr = {
     ml: {
       index: "S.05",
       label: "MACHINE LEARNING",
-      title: "RESEARCH-GRADE, IN SHADOW MODE.",
+      title: "RESEARCH-GRADE, | IN SHADOW MODE.",
       lead: "The ML layer is built to be measurable and explainable, but operational model activation is currently disabled. No model creates signals or incidents.",
       status: "Status: experimental · operational activation disabled",
       items: [
@@ -175,9 +181,11 @@ export const landingEn: typeof landingTr = {
     preview: {
       index: "S.06",
       label: "PLATFORM PREVIEW",
-      title: "THE REAL INTERFACE. LABORATORY DATA.",
+      title: "THE REAL INTERFACE. | LABORATORY DATA.",
       lead: "These images were taken from locally running pages of the application; the data comes from synthetic laboratory captures.",
       caption: "Interface screenshot from a laboratory environment.",
+      source: "Source: synthetic laboratory PCAP capture · isolated local test database · analyst role",
+      tabsLabel: "Modules",
       tabs: [
         { id: "telemetry", name: "Telemetry", alt: "Telemetry page: network events from a laboratory PCAP analysis" },
         { id: "detections", name: "Detections", alt: "Detections page: signals produced by the behavioural detectors" },
@@ -189,7 +197,7 @@ export const landingEn: typeof landingTr = {
     trust: {
       index: "S.07",
       label: "TRUST AND ARCHITECTURE",
-      title: "SECURITY STARTS WITH THE PRODUCT ITSELF.",
+      title: "SECURITY STARTS | WITH THE | PRODUCT ITSELF.",
       lead: "What is implemented and what is not yet are listed with the same candour.",
       implementedLabel: "Implemented",
       plannedLabel: "Not yet",
@@ -207,7 +215,7 @@ export const landingEn: typeof landingTr = {
     start: {
       index: "S.08",
       label: "GET STARTED",
-      title: "RUN IT ON YOUR OWN MACHINE.",
+      title: "RUN IT ON | YOUR OWN MACHINE.",
       lead: "AğNöbet is built for local development. The documentation in the source tree covers every step from setup to architecture.",
       paths: [
         { k: "Technical documentation", v: "Architecture decisions, security model and phase reports.", files: ["README.md", "docs/adr/", "docs/security/threat-model.md"] },
@@ -231,7 +239,7 @@ export const landingEn: typeof landingTr = {
     },
     finale: {
       index: "S.10",
-      title: "MAKE THREATS VISIBLE.",
+      title: "MAKE THREATS | VISIBLE.",
       lead: "Network visibility that is traceable at every step, from capture to decision.",
     },
     footer: {

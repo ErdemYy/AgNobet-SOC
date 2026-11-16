@@ -31,6 +31,16 @@ product does not have.
 | Content | All copy in `landing-tr.ts` / `landing-en.ts` (parity-tested). Every capability statement maps to the implementation; numbers carry dataset context; unimplemented controls are listed as "not yet" |
 | Security | No new script, style, font or connect origins; no analytics; the public page receives only `signedIn: boolean` from the server session — never user data |
 
+### 2a. Polish additions (after user review)
+
+| Topic | Decision |
+|---|---|
+| Section tones | `data-tone="stage"` (planet visible) / `"void"` (black) / `"ink"` (masked 72 px blueprint grid); `data-fade="top"` / `"bottom"` blends into planet-visible neighbours; `data-glow` adds a restrained light field |
+| Head variants | `SectionHead variant="indent" \| "split" \| "center" \| "stack"` |
+| Headlines | `\|` in copy = phrase-level line break at every width (`.lp-tl`, balanced per segment) |
+| Preloader | stroke-drawn orbit, popping node/satellite, wordmark wipe — same 1 s + 0.55 s |
+| Previews | per-locale screenshots, analyst role, neutral display name, source line |
+
 ## 3. Motion rules
 
 1. Motion explains hierarchy or state; never blocks reading or input.

@@ -51,7 +51,7 @@ export default async function HomePage() {
         <Hero t={L.hero} delay={showIntro ? INTRO_SECONDS : 0} />
         <PlatformSection t={L.platform} />
 
-        <section id="tespit" className="lp-section" aria-labelledby="detection-title">
+        <section id="tespit" data-tone="void" data-fade="top" className="lp-section" aria-labelledby="detection-title">
           <div className="lp-container">
             <SectionHead
               id="detection-title"
@@ -59,6 +59,7 @@ export default async function HomePage() {
               label={L.detection.label}
               title={L.detection.title}
               lead={L.detection.lead}
+              variant="stack"
             />
             <DetectorExplorer t={L.detection} />
           </div>
@@ -68,10 +69,17 @@ export default async function HomePage() {
         <IntelSection t={L.intel} />
         <MlSection t={L.ml} />
 
-        <section id="onizleme" className="lp-section" aria-labelledby="preview-title">
+        <section id="onizleme" data-tone="stage" className="lp-section" aria-labelledby="preview-title">
           <div className="lp-container">
-            <SectionHead id="preview-title" index={L.preview.index} label={L.preview.label} title={L.preview.title} lead={L.preview.lead} />
-            <PreviewTabs t={L.preview} />
+            <SectionHead
+              id="preview-title"
+              index={L.preview.index}
+              label={L.preview.label}
+              title={L.preview.title}
+              lead={L.preview.lead}
+              variant="center"
+            />
+            <PreviewTabs t={L.preview} locale={locale} />
           </div>
         </section>
 

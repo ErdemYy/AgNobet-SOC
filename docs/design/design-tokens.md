@@ -72,6 +72,10 @@ tokens above.
 | `.lp-btn-primary` | white pill, 44 px min height, black arrow disc (rotates on hover) |
 | `.lp-link` | mono uppercase underlined link, 44 px min height |
 | Focus | 2 px cyan outline, 3 px offset |
+| Section tones | `[data-tone=stage]` transparent · `[data-tone=void]` `#000` · `[data-tone=ink]` `#05070C` + 72 px grid (4 % line, radial mask); `[data-fade]` 12 rem edge blend |
+| `.lp-tl` | headline segment (`\|` in copy), block at every width, `text-wrap: balance` |
+| `.lp-h-finale` | `clamp(2.5rem, 6.2vw, 6rem)`, line-height 1.02 |
+| `.lp-strip-fade` | trailing-edge mask on horizontal chip strips (< 1024 px) |
 | Motion | `lp-drift`/`lp-dim` (scroll timeline), `lp-reveal` (view timeline), `lp-line` (mask wipe), `lp-flow`, `lp-blink`, `lp-travel`, `lp-breathe` — all off under reduced motion |
 
 ## Component foundations (Phase 0)

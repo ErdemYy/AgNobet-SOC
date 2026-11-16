@@ -117,15 +117,18 @@ describe("Preloader", () => {
 
 describe("PreviewTabs", () => {
   it("switches real screenshots with an accessible name per module", () => {
-    render(<PreviewTabs t={tr.landing.preview} />);
+    render(<PreviewTabs t={tr.landing.preview} locale="tr" />);
     const tabs = screen.getAllByRole("tab");
     expect(tabs).toHaveLength(5);
     fireEvent.click(tabs[4]!);
     const panel = screen.getByRole("tabpanel");
     const img = within(panel).getByRole("img");
     expect(img).toHaveAttribute("alt", tr.landing.preview.tabs[4]!.alt);
-    expect(img.getAttribute("src")).toBe("/landing/previews/ml.webp");
+    expect(img.getAttribute("src")).toBe("/landing/previews/tr/ml.webp");
     expect(panel).toHaveTextContent(tr.landing.preview.caption);
+    expect(panel).toHaveTextContent(tr.landing.preview.source);
+    // Thumbnails inside tabs are decorative (the tab has a text name).
+    for (const tab of tabs) expect(tab).toHaveAccessibleName(/\S/);
   });
 });
 

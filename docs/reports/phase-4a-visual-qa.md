@@ -90,3 +90,50 @@ and opacity 1, no mask on headline lines, preloader hidden immediately.
 Headless Chrome only (no Safari/Firefox engines installed); motion judged from
 frame captures, not from video; no physical device testing; colour
 perception from 8-bit screenshots.
+
+---
+
+## Visual polish pass (2026-11-16, after user review of `3a634c9`)
+
+Scope: refinement only — hero, planet horizon, typography, navigation, colour
+identity, localisation and interactions were kept. Screens: **before** =
+`docs/reports/phase-4a-screens/*.webp` (commit `3a634c9`); **after** =
+`docs/reports/phase-4a-screens/polish/*.webp` (TR at 375/768/1024/1440/1920,
+EN at 375/1440, preloader frames at 250/600/950 ms).
+
+### Before → after
+
+| # | Request | Before (`3a634c9`) | After | After screens |
+|---|---|---|---|---|
+| 1 | Less repetition S.01–S.10 | Every intermediate section over the same dimmed planet, same indented head | **Section tones**: `stage` (planet visible: hero, S.01, S.06, finale) · `void` (black negative space: S.02, S.04, S.05, S.08, S.09) · `ink` (blueprint grid: S.03, S.07); soft edge fades into planet-visible neighbours; S.05 has a restrained violet/cyan light field. **Head variants**: indent (S.01, S.08, S.09), stack (S.02, S.05), split headline/lead (S.03, S.04, S.07), centred (S.06, finale) | `tr-1440-02-tespit-0`, `tr-1440-03-kanit-0`, `tr-1440-04-istihbarat-0`, `tr-1440-05-ml-0`, `tr-1440-07-guven-0` |
+| 2 | S.01 readability | Six equal columns on one rail; small type, no grouping | Real topology in **four stages** (Motorlar → Hat → Analiz → Karar; parallel engines and parallel analytics shown as such). Desktop: 4 columns, connectors with a pulse, card rows aligned; tablet: 2 × 2; mobile: rail grouped by stage. Node names 22–24 px | `tr-1440-01-platform-1`, `tr-1024-01-platform-1`, `tr-768-01-platform-1`, `tr-375-01-platform-1`, `en-375-01-platform-0` |
+| 3 | Long Turkish headings | S.04 "BAĞLAM," alone beside the label; S.10 at hero size, 975 px wide | Phrase-level line breaks at every width (`\|` in the copy), each segment balanced; S.04 → "BAĞLAM, / KAYNAĞIYLA GELİR." in a split head; S.10 centred, `clamp(2.5rem, 6.2vw, 6rem)` (89 px at 1440 vs 107 px). Rendered lines verified programmatically for TR (375/768) and EN (375/1440): no single-word lines, no overflow | `tr-1440-04-istihbarat-0`, `tr-375-04-istihbarat-0`, `tr-1440-10-son-0`, `tr-375-10-son-0`, `en-1440-04-istihbarat-0` |
+| 4 | Preloader | Static mark fading in, plain line | Orbit ring **draws itself** (stroke), sentinel and satellite appear, wordmark wipes in, divider grows, line fills with a soft gradient. **Same timing** (fade at 1 s, gone ≈ 1.55 s), no percentage, `pointer-events: none`, skipped under reduced motion | `tr-1440-pre-250`, `tr-1440-pre-600`, `tr-1440-pre-950` |
+| 5 | Dashboard previews | Admin e2e identity ("E2E Ad…") visible; TR only; text tabs | **Re-captured** at 1600 × 1000 as a dedicated analyst account renamed "Laboratuvar Analisti" / "Lab Analyst" (isolated `agnobet_test`, created and removed by `scripts/e2e_accounts.py`; the capture aborted on any `e2e`/`E2E` text). Separate TR and EN sets; framed with a horizon glow; thumbnail tabs (≥ 768 px), chips on phones; caption plus source line "sentetik laboratuvar PCAP kaydı · yalıtılmış yerel test veritabanı · analist rolü" | `tr-1440-06-onizleme-0`, `tr-1440-06-onizleme-1`, `tr-375-06-onizleme-0` |
+| 6 | Mobile detection panel | Long stacked key/values and wrapped pills | Numbered chips with an edge fade (overflow is visible as "more"); facts grid (window · ATT&CK · source); thresholds as rows; description after the facts; decorative sketch only ≥ 640 px. Nothing removed | `tr-375-02-tespit-0`, `tr-375-02-tespit-1` |
+| 7 | Header/scroll/fallbacks | — | See checks below | — |
+| 8 | Navigation | — | No functional defect found (see below); no new claims | — |
+
+### Checks (final build)
+
+| Check | Result |
+|---|---|
+| Horizontal overflow, TR 375/768/1024/1440/1920 and EN 375/768/1440 | 0 px everywhere (a 53–75 px overflow introduced by the new preview glow during this pass was found and fixed with `overflow-x: clip` on sections) |
+| Anchor landing under the fixed header (real menu/nav clicks, 375/768/1440, all five targets) | section label 80 px (mobile/tablet) / 122 px (desktop) below the header — no overlap. An earlier apparent overlap was an artefact of my capture script (full-page screenshot resize), not a product defect |
+| Reduced motion | e2e: stage and reveal animations `none`, all reveals at opacity 1, preloader hidden; mask removed from headline lines |
+| Firefox | Playwright Firefox 159: renders the full design (it now supports scroll timelines) — 0 overflow, 0 errors, reveals complete, mobile dialog full height (812 px) |
+| No-scroll-timeline fallback | **Not exercised**: no available engine lacks scroll timelines (Chrome ignores `--disable-blink-features` for them). Safe by construction: reveals exist only inside `@supports`, so content is visible by default; the fallback only adds section shades and a solid header |
+| Lighthouse (production, 2 runs each) | mobile 91 / 100 / 100 / 63, desktop 99 / 100 / 100 / 63; CLS 0; TBT 70–80 ms mobile. A colour-contrast drop to 97 (selected mobile chip number #5B78FF on #F2F3F8, 3.39 : 1) was found and fixed |
+| Idle main thread (5 s, 1440) | 45–56 ms, 0–1 layouts (was 60–105 ms) |
+| CSP | unchanged; the QA script's own `<style>` injection was blocked by the production CSP, as intended |
+
+### Remaining (after polish)
+
+* The authenticated **application** header still wraps "Makine Öğrenmesi",
+  "Çıkış yap" at 1600 px; it is visible inside the preview screenshots. It
+  predates Phase 4A and is outside the landing scope (fixing it means
+  re-laying out the app shell).
+* No 3D set piece (by design until Phase 4C).
+* The fallback path for browsers without scroll timelines is verified by
+  code review only.
+* Visual acceptance remains the user's decision.

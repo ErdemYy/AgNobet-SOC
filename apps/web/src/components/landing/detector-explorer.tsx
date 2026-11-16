@@ -59,7 +59,7 @@ export function DetectorExplorer({ t }: { t: T }) {
         role="tablist"
         aria-label={t.listLabel}
         aria-orientation="vertical"
-        className="lp-scroll-x -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:block lg:overflow-visible lg:border-t lg:border-line lg:px-0"
+        className="lp-scroll-x lp-strip-fade -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:block lg:overflow-visible lg:border-t lg:border-line lg:px-0 lg:pb-0"
       >
         {t.items.map((d, i) => {
           const selected = i === current;
@@ -78,11 +78,11 @@ export function DetectorExplorer({ t }: { t: T }) {
               onClick={() => setCurrent(i)}
               onKeyDown={(e) => onKey(e, i)}
               data-testid={`detector-tab-${d.id}`}
-              className={`lp-focus group flex shrink-0 items-center gap-4 rounded-full border px-4 py-2.5 text-left transition-colors lg:w-full lg:rounded-none lg:border-0 lg:border-b lg:border-line lg:px-0 lg:py-5 ${
+              className={`lp-focus group flex min-h-11 shrink-0 items-center gap-2.5 rounded-full border px-4 py-2 lg:gap-4 text-left transition-colors lg:w-full lg:rounded-none lg:border-0 lg:border-b lg:border-line lg:px-0 lg:py-5 ${
                 selected ? "border-fg-strong bg-fg-strong text-black lg:bg-transparent lg:text-fg-strong" : "border-line-strong text-fg/70 hover:text-fg-strong"
               }`}
             >
-              <span className={`hidden font-mono text-[11px] lg:inline ${selected ? "text-cyan" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
+              <span className={`font-mono text-[10px] lg:text-[11px] ${selected ? "text-black/70 lg:text-cyan" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
               <span className="flex-1 whitespace-nowrap text-sm lg:font-display lg:text-[clamp(1.25rem,1.8vw,1.75rem)] lg:whitespace-normal">
                 {d.name}
               </span>
@@ -100,49 +100,56 @@ export function DetectorExplorer({ t }: { t: T }) {
         role="tabpanel"
         aria-labelledby={`${base}-tab-${item.id}`}
         tabIndex={0}
-        className="lp-panel lp-focus relative overflow-hidden p-6 sm:p-10"
+        className="lp-panel lp-focus relative overflow-hidden p-5 sm:p-10"
         data-testid="detector-panel"
       >
         <div key={item.id} className="lp-rise">
           <div className="flex items-start justify-between gap-6">
             <div>
               <p className="lp-mono text-[10px] text-cyan">{item.short}</p>
-              <h3 className="mt-3 font-display text-3xl font-medium text-fg-strong sm:text-4xl">{item.name}</h3>
+              <h3 className="mt-3 font-display text-[28px] leading-tight font-medium text-fg-strong sm:text-4xl">{item.name}</h3>
             </div>
             <Glyph name={GLYPH[item.id] ?? "node"} className="size-10 shrink-0 text-fg/80 sm:size-12" />
           </div>
+          <dl className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-[0.8fr_0.8fr_1.4fr]">
+            <div className="bg-ink px-4 py-3">
+              <dt className="lp-mono text-[10px] text-muted">{t.metaWindow}</dt>
+              <dd className="mt-1 font-mono text-[15px] text-fg-strong">{item.window}</dd>
+            </div>
+            <div className="bg-ink px-4 py-3">
+              <dt className="lp-mono text-[10px] text-muted">{t.metaAttack}</dt>
+              <dd className="mt-1 font-mono text-[15px] text-fg-strong">{item.attack}</dd>
+            </div>
+            <div className="col-span-2 bg-ink px-4 py-3 sm:col-span-1">
+              <dt className="lp-mono text-[10px] text-muted">{t.metaSignals}</dt>
+              <dd className="mt-1 font-mono text-[15px] text-fg-strong">{item.source}</dd>
+            </div>
+          </dl>
+
+          <div className="mt-6">
+            <p id={`${base}-th`} className="lp-mono text-[10px] text-muted">
+              {t.metaThresholds}
+            </p>
+            <ul aria-labelledby={`${base}-th`} className="mt-2 border-t border-line">
+              {item.thresholds.map((th) => (
+                <li key={th} className="flex items-baseline gap-3 border-b border-line py-2.5 font-mono text-[13px] text-fg/90">
+                  <span aria-hidden className="text-cyan">
+                    ›
+                  </span>
+                  {th}
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-fg/80">{item.body}</p>
 
-          <div aria-hidden className="mt-8 flex h-16 items-end gap-[3px]">
+          <div aria-hidden className="mt-7 hidden h-14 items-end gap-[3px] sm:flex">
             {(SKETCH[item.id] ?? []).map((v, i) => (
               <span key={i} className="flex-1 rounded-[1px] bg-gradient-to-t from-primary/50 to-cyan/80" style={{ height: `${Math.max(4, v * 100)}%` }} />
             ))}
           </div>
 
-          <dl className="mt-8 grid gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-3">
-            <div>
-              <dt className="lp-mono text-[10px] text-muted">{t.metaWindow}</dt>
-              <dd className="mt-1.5 font-mono text-sm text-fg-strong">{item.window}</dd>
-            </div>
-            <div>
-              <dt className="lp-mono text-[10px] text-muted">{t.metaSignals}</dt>
-              <dd className="mt-1.5 font-mono text-sm text-fg-strong">{item.source}</dd>
-            </div>
-            <div>
-              <dt className="lp-mono text-[10px] text-muted">{t.metaAttack}</dt>
-              <dd className="mt-1.5 font-mono text-sm text-fg-strong">{item.attack}</dd>
-            </div>
-            <div className="sm:col-span-3">
-              <dt className="lp-mono text-[10px] text-muted">{t.metaThresholds}</dt>
-              <dd className="mt-2 flex flex-wrap gap-2">
-                {item.thresholds.map((th) => (
-                  <span key={th} className="rounded-full border border-line-strong px-3 py-1 font-mono text-[12px] text-fg/85">
-                    {th}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          </dl>
           <p className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] text-warning">
             <span className="inline-block size-1.5 rounded-full bg-warning" aria-hidden />
             {t.indicatorNote}
