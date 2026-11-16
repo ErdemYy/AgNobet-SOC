@@ -5,9 +5,11 @@ import { incidentTr } from "./incident-tr";
 import { intelTr } from "./intel-tr";
 import { landingTr } from "./landing-tr";
 import { mlTr } from "./ml-tr";
+import { socTr } from "./soc-tr";
 
 export const tr = {
   ...appTr,
+  ...socTr,
   ...detectTr,
   ...incidentTr,
   ...intelTr,
@@ -19,6 +21,11 @@ export const tr = {
       "AğNöbet, ağ trafiğini izlemek, tehditleri keşfetmek ve analist onaylı müdahale için geliştirilen bir NDR platformudur.",
   },
   nav: {
+    overview: "Genel Bakış",
+    workspace: "Analiz merkezi",
+    operations: "Operasyon",
+    administration: "Yönetim",
+    historical: "Çevrimdışı PCAP · canlı izleme yok",
     label: "Ana gezinme",
     platform: "Platform",
     security: "Güvenlik",
@@ -230,6 +237,7 @@ export const tr = {
       alertSignature: "Uyarı imzası",
     },
     detail: {
+      copy: "Kopyala", copied: "Kopyalandı", copyFailed: "Kopyalanamadı; metni seçin",
       title: "Gözlem ayrıntısı",
       close: "Kapat",
       loading: "Ayrıntı yükleniyor…",

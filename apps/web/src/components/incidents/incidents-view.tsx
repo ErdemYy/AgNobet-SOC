@@ -115,8 +115,8 @@ function SummaryCards({ summary, labels, locale }: { summary: Summary; labels: I
         </div>
       </div>
 
-      <div className="card-surface p-5">
-        <Eyebrow>{t.recent}</Eyebrow>
+      <details className="card-surface p-5" data-testid="incident-activity-disclosure">
+        <summary className="cursor-pointer font-mono text-xs text-muted">{t.recent} <span className="ml-2 text-fg">{summary.recent_changes.length}</span></summary>
         {summary.recent_changes.length === 0 ? (
           <p className="mt-2 text-sm text-muted" data-testid="recent-changes-empty">
             {t.recentNone}
@@ -135,7 +135,7 @@ function SummaryCards({ summary, labels, locale }: { summary: Summary; labels: I
             ))}
           </ul>
         )}
-      </div>
+      </details>
     </section>
   );
 }

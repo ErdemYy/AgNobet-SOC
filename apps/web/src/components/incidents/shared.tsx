@@ -7,6 +7,7 @@ import type { ApiFailure } from "@/lib/api";
 import type { Severity, Status } from "@/lib/incidents";
 
 import { Button, CONTROL, Chip, FieldShell } from "../ui/primitives";
+import { SeverityMarker } from "../ui/severity";
 
 export type IncidentLabels = Dictionary["incidents"];
 
@@ -34,14 +35,6 @@ export function useRetry(): [number, () => void] {
   return [n, () => setN((v) => v + 1)];
 }
 
-const SEVERITY_TONE: Record<Severity, "muted" | "primary" | "warning" | "danger"> = {
-  info: "muted",
-  low: "primary",
-  medium: "warning",
-  high: "danger",
-  critical: "danger",
-};
-
 const STATUS_TONE: Record<Status, "muted" | "primary" | "warning" | "success"> = {
   new: "primary",
   triaged: "primary",
@@ -52,9 +45,7 @@ const STATUS_TONE: Record<Status, "muted" | "primary" | "warning" | "success"> =
 
 export function SeverityChip({ severity, labels, testId = "incident-severity" }: { severity: Severity; labels: IncidentLabels; testId?: string }) {
   return (
-    <Chip tone={SEVERITY_TONE[severity]} testId={testId} data={severity}>
-      {labels.severity[severity]}
-    </Chip>
+    <SeverityMarker severity={severity} labels={labels.severity} testId={testId} />
   );
 }
 

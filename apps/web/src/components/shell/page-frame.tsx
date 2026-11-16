@@ -18,6 +18,7 @@ export async function PageFrame({ session, children }: { session: Session | null
 
   return (
     <SessionProvider initialSession={session}>
+      <div className={session ? "soc-app" : undefined}>
       <HealthProvider>
         <a
           href="#icerik"
@@ -27,12 +28,12 @@ export async function PageFrame({ session, children }: { session: Session | null
         </a>
         <SiteHeader locale={locale} labels={{ nav: t.nav, language: t.language, status: t.status, auth: t.auth }} />
 
-        <main id="icerik" className="relative isolate pt-16">
+        <main id="icerik" className="soc-content relative isolate pt-16" tabIndex={-1}>
           <div className="grid-backdrop absolute inset-x-0 top-0 -z-10 h-[420px]" aria-hidden />
-          <div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 lg:px-8">{children}</div>
+          <div className="soc-page mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 lg:px-8">{children}</div>
         </main>
 
-        <footer className="border-t border-line">
+        <footer className="soc-footer border-t border-line">
           <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <p className="font-display text-fg">{t.footer.tagline}</p>
             <p className="font-mono text-[11px] tracking-wide">
@@ -41,13 +42,14 @@ export async function PageFrame({ session, children }: { session: Session | null
           </div>
         </footer>
       </HealthProvider>
+      </div>
     </SessionProvider>
   );
 }
 
 export function PageHeading({ eyebrowIndex, eyebrow, title, lead }: { eyebrowIndex: string; eyebrow: string; title: string; lead: string }) {
   return (
-    <header className="max-w-3xl">
+    <header className="soc-page-heading max-w-3xl">
       <p className="section-index">
         <span className="text-primary">{eyebrowIndex}</span> <span aria-hidden>/</span> {eyebrow}
       </p>

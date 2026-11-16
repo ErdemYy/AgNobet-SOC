@@ -206,7 +206,11 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
         <>
           {overview.summary.last_run && <ProvenanceBanner run={overview.summary.last_run} labels={t.provenance} />}
 
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          {state !== "empty" && <SummaryPanel summary={overview.summary} labels={t} locale={locale} />}
+
+          <details className="card-surface p-4" data-testid="telemetry-processing-details">
+            <summary className="cursor-pointer font-mono text-xs text-muted">{t.source.title} · {t.run.title}</summary>
+          <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <SourceStatus health={overview.health} labels={t} locale={locale} />
             {overview.summary.last_run ? (
               <LastRunCard run={overview.summary.last_run} labels={t} locale={locale} />
@@ -214,6 +218,7 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
               <div className="hidden lg:block" />
             )}
           </div>
+          </details>
 
           {state === "empty" ? (
             <section className="card-surface p-6 sm:p-8" data-testid="telemetry-empty">
@@ -244,7 +249,6 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
             </section>
           ) : (
             <>
-              <SummaryPanel summary={overview.summary} labels={t} locale={locale} />
               <p className="max-w-3xl border-l border-line-strong pl-4 font-mono text-xs leading-relaxed text-muted">{t.scopeNote}</p>
 
               <section aria-labelledby="events-title" className="space-y-5">

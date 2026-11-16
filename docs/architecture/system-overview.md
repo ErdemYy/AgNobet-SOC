@@ -1,5 +1,12 @@
 # System overview
 
+Phase 4B frontend: the authenticated application now has a responsive SOC
+sidebar/topbar and a protected `/overview` composed from existing read-only
+APIs. See [frontend architecture](frontend.md) and
+[ADR-010](../adr/ADR-010-soc-design-system.md). Historical component-status
+descriptions below reflect their original phases; the latest implementation
+and limitations are recorded in the corresponding phase reports.
+
 > Status legend: **Implemented** = exists in this repository and is tested.
 > **Planned** = design intent only; no code yet.
 

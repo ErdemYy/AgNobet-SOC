@@ -7,7 +7,14 @@ It is planned to ingest Suricata and Zeek telemetry, run signature,
 behavioural, threat-intelligence and ML-assisted detection, correlate signals
 into incidents mapped to MITRE ATT&CK, and support analyst-approved response.
 
-> **Current state: Phase 2B (behavioral detection signals; awaiting acceptance).**
+> **Latest frontend: Phase 4B — authenticated SOC workspace, visual acceptance pending.**
+> Responsive sidebar/topbar, protected `/overview` composed from real APIs,
+> shared operational styling and preserved investigation workflows.
+> [Phase 4B report](docs/reports/phase-4b-dashboard.md) ·
+> [visual QA](docs/reports/phase-4b-visual-qa.md) ·
+> [frontend architecture](docs/architecture/frontend.md).
+>
+> Historical Phase 2B description (accepted):
 > Six explainable detectors turn persisted Suricata/Zeek observations into
 > **signals**: hypotheses with evidence, thresholds and ATT&CK rationale.
 > Signals are not incidents, nothing is blocked, and validation so far uses
@@ -384,12 +391,13 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
   procedural hero, CSS scroll-driven motion, session-aware entry point,
   real application previews, TR/EN, reduced-motion support).
 
+* **Phase 4B:** authenticated SOC sidebar/topbar, real-API `/overview`, shared operational design system, responsive records, modal isolation and copyable telemetry identifiers. See [ADR-010](docs/adr/ADR-010-soc-design-system.md). Visual acceptance pending.
+
 ## Planned (not implemented)
 
 SSO/MFA, sensor enrollment (machine auth), live capture and log shipping,
 JA3/JA4 and file-hash matching (no telemetry field yet), ML anomaly signals (3B is research/shadow only), runtime ML evaluation on labelled in-domain traffic, response/containment actions,
-automatic incident merging, SOC metrics dashboard, 3D Orbital Threat Map,
-cinematic landing page, ClickHouse.
+automatic incident merging, 3D Orbital Threat Map, ClickHouse.
 
 ## Security limitations
 
@@ -404,7 +412,7 @@ cinematic landing page, ClickHouse.
   start with telemetry enabled or without Secure cookies.
 * Analysed captures and engine logs are stored unencrypted under `data/runs/`.
 * Engines are launched through the Docker daemon (root-equivalent on the host, R-14).
-* No TLS, no CSP, no rate limiting yet. Local development only.
+* No TLS or edge rate limiting yet. Nonce CSP and login throttling are implemented. Local development only.
 * The API connects to PostgreSQL as the schema owner; least-privilege runtime role pending (R-10).
 * Full list: [docs/security/threat-model.md](docs/security/threat-model.md).
 

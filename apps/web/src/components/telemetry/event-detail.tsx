@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { CopyValue } from "../ui/soc";
+import { useModalEnvironment } from "../ui/use-modal-environment";
 
 import {
   failureCode,
@@ -51,6 +53,7 @@ export function EventDetailDrawer({
   /** Called when the API answers 401 (session ended). */
   onUnauthorized?: () => void;
 }) {
+  useModalEnvironment();
   const [state, setState] = useState<DetailState>({ status: "loading" });
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -116,7 +119,7 @@ export function EventDetailDrawer({
   // stacking contexts that would otherwise put the fixed site header on top
   // of the drawer and hide its close button on small screens.
   return createPortal(
-    <div className="fixed inset-0 z-[70]" data-testid="event-detail-root">
+    <div className="soc-overlay fixed inset-0 z-[70]" data-testid="event-detail-root">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} aria-hidden />
       <div
         ref={panelRef}
@@ -237,7 +240,7 @@ function DetailBody({ detail, labels, dash }: { detail: EventDetail; labels: Tel
           </Field>
           <div className="sm:col-span-2">
             <Field label={t.id} mono>
-              {detail.id}
+              <CopyValue value={detail.id} labels={t} />
             </Field>
           </div>
         </dl>
@@ -268,7 +271,7 @@ function DetailBody({ detail, labels, dash }: { detail: EventDetail; labels: Tel
           </Field>
           <div className="sm:col-span-2">
             <Field label={t.recordSha} mono>
-              {source.record_sha256 ?? dash}
+              {source.record_sha256 ? <CopyValue value={source.record_sha256} labels={t} /> : dash}
             </Field>
           </div>
           <Field label={t.recordId} mono>
@@ -284,7 +287,7 @@ function DetailBody({ detail, labels, dash }: { detail: EventDetail; labels: Tel
           </div>
           <div className="sm:col-span-2">
             <Field label={t.runId} mono>
-              {source.run_id ?? dash}
+              {source.run_id ? <CopyValue value={source.run_id} labels={t} /> : dash}
             </Field>
           </div>
         </dl>

@@ -6,9 +6,11 @@ import { incidentEn } from "./incident-en";
 import { intelEn } from "./intel-en";
 import { landingEn } from "./landing-en";
 import { mlEn } from "./ml-en";
+import { socEn } from "./soc-en";
 
 export const en: Dictionary = {
   ...appEn,
+  ...socEn,
   ...detectEn,
   ...incidentEn,
   ...intelEn,
@@ -20,6 +22,11 @@ export const en: Dictionary = {
       "AğNöbet is an NDR platform being built to monitor network traffic, surface threats and support analyst-approved response.",
   },
   nav: {
+    overview: "Overview",
+    workspace: "Analysis workspace",
+    operations: "Operations",
+    administration: "Administration",
+    historical: "Offline PCAP · no live monitoring",
     label: "Main navigation",
     platform: "Platform",
     security: "Security",
@@ -231,6 +238,7 @@ export const en: Dictionary = {
       alertSignature: "Alert signature",
     },
     detail: {
+      copy: "Copy", copied: "Copied", copyFailed: "Copy failed; select the text",
       title: "Observation details",
       close: "Close",
       loading: "Loading details…",

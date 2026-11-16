@@ -11,6 +11,7 @@ import {
   type SelectHTMLAttributes,
 } from "react";
 import { createPortal } from "react-dom";
+import { useModalEnvironment } from "./use-modal-environment";
 
 /* ------------------------------------------------------------------ Spinner */
 
@@ -270,13 +271,16 @@ export function Dialog({
   children,
   testId = "dialog",
   closeOnBackdrop = true,
+  size = "compact",
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
   testId?: string;
   closeOnBackdrop?: boolean;
+  size?: "compact" | "wide";
 }) {
+  useModalEnvironment();
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   const titleId = useId();
@@ -321,7 +325,7 @@ export function Dialog({
   }, []);
 
   return createPortal(
-    <div className="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-6">
+    <div className="soc-overlay fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={closeOnBackdrop ? onClose : undefined} aria-hidden />
       <div
         ref={panelRef}
@@ -329,7 +333,7 @@ export function Dialog({
         aria-modal="true"
         aria-labelledby={titleId}
         data-testid={testId}
-        className="relative max-h-dvh w-full overflow-y-auto rounded-t-2xl border border-line-strong bg-bg p-5 shadow-2xl sm:max-w-md sm:rounded-2xl sm:p-6"
+        className={`relative max-h-dvh w-full overflow-y-auto rounded-t-2xl border border-line-strong bg-bg p-5 shadow-2xl sm:rounded-2xl sm:p-6 ${size === "wide" ? "sm:max-w-3xl" : "sm:max-w-md"}`}
       >
         <h2 id={titleId} className="font-display text-xl font-semibold text-fg">
           {title}

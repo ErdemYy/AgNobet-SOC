@@ -2,22 +2,13 @@ import type { Dictionary } from "@/i18n/dictionaries/tr";
 import type { Severity } from "@/lib/detections";
 
 import { Chip } from "../ui/primitives";
+import { SeverityMarker } from "../ui/severity";
 
 type Labels = Dictionary["detections"];
 
-const SEVERITY_TONE: Record<Severity, "muted" | "primary" | "warning" | "danger"> = {
-  info: "muted",
-  low: "primary",
-  medium: "warning",
-  high: "danger",
-  critical: "danger",
-};
-
 export function SeverityChip({ severity, labels }: { severity: Severity; labels: Labels }) {
   return (
-    <Chip tone={SEVERITY_TONE[severity]} testId="signal-severity" data={severity}>
-      {labels.severity[severity]}
-    </Chip>
+    <SeverityMarker severity={severity} labels={labels.severity} testId="signal-severity" />
   );
 }
 

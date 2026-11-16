@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./landing.css";
+@import "./soc.css";
 
 /*
  * AğNöbet design tokens. Canonical reference: docs/design/design-tokens.md.

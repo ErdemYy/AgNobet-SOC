@@ -1,7 +1,7 @@
 import { expect, request as pwRequest, test } from "@playwright/test";
 
 import { account } from "./accounts";
-import { apiFetch, overflow, randomPassword, signIn, uniqueName, VIEWPORTS, watchCsp } from "./helpers";
+import { apiFetch, overflow, randomPassword, signIn, uniqueName, VIEWPORTS, watchCsp, expectRecordLayout } from "./helpers";
 
 /**
  * Authentication, RBAC, administration and CSP against the REAL stack
@@ -529,9 +529,7 @@ test.describe("responsive layout (no horizontal overflow, cards on mobile)", () 
       await expect(page.getByTestId("sensor-row").first()).toBeVisible({ timeout: 20_000 });
       expect(await overflow(page)).toBeLessThanOrEqual(0);
       await page.screenshot({ path: `test-results/screens/sensors-${vp.width}.png`, fullPage: true });
-      const header = page.getByRole("columnheader").first();
-      if (vp.width >= 768) await expect(header).toBeVisible();
-      else await expect(header).toBeHidden();
+      await expectRecordLayout(page);
 
       await page.goto("/admin/users");
       await expect(page.getByTestId("user-row").first()).toBeVisible({ timeout: 20_000 });

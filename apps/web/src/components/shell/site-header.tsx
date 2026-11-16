@@ -14,6 +14,7 @@ import { StatusPill, type StatusLabels } from "../health/status-pill";
 import { Spinner } from "../ui/primitives";
 import { Logo } from "./logo";
 import { LanguageSwitcher } from "./language-switcher";
+import { AppNavigation } from "./app-navigation";
 
 export interface HeaderLabels {
   nav: Dictionary["nav"];
@@ -64,6 +65,7 @@ export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: L
   // Authorised modules only: the nav never offers what the role cannot open.
   const links: NavLink[] = authenticated
     ? [
+        { href: "/overview", label: labels.nav.overview, match: "/overview", testId: "nav-overview" },
         { href: "/telemetry", label: labels.nav.telemetry, match: "/telemetry", testId: "nav-telemetry" },
         { href: "/detections", label: labels.nav.detections, match: "/detections", testId: "nav-detections" },
         { href: "/incidents", label: labels.nav.incidents, match: "/incidents", testId: "nav-incidents" },
@@ -125,7 +127,10 @@ export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: L
     </Link>
   );
 
-  return (
+  return authenticated ? (
+    <AppNavigation labels={labels} locale={locale} user={user} links={links} pathname={pathname}
+      signOut={signOutButton("")} signOutError={signOutError} />
+  ) : (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="shrink-0" aria-label="AğNöbet">

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { apiFetch, signIn, VIEWPORTS } from "./helpers";
+import { apiFetch, signIn, VIEWPORTS, expectRecordLayout } from "./helpers";
 
 /**
  * Telemetry page against the REAL API and REAL database rows (offline Suricata +
@@ -34,6 +34,7 @@ test("renders the Turkish telemetry page with real data and provenance", async (
   await expect(page.getByTestId("provenance-note")).toContainText("gerçek Suricata ve Zeek");
 
   const source = page.getByTestId("source-status");
+  await page.getByTestId("telemetry-processing-details").locator("summary").click();
   await expect(source).toBeVisible();
   await expect(source).toHaveAttribute("data-state", "connected");
   await expect(page.getByTestId("source-mode")).toHaveText("Çevrimdışı PCAP analizi");
@@ -161,10 +162,7 @@ for (const vp of VIEWPORTS) {
     await openReady(page);
     expect(await overflow(page)).toBeLessThanOrEqual(0);
 
-    // Table header from 768px up, stacked labelled cards below.
-    const header = page.getByRole("columnheader").first();
-    if (vp.width >= 768) await expect(header).toBeVisible();
-    else await expect(header).toBeHidden();
+    await expectRecordLayout(page);
 
     await page.screenshot({ path: `test-results/screens/telemetry-${vp.width}.png`, fullPage: true });
 

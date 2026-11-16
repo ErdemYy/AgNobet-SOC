@@ -1,5 +1,25 @@
 # Design tokens
 
+## Authenticated SOC workspace (Phase 4B)
+
+`apps/web/src/app/soc.css` overrides tokens only within `.soc-app`:
+background `#07090E`, sidebar `#0A0D14`, surfaces `#0E121B` / `#121825`,
+muted `#9BA8BD`, blue `#5B78FF`, radius 10 px. Semantic danger/warning/success
+tokens are retained; severity always includes a translated text label.
+
+Sidebar: 248 px at ≥1024 px, modal panel below. Topbar: 64 px. Workspace:
+max 1680 px, gutters 32 / 20 / 16 px. Headings: Outfit 500, 26–36 px;
+body UI 12–13 px, mono labels 9–11 px. Tables become labelled records when
+the **content container** is ≤800 px. `soc-overlay` gives portal dialogs the
+same dark surfaces. Motion uses a short 180 ms dialog entrance and existing
+global reduced-motion suppression; no continuous operational animation.
+
+Shared SOC primitives: `MetricCard`, `Distribution` (native meters),
+`CopyValue`, `HelpTip`, `SeverityMarker`, existing `DataTable`/fields/
+`Dialog`/`Notice`. See [ADR-010](../adr/ADR-010-soc-design-system.md).
+
+## Original shared and landing tokens
+
 Source of truth: `apps/web/src/app/globals.css` (`@theme` block, Tailwind v4).
 Each token becomes a utility, e.g. `bg-surface`, `text-muted`, `border-line`,
 `font-display`.

@@ -7,18 +7,11 @@ import { formatDateTime } from "@/lib/format";
 import { getHealth, limitationsOf, MODEL_STATUSES } from "@/lib/ml";
 
 import { Chip, Notice } from "../ui/primitives";
+import { MetricCard } from "../ui/soc";
 import { DriftChip, Eyebrow, labelFor, LoadGate, useLoad, type MlLabels } from "./shared";
 
 function Stat({ label, value, note, testId }: { label: string; value: string; note: string; testId: string }) {
-  return (
-    <div className="card-surface p-5">
-      <Eyebrow>{label}</Eyebrow>
-      <p className="mt-2 font-display text-3xl font-semibold text-fg [overflow-wrap:anywhere] sm:text-4xl" data-testid={testId}>
-        {value}
-      </p>
-      <p className="mt-2 font-mono text-xs leading-relaxed text-muted [overflow-wrap:anywhere]">{note}</p>
-    </div>
-  );
+  return <MetricCard label={label} value={value} note={note} testId={testId} />;
 }
 
 export function OverviewPanel({ labels, locale, onShowModels }: { labels: MlLabels; locale: string; onShowModels: () => void }) {

@@ -10,18 +10,11 @@ import { getSummary, INDICATOR_TYPES, isUnavailable, PROVIDER_STATUSES, type Mat
 
 import { Skeleton } from "../telemetry/shared";
 import { Chip, Notice } from "../ui/primitives";
+import { MetricCard } from "../ui/soc";
 import { Eyebrow, FailurePanel, LabBadge, MethodChip, ProviderStatusChip, providerNames, useLoad, type IntelLabels, type Load } from "./shared";
 
 function Stat({ label, value, note, testId }: { label: string; value: string; note: string; testId: string }) {
-  return (
-    <div className="card-surface p-5">
-      <Eyebrow>{label}</Eyebrow>
-      <p className="mt-2 font-display text-4xl font-semibold text-fg" data-testid={testId}>
-        {value}
-      </p>
-      <p className="mt-2 font-mono text-xs leading-relaxed text-muted [overflow-wrap:anywhere]">{note}</p>
-    </div>
-  );
+  return <MetricCard label={label} value={value} note={note} testId={testId} />;
 }
 
 function RecentMatch({ match, labels, names }: { match: MatchItem; labels: IntelLabels; names: ReadonlyMap<string, string> }) {

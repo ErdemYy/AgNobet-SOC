@@ -60,3 +60,18 @@ export async function apiFetch(page: Page, path: string, init?: { method?: strin
 }
 
 export const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+/** SOC tables adapt to the usable content container, including the sidebar. */
+export async function expectRecordLayout(page: Page) {
+  const width = await page.locator(".soc-page").evaluate(e => e.clientWidth - parseFloat(getComputedStyle(e).paddingLeft) - parseFloat(getComputedStyle(e).paddingRight));
+  const header = page.locator('[role="columnheader"]').first();
+  if (width > 800) await expect(header).toBeVisible();
+  else {
+    await expect(header).toBeHidden();
+    const cell = page.locator('[role="cell"][data-label]').first();
+    await expect(cell).toBeVisible();
+    const label = await cell.getAttribute("data-label");
+    expect(await cell.evaluate(e => getComputedStyle(e,"::before").content)).toContain(label);
+    expect(await cell.evaluate(e => getComputedStyle(e).display)).toBe("flex");
+  }
+}

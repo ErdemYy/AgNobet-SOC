@@ -238,7 +238,7 @@ function Loaded({ id, labels, locale }: { id: string; labels: IncidentLabels; lo
         </Notice>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_23rem] xl:items-start">
+      <div className="soc-investigation grid gap-6 xl:grid-cols-[minmax(0,1fr)_23rem] xl:items-start">
         <aside className="min-w-0 xl:col-start-2 xl:row-start-1">
           <ActionsPanel detail={detail} labels={labels} conflict={conflict} onReload={reload} onUpdated={onUpdated} onConflict={onConflict} onNoteAdded={onNoteAdded} />
         </aside>

@@ -62,7 +62,7 @@ export function SignalDetailDialog({
 
   const s = state.status === "ready" ? state.signal : null;
   return (
-    <Dialog title={s ? titleOf(s, locale) : t.title} onClose={onClose} testId="signal-detail">
+    <Dialog title={s ? titleOf(s, locale) : t.title} onClose={onClose} testId="signal-detail" size="wide">
       <div data-testid="signal-detail-state" data-state={state.status} className="space-y-4 text-sm">
         {state.status === "loading" && (
           <div role="status" className="space-y-2">
