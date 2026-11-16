@@ -69,6 +69,10 @@ class Settings(BaseSettings):
     sensor_active_window_minutes: int = Field(default=15, ge=1, le=1440)
     """A sensor is ``active`` if it produced persisted data within this window."""
 
+    ml_models_dir: Path = REPO_ROOT / "data" / "ml" / "models"
+    """Local model registry directory (artifacts written only by ``agnobet-ml train``;
+    the API never accepts uploads). Used to verify checksums before activation."""
+
     dead_letter_stream: str = Field(default=TELEMETRY_DLQ, pattern=r"^[a-z0-9:._-]{1,128}$")
     consumer_group: str = Field(default=TELEMETRY_GROUP, pattern=r"^[a-z0-9._-]{1,64}$")
 

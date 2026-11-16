@@ -64,6 +64,9 @@ describe("loginUrl / isProtectedPath", () => {
     expect(isProtectedPath("/intelligence")).toBe(true);
     expect(isProtectedPath("/intelligence/indicators/a1111111-1111-4111-8111-111111111111")).toBe(true);
     expect(isProtectedPath("/intelligencex")).toBe(false);
+    expect(isProtectedPath("/ml")).toBe(true);
+    expect(isProtectedPath("/ml/models/unsw-lgbm-1")).toBe(true);
+    expect(isProtectedPath("/mlx")).toBe(false);
     expect(isProtectedPath("/sensors")).toBe(true);
     expect(isProtectedPath("/sensors/123")).toBe(true);
     expect(isProtectedPath("/admin/users")).toBe(true);

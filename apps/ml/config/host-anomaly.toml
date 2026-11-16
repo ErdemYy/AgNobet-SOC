@@ -1,0 +1,27 @@
+# AğNöbet host behaviour baseline configuration (ADR-008 §8).
+# Versioned: bump `config_version` on any change.
+
+config_version = "2026.11.2"
+method = "robust_z"
+seed = 20261115
+
+# Hourly windows per (origin, sensor) scope and source host.
+window_seconds = 3600
+# Cold start: fewer clean prior windows than this → `insufficient_baseline`.
+min_history = 12
+# Baseline uses at most this many most-recent clean (non-anomalous) windows.
+history_max = 168
+# Robust z = 0.6745 · (x − median) / MAD on log1p-transformed features.
+z_threshold = 3.5
+# MAD floor (log1p units) so a perfectly flat history does not turn tiny changes into huge z.
+mad_floor = 0.25
+# Shares (failed_share, in [0, 1]) are scored on their raw scale with this floor:
+# a jump from a clean history to ≥ ~0.26 failed connections reaches z = 3.5.
+# (2026.11.2: before, shares went through log1p and could never exceed the threshold.)
+share_mad_floor = 0.05
+# A window is anomalous when at least this many features exceed the threshold.
+min_features = 1
+
+# Shared / translated addresses (NAT gateways, proxies, load balancers) are never
+# baselined as a single host: their behaviour is many hosts'. CIDRs.
+shared_hosts = []

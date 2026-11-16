@@ -25,6 +25,7 @@ from agnobet_api.detections import router as detections_router
 from agnobet_api.incidents import router as incidents_router
 from agnobet_api.intelligence import router as intelligence_router
 from agnobet_api.log import configure_logging, get_logger
+from agnobet_api.ml import router as ml_router
 from agnobet_api.readiness import expected_schema_revision
 from agnobet_api.routes import api_router, health_router
 from agnobet_api.sensors import router as sensors_router
@@ -68,6 +69,10 @@ SAFE_ERROR_CODES = {
     "provider_disabled",
     "provider_unconfigured",
     "refresh_in_progress",
+    "ml_unavailable",
+    "model_conflict",
+    "activation_refused",
+    "active_model_exists",
 }
 
 MAX_API_BODY_BYTES = 64 * 1024
@@ -190,6 +195,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(detections_router)
     app.include_router(incidents_router)
     app.include_router(intelligence_router)
+    app.include_router(ml_router)
     # Outermost of all: refuse oversized bodies while they stream in, before any
     # parsing (FastAPI decodes JSON bodies before route dependencies run).
     app.add_middleware(BodyLimit, limit=MAX_API_BODY_BYTES)

@@ -122,6 +122,21 @@ Threats to the new incident actions (STRIDE) and their controls:
 | Duplicate/replay signal inflation | deterministic ids, flow-identity independence | `test_refresh_match_signal_and_idempotent_replay`, `test_same_flow_adds_no_independent_evidence`, real-engine chain test |
 | Lab data contaminating real data | synthetic sources only match lab observations | `test_lab_fixture_domains_dns_side_and_origin_isolation` |
 
+## Controls added in Phase 3B
+
+| Threat | Control | Verified by |
+|---|---|---|
+| Code execution via model files | LightGBM text model + JSON calibrator only; no pickle/joblib anywhere; no upload endpoint | `registry.load`, `test_pipeline` unsafe-deserialization tests |
+| Tampered / swapped artifacts | per-file SHA-256 vs manifest **and** registry, combined artifact hash, path must resolve inside `data/ml/models` | `test_registration_inference_and_refusals` (checksum_mismatch), `test_activation_gates_rbac_csrf_and_audit` (artifact_integrity_failed) |
+| Unvalidated model becomes operational | activation is admin-only, CSRF, audited, optimistic lock; refused without validated status, verified parity, passed runtime evaluation, intact artifact; DB check forbids an active research-only model | `test_activation_gates_rbac_csrf_and_audit`, `ck_ml_model_active` test |
+| Weak ML output creating incidents | no code path from `ml_inferences` / `ml_host_anomalies` to signals or incidents | signal/incident counts unchanged in integration and real-engine tests |
+| Training/serving skew | one `features.build` for both; feature-name check on load; schema check before inference; parity report | `test_scenario_engines`, feature contract tests |
+| Inference resource exhaustion | batch ≤ 2000, row cap, deadline, `statement_timeout` | `max_rows` test in `test_integration` |
+| Cross-sensor leakage of inferences/anomalies | analyst scope = `analyst_visible` sensors, 404 out of scope | `test_inference_and_anomaly_sensor_scope` |
+| Lab and real traffic mixed in host baselines | scope = `origin/sensor`; `is_synthetic` constraint | `test_host_baseline_scopes_cold_start_and_spike` |
+| Dataset tampering / supply chain | allowlisted HTTPS host, size caps, atomic writes, SHA-256 manifest re-verified on refetch | `apps/ml/tests/test_datasets.py` |
+| Path disclosure | API returns file names and hashes, never paths or bytes | `test_reads_and_no_artifact_path_disclosure` |
+
 ## Risks and unresolved controls
 
 | ID | Risk | STRIDE | Priority | Status / plan |

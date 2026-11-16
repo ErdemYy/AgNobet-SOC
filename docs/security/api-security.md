@@ -41,6 +41,9 @@ and what production still requires. Design rationale: [ADR-004](../adr/ADR-004-a
 | `POST /api/v1/incidents/{id}/{transition,disposition,severity}` | 401 | ✓ assignee only; reopening a closed case → 403 | ✓ |
 | `GET /api/v1/intelligence/{summary,providers,providers/{id},indicators,indicators/{id},matches,vulnerabilities}` | 401 | ✓ feed data; matches/counts sensor-scoped; no provider URL/config/history | ✓ incl. refresh history |
 | `POST /api/v1/intelligence/providers/{id}/refresh` (queues only) | 401 | 403 | ✓ |
+| `GET /api/v1/ml/{health,models,models/{id},evaluations,drift}` (loopback, telemetry access mode) | 401 | ✓ aggregate model statements; never artifact paths or bytes | ✓ |
+| `GET /api/v1/ml/{inferences,inferences/{id},anomalies}` | 401 | ✓ rows from visible sensors only (others 404) | ✓ |
+| `POST /api/v1/ml/models/{id}/{activate,retire}` (gated, `expected_version`, audited) | 401 | 403 | ✓ |
 | `POST /api/v1/admin/sensors`, `PATCH /api/v1/admin/sensors/{id}` | 401 | 403 | ✓ |
 | `GET/POST /api/v1/admin/users`, `PATCH /api/v1/admin/users/{id}` | 401 | 403 | ✓ |
 | `POST /api/v1/admin/users/{id}/password`, `…/sessions/revoke`, `GET …/sessions` | 401 | 403 | ✓ |

@@ -116,7 +116,10 @@ REGISTRY: tuple[Spec, ...] = (
         external=("intel_worker",),
         gate=_intel_gate,
     ),
-    Spec("ml_anomaly_signals", built=False),
+    # Phase 3B: model registry, research/shadow inference and host baselines (CLI-driven).
+    # ML never creates signals or incidents yet: that capability stays planned.
+    Spec("ml_research_pipeline", built=True, deps=("database",), external=("ml_cli",)),
+    Spec("ml_anomaly_signals", built=False, notes="ML output never becomes a signal in 3B"),
     Spec("response_actions", built=False, notes="no blocking or containment exists"),
 )
 

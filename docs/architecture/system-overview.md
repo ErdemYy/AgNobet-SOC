@@ -84,6 +84,11 @@ avoid empty placeholders. See [ADR-001](../adr/ADR-001-architecture.md).
                                 │   intel_indicator_sources / intel_vulnerabilities / intel_matches
                                 └── reads network_observations; writes threat_intel signals into
                                     detection_signals (picked up by agnobet-correlate)
+ agnobet-ml (Phase 3B, CLI) ── offline: data/ml (raw → prepared → models, git-ignored; the only
+                             │   outbound fetch is the allowlisted UNSW share, `fetch` only)
+                             │   ml_models / ml_model_events / ml_evaluations / ml_inferences /
+                             │   ml_drift / ml_host_windows / ml_host_anomalies
+                             └── reads network_observations (Zeek conn); never writes signals
  agnobet-ingest analyze ── Docker: Suricata 8.0.8 / Zeek 9.0.1 containers (--network none)
  Shell ── agnobet-admin (bootstrap / recovery) ──▶ PostgreSQL directly (audited; never via HTTP)
 ```
@@ -117,6 +122,14 @@ Runtime links that static analysis (Graphify) cannot see:
   `network_observations` (btree/GiST/expression indexes) in SQL; the
   correlator reads flow keys (`community_id`, `engine_record_id`) for
   independence. `/api/v1/system/info` runs live dependency checks.
+
+* Phase 3B: `agnobet-ml infer` anti-joins `network_observations` against
+  `ml_inferences` (unique per model × observation); the API reads model
+  artifacts only to re-hash them (`Settings.ml_models_dir`), and the CLI
+  loads them only through `registry.load` after checksum checks.
+  `ml_inferences.observation_id` → `network_observations.id` is a logical
+  reference (no FK). The registry status in PostgreSQL and the files under
+  `data/ml/models` must stay consistent; Graphify cannot see this link.
 
 ## Module boundaries
 

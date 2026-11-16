@@ -10,7 +10,7 @@ dependencies = []
 package = false
 
 [tool.uv.workspace]
-members = ["apps/api", "apps/ingest", "apps/detector", "apps/correlator", "apps/intel", "packages/schema"]
+members = ["apps/api", "apps/ingest", "apps/detector", "apps/correlator", "apps/intel", "apps/ml", "packages/schema"]
 
 [tool.uv.sources]
 agnobet-schema = { workspace = true }
@@ -38,7 +38,7 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "SIM", "RUF", "N", "PT"]
 ignore = ["N818"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["agnobet_api", "agnobet_correlator", "agnobet_intel", "agnobet_detector", "agnobet_ingest", "agnobet_schema"]
+known-first-party = ["agnobet_api", "agnobet_correlator", "agnobet_intel", "agnobet_ml", "agnobet_detector", "agnobet_ingest", "agnobet_schema"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101"]
@@ -48,6 +48,7 @@ known-first-party = ["agnobet_api", "agnobet_correlator", "agnobet_intel", "agno
 "apps/correlator/src/agnobet_correlator/text.py" = ["RUF001", "E501"]
 "apps/intel/src/agnobet_intel/signals.py" = ["RUF001", "E501"]
 "apps/api/src/agnobet_api/intelligence.py" = ["RUF001"]
+"apps/api/src/agnobet_api/ml.py" = ["RUF001"]
 # SQL is composed only from module constants; every value is a bound parameter.
 "apps/intel/src/agnobet_intel/matcher.py" = ["S608"]
 
@@ -55,15 +56,21 @@ known-first-party = ["agnobet_api", "agnobet_correlator", "agnobet_intel", "agno
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["apps/api/src", "apps/api/tests", "apps/ingest/src", "apps/ingest/tests", "apps/detector/src", "apps/detector/tests", "apps/correlator/src", "apps/correlator/tests", "apps/intel/src", "apps/intel/tests", "packages/schema/src", "packages/schema/tests"]
-mypy_path = ["apps/api/src", "apps/ingest/src", "apps/detector/src", "apps/correlator/src", "apps/intel/src", "packages/schema/src"]
+files = ["apps/api/src", "apps/api/tests", "apps/ingest/src", "apps/ingest/tests", "apps/detector/src", "apps/detector/tests", "apps/correlator/src", "apps/correlator/tests", "apps/intel/src", "apps/intel/tests", "apps/ml/src", "apps/ml/tests", "packages/schema/src", "packages/schema/tests"]
+mypy_path = ["apps/api/src", "apps/ingest/src", "apps/detector/src", "apps/correlator/src", "apps/intel/src", "apps/ml/src", "packages/schema/src"]
 explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+# Third-party ML libraries ship without (complete) type information.
+module = ["lightgbm.*", "sklearn.*", "pandas.*", "scipy.*"]
+ignore_missing_imports = true
+follow_untyped_imports = false
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
-testpaths = ["packages/schema/tests", "apps/api/tests", "apps/ingest/tests", "apps/detector/tests", "apps/correlator/tests", "apps/intel/tests"]
+testpaths = ["packages/schema/tests", "apps/api/tests", "apps/ingest/tests", "apps/detector/tests", "apps/correlator/tests", "apps/intel/tests", "apps/ml/tests"]
 markers = [
   "integration: requires running PostgreSQL and Redis (docker compose up)",
   "engines: runs the real Suricata and Zeek containers (docker images pulled)",

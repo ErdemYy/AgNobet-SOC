@@ -44,8 +44,8 @@ async def _count(db: AsyncEngine, run_id: object) -> int:
         )
 
 
-# Latest Alembic revision (0006 = Phase 3A threat intelligence).
-HEAD_REVISION = "0006"
+# Latest Alembic revision (0007 = Phase 3B machine learning).
+HEAD_REVISION = "0007"
 
 
 async def test_schema_is_at_head(db: AsyncEngine) -> None:

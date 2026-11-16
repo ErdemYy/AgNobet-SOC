@@ -13,6 +13,7 @@ from agnobet_api import (  # noqa: F401 - registers tables
     detection_models,
     incident_models,
     intel_models,
+    ml_models,
     telemetry_models,
 )
 from agnobet_api.config import get_settings

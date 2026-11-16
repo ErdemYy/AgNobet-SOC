@@ -191,6 +191,17 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
         "/api/v1/intelligence/indicators/{indicator_id}",
         "/api/v1/intelligence/matches",
         "/api/v1/intelligence/vulnerabilities",
+        # Phase 3B: machine learning (reads; activate/retire are admin-only, no upload).
+        "/api/v1/ml/health",
+        "/api/v1/ml/models",
+        "/api/v1/ml/models/{model_id}",
+        "/api/v1/ml/models/{model_id}/activate",
+        "/api/v1/ml/models/{model_id}/retire",
+        "/api/v1/ml/evaluations",
+        "/api/v1/ml/inferences",
+        "/api/v1/ml/inferences/{inference_id}",
+        "/api/v1/ml/drift",
+        "/api/v1/ml/anomalies",
     }
     # Telemetry stays read-only; writes exist only for auth and administration.
     for path, ops in spec["paths"].items():
@@ -206,4 +217,9 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
     for path, ops in spec["paths"].items():
         if path.startswith("/api/v1/intelligence"):
             expected = {"post"} if path.endswith("/refresh") else {"get"}
+            assert set(ops) == expected, path
+    # ML: the only writes are the two gated status changes; models are never uploaded.
+    for path, ops in spec["paths"].items():
+        if path.startswith("/api/v1/ml"):
+            expected = {"post"} if path.endswith(("/activate", "/retire")) else {"get"}
             assert set(ops) == expected, path

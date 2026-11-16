@@ -191,6 +191,33 @@ licensing: [sources and licensing](docs/security/intel-sources-and-licensing.md)
 Benchmark: `uv run python scripts/bench_intel.py`. Opt-in live provider tests:
 `$env:AGNOBET_LIVE_TESTS = "1"; uv run pytest -m live`.
 
+## Machine learning research pipeline (Phase 3B)
+
+```powershell
+uv run agnobet-ml fetch                         # UNSW-NB15 from the publisher share (academic licence; ~600 MB, git-ignored data/ml/raw)
+uv run agnobet-ml prepare bro; uv run agnobet-ml prepare csv   # contract features + capture-holdout split
+uv run agnobet-ml parity                        # CSV vs publisher Bro logs (feature parity report)
+uv run agnobet-ml train bro                     # LightGBM + calibration + thresholds + held-out report
+uv run agnobet-ml reproduce bro flow-bro-2026.11.1   # retrain and compare SHA-256 (bit-identical)
+uv run agnobet-ml register flow-bro-2026.11.1   # registry row: experimental/validated, never active
+uv run agnobet-ml verify flow-bro-2026.11.1     # artifact checksums vs registry
+uv run agnobet-ml infer flow-bro-2026.11.1      # bounded research/shadow inference over persisted Zeek conn flows
+uv run agnobet-ml drift flow-bro-2026.11.1 --origin lab_simulation
+uv run agnobet-ml anomaly                       # per-host hourly robust-z baselines
+uv run agnobet-ml status
+```
+
+Research/shadow only: no model is active, ML never creates signals,
+incidents or blocks, and the scores come from a 2015 testbed dataset
+(held-out PR-AUC 0.774 for the Zeek-field model, below its own gate).
+`/ml` in the web app shows the registry, metrics, calibration, SHAP
+explanations, inferences, host baselines and drift. Design:
+[ADR-008](docs/adr/ADR-008-machine-learning.md); data:
+[dataset catalog](docs/ml/dataset-catalog.md),
+[feature contract](docs/ml/feature-contract.md),
+[evaluation protocol](docs/ml/evaluation-protocol.md),
+[model card](docs/ml/model-card.md).
+
 ## Tests and quality gates
 
 ```powershell
@@ -327,10 +354,18 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
   inflation, admin-queued refreshes, `/intelligence` page (TR/EN), and an
   accurate capability registry in `/api/v1/system/info`.
 
+* **Phase 3B:** machine-learning research pipeline (`agnobet-ml`):
+  UNSW-NB15 acquisition with checksums, Zeek-`conn` feature contract with
+  measured parity, capture-holdout split, LightGBM with calibration,
+  thresholds, baselines and bit-reproducible training, SHA-256-verified model
+  registry with gated, audited admin activation (no model passes the gates),
+  bounded shadow inference with abstention and TreeSHAP explanations,
+  per-host robust-z baselines, PSI drift, `/api/v1/ml/*` and `/ml` (TR/EN).
+
 ## Planned (not implemented)
 
 SSO/MFA, sensor enrollment (machine auth), live capture and log shipping,
-JA3/JA4 and file-hash matching (no telemetry field yet), ML anomaly signals, response/containment actions,
+JA3/JA4 and file-hash matching (no telemetry field yet), ML anomaly signals (3B is research/shadow only), runtime ML evaluation on labelled in-domain traffic, response/containment actions,
 automatic incident merging, SOC metrics dashboard, 3D Orbital Threat Map,
 cinematic landing page, ClickHouse.
 
