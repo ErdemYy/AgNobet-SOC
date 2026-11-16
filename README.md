@@ -191,6 +191,24 @@ licensing: [sources and licensing](docs/security/intel-sources-and-licensing.md)
 Benchmark: `uv run python scripts/bench_intel.py`. Opt-in live provider tests:
 `$env:AGNOBET_LIVE_TESTS = "1"; uv run pytest -m live`.
 
+## Public landing page (Phase 4A)
+
+`/` is the public, cinematic landing page (TR/EN): an original procedurally
+rendered "network planet" hero, numbered editorial sections S.01–S.10
+(platform, detection, evidence chain, intelligence, ML, real app previews,
+trust, getting started with live local status, FAQ, closing CTA). It states
+only implemented capabilities; ML is shown as experimental. Motion is CSS
+scroll-driven (no WebGL/GSAP) and fully disabled under reduced motion.
+
+```powershell
+# Re-render the hero artwork (deterministic; writes apps/web/public/landing/*.webp)
+uv run --with pillow python scripts/render_landing_assets.py
+```
+
+Design: [ADR-009](docs/adr/ADR-009-landing-design-system.md), reference
+audit: [phase-4a-reference-audit](docs/design/phase-4a-reference-audit.md),
+visual QA: [phase-4a-visual-qa](docs/reports/phase-4a-visual-qa.md).
+
 ## Machine learning research pipeline (Phase 3B)
 
 ```powershell
@@ -361,6 +379,10 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
   registry with gated, audited admin activation (no model passes the gates),
   bounded shadow inference with abstention and TreeSHAP explanations,
   per-host robust-z baselines, PSI drift, `/api/v1/ml/*` and `/ml` (TR/EN).
+
+* **Phase 4A:** public landing page and landing design system (original
+  procedural hero, CSS scroll-driven motion, session-aware entry point,
+  real application previews, TR/EN, reduced-motion support).
 
 ## Planned (not implemented)
 

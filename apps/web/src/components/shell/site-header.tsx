@@ -79,8 +79,8 @@ export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: L
       ]
     : [
         { href: "/#platform", label: labels.nav.platform, match: "/#platform", testId: "nav-platform" },
-        { href: "/#durum", label: labels.nav.status, match: "/#durum", testId: "nav-status" },
-        { href: "/#yol-haritasi", label: labels.nav.roadmap, match: "/#yol-haritasi", testId: "nav-roadmap" },
+        { href: "/#guven", label: labels.nav.security, match: "/#guven", testId: "nav-security" },
+        { href: "/#baslangic", label: labels.nav.start, match: "/#baslangic", testId: "nav-start" },
       ];
 
   const isCurrent = (l: NavLink) => pathname === l.match || (l.match.startsWith("/") && !l.match.includes("#") && pathname.startsWith(`${l.match}/`));

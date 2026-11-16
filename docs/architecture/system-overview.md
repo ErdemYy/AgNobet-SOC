@@ -131,6 +131,18 @@ Runtime links that static analysis (Graphify) cannot see:
   reference (no FK). The registry status in PostgreSQL and the files under
   `data/ml/models` must stay consistent; Graphify cannot see this link.
 
+* Phase 4A (web): `/` is composed from `src/components/landing/*`. Server
+  components render all copy; client islands are the header (dialog menu,
+  IntersectionObserver for the active section), the detector and preview
+  tablists and the live status (`HealthProvider` → `GET /health/ready`). The
+  planet stage, preloader, reveals and header background are pure CSS
+  (scroll/view timelines) — Graphify sees the component imports but not the
+  CSS-only motion coupling between `PlanetStage`, `.lp-section` and the
+  document scroll. Preview images are static screenshots of the app (captured
+  against the isolated test database); they do not fetch data. The page reads
+  the session only to choose the CTA and the `agn_intro` cookie only to skip
+  the intro.
+
 ## Module boundaries
 
 * `apps/web` never talks to PostgreSQL or Redis; only to the API over HTTP.

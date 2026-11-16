@@ -52,6 +52,28 @@ section titles 30 → 36 → 44 px; body 16–18 px; labels 11 px uppercase, tra
 
 All animation is disabled under `prefers-reduced-motion: reduce`.
 
+## Landing design system (Phase 4A, ADR-009)
+
+Public landing page only (`src/app/landing.css`); the application keeps the
+tokens above.
+
+| Token / class | Value |
+|---|---|
+| `--color-ink` | `#080A10` (deep panel surface) |
+| `--color-fg-strong` | `#F2F3F8` (display text) |
+| `.lp-container` | max 1440 px, gutter `clamp(1.25rem, 4vw, 4rem)` |
+| `.lp-section` | block padding `clamp(4.5rem, 8.5vw, 7.5rem)`, hairline top border |
+| `.lp-h1` | Outfit 500, `clamp(2.55rem, 7.4vw, 7.4rem)`, line-height 1.02, −0.035 em, uppercase |
+| `.lp-h2` | Outfit 500, `clamp(1.85rem, 4.3vw, 4.1rem)`, line-height 1.06 |
+| `.lp-lead` | `clamp(1rem, 0.55vw + 0.82rem, 1.18rem)`, line-height 1.65, 74 % fg |
+| `.lp-mono` | JetBrains Mono 11 px, 0.14 em, uppercase |
+| `.lp-index` / `.lp-chip` | `S.0x` outlined pill / filled mono label chip |
+| `.lp-head` | label column beside the first headline line (≥ 1280 px, `text-indent` 14 rem), stacked above below |
+| `.lp-btn-primary` | white pill, 44 px min height, black arrow disc (rotates on hover) |
+| `.lp-link` | mono uppercase underlined link, 44 px min height |
+| Focus | 2 px cyan outline, 3 px offset |
+| Motion | `lp-drift`/`lp-dim` (scroll timeline), `lp-reveal` (view timeline), `lp-line` (mask wipe), `lp-flow`, `lp-blink`, `lp-travel`, `lp-breathe` — all off under reduced motion |
+
 ## Component foundations (Phase 0)
 
 * `.card-surface` — gradient surface with hairline border.

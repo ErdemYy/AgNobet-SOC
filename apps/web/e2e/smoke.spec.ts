@@ -12,7 +12,7 @@ test("renders the Turkish home page by default, without CSP violations", async (
   const violations = watchCsp(page);
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Ağını izle.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("AĞINIZIN");
   await expect(page).toHaveTitle(/AğNöbet/);
   await page.waitForLoadState("networkidle");
   expect(violations, violations.join("\n")).toEqual([]);
@@ -21,7 +21,9 @@ test("renders the Turkish home page by default, without CSP violations", async (
 test("the anonymous header offers sign-in and no protected modules", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Giriş yap" }).first()).toBeVisible();
+  await expect(page.getByTestId("landing-signin")).toBeVisible();
+  await expect(page.getByTestId("landing-signin")).toHaveAttribute("href", "/login");
+  await expect(page.getByTestId("landing-dashboard")).toHaveCount(0);
   await expect(page.getByTestId("nav-telemetry")).toHaveCount(0);
   await expect(page.getByTestId("user-menu")).toHaveCount(0);
 });
@@ -46,7 +48,7 @@ test("switches to English and remembers the choice", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "English" }).first().click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Watch your network.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("DISCOVER");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
@@ -65,7 +67,9 @@ for (const vp of VIEWPORTS) {
     if (vp.width < 1024) {
       await expect(menuButton).toBeVisible();
       await menuButton.click();
-      await expect(page.getByRole("link", { name: "Yol haritası" }).last()).toBeVisible();
+      const menu = page.getByTestId("landing-menu");
+      await expect(menu).toBeVisible();
+      await expect(menu.getByRole("link", { name: "Dokümantasyon" })).toBeVisible();
     } else {
       await expect(menuButton).toBeHidden();
       await expect(page.getByRole("navigation").first().getByRole("link", { name: "Platform" })).toBeVisible();

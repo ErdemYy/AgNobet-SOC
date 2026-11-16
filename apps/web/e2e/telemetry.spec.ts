@@ -146,10 +146,11 @@ test("shows a disconnected state when the telemetry API cannot be reached", asyn
   await expect(page.getByTestId("event-row")).toHaveCount(0);
 });
 
-test("header links to the telemetry page from the home page (signed in)", async ({ page }) => {
+test("the home page links signed-in users to the dashboard (telemetry)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.getByRole("navigation").first().getByRole("link", { name: "Telemetri" }).click();
+  await expect(page.getByTestId("landing-signin")).toHaveCount(0);
+  await page.getByTestId("landing-dashboard").click();
   await expect(page).toHaveURL(/\/telemetry$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Telemetri");
 });

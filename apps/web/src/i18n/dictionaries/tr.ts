@@ -3,6 +3,7 @@ import { appTr } from "./app-tr";
 import { detectTr } from "./detect-tr";
 import { incidentTr } from "./incident-tr";
 import { intelTr } from "./intel-tr";
+import { landingTr } from "./landing-tr";
 import { mlTr } from "./ml-tr";
 
 export const tr = {
@@ -11,6 +12,7 @@ export const tr = {
   ...incidentTr,
   ...intelTr,
   ...mlTr,
+  ...landingTr,
   meta: {
     title: "AğNöbet — Ağ Tespit ve Müdahale Platformu",
     description:
@@ -19,8 +21,8 @@ export const tr = {
   nav: {
     label: "Ana gezinme",
     platform: "Platform",
-    status: "Sistem durumu",
-    roadmap: "Yol haritası",
+    security: "Güvenlik",
+    start: "Başlangıç",
     telemetry: "Telemetri",
     openMenu: "Menüyü aç",
     closeMenu: "Menüyü kapat",
@@ -37,38 +39,6 @@ export const tr = {
     label: "Dil",
     tr: "Türkçe",
     en: "English",
-  },
-  hero: {
-    eyebrow: "Ağ Tespit ve Müdahale · Faz 0",
-    titleLines: ["Ağını izle.", "Tehditleri keşfet.", "Güvende kal."],
-    lead: "AğNöbet; Suricata ve Zeek gözlemlerini, davranışsal tespiti ve tehdit istihbaratını tek bir analist iş akışında birleştirmek için geliştirilen bir NDR platformudur.",
-    primaryCta: "Sistem durumunu gör",
-    secondaryCta: "Yol haritası",
-    disclaimer:
-      "Geliştirme aşamasında: bu sürüm henüz ağ trafiği işlemez ve tespit üretmez.",
-  },
-  platform: {
-    index: "S.01",
-    label: "Mimari",
-    title: "Gözlem, sinyal ve olay — birbirine karışmayan üç katman.",
-    lead: "Veri modeli, ham gözlemleri, türetilmiş tespit sinyallerini ve analist incelemesindeki olayları baştan ayırır.",
-    layers: [
-      {
-        code: "L1",
-        title: "Gözlem",
-        body: "Sensörlerin gördüğü ham ağ olayları. Yargı içermez; kaynağı ve zamanı açıkça kayıtlıdır.",
-      },
-      {
-        code: "L2",
-        title: "Sinyal",
-        body: "Kural, davranış, istihbarat veya ML tabanlı bir hipotez. Tek başına doğrulanmış saldırı anlamına gelmez.",
-      },
-      {
-        code: "L3",
-        title: "Olay",
-        body: "İlişkilendirilmiş sinyallerden oluşan vaka. Kesin hükmü yalnızca bir analist verebilir.",
-      },
-    ],
   },
   status: {
     index: "S.02",
@@ -103,21 +73,6 @@ export const tr = {
     never: "—",
     retry: "Yeniden dene",
     noTraffic: "Trafik akışı yok: Faz 0'da gerçek veya sahte olay akışı gösterilmez.",
-  },
-  roadmap: {
-    index: "S.03",
-    label: "Yol haritası",
-    title: "Aşamalı geliştirme",
-    current: "Şu an",
-    planned: "Planlandı",
-    phases: [
-      { id: "0", title: "Temel mimari, geliştirme ortamı ve sağlık kontrolleri" },
-      { id: "1", title: "Sensör kaydı ve Suricata/Zeek veri alımı" },
-      { id: "2", title: "Redis Streams olay hattı ve normalleştirme" },
-      { id: "3", title: "Davranışsal tespit ve tehdit istihbaratı zenginleştirme" },
-      { id: "4", title: "Olay ilişkilendirme, MITRE ATT&CK eşlemesi ve SOC paneli" },
-      { id: "5", title: "ML sinyalleri, analist onaylı müdahale ve 3B tehdit haritası" },
-    ],
   },
   telemetry: {
     metaTitle: "Telemetri — AğNöbet",

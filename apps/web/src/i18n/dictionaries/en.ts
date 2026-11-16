@@ -4,6 +4,7 @@ import { appEn } from "./app-en";
 import { detectEn } from "./detect-en";
 import { incidentEn } from "./incident-en";
 import { intelEn } from "./intel-en";
+import { landingEn } from "./landing-en";
 import { mlEn } from "./ml-en";
 
 export const en: Dictionary = {
@@ -12,6 +13,7 @@ export const en: Dictionary = {
   ...incidentEn,
   ...intelEn,
   ...mlEn,
+  ...landingEn,
   meta: {
     title: "AğNöbet — Network Detection & Response",
     description:
@@ -20,8 +22,8 @@ export const en: Dictionary = {
   nav: {
     label: "Main navigation",
     platform: "Platform",
-    status: "System status",
-    roadmap: "Roadmap",
+    security: "Security",
+    start: "Get started",
     telemetry: "Telemetry",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -38,38 +40,6 @@ export const en: Dictionary = {
     label: "Language",
     tr: "Türkçe",
     en: "English",
-  },
-  hero: {
-    eyebrow: "Network Detection & Response · Phase 0",
-    titleLines: ["Watch your network.", "Discover threats.", "Stay secure."],
-    lead: "AğNöbet is an NDR platform being built to bring Suricata and Zeek observations, behavioural detection and threat intelligence together in a single analyst workflow.",
-    primaryCta: "View system status",
-    secondaryCta: "Roadmap",
-    disclaimer:
-      "In development: this build does not process network traffic or produce detections yet.",
-  },
-  platform: {
-    index: "S.01",
-    label: "Architecture",
-    title: "Observation, signal and incident — three layers that never blur.",
-    lead: "The data model separates raw observations, derived detection signals and incidents under analyst review from day one.",
-    layers: [
-      {
-        code: "L1",
-        title: "Observation",
-        body: "Raw network events seen by sensors. No judgement; source and time are recorded explicitly.",
-      },
-      {
-        code: "L2",
-        title: "Signal",
-        body: "A rule, behavioural, intelligence or ML-based hypothesis. Never a confirmed attack on its own.",
-      },
-      {
-        code: "L3",
-        title: "Incident",
-        body: "A case built from correlated signals. Only an analyst can set a final verdict.",
-      },
-    ],
   },
   status: {
     index: "S.02",
@@ -104,21 +74,6 @@ export const en: Dictionary = {
     never: "—",
     retry: "Retry",
     noTraffic: "No traffic stream: Phase 0 shows neither real nor simulated event feeds.",
-  },
-  roadmap: {
-    index: "S.03",
-    label: "Roadmap",
-    title: "Phased delivery",
-    current: "Now",
-    planned: "Planned",
-    phases: [
-      { id: "0", title: "Foundation architecture, developer environment and health checks" },
-      { id: "1", title: "Sensor registration and Suricata/Zeek ingestion" },
-      { id: "2", title: "Redis Streams event pipeline and normalisation" },
-      { id: "3", title: "Behavioural detection and threat-intelligence enrichment" },
-      { id: "4", title: "Incident correlation, MITRE ATT&CK mapping and SOC dashboard" },
-      { id: "5", title: "ML signals, analyst-approved response and 3D threat map" },
-    ],
   },
   telemetry: {
     metaTitle: "Telemetry — AğNöbet",

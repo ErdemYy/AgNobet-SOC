@@ -26,7 +26,7 @@ export function LanguageSwitcher({
             type="button"
             lang={loc}
             aria-pressed={active}
-            aria-label={labels[loc]}
+            aria-label={`${labels[loc]} (${loc.toUpperCase()})`}
             disabled={pending}
             onClick={() => {
               if (active) return;
