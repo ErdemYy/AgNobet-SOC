@@ -2,8 +2,8 @@
   "browser": "157.0.8103.52",
   "viewport": "1600x1000",
   "idle_sample_seconds": 5,
-  "main_thread_ms": 35,
+  "main_thread_ms": 125,
   "layouts": 0,
-  "js_heap_mib": 45.84,
+  "js_heap_mib": 58.21,
   "page_errors": 0
 }

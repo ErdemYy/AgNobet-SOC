@@ -17,11 +17,10 @@ export type DetectionLabels = Dictionary["detections"];
 
 type State = { status: "loading" } | { status: "ready"; signal: SignalDetail } | { status: "error"; failure: ApiFailure };
 
-const MAX_EVIDENCE_ROWS = 50;
 
 function Section({ title, children, testId }: { title: string; children: React.ReactNode; testId?: string }) {
   return (
-    <section className="border-t border-line pt-4" data-testid={testId}>
+    <section className="soc-signal-section" data-testid={testId}>
       <h3 className="font-mono text-[10px] tracking-widest text-muted uppercase">{title}</h3>
       <div className="mt-2">{children}</div>
     </section>
@@ -51,6 +50,7 @@ export function SignalDetailDialog({
   const { request } = useSession();
   const [state, setState] = useState<State>({ status: "loading" });
   const t = labels.detail;
+  const numeric = (n: number) => n.toLocaleString(locale, {maximumFractionDigits: 20});
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -62,7 +62,7 @@ export function SignalDetailDialog({
 
   const s = state.status === "ready" ? state.signal : null;
   return (
-    <Dialog title={s ? titleOf(s, locale) : t.title} onClose={onClose} testId="signal-detail" size="wide">
+    <Dialog title={s ? titleOf(s, locale) : t.title} onClose={onClose} testId="signal-detail" size="wide" closeLabel={t.close}>
       <div data-testid="signal-detail-state" data-state={state.status} className="space-y-4 text-sm">
         {state.status === "loading" && (
           <div role="status" className="space-y-2">
@@ -81,7 +81,7 @@ export function SignalDetailDialog({
             <div className="flex flex-wrap items-center gap-2">
               <SeverityChip severity={s.severity} labels={labels} />
               <span className="font-mono text-xs text-muted" data-testid="detail-confidence">
-                {s.confidence.toFixed(2)} · {labels.confidenceHeuristic}
+                {s.confidence.toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2})} · {labels.confidenceHeuristic}
               </span>
               {s.is_synthetic && <LabBadge labels={labels} />}
             </div>
@@ -95,11 +95,11 @@ export function SignalDetailDialog({
             <Section title={t.conditions} testId="detail-conditions">
               <ul className="space-y-1.5">
                 {s.context.conditions.map((c) => (
-                  <li key={c.id} className="flex flex-wrap items-baseline gap-x-2 font-mono text-xs" data-testid="detail-condition" data-met={c.met ? "true" : "false"}>
+                  <li key={c.id} className="soc-condition flex flex-wrap items-baseline gap-x-2 font-mono text-xs" data-testid="detail-condition" data-met={c.met ? "true" : "false"}>
                     <span className={c.met ? "text-success" : "text-muted"}>{c.met ? "✓" : "–"}</span>
                     <span className="text-fg">{c.metric}</span>
                     <span className="text-muted">
-                      {c.observed} {c.operator} {c.threshold}
+                      {numeric(c.observed)} {c.operator} {numeric(c.threshold)}
                     </span>
                     <span className="text-muted">
                       ({c.required ? t.required : t.supporting}, {c.met ? t.met : t.notMet})
@@ -112,7 +112,7 @@ export function SignalDetailDialog({
             <Section title={t.metrics} testId="detail-metrics">
               <dl className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-4 gap-y-1 font-mono text-xs">
                 {Object.entries(s.context.metrics).map(([k, v]) => (
-                  <Pair key={k} k={k} v={String(v)} />
+                  <Pair key={k} k={k} v={typeof v === "number" ? numeric(v) : String(v)} />
                 ))}
               </dl>
             </Section>
@@ -136,7 +136,7 @@ export function SignalDetailDialog({
 
             <Section title={t.window} testId="detail-window">
               <dl className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-4 gap-y-1 font-mono text-xs">
-                <Pair k="[start, end)" v={`${formatDateTime(s.context.window.start)} → ${formatDateTime(s.context.window.end)}`} />
+                <Pair k={t.bounds} v={`${formatDateTime(s.context.window.start)} → ${formatDateTime(s.context.window.end)}`} />
                 <Pair k={t.firstSeen} v={formatDateTime(s.context.window.first_observed_at)} />
                 <Pair k={t.lastSeen} v={formatDateTime(s.context.window.last_observed_at)} />
               </dl>
@@ -145,6 +145,9 @@ export function SignalDetailDialog({
             <Section title={t.provenance} testId="detail-provenance">
               <dl className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-4 gap-y-1 font-mono text-xs">
                 <Pair k={t.engine} v={`${s.producer} ${s.producer_version} · ${s.detector} ${s.detector_version}`} />
+                <Pair k={t.signalId} v={s.id} />
+                <Pair k={t.rule} v={s.rule} />
+                <Pair k={t.sensors} v={s.sensor_ids.join(", ") || "—"} />
                 <Pair k={t.config} v={s.config_version} />
                 <Pair k={t.detected} v={formatDateTime(s.detected_at)} />
                 <Pair k={labels.filters.origin} v={labels.origin[s.origin]} />
@@ -154,17 +157,28 @@ export function SignalDetailDialog({
 
             <Section title={t.evidence} testId="detail-evidence">
               <p className="font-mono text-xs text-muted" data-testid="detail-evidence-count">
-                {format(t.evidenceCount, { shown: Math.min(s.evidence.length, MAX_EVIDENCE_ROWS), total: s.evidence_count })}
+                {format(t.evidenceCount, { shown: s.evidence.length, total: s.evidence_count })}
               </p>
               {s.evidence_unavailable > 0 && (
                 <p className="mt-1 text-xs text-warning">{format(t.evidenceUnavailable, { n: s.evidence_unavailable })}</p>
               )}
               <ul className="mt-2 space-y-1">
-                {s.evidence.slice(0, MAX_EVIDENCE_ROWS).map((e) => (
-                  <li key={e.id} className="font-mono text-[11px] break-all text-muted" data-testid="detail-evidence-row">
-                    <span className="text-fg">{formatDateTime(e.observed_at)}</span> {e.engine}/{e.kind} {e.src_ip}
-                    {e.src_port !== null ? `:${e.src_port}` : ""} → {e.dst_ip}
-                    {e.dst_port !== null ? `:${e.dst_port}` : ""} · {t.evidenceFile} {e.log_file}:{e.line_number}
+                {s.evidence.map((e) => (
+                  <li key={e.id} data-testid="detail-evidence-row">
+                    <details className="soc-evidence-record">
+                      <summary className="font-mono text-[11px] text-muted">
+                        <span className="text-fg">{formatDateTime(e.observed_at)}</span> · {e.engine}/{e.kind}<br />
+                        {e.src_ip}{e.src_port !== null ? `:${e.src_port}` : ""} → {e.dst_ip}{e.dst_port !== null ? `:${e.dst_port}` : ""}<br />
+                        {t.evidenceFile} {e.log_file}:{e.line_number} · {t.identifiers}
+                      </summary>
+                      <dl className="font-mono">
+                        <Pair k={t.observationId} v={e.id} />
+                        <Pair k={t.runId} v={e.run_id} />
+                        <Pair k="SHA-256" v={e.record_sha256} />
+                        <Pair k={t.eventType} v={e.engine_event_type} />
+                        <Pair k={t.protocol} v={`${e.transport} / ${e.app_protocol ?? "—"}`} />
+                      </dl>
+                    </details>
                   </li>
                 ))}
               </ul>

@@ -259,7 +259,7 @@ export function Notice({
 /* ------------------------------------------------------------------- Dialog */
 
 const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  'a[href], button:not([disabled]), summary, input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
  * Modal dialog. Mount it only while open (mount == open): focus moves inside,
@@ -272,6 +272,7 @@ export function Dialog({
   testId = "dialog",
   closeOnBackdrop = true,
   size = "compact",
+  closeLabel,
 }: {
   title: string;
   onClose: () => void;
@@ -279,6 +280,7 @@ export function Dialog({
   testId?: string;
   closeOnBackdrop?: boolean;
   size?: "compact" | "wide";
+  closeLabel?: string;
 }) {
   useModalEnvironment();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -333,12 +335,13 @@ export function Dialog({
         aria-modal="true"
         aria-labelledby={titleId}
         data-testid={testId}
-        className={`relative max-h-dvh w-full overflow-y-auto rounded-t-2xl border border-line-strong bg-bg p-5 shadow-2xl sm:rounded-2xl sm:p-6 ${size === "wide" ? "sm:max-w-3xl" : "sm:max-w-md"}`}
+        className={`relative max-h-dvh w-full rounded-t-2xl border border-line-strong bg-bg shadow-2xl sm:rounded-2xl ${closeLabel ? "soc-detail-dialog flex flex-col overflow-hidden" : "overflow-y-auto p-5 sm:p-6"} ${size === "wide" ? "sm:max-w-3xl" : "sm:max-w-md"}`}
       >
-        <h2 id={titleId} className="font-display text-xl font-semibold text-fg">
+        <div className={closeLabel ? "soc-dialog-heading" : undefined}><h2 id={titleId} className="font-display text-xl font-semibold text-fg">
           {title}
         </h2>
-        <div className="mt-3">{children}</div>
+        {closeLabel && <button type="button" onClick={onClose} className="soc-dialog-close">{closeLabel} <span aria-hidden>×</span></button>}</div>
+        <div className={closeLabel ? "soc-dialog-body" : "mt-3"}>{children}</div>
       </div>
     </div>,
     document.body,

@@ -5,7 +5,101 @@ Tarih: 2026-11-16. Başlangıç: `f16b00a704bf4eb5fd51665b5b9ccbb462b58859`
 Bu devam oturumunda mevcut Phase 4B çalışma ağacı yeniden doğrulandı.
 Bu rapor `feat: unify premium SOC dashboard experience` yerel teslim
 commit'inin parçasıdır; bitiş kimliği `git log -1 --format=%H` ile görülebilir.
-Görsel kabul yalnızca kullanıcıya aittir.
+Sidebar, kabuk, genel bakış ve görsel yön kullanıcı tarafından onaylandı.
+Son rötuş ve veri izolasyonu teslimi aşağıdaki bölümde kayıtlıdır.
+
+## Son rötuş ve veri izolasyonu teslimi
+
+Kabul edilen baseline `f16b00a704bf4eb5fd51665b5b9ccbb462b58859` korunmuştur.
+Çalışma sırasında mevcut 4B teslimi `4fdc1745be518d4df08184a3759299ffc47003fb`
+olarak commit edildi; bu commit yeniden yazılmadı. Son düzeltmeler ayrı yerel
+commit'tir; bitiş kimliği `git log -1 --format=%H` ile alınır. Push/deploy yok.
+
+### E2E kayıt incelemesi
+
+Eski `after/` ekranları `agnobet_test` + Redis DB 1 üzerinde çekilmişti.
+İnceleme başlangıcında bu DB'de 39 E2E hesabı, 25 sensör (23 `e2e-sensor-*`
+uzak sensör + 2 yerel offline sensör), 2.191 gözlem ve 3 analiz çalışması
+vardı. Uzak test sensörlerinin gözlem sayısı sıfırdı; 1.199 Suricata ve
+992 Zeek gözlemi yalnızca iki yerel sensöre aitti.
+
+İki yerel sensör setup tarafından gerektiğinde kaydedilir. Uzak E2E
+sensörleri, kullanıcı yönetimi testlerinin UI üzerinden oluşturduğu gerçek
+test kayıtlarıdır; ürün gösterimi için bilerek seed edilmemiştir. Eski
+teardown yalnızca setup'ın hesaplarını/sensörlerini izliyordu; UI kayıtları
+birikiyordu. Append-only not yazarları ayrıca bilerek devre dışı bırakılıp
+korunur. `E2E Admin` test hesabının gerçek görünen adıydı.
+
+Geliştirme `agnobet` DB'sinde inceleme anında **0 kullanıcı, 0 sensör,
+24 gözlem, 2 çalışma ve 27 audit kaydı** bulundu. E2E adlı kullanıcı/sensör
+yoktu; mevcut veriler geçmişte hiç test çalışmadığını kanıtlamaz. Eski
+Playwright yapılandırması varsayılan geliştirme bağlantısını kullanabilir
+ve çalışan sunucuyu yeniden kullanabilirdi; bu bir izolasyon açığıydı.
+Bu oturumda üretim/geliştirme kaydı silinmedi. Geliştirme için doğrulanmış
+silme kümesi **boş**; onay bekleyen bir geliştirme temizliği yok.
+Eski test DB'sinin kayıtları da topluca silinmedi.
+
+Yeni koruma, test başlamadan açık `AGNOBET_E2E_DATABASE_URL` / `_REDIS_URL`
+ister; DB adı `*_test` olmalı ve `.env`/`.env.local` geliştirme DB'sinden
+farklı olmalıdır. Redis farklı, sıfır olmayan bir indeks olmalıdır. Mevcut
+API/web sunucuları yeniden kullanılmaz. Derlenmiş BFF yönlendirmesi yerel
+test API'sine karşı doğrulanır. `.env` ve `.env.local` değiştirilmedi.
+
+Teardown yeni koşumun creator ID'leriyle oluşturulan UI hesap ve sensörlerini
+izler; ad önekinden sahiplik çıkarmaz. Kanıt kazanmış sensör ve not yazarı
+korunur; not yazarının oturumları kaldırılır. State dosyası DB bağlantısının
+özetiyle bağlanır, başka DB'de temizleme reddedilir ve yalnızca git-ignored
+test-results alanına yazılır. Mevcut 23 E2E sensörüne dokunulmadı.
+İlk düzeltme koşumundan sonra toplam sensör sayısı 25 olarak kaldı; yeni UI
+sensörü temizlendi. Bir not yazarı bilerek korundu (39 → 40 kullanıcı).
+Son tam regresyonun not yazarı da korundu; nihai test kullanıcı sayısı 41'dir.
+Başlangıçtaki 25 sensörün tüm satır özeti değişmedi. Geliştirme DB'sindeki
+beş incelenen tablonun sayı ve içerik özetleri de başlangıçla aynıdır.
+Son karşılaştırmalar veri incelemesi JSON'unda bulunur.
+
+### Temiz gösterim ortamı
+
+Yeni `agnobet_demo4b_final_test` + Redis DB 2, kaynak DB'ye yazmadan oluşturuldu.
+Kaynakta gerçek trafik bulunursa seed betiği işlemi reddeder; mevcut hedef
+DB'yi yeniden kullanmaz veya boşaltmaz. Yalnızca sentetik kanıtlar, iki yerel
+offline sensör, sistem korelasyon geçmişi, kamuya açık feed ve araştırma
+sonuçları kopyalandı. Kaynak hesap/parola/session/audit/not/uzak sensör ve
+analist geçmişi kopyalanmadı. Yeni hesap **Laboratuvar Analisti / ANALYST**;
+gösterim gerçek yetki ve API cevaplarını kullanır. UI'de keyfi kayıt filtresi yok.
+Görüntüler alındıktan sonra geçici gösterim hesapları ve oturumları kaldırıldı;
+gösterim DB'sinde kullanıcı sayısı sıfır, laboratuvar verileri korunmuştur.
+
+[Başlangıç veri incelemesi](phase-4b-data-investigation.json) ·
+[Laboratuvar seed envanteri](phase-4b-lab-manifest.json) ·
+[Son görsel kanıtlar](phase-4b-visual-qa.md#son-rötuş-görsel-kanıtları).
+
+### Görsel ve yerelleştirme düzeltmeleri
+
+375/768 px üst çubukta modül adı görünür. 479 px altında bağlantı durumu
+erişilebilir adı korunmuş simgeyle gösterilir; menü, bağlantı ve TR/EN
+kontrolleri en az 44 px'dir. Uzun modül adı taşmaz, tam adı title ile
+erişilebilir. 359 px altında alan yetmezse sayfa kimliği başlığın hemen
+altındaki H1'de kalır.
+
+Tespit ayrıntısında özet, önem/güven, tetikleme koşulları, ölçümler, ATT&CK,
+zaman penceresi, köken ve kanıt bölümleri ayrı kartlardır. Kapatma düğmesi
+bağımsız başlıkta kalır, yalnızca gövde kayar. Her dönen kanıtın açılır
+kimlik panelinde observation/run ID, SHA-256, motor olay türü ve protokol
+korunur. Önceki istemci tarafı 50 kayıt kesimi kaldırılmıştır; API'nin toplam,
+listelenen ve erişilemeyen kanıt sayıları korunur. Teknik alan adları ve kaynak
+değerleri değiştirilmedi. Türkçe başlıklar ve İngilizce karşılıkları tutarlı;
+tespit güveni ve sayısal ölçümler seçili yerel biçimde, zamanlar UTC'dir.
+
+Uzun sayfanın sabit başlık altında kayması beklenen davranıştır. Doğrulanan
+sorun yarı saydam çubuğun altındaki içeriğin görünmesiydi; çubuk opak yapıldı.
+Anchor/odak hedefleri üst çubuğun altında kalacak kaydırma payına sahiptir.
+ML metrikleri/model ayrıntısı, telemetri tablosu ve sensör ayrıntısı altı
+genişlikte gerçek Chrome üzerinden kontrol edilir. Uzun tespit penceresinde
+375×480 px, klavye, Escape, odak dönüşü ve reduced motion sınanır.
+
+Son test sonuçları ve görsel sınırlamalar görsel QA'nın son bölümündedir.
+Son kaynak değişikliklerinden sonra `graphify update .` tamamlandı:
+4.750 düğüm, 15.650 kenar, 165 topluluk. Graphify ayarları değiştirilmedi.
 
 ## Teslim edilen arayüz
 
@@ -40,7 +134,7 @@ geçerlidir). Testlerin oluşturduğu audit ve UI kayıtları yalnızca test DB'
 İlişkisiz Docker konteynerine müdahale edilmedi. Push/deploy yapılmadı;
 Phase 4C başlatılmadı.
 
-## Doğrulamalar
+## Önceki teslim doğrulamaları (4fdc174)
 
 | Kontrol | Sonuç |
 |---|---|
@@ -80,9 +174,9 @@ sayfasından view'a import yolu tek hop. Ayarlar ve hook'lar korundu.
 Yeni paket veya görselleştirme kütüphanesi yok. Native `meter`, CSS ve mevcut
 React bileşenleri kullanılır; uygulamaya WebGL veya frame döngüsü eklenmedi.
 Yerel Chrome boşta ölçümü [phase-4b-performance.json](phase-4b-performance.json)
-içindedir: son tekrar 1600×1000, 5 saniyede **35 ms main thread, 0 layout,
-45,84 MiB JS heap, 0 page error** (Chrome 157.0.8103.52). Önceki örnek
-24 ms / 42,67 MiB idi. Bu bir
+içindedir: son rötuşta 1600×1000, 5 saniyede **125 ms main thread, 0 layout,
+58,21 MiB JS heap, 0 page error** (Chrome 157.0.8103.52). Önceki örnekler
+24 ms / 42,67 MiB ve 35 ms / 45,84 MiB idi. Bu bir
 üretim performans garantisi veya Lighthouse puanı değildir.
 
 ## Görsel kanıt ve sınırlar
@@ -105,4 +199,8 @@ kabul edildiği iddia edilmez.
 Değişen metin dosyaları gerçek yerel secret değerleri ve anahtar örüntüleriyle
 tarandı: **0 eşleşme**. `git diff --check` temiz. Yeni dependency yok.
 
-TECHNICALLY READY — AWAITING USER VISUAL ACCEPTANCE
+Son rötuş testleri ve temiz laboratuvar görüntüleri
+[görsel QA raporunun son bölümünde](phase-4b-visual-qa.md#son-rötuş-görsel-kanıtları)
+kayıtlıdır. Önceki ekranlar tarihsel kanıt olarak korunmuştur.
+
+PHASE 4B READY FOR FINAL ACCEPTANCE

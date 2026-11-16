@@ -1,10 +1,32 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 
 import { defineConfig, devices } from "@playwright/test";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../..");
+// Explicit resources are validated before any server or account can be created.
+execFileSync("uv", ["run", "python", "scripts/e2e_resources.py"], {
+  cwd: repoRoot, stdio: ["ignore", "ignore", "inherit"],
+});
+const isolated: Record<string, string> = {
+  AGNOBET_DATABASE_URL: process.env.AGNOBET_E2E_DATABASE_URL!,
+  AGNOBET_REDIS_URL: process.env.AGNOBET_E2E_REDIS_URL!,
+  AGNOBET_ENV: "test",
+};
+Object.assign(process.env, isolated);
+const manifest = JSON.parse(readFileSync(path.join(here, ".next/routes-manifest.json"), "utf8")) as {
+  rewrites: { afterFiles: {source: string; destination: string}[] };
+};
+for (const prefix of ["api", "health"]) {
+  if (!manifest.rewrites.afterFiles.some(r => r.source === `/${prefix}/:path*` && r.destination === `http://127.0.0.1:8000/${prefix}/:path*`)) {
+    throw new Error("Rebuild the production web app against the local test API (:8000) before E2E.");
+  }
+}
+isolated.AGNOBET_API_PORT = "8000";
+isolated.AGNOBET_API_INTERNAL_URL = "http://127.0.0.1:8000";
 
 /**
  * End-to-end tests against the real stack: production web build + real API
@@ -44,16 +66,17 @@ export default defineConfig({
       command: "uv run agnobet-api",
       cwd: repoRoot,
       url: "http://127.0.0.1:8000/health/live",
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 60_000,
-      env: { AGNOBET_ENV: "test" },
+      env: isolated,
     },
     {
       command: "pnpm start",
       cwd: here,
       url: "http://127.0.0.1:3000",
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 60_000,
+      env: isolated,
     },
   ],
 });

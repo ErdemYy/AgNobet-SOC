@@ -179,7 +179,7 @@ export function DetectionsView({ labels, locale }: { labels: DetectionLabels; lo
         <span className="flex flex-col items-end gap-1 md:items-start">
           <SeverityChip severity={s.severity} labels={t} />
           <span className="font-mono text-[11px] text-muted" data-testid="signal-confidence" title={t.detail.heuristicNote}>
-            {s.confidence.toFixed(2)} · {t.confidenceHeuristic}
+            {s.confidence.toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2})} · {t.confidenceHeuristic}
           </span>
         </span>
       ),

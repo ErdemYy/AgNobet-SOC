@@ -1,0 +1,129 @@
+{
+  "agnobet": {
+    "tables": {
+      "users": {
+        "n": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "sensors": {
+        "n": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "network_observations": {
+        "n": 24,
+        "digest": "42a880c1933e263d5f02e70c050fba0c"
+      },
+      "analysis_runs": {
+        "n": 2,
+        "digest": "c241b9986a722b0a9712edabc85d531d"
+      },
+      "audit_events": {
+        "n": 27,
+        "digest": "e70335586172440966de96529e50f1f2"
+      }
+    },
+    "e2e_users": 0,
+    "e2e_sensors": 0,
+    "audit_e2e_actor": 0,
+    "audit_e2e_username": 0
+  },
+  "agnobet_test": {
+    "tables": {
+      "users": {
+        "n": 39,
+        "digest": "2dd4978eb95077059e8ed4b62036fc65"
+      },
+      "sensors": {
+        "n": 25,
+        "digest": "33740af3771d02ddc7de0162ece9edd8"
+      },
+      "network_observations": {
+        "n": 2191,
+        "digest": "48cb1b81480481ef85422ee933ec072a"
+      },
+      "analysis_runs": {
+        "n": 3,
+        "digest": "da451b6f3917ed8f722bdf94cf3a8166"
+      },
+      "audit_events": {
+        "n": 1982,
+        "digest": "7d1ebad7d4a3d85c86690baaa2b9e75d"
+      }
+    },
+    "e2e_users": 39,
+    "e2e_sensors": 23,
+    "audit_e2e_actor": 0,
+    "audit_e2e_username": 0
+  },
+  "after_verification": {
+    "agnobet": {
+      "users": {
+        "n": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "sensors": {
+        "n": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "network_observations": {
+        "n": 24,
+        "digest": "42a880c1933e263d5f02e70c050fba0c"
+      },
+      "analysis_runs": {
+        "n": 2,
+        "digest": "c241b9986a722b0a9712edabc85d531d"
+      },
+      "audit_events": {
+        "n": 27,
+        "digest": "e70335586172440966de96529e50f1f2"
+      }
+    },
+    "agnobet_test": {
+      "users": {
+        "n": 41,
+        "digest": "73ff09bf566a4349c2ba01ac0d88b057"
+      },
+      "sensors": {
+        "n": 25,
+        "digest": "33740af3771d02ddc7de0162ece9edd8"
+      },
+      "network_observations": {
+        "n": 2191,
+        "digest": "48cb1b81480481ef85422ee933ec072a"
+      },
+      "analysis_runs": {
+        "n": 3,
+        "digest": "da451b6f3917ed8f722bdf94cf3a8166"
+      },
+      "audit_events": {
+        "n": 2219,
+        "digest": "be430ac8cea0aab70288d38220d16a81"
+      }
+    },
+    "agnobet_demo4b_final_test": {
+      "users": {
+        "n": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "sensors": {
+        "n": 2,
+        "digest": "26cf7e1cdcfbfacf8864b691db58cf16"
+      },
+      "network_observations": {
+        "n": 2191,
+        "digest": "48cb1b81480481ef85422ee933ec072a"
+      },
+      "analysis_runs": {
+        "n": 3,
+        "digest": "da451b6f3917ed8f722bdf94cf3a8166"
+      },
+      "audit_events": {
+        "n": 2,
+        "digest": "d5293eb4815cc71cdff91cc05ca1b75f"
+      }
+    }
+  },
+  "development_unchanged": true,
+  "existing_test_sensors_unchanged": true,
+  "development_cleanup_set": []
+}

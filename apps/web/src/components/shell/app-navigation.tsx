@@ -58,7 +58,7 @@ export function AppNavigation({ labels, locale, user, links, pathname, signOut, 
         aria-label={labels.nav.openMenu} onClick={() => setOpen(true)}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
-      <div className="soc-breadcrumb"><span>{labels.nav.workspace}</span><span aria-hidden>/</span><strong>{current?.label ?? "AğNöbet"}</strong></div>
+      <div className="soc-breadcrumb" data-testid="current-module"><span>{labels.nav.workspace}</span><span aria-hidden>/</span><strong title={current?.label}>{current?.label ?? "AğNöbet"}</strong></div>
       <div className="soc-topbar-tools"><StatusPill labels={labels.status} /><LanguageSwitcher current={locale} labels={labels.language} /></div>
     </header>
     {open && <div className="soc-menu-backdrop" aria-hidden onClick={() => setOpen(false)} />}

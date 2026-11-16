@@ -262,26 +262,32 @@ pnpm lint
 pnpm test                            # Vitest + React Testing Library
 pnpm build
 pnpm exec playwright install chromium   # once (or use an installed browser: $env:PW_CHANNEL='msedge')
-pnpm e2e                             # starts API + `next start`; needs a prior `pnpm build`
+pnpm e2e                             # requires explicit AGNOBET_E2E_* resources (below)
+                                     # starts fresh API + `next start`; needs a prior `pnpm build`
                                      # 4 workers locally (PW_WORKERS=n to change; every sign-in is an Argon2id hash)
 
 # Everything in order
 pwsh -File scripts/check.ps1
 ```
 
-### Isolated test database (recommended)
+### Isolated browser-test database (required)
 
 Integration tests and Playwright create rows: test runs, temporary accounts
 (`e2e-*`), sensors and append-only audit events. Everything they create is
-removed again, except audit events and the users and sensors the e2e tests
-create through the UI. To keep your development data untouched, point a test
-session at a separate database and Redis index. Process environment variables
-take precedence over `.env` / `.env.local`.
+removed again, except append-only audit/incident records and deactivated
+note authors. UI-created accounts and sensors are cleaned by their exact
+creator IDs; sensors with evidence remain traceable. Browser tests refuse
+the configured development database and Redis index, require an explicitly
+named `*_test` database and a nonzero Redis index, and never reuse an existing
+API or web server. Stop local servers on ports 8000/3000 before running them.
+Process environment variables take precedence over `.env` / `.env.local`.
 
 ```powershell
 docker compose exec postgres createdb -U <POSTGRES_USER> agnobet_test   # once
 $env:AGNOBET_DATABASE_URL = 'postgresql+asyncpg://<user>:<password>@127.0.0.1:5432/agnobet_test'
 $env:AGNOBET_REDIS_URL    = 'redis://:<password>@127.0.0.1:<REDIS_PORT>/1'
+$env:AGNOBET_E2E_DATABASE_URL = $env:AGNOBET_DATABASE_URL
+$env:AGNOBET_E2E_REDIS_URL = $env:AGNOBET_REDIS_URL
 uv run alembic -c apps/api/alembic.ini upgrade head
 uv run pytest
 # Playwright needs telemetry in the test DB (run outputs go to a git-ignored folder):

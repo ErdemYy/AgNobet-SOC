@@ -1,7 +1,90 @@
 # Phase 4B — Görsel QA
 
 Tarih: 2026-11-16. Baseline: `f16b00a`. Next.js production build ve gerçek
-Chrome; API → yalıtılmış `agnobet_test`, Redis DB 1. Görsel kabul bekleniyor.
+Chrome. İlk teslim: `agnobet_test`, Redis DB 1; son gösterim:
+`agnobet_demo4b_final_test`, Redis DB 2. Onaylanan görsel yön korunmuştur.
+
+## Son rötuş görsel kanıtları
+
+Son görüntüler `phase-4b-screens/final/` altındadır; önceki `before/` ve
+`after/` dosyaları tarihsel kanıt olarak korunur. Test koşumlarının görüntüleri
+artık git-ignored `apps/web/test-results/soc-screens/` alanına gider;
+ürün gösterimi E2E koşumunun değişken envanterinden üretilmez.
+Toplam **38 final PNG** vardır.
+
+Yeni ve ayrı laboratuvarın tüm envanteri iki yerel sensördür. Hesap adı
+**Laboratuvar Analisti**, rolü **ANALYST**. Yetkiye göre yönetim aksiyonlarının
+görünmemesi normaldir; API'nin döndürdüğü gerçek kayıtlar UI filtresiyle
+saklanmaz. E2E artıkları temizlenerek elde edilmiş bir görünüm değildir.
+Seed kapsamı ve dışlanan tablolar [manifestte](phase-4b-lab-manifest.json)
+yer alır. Kaynak ve geliştirme DB'sinde silme yapılmadı.
+
+| Son kanıt | Görüntü |
+|---|---|
+| Masaüstü genel bakış | [1600 px](phase-4b-screens/final/tr-1600-overview.png) |
+| Mobil genel bakış ve modül etiketi | [375 px](phase-4b-screens/final/tr-375-overview.png), [768 px](phase-4b-screens/final/tr-768-overview.png) |
+| İngilizce genel bakış | [375 px](phase-4b-screens/final/en-375-overview.png), [768 px](phase-4b-screens/final/en-768-overview.png), [1600 px](phase-4b-screens/final/en-1600-overview.png) |
+| Mobil menü ve analist kimliği | [375 px](phase-4b-screens/final/tr-375-navigation.png) |
+| Telemetri | [1600 px](phase-4b-screens/final/tr-1600-telemetry.png), [kayıtlar](phase-4b-screens/final/tr-1600-telemetry-records.png) |
+| Olay yönetimi | [liste](phase-4b-screens/final/tr-1600-incidents.png), [analist çalışma alanı](phase-4b-screens/final/tr-1600-investigation-workspace.png) |
+| Tespit ayrıntısı | [375 px](phase-4b-screens/final/tr-375-signal-detail.png), [768 px](phase-4b-screens/final/tr-768-signal-detail.png), [1600 px](phase-4b-screens/final/tr-1600-signal-detail.png) |
+| ML değerlendirmesi | [metrikler](phase-4b-screens/final/tr-1600-model-metrics.png), [karışıklık matrisi](phase-4b-screens/final/tr-1600-model-confusion.png) |
+| Sensör envanteri | [1600 px](phase-4b-screens/final/tr-1600-sensors.png), [375 px](phase-4b-screens/final/tr-375-sensors.png) |
+| Reduced motion | [1600 px](phase-4b-screens/final/tr-1600-overview-reduced-motion.png) |
+
+375 px genel bakış, tespit penceresi; 1600 px sensör envanteri ve ML
+metrikleri ayrıca görüntü dosyaları açılarak incelendi. Mobil modül adı,
+yerelleştirilmiş koşul/ölçüm değerleri, kalıcı kapatma kontrolü, iki sensörlü
+envanter ve opak üst çubuk doğrulandı. Sayfa kayarken önceki bölümün bir
+kısmının çubuğa yaklaşması normaldir; çubuğun arkasından görünmesi giderildi.
+Altı genişlikte anchor hedeflerinin üst kenarı ≥64 px ölçüldü.
+
+### Son doğrulamalar
+
+| Kontrol | Sonuç |
+|---|---|
+| TypeScript | PASS |
+| ESLint, sıfır uyarı | PASS |
+| Vitest | **31 dosya, 524/524 geçti** |
+| Production build | PASS |
+| Tam Playwright, Chrome 157, 4 worker | **135/135 geçti, 2,7 dakika** |
+| Son CLI/config güvenlik düzenlemesi sonrası hedefli Playwright | **SOC 18/18 geçti, 1,0 dakika**; tüm responsive/klavye/scroll kontrolleri dahil |
+| Kaynak izolasyonu birim testleri | **8/8 geçti**; eksik/dev DB, yanlış DB adı, eksik/dev/yanlış Redis indeksi reddi |
+| CLI izolasyonu | Açık test bağlantısı kabul edildi; örtük bağlantı reddedildi; bağlantı bilgileri stdout'a yazılmaz |
+| Mobil ve responsive | TR/EN × 375/768/1024/1440/1600/1920 px × 9 modül; tek nav, taşma 0, görünür üst çubuk kontrolleri ≥44 px |
+| Klavye / modal | 375×480 px TR/EN; Enter ile kanıt kimliklerini açma, görünür kapatma, Escape, odak dönüşü; mobil menü focus trap/inert |
+| Kaydırma / reduced motion | Telemetri, model metrikleri/matrisi, sensör ayrıntısı tüm genişliklerde; opak çubuk; modal animasyonu reduced-motion altında bastırılır |
+| Güvenlik | Auth/RBAC/403, CSRF, logout/expiry, CSP nonce ve inline-script engelleme, stored-XSS ve kapsam regresyonları tam 135 içinde geçti |
+| Python tooling | Dört değişen betikte Ruff lint/format PASS; runtime backend veya motor değişikliği yok, pahalı motor/ML testleri yeniden koşulmadı |
+| Veri izolasyonu sonrası kontrol | `agnobet` kullanıcı/sensör/gözlem/çalışma/audit sayı ve içerik özetleri değişmedi; test DB'sindeki mevcut 25 sensör aynı; demo hesapları kaldırıldı |
+| Performans örneği | 5 saniye: 125 ms main thread, 0 layout, 58,21 MiB heap, 0 page error; saha/Lighthouse sonucu değildir |
+
+İlk polish tarayıcı koşumu 125/135 geçti. Yeni dokunma hedefi kontrolü
+tablet dil düğmelerindeki 36 px kuralını yakaladı; CSS önceliği düzeltildi.
+Masaüstünde gizli hamburgerin ölçülmesi test hatasıydı; kontrol artık görünür
+kontrollerin tamamını ölçer. Eski assertion'lar korunur. Son tam koşum
+135/135'tir. Türkçe ondalık beklentisi doğru `0,76` olarak doğrulanır;
+sayı kaynaktan değiştirilmez.
+
+### Kalan sınırlar
+
+Fiziksel telefon, Safari/Firefox, 200% zoom ve tam ekran okuyucu oturumu
+bu teslimin kapsamı dışındadır. 359 px altında modül kimliği çubuk altındaki
+H1'e bırakılır. 9–11 px teknik etiketler ve uzun kanıt listesindeki dikey
+kaydırma korunmuştur. API'nin listeleme/erişilemeyen kanıt sınırları açıkça
+gösterilir; istemci tarafındaki ek 50 satır kesimi kaldırılmıştır.
+Kaynak sensör adları (`Local … offline`), serbest metin açıklamalarındaki
+sayılar, model `status_reason` metni ve teknik kimlikler aynen korunur;
+veritabanı metinlerine otomatik çeviri uygulanmaz. Landing'in önceki statik
+ürün önizlemeleri korunur. ML araştırma aşamasındadır; canlı yakalama,
+otomatik engelleme veya Phase 4C uygulanmadı.
+Zorla kesilen bir test koşumu geçici kaynak bırakabilir; kurtarma yalnızca
+DB'ye bağlı state ve kesin creator ID'leriyle yapılmalıdır. Ad öneki tek
+başına silme yetkisi veya sahiplik kanıtı sayılmaz.
+
+PHASE 4B READY FOR FINAL ACCEPTANCE
+
+## Önceki teslimin tarihsel QA kaydı
 
 ## Referans ve önce envanteri
 

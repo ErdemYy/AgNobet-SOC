@@ -50,7 +50,7 @@ describe("DetectionsView", () => {
     const [lab, real] = screen.getAllByTestId("signal-row");
     expect(within(lab!).getByTestId("signal-lab")).toBeInTheDocument();
     expect(within(real!).queryByTestId("signal-lab")).toBeNull();
-    expect(within(lab!).getByTestId("signal-confidence")).toHaveTextContent("0.76 · sezgisel");
+    expect(within(lab!).getByTestId("signal-confidence")).toHaveTextContent("0,76 · sezgisel");
     expect(within(lab!).getByTestId("signal-evidence")).toHaveTextContent("80");
     expect(real).toHaveTextContent("10.30.0.99→ 198.51.100.25:9443");
     expect(screen.getByTestId("signals-summary")).toHaveTextContent("1–2 / 2");
@@ -122,6 +122,10 @@ describe("DetectionsView", () => {
     expect(within(dialog).getByTestId("detail-evidence-row")).toHaveTextContent("conn.log:7");
     expect(within(dialog).getByTestId("detail-provenance")).toHaveTextContent("2026.11.1");
     expect(dialog).toHaveTextContent(tr.detections.labNote);
+    expect(within(dialog).getByTestId("detail-provenance")).toHaveTextContent(DETAIL.id);
+    expect(within(dialog).getByTestId("detail-evidence-row")).toHaveTextContent(DETAIL.evidence[0]!.record_sha256);
+    fireEvent.click(within(dialog).getByRole("button", {name: /Kapat/}));
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("explains a missing technique instead of inventing one", async () => {

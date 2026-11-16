@@ -5,7 +5,7 @@ import { signIn, apiFetch, overflow, watchCsp } from "./helpers";
 
 const WIDTHS = [375,768,1024,1440,1600,1920];
 const PATHS = ["/overview","/telemetry","/detections","/incidents","/intelligence","/ml","/sensors","/admin/users","/admin/audit"];
-const SCREENS = path.resolve("../../docs/reports/phase-4b-screens/after");
+const SCREENS = path.resolve("test-results/soc-screens");
 mkdirSync(SCREENS,{recursive:true});
 
 test("overview is protected before rendering", async ({page}) => {
@@ -29,6 +29,10 @@ for (const locale of ["tr","en"] as const) for (const width of WIDTHS) {
       await expect(page.getByTestId("status-pill")).toHaveAttribute("data-state","connected",{timeout:20_000});
       await expect(page.getByTestId("app-navigation")).toHaveCount(1);
       expect(await overflow(page),path).toBe(0);
+      await expect(page.getByTestId("current-module")).toBeVisible();
+      const current = page.getByTestId("current-module").locator("strong");
+      expect(await current.getAttribute("title")).toBe(await current.textContent());
+      expect(await page.locator('.soc-topbar button, .soc-topbar [data-testid=status-pill]').evaluateAll(es=>es.filter(e=>e.getClientRects().length>0).every(e=>e.getBoundingClientRect().height>=44))).toBe(true);
       if (width >= 1024) {
         const bounds = await page.locator('.soc-nav-link span:first-of-type').evaluateAll(es=>es.map(e=>({height:e.getBoundingClientRect().height,line:parseFloat(getComputedStyle(e).lineHeight)})));
         expect(bounds.every(b=>b.height<=b.line+1),path).toBe(true);
@@ -86,4 +90,62 @@ test("capture investigation, evidence drawer and research detail from real API r
     await expect(page.locator('.animate-pulse')).toHaveCount(0);
     await page.screenshot({path:`${SCREENS}/tr-${width}-ml-registry.png`});
   }
+});
+
+for (const locale of ['tr','en'] as const) {
+  test(`detection detail ${locale}: short viewport, keyboard, identifiers and persistent close`, async ({page}) => {
+    await page.setViewportSize({width:375,height:480});
+    const csp=watchCsp(page);
+    await signIn(page,'analyst','/detections');
+    if(locale==='en') await page.getByRole('button',{name:'English (EN)'}).click();
+    const opener=page.getByTestId('signal-open').first();
+    await opener.click();
+    const dialog=page.getByTestId('signal-detail');
+    await expect(dialog.getByTestId('signal-detail-state')).toHaveAttribute('data-state','ready');
+    const close=dialog.getByRole('button',{name:locale==='tr'?'Kapat':'Close',exact:false});
+    await expect(close).toBeFocused();
+    const evidence=dialog.locator('.soc-evidence-record').first();
+    await evidence.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(evidence).toHaveAttribute('open','');
+    await expect(evidence).toContainText('SHA-256');
+    await expect(evidence.locator('dd')).toHaveCount(5);
+    await dialog.locator('.soc-dialog-body').evaluate(e=>{e.scrollTop=e.scrollHeight;});
+    await expect(close).toBeInViewport();
+    expect(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(opener).toBeFocused();
+    expect(csp).toEqual([]);
+  });
+}
+
+test('fixed header is opaque and anchored records clear it',async({page})=>{
+  test.setTimeout(90000);
+  await signIn(page,'analyst');
+  const models=(await apiFetch(page,'/api/v1/ml/models')).body as {items:{id:string}[]};
+  const sensors=(await apiFetch(page,'/api/v1/sensors')).body as {items:{id:string}[]};
+  expect(models.items.length).toBeGreaterThan(0);
+  expect(sensors.items.length).toBeGreaterThan(0);
+  for(const width of [375,768,1024,1440,1600,1920]) {
+    await page.setViewportSize({width,height:812});
+    for(const [route,target] of [
+      ['/telemetry','events-table'],
+      [`/ml/models/${models.items[0]!.id}`,'model-metrics'],
+      [`/ml/models/${models.items[0]!.id}`,'model-confusion'],
+      [`/sensors/${sensors.items[0]!.id}`,'sensor-detail-state'],
+    ]) {
+      await page.goto(route!);
+      await expect(page.locator('.animate-pulse, [data-state=loading]')).toHaveCount(0);
+      const element=page.getByTestId(target!);
+      await element.evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}));
+      expect(await element.evaluate(e=>e.getBoundingClientRect().top),`${width} ${target}`).toBeGreaterThanOrEqual(64);
+      expect(await page.locator('.soc-topbar').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgb(9, 12, 19)');
+      expect(await overflow(page)).toBe(0);
+    }
+  }
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/detections');
+  await page.getByTestId('signal-open').first().click();
+  expect(await page.getByTestId('signal-detail').evaluate(e=>parseFloat(getComputedStyle(e).animationDuration))).toBeLessThanOrEqual(0.01);
 });
