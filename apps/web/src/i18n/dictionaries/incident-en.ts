@@ -179,6 +179,7 @@ export const incidentEn: typeof incidentTr = {
       incident_conflict: "This incident was changed by someone else.",
     },
     detail: {
+      orbital: "Explore in Orbit",
       metaTitle: "Incident details",
       eyebrow: "05",
       eyebrowLabel: "Incident management",

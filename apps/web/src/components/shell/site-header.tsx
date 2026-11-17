@@ -72,6 +72,7 @@ export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: L
         { href: "/intelligence", label: labels.nav.intelligence, match: "/intelligence", testId: "nav-intelligence" },
         { href: "/ml", label: labels.nav.ml, match: "/ml", testId: "nav-ml" },
         { href: "/sensors", label: labels.nav.sensors, match: "/sensors", testId: "nav-sensors" },
+        { href: "/orbital", label: labels.nav.orbital, match: "/orbital", testId: "nav-orbital" },
         ...(isAdmin
           ? [
               { href: "/admin/users", label: labels.nav.users, match: "/admin/users", testId: "nav-users" },

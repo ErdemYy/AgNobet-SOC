@@ -182,6 +182,7 @@ export const incidentTr = {
       incident_conflict: "Bu olay başka biri tarafından değiştirildi.",
     },
     detail: {
+      orbital: "Yörüngede incele",
       metaTitle: "Olay ayrıntısı",
       eyebrow: "05",
       eyebrowLabel: "Olay yönetimi",

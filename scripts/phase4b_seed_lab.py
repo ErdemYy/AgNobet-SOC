@@ -46,15 +46,19 @@ TABLES = (
 )
 
 
-async def main() -> None:
+async def main(
+    *,
+    name_pattern: str = r"agnobet_demo4b_[a-z0-9]+_test",
+    manifest_path: Path = Path("docs/reports/phase-4b-lab-manifest.json"),
+) -> None:
     env = environment()
     target = env["AGNOBET_DATABASE_URL"]
     source = os.environ.get("AGNOBET_LAB_SOURCE_DATABASE_URL", "")
     if not source or source == target:
         raise ValueError("An explicit separate lab source is required.")
     name = target.rsplit("/", 1)[1]
-    if not re.fullmatch(r"agnobet_demo4b_[a-z0-9]+_test", name):
-        raise ValueError("Destination must be a new agnobet_demo4b_<tag>_test database.")
+    if not re.fullmatch(name_pattern, name):
+        raise ValueError("Destination must match the dedicated new laboratory database pattern.")
     origin = create_async_engine(source)
     metadata = MetaData()
     async with origin.connect() as conn:
@@ -147,7 +151,7 @@ async def main() -> None:
         "account": "Laboratuvar Analisti (ANALYST role; visual QA only)",
     }
     await asyncio.to_thread(
-        Path("docs/reports/phase-4b-lab-manifest.json").write_text,
+        manifest_path.write_text,
         json.dumps(manifest, indent=2) + "\n",
         encoding="utf-8",
     )

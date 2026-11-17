@@ -36,3 +36,20 @@ container queries, portal token inheritance, browser focus/inert behavior,
 Next rewrite routing, runtime RBAC or the six-endpoint snapshot semantics.
 See [ADR-010](../adr/ADR-010-soc-design-system.md) and the
 [Phase 4B report](../reports/phase-4b-dashboard.md).
+
+`/orbital` uses the same protected frame and session client. `OrbitalView`
+loads bounded pages from `/api/v1/visualization/observations`, validates the
+contract and builds a deterministic graph scoped by capture/run and origin.
+`OrbitalScene` dynamically loads pinned Three.js in a client-only boundary.
+It renders on demand, caps DPR and scene size, pauses hidden views and
+disposes renderer resources on replacement or unmount. A static SVG and
+semantic host/edge lists retain evidence access without WebGL. Context is
+joined by persisted evidence IDs; geography is explicitly unavailable.
+The same graph feeds a native selection picker and the static fallback.
+Selection only changes emphasis; label collision/occlusion checks never alter
+evidence membership. `OrbitalView` remembers applied per-mode scope/cursor and
+selection, while `OrbitalScene` retains camera position/target across rebuilds.
+Camera controls progressively reveal rotate/pan actions; phone users can move
+focus directly from selection to evidence. All motion respects reduced motion.
+See [ADR-011](../adr/ADR-011-orbital-visualization.md) and
+[Phase 4C report](../reports/phase-4c-orbital.md).

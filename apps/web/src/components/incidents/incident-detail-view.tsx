@@ -228,6 +228,7 @@ function Loaded({ id, labels, locale }: { id: string; labels: IncidentLabels; lo
       )}
 
       <Header detail={detail} labels={labels} locale={locale} />
+      <Link href={`/orbital?incident=${detail.id}`} className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 text-sm text-primary" data-testid="incident-orbital-link">{t.orbital} ↗</Link>
 
       {detail.related_incident_id && (
         <Notice tone="info" testId="incident-related" live={false}>

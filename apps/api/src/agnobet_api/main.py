@@ -30,9 +30,11 @@ from agnobet_api.readiness import expected_schema_revision
 from agnobet_api.routes import api_router, health_router
 from agnobet_api.sensors import router as sensors_router
 from agnobet_api.telemetry import router as telemetry_router
+from agnobet_api.visualization import router as visualization_router
 
 # HTTPException details that are fixed, non-sensitive codes safe to return.
 SAFE_ERROR_CODES = {
+    "visualization_unavailable",
     "not_found",
     "not_authenticated",
     "session_expired",
@@ -189,6 +191,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router)
     app.include_router(api_router)
     app.include_router(telemetry_router)
+    app.include_router(visualization_router)
     app.include_router(auth_router)
     app.include_router(admin_router)
     app.include_router(sensors_router)

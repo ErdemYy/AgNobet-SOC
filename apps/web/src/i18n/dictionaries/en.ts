@@ -7,8 +7,10 @@ import { intelEn } from "./intel-en";
 import { landingEn } from "./landing-en";
 import { mlEn } from "./ml-en";
 import { socEn } from "./soc-en";
+import { orbitalEn } from "./orbital-en";
 
 export const en: Dictionary = {
+  ...orbitalEn,
   ...appEn,
   ...socEn,
   ...detectEn,
@@ -22,6 +24,7 @@ export const en: Dictionary = {
       "AğNöbet is an NDR platform being built to monitor network traffic, surface threats and support analyst-approved response.",
   },
   nav: {
+    orbital: "Orbit",
     overview: "Overview",
     workspace: "Analysis workspace",
     operations: "Operations",

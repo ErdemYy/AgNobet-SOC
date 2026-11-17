@@ -399,11 +399,17 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
 
 * **Phase 4B:** authenticated SOC sidebar/topbar, real-API `/overview`, shared operational design system, responsive records, modal isolation and copyable telemetry identifiers. See [ADR-010](docs/adr/ADR-010-soc-design-system.md). Visual acceptance pending.
 
+Phase 4C adds the protected `/orbital` workspace: evidence-backed abstract 3D
+topology, incident scope, illustrative globe and static/semantic alternatives.
+Geography is unavailable; endpoints are never placed on the globe. See
+[ADR-011](docs/adr/ADR-011-orbital-visualization.md) and the
+[Phase 4C report](docs/reports/phase-4c-orbital.md). Visual acceptance pending.
+
 ## Planned (not implemented)
 
 SSO/MFA, sensor enrollment (machine auth), live capture and log shipping,
 JA3/JA4 and file-hash matching (no telemetry field yet), ML anomaly signals (3B is research/shadow only), runtime ML evaluation on labelled in-domain traffic, response/containment actions,
-automatic incident merging, 3D Orbital Threat Map, ClickHouse.
+automatic incident merging, geographic enrichment, ClickHouse.
 
 ## Security limitations
 

@@ -6,8 +6,10 @@ import { intelTr } from "./intel-tr";
 import { landingTr } from "./landing-tr";
 import { mlTr } from "./ml-tr";
 import { socTr } from "./soc-tr";
+import { orbitalTr } from "./orbital-tr";
 
 export const tr = {
+  ...orbitalTr,
   ...appTr,
   ...socTr,
   ...detectTr,
@@ -21,6 +23,7 @@ export const tr = {
       "AğNöbet, ağ trafiğini izlemek, tehditleri keşfetmek ve analist onaylı müdahale için geliştirilen bir NDR platformudur.",
   },
   nav: {
+    orbital: "Yörünge",
     overview: "Genel Bakış",
     workspace: "Analiz merkezi",
     operations: "Operasyon",
