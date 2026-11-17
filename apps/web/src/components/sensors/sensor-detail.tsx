@@ -12,6 +12,7 @@ import { getSensor, listSensors, type Sensor } from "@/lib/sensors";
 import { Skeleton } from "../telemetry/shared";
 import { Button } from "../ui/primitives";
 import { SensorForm } from "./sensor-form";
+import { SensorOperationsPanel } from "./sensor-operations";
 import { reasonText, SensorStatusChip, type SensorLabels } from "./sensor-status";
 
 type State =
@@ -114,6 +115,7 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
             )}
           </section>
 
+          <SensorOperationsPanel sensor={state.sensor} labels={t.operations}/>
           <section className="card-surface p-5 sm:p-7" aria-labelledby="evidence-title">
             <h2 id="evidence-title" className="section-index">
               {d.evidence}

@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 from agnobet_schema import CONTRACTS, SCHEMA_VERSION
+from agnobet_schema.ingestion import SensorBatch
 
 DEFAULT_DIR = Path(__file__).resolve().parents[2] / "json"
 
@@ -24,15 +25,19 @@ def render() -> dict[str, str]:
         schema = model.model_json_schema(mode="serialization")
         schema["$id"] = f"https://schemas.agnobet.local/v{SCHEMA_VERSION}/{model.__name__}.json"
         out[f"{model.__name__}.schema.json"] = json.dumps(schema, indent=2, sort_keys=True) + "\n"
+    batch = SensorBatch.model_json_schema(mode="serialization")
+    batch["$id"] = "https://schemas.agnobet.local/ingestion/sensor-batch/1"
+    out["SensorBatch.schema.json"] = json.dumps(batch, indent=2, sort_keys=True) + "\n"
     return out
 
 
 def main(argv: list[str]) -> int:
     target = Path(argv[1]) if len(argv) > 1 else DEFAULT_DIR
     target.mkdir(parents=True, exist_ok=True)
-    for name, text in render().items():
+    schemas = render()
+    for name, text in schemas.items():
         (target / name).write_text(text, encoding="utf-8", newline="\n")
-    print(f"wrote {len(CONTRACTS)} schemas to {target}")
+    print(f"wrote {len(schemas)} schemas to {target}")
     return 0
 
 

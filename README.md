@@ -1,5 +1,17 @@
 # AğNöbet
 
+> **Güncel: Phase 5A — güvenli sensör ve operasyon temeli; kabul bekleniyor.**
+> Phase 4C `7dd9585` kullanıcı tarafından kabul edilmiştir. Mevcut SOC/Orbital
+> korunur. Yerel enrollment hazırlığı/onayı/iptali, iç tek-kullanımlık kimlik
+> çekirdeği, versioned offline batch validator ve sıfır silmeli retention
+> önizlemesi eklenmiştir. **Uzak veri alımı, live capture ve gerçek heartbeat
+> yoktur; üretime hazır değildir.**
+> [Operasyon raporu](docs/reports/phase-5a-operational-foundation.md) ·
+> [Güvenlik incelemesi](docs/reports/phase-5a-security-review.md) ·
+> [Sensör/API sözleşmesi](docs/architecture/sensor-trust.md) ·
+> [Saklama ve deployment](docs/architecture/retention-and-deployment.md).
+> Aşağıdaki eski faz başlıkları tarihsel kayıtları korur.
+
 **Ağını izle. Tehditleri keşfet. Güvende kal.**
 
 AğNöbet is a Network Detection & Response (NDR) platform under construction.

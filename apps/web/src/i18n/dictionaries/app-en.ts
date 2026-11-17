@@ -1,4 +1,5 @@
 import type { appTr } from "./app-tr";
+import {sensorOperationsEn} from "./sensor-operations-en";
 
 /** Phase 2A strings (authentication, sensors, administration), English. Mirrors `app-tr.ts`. */
 export const appEn: typeof appTr = {
@@ -58,6 +59,7 @@ export const appEn: typeof appTr = {
   },
 
   sensors: {
+    operations: sensorOperationsEn,
     metaTitle: "Sensors",
     metaDescription: "Registered sensors and their evidence-based status.",
     eyebrow: "N.01",

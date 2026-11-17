@@ -165,6 +165,14 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
         "/api/v1/admin/sensors/{sensor_id}",
         "/api/v1/sensors",
         "/api/v1/sensors/{sensor_id}",
+        # Phase 4C and 5A: protected evidence reads and local-only sensor preparation.
+        "/api/v1/visualization/observations",
+        "/api/v1/sensors/{sensor_id}/operations",
+        "/api/v1/admin/sensors/{sensor_id}/enrollments",
+        "/api/v1/admin/sensors/{sensor_id}/enrollments/approve",
+        "/api/v1/admin/sensors/{sensor_id}/credentials/revoke",
+        "/api/v1/admin/operations",
+        "/api/v1/admin/operations/retention/preview",
         # Phase 2B: read-only detection signals (all GET, same gates as telemetry).
         "/api/v1/detections/signals",
         "/api/v1/detections/signals/{signal_id}",

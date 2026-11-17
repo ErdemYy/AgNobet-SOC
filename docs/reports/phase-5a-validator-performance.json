@@ -1,0 +1,14 @@
+{
+  "context": "pure offline validator; no network, queue, DB acceptance or engine execution; tracemalloc enabled",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "fixture": "existing non-sensitive Suricata golden log",
+  "events_per_batch": 13,
+  "payload_bytes": 17029,
+  "samples": 200,
+  "validation_median_ms": 3.987,
+  "validation_p95_ms": 5.714,
+  "traced_peak_kib": 124.59,
+  "oversize_rejection_samples": 100,
+  "oversize_rejection_median_ms": 0.0003
+}

@@ -14,6 +14,7 @@ from agnobet_api import (  # noqa: F401 - registers tables
     incident_models,
     intel_models,
     ml_models,
+    sensor_trust_models,
     telemetry_models,
 )
 from agnobet_api.config import get_settings

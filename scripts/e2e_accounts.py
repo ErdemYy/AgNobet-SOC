@@ -41,6 +41,7 @@ from agnobet_api.config import get_settings
 from agnobet_api.db import create_engine
 from agnobet_api.incident_models import IncidentNote
 from agnobet_api.sensor_ids import offline_sensor_id
+from agnobet_api.sensor_trust_models import SensorEnrollment
 from agnobet_api.telemetry_models import NetworkObservation
 
 
@@ -136,6 +137,12 @@ async def teardown(data: dict[str, Any]) -> None:
                     await s.scalar(
                         select(NetworkObservation.id)
                         .where(NetworkObservation.sensor_id == sid)
+                        .limit(1)
+                    )
+                    is None
+                    and await s.scalar(
+                        select(SensorEnrollment.id)
+                        .where(SensorEnrollment.sensor_id == sid)
                         .limit(1)
                     )
                     is None

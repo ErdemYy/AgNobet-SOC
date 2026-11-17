@@ -22,18 +22,22 @@ from agnobet_api.auth_routes import admin_router, auth_router
 from agnobet_api.config import Settings, get_settings
 from agnobet_api.db import create_engine
 from agnobet_api.detections import router as detections_router
+from agnobet_api.governance import router as governance_router
 from agnobet_api.incidents import router as incidents_router
 from agnobet_api.intelligence import router as intelligence_router
 from agnobet_api.log import configure_logging, get_logger
 from agnobet_api.ml import router as ml_router
 from agnobet_api.readiness import expected_schema_revision
 from agnobet_api.routes import api_router, health_router
+from agnobet_api.sensor_operations import router as sensor_operations_router
 from agnobet_api.sensors import router as sensors_router
 from agnobet_api.telemetry import router as telemetry_router
 from agnobet_api.visualization import router as visualization_router
 
 # HTTPException details that are fixed, non-sensitive codes safe to return.
 SAFE_ERROR_CODES = {
+    "operations_unavailable",
+    "enrollment_refused",
     "visualization_unavailable",
     "not_found",
     "not_authenticated",
@@ -195,6 +199,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_router)
     app.include_router(admin_router)
     app.include_router(sensors_router)
+    app.include_router(sensor_operations_router)
+    app.include_router(governance_router)
     app.include_router(detections_router)
     app.include_router(incidents_router)
     app.include_router(intelligence_router)

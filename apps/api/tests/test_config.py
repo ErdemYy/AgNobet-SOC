@@ -14,7 +14,7 @@ OK = {
 
 
 def make(**over: Any) -> Settings:
-    return Settings(_env_file=None, **{**OK, **over})
+    return Settings(_env_file=None, **{"env": "development", **OK, **over})
 
 
 def test_valid_settings() -> None:

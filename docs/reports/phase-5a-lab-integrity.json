@@ -1,0 +1,50 @@
+{
+  "source_read_only": true,
+  "source": {
+    "network_observations": {
+      "count": 2191,
+      "sha256": "8e4c6726a821b19c093bb3e11c90fc0be263d99eaee903bb3a7d63ea52662104"
+    },
+    "analysis_runs": {
+      "count": 3,
+      "sha256": "b6f9b051a0c6cc2aeca6067cc900a19a3711855b8ef6bb04972400d441523c15"
+    },
+    "detection_signals": {
+      "count": 33,
+      "sha256": "ae5a4bf3c78dd61dfbf3e2d53479eaa1616b360d3c0db47bfc0ae80924cf4538"
+    },
+    "incidents": {
+      "count": 4,
+      "sha256": "9d498f71e72afc8420a1e6100baffc6cd0ad4ec0732b6e3dd1d64dd84b475009"
+    },
+    "incident_signals": {
+      "count": 14,
+      "sha256": "d249fa02684631b60125213f38e256948f56377d34a30d5668859a1544bd3b97"
+    },
+    "synthetic_observations": 2191
+  },
+  "isolated_destination": {
+    "network_observations": {
+      "count": 2191,
+      "sha256": "8e4c6726a821b19c093bb3e11c90fc0be263d99eaee903bb3a7d63ea52662104"
+    },
+    "analysis_runs": {
+      "count": 3,
+      "sha256": "b6f9b051a0c6cc2aeca6067cc900a19a3711855b8ef6bb04972400d441523c15"
+    },
+    "detection_signals": {
+      "count": 33,
+      "sha256": "ae5a4bf3c78dd61dfbf3e2d53479eaa1616b360d3c0db47bfc0ae80924cf4538"
+    },
+    "incidents": {
+      "count": 4,
+      "sha256": "9d498f71e72afc8420a1e6100baffc6cd0ad4ec0732b6e3dd1d64dd84b475009"
+    },
+    "incident_signals": {
+      "count": 14,
+      "sha256": "d249fa02684631b60125213f38e256948f56377d34a30d5668859a1544bd3b97"
+    },
+    "synthetic_observations": 2191
+  },
+  "evidence_equal": true
+}

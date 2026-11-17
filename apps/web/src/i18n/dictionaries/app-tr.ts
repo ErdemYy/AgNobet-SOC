@@ -3,6 +3,7 @@
  * Spread into `tr`; `app-en.ts` must mirror this shape exactly (enforced by types and a test).
  * `{name}` placeholders are filled with `format()` from `@/lib/format`.
  */
+import {sensorOperationsTr} from "./sensor-operations-tr";
 export const appTr = {
   auth: {
     roles: { admin: "Admin", analyst: "Analist" },
@@ -60,6 +61,7 @@ export const appTr = {
   },
 
   sensors: {
+    operations: sensorOperationsTr,
     metaTitle: "Sensörler",
     metaDescription: "Kayıtlı sensörler ve kanıta dayalı durumları.",
     eyebrow: "N.01",

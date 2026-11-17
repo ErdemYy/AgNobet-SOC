@@ -1,0 +1,62 @@
+{
+  "revision": "0007",
+  "database_role": {
+    "rolsuper": true,
+    "rolcreatedb": true,
+    "rolcreaterole": true
+  },
+  "counts": {
+    "alembic_version": 1,
+    "analysis_runs": 2,
+    "audit_events": 27,
+    "correlation_processed": 0,
+    "correlation_state": 0,
+    "detection_checkpoints": 0,
+    "detection_late_observations": 0,
+    "detection_signals": 0,
+    "detectors": 6,
+    "incident_entities": 0,
+    "incident_history": 0,
+    "incident_notes": 0,
+    "incident_signals": 0,
+    "incidents": 0,
+    "ingestion_failures": 0,
+    "intel_indicator_sources": 0,
+    "intel_indicators": 0,
+    "intel_matches": 0,
+    "intel_providers": 0,
+    "intel_refreshes": 0,
+    "intel_state": 0,
+    "intel_vulnerabilities": 0,
+    "ml_drift": 18,
+    "ml_evaluations": 10,
+    "ml_host_anomalies": 2,
+    "ml_host_windows": 2,
+    "ml_inferences": 6,
+    "ml_model_events": 2,
+    "ml_models": 2,
+    "network_observations": 24,
+    "sensors": 0,
+    "user_sessions": 0,
+    "users": 0
+  },
+  "integrity": {
+    "network_observations": "58f03efb52b81169086bd63e4699fbe42b3caf5fba92c176e4f4532cf8ec44b6",
+    "analysis_runs": "7852be663ec1ddf530bbce34ceb60e9ad59aa3948c180357967ea6bec6120f30",
+    "detection_signals": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "incidents": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "incident_signals": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit_events": "a9bb44bcc22327d73f5db956648b2325cae9cf5063ab633cece964be97a2845b",
+    "incident_history": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "incident_notes": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sensors": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "origins": [
+    {
+      "origin": "lab_simulation",
+      "is_synthetic": true,
+      "records": 24
+    }
+  ],
+  "audit_trigger_enabled": "O"
+}

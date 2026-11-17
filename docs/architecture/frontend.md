@@ -1,5 +1,12 @@
 # Frontend architecture
 
+Phase 5A: mevcut Sensors inventory/detail ekranları genişletildi. Ayrı trust
+state, köken dağılımı, ölçülmeyen heartbeat, remote-disabled açıklaması;
+ADMIN için gerçek hazırlama/onay/iptal, sağlık ve bounded retention dry-run.
+Mevcut shell, landing, Orbital, TR/EN ve ADMIN/ANALYST sınırları korunur.
+API doğrulayıcıları sahte online/enable/delete-success durumlarını reddeder.
+Yeni ekranlar [görsel QA](../reports/phase-5a-visual-qa.md) içinde kaydedilir.
+
 The Next.js App Router application keeps server-side session verification in
 `ProtectedFrame` (`components/shell/page-frame.tsx`), which composes
 `PageFrame → SessionProvider → HealthProvider`, `SiteHeader` and the protected

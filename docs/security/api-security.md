@@ -1,5 +1,15 @@
 # API security
 
+## Phase 5A — sensör operasyonları
+
+[Sensör güven sözleşmesi](../architecture/sensor-trust.md#yeni-yerel-api-sözleşmesi)
+yeni yerel endpoint, hata ve rol matrisini tanımlar. Mevcut session/CSRF,
+Host/loopback, sensor scope, CSP ve 64KiB body sınırı korunur. Enrollment
+token üretme/redeem endpoint'i ve public ingestion route'u yoktur. ADMIN
+parmak izi hazırlığı, ayrı onay ve iptal yapabilir; ANALYST yalnız görünür
+sensörlerin secretsız metadata'sını alır. Uzak ingestion ve destructive
+cleanup ayarları true yapılamaz. Operasyon/retention endpoint'leri ADMIN-only'dir.
+
 How the AğNöbet API is protected (as of Phase 2A), how to operate it locally,
 and what production still requires. Design rationale: [ADR-004](../adr/ADR-004-authentication-authorization.md).
 

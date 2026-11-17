@@ -1,0 +1,62 @@
+{
+  "measured_at": "2026-11-17T12:52:31.753Z",
+  "browser": "157.0.8103.79",
+  "machine": {
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "AMD Ryzen 7 7735HS with Radeon Graphics        ",
+    "logical_cpus": 16
+  },
+  "viewport": "1600x1000",
+  "fixture": "isolated synthetic lab; 2191 historical observations; no remote admission",
+  "login_http_ms": 250,
+  "inventory_ready_ms": 577,
+  "idle": {
+    "sample_seconds": 1,
+    "main_thread_ms": 21
+  },
+  "js_heap_mib": 5.42,
+  "operations_get": {
+    "samples": 20,
+    "median_ms": 34.35,
+    "p95_ms": 37.33
+  },
+  "remote_authentication_benchmark": "NOT IMPLEMENTED",
+  "accepted_remote_events_per_second": "NOT IMPLEMENTED",
+  "screenshots": [
+    "tr-375-inventory.png",
+    "tr-375-detail.png",
+    "tr-768-inventory.png",
+    "tr-768-detail.png",
+    "tr-1024-inventory.png",
+    "tr-1024-detail.png",
+    "tr-1440-inventory.png",
+    "tr-1440-detail.png",
+    "tr-1600-inventory.png",
+    "tr-1600-detail.png",
+    "tr-1920-inventory.png",
+    "tr-1920-detail.png",
+    "en-375-inventory.png",
+    "en-375-detail.png",
+    "en-768-inventory.png",
+    "en-768-detail.png",
+    "en-1024-inventory.png",
+    "en-1024-detail.png",
+    "en-1440-inventory.png",
+    "en-1440-detail.png",
+    "en-1600-inventory.png",
+    "en-1600-detail.png",
+    "en-1920-inventory.png",
+    "en-1920-detail.png",
+    "tr-1600-health.png",
+    "tr-1600-retention-preview.png",
+    "tr-1600-preparation-confirm.png",
+    "tr-1600-pending.png",
+    "tr-1600-approved.png",
+    "tr-375-approved-reduced-motion.png",
+    "tr-375-revoked.png",
+    "tr-375-operations-error.png",
+    "tr-375-empty-ui-fixture.png"
+  ],
+  "page_errors": [],
+  "csp_violations": []
+}

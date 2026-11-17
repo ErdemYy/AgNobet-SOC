@@ -1,5 +1,13 @@
 # System overview
 
+Phase 5A güncel sınırı: [sensör güveni](sensor-trust.md),
+[saklama/deployment](retention-and-deployment.md). Yerel ADMIN kontrol düzlemi,
+enrollment çekirdeği, versioned offline batch validator ve secretsız operasyon
+görünürlüğü uygulanır. Uzak sensör adapter'ı, public ingress ve live capture
+yoktur. Offline normalizer/Redis/persister/detector/correlator ve kabul edilen
+SOC/Orbital korunur. Aşağıdaki eski faz açıklamaları tarihsel kayıttır;
+detector ve correlation Phase 2B/2C'de, araştırma ML'si Phase 3B'de uygulanmıştır.
+
 Phase 4B frontend: the authenticated application now has a responsive SOC
 sidebar/topbar and a protected `/overview` composed from existing read-only
 APIs. See [frontend architecture](frontend.md) and

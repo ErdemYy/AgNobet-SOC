@@ -1,0 +1,21 @@
+import type {sensorOperationsTr} from "./sensor-operations-tr";
+export const sensorOperationsEn: typeof sensorOperationsTr = {
+  queueUnavailable: "The Redis queue is unreachable. Missing queue measurements are unknown; data acceptance and sensor connectivity are not confirmed.",
+  title:"Trust and operations",lead:"Registration, identity preparation and historical data are separate. An API connection is not a sensor connection.",
+  inventory:"Registered sensors",offline:"Offline engines",remote:"Remote inventory",
+  disabled:"Remote ingestion disabled",disabledNote:"Remote data is refused until TLS/mTLS, secure credential delivery and durable admission receipts exist. Live packet capture is unavailable.",
+  state:"Identity preparation",states:{local_offline:"Local / offline",unprepared:"Unprepared",pending:"Awaiting approval",approved:"Preparation approved",credential_prepared:"Identity metadata prepared",expired:"Expired",revoked:"Revoked",disabled:"Disabled"},
+  heartbeat:"Authenticated heartbeat",notMeasured:"Not measured",heartbeatNote:"Heartbeat and connection evidence are not collected yet. Historical traffic timestamps are not liveness indicators.",
+  provenance:"Observation provenance",synthetic:"Synthetic laboratory",pcap:"Offline PCAP",unverified:"Unverified / unrecognized",noEvidence:"No attributed observations.",
+  fingerprint:"Certificate fingerprint (SHA-256)",fingerprintHint:"64 lowercase hexadecimal characters. Metadata preparation only; certificate chain and private-key possession are not verified.",
+  prepare:"Prepare fingerprint",approve:"Approve preparation",revoke:"Revoke identity preparation",refresh:"Refresh operations",
+  expires:"Enrollment expires (UTC)",credentialExpires:"Prepared identity expires (UTC)",none:"None",
+  confirmTitle:"Confirm sensor identity action",confirmNote:"This action does not enable remote ingestion. Revocation invalidates tickets and identity bindings; evidence is retained. New preparation revokes the previous pending request.",
+  confirm:"Confirm",cancel:"Cancel",saved:"Action completed. The current server state is shown below.",error:"Operations could not be loaded. Missing values are never treated as zero or online.",actionError:"The action was refused or could not complete. Refresh the state and check authorization and expiry.",
+  loading:"Loading operations…",audit:"Recent sensor management actions",auditEmpty:"No management records to display.",
+  health:"Ingestion pipeline and storage",queueLag:"Persister queue lag",pending:"Pending records",dlq:"Dead-letter records",queueNote:"These values are not sensor heartbeats. They describe the current Redis consumer group.",
+  dbUsage:"Database size",budget:"Configured DB budget",storageNote:"PostgreSQL file size; excludes PCAP/log size and does not measure free disk space. The budget is a capacity planning threshold.",
+  storageStates:{within_budget:"Within budget",near_budget:"Near budget",over_budget:"Over budget",unknown:"Not measured"},
+  retention:"Retention policy preview",retentionNote:"Dry-run only: examines at most 50 aged observations. Evidence dependencies are retained; no automatic deletion is implemented.",
+  preview:"Run dry-run",candidates:"Candidates examined",truncated:"First 50 candidates shown; more candidates exist.",noDeletion:"Deletion is not authorized. All candidates remain for review.",
+};

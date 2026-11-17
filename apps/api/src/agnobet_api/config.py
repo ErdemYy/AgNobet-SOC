@@ -69,6 +69,21 @@ class Settings(BaseSettings):
     sensor_active_window_minutes: int = Field(default=15, ge=1, le=1440)
     """A sensor is ``active`` if it produced persisted data within this window."""
 
+    remote_ingestion_enabled: Literal[False] = False
+    """Phase 5A cannot enable a remote listener, even by configuration."""
+    destructive_cleanup_enabled: Literal[False] = False
+    retention_observation_days: int = Field(default=90, ge=1, le=3650)
+    storage_database_budget_bytes: int = Field(default=10 * 1024**3, ge=16 * 1024**2, le=1024**4)
+    storage_warning_ratio: float = Field(default=0.8, ge=0.5, le=0.99)
+
+    @field_validator("remote_ingestion_enabled", "destructive_cleanup_enabled", mode="before")
+    @classmethod
+    def _disabled_mode(cls, value: object) -> object:
+        # Environment values are strings; an explicit false must remain usable.
+        if isinstance(value, str) and value.lower() == "false":
+            return False
+        return value
+
     ml_models_dir: Path = REPO_ROOT / "data" / "ml" / "models"
     """Local model registry directory (artifacts written only by ``agnobet-ml train``;
     the API never accepts uploads). Used to verify checksums before activation."""

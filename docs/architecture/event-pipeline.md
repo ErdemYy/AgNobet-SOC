@@ -1,5 +1,17 @@
 # Event pipeline and data model
 
+## Phase 5A köken sınırı
+
+[Sensör sözleşmesi](sensor-trust.md) mevcut NetworkEvent1.1 PCAP kimliklerini
+değiştirmeden `sensor-batch/1` zarfını tanımlar. Yeni doğrulayıcı yalnız iç
+offline fonksiyondur; Redis yayını, durable kabul veya uzak authentication
+uygulamaz. Origin sunucu/yerel operatör bağlamından gelir; laboratuvar verisi
+real'e yükseltilmez. `observed_at / ingested_at / persisted_at` ayrı kalır.
+Sensor trust metadata'sından detector/correlator/Orbital'a yeni remote data
+yolu yoktur. Mevcut observation→signal→incident kanıt zinciri korunur.
+Detectors/correlation artık uygulanmıştır; aşağıdaki eski faz başlıkları
+tarihsel tasarım kayıtlarıdır. Live capture hâlâ uygulanmamıştır.
+
 > **Implemented in Phase 0:** typed contracts (`packages/schema`) and
 > `AuditEvent` persistence. **Implemented in Phase 1:** schema `1.1`, offline
 > PCAP analysis with real Suricata and Zeek, normalisation, Redis Streams

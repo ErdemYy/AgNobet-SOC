@@ -3,6 +3,16 @@
 Each phase ends with a written report in `docs/reports/` and explicit
 acceptance. A phase does not start until the previous one is accepted.
 
+17 Kasım 2026 güncel öncelik: kullanıcı Phase 4C `7dd9585` kabulünden sonra
+Phase 5A güvenli sensör/operasyon temelini istedi. Önceki ML/response Phase 5
+satırı aşağıda tarihsel hedef olarak korunur; yeni 5A bu işleri açmaz.
+
+| Güncel faz | Kapsam | Kabul / sonraki sınır |
+|---|---|---|
+| **4C — kabul edildi** | Kanıta bağlı Orbital, son görsel polish | Kullanıcının Phase 5A talebiyle `7dd9585` kabul edildi |
+| **5A — teslim / kabul bekleniyor** | Yerel enrollment hazırlığı ve iç credential çekirdeği; offline batch sözleşmesi; operasyon/provenance; retention dry-run; isolated tests | [Rapor](../reports/phase-5a-operational-foundation.md); kullanıcı kabulü gerekir |
+| **5B — plan** | CA/mTLS ve güvenli teslim; runtime least privilege; durable admission/kota; gerçek heartbeat; storage/backup/hold | Ayrı onay olmadan başlanmaz; uzak deployment ve silme bu fazda yok |
+
 | Phase | Scope | Exit criteria (summary) |
 |---|---|---|
 | **0 — Foundation** *(accepted)* | Monorepo, API health/info, contracts v1, audit persistence, web shell with TR/EN and live health indicator, Docker Compose (PostgreSQL, Redis), docs, CI definition. | All quality gates executed and green; report accepted. |

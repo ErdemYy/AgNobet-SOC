@@ -1,5 +1,17 @@
 # Threat model (Phase 0, updated for Phase 1 and Phase 2A)
 
+## Phase 5A güncel güven sınırı
+
+[Güvenlik incelemesi](../reports/phase-5a-security-review.md) HIGH/MEDIUM/LOW
+bulguları, uygulanmış korumaları ve kalan deployment engellerini kaydeder.
+Yeni [ADR-012](../adr/ADR-012-secure-sensor-foundation.md): remote ingestion
+ve destructive cleanup kapalı; yalnız yerel ADMIN hazırlama/onay/iptal ve
+test edilen iç tek-kullanımlık enrollment çekirdeği. Kayıt veya onay bağlantı
+kanıtı değildir; heartbeat ölçülmez. Runtime superuser, TLS/CA eksikliği,
+Docker daemon ayrıcalığı ve durable remote admission hâlâ açık konulardır.
+R-07'nin tarihsel CSP eksikliği Phase 2A'da çözülmüştür; nonce CSP korunur.
+R-12 için yalnız politika/dry-run eklendi; silme/mahremiyet uyumu iddia edilmez.
+
 Scope: the Phase 0 foundation — web shell, control-plane API, PostgreSQL,
 Redis, local developer environment. Method: STRIDE over the components in
 `docs/architecture/system-overview.md`. This document records what **is**

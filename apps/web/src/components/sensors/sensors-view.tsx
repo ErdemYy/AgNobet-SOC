@@ -13,6 +13,8 @@ import { DataTable, type Column } from "../ui/data-table";
 import { Button, Dialog, Notice } from "../ui/primitives";
 import { Skeleton } from "../telemetry/shared";
 import { SensorForm } from "./sensor-form";
+import { OperationsHealthPanel } from "./sensor-operations";
+import {MetricCard} from "../ui/soc";
 import { reasonText, SensorStatusChip, type SensorLabels } from "./sensor-status";
 
 type State =
@@ -152,6 +154,7 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
   return (
     <div className="space-y-6" data-testid="sensors-state" data-state={state.status}>
       <p className="max-w-3xl border-l border-line-strong pl-4 font-mono text-xs leading-relaxed text-muted">{t.evidenceNote}</p>
+      {state.status==="ready"&&<div className="grid min-w-0 gap-3 sm:grid-cols-3"><MetricCard label={t.operations.inventory} value={state.list.items.length} note={t.operations.lead}/><MetricCard label={t.operations.offline} value={state.list.items.filter(s=>s.mode==="offline_pcap").length} note={t.operations.heartbeatNote}/><MetricCard label={t.operations.remote} value={state.list.items.filter(s=>s.mode==="remote").length} note={t.operations.disabled}/></div>}
 
       {state.status === "loading" && (
         <div role="status" data-testid="sensors-loading" className="space-y-2">
@@ -216,6 +219,7 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
       )}
 
       {/* Admin-only controls: not rendered at all for analysts (the API enforces it as well). */}
+      {isAdmin&&<OperationsHealthPanel labels={t.operations}/>}
       {isAdmin && (
         <section aria-labelledby="register-sensor" className="card-surface p-5 sm:p-7" data-testid="sensor-register">
           <h2 id="register-sensor" className="font-display text-2xl font-semibold tracking-tight text-fg">
