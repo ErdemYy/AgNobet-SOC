@@ -1,18 +1,34 @@
 # AğNöbet
 
-> **Güncel: Phase 5A — güvenli sensör ve operasyon temeli; kabul bekleniyor.**
-> Phase 4C `7dd9585` kullanıcı tarafından kabul edilmiştir. Mevcut SOC/Orbital
-> korunur. Yerel enrollment hazırlığı/onayı/iptali, iç tek-kullanımlık kimlik
-> çekirdeği, versioned offline batch validator ve sıfır silmeli retention
-> önizlemesi eklenmiştir. **Uzak veri alımı, live capture ve gerçek heartbeat
-> yoktur; üretime hazır değildir.**
-> [Operasyon raporu](docs/reports/phase-5a-operational-foundation.md) ·
-> [Güvenlik incelemesi](docs/reports/phase-5a-security-review.md) ·
-> [Sensör/API sözleşmesi](docs/architecture/sensor-trust.md) ·
-> [Saklama ve deployment](docs/architecture/retention-and-deployment.md).
+> **Güncel: Phase 5B — kontrollü mTLS sensör bağlantısı; kullanıcı incelemesi.**
+> Başlangıç `47cc540`: Phase 5A kullanıcı tarafından ACCEPTED/CLOSED.
+> SOC/Orbital ve offline PCAP korunur. Opt-in, loopback, izole laboratuvar
+> bağlantısı; sertifika bağlı enrollment/rotation; PostgreSQL kalıcı inbox,
+> bounded Redis relay ve gerçek authenticated heartbeat temeli eklenmiştir.
+> **Genel uzak alım, gerçek trafik yakalama ve üretim ML kapalıdır. Üretim
+> deployment onayı verilmez; fazı kabul edecek kişi kullanıcıdır.**
+> [Teknik rapor](docs/reports/phase-5b-technical-report.md) ·
+> [Güvenlik](docs/reports/phase-5b-security-review.md) ·
+> [ADR-013](docs/adr/ADR-013-controlled-mtls-sensor-ingestion.md) ·
+> [Enrollment](docs/architecture/sensor-connectivity-and-enrollment.md) ·
+> [Kabul/heartbeat](docs/architecture/sensor-ingestion-and-heartbeat.md) ·
+> [Backup/retention](docs/architecture/backup-restore-and-retention.md).
 > Aşağıdaki eski faz başlıkları tarihsel kayıtları korur.
 
 **Ağını izle. Tehditleri keşfet. Güvende kal.**
+
+Phase 5B işletimi: `uv run agnobet-sensor-lab --help` dinleyici açmaz.
+`serve` ayrıca özel config, ayrıcalıksız DB rolü, `*_test` DB ve
+`--acknowledge-isolated-lab` gerektirir; yalnız `127.0.0.1` bağlar.
+Runtime superuser/owner bağlantısı reddedilir. Migration ayrı control plane'dir.
+Gerçek sır/anahtar/yedekler `data/phase5b` ve `.env.local` içindedir; commit edilmez.
+6380 geliştirme Redis'i ile 16380 izole fault-test Redis'i ayrıdır; 6379'a dokunulmaz.
+
+Bu fazın testlerini `uv run python -m scripts.phase5b_validate pytest ...`
+ve `... e2e ...` ile çalıştırın. Doğrudan eski pytest komutlarında explicit
+izole URL verilmemesi developer verisine yazma riski taşır; wrapper zorunludur.
+SOC E2E için önce yalnız bir kez `... e2e-seed` yeni sentetik snapshot oluşturur;
+mevcut Phase 5A lab salt okunur kaynaktır. Var olan manifest/DB üzerine yazılmaz.
 
 AğNöbet is a Network Detection & Response (NDR) platform under construction.
 It is planned to ingest Suricata and Zeek telemetry, run signature,

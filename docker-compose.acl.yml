@@ -1,0 +1,12 @@
+# Explicit Phase 5B opt-in AFTER scripts/phase5b_redis_acl.py saves the ACL file.
+# Never use for a fresh Redis volume before provisioning. Base fresh install is unchanged.
+services:
+  redis:
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+      - --appendonly
+      - "yes"
+      - --aclfile
+      - /data/agnobet-users.acl

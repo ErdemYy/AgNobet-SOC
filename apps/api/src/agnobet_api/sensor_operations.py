@@ -16,6 +16,9 @@ from agnobet_api.audit import audit_request
 from agnobet_api.auth import CurrentAdmin, CurrentUser, require_user
 from agnobet_api.auth_models import SensorRecord
 from agnobet_api.db import AuditEventRecord
+from agnobet_api.sensor_connection import connection_state
+from agnobet_api.sensor_connection_models import SensorHeartbeat
+from agnobet_api.sensor_ingestion_models import SensorBatchReceipt, SensorIngestionCounter
 from agnobet_api.sensor_trust import TrustError, TrustStore, trust_state
 from agnobet_api.sensor_trust_models import SensorCredential, SensorEnrollment
 from agnobet_api.sensors import visible_to
@@ -53,6 +56,8 @@ class CredentialInfo(BaseModel):
     id: UUID
     expires_at: datetime
     revoked_at: datetime | None
+    authenticated_at: datetime | None = None
+    certificate_expires_at: datetime | None = None
 
 
 class SensorAuditInfo(BaseModel):
@@ -70,11 +75,21 @@ class SensorOperations(BaseModel):
         "pending",
         "approved",
         "credential_prepared",
+        "enrolled",
         "expired",
         "revoked",
     ]
-    connection_state: Literal["not_measured"] = "not_measured"
-    last_authenticated_heartbeat_at: None = None
+    connection_state: Literal[
+        "not_measured", "verified_recent", "stale", "credential_unavailable"
+    ] = "not_measured"
+    last_authenticated_heartbeat_at: datetime | None = None
+    last_batch_accepted_at: datetime | None = None
+    last_batch_rejected_at: datetime | None = None
+    accepted_batches: int = 0
+    rejected_batches: int = 0
+    pending_batches: int = 0
+    dead_letter_batches: int = 0
+    oldest_pending_at: datetime | None = None
     remote_ingestion_enabled: Literal[False] = False
     synthetic_observations: int
     offline_pcap_observations: int
@@ -120,6 +135,24 @@ async def sensor_operations(
                 )
             }
             audit = []
+            heartbeat = await session.get(SensorHeartbeat, sensor_id)
+            counters = await session.get(SensorIngestionCounter, sensor_id)
+            queue: dict[str, int] = {
+                status: count
+                for status, count in (
+                    await session.execute(
+                        select(SensorBatchReceipt.status, func.count())
+                        .where(SensorBatchReceipt.sensor_id == sensor_id)
+                        .group_by(SensorBatchReceipt.status)
+                    )
+                ).all()
+            }
+            oldest_pending = await session.scalar(
+                select(func.min(SensorBatchReceipt.received_at)).where(
+                    SensorBatchReceipt.sensor_id == sensor_id,
+                    SensorBatchReceipt.status == "pending",
+                )
+            )
             if principal.is_admin:
                 audit = [
                     SensorAuditInfo(occurred_at=r.occurred_at, action=r.action, outcome=r.outcome)
@@ -140,6 +173,17 @@ async def sensor_operations(
             return SensorOperations(
                 sensor_id=sensor_id,
                 trust_state=trust_state(sensor, enrollment, credential, datetime.now(UTC)),
+                connection_state=connection_state(
+                    heartbeat, credential if sensor.enabled else None, datetime.now(UTC)
+                ),
+                last_authenticated_heartbeat_at=heartbeat.received_at if heartbeat else None,
+                last_batch_accepted_at=counters.last_accepted_at if counters else None,
+                last_batch_rejected_at=counters.last_rejected_at if counters else None,
+                accepted_batches=counters.accepted_batches if counters else 0,
+                rejected_batches=counters.rejected_batches if counters else 0,
+                pending_batches=queue.get("pending", 0),
+                dead_letter_batches=queue.get("dead_letter", 0),
+                oldest_pending_at=oldest_pending,
                 synthetic_observations=origins.get("lab_simulation", 0),
                 offline_pcap_observations=origins.get("pcap_replay", 0),
                 unverified_observations=sum(
@@ -163,6 +207,8 @@ async def sensor_operations(
                     id=credential.id,
                     expires_at=credential.expires_at,
                     revoked_at=credential.revoked_at,
+                    authenticated_at=credential.authenticated_at,
+                    certificate_expires_at=credential.certificate_expires_at,
                 )
                 if credential
                 else None,

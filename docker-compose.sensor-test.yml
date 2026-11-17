@@ -1,0 +1,24 @@
+# Isolated fault-test Redis. Provision private config files before opting in.
+# No shared development container or port 6379 is stopped by outage tests.
+name: agnobet-phase5b-tests
+services:
+  redis:
+    profiles: [sensor-lab]
+    image: redis:8.2-alpine
+    pull_policy: never
+    container_name: agnobet-phase5b-redis-test
+    user: redis
+    command: [redis-server, /etc/redis/lab.conf]
+    ports:
+      - "127.0.0.1:16380:6379"
+    volumes:
+      - ./data/phase5b/test-redis.conf:/etc/redis/lab.conf:ro
+      - ./data/phase5b/test-redis.acl:/etc/redis/lab.acl:ro
+      - redis-test-data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    cpus: 1
+volumes:
+  redis-test-data:

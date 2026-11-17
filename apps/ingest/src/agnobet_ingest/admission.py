@@ -72,7 +72,8 @@ def _depth(raw: bytes) -> None:
             depth -= 1
 
 
-def validate_offline_batch(raw: bytes, context: OfflineContext) -> SensorBatch:
+def decode_batch(raw: bytes, *, strict: bool = False) -> SensorBatch:
+    """Bounded decoder shared by offline and authenticated laboratory adapters."""
     if len(raw) > MAX_BATCH_BYTES:
         raise AdmissionError("payload_too_large")
     _depth(raw)
@@ -89,9 +90,18 @@ def validate_offline_batch(raw: bytes, context: OfflineContext) -> SensorBatch:
     if document.get("schema_version") != "sensor-batch/1":
         raise AdmissionError("unsupported_schema_version")
     try:
-        batch = SensorBatch.model_validate(document)
+        batch = (
+            SensorBatch.model_validate_json(raw, strict=True, context={"sensor_strict_json": True})
+            if strict
+            else SensorBatch.model_validate(document)
+        )
     except ValidationError as exc:
         raise AdmissionError("contract_violation") from exc
+    return batch
+
+
+def validate_offline_batch(raw: bytes, context: OfflineContext) -> SensorBatch:
+    batch = decode_batch(raw)
     if (
         context.origin not in (Origin.LAB_SIMULATION, Origin.PCAP_REPLAY)
         or context.received_at.tzinfo is None

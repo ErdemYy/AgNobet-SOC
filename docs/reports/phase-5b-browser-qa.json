@@ -1,0 +1,101 @@
+{
+  "measured_at": "2026-11-17T16:03:07.939Z",
+  "browser": "157.0.8103.79",
+  "os": "Windows_NT 10.0.26300",
+  "cpu": "AMD Ryzen 7 7735HS with Radeon Graphics        ",
+  "fixture": "actual laboratory mTLS enrollment + durable synthetic receipts; error/empty responses explicitly intercepted UI fixtures",
+  "checks": [
+    {
+      "locale": "tr",
+      "width": 375,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "tr",
+      "width": 768,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "tr",
+      "width": 1024,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "tr",
+      "width": 1440,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "tr",
+      "width": 1600,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "tr",
+      "width": 1920,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "en",
+      "width": 375,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "en",
+      "width": 1024,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "en",
+      "width": 1600,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "locale": "en",
+      "width": 1920,
+      "horizontal_overflow_px": 0
+    }
+  ],
+  "keyboard_focus": true,
+  "reduced_motion": true,
+  "screenshots": [
+    "tr-375-authenticated-synthetic.png",
+    "tr-768-authenticated-synthetic.png",
+    "tr-1024-authenticated-synthetic.png",
+    "tr-1440-authenticated-synthetic.png",
+    "tr-1600-authenticated-synthetic.png",
+    "tr-1920-authenticated-synthetic.png",
+    "tr-375-inventory.png",
+    "tr-1600-inventory.png",
+    "en-375-authenticated-synthetic.png",
+    "en-768-authenticated-synthetic.png",
+    "en-1024-authenticated-synthetic.png",
+    "en-1440-authenticated-synthetic.png",
+    "en-1600-authenticated-synthetic.png",
+    "en-1920-authenticated-synthetic.png",
+    "en-375-inventory.png",
+    "en-1600-inventory.png",
+    "en-375-reduced-motion-keyboard.png",
+    "en-375-real-stale-heartbeat.png",
+    "tr-375-real-rotation-pending.png",
+    "tr-375-real-rotation-approved.png",
+    "tr-375-real-revoked-credential.png",
+    "en-375-operations-error-ui-fixture.png",
+    "en-375-empty-inventory-ui-fixture.png"
+  ],
+  "page_errors": [],
+  "csp_violations": [],
+  "sensor_detail_ready_ms": 493,
+  "browser_heap_mib": 35.92,
+  "audit_duration_ms": 8791
+}

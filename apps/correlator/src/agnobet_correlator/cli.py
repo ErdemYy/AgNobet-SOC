@@ -26,7 +26,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 
-from agnobet_api.config import get_settings as get_api_settings
+from agnobet_api.config import get_worker_settings as get_api_settings
 from agnobet_api.db import create_engine
 from agnobet_api.detection_models import DetectionSignalRecord
 from agnobet_api.incident_models import CorrelationProcessed, CorrelationState, IncidentRecord

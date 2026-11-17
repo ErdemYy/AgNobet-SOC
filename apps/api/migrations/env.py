@@ -6,6 +6,7 @@ import asyncio
 from logging.config import fileConfig
 
 from alembic import context
+from sqlalchemy import text
 from sqlalchemy.engine import Connection
 
 from agnobet_api import (  # noqa: F401 - registers tables
@@ -14,6 +15,8 @@ from agnobet_api import (  # noqa: F401 - registers tables
     incident_models,
     intel_models,
     ml_models,
+    sensor_connection_models,
+    sensor_ingestion_models,
     sensor_trust_models,
     telemetry_models,
 )
@@ -34,8 +37,15 @@ def _run(connection: Connection) -> None:
 
 
 async def run_migrations_online() -> None:
-    engine = create_engine(get_settings())
+    # Explicit migration control plane, never an API/worker runtime engine.
+    engine = create_engine(get_settings(), enforce_runtime_identity=False)
     async with engine.connect() as connection:
+        role = context.get_x_argument(as_dictionary=True).get("role")
+        if role is not None:
+            if role != "agnobet_owner_v1":
+                raise ValueError("unsupported_migration_owner")
+            await connection.execute(text("SET ROLE agnobet_owner_v1"))
+            await connection.commit()
         await connection.run_sync(_run)
     await engine.dispose()
 

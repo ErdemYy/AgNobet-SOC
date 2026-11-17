@@ -14,6 +14,7 @@ Rules enforced here (see docs/architecture/event-pipeline.md):
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -25,6 +26,8 @@ from pydantic import (
     ConfigDict,
     Field,
     StringConstraints,
+    TypeAdapter,
+    ValidationInfo,
     computed_field,
     model_validator,
 )
@@ -48,6 +51,8 @@ def _require_utc(value: datetime) -> datetime:
 
 UtcDatetime = Annotated[datetime, AfterValidator(_require_utc)]
 """A datetime that must be timezone-aware; stored and emitted in UTC."""
+
+_UTC_JSON_DATETIME = TypeAdapter(UtcDatetime)
 
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 LongText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
@@ -113,7 +118,7 @@ class Provenance(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def _verify_synthetic_flag(cls, data: Any) -> Any:
+    def _verify_synthetic_flag(cls, data: Any, info: ValidationInfo) -> Any:
         """Accept a serialised ``is_synthetic`` (for JSON round-trips) only if it
         matches what ``origin`` implies; it can never override the origin."""
         if isinstance(data, dict) and "is_synthetic" in data:
@@ -122,6 +127,19 @@ class Provenance(BaseModel):
             expected = str(data.get("origin")) == Origin.LAB_SIMULATION.value
             if claimed is not expected:
                 raise ValueError("is_synthetic does not match origin")
+        if (
+            isinstance(data, dict)
+            and info.mode == "json"
+            and info.context
+            and info.context.get("sensor_strict_json") is True
+        ):
+            # A model before-validator hands this datetime to the strict Python
+            # branch. Preserve native strict JSON datetime parsing explicitly;
+            # the default/legacy contract behavior is otherwise unchanged.
+            data = dict(data)
+            data["produced_at"] = _UTC_JSON_DATETIME.validate_json(
+                json.dumps(data.get("produced_at")), strict=True
+            )
         return data
 
     @computed_field  # type: ignore[prop-decorator]

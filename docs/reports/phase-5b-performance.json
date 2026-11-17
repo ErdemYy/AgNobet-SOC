@@ -1,0 +1,48 @@
+{
+  "measured_at": "2026-11-17T16:02:15.959891+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "logical_cpus": 16,
+    "scope": "loopback, isolated *_test PG, isolated Redis AOF always; approved synthetic golden Zeek fixture"
+  },
+  "batch_validation": {
+    "samples": 200,
+    "p50_ms": 1.326,
+    "p95_ms": 1.944
+  },
+  "durable_acceptance_mtls": {
+    "samples": 20,
+    "p50_ms": 53.478,
+    "p95_ms": 66.689
+  },
+  "heartbeat_mtls": {
+    "samples": 5,
+    "p50_ms": 30.572,
+    "p95_ms": 34.361
+  },
+  "enrollment_mtls_ms": 57.808,
+  "accepted_batches": 20,
+  "events": 220,
+  "events_per_batch": 11,
+  "queue_and_pg_processing_seconds": 4.03,
+  "queue_and_pg_events_per_second": 54.59,
+  "redis_restart_recovery_ms": 979.327,
+  "bounded_run_seconds": 70.988,
+  "paced_load_seconds": 60.887,
+  "python_cpu_seconds": 1.984,
+  "python_peak_working_set_bytes": 191401984,
+  "checks": {
+    "admin_approval": true,
+    "mtls_enrollment_unprivileged_role": true,
+    "duplicate_receipt": true,
+    "redis_outage_propagated": true,
+    "first_relay_queued": true,
+    "redis_aof_queue_survived_restart": true,
+    "no_missing_or_duplicate_observations": true,
+    "all_receipts_processed": true,
+    "provenance_stays_synthetic": true
+  },
+  "production_capacity_claim": false,
+  "sustained_production_soak": "NOT TESTED"
+}

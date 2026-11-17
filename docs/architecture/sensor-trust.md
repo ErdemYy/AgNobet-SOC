@@ -1,5 +1,9 @@
 # Sensör güveni, enrollment ve ingestion sınırı — Phase 5A
 
+Bu bölüm Phase 5A kararının tarihsel kaydıdır. Kullanıcı `47cc540` ile 5A'yı
+kapatmıştır. Phase 5B'nin güncel uygulaması: [kimlik/enrollment](sensor-connectivity-and-enrollment.md),
+[kalıcı kabul/heartbeat](sensor-ingestion-and-heartbeat.md), [ADR-013](../adr/ADR-013-controlled-mtls-sensor-ingestion.md).
+
 Normatif karar: [ADR-012](../adr/ADR-012-secure-sensor-foundation.md).
 Bu belge dağıtılmış veya üretime hazır bir sensör sistemi tarif etmez.
 

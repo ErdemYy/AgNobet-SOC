@@ -1,0 +1,40 @@
+{
+  "database": "agnobet_phase5b_soc_518c829a_test",
+  "source_database": "agnobet_phase5a_lab_test",
+  "source_read_only": true,
+  "tables": {
+    "analysis_runs": 3,
+    "correlation_state": 1,
+    "detection_checkpoints": 2,
+    "detection_signals": 33,
+    "detectors": 6,
+    "intel_indicators": 17,
+    "intel_providers": 6,
+    "ml_host_anomalies": 22,
+    "ml_host_windows": 22,
+    "incidents": 4,
+    "intel_refreshes": 10,
+    "intel_vulnerabilities": 1781,
+    "ml_models": 2,
+    "network_observations": 2191,
+    "sensors": 2,
+    "incident_entities": 14,
+    "incident_history": 26,
+    "incident_signals": 14,
+    "intel_indicator_sources": 20,
+    "intel_matches": 598,
+    "ml_drift": 36,
+    "ml_evaluations": 10,
+    "ml_inferences": 628
+  },
+  "excluded": [
+    "users",
+    "user_sessions",
+    "audit_events",
+    "incident_notes",
+    "remote sensors",
+    "analyst history",
+    "ml_model_events"
+  ],
+  "account": "No source accounts copied; Playwright manages ephemeral test accounts."
+}

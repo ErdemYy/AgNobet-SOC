@@ -1,5 +1,10 @@
 # Event pipeline and data model
 
+Phase 5B ek yolu [kabul/heartbeat sözleşmesinde](sensor-ingestion-and-heartbeat.md)
+tanımlıdır: sertifika kimliği → sunucu run grant'i → atomik PG receipt/inbox →
+ayrılmış Redis → mevcut persister. Yalnız sentetik laboratuvar verisidir.
+Eski PCAP source/UUID/kökenleri değiştirilmez; client gerçek köken ilan edemez.
+
 ## Phase 5A köken sınırı
 
 [Sensör sözleşmesi](sensor-trust.md) mevcut NetworkEvent1.1 PCAP kimliklerini

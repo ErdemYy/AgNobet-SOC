@@ -1,5 +1,12 @@
 # System overview
 
+Phase 5B: [ADR-013](../adr/ADR-013-controlled-mtls-sensor-ingestion.md),
+[kontrollü bağlantı](sensor-connectivity-and-enrollment.md),
+[kalıcı kabul ve heartbeat](sensor-ingestion-and-heartbeat.md).
+Mevcut offline normalizer/Redis/persister ve SOC korunur. Yeni opt-in lab
+sınırı browser API'sinden ayrıdır; kalıcı kabul otoritesi PostgreSQL inbox'tır.
+Ana API sensör credential'ı veya heartbeat kanıtı üretemez; yalnız yönetir/okur.
+
 Phase 5A güncel sınırı: [sensör güveni](sensor-trust.md),
 [saklama/deployment](retention-and-deployment.md). Yerel ADMIN kontrol düzlemi,
 enrollment çekirdeği, versioned offline batch validator ve secretsız operasyon

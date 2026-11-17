@@ -1,6 +1,6 @@
 """Local enrollment preparation and one-time ticket core. No HTTP token delivery.
 
-Prepared certificate bindings grant NO ingestion access. A future mTLS adapter
+Prepared certificate bindings grant NO ingestion access. The mTLS adapter
 must independently validate chain, EKU, validity and private-key possession.
 """
 
@@ -19,6 +19,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from agnobet_api.auth_models import SensorRecord, User
 from agnobet_api.db import record_audit_event
+from agnobet_api.sensor_limits import laboratory_limits
+from agnobet_api.sensor_tls import VerifiedPeer
 from agnobet_api.sensor_trust_models import SensorCredential, SensorEnrollment
 from agnobet_schema import AuditEvent
 from agnobet_schema.models import ActorType, AuditOutcome
@@ -32,7 +34,14 @@ class TrustError(ValueError):
     """Fixed, non-sensitive denial; never includes a credential or submitted value."""
 
 
-async def _audit(session: AsyncSession, actor: UUID | None, action: str, sensor: UUID) -> None:
+async def _audit(
+    session: AsyncSession,
+    actor: UUID | None,
+    action: str,
+    sensor: UUID,
+    outcome: AuditOutcome = AuditOutcome.SUCCESS,
+    reason: str | None = None,
+) -> None:
     await record_audit_event(
         session,
         AuditEvent(
@@ -43,8 +52,8 @@ async def _audit(session: AsyncSession, actor: UUID | None, action: str, sensor:
             action=action,
             target_type="sensor",
             target_id=str(sensor),
-            outcome=AuditOutcome.SUCCESS,
-            details={"remote_ingestion_enabled": False},
+            outcome=outcome,
+            details={"remote_ingestion_enabled": False, **({"reason": reason} if reason else {})},
         ),
     )
 
@@ -152,6 +161,24 @@ class TrustStore:
         self, sensor_id: UUID, enrollment_id: UUID, token: SecretStr, certificate_sha256: str
     ) -> UUID:
         """Internal single-use core, NOT a TLS verifier or an ingestion capability."""
+        return await self._redeem(sensor_id, enrollment_id, token, certificate_sha256, None)
+
+    async def redeem_verified(
+        self, peer: VerifiedPeer, enrollment_id: UUID, token: SecretStr
+    ) -> UUID:
+        """Only the direct TLS adapter may supply this server-derived peer."""
+        return await self._redeem(
+            peer.sensor_id, enrollment_id, token, peer.certificate_sha256, peer.expires_at
+        )
+
+    async def _redeem(
+        self,
+        sensor_id: UUID,
+        enrollment_id: UUID,
+        token: SecretStr,
+        certificate_sha256: str,
+        peer_expiry: datetime | None,
+    ) -> UUID:
         raw = token.get_secret_value()
         if not re.fullmatch(r"[A-Za-z0-9_-]{43}", raw) or not CERTIFICATE.fullmatch(
             certificate_sha256
@@ -159,6 +186,8 @@ class TrustStore:
             raise TrustError("enrollment_refused")
         try:
             async with AsyncSession(self.engine) as session, session.begin():
+                if peer_expiry is not None:
+                    await laboratory_limits(session)
                 row = await _enrollment(session, sensor_id, enrollment_id)
                 if (
                     row.approved_at is None
@@ -170,6 +199,13 @@ class TrustStore:
                 ):
                     raise TrustError("enrollment_refused")
                 now = datetime.now(UTC)
+                expiry = (
+                    min(row.credential_expires_at, peer_expiry)
+                    if peer_expiry
+                    else row.credential_expires_at
+                )
+                if expiry <= now:
+                    raise TrustError("enrollment_refused")
                 # Rotation has one atomic effect. No overlapping unrevoked old binding.
                 await session.execute(
                     update(SensorCredential)
@@ -185,11 +221,15 @@ class TrustStore:
                     enrollment_id=row.id,
                     certificate_sha256=row.certificate_sha256,
                     prepared_at=now,
-                    expires_at=row.credential_expires_at,
+                    expires_at=expiry,
+                    authenticated_at=now if peer_expiry else None,
+                    certificate_expires_at=peer_expiry,
                 )
                 row.consumed_at = now
                 session.add(credential)
                 await _audit(session, None, "sensor.credential.prepare", sensor_id)
+                if peer_expiry:
+                    await _audit(session, None, "sensor.credential.authenticate", sensor_id)
                 return credential.id
         except IntegrityError as exc:
             raise TrustError("enrollment_refused") from exc
@@ -228,7 +268,13 @@ def trust_state(
     if credential:
         if credential.revoked_at:
             return "revoked"
-        return "expired" if credential.expires_at <= now else "credential_prepared"
+        return (
+            "expired"
+            if credential.expires_at <= now
+            else "enrolled"
+            if credential.authenticated_at
+            else "credential_prepared"
+        )
     if enrollment:
         return "revoked" if enrollment.revoked_at else "expired"
     return "unprepared"

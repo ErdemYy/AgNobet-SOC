@@ -66,7 +66,7 @@ async def test_sensor_migration_preserves_existing_audit_and_refuses_loss(
             _alembic(target, command, revision)
             assert await snapshot() == before
         async with engine.begin() as conn:
-            assert await conn.scalar(text("SELECT version_num FROM alembic_version")) == "0008"
+            assert await conn.scalar(text("SELECT version_num FROM alembic_version")) == "0011"
             for statement in [
                 "UPDATE audit_events SET outcome='denied'",
                 "DELETE FROM audit_events",

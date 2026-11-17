@@ -1,4 +1,4 @@
-"""Prepared machine identity metadata; no transport authentication is enabled."""
+"""Prepared and TLS-verified identities; unknown legacy evidence stays NULL."""
 
 from datetime import datetime
 from uuid import UUID
@@ -59,6 +59,8 @@ class SensorCredential(Base):
     prepared_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    authenticated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    certificate_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     __table_args__ = (
         CheckConstraint("certificate_sha256 ~ '^[a-f0-9]{64}$'", name="ck_sensor_credential_cert"),

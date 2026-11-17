@@ -23,7 +23,7 @@ from typing import Any
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
-from agnobet_api.config import get_settings
+from agnobet_api.config import get_worker_settings as get_settings
 from agnobet_api.db import create_engine
 from agnobet_api.log import configure_logging
 from agnobet_ingest.config import IngestSettings, get_ingest_settings

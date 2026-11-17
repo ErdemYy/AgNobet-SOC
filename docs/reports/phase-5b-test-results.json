@@ -1,0 +1,93 @@
+{
+  "baseline": "47cc540",
+  "status": "PASS",
+  "backend_final": {
+    "tests": 661,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 660,
+    "deselected": 9,
+    "seconds": 264.4
+  },
+  "local_engines": {
+    "passed": 7,
+    "seconds": 57.96
+  },
+  "external_live_provider_tests": {
+    "status": "NOT TESTED",
+    "count": 2
+  },
+  "vitest": {
+    "numTotalTests": 553,
+    "numPassedTests": 553,
+    "numFailedTests": 0,
+    "numTotalTestSuites": 132,
+    "test_file_count": 33
+  },
+  "playwright_final": {
+    "startTime": "2026-11-17T16:23:47.546Z",
+    "duration": 214307.888,
+    "expected": 171,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "migration_tls_final": {
+    "passed": 22,
+    "seconds": 25.29
+  },
+  "runtime_role_checks": {
+    "passed": 13,
+    "total": 13
+  },
+  "redis_acl_checks": {
+    "passed": 10,
+    "total": 10
+  },
+  "data_integrity_checks": {
+    "passed": 6,
+    "total": 6
+  },
+  "bounded_mtls_checks": {
+    "passed": 9,
+    "total": 9
+  },
+  "browser_qa": {
+    "viewports": 12,
+    "screenshots": 23,
+    "horizontal_overflow_px": 0,
+    "page_errors": 0,
+    "csp_violations": 0
+  },
+  "unique_domain_tests_passed": 1391,
+  "earlier_e2e_runs": [
+    {
+      "passed": 155,
+      "failed": 11,
+      "skipped": 5,
+      "cause": "incomplete SOC fixture in selected restore DB"
+    },
+    {
+      "passed": 169,
+      "failed": 1,
+      "skipped": 1,
+      "cause": "copied history sequence not advanced"
+    },
+    {
+      "passed": 0,
+      "failed": 1,
+      "skipped": 1,
+      "cause": "targeted confirmation of sequence defect"
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cause": "targeted recovery after sequence synchronization"
+    }
+  ],
+  "e2e_artifact_isolation_discovery": "PASS",
+  "production_readiness": "BLOCKED",
+  "acceptance": "USER REVIEW REQUIRED"
+}

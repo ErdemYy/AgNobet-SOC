@@ -46,6 +46,7 @@ class Settings(BaseSettings):
     log_level: LogLevel = "INFO"
     database_url: SecretStr
     redis_url: SecretStr
+    worker_redis_url: SecretStr | None = None
     cors_origins: Annotated[tuple[str, ...], NoDecode] = ()
     dependency_timeout_seconds: float = Field(default=2.0, gt=0, le=10)
     allowed_hosts: Annotated[tuple[str, ...], NoDecode] = ("127.0.0.1", "localhost")
@@ -70,7 +71,8 @@ class Settings(BaseSettings):
     """A sensor is ``active`` if it produced persisted data within this window."""
 
     remote_ingestion_enabled: Literal[False] = False
-    """Phase 5A cannot enable a remote listener, even by configuration."""
+    """General remote ingestion cannot be enabled. The separate isolated lab CLI
+    needs an explicit acknowledgement and cannot serve the development DB."""
     destructive_cleanup_enabled: Literal[False] = False
     retention_observation_days: int = Field(default=90, ge=1, le=3650)
     storage_database_budget_bytes: int = Field(default=10 * 1024**3, ge=16 * 1024**2, le=1024**4)
@@ -145,6 +147,11 @@ class Settings(BaseSettings):
             raise ValueError("redis_url still contains a CHANGE_ME placeholder")
         return value
 
+    @field_validator("worker_redis_url")
+    @classmethod
+    def _validate_worker_redis(cls, value: SecretStr | None) -> SecretStr | None:
+        return cls._validate_redis(value) if value is not None else None
+
     @model_validator(mode="after")
     def _production_rules(self) -> Settings:
         if self.env != "production":
@@ -181,6 +188,14 @@ class Settings(BaseSettings):
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings()
+
+
+def get_worker_settings() -> Settings:
+    """CLI workers use a separate ACL identity; the browser API cannot XADD."""
+    settings = get_settings()
+    if settings.worker_redis_url is not None:
+        return settings.model_copy(update={"redis_url": settings.worker_redis_url})
+    return settings
 
 
 def redact_url(url: str) -> str:

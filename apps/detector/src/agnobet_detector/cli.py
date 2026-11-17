@@ -27,7 +27,7 @@ from redis.asyncio import Redis
 from redis.exceptions import RedisError, ResponseError
 from sqlalchemy.exc import SQLAlchemyError
 
-from agnobet_api.config import get_settings as get_api_settings
+from agnobet_api.config import get_worker_settings as get_api_settings
 from agnobet_api.db import create_engine
 from agnobet_api.log import configure_logging
 from agnobet_detector.config import DetectorSettings, get_settings, load_config

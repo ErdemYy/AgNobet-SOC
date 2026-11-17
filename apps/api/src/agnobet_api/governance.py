@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from agnobet_api.audit import audit_request
 from agnobet_api.auth import CurrentAdmin, require_admin
+from agnobet_api.sensor_limits import LAB_STORAGE_LIMIT_BYTES
 from agnobet_api.telemetry import TelemetryHealth, require_local_access, telemetry_health
 from agnobet_schema.models import AuditOutcome
 
@@ -36,6 +37,10 @@ class OperationsHealth(BaseModel):
     database_budget_bytes: int
     storage_state: Literal["within_budget", "near_budget", "over_budget", "unknown"]
     observation_retention_days: int
+    laboratory_database_budget_bytes: int | None = None
+    laboratory_storage_state: (
+        Literal["within_budget", "near_budget", "over_budget", "unknown"] | None
+    ) = None
 
 
 @router.get("", response_model=OperationsHealth)
@@ -58,6 +63,18 @@ async def operations_health(request: Request, admin: CurrentAdmin) -> Operations
             if size >= settings.storage_database_budget_bytes * settings.storage_warning_ratio
             else "within_budget"
         )
+    lab_state: Literal["within_budget", "near_budget", "over_budget", "unknown"] | None = None
+    is_lab = str(request.app.state.engine.url.database).endswith("_test")
+    if is_lab:
+        lab_state = (
+            "unknown"
+            if size is None
+            else "over_budget"
+            if size >= LAB_STORAGE_LIMIT_BYTES
+            else "near_budget"
+            if size >= LAB_STORAGE_LIMIT_BYTES * settings.storage_warning_ratio
+            else "within_budget"
+        )
     return OperationsHealth(
         checked_at=datetime.now(UTC),
         pipeline=pipeline,
@@ -65,6 +82,8 @@ async def operations_health(request: Request, admin: CurrentAdmin) -> Operations
         database_budget_bytes=settings.storage_database_budget_bytes,
         storage_state=state,
         observation_retention_days=settings.retention_observation_days,
+        laboratory_database_budget_bytes=LAB_STORAGE_LIMIT_BYTES if is_lab else None,
+        laboratory_storage_state=lab_state,
     )
 
 
@@ -106,7 +125,9 @@ async def retention_preview(request: Request, admin: CurrentAdmin) -> RetentionP
                   EXISTS(SELECT 1 FROM intel_matches i
                     WHERE i.observation_id = o.id) AS has_intelligence_reference,
                   EXISTS(SELECT 1 FROM ml_inferences m
-                    WHERE m.observation_id = o.id) AS has_ml_reference
+                    WHERE m.observation_id = o.id) AS has_ml_reference,
+                  EXISTS(SELECT 1 FROM sensor_event_keys k
+                    WHERE k.id = o.id) AS has_sensor_receipt_reference
                 FROM network_observations o WHERE o.persisted_at < :cutoff
                 ORDER BY o.persisted_at, o.id LIMIT 51
             """),
@@ -126,6 +147,7 @@ async def retention_preview(request: Request, admin: CurrentAdmin) -> RetentionP
                             "has_signal_reference",
                             "has_intelligence_reference",
                             "has_ml_reference",
+                            "has_sensor_receipt_reference",
                         )
                     )
                     else "manual_review_required",

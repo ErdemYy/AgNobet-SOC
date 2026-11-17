@@ -1,5 +1,16 @@
 # API security
 
+## Phase 5B — ayrı makine sınırı
+
+Browser/session API'sine sensor secret teslimi veya public ingestion route'u
+eklenmez. ADMIN hazırlık/onay/iptal ve ANALYST scope/404, CSRF ve CSP korunur.
+Makine yolu ayrı, doğrudan mTLS ve izole loopback laboratuvardır:
+[bağlantı/enrollment](../architecture/sensor-connectivity-and-enrollment.md),
+[kalıcı kabul/heartbeat](../architecture/sensor-ingestion-and-heartbeat.md).
+Sertifika kimliği HTTP header'dan alınmaz; server scope'u client JSON'u belirlemez.
+Normal runtime superuser/owner hesabıyla DB bağlantısını reddeder; migration
+ayrı açık control-plane yoludur. API Redis kimliği stream yazamaz.
+
 ## Phase 5A — sensör operasyonları
 
 [Sensör güven sözleşmesi](../architecture/sensor-trust.md#yeni-yerel-api-sözleşmesi)

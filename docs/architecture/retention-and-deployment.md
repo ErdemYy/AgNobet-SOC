@@ -1,5 +1,10 @@
 # Saklama, depolama ve dağıtım sınırları — Phase 5A
 
+Phase 5B güncellemesi: [backup/restore ve retention](backup-restore-and-retention.md).
+0007→0011 additive migration, ayrı runtime/migration rolleri, gerçek restore
+ve PCAP/log arşiv hash doğrulaması eklendi. Aşağıdaki 5A politikası korunur;
+destructive cleanup veya public deployment açılmadı.
+
 Politika araştırma/geliştirme içindir; hukuki uyum garantisi vermez. Mevcut
 veri silinmez. Bu faz yeni cleanup worker veya DELETE yolu eklemez.
 

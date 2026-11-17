@@ -14,9 +14,10 @@ import re
 import shutil
 from pathlib import Path
 
-import asyncpg
+# asyncpg does not ship typing metadata.
+import asyncpg  # type: ignore[import-untyped]
 from e2e_resources import ROOT, environment
-from sqlalchemy import MetaData, select, text
+from sqlalchemy import Integer, MetaData, func, select, text
 from sqlalchemy.ext.asyncio import create_async_engine
 
 TABLES = (
@@ -65,7 +66,7 @@ async def main(
         await conn.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"))
         await conn.run_sync(metadata.reflect)
         # Fail closed instead of accidentally publishing real capture data.
-        for table in (
+        for table_name in (
             "analysis_runs",
             "network_observations",
             "detection_signals",
@@ -76,8 +77,8 @@ async def main(
             "ml_drift",
         ):
             if await conn.scalar(
-                select(metadata.tables[table])
-                .where(metadata.tables[table].c.origin != "lab_simulation")
+                select(metadata.tables[table_name])
+                .where(metadata.tables[table_name].c.origin != "lab_simulation")
                 .limit(1)
             ):
                 raise ValueError("Source contains non-laboratory evidence; refusing snapshot.")
@@ -133,6 +134,24 @@ async def main(
             rows = records.get(table.name, [])
             if rows:
                 await conn.execute(table.insert(), rows)
+                # Explicit copied IDs do not advance PostgreSQL serial sequences.
+                # Synchronize only copied integer primary keys in the NEW DB.
+                for primary_column in table.primary_key.columns:
+                    if not isinstance(primary_column.type, Integer):
+                        continue
+                    sequence = await conn.scalar(
+                        text("SELECT pg_get_serial_sequence(:table_name, :column_name)"),
+                        {"table_name": table.name, "column_name": primary_column.name},
+                    )
+                    if sequence:
+                        maximum = await conn.scalar(select(func.max(primary_column)))
+                        await conn.execute(
+                            text(
+                                "SELECT setval(CAST(:sequence AS regclass), "
+                                "CAST(:value AS bigint), true)"
+                            ),
+                            {"sequence": sequence, "value": maximum},
+                        )
     await destination.dispose()
     manifest = {
         "database": name,

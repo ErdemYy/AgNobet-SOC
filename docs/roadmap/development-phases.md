@@ -3,15 +3,16 @@
 Each phase ends with a written report in `docs/reports/` and explicit
 acceptance. A phase does not start until the previous one is accepted.
 
-17 Kasım 2026 güncel öncelik: kullanıcı Phase 4C `7dd9585` kabulünden sonra
-Phase 5A güvenli sensör/operasyon temelini istedi. Önceki ML/response Phase 5
-satırı aşağıda tarihsel hedef olarak korunur; yeni 5A bu işleri açmaz.
+17 Kasım 2026 güncel öncelik: kullanıcı Phase 5A'yı `47cc540` ile kapattı ve
+Phase 5B güvenli sensör bağlantısı/kontrollü kabul fazını istedi. Önceki
+ML/response Phase 5 satırı tarihsel hedeftir; bu faz onu etkinleştirmez.
 
 | Güncel faz | Kapsam | Kabul / sonraki sınır |
 |---|---|---|
 | **4C — kabul edildi** | Kanıta bağlı Orbital, son görsel polish | Kullanıcının Phase 5A talebiyle `7dd9585` kabul edildi |
-| **5A — teslim / kabul bekleniyor** | Yerel enrollment hazırlığı ve iç credential çekirdeği; offline batch sözleşmesi; operasyon/provenance; retention dry-run; isolated tests | [Rapor](../reports/phase-5a-operational-foundation.md); kullanıcı kabulü gerekir |
-| **5B — plan** | CA/mTLS ve güvenli teslim; runtime least privilege; durable admission/kota; gerçek heartbeat; storage/backup/hold | Ayrı onay olmadan başlanmaz; uzak deployment ve silme bu fazda yok |
+| **5A — kabul edildi / kapalı** | Yerel enrollment çekirdeği ve operasyon temeli | Kullanıcı `47cc540` ile ACCEPTED/CLOSED bildirdi |
+| **5B — kullanıcı incelemesi** | İzole mTLS, credential lifecycle, kalıcı PG inbox/kota, gerçek heartbeat, least privilege, backup/restore ve SOC operasyonları | [Teknik rapor](../reports/phase-5b-technical-report.md); otomatik kabul yok; public alım ve silme kapalı |
+| **5C — başlanmadı** | Yalnız yeni kullanıcı talebiyle belirlenecek | Dış PKI/OS izolasyonu, audit/HA ve kontrollü saha planı ayrıca incelenir; bu teslim bunları başlatmaz |
 
 | Phase | Scope | Exit criteria (summary) |
 |---|---|---|

@@ -6,10 +6,13 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import JSON, DateTime, String, select
+from sqlalchemy import JSON, DateTime, String, event, select
 from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.engine import AdaptedConnection
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.pool import ConnectionPoolEntry
 
 from agnobet_api.config import Settings
 from agnobet_schema import AuditEvent
@@ -38,14 +41,37 @@ class AuditEventRecord(Base):
     details: Mapped[dict[str, Any]] = mapped_column(JSON().with_variant(JSONB(), "postgresql"))
 
 
-def create_engine(settings: Settings) -> AsyncEngine:
-    return create_async_engine(
+def create_engine(settings: Settings, *, enforce_runtime_identity: bool = True) -> AsyncEngine:
+    engine = create_async_engine(
         settings.database_url.get_secret_value(),
+        hide_parameters=True,
         pool_pre_ping=True,
         pool_size=5,
         max_overflow=5,
         connect_args={"timeout": settings.dependency_timeout_seconds},
     )
+    if enforce_runtime_identity and settings.env != "test":
+        event.listen(engine.sync_engine, "connect", _runtime_identity)
+    return engine
+
+
+def _runtime_identity(connection: AdaptedConnection, record: ConnectionPoolEntry) -> None:
+    async def verify(driver: Any) -> None:
+        try:
+            privileged = await driver.fetchval(
+                "SELECT rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication "
+                "OR has_schema_privilege(current_user,'public','CREATE') "
+                "OR has_table_privilege(current_user,'audit_events','TRUNCATE') "
+                "FROM pg_roles WHERE rolname=current_user"
+            )
+        except Exception:
+            raise OperationalError(
+                None, None, RuntimeError("runtime_identity_check_unavailable")
+            ) from None
+        if privileged is not False:
+            raise OperationalError(None, None, RuntimeError("runtime_privileged_role_refused"))
+
+    connection.run_async(verify)
 
 
 _COLUMNS = tuple(c.key for c in AuditEventRecord.__table__.columns)

@@ -1,5 +1,14 @@
 # Threat model (Phase 0, updated for Phase 1 and Phase 2A)
 
+## Phase 5B güncel sınır
+
+Başlangıç `47cc540`; [18 bulgunun eşlemesi ve kanıtları](../reports/phase-5b-security-review.md).
+Doğrudan mTLS peer kimliği, bounded PG inbox, atomik kota/idempotency,
+ayrılmış Redis ACL ve gerçek heartbeat yalnız izole loopback laboratuvarda
+uygulanır. Client origin/clock/header güven yükseltmez. Makine ve browser
+kimlikleri ayrıdır. Genel uzak alım kapalı; production PKI, ayrı OS kimlikleri,
+WORM/IdP/HA ve host/Docker güvenliği çözülmüş sayılmaz.
+
 ## Phase 5A güncel güven sınırı
 
 [Güvenlik incelemesi](../reports/phase-5a-security-review.md) HIGH/MEDIUM/LOW
