@@ -1,0 +1,99 @@
+{
+  "browser": "157.0.8103.79",
+  "viewport": "1600x1000",
+  "initial_loading_ms": 781,
+  "idle": {
+    "sample_seconds": 1.5,
+    "main_thread_ms": 18,
+    "additional_draws": 0
+  },
+  "interaction": {
+    "duration_ms": 831,
+    "browser_fps": 144.4,
+    "frame_p50_ms": 7,
+    "frame_p95_ms": 7.4,
+    "scene_draws": 119
+  },
+  "js_heap_mib": 11.05,
+  "scene": {
+    "engine": "three.js r187",
+    "hosts": "35",
+    "edges": "160",
+    "testid": "orbital-canvas",
+    "frames": "123",
+    "visibleLabels": "6",
+    "selected": "",
+    "camera": "12.003,3.808,8.150",
+    "reduced": "false",
+    "drawCalls": "8",
+    "geometries": "8",
+    "textures": "1",
+    "triangles": "18392",
+    "dpr": "1",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU (0x000028E1) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "api": {
+    "page_observations": 500,
+    "has_next_page": true,
+    "signals": 12,
+    "incidents": 2,
+    "matches": 240,
+    "context_limited": false
+  },
+  "static_ready_ms": 39,
+  "fallback_loading_ms": 518,
+  "page_errors": [],
+  "csp_violations": [],
+  "disposals": [
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    },
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    },
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    },
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    },
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    },
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    },
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    },
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    },
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    },
+    {
+      "resources": 18,
+      "geometries": 0,
+      "textures": 0
+    }
+  ]
+}

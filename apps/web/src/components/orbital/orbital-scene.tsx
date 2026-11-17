@@ -73,7 +73,9 @@ export default function OrbitalScene({graph,globe,reduced,epoch,selected,detaile
     }
     const lines=new THREE.LineSegments(own(new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(vertices,3)).setAttribute("color",new THREE.Float32BufferAttribute(colors,3))),own(new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.64,depthWrite:false})));scene.add(lines);
     const marker=new THREE.Mesh(own(new THREE.SphereGeometry(.22,16,12)),own(new THREE.MeshBasicMaterial({color:0xdce9ff,wireframe:true})));marker.visible=false;scene.add(marker);
-    const labels=graph.nodes.slice().sort((a,b)=>b.events.length-a.events.length||a.id.localeCompare(b.id)).map(n=>{const el=document.createElement("span");el.className="orb-node-label";el.textContent=n.ip;el.setAttribute("aria-hidden","true");container.appendChild(el);return {el,node:n};});
+    // Keep labels hidden until the first projection applies collision and budget rules.
+    // Locale/context changes can replace the canvas between browser frames.
+    const labels=graph.nodes.slice().sort((a,b)=>b.events.length-a.events.length||a.id.localeCompare(b.id)).map(n=>{const el=document.createElement("span");el.hidden=true;el.className="orb-node-label";el.textContent=n.ip;el.setAttribute("aria-hidden","true");container.appendChild(el);return {el,node:n};});
     if(globe) labels.forEach(l=>l.el.hidden=true);
     let frame=0,alive=true,lost=false,fitDistance=15,lastWidth=cameraMemory.current?.width??0,draws=0,active=selection.current,hovered="";
     const schedule=()=>{if(!alive||lost||document.hidden||frame)return;frame=requestAnimationFrame(draw);};

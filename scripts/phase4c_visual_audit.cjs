@@ -6,9 +6,12 @@ async function main(){
   const account=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).accounts.analyst;
   const browser=await chromium.launch({channel:'chrome',headless:true});
   const context=await browser.newContext({viewport:{width:1600,height:1000}});
+  const errors=[],csp=[],disposals=[];
+  // Watch every page, including the separate WebGL-unavailable fallback page.
+  context.on('page',p=>{p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(/content security policy|refused to (apply|load|execute|connect|frame)/i.test(m.text()))csp.push(m.text());});});
   const origin='http://127.0.0.1:3000';const page=await context.newPage();
-  const errors=[],csp=[],disposals=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(/content security policy|refused to (load|execute|connect)/i.test(m.text()))csp.push(m.text());});
-  const output=path.resolve('docs/reports/phase-4c-screens/polish');fs.mkdirSync(output,{recursive:true});
+  // Optional destinations preserve earlier accepted QA artifacts during revalidation.
+  const output=path.resolve(process.argv[3]??'docs/reports/phase-4c-screens/polish');fs.mkdirSync(output,{recursive:true});
   try{
     const login=await context.request.post(origin+'/api/v1/auth/login',{headers:{Origin:origin},data:{username:account.username,password:account.password}});
     if(!login.ok())throw new Error('Laboratory sign-in failed.');const session=await login.json();
@@ -73,7 +76,7 @@ async function main(){
     const fallbackStart=performance.now();await fallbackPage.goto(origin+'/orbital');await expect(fallbackPage.getByTestId('orbital-stage')).toHaveAttribute('data-renderer','static');await expect(fallbackPage.getByTestId('orbital-view')).toHaveAttribute('data-state','ready');const fallback_loading_ms=Math.round(performance.now()-fallbackStart);
     await fallbackPage.setViewportSize({width:375,height:1000});await fallbackPage.getByTestId('orbital-stage').scrollIntoViewIfNeeded();await fallbackPage.screenshot({path:path.join(output,'en-375-webgl-unavailable.png')});await fallbackPage.close();
     const report={browser:browser.version(),viewport:'1600x1000',initial_loading_ms,idle,interaction,js_heap_mib:+(memory.JSHeapUsedSize/1048576).toFixed(2),scene,api:apiStats,static_ready_ms,fallback_loading_ms,page_errors:errors,csp_violations:csp,disposals};
-    fs.writeFileSync('docs/reports/phase-4c-performance-polish.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+    fs.writeFileSync(process.argv[4]??'docs/reports/phase-4c-performance-polish.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
     await context.request.post(origin+'/api/v1/auth/logout',{headers:{Origin:origin,'X-CSRF-Token':session.csrf_token}});
     if(errors.length||csp.length)throw new Error('Browser reported errors or CSP violations.');
   }finally{await browser.close();}

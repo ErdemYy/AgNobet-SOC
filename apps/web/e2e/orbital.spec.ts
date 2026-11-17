@@ -99,6 +99,8 @@ for(const locale of ['tr','en'] as const) for(const width of [375,1600]) {
     await expect(page.getByTestId('orbital-view')).toHaveAttribute('data-state','ready');
     const canvas=page.getByTestId('orbital-canvas');await expect(canvas).toHaveAttribute('data-frames',/^[1-9]\d*$/);
     await expect(canvas).toHaveAttribute('data-reduced','true');
+    // A locale change replaces the scene; wait for that canvas to project its labels.
+    await expect(canvas).toHaveAttribute('data-visible-labels',/^[1-6]$/);
     const rects=await page.locator('.orb-node-label:not([hidden])').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
     expect(rects.length).toBeLessThanOrEqual(width===375?3:6);expect(rects.length).toBeGreaterThan(0);
     for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){const a=rects[i]!,b=rects[j]!;expect(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y).toBe(false);}

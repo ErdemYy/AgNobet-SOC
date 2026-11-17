@@ -3,6 +3,60 @@
 Tarih: 17 Kasım 2026. Başlangıç commit'i: `7a04d6a`.
 Durum: teknik doğrulama tamamlandı; kullanıcı görsel kabulü bekleniyor.
 
+## Son yeniden doğrulama — 17 Kasım 2026, 15:00 TRT
+
+Bu devam oturumunun başlangıcında çalışma ağacı temizdi; Phase 4C ve görsel
+rötuşlar zaten `46d2224` yerel commit'inde bulunuyordu. `7a04d6a` ile diff,
+ADR, raporlar ve mevcut QA ekranları incelendi. Önceki uygulama ve commit
+korundu; sahne yeniden kurulmadı. Bu tur yalnızca son etiket geçişi düzeltmesi,
+QA betiğinin kapsamı ve ayrı doğrulama kayıtlarını ekler.
+
+Dil değişiminde yeni sahnenin etiketleri ilk projeksiyondan önce kısa süre
+topluca görünebiliyordu. Etiketler artık oluşturulurken gizlenir; ilk çizim
+öncelik, örtüşme ve görünürlük kurallarını uygulayınca açılır. E2E, yeni
+canvas'ın etiket projeksiyonunun tamamlanmasını bekler. QA betiği ayrı çıktı
+yollarını destekler ve WebGL alternatif sayfasının hata/CSP kayıtlarını da
+izler. Uygulamanın modül/çağrı ilişkileri değişmediği için Graphify bu tur
+yenilenmedi.
+
+Sonuçlar: **30/30 Vitest** (2 dosya, 2,58 s), **67/67 API/RBAC/sensör erişimi**
+(72,17 s), **20/20 Chrome E2E** (35,0 s, 2 işçi): toplam **117 benzersiz test**.
+TypeScript, tam ESLint ve değişen dosyalarda son ESLint kontrolü geçti.
+Son üretim derlemesi TypeScript dahil başarılı; korumalı `/orbital` dinamiktir.
+QA betiği `node --check` ile ve gerçek tarayıcıda doğrulandı.
+
+İlk E2E turu 19/20 idi: giriş `200` yanıtı 18.636,91 ms sürdü, yönlendirme
+20 s sınırını aştı. API testleriyle çakışan yük azaltıldı; güvenlik, oturum
+ve timeout ayarları değiştirilmedi. İkinci turdaki 19/20 sonucu yukarıdaki
+ilk-projeksiyon sorununu ortaya çıkardı. Düzeltmeden sonraki **son tam tur
+20/20** geçti. Tekrar koşuları benzersiz test toplamına eklenmez.
+
+[Yeni ölçüm](phase-4c-performance-recheck.json): Chrome **157.0.8103.79**,
+RTX 4050 Laptop GPU, 1600×1000, DPR 1. İlk hazır olma **781 ms**; 1,5 s
+boşta **18 ms ana iş parçacığı / 0 ek çizim**. 831 ms kamera örneğinde
+**119 çizim**, tarayıcı frame ritmi **144,4 FPS**, p50 **7,0 ms**, p95
+**7,4 ms**. JS heap **11,05 MiB**; **8 draw call / 8 geometri / 1 texture**.
+Statik geçiş **39 ms**; WebGL yokken hazır olma **518 ms**. **10/10**
+temizlik örneğinde kalan geometri/texture **0/0**. Tüm izlenen sayfalarda
+JS hatası **0**, CSP ihlali **0**. Bu kısa masaüstü örneklemi, önceki
+60 Hz örneğiyle aynı tarayıcı frame ritmine sahip değildir; mobil cihaz
+performansı veya uzun süreli FPS garantisi değildir.
+
+[Yeni görsel QA](phase-4c-visual-qa.md): `recheck/` içinde **23 yeni PNG**;
+önceki 37 PNG ve iki performans kaydı korunur. TR/EN × 375, 768, 1024,
+1440, 1600, 1920 px; uç/ilişki seçimi, kamera, kanıt, olay, küre, statik,
+reduced motion, boş durum ve WebGL yokluğu kaydedildi. Matris boyunca
+yatay taşma **0**. Sahne sınırındaki **148** dışarıda kalan gözlem sayısı
+ve sonraki kanıt sayfası erişimi korundu.
+
+Mevcut geliştirme/laboratuvar veritabanı yeniden oluşturulmadı; mevcut
+izole laboratuvar kullanıldı ve geçici QA hesapları temizlendi. API, RBAC,
+sensör kapsamı, kanıt kimlikleri, tarihsel çevrimdışı etiketler ve CSP
+değiştirilmedi. Yeni coğrafi konum, saldırı rotası veya kanıt üretilmedi.
+Fiziksel telefon, Safari/Firefox ve tam ekran okuyucu sınırları geçerlidir.
+Kullanıcı görsel kabulü hâlâ beklenir. Bu tur için tek ek yerel commit
+oluşturulur; önceki commit geçmişi korunur. Push/deploy ve Phase 5 yoktur.
+
 ## Son görsel rötuş ve teslim
 
 Mevcut 4C sahnesi geliştirildi; yeniden kurulmadı. Başlangıçta Git durumu,
