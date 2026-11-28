@@ -26,7 +26,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from agnobet_api.config import REPO_ROOT
-from agnobet_api.lab_pki import LaboratoryPKI
+from agnobet_api.lab_pki import LaboratoryPKI, run_windows_acl_script
 from agnobet_api.sensor_limits import laboratory_engine
 from agnobet_api.sensor_tls import server_context
 from agnobet_api.sensor_trust import TrustStore
@@ -52,29 +52,14 @@ def private_path(raw: str) -> Path:
 
 def verify_private_directory(path: Path) -> None:
     if os.name == "nt":
-        import subprocess
-
-        # Literal script and environment argument avoid path-to-shell interpolation.
-        command = """$ErrorActionPreference='Stop';
+        script = """$ErrorActionPreference='Stop';
         $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value;
         $acl=Get-Acl -LiteralPath $env:AGNOBET_PRIVATE_DIRECTORY;
         $bad=@($acl.Access | Where-Object {
           $identity=$_.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value;
           ($_.AccessControlType -eq 'Allow') -and ($identity -notin @($sid,'S-1-5-18'))
         }); if($bad.Count -ne 0){exit 2}"""
-        process = subprocess.run(  # noqa: S603 - fixed executable, literal script, path via env
-            [
-                "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
-                "-NoProfile",
-                "-NonInteractive",
-                "-Command",
-                command,
-            ],
-            env={**os.environ, "AGNOBET_PRIVATE_DIRECTORY": str(path)},
-            capture_output=True,
-            check=False,
-        )
-        if process.returncode:
+        if not run_windows_acl_script(path, script):
             raise ValueError("private_directory_acl_required")
     elif path.stat().st_mode & 0o077:
         raise ValueError("private_directory_mode_required")

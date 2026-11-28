@@ -10,7 +10,7 @@ from uuid import UUID, uuid4
 
 from pydantic import ValidationError
 from redis.asyncio import Redis
-from sqlalchemy import exists, func, select
+from sqlalchemy import exists, func, select, text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from agnobet_api.sensor_ingestion_models import SensorBatchReceipt, SensorEventKey, SensorRunGrant
@@ -35,6 +35,11 @@ for i=1,count do
 end
 return count
 """
+
+
+def retry_delay_seconds(attempts: int) -> int:
+    """Bounded exponential delay; the five-publication budget remains unchanged."""
+    return int(min(300, 30 * 2 ** max(0, min(attempts, 5) - 1)))
 
 
 async def _run_progress(session: AsyncSession, run_id: UUID) -> None:
@@ -148,7 +153,23 @@ async def relay_once(engine: AsyncEngine, redis: Redis, settings: IngestSettings
                 SensorBatchReceipt.status == "pending",
                 (
                     SensorBatchReceipt.last_published_at.is_(None)
-                    | (SensorBatchReceipt.last_published_at < now - timedelta(seconds=30))
+                    | (
+                        SensorBatchReceipt.last_published_at
+                        < now
+                        - (
+                            text("INTERVAL '1 second'")
+                            * func.least(
+                                300,
+                                30
+                                * func.power(
+                                    2,
+                                    func.greatest(
+                                        0, func.least(5, SensorBatchReceipt.delivery_attempts) - 1
+                                    ),
+                                ),
+                            )
+                        )
+                    )
                     | ~missing
                 ),
             )
@@ -200,6 +221,15 @@ async def relay_once(engine: AsyncEngine, redis: Redis, settings: IngestSettings
         if len(stored) == len(events):
             row.status, row.processed_at = "processed", now
             await _run_progress(session, row.run_id)
+            await _audit(
+                session,
+                None,
+                "sensor.batch.processed",
+                row.sensor_id,
+                correlation_id=row.id,
+                previous_state="pending",
+                next_state="processed",
+            )
             return "processed"
         if row.delivery_attempts >= 5:
             row.status, row.error_code = "dead_letter", "delivery_attempts_exhausted"
@@ -231,4 +261,12 @@ async def retry_dead_letter(engine: AsyncEngine, actor: UUID, receipt_id: str) -
         if row.last_published_at is not None:
             row.last_published_at = datetime.now(UTC) - timedelta(seconds=31)
         row.error_code = None
-        await _audit(session, actor, "sensor.batch.retry", row.sensor_id)
+        await _audit(
+            session,
+            actor,
+            "sensor.batch.retry",
+            row.sensor_id,
+            correlation_id=row.id,
+            previous_state="dead_letter",
+            next_state="pending",
+        )

@@ -82,14 +82,14 @@ export const appTr = {
     },
     reasons: {
       no_data_yet: "Bu sensöre atfedilen hiçbir gözlem henüz kalıcılaştırılmadı.",
-      no_ingestion_path: "Bu fazda uzak sensörler için bir veri alım yolu yok; kayıt yalnızca envanter amaçlıdır.",
+      no_ingestion_path: "Genel uzak veri alımı kapalı; envanter kaydı doğrulanmış sensör bağlantısı değildir.",
       recent_data: "Son {minutes} dakika içinde bu sensöre atfedilen gözlemler kalıcılaştırıldı.",
       no_recent_data: "Bu sensörden gözlem alınmış, ancak son {minutes} dakikada yeni veri yok.",
       administratively_disabled: "Bir yönetici bu sensörü devre dışı bıraktı.",
       last_analysis_engine_failed: "Son analiz çalışmasında bu sensörün motoru başarısız oldu ve sonrasında veri kalıcılaştırılmadı.",
       unknown: "Durum nedeni: {code}",
     },
-    remoteNote: "Uzak sensör: bu fazda veri alım yolu yok.",
+    remoteNote: "Genel uzak alım kapalı. Kontrollü laboratuvar kabulü ayrıca yetkilendirilir.",
     columns: {
       name: "Sensör",
       kind: "Tür",

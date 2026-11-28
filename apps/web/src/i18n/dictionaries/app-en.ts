@@ -80,14 +80,14 @@ export const appEn: typeof appTr = {
     },
     reasons: {
       no_data_yet: "No observation attributed to this sensor has been persisted yet.",
-      no_ingestion_path: "There is no ingestion path for remote sensors in this phase; the record is inventory only.",
+      no_ingestion_path: "General remote ingestion is disabled; inventory registration is not authenticated sensor connectivity.",
       recent_data: "Observations attributed to this sensor were persisted within the last {minutes} minutes.",
       no_recent_data: "Observations were received from this sensor, but there is no new data in the last {minutes} minutes.",
       administratively_disabled: "An administrator disabled this sensor.",
       last_analysis_engine_failed: "This sensor's engine failed in the latest analysis run and no data has been persisted since.",
       unknown: "Status reason: {code}",
     },
-    remoteNote: "Remote sensor: no ingestion path in this phase.",
+    remoteNote: "General remote ingestion is disabled. Controlled laboratory admission requires separate authorization.",
     columns: {
       name: "Sensor",
       kind: "Kind",

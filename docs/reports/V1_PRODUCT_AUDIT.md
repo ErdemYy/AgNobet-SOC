@@ -1,0 +1,86 @@
+# AğNöbet v1.0 — Ürün denetimi
+
+**28 Kasım 2026 · yerel hedef 28 Aralık 2026.** Phase 5B ACCEPTED/CLOSED, Phase 5C-R9C LOCAL REDIS CUTOVER ACCEPTED, Phase 5C BLOCKED, Production NO-GO. Denetim, yerel v1.0 geliştirme kapsamını belirler.
+
+## Ortam ve kanıt
+
+- Git `main` ve `79cc26c4262885b2e0171070c6e83d14624bcea8` temelinde 36 izlenen değişiklik ve 68 izlenmeyen dosya. Denetim üç Markdown raporu üretti. [Tam dosya listesi ve güvenli checkpoint](V1_SAFE_CHECKPOINT_PLAN.md)
+- Mevcut servisler belgeli `Launch-AgNobet.ps1 -ServicesOnly -NoPause` yoluyla başlatıldı. PostgreSQL 17.6 ve migration `0011` salt okunur sorguyla doğrulandı. `pg_isready` başarılı, Doğrudan API liveness/readiness ve BFF readiness 200. Web `/` ve `/login` 200, oturumsuz `/overview` 307. Redis healthy ve loopback 6380. Çalışan Redis’in Compose etiketi `docker-compose.redis-secure.yml`, veri mount’u yazılabilir, R9C credential/config mount’ları salt okunur. Mevcut Redis ve PostgreSQL container kimlikleri başlangıç ve bitişte eşleşti. İzole servisler durduruldu ve sentetik credential dosyaları kaldırıldı. Yerel API ve web readiness bitişte 200. [R9C yerel kabulü](PHASE_5C_R9C_REPORT.md)
+- Giriş, uygulama yazmaları ve PCAP işlemleri ayrı geçici PostgreSQL 17.6 + Redis, ayrı loopback API/Web, rastgele sentetik hesaplar ve bağımsız veri dizininde doğrulandı. Canlı hesaba giriş yapılmadı. Canlı trafik, gerçek uzak sensör ve gerçek Intel servisleri kullanılmadı. Model artefact’ları yerel dizinden yalnız okundu, ML sonuçları test veritabanına yazıldı.
+- QA ekranları ve ölçümler `%LOCALAPPDATA%/AgNobet/v1-phase0-20261128/qa-run/browser/` altında. `routes.json` route/HTTP, viewport, yatay taşma, konsol ve renderer sonuçlarını içerir. Test logları bir üst dizinde. Kimlik dosyaları ve özel çalışma çıktıları tarayıcı kanıt paketinin dışında. Masaüstü 1440×900 ve mobil 390×844 ile ekran alındı. Tarayıcı senaryolarında 375 px mobil de kullanıldı. Kanıt setinde 39 PNG ve üç JSON ölçüm dosyası var.
+- TypeScript dahil Next.js production build geçti. Motor/normalizasyon/PCAP testlerinde 64 geçti, 1 atlandı. ML hedefli setinde 31 ve kontrollü sensör entegrasyonunda 48 test geçti. İlk Playwright koşusu 49 geçti, 3 başarısız. Standart PCAP ve dolu ML registry ile 7 takip testi geçti. Repodaki iki auth testi yerel QA kopyasında güncel sensör metni ve QA hesap adı beklentisiyle geçerli işlem sonucuna kadar tekrar koşuldu, 2 geçti. Repo testleri bu denetimde düzenlenmedi. Tam regresyon 23–28 Aralık final kapısında.
+
+## Route denetimi
+
+`G` tarayıcı/API üzerinden doğrulandı. `K` uygulama kodu ve sözleşmede mevcut, ilgili varyasyonun canlı ekran davranışı bu turda ayrı ölçülmedi. `U` bu route kapsamında uygulanamaz. 17 rota iki viewport’ta HTTP 200 döndü. Pozitif ekran yüklemelerinde yatay taşma, konsol hatası, beklenmedik 5xx veya yakalanan JavaScript istisnası görülmedi. Hata senaryoları ayrı tarayıcı denemelerinde kasıtlı üretildi. Tablo ana liste ve detay rotalarını ayrı gösterir. Yerel ekranların görsel incelemesi, tam erişilebilirlik veya GPU performans kabulü yerine geçmez.
+
+| Route ve açılış | Backend ve veri kökeni | İşlem ve sonuç | Filtre | Hata / boş / yükleme | Yetki | Masaüstü ve mobil, görsel değerlendirme |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` 200 | Gerçek readiness göstergesi. Ürün anlatımı ve önizlemeler sabit içerik | G bağlantılar, klavye sekmeleri/SSS, mobil menü | U | G bağlantı hatası / U / K | G anonim erişim | 1440/390 genişlikte yatay taşma görülmedi. Mobilde uzun içerik, bağlantılar ve bölümler tutarlı. |
+| `/login` 200 | Oturum endpoint’leri ve gerçek RBAC. QA hesabı | G giriş, parola göster/gizle, oturum iptali | U | G genel yanlış parola, boş zorunlu alanlar, süresi geçmiş oturum / U / K gönderim | G anonim form ve yetkili yönlendirme | İki genişlikte sade ve okunur. |
+| `/overview` 200 | Gerçek telemetri, tespit, vaka ve sensör özetleri ile sentetik veri uyarısı | G modül/kanıt geçişi ve Yenile ile yeni API istekleri | U | G kısmi API hatası / G telemetri sıfır durumu / G bekleme iskeleti ve toparlanma | G anonim redirect, admin/analyst nav | Tutarlı kartlar; mobilde sayaçlar net, sonraki paneller kaydırma gerektiriyor. |
+| `/telemetry` 200 | Telemetri ve koşu/delil API’si, PG satırı, motor ve köken | G kayıt ve detay, sayılar API ile eşleşti | G protokol, zaman, motor ve IDS uyarı filtresi | G bağlantı hatası / K / K | G oturum ve analyst erişimi | Masaüstü liste ve mobil kartlar. Filtre ve delil içeriği yoğun. |
+| `/detections` 200 | PG sinyal ve detector kataloğu. Sinyal kökeni ve delil | G sinyal açma ve açıklama | G detector ve tarih aralığı | K / G eşleşme yok / K | G analyst salt okunur, eşikler admin | Başlık ve önem rozeti okunur. Kısa viewport’ta teknik detay testleri açık. |
+| `/incidents` 200 | Vaka ve özet API’si. Sentetik vaka sayıları ve köken | G vaka detayına erişim | G API temelli vaka filtreleri | K / K / K | G korumalı liste ve analyst | Görsel hiyerarşi açık; filtre ve listenin mobilde ardışık kullanımı mümkün. |
+| `/incidents/[id]` 200 | Risk bileşenleri, sinyal, kronoloji ve delil DB ilişkileri | G sahiplenme, not kalıcılığı, durum değişimi, bırakma ve sürüm çatışması | U | G sürüm çatışması / K sekmeler / K | G analyst vaka akışı. Diğer yazma yetkileri K | Uzun delil ve zaman çizgisi mobilde daha fazla kaydırma gerektiriyor. |
+| `/intelligence` 200 | Gerçek provider, indicator, match, KEV sözleşmeleri. Bu koşuda yalnız lab sağlayıcılar | G admin güncelleme isteği kuyruğu ve geçmiş, eşleşme gezgini | G gösterge sorgusu, K KEV veriyle filtre | K / K / K | G analyst’te refresh ve yapılandırma gizli | Yoğun sağlayıcı/sekmeler mobilde inceltilebilir. |
+| `/intelligence/indicators/[id]` 200 | DB gösterge detayı, köken ve sınırlama | G liste → detay, meta veri düz metin | U | K / K referans bölümleri / K | G oturum gerekliliği modül sözleşmesinde | Veri sınırı ve köken detayda görünür. |
+| `/sensors` 200 | PG registry, health ve operations. Offline ve kayıtlı uzak cihaz ayrımı | G kayıt, düzenleme, devre dışı bırakma, trust hazırlık/onay/revoke ve retention önizleme | K liste kontrol varyasyonları | G operations hata ve boş envanter / G boş / K | G analyst’te operasyon yönetimi gizli | Kartlar iyi bölünmüş. Kayıt, erişim ve trust terimlerinin birlikte öğrenilmesi gerekiyor. |
+| `/sensors/[id]` 200 | Registry detay, capabilities, PKI ve heartbeat kanıtı alanları | G detay, operasyonel salt okunur kanıt ve düzenleme. Liste üzerinden G devre dışı bırakma | U | K / K kanıt yok / K | G devreye alma yönetim sınırı, detay doğrulaması K | Sertifika ayrıntısı ve durumlar mobilde uzun. |
+| `/ml` 200 | Gerçek ML health, registry, inference, anomaly ve drift endpoint’leri; araştırma etiketi | G registry ve inference gezgini, model durum formu | K filtre eşleşmesinin tamamı | K / G soğuk başlangıç / K | G admin durum formu; analyst görünümleri ayrı | Araştırma uyarısı görünür. Metrik ve kanıt sekmeleri mobilde yoğun. |
+| `/ml/models/[id]` 200 | Registry, model sürümü, artefact doğrulama ve değerlendirme | G model ayrıntısı ve metrikler/boş metrik | U | K / K / K | G modeller yetkili liste üzerinden açıldı | Deneysel statü ve metrikler aynı bağlamda; daha sade açıklama P1. |
+| `/ml/inferences/[id]` 200 | PG inference, gözlem/koşu bağı, açıklama | G gerçek tahmin detayı, gözlem ve araştırma açıklaması | U | K / K / K | G yetkili liste üzerinden açıldı | Tahmin ile delil ayrımı görünür; mobil teknik değerler yoğun. |
+| `/orbital` 200 | `/api/v1/visualization/observations`, gerçek düğüm/ilişki ve vaka bağlantısı. Görsel küre illüstratif | G sahne seçimi, klavye listesi, delil açma, statik mod, yeniden deneme, kamera kontrolü ve ayrılırken kaynak bırakma | G vaka ve protokol, API ve sahne eşliği | G graphics/API hatası, filtreli boş / G / K | G anonim route ve API ret | 3B sahne ve statik görünüm işliyor. Mobilde sahne filtrelerin aşağısında. SwiftShader altında 33 uç ve 160 ilişkiyle ilk çizim masaüstünde 631 ms, mobil viewport’ta 275 ms. İki saniye boşta yeni sahne çizimi gözlenmedi. Tek ölçüm performans bütçesi veya gerçek mobil GPU kabulü için yetersiz. |
+| `/admin/users` 200 | Gerçek kullanıcı ve rol yönetimi, sentetik hesap | G oluşturma, devre dışı bırakma ve yeni girişin reddi | K liste kontrolleri | K / K / K | G analyst 403 | Mobil kart ve işlem alanı kullanılabilir. |
+| `/admin/audit` 200 | PG audit olayları, QA aksiyonları | G oturum olayları ve sayfalama | G işlem ön eki ve sonuç | K / K / K | G analyst 403 | Denetim izi okunur. Mobilde uzun alanlar daha sade sunulabilir. |
+| `/settings`, `/system-status` 404 | Standalone route bulunamadı. Kullanıcı yönetimi/audit ayrı route, sağlık başlıkta ve health API’de | U | U | G 404 / U / U | U | Bağımsız sayfa yok. |
+
+Canlı fixture yüklemesini başlatan bir tarayıcı route’u bulunmadı. Desteklenen kullanıcı giriş noktası yerel `agnobet-ingest analyze` komutu. Bu denetim ana akışlardaki durum değişimini, filtre sonucunu ve bağlantı hedefini sınadı. Her düğmenin tüm rol, filtre ve hata kombinasyonlarının tarayıcı regresyonu final kapsamındadır.
+
+## Sentetik PCAP → vaka → Yörünge
+
+| Adım | Bu turdaki kanıt |
+| --- | --- |
+| PCAP seçimi | Kayıtlı correlation senaryosu, 19.259 paket. `lab_fixture` sınıflandırması ile CLI’ya verildi. SHA-256 ve motor manifesti QA dizininde. Ayrıca standart küçük fixture çalıştırıldı. |
+| Motorlar ve normalizasyon | Suricata 8.0.8 711, Zeek 9.0.1 619 normalleştirilmiş kayıt, toplam 1.330. Zeek bir yardımcı kaydı atladı. İki motorda ret yok. Küçük fixture 13 Suricata + 11 Zeek kayıt üretti. |
+| Persist ve kuyruk | 1.330 teslim, 1.330 kalıcı, 0 tekrar, 0 dead-letter. Persister/detector pending 0 ve lag 0. `lab_simulation` kökeni korundu. |
+| Tespit | Davranış işçisi 16 yeni sinyal. Sonradan iki kontrollü Intel fixture sağlayıcısı 502 eşleşme ve 8 ek sinyal üretti. |
+| Korelasyon ve risk | 16 sinyal işlendi, 3 yeni vaka, 2 iliştirme, 11 korelasyon dışı karar. Vaka ayrıntısı kaynak sinyali, risk parçaları ve farklı zaman temellerini gösterdi. |
+| Dashboard ve Orbital | Mobil Overview ilk koşuda 1.330 gözlem, Intel sonrası 24 sinyal ve 3 açık vaka gösterdi. Orbital ilk kanıt sayfasında 500 gözlem, 33 uç, 160 ilişki, sahne sınırı nedeniyle dışarıda 143 gözlem. Takip snapshot’ı 1.354 gözlem ve 4 sentetik vaka içeriyor. Veritabanı risk puanları 74,5 / 64,4 / 55,0 / 43,1. Vaka filtresi, erişilebilir uç seçimi, delil açma ve statik fallback test edildi. Coğrafya kullanılamıyor ve ilişki çizgisi gözlenen iletişim. |
+| P0 kurulum tekrar üretilebilirliği | QA, yerelde oluşturulan Suricata imajını ve açıkça seçilen Zeek Ubuntu minimal imaj kimliğini kullandı. Varsayılan `agnobet-zeek:9.0.1-runtime` bu hostta hazır değildi. Temiz yerel kurulum motoru ve kural setini deterministik seçmeli. |
+
+## ML ve sensör ayrıntıları
+
+**ML.** Bro modeli artefact doğrulandı, 344 ağaç ve isotonic kalibrasyon. Gerçek model 396 lab akışını puanladı, 0 inference hata ve 0 abstain. Tümü araştırma ve lab kökeni taşıyor, 396 TreeSHAP açıklaması saklandı, işletim eşiğinin üzerinde sonuç yok. Registry iki modeli `experimental` ve `research_only` olarak gösterdi. Bro/CSV holdout PR-AUC 0,774/0,933, ROC-AUC 0,998/0,998. Bro 0,80 PR-AUC kapısını, CSV feature parity kapısını geçemedi. Bunlar tarihsel UNSW-NB15 eğitim ölçümleri. Bu turda tam akademik yeniden eğitim uygulanmadı. Tarihsel rapor iki model için bit özdeş yeniden üretim kaydediyor. Gerçek inference ayrı araştırma katmanında, risk puanına veya otomatik yaptırıma bağlı değil. Robust-z anomali işlemi 13 pencere üretti, 13’ü baseline yetersizliği nedeniyle puanlanmadı. UI gerçek API ile bağlı. Korunan risk, lab ve üretim benzeri dağılım farkı ile cold-start. Tam runtime değerlendirme ve üretim uygunluğu açık. [Phase 3B veri, eğitim, parity ve ölçüm kanıtı](phase-3b-machine-learning.md)
+
+**Sensör.** Registry ve capabilities envanteri, offline PCAP, uzak envanter, lab TLS trust hazırlığı, sertifika dönemi ve retention önizlemesi ayrı durumlar. Kontrollü lab sözleşmesi sertifika/ticket kimliği, kalıcı receipt ve idempotency, heartbeat tazeliği ile trafik zamanını ayırır. UI testinde analyst yönetim reddi, admin trust hazırlık/onay/revoke, hata/boş envanter ve silmesiz önizleme geçti. 48 sensör testinde gerçek loopback mTLS enrollment ve heartbeat, geçersiz kimlik retleri, tazelik ve DB kesintisi, eşzamanlı kayıt ve rotasyon kontrolleri geçti. Tarayıcı testi uzak envanter kaydı → kayıt detayında sıfır kanıt → düzenleme → devre dışı bırakma sonucunu doğruladı. Dış CA, gerçek uzak ingestion ve gerçek kapasite ayrı üretim kapısı. [Sensör sözleşmesi](../architecture/sensor-ingestion-and-heartbeat.md) · [Sertifika yaşam döngüsü](../architecture/certificate-lifecycle.md)
+
+## Yerel v1.0 modül kararı
+
+Büyüklük yaklaşık kişi-gün, mevcut altyapı üzerine. Üretim gereksinimleri yol haritasında ayrı.
+
+| Modül | Durum | Yetenek ve açık iş | Öncelik / bağımlılık | Kabul / büyüklük / risk |
+| --- | --- | --- | --- | --- |
+| Landing | COMPLETE | İşleyen bağlantılar, TR/EN, klavye kontrolleri ve doğru ürün sınırı. Son görsel ve içerik tutarlılığı | P2 / son yerel kapsam | Benzer mobil/masaüstü gezinme, dürüst ekran önizlemeleri / 0,5–1 / düşük |
+| Login | COMPLETE | Gerçek yönetilen hesaplar, RBAC, CSRF, logout. Son paket ve rol regresyonu | P0 / yerel API | Anonim 307/401, analyst 403, login/logout, eski cookie reddi / 0,5–1 / orta |
+| Overview | FUNCTIONAL — NEEDS POLISH | API sayaçları ve delile geçiş. Temiz ilk çalıştırma görünümü ve kısmi hata mesajlarının kullanılabilirlik regresyonu | P0 / fixture, olay ve filtre sözleşmesi | Aynı snapshot sayaç/API eşliği, zero-state ve bir kaynak arızası / 1–2 / orta |
+| Çevrimdışı PCAP ve Telemetry | FUNCTIONAL — NEEDS POLISH | Her iki motor ile kalıcı kayıt. Temiz kurulumda imaj/komut seçimi ve ret yönlendirmesi | P0 / Docker, PG, Redis, güvenli R9C | Sıfırdan belgeli import, beklenen kayıt/alert, replay ve temiz kuyruk / 2–4 / yüksek |
+| Detections | FUNCTIONAL — NEEDS POLISH | DB sinyali, delil ve filtre. İlk kurulum görünümü ve veri aralığı UX’i | P0 / motor kökeni, worker drain | Sabit fixture gerçek sinyal, filtre ve kanıta geçiş / 1–2 / orta |
+| Incidents ve risk | FUNCTIONAL — NEEDS POLISH | Üç vaka ve testli vaka yaşam döngüsü. Hata/boş durumları, yetki ve durum varyasyonları | P0 / detector ve correlation | Beklenen risk parçaları, claim/not/durum ve çatışma / 1–2 / orta |
+| Threat Intelligence | FUNCTIONAL — NEEDS POLISH | Kontrollü gerçek refresh/eşleşme. İş durumu, offline kaynak kullanım tarifi ve KEV örneği | P1 / fixture ve provider worker | Queue→sonuç, açıklanabilir eşleşme, analyst ret / 1–2 / orta |
+| Sensors | PARTIAL | Registry ve lab trust/heartbeat. Sahada kullanım üretim kapısında, yerel kayıt dili/test uyumu gerekir | P1, yetki ve kaynak sınıflandırması P0 / lab CA ve schema | Admin kayıt/düzenle/disable, ret ve heartbeat staleness, offline ayrımı / 2–4 / yüksek |
+| ML | PARTIAL | Gerçek deneysel LightGBM, SHAP, registry, host anomaly ve drift. Veri ve deneysel etiketler korunmalı | P1 / model artefact ve lab gözlemi | Artefact hash, inference/detay ve gerçek açıklama, cold-start açık / 2–4 / yüksek |
+| Orbital | FUNCTIONAL — NEEDS POLISH | Gözleme dayalı topoloji ve vaka. Gezinme, mobil delil yerleşimi ve performans ölçümü | P1, kritik kanıt bağı P0 / visualization API | API ↔ node/edge, seçim, filtre, mobil, statik fallback ve ölçüm / 2–4 / orta |
+| Orbital illüstratif küre | MOCK / DEMO ONLY | Görsel mod, gözlem veya coğrafya yerleştirmiyor | P2 / Orbital | İllüstratif etiket, gerçek düğüm/ilişki sıfır / 0,5 / düşük |
+| Kullanıcı yönetimi | COMPLETE | Yönetilen hesap, rol ve disable. Paket regresyonu | P0 / authentication | Admin oluşturma ve disabled giriş reddi, analyst 403 / 0,5–1 / orta |
+| Audit ve yerel health | FUNCTIONAL — NEEDS POLISH | DB audit, filtre, sistem bağlantı durumu. Yerel arıza ipuçları ve runbook | P1 / health ve audit API | Olay/fail/sayfalama, bağımlılık kapalıyken doğru durum / 1–2 / orta |
+| Settings ve standalone System Status | NOT IMPLEMENTED | Ayrı sayfa yok. Yerel kurulum belgeleri, health ve admin route’ları mevcut | P2 / ürün kapsam kararı | Menü mevcut rotalara gider. Yeni sayfa yerel teslim şartı değil / kapsam dışı / düşük |
+| Üretim işletimi ve uzak veri alımı | BLOCKED | Hedef digest, security, dış trust, KMS, yedek ve operasyonel kabul açık | Üretim kapısı / Phase 5C | Mevcut kapanış matrisinin tüm kanıtları / ayrı tahmin / yüksek |
+
+## Karar ve ilk geliştirme
+
+P0 kurulum/ilk kullanım açığı, temiz makinede kullanılan motor imajı ve kontrollü örnek akışın otomatik doğrulanmaması. Laboratuvar zincirinde veri kaybı veya yetki atlaması gözlenmedi. İlk geliştirme **Ana Akış ve Temiz Yerel Kurulum**. Motor seçimini sabitle, tek bir sentetik PCAP → Redis/PG → sinyal → riskli vaka → Overview/Orbital kabul senaryosu oluştur, ardından hata/boş durumlarını tamamla.
+
+Zorunlu yerel işler çekirdek akış, kaynak doğruluğu, rol ve veri bütünlüğü, temiz kurulum, güvenli R9C başlangıcı ve final regresyon. İsteğe bağlı işler görsel inceltme, illüstratif mod ve ayrı ayar sayfası. Üretim için açık kapılar kabul matrisinde kalır. [30 günlük plan](V1_30_DAY_ROADMAP.md) · [Phase 5C kapanış matrisi](PHASE_5C_CLOSURE_GAP_MATRIX.md)
+
+**V1 PRODUCT AUDIT COMPLETE — READY FOR IMPLEMENTATION**

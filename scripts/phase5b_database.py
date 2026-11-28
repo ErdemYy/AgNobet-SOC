@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -59,14 +60,46 @@ async def snapshot(url: str) -> dict[str, object]:
 
 def postgres(tool: str, url: str, *, payload: bytes | None = None) -> bytes:
     parts = urlsplit(url)
+    if tool not in {"pg_dump", "pg_restore"} or parts.hostname not in {"localhost", "127.0.0.1"}:
+        raise RuntimeError("local_postgres_backup_tool_required")
+    docker = shutil.which("docker")
+    if docker is None:
+        raise RuntimeError("docker_required")
+    container = os.environ.get("AGNOBET_PG_TOOLS_CONTAINER", "agnobet-postgres-1")
+    if container == "agnobet-postgres-1":
+        if parts.port not in {None, 5432}:
+            raise RuntimeError("explicit_owned_postgres_tools_container_required")
+    else:
+        owned = re.fullmatch(r"agnobet-phase5cr-([a-f0-9]{8,12})-postgres", container)
+        if not owned or not re.fullmatch(
+            r"/(?:agnobet_authtest_[a-f0-9]+|agnobet_phase5c_restore_[a-f0-9]+_test|"
+            r"agnobet_phase5cr_[a-z_]+_test)",
+            parts.path,
+        ):
+            raise RuntimeError("owned_postgres_test_container_required")
+        inspection = subprocess.run(  # noqa: S603 - validated local container, no shell
+            [docker, "inspect", container], capture_output=True, check=False, timeout=30
+        )
+        if inspection.returncode:
+            raise RuntimeError("owned_postgres_test_container_required")
+        info = json.loads(inspection.stdout)[0]
+        if (
+            info.get("Config", {}).get("Labels", {}).get("agnobet.phase5cr") != owned[1]
+            or not info.get("State", {}).get("Running")
+            or not any(
+                port.get("HostIp") == "127.0.0.1" and port.get("HostPort") == str(parts.port)
+                for port in info.get("NetworkSettings", {}).get("Ports", {}).get("5432/tcp", [])
+            )
+        ):
+            raise RuntimeError("owned_postgres_test_container_required")
     env = {**os.environ, "PGPASSWORD": unquote(parts.password or "")}
     args = [
-        "docker",
+        docker,
         "exec",
         "-i",
         "-e",
         "PGPASSWORD",
-        "agnobet-postgres-1",
+        container,
         tool,
         "-h",
         "127.0.0.1",

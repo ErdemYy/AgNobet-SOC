@@ -23,8 +23,11 @@ const securityHeaders = [
 // BFF: the browser only talks to this origin; `/api/*` and `/health/*` are
 // forwarded to the API (server-only address, never NEXT_PUBLIC_*).
 const apiOrigin = resolveApiOrigin(process.env.AGNOBET_API_INTERNAL_URL);
+const distDir=process.env.AGNOBET_WEB_DIST_DIR??".next";
+if(!/^\.next(?:-phase5c-[a-f0-9]{12})?$/.test(distDir))throw new Error("Dedicated Next build directory required");
 
 const nextConfig: NextConfig = {
+  distDir,
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: { root: repoRoot },

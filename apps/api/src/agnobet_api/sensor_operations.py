@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from agnobet_api.audit import audit_request
 from agnobet_api.auth import CurrentAdmin, CurrentUser, require_user
 from agnobet_api.auth_models import SensorRecord
+from agnobet_api.certificate_lifecycle import CertificateStatus, certificate_status
 from agnobet_api.db import AuditEventRecord
 from agnobet_api.sensor_connection import connection_state
 from agnobet_api.sensor_connection_models import SensorHeartbeat
@@ -68,6 +69,7 @@ class SensorAuditInfo(BaseModel):
 
 class SensorOperations(BaseModel):
     sensor_id: UUID
+    certificate: CertificateStatus
     trust_state: Literal[
         "disabled",
         "local_offline",
@@ -172,6 +174,11 @@ async def sensor_operations(
                 ]
             return SensorOperations(
                 sensor_id=sensor_id,
+                certificate=certificate_status(
+                    credential,
+                    datetime.now(UTC),
+                    request.app.state.settings.certificate_expiry_warning_seconds,
+                ),
                 trust_state=trust_state(sensor, enrollment, credential, datetime.now(UTC)),
                 connection_state=connection_state(
                     heartbeat, credential if sensor.enabled else None, datetime.now(UTC)

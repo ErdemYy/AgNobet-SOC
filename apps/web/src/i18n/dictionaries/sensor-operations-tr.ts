@@ -1,4 +1,9 @@
 export const sensorOperationsTr = {
+  databaseUnavailable:"Veritabanı ölçümüne ulaşılamıyor. Eksik makbuz ve migration değerleri bilinmiyor olarak kalır.",
+  certificateStatus:"Sertifika durumu",certificateStates:{valid:"Geçerli",expiring_soon:"Bitiş yaklaşıyor",expired:"Süresi dolmuş",revoked:"İptal edilmiş",not_verified:"Doğrulanmamış",unknown:"Bilinmiyor"},
+  certificateWarning:"Sertifikanın incelenmesi gerekiyor. Heartbeat güncelliği ve envanter kaydı sertifika geçerliliğini kanıtlamaz.",
+  certificateNote:"Backend tarafından doğrulanmış TLS sertifikası verilerinden hesaplanır. Kimlik süresi ve heartbeat ayrı kontrollerdir.",
+  recoverySummary:"Kurtarma özeti",migrationVersion:"Veritabanı migration sürümü",workerReadiness:"Worker hazırlığı",backupVerification:"Yedek doğrulaması",unknownMeasurement:"Ölçülmedi",remainingSeconds:"Kalan saniye",metadata:"Kimlik metadata bilgileri",
   labStorageLimit:"İzole laboratuvar alım sınırı",labStorageWarning:"Laboratuvar DB sınırına yaklaşılıyor veya sınır aşıldı. Kabul hattı güvenli biçimde durabilir; mevcut kanıtlar otomatik silinmez.",
   certificateExpires:"TLS sertifikası son kullanımı (UTC)",
   connectionStates:{not_measured:"Ölçülmüyor",verified_recent:"Yakın zamanda doğrulandı",stale:"Heartbeat eskimiş",credential_unavailable:"Kimlik kullanılamıyor"},

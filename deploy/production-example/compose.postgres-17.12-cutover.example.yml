@@ -1,0 +1,26 @@
+# INACTIVE REVIEW TEMPLATE. Do not run `up` without explicit user authorization.
+# Overlay docker-compose.yml only after a fresh complete backup, an isolated
+# restore, writer quiescence and verification of the NEW external volume.
+# Never set AGNOBET_UPGRADE_VOLUME to agnobet_postgres-data.
+services:
+  postgres:
+    # Supply the reviewed, locally available candidate as repository@sha256:digest.
+    image: ${AGNOBET_UPGRADE_IMAGE:?explicit reviewed local image digest required}
+    pull_policy: never
+    user: "70:70"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 128
+    tmpfs:
+      - /var/run/postgresql:uid=70,gid=70,mode=0770
+      - /tmp:mode=1777
+    volumes:
+      - agnobet-upgrade-data:/var/lib/postgresql/data
+
+volumes:
+  agnobet-upgrade-data:
+    external: true
+    name: ${AGNOBET_UPGRADE_VOLUME:?explicit new restored volume required}

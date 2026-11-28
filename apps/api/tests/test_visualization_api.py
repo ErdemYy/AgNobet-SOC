@@ -40,6 +40,7 @@ def test_no_address_class_invents_a_location(ip: str, synthetic: bool, expected:
     assert address_class(ip, synthetic) == expected
 
 
+@pytest.mark.integration
 async def test_auth_local_policy_and_read_only(ikit: AuthKit) -> None:
     assert (await ikit.client().get(B)).status_code == 401
     signed = await ikit.login("admin")
@@ -49,6 +50,7 @@ async def test_auth_local_policy_and_read_only(ikit: AuthKit) -> None:
     assert (await signed.post(B)).status_code == 405
 
 
+@pytest.mark.integration
 async def test_evidence_membership_pagination_and_replay(ikit: AuthKit) -> None:
     iid = await make_incident(ikit)
     client = await ikit.login("analyst")
@@ -79,6 +81,7 @@ async def test_evidence_membership_pagination_and_replay(ikit: AuthKit) -> None:
         assert await s.scalar(select(func.count()).select_from(DetectionSignalRecord)) == before
 
 
+@pytest.mark.integration
 async def test_hidden_sensors_and_cases_do_not_leak(ikit: AuthKit) -> None:
     iid = await make_incident(ikit, hidden=True, src="10.59.0.66")
     analyst = await ikit.login("analyst")
@@ -111,6 +114,7 @@ async def test_hidden_sensors_and_cases_do_not_leak(ikit: AuthKit) -> None:
     assert visible.json()["observations"]
 
 
+@pytest.mark.integration
 async def test_filters_and_validation(ikit: AuthKit) -> None:
     iid = await make_incident(ikit)
     client = await ikit.login("admin")
@@ -134,6 +138,7 @@ async def test_filters_and_validation(ikit: AuthKit) -> None:
     assert {r["id"] for r in filtered["observations"]} <= covered
 
 
+@pytest.mark.integration
 async def test_intelligence_is_exact_observation_context_and_sensor_scoped(ikit: AuthKit) -> None:
     iid = await make_incident(ikit)
     client = await ikit.login("analyst")

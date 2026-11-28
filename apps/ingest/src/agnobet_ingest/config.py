@@ -17,8 +17,8 @@ from agnobet_api.config import (
 )
 
 # Pinned engine images. Change only together with docs/reports and the ADR.
-SURICATA_IMAGE = "jasonish/suricata:8.0.8"
-ZEEK_IMAGE = "zeek/zeek:9.0.1"
+SURICATA_IMAGE = "agnobet-suricata:8.0.8-runtime"
+ZEEK_IMAGE = "agnobet-zeek:9.0.1-runtime"
 
 
 class IngestSettings(BaseSettings):

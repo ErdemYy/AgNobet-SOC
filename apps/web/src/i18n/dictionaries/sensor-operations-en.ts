@@ -1,5 +1,10 @@
 import type {sensorOperationsTr} from "./sensor-operations-tr";
 export const sensorOperationsEn: typeof sensorOperationsTr = {
+  databaseUnavailable:"The database measurement is unavailable. Missing receipt and migration values remain unknown.",
+  certificateStatus:"Certificate status",certificateStates:{valid:"Valid",expiring_soon:"Expiring soon",expired:"Expired",revoked:"Revoked",not_verified:"Not verified",unknown:"Unknown"},
+  certificateWarning:"The certificate requires attention. Heartbeat freshness and inventory registration do not establish certificate validity.",
+  certificateNote:"Calculated by the backend from verified TLS certificate metadata. Credential lifetime and heartbeat are separate controls.",
+  recoverySummary:"Recovery summary",migrationVersion:"Database migration",workerReadiness:"Worker readiness",backupVerification:"Backup verification",unknownMeasurement:"Not measured",remainingSeconds:"Remaining seconds",metadata:"Identity metadata",
   labStorageLimit:"Isolated laboratory admission limit",labStorageWarning:"The laboratory database is near or above its admission limit. Admission may safely stop; existing evidence is never automatically deleted.",
   certificateExpires:"TLS certificate expires (UTC)",
   connectionStates:{not_measured:"Not measured",verified_recent:"Recently verified",stale:"Stale heartbeat",credential_unavailable:"Credential unavailable"},

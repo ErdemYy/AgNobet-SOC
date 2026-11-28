@@ -1,0 +1,92 @@
+# Offline preparation example. No published ports, public network or automatic migration.
+name: agnobet-production-example
+x-security: &security
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: "no"
+  pids_limit: 128
+  cpus: 1.0
+  mem_limit: 512m
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+services:
+  api:
+    <<: *security
+    profiles: [reviewed-example]
+    image: agnobet-api:prepared
+    build:
+      context: ../..
+      dockerfile: deploy/production-example/Dockerfile.api
+    user: "10001:10001"
+    environment:
+      AGNOBET_ENV: production
+      AGNOBET_DATABASE_URL_FILE: /run/secrets/api_database_url
+      AGNOBET_REDIS_URL_FILE: /run/secrets/api_redis_url
+      AGNOBET_CORS_ORIGINS: https://soc.invalid
+      AGNOBET_ALLOWED_HOSTS: localhost,127.0.0.1
+      AGNOBET_TELEMETRY_ACCESS: disabled
+      AGNOBET_REMOTE_INGESTION_ENABLED: "false"
+      AGNOBET_DESTRUCTIVE_CLEANUP_ENABLED: "false"
+    secrets: [api_database_url, api_redis_url]
+    networks: [control, database, queue]
+    tmpfs: [/tmp:size=16m,mode=1777]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  postgres:
+    <<: *security
+    profiles: [reviewed-example]
+    image: agnobet-postgres:17.12-runtime
+    build:
+      context: ../..
+      dockerfile: deploy/production-example/Dockerfile.postgres
+    user: "70:70"
+    environment:
+      POSTGRES_USER: agnobet_bootstrap
+      POSTGRES_DB: agnobet
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_bootstrap_password
+    secrets: [postgres_bootstrap_password]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    tmpfs: [/tmp:size=16m,mode=1777, /var/run/postgresql:uid=70,gid=70,mode=0770]
+    networks: [database]
+    healthcheck:
+      test: [CMD, pg_isready, -U, agnobet_bootstrap, -d, agnobet]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  redis:
+    <<: *security
+    profiles: [reviewed-example]
+    image: redis:8.2-alpine@sha256:da23c2478319ceb4903857d77a2fd7aa5137d9e9d4c8165dafbacedac6403e95
+    user: "999:999"
+    command: [redis-server, /etc/redis/redis.conf]
+    volumes:
+      - redis-data:/data
+      - ./redis.conf:/etc/redis/redis.conf:ro
+    secrets: [redis_acl, redis_probe_password]
+    networks: [queue]
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$(cat /run/secrets/redis_probe_password)" redis-cli --user health --no-auth-warning ping | grep -qx PONG']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+networks:
+  control: {internal: true}
+  database: {internal: true}
+  queue: {internal: true}
+volumes:
+  postgres-data: {}
+  redis-data: {}
+secrets:
+  api_database_url:
+    file: ${AGNOBET_DEPLOY_SECRETS_DIR:?explicit secret mount directory required}/api_database_url
+  api_redis_url:
+    file: ${AGNOBET_DEPLOY_SECRETS_DIR:?explicit secret mount directory required}/api_redis_url
+  postgres_bootstrap_password:
+    file: ${AGNOBET_DEPLOY_SECRETS_DIR:?explicit secret mount directory required}/postgres_bootstrap_password
+  redis_acl:
+    file: ${AGNOBET_DEPLOY_SECRETS_DIR:?explicit secret mount directory required}/redis_acl
+  redis_probe_password:
+    file: ${AGNOBET_DEPLOY_SECRETS_DIR:?explicit secret mount directory required}/redis_probe_password

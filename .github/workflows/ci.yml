@@ -18,17 +18,8 @@ jobs:
   python:
     runs-on: ubuntu-24.04
     services:
-      postgres:
-        image: postgres:17.6-alpine
-        env:
-          POSTGRES_USER: agnobet
-          POSTGRES_PASSWORD: ci_only_password
-          POSTGRES_DB: agnobet
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U agnobet" --health-interval 5s --health-retries 10
       redis:
-        image: redis:8.2-alpine
+        image: redis:8.2-alpine@sha256:da23c2478319ceb4903857d77a2fd7aa5137d9e9d4c8165dafbacedac6403e95
         ports: ["6379:6379"]
         options: >-
           --health-cmd "redis-cli ping" --health-interval 5s --health-retries 10
@@ -39,6 +30,23 @@ jobs:
       AGNOBET_CORS_ORIGINS: http://127.0.0.1:3000
     steps:
       - uses: actions/checkout@v5
+      - name: Build reviewed offline engines and isolated PostgreSQL
+        run: |
+          docker build -f deploy/production-example/Dockerfile.zeek -t agnobet-zeek:9.0.1-runtime .
+          docker build -f deploy/production-example/Dockerfile.suricata -t agnobet-suricata:8.0.8-runtime .
+          docker build -f deploy/production-example/Dockerfile.postgres -t agnobet-postgres:17.12-runtime .
+          docker run -d --name agnobet-postgres-1 --user 70:70 --read-only \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            --tmpfs /var/lib/postgresql/data:uid=70,gid=70,mode=0700 \
+            --tmpfs /var/run/postgresql:uid=70,gid=70,mode=0770 \
+            --tmpfs /tmp:mode=1777 -p 127.0.0.1:5432:5432 \
+            -e POSTGRES_USER=agnobet -e POSTGRES_DB=agnobet \
+            -e POSTGRES_PASSWORD=ci_only_password agnobet-postgres:17.12-runtime
+          for attempt in $(seq 1 60); do
+            docker exec agnobet-postgres-1 pg_isready -h 127.0.0.1 -U agnobet -d agnobet && break
+            sleep 1
+          done
+          docker exec agnobet-postgres-1 pg_isready -h 127.0.0.1 -U agnobet -d agnobet
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
@@ -48,6 +56,15 @@ jobs:
       - run: uv run mypy
       - run: uv run alembic -c apps/api/alembic.ini upgrade head
       - run: uv run pytest
+      - run: uv run pytest scripts/test_phase5c_reporting.py scripts/test_phase5cr_database.py -q
+      - name: Validate single migration head
+        run: uv run python -c "from agnobet_api.readiness import expected_schema_revision; assert expected_schema_revision() is not None"
+      - name: Scan tracked files for secrets
+        run: uv run python -m scripts.phase5c_secret_scan
+      - name: Audit locked Python dependencies
+        run: |
+          uv export --all-packages --frozen --no-emit-workspace --no-hashes --output-file /tmp/agnobet-requirements.txt > /dev/null
+          uv tool run pip-audit==2.10.1 -r /tmp/agnobet-requirements.txt
 
   web:
     runs-on: ubuntu-24.04
@@ -63,3 +80,30 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+      - name: Audit all JavaScript dependencies
+        run: pnpm audit --audit-level moderate
+
+  container:
+    runs-on: ubuntu-24.04
+    env:
+      AGNOBET_DEPLOY_SECRETS_DIR: /tmp/agnobet-unprovisioned-secrets
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate isolated example configuration
+        run: docker compose -f deploy/production-example/compose.yml --profile reviewed-example config --quiet
+      - name: Build API image without runtime secrets
+        run: docker build -f deploy/production-example/Dockerfile.api -t agnobet-api:prepared .
+      - name: Build non-root PostgreSQL and offline engine candidates
+        run: |
+          docker build -f deploy/production-example/Dockerfile.postgres -t agnobet-postgres:17.12-runtime .
+          docker build -f deploy/production-example/Dockerfile.zeek -t agnobet-zeek:9.0.1-runtime .
+          docker build -f deploy/production-example/Dockerfile.suricata -t agnobet-suricata:8.0.8-runtime .
+      - name: Scan image dependencies
+        run: |
+          failed=0
+          for image in $(docker compose -f deploy/production-example/compose.yml --profile reviewed-example config --images) agnobet-zeek:9.0.1-runtime agnobet-suricata:8.0.8-runtime; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro \
+              aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c \
+              image --scanners vuln --exit-code 1 --severity HIGH,CRITICAL "$image" || failed=1
+          done
+          exit "$failed"

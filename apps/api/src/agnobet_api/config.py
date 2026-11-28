@@ -13,7 +13,9 @@ from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, field_validator, model_validator
-from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, PydanticBaseSettingsSource, SettingsConfigDict
+
+from agnobet_api.runtime_secrets import RuntimeFileSecretSource
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 PLACEHOLDER_MARKER = "CHANGE_ME"
@@ -40,7 +42,25 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
         frozen=True,
+        hide_input_in_errors=True,
     )
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[PydanticBaseSettingsSource, ...]:
+        return (
+            init_settings,
+            RuntimeFileSecretSource(settings_cls),
+            env_settings,
+            dotenv_settings,
+            file_secret_settings,
+        )
 
     env: Environment = "development"
     log_level: LogLevel = "INFO"
@@ -75,6 +95,7 @@ class Settings(BaseSettings):
     needs an explicit acknowledgement and cannot serve the development DB."""
     destructive_cleanup_enabled: Literal[False] = False
     retention_observation_days: int = Field(default=90, ge=1, le=3650)
+    certificate_expiry_warning_seconds: int = Field(default=86400, ge=60, le=90 * 86400)
     storage_database_budget_bytes: int = Field(default=10 * 1024**3, ge=16 * 1024**2, le=1024**4)
     storage_warning_ratio: float = Field(default=0.8, ge=0.5, le=0.99)
 

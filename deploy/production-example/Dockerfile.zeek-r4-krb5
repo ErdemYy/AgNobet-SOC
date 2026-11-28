@@ -1,0 +1,40 @@
+# Candidate only. Build context is the verified, public-only R4 offline bundle.
+# docker build --network=none -f deploy/production-example/Dockerfile.zeek-r4-krb5 -t agnobet-zeek:9.0.1-r4-krb5-candidate data/phase5cr/r4/build-context
+FROM agnobet-zeek:9.0.1-offline-candidate@sha256:26778a6c0f8d036597f65d9519ae75a06463ed2330aa59f804c437eed44448b0 AS build
+USER 0:0
+COPY offline /offline
+COPY offline.list /etc/apt/sources.list.d/r4-offline.list
+# Restrict APT to the complete offline signed repository. Never trust an
+# unsigned mirror, incomplete index, or a package obtained outside its hashes.
+RUN apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/r4-offline.list \
+      -o Dir::Etc::sourceparts=- -o Acquire::Languages=none update --error-on=any \
+    && apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/r4-offline.list \
+      -o Dir::Etc::sourceparts=- install -y --no-install-recommends \
+         gcc make libc6-dev libssl-dev comerr-dev pkg-config bison
+COPY krb5-1.22.3.tar.gz /src/krb5-1.22.3.tar.gz
+RUN echo '0276d83dee90e76d50a506d22901e658212094c1191fc09b8510273b4bfc56195ab1dd1c80b5fd8288b4aa9323c62f0b60ab3f6227ea113b4712bc54cb144abb  /src/krb5-1.22.3.tar.gz' | sha512sum -c - \
+    && tar -xzf /src/krb5-1.22.3.tar.gz -C /src
+WORKDIR /src/krb5-1.22.3/src
+RUN ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu \
+      --with-system-et --with-crypto-impl=openssl --without-tcl --without-ldap \
+      --disable-static \
+    && make -j2 \
+    && make install DESTDIR=/stage
+COPY zeek-r4-package-krb5.sh /package-krb5.sh
+RUN sh /package-krb5.sh
+
+FROM scratch AS packages
+COPY --from=build /out/ /
+
+FROM agnobet-zeek:9.0.1-r3-candidate@sha256:53991d813ebc7543481dab337c04bca22c496f85983b597497460ce13a54e1ff
+USER 0:0
+COPY --from=build /out/ /tmp/krb5-packages/
+RUN cd /tmp/krb5-packages \
+    && sha256sum -c SHA256SUMS \
+    && dpkg -i ./*.deb \
+    && dpkg --audit \
+    && /usr/local/zeek/bin/zeek --version \
+    && ! ldd /usr/local/zeek/bin/zeek | grep -E 'libnode|not found' \
+    && rm -r /tmp/krb5-packages
+USER 10001:10001
+CMD ["zeek", "--version"]

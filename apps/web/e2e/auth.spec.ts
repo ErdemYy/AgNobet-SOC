@@ -36,13 +36,13 @@ test.describe("anonymous access", () => {
     }
   });
 
-  test("a malicious next parameter never leaves the site after login", async ({ page }) => {
+  test("a malicious next parameter never leaves the site after login", async ({ page,baseURL }) => {
     const creds = account("analyst");
     await page.goto(`/login?next=${encodeURIComponent("//evil.example")}`);
     await page.getByTestId("login-username").fill(creds.username);
     await page.getByTestId("login-password").fill(creds.password);
     await page.getByTestId("login-submit").click();
-    await expect(page).toHaveURL(/127\.0\.0\.1:3000\/telemetry$/, { timeout: 20_000 });
+    await expect(page).toHaveURL(`${baseURL}/telemetry`, { timeout: 20_000 });
   });
 
   test("an authenticated visitor on /login is sent on to next", async ({ page }) => {

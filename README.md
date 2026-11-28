@@ -123,12 +123,15 @@ Stop infrastructure with `docker compose down` (add `-v` to delete local data).
 
 ## Offline PCAP analysis (Phase 1)
 
-Engine images (pulled once, exact tags; never `latest`):
+Engine images (built locally from pinned upstream digests; never `latest`):
 
 ```powershell
-docker pull jasonish/suricata:8.0.8
-docker pull zeek/zeek:9.0.1
+docker build -f deploy/production-example/Dockerfile.suricata -t agnobet-suricata:8.0.8-runtime .
+docker build -f deploy/production-example/Dockerfile.zeek -t agnobet-zeek:9.0.1-runtime .
 ```
+
+Phase 5C security acceptance remains **BLOCKED**: Zeek still reports 5 CRITICAL /
+150 HIGH package findings. See the [remediation report](docs/reports/phase-5c-remediation.md).
 
 ```powershell
 # 1. Deterministic synthetic lab PCAP (36 packets: DNS v4/v6, HTTP, TLS, SSH, ICMP)

@@ -5,6 +5,19 @@ const id="01234567-89ab-4cde-8123-456789abcdef";
 const time="2026-11-17T12:00:00Z";
 const sensor={sensor_id:id,trust_state:"approved",connection_state:"not_measured",last_authenticated_heartbeat_at:null,remote_ingestion_enabled:false,synthetic_observations:12,offline_pcap_observations:0,unverified_observations:0,enrollment:{id,expires_at:time,approved_at:time,consumed_at:null,revoked_at:null,certificate_sha256:"a".repeat(64)},credential:null,audit:[]};
 describe("sensor operations boundary",()=>{
+  it("keeps certificate expiry independent of a recent heartbeat",()=>{
+    const credential={id,expires_at:time,revoked_at:null,authenticated_at:time,certificate_expires_at:time};
+    const input={...sensor,trust_state:"enrolled",connection_state:"verified_recent",last_authenticated_heartbeat_at:time,credential,certificate:{state:"expired",expires_at:time,remaining_seconds:0,warning_seconds:86400}};
+    expect(parseSensorOperations(input)?.certificate?.state).toBe("expired");
+    expect(parseSensorOperations({...input,certificate:{...input.certificate,state:"online"}})).toBeNull();
+    expect(parseSensorOperations({...input,credential:{...credential,authenticated_at:null}})).toBeNull();
+    expect(parseSensorOperations({...input,certificate:{...input.certificate,remaining_seconds:Infinity}})).toBeNull();
+  });
+  it("preserves unknown certificate metadata without a fabricated expiry",()=>{
+    const input={...sensor,certificate:{state:"unknown",expires_at:null,remaining_seconds:null,warning_seconds:86400}};
+    expect(parseSensorOperations(input)?.certificate?.remaining_seconds).toBeNull();
+    expect(parseSensorOperations({...input,certificate:{...input.certificate,remaining_seconds:0}})).toBeNull();
+  });
   const verified={...sensor,trust_state:"enrolled",connection_state:"verified_recent",last_authenticated_heartbeat_at:time,credential:{id,expires_at:time,revoked_at:null,authenticated_at:time,certificate_expires_at:time},accepted_batches:2,rejected_batches:1,pending_batches:1,dead_letter_batches:0,last_batch_accepted_at:time,last_batch_rejected_at:time,oldest_pending_at:time};
   it("requires certificate-bound evidence for a recent heartbeat",()=>{
     expect(parseSensorOperations(verified)?.connection_state).toBe("verified_recent");

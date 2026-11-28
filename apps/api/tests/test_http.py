@@ -172,6 +172,8 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
         "/api/v1/admin/sensors/{sensor_id}/enrollments/approve",
         "/api/v1/admin/sensors/{sensor_id}/credentials/revoke",
         "/api/v1/admin/operations",
+        "/api/v1/admin/operations/audit/checkpoint",
+        "/api/v1/admin/operations/recovery/receipts",
         "/api/v1/admin/operations/retention/preview",
         # Phase 2B: read-only detection signals (all GET, same gates as telemetry).
         "/api/v1/detections/signals",

@@ -1,0 +1,54 @@
+# Isolated offline-analysis candidate. The native build and runtime use the same Ubuntu base.
+# For the R7 ABI trial, the build stage can be overridden with the verified R6 Zeek OCI layout.
+FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db AS ubuntu-base
+ARG APT_SNAPSHOT=20261127T180000Z
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get -o Acquire::Retries=2 update --error-on=any \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM ubuntu-base AS build
+RUN apt-get --snapshot "${APT_SNAPSHOT}" -o Acquire::Retries=2 update --error-on=any \
+    && apt-get --snapshot "${APT_SNAPSHOT}" install -y --no-install-recommends \
+       curl bison cmake g++ flex libfl-dev libpcap-dev libssl-dev \
+       make python3 python3-dev swig zlib1g-dev cppzmq-dev libmaxminddb-dev libkrb5-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+RUN curl -fsSL --connect-timeout 20 --max-time 300 \
+       https://github.com/zeek/zeek/releases/download/v9.0.1/zeek-9.0.1.tar.gz -o zeek.tar.gz \
+    && echo 'fbee2eb5ee6ebd64ef0db830fbb9fa1d702d58807643c719e8338a59329197f2  zeek.tar.gz' | sha256sum -c - \
+    && tar -xzf zeek.tar.gz
+WORKDIR /src/zeek-9.0.1
+ARG BUILD_JOBS=4
+RUN ./configure --prefix=/usr/local/zeek --disable-javascript \
+       --disable-zeekctl --disable-zkg --disable-zeek-client --disable-python \
+    && cmake --build build --parallel "${BUILD_JOBS}" \
+    && cmake --install build \
+    && find /usr/local/zeek/bin -type f ! -name zeek -delete
+
+FROM ubuntu-base AS runtime
+RUN apt-get --snapshot "${APT_SNAPSHOT}" -o Acquire::Retries=2 update --error-on=any \
+    && apt-get --snapshot "${APT_SNAPSHOT}" install -y --no-install-recommends --no-remove \
+       libpcap0.8t64 libssl3t64 zlib1g libmaxminddb0 libzmq5 libstdc++6 \
+       libkrb5-3 libgssapi-krb5-2 \
+    && test -z "$(dpkg --audit)" \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=build /usr/local/zeek /usr/local/zeek
+ENV PATH="/usr/local/zeek/bin:$PATH"
+USER 10001:10001
+RUN test "$(zeek --version 2>&1)" = 'zeek version 9.0.1' \
+    && for tool in node nodejs gcc g++ make cmake; do ! command -v "$tool" || exit 1; done \
+    && ldd /usr/local/zeek/bin/zeek > /tmp/zeek-linkage \
+    && ! grep -E 'libnode|not found' /tmp/zeek-linkage \
+    && rm /tmp/zeek-linkage
+CMD ["zeek", "--version"]
+
+FROM runtime AS runtime-minimal
+USER root
+RUN --network=none purge_plan="$(apt-get -s purge mount)" \
+    && test "$(printf '%s\n' "$purge_plan" | awk '$1 == "Purg" || $1 == "Remv" {print $2}')" = mount \
+    && apt-get purge -y mount \
+    && test -z "$(dpkg --audit)" \
+    && ! command -v mount \
+    && ! command -v umount
+USER 10001:10001

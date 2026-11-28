@@ -41,11 +41,16 @@ async def _audit(
     sensor: UUID,
     outcome: AuditOutcome = AuditOutcome.SUCCESS,
     reason: str | None = None,
+    *,
+    correlation_id: str | None = None,
+    previous_state: str | None = None,
+    next_state: str | None = None,
 ) -> None:
+    operation_id = uuid4()
     await record_audit_event(
         session,
         AuditEvent(
-            id=uuid4(),
+            id=operation_id,
             occurred_at=datetime.now(UTC),
             actor_type=ActorType.USER if actor else ActorType.SERVICE,
             actor_id=str(actor) if actor else "sensor-enrollment-core",
@@ -53,7 +58,14 @@ async def _audit(
             target_type="sensor",
             target_id=str(sensor),
             outcome=outcome,
-            details={"remote_ingestion_enabled": False, **({"reason": reason} if reason else {})},
+            request_id=correlation_id or str(operation_id),
+            details={
+                "remote_ingestion_enabled": False,
+                "operation_id": str(operation_id),
+                **({"reason": reason} if reason else {}),
+                **({"previous_state": previous_state} if previous_state else {}),
+                **({"next_state": next_state} if next_state else {}),
+            },
         ),
     )
 

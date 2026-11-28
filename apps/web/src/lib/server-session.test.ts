@@ -42,9 +42,10 @@ const res = (status: number, body: unknown) => new Response(JSON.stringify(body)
 describe("server-side session guard", () => {
   beforeEach(() => {
     store.clear();
+    vi.stubEnv("AGNOBET_API_INTERNAL_URL", undefined);
     vi.stubGlobal("fetch", vi.fn());
   });
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {vi.unstubAllGlobals();vi.unstubAllEnvs();});
 
   it("without a cookie it never calls the API and redirects to login", async () => {
     await expect(guardPage("/telemetry")).rejects.toMatchObject({ to: "/login?next=%2Ftelemetry" });

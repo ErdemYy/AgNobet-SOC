@@ -1,0 +1,16 @@
+# Isolated candidate only. Keep the verified Node-free Zeek 9.0.1 payload.
+# Build: docker build --network=none -f deploy/production-example/Dockerfile.zeek-r3 -t agnobet-zeek:9.0.1-r3-candidate .
+# This removes an unused mount executable; it does not fix the util-linux libraries.
+# Do not promote until the unchanged security AND real PCAP gates pass.
+FROM agnobet-zeek:9.0.1-offline-candidate@sha256:26778a6c0f8d036597f65d9519ae75a06463ed2330aa59f804c437eed44448b0
+USER 0:0
+# Simulation showed that only mount is removed. No essential-package override,
+# autoremove, library deletion, or package database filtering is permitted.
+RUN apt-get purge -y mount \
+    && dpkg --audit \
+    && test ! -e /bin/mount \
+    && test ! -e /bin/umount \
+    && /usr/local/zeek/bin/zeek --version \
+    && ! ldd /usr/local/zeek/bin/zeek | grep -E 'libnode|not found'
+USER 10001:10001
+CMD ["zeek", "--version"]

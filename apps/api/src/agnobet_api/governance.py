@@ -11,12 +11,14 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
-from sqlalchemy import text
+from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from agnobet_api.audit import audit_request
+from agnobet_api.audit_checkpoint import AuditCheckpoint, checkpoint
 from agnobet_api.auth import CurrentAdmin, require_admin
+from agnobet_api.sensor_ingestion_models import SensorBatchReceipt
 from agnobet_api.sensor_limits import LAB_STORAGE_LIMIT_BYTES
 from agnobet_api.telemetry import TelemetryHealth, require_local_access, telemetry_health
 from agnobet_schema.models import AuditOutcome
@@ -37,6 +39,11 @@ class OperationsHealth(BaseModel):
     database_budget_bytes: int
     storage_state: Literal["within_budget", "near_budget", "over_budget", "unknown"]
     observation_retention_days: int
+    migration_version: str | None = None
+    pending_receipts: int | None = None
+    needs_review_receipts: int | None = None
+    worker_readiness: Literal["not_measured"] = "not_measured"
+    backup_verification: Literal["not_measured"] = "not_measured"
     laboratory_database_budget_bytes: int | None = None
     laboratory_storage_state: (
         Literal["within_budget", "near_budget", "over_budget", "unknown"] | None
@@ -48,12 +55,20 @@ async def operations_health(request: Request, admin: CurrentAdmin) -> Operations
     settings = request.app.state.settings
     pipeline = await telemetry_health(request, admin)
     size = None
+    migration, pending, needs_review = None, None, None
     try:
         async with AsyncSession(request.app.state.engine) as session, session.begin():
             await session.execute(text("SET LOCAL statement_timeout = '2000ms'"))
             size = await session.scalar(text("SELECT pg_database_size(current_database())"))
+            migration = await session.scalar(text("SELECT version_num FROM alembic_version"))
+            pending = await session.scalar(
+                text("SELECT count(*) FROM sensor_batch_receipts WHERE status='pending'")
+            )
+            needs_review = await session.scalar(
+                text("SELECT count(*) FROM sensor_batch_receipts WHERE status='dead_letter'")
+            )
     except (SQLAlchemyError, OSError):
-        pass  # unknown, never a fabricated zero or a filesystem-free-space claim
+        size, migration, pending, needs_review = None, None, None, None
     state: Literal["within_budget", "near_budget", "over_budget", "unknown"] = "unknown"
     if size is not None:
         state = (
@@ -82,9 +97,78 @@ async def operations_health(request: Request, admin: CurrentAdmin) -> Operations
         database_budget_bytes=settings.storage_database_budget_bytes,
         storage_state=state,
         observation_retention_days=settings.retention_observation_days,
+        migration_version=migration,
+        pending_receipts=pending,
+        needs_review_receipts=needs_review,
         laboratory_database_budget_bytes=LAB_STORAGE_LIMIT_BYTES if is_lab else None,
         laboratory_storage_state=lab_state,
     )
+
+
+@router.post("/audit/checkpoint", response_model=AuditCheckpoint)
+async def export_audit_checkpoint(request: Request, admin: CurrentAdmin) -> AuditCheckpoint:
+    try:
+        async with AsyncSession(request.app.state.engine) as session, session.begin():
+            result = await checkpoint(session)
+        # The checkpoint precedes this export's audit entry. Audit failure prevents
+        # a successful response; no credential/session/raw audit content is exported.
+        await audit_request(
+            request,
+            "audit.checkpoint.export",
+            AuditOutcome.SUCCESS,
+            target_type="audit_checkpoint",
+            target_id=str(result.operation_id),
+            details={"count": result.count, "sha256": result.sha256, "migration": result.migration},
+        )
+        return result
+    except (SQLAlchemyError, OSError, ValueError) as exc:
+        raise HTTPException(503, "operations_unavailable") from exc
+
+
+class RecoveryReceipt(BaseModel):
+    id: str
+    status: Literal["pending", "dead_letter"]
+    received_at: datetime
+    last_published_at: datetime | None
+    delivery_attempts: int
+    reconciliation_due: bool
+
+
+@router.get("/recovery/receipts", response_model=list[RecoveryReceipt])
+async def inspect_recovery(request: Request, admin: CurrentAdmin) -> list[RecoveryReceipt]:
+    """Bounded metadata only; manual retry remains the existing local ADMIN CLI."""
+    try:
+        async with AsyncSession(request.app.state.engine) as session, session.begin():
+            await session.execute(text("SET LOCAL statement_timeout = '2000ms'"))
+            rows = (
+                await session.scalars(
+                    select(SensorBatchReceipt)
+                    .where(SensorBatchReceipt.status.in_(["pending", "dead_letter"]))
+                    .order_by(SensorBatchReceipt.received_at, SensorBatchReceipt.id)
+                    .limit(50)
+                )
+            ).all()
+            now = datetime.now(UTC)
+            return [
+                RecoveryReceipt(
+                    id=row.id,
+                    status=row.status,
+                    received_at=row.received_at,
+                    last_published_at=row.last_published_at,
+                    delivery_attempts=row.delivery_attempts,
+                    reconciliation_due=(
+                        row.status == "pending"
+                        and (
+                            row.last_published_at is None
+                            or (now - row.last_published_at).total_seconds()
+                            >= min(300, 30 * 2 ** max(0, min(row.delivery_attempts, 5) - 1))
+                        )
+                    ),
+                )
+                for row in rows
+            ]
+    except (SQLAlchemyError, OSError) as exc:
+        raise HTTPException(503, "operations_unavailable") from exc
 
 
 class RetentionCandidate(BaseModel):
@@ -93,6 +177,7 @@ class RetentionCandidate(BaseModel):
     has_signal_reference: bool
     has_intelligence_reference: bool
     has_ml_reference: bool
+    has_sensor_receipt_reference: bool
     eligible_for_deletion: Literal[False] = False
     reason: Literal["evidence_dependency", "manual_review_required"]
 

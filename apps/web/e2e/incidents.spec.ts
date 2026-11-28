@@ -213,7 +213,7 @@ test("navigation offers incidents to both roles in TR and EN", async ({ page }) 
   await signIn(page, "analyst", "/incidents");
   await expect(page.getByTestId("nav-incidents").first()).toBeAttached();
   await expect(page.getByTestId("nav-incidents").first()).toHaveText(/Olaylar/);
-  await page.context().addCookies([{ name: "agnobet-locale", value: "en", url: "http://127.0.0.1:3000" }]);
+  await page.context().addCookies([{ name: "agnobet-locale", value: "en", url: new URL(page.url()).origin }]);
   await page.reload();
   await expect(page.getByTestId("nav-incidents").first()).toHaveText(/Incidents/);
 });

@@ -1,0 +1,44 @@
+# Candidate only: retain Zeek 9.0.1 while excluding optional JavaScript at build time.
+# Promote only after real-engine regression and an unchanged HIGH/CRITICAL gate.
+FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS build
+RUN apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 update --error-on=any \
+    && apt-get install -y --no-install-recommends ca-certificates curl bison cmake \
+       g++ flex libfl-dev libpcap-dev libssl-dev make python3 python3-dev \
+       swig zlib1g-dev cppzmq-dev libmaxminddb-dev libkrb5-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+# Digest published by the upstream GitHub release asset API, not a mutable tag.
+RUN curl -fsSL https://github.com/zeek/zeek/releases/download/v9.0.1/zeek-9.0.1.tar.gz -o zeek.tar.gz \
+    && echo 'fbee2eb5ee6ebd64ef0db830fbb9fa1d702d58807643c719e8338a59329197f2  zeek.tar.gz' | sha256sum -c - \
+    && tar -xzf zeek.tar.gz
+WORKDIR /src/zeek-9.0.1
+ARG BUILD_JOBS=2
+RUN ./configure --prefix=/usr/local/zeek --disable-javascript \
+       --disable-zeekctl --disable-zkg --disable-zeek-client --disable-python \
+    && cmake --build build --parallel ${BUILD_JOBS} \
+    && cmake --install build
+
+# Runtime backports: Kerberos (DSA-6650-1) and Zstandard (DSA-6657-1).
+# Keep their real Debian package metadata visible to vulnerability scanners.
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+RUN apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 update --error-on=any \
+    && apt-get install -y --no-install-recommends --no-remove libpcap0.8t64 libssl3t64 \
+       zlib1g libmaxminddb0 libzmq5 libstdc++6 libzstd1=1.5.7+dfsg-1+deb13u1 \
+       libkrb5-3=1.21.3-5+deb13u2 libk5crypto3=1.21.3-5+deb13u2 \
+       libkrb5support0=1.21.3-5+deb13u2 libgssapi-krb5-2=1.21.3-5+deb13u2 \
+    && purge_plan="$(apt-get -s purge mount)" \
+    && test "$(printf '%s\n' "$purge_plan" | awk '$1 == "Purg" || $1 == "Remv" { print $2 }')" = mount \
+    && apt-get purge -y mount \
+    && test -z "$(dpkg --audit)" \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=build /usr/local/zeek /usr/local/zeek
+RUN find /usr/local/zeek/bin -type f ! -name zeek -delete \
+    && /usr/local/zeek/bin/zeek --version \
+    && ! command -v node \
+    && ! command -v nodejs \
+    && ldd /usr/local/zeek/bin/zeek > /tmp/zeek-libraries \
+    && ! grep -E 'libnode|not found' /tmp/zeek-libraries \
+    && rm /tmp/zeek-libraries
+ENV PATH="/usr/local/zeek/bin:$PATH"
+USER 10001:10001
+CMD ["zeek", "--version"]

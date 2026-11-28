@@ -101,6 +101,8 @@ async def test_enrollment_heartbeat_and_closed_admission(
         "untrusted",
         "wrong_server_ca",
         "expired",
+        "not_yet_valid",
+        "missing_client_auth",
         "unenrolled",
         "wrong_sensor",
         "revoked",
@@ -114,7 +116,15 @@ async def test_connection_refusals(
     sensor, actor, enrolled_client = await enrolled(kit, pki, endpoint)
     body = {"sensor_id": str(sensor), "sequence": 1, "sent_at": datetime.now(UTC).isoformat()}
     client = enrolled_client
-    if case in {"no_cert", "untrusted", "wrong_server_ca", "expired", "unenrolled"}:
+    tls_cases = {
+        "no_cert",
+        "untrusted",
+        "wrong_server_ca",
+        "expired",
+        "not_yet_valid",
+        "missing_client_auth",
+    }
+    if case in tls_cases | {"unenrolled"}:
         await enrolled_client.close()
         if case == "no_cert":
             context = pki.client()
@@ -124,7 +134,12 @@ async def test_connection_refusals(
                 other = tmp_path / "other"
                 other.mkdir()
                 issuer = LaboratoryPKI(other)
-            cert, key, _ = issuer.leaf(sensor, expired=case == "expired")
+            cert, key, _ = issuer.leaf(
+                sensor,
+                expired=case == "expired",
+                not_yet_valid=case == "not_yet_valid",
+                client_auth=case != "missing_client_auth",
+            )
             context = pki.client(cert, key)
             if case == "wrong_server_ca":
                 other = tmp_path / "wrong-server-trust"
@@ -142,7 +157,7 @@ async def test_connection_refusals(
     else:
         body["trusted_origin"] = "real"
     async with client:
-        if case in {"no_cert", "untrusted", "wrong_server_ca", "expired"}:
+        if case in tls_cases:
             with pytest.raises(aiohttp.ClientError):
                 async with client.post(endpoint + "/sensor/v1/heartbeat", json=body):
                     pytest.fail("invalid TLS identity reached HTTP")

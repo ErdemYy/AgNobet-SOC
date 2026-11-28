@@ -34,6 +34,12 @@ the origin follows the *traffic source*, not the engine. The database enforces
 | Suricata 8.0.8 | `jasonish/suricata:8.0.8` | `sha256:d5a3a178…bda2c3` | uid/gid **998** (image's own unprivileged `suricata` user) |
 | Zeek 9.0.1 | `zeek/zeek:9.0.1` | `sha256:524cb0ce…249dd0` | uid/gid **65534** (`nobody`) |
 
+2026-11-19 packaging amendment: this table identifies the upstream binary sources.
+The runtime defaults are now locally built `agnobet-suricata:8.0.8-runtime` and
+`agnobet-zeek:9.0.1-runtime`; see ADR-014 and the Phase 5C remediation report.
+Parser versions, users, mounts and offline isolation remain the same. Zeek's
+HIGH/CRITICAL gate still fails; the packaging change is not security acceptance.
+
 Every run: `--network none`, `--read-only` root FS, `--cap-drop ALL`,
 `--security-opt no-new-privileges`, `--pids-limit 256`, memory/CPU limits, a
 64 MiB `noexec` tmpfs, a hard wall-clock timeout (container killed on expiry),

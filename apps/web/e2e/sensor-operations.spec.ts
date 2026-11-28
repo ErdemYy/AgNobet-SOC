@@ -71,6 +71,6 @@ test("operations errors and empty inventory remain explicit",async({page})=>{
 test("retention preview cannot delete evidence",async({page})=>{
   await signIn(page,"admin","/sensors");
   const section=page.getByTestId("operations-health");await expect(section).toHaveAttribute("data-state","ready");
-  await section.locator("summary").click();await section.getByRole("button",{name:"Dry-run çalıştır"}).click();
+  await section.locator("summary").filter({hasText:"Saklama politikası"}).click();await section.getByRole("button",{name:"Dry-run çalıştır"}).click();
   await expect(section).toContainText("Silme yetkisi verilmedi");
 });

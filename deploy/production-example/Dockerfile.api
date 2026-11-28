@@ -1,0 +1,23 @@
+# Preparation only: no image push or service exposure is performed by this file.
+FROM python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89 AS build
+WORKDIR /opt/agnobet
+RUN pip install --no-cache-dir uv==0.12.23
+COPY pyproject.toml uv.lock ./
+COPY apps/ ./apps/
+COPY packages/ ./packages/
+RUN uv sync --frozen --package agnobet-api --no-dev
+
+FROM python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+# Vendor-fixed Kerberos runtime; retain the locked Python dependency set.
+RUN apk add --no-cache krb5-libs=1.22.3-r0
+# Vendor fixes confirmed against the runtime package inventory. pip is a build
+# tool, unused by the application virtualenv; do not ship it in the runtime.
+RUN apk add --no-cache libssl3=3.5.9-r1 libcrypto3=3.5.9-r1 zlib=1.4-r0 \
+    && python -m pip uninstall -y pip
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/opt/agnobet/.venv/bin:$PATH"
+WORKDIR /opt/agnobet
+COPY --from=build /opt/agnobet /opt/agnobet
+USER 10001:10001
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2).close()"]
+# Proxy headers cannot manufacture a local client. No sensor listener or worker.
+CMD ["uvicorn", "agnobet_api.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--no-server-header"]

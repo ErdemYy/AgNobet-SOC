@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import base64
 import ipaddress
 import os
-import shutil
 import ssl
 import subprocess
 from datetime import UTC, datetime, timedelta
@@ -20,39 +20,52 @@ from pydantic import SecretStr
 from agnobet_api.sensor_tls import SENSOR_URI_PREFIX, server_context
 
 
+def run_windows_acl_script(path: Path, script: str) -> bool:
+    """Pass a fixed ACL script and its literal path separately."""
+    command = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
+    # PowerShell 7's module path can shadow Windows PowerShell's ACL cmdlets.
+    env = {key: value for key, value in os.environ.items() if key.upper() != "PSMODULEPATH"}
+    env["AGNOBET_PRIVATE_DIRECTORY"] = str(path)
+    result = subprocess.run(  # noqa: S603 - fixed executable and caller-supplied script literal
+        [
+            "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-EncodedCommand",
+            command,
+        ],
+        env=env,
+        capture_output=True,
+        check=False,
+    )
+    return result.returncode == 0
+
+
 class LaboratoryPKI:
     def __init__(self, root: Path) -> None:
-        if any(root.iterdir()):
+        if root.is_symlink() or root.is_junction() or any(root.iterdir()):
             raise ValueError("new_empty_laboratory_directory_required")
         self.root = root
         if os.name == "nt":
-            sid = (
-                subprocess.check_output(  # noqa: S603 - resolved Windows system executable
-                    [
-                        shutil.which("whoami") or "C:/Windows/System32/whoami.exe",
-                        "/user",
-                        "/fo",
-                        "csv",
-                        "/nh",
-                    ],
-                    text=True,
-                )
-                .strip()
-                .split(",")[-1]
-                .strip('"')
-            )
-            subprocess.run(  # noqa: S603
-                [
-                    shutil.which("icacls") or "C:/Windows/System32/icacls.exe",
-                    str(root),
-                    "/inheritance:r",
-                    "/grant:r",
-                    f"*{sid}:(OI)(CI)F",
-                    "*S-1-5-18:(OI)(CI)F",
-                ],
-                check=True,
-                capture_output=True,
-            )
+            script = """$ErrorActionPreference = 'Stop'
+            $directory = [IO.DirectoryInfo]::new($env:AGNOBET_PRIVATE_DIRECTORY)
+            $user = [Security.Principal.WindowsIdentity]::GetCurrent().User
+            $system = [Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+            $access = [Security.AccessControl.AccessControlSections]::Access
+            $acl = $directory.GetAccessControl($access)
+            $acl.SetAccessRuleProtection($true, $false)
+            foreach ($entry in @($acl.Access)) {
+                $acl.RemoveAccessRuleSpecific($entry)
+            }
+            foreach ($sid in @($user, $system)) {
+                $rule = [Security.AccessControl.FileSystemAccessRule]::new(
+                    $sid, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow')
+                $acl.AddAccessRule($rule)
+            }
+            $directory.SetAccessControl($acl)
+            """
+            if not run_windows_acl_script(root, script):
+                raise ValueError("private_directory_acl_required")
         else:
             root.chmod(0o700)
         self.key = ec.generate_private_key(ec.SECP256R1())
@@ -114,7 +127,14 @@ class LaboratoryPKI:
         result.root, result.ca_path, result.ca, result.key = root, root / "ca.pem", ca, key
         return result
 
-    def leaf(self, sensor: UUID | None, *, expired: bool = False) -> tuple[Path, Path, str]:
+    def leaf(
+        self,
+        sensor: UUID | None,
+        *,
+        expired: bool = False,
+        not_yet_valid: bool = False,
+        client_auth: bool = True,
+    ) -> tuple[Path, Path, str]:
         key = ec.generate_private_key(ec.SECP256R1())
         name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Disposable TLS test leaf")])
         now = datetime.now(UTC)
@@ -129,7 +149,9 @@ class LaboratoryPKI:
             .issuer_name(self.ca.subject)
             .public_key(key.public_key())
             .serial_number(x509.random_serial_number())
-            .not_valid_before(now - timedelta(days=1))
+            .not_valid_before(
+                now + timedelta(hours=1) if not_yet_valid else now - timedelta(days=1)
+            )
             .not_valid_after(
                 now - timedelta(minutes=1)
                 if expired
@@ -144,7 +166,7 @@ class LaboratoryPKI:
                 x509.ExtendedKeyUsage(
                     [
                         ExtendedKeyUsageOID.SERVER_AUTH
-                        if sensor is None
+                        if sensor is None or not client_auth
                         else ExtendedKeyUsageOID.CLIENT_AUTH
                     ]
                 ),

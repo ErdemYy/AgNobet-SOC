@@ -5,10 +5,12 @@ import {isUuid} from "./incidents";
 
 export const TRUST_STATES = ["disabled","local_offline","unprepared","pending","approved","credential_prepared","enrolled","expired","revoked"] as const;
 export type TrustState = typeof TRUST_STATES[number];
+export const CERTIFICATE_STATES=["valid","expiring_soon","expired","revoked","not_verified","unknown"] as const;
 const date = (value: unknown): value is string => typeof value === "string" && Number.isFinite(Date.parse(value));
 const nullableDate = (value: unknown): value is string|null => value === null || date(value);
 const count = (value: unknown): value is number => typeof value === "number" && Number.isSafeInteger(value) && value>=0;
 export interface SensorOperations {
+  certificate?:{state:typeof CERTIFICATE_STATES[number];expires_at:string|null;remaining_seconds:number|null;warning_seconds:number};
   sensor_id:string;trust_state:TrustState;connection_state:"not_measured"|"verified_recent"|"stale"|"credential_unavailable";last_authenticated_heartbeat_at:string|null;remote_ingestion_enabled:false;
   last_batch_accepted_at?:string|null;last_batch_rejected_at?:string|null;oldest_pending_at?:string|null;
   accepted_batches?:number;rejected_batches?:number;pending_batches?:number;dead_letter_batches?:number;
@@ -26,18 +28,27 @@ export function parseSensorOperations(value:unknown):SensorOperations|null {
   if(c!==null&&(!isRec(c)||!isUuid(c.id)||!date(c.expires_at)||!nullableDate(c.revoked_at)))return null;
   if(c!==null&&isRec(c)&&c.authenticated_at!==undefined&&!nullableDate(c.authenticated_at))return null;
   if(c!==null&&isRec(c)&&c.certificate_expires_at!==undefined&&!nullableDate(c.certificate_expires_at))return null;
+  const cert=value.certificate;
+  if(cert!==undefined){
+    if(!isRec(cert)||!oneOf(cert.state,CERTIFICATE_STATES)||!nullableDate(cert.expires_at)||!count(cert.warning_seconds)||(cert.remaining_seconds!==null&&(typeof cert.remaining_seconds!=="number"||!Number.isSafeInteger(cert.remaining_seconds))))return null;
+    if((cert.expires_at===null)!==(cert.remaining_seconds===null))return null;
+    if(["valid","expiring_soon","expired"].includes(String(cert.state))&&(!isRec(c)||!date(c.authenticated_at)||c.revoked_at!==null||cert.expires_at!==c.certificate_expires_at))return null;
+    if(cert.state==="revoked"&&(!isRec(c)||!date(c.revoked_at)))return null;
+  }
   if(value.connection_state==="verified_recent"&&(!isRec(c)||!date(c.authenticated_at)||c.revoked_at!==null))return null;
   if(!value.audit.every(r=>isRec(r)&&date(r.occurred_at)&&typeof r.action==="string"&&typeof r.outcome==="string"))return null;
   return value as unknown as SensorOperations;
 }
 const STORAGE_STATES=["within_budget","near_budget","over_budget","unknown"] as const;
 export interface OperationsHealth {
+  migration_version?:string|null;pending_receipts?:number|null;needs_review_receipts?:number|null;worker_readiness?:"not_measured";backup_verification?:"not_measured";
   laboratory_database_budget_bytes?:number|null;laboratory_storage_state?:"within_budget"|"near_budget"|"over_budget"|"unknown"|null;
   checked_at:string;remote_ingestion_enabled:false;cleanup_enabled:false;pipeline:TelemetryHealth;database_bytes:number|null;database_budget_bytes:number;storage_state:typeof STORAGE_STATES[number];observation_retention_days:number;
 }
 export function parseOperationsHealth(value:unknown):OperationsHealth|null {
   if(!isRec(value)||!date(value.checked_at)||value.remote_ingestion_enabled!==false||value.cleanup_enabled!==false||!parseHealth(value.pipeline)||(value.database_bytes!==null&&!count(value.database_bytes))||!count(value.database_budget_bytes)||value.database_budget_bytes===0||!oneOf(value.storage_state,STORAGE_STATES)||!count(value.observation_retention_days))return null;
   const budget=value.laboratory_database_budget_bytes,state=value.laboratory_storage_state;
+  if(![value.pending_receipts,value.needs_review_receipts].every(v=>v===undefined||v===null||count(v))||(value.migration_version!==undefined&&value.migration_version!==null&&(typeof value.migration_version!=="string"||!/^[a-zA-Z0-9_]{1,32}$/.test(value.migration_version)))||(value.worker_readiness!==undefined&&value.worker_readiness!=="not_measured")||(value.backup_verification!==undefined&&value.backup_verification!=="not_measured"))return null;
   if(budget!==undefined&&(budget!==null&&(!count(budget)||budget===0)))return null;
   if(state!==undefined&&state!==null&&!oneOf(state,STORAGE_STATES))return null;
   if((budget===undefined)!==(state===undefined)||(budget===null)!==(state===null))return null;
