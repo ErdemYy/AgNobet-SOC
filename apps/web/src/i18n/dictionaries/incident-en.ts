@@ -145,13 +145,13 @@ export const incidentEn: typeof incidentTr = {
     loading: "Loading incidents…",
     states: {
       emptyTitle: "No incidents yet",
-      emptyBody:
-        "The correlation worker has not created any incident yet. This does not mean the network is free of problems; it only means no configured correlation rule was satisfied.",
+      emptyBody: "No cases are visible. On a fresh setup, start with the synthetic sample in Telemetry. If detection signals exist, check the correlation worker's progress.",
       noMatchTitle: "No matching incidents",
-      noMatchBody: "No incident matches the selected filters.",
+      noMatchBody: "No incident matches the selected filters. Expand the date range or reset the filters.",
       errorTitle: "Incidents could not be loaded",
       unavailableTitle: "Incident data is currently unavailable",
-      unavailableBody: "The database could not be reached. Try again once system status recovers.",
+      unavailableBody: "Cases could not be retrieved. Try again once the local services are ready.",
+      diagnostic: "Error details",
       retry: "Try again",
     },
     errors: {
@@ -312,7 +312,9 @@ export const incidentEn: typeof incidentTr = {
       overrideRevert: "reverted to the computed value",
       unknownUser: "unknown user",
     },
+    signalScope: "Cases containing this detection",
     evidence: {
+      openObservation: "Open source observation",
       title: "Evidence and provenance",
       lead: "Every incident is traceable to its source: PCAP → engine record → network event → detection signal → incident.",
       loading: "Loading evidence chain…",

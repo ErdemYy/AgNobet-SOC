@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useSession } from "@/components/auth/session-provider";
+import { EMPTY_FILTERS, listSignals, titleOf } from "@/lib/detections";
+import { useResource } from "../ui/use-resource";
 import { createPortal } from "react-dom";
 import { CopyValue } from "../ui/soc";
 import { useModalEnvironment } from "../ui/use-modal-environment";
@@ -34,6 +38,11 @@ function errorHint(labels: TelemetryLabels, code: string): string {
   return hints[code] ?? labels.states.errorHints.unknown;
 }
 
+function safeDetailCode(failure: TelemetryFailure, labels: TelemetryLabels) {
+  const code = failureCode(failure);
+  return failure.kind !== "api" || Object.hasOwn(labels.states.errorHints, code) ? code : `HTTP ${failure.status}`;
+}
+
 /**
  * Modal drawer with the full record of one observation. Mounted only while
  * open (parent keys it by event id), so mount == open: focus moves into the
@@ -45,11 +54,15 @@ export function EventDetailDrawer({
   labels,
   onClose,
   onUnauthorized,
+  showRelationships = false,
+  locale = "tr",
 }: {
   apiUrl?: string;
   eventId: string;
   labels: TelemetryLabels;
   onClose: () => void;
+  showRelationships?: boolean;
+  locale?: string;
   /** Called when the API answers 401 (session ended). */
   onUnauthorized?: () => void;
 }) {
@@ -165,14 +178,15 @@ export function EventDetailDrawer({
           {state.status === "error" && (
             <div role="alert" className="py-6" data-testid="event-detail-error">
               <p className="font-display text-lg font-semibold text-danger">{t.error}</p>
-              <p className="mt-2 text-sm text-muted">{errorHint(labels, failureCode(state.failure))}</p>
+              <p className="mt-2 text-sm text-muted">{errorHint(labels, safeDetailCode(state.failure, labels))}</p>
               <p className="mt-3 font-mono text-xs text-fg">
-                {labels.states.errorCode}: <span data-testid="event-detail-error-code">{failureCode(state.failure)}</span>
+                {labels.states.errorCode}: <span data-testid="event-detail-error-code">{safeDetailCode(state.failure, labels)}</span>
               </p>
             </div>
           )}
 
-          {state.status === "ready" && <DetailBody detail={state.detail} labels={labels} dash={dash} />}
+          {state.status === "ready" && <DetailBody detail={state.detail} labels={labels} dash={dash}
+            related={showRelationships ? <RelatedSignals id={state.detail.id} labels={labels} locale={locale} /> : undefined} />}
         </div>
       </div>
     </div>,
@@ -180,7 +194,29 @@ export function EventDetailDrawer({
   );
 }
 
-function DetailBody({ detail, labels, dash }: { detail: EventDetail; labels: TelemetryLabels; dash: string }) {
+function RelatedSignals({ id, labels, locale }: {id: string; labels: TelemetryLabels; locale: string}) {
+  const {request} = useSession();
+  const [revision, retry] = useState(0);
+  const result = useResource(useCallback((signal: AbortSignal) =>
+    listSignals(request, {...EMPTY_FILTERS, event_id: id}, 0, signal, 5), [request, id]), revision);
+  const t = labels.detail;
+  return <Section title={t.relatedSignals}>
+    <div data-testid="event-related-signals" data-state={result.status}>
+      {result.status === "loading" && <p role="status" className="text-sm text-muted">{t.loading}</p>}
+      {result.status === "error" && <p role="alert" className="text-sm text-muted">{t.relatedUnavailable} <button type="button" className="text-primary underline" onClick={() => retry(n => n + 1)}>{labels.states.retry}</button></p>}
+      {result.status === "ready" && (result.data.items.length ? <>
+        <ul className="space-y-2">{result.data.items.map(signal => <li key={signal.id}>
+          <Link className="text-primary underline [overflow-wrap:anywhere]" data-testid="event-signal-link" href={`/detections?signal=${encodeURIComponent(signal.id)}`}>{titleOf(signal, locale)}</Link>
+        </li>)}</ul>
+        {result.data.total > result.data.items.length && <Link href={`/detections?event=${encodeURIComponent(id)}`} className="mt-2 inline-block text-primary underline">{t.relatedSignals} ({result.data.total})</Link>}
+      </> : <p className="text-sm text-muted">{t.noRelatedSignals}</p>)}
+    </div>
+  </Section>;
+}
+
+function DetailBody({ detail, labels, dash, related }: {
+  detail: EventDetail; labels: TelemetryLabels; dash: string; related?: React.ReactNode;
+}) {
   const t = labels.detail;
   const attributes = Object.entries(detail.attributes).sort(([a], [b]) => a.localeCompare(b));
   const { source, provenance } = detail;
@@ -216,6 +252,8 @@ function DetailBody({ detail, labels, dash }: { detail: EventDetail; labels: Tel
           <Field label={t.observedAt} mono>
             {formatTimestamp(detail.observed_at)}
           </Field>
+          <Field label={t.ingestedTime} mono>{formatTimestamp(provenance.ingested_at) ?? dash}</Field>
+          <Field label={t.processingTime} mono>{formatTimestamp(provenance.persisted_at) ?? dash}</Field>
           <Field label={t.engineEvent} mono>
             {detail.engine_event_type}
           </Field>
@@ -246,6 +284,7 @@ function DetailBody({ detail, labels, dash }: { detail: EventDetail; labels: Tel
         </dl>
       </Section>
 
+      {related}
       <Section title={t.attributes}>
         {attributes.length === 0 ? (
           <p className="text-sm text-muted">{t.noAttributes}</p>

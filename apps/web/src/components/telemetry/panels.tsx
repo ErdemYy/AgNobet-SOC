@@ -81,6 +81,11 @@ export function LastRunCard({ run, labels, locale }: { run: RunItem; labels: Tel
   const t = labels.run;
   const dash = labels.source.unknown;
   const hash = run.pcap_sha256;
+  const issue = run.error_code;
+  const missingEngine = issue === "docker_missing" || issue === "version_unavailable" || issue === "version_timeout";
+  const safeIssue = missingEngine || issue === "redis_unavailable" || issue === "backpressure_timeout"
+    || issue === "engine_failed" || issue === "suricata_no_eve_output"
+    || (issue !== null && /^(suricata|zeek)_(timeout|exit_\d{1,3})$/.test(issue));
   const engineStatus = (status: string | null) => (
     <span className={status ? (ENGINE_STATUS_TONE[status] ?? "text-fg") : "text-muted"}>
       {status ? labelOf(t.engineStatuses, status) : dash}
@@ -111,10 +116,11 @@ export function LastRunCard({ run, labels, locale }: { run: RunItem; labels: Tel
         <Field label={t.classification}>{labelOf(t.classifications, run.classification)}</Field>
         <Field label={t.status}>
           <span className={run.status === "failed" ? "text-danger" : "text-fg"}>{labelOf(t.statuses, run.status)}</span>
-          {run.error_code && (
-            <span className="ml-2 font-mono text-xs text-danger">
-              {t.error}: {run.error_code}
-            </span>
+          {issue && (
+            <div className="mt-1 space-y-1 text-xs text-danger" data-testid="run-error">
+              <p>{missingEngine ? labels.states.engineHint : issue === "redis_unavailable" ? labels.states.queueHint : labels.states.runFailed}</p>
+              {safeIssue && <code>{t.error}: {issue}</code>}
+            </div>
           )}
         </Field>
         <Field label={`${t.suricata}${run.suricata_version ? ` ${run.suricata_version}` : ""}`}>{engineStatus(run.suricata_status)}</Field>

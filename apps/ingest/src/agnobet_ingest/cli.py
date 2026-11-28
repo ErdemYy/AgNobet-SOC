@@ -22,14 +22,16 @@ from typing import Any
 
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
+from sqlalchemy import select, text
 
 from agnobet_api.config import get_worker_settings as get_settings
 from agnobet_api.db import create_engine
 from agnobet_api.log import configure_logging
+from agnobet_api.telemetry_models import AnalysisRun
 from agnobet_ingest.config import IngestSettings, get_ingest_settings
 from agnobet_ingest.engines import EngineError
 from agnobet_ingest.fixture import write_fixture
-from agnobet_ingest.pcap import PcapRejected
+from agnobet_ingest.pcap import PcapRejected, validate_pcap
 from agnobet_ingest.pipeline import Classification, analyze_pcap
 from agnobet_ingest.streams import StreamConsumer, ensure_group
 
@@ -71,10 +73,48 @@ def cmd_fixture(args: argparse.Namespace, settings: IngestSettings) -> int:
 async def cmd_analyze(args: argparse.Namespace, settings: IngestSettings) -> int:
     db, redis = create_engine(get_settings()), _redis()
     try:
-        outcome = await analyze_pcap(
-            Path(args.pcap), Classification(args.classification),
-            settings=settings, db=db, redis=redis,
-        )  # fmt: skip
+        path, classification = Path(args.pcap), Classification(args.classification)
+        if args.reuse_existing:
+            info = validate_pcap(path, max_bytes=settings.max_pcap_bytes)
+            key = hashlib.sha256(f"pcap-reuse:{classification.value}:{info.sha256}".encode())
+            lock_id = int.from_bytes(key.digest()[:8], "big", signed=True)
+            async with db.begin() as connection:
+                await connection.execute(
+                    text("SELECT pg_advisory_xact_lock(:key)"), {"key": lock_id}
+                )
+                prior = (
+                    await connection.execute(
+                        select(AnalysisRun.id, AnalysisRun.status)
+                        .where(
+                            AnalysisRun.pcap_sha256 == info.sha256,
+                            AnalysisRun.classification == classification.value,
+                            AnalysisRun.status.in_(("published", "persisted")),
+                        )
+                        .order_by(AnalysisRun.started_at.desc(), AnalysisRun.id.desc())
+                        .limit(1)
+                    )
+                ).first()
+                if validate_pcap(path, max_bytes=settings.max_pcap_bytes).sha256 != info.sha256:
+                    _print({"status": "rejected", "code": "input_changed"})
+                    return 2
+                if prior is not None:
+                    _print(
+                        {
+                            "status": "reused",
+                            "run_id": str(prior.id),
+                            "run_status": prior.status,
+                            "pcap_sha256": info.sha256,
+                            "classification": classification.value,
+                        }
+                    )
+                    return 0
+                outcome = await analyze_pcap(
+                    path, classification, settings=settings, db=db, redis=redis
+                )
+        else:
+            outcome = await analyze_pcap(
+                path, classification, settings=settings, db=db, redis=redis
+            )
     except PcapRejected as exc:
         _print({"status": "rejected", "code": exc.code, "reason": str(exc)})
         return 2
@@ -143,6 +183,11 @@ def main(argv: list[str] | None = None) -> int:
     p_an = sub.add_parser("analyze", help="analyse one explicitly selected PCAP/PCAPNG file")
     p_an.add_argument("pcap")
     p_an.add_argument("--classification", required=True, choices=[c.value for c in Classification])
+    p_an.add_argument(
+        "--reuse-existing",
+        action="store_true",
+        help="Reuse a published or persisted run of the same PCAP and classification.",
+    )
     p_con = sub.add_parser("consume", help="run the Redis Streams → PostgreSQL consumer")
     p_con.add_argument("--until-idle", action="store_true", help="exit when no work remains")
     p_con.add_argument("--name", help="stable consumer name (for restart recovery)")

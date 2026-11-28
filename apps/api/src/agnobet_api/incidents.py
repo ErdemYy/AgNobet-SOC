@@ -42,6 +42,7 @@ from agnobet_api.audit import audit_request
 from agnobet_api.auth import CurrentUser, Principal, require_user
 from agnobet_api.auth_models import SensorRecord, User
 from agnobet_api.detection_models import DetectionSignalRecord
+from agnobet_api.detections import signal_scope
 from agnobet_api.incident_models import (
     CorrelationState,
     IncidentEntity,
@@ -465,6 +466,7 @@ async def list_incidents(
     assignee: Annotated[str | None, Query(pattern=r"^(me|unassigned|[0-9a-fA-F-]{36})$")] = None,
     rule: RuleName | None = None,
     detector: DetectorName | None = None,
+    signal_id: UUID | None = None,
     origin: Literal["derived", "lab_simulation"] | None = None,
     since: UtcDatetime | None = None,
     until: UtcDatetime | None = None,
@@ -497,6 +499,13 @@ async def list_incidents(
         conds.append(I.rules.contains([rule]))
     if detector:
         conds.append(I.detectors.contains([detector]))
+    if signal_id:
+        conds.append(
+            select(IS.incident_id)
+            .join(S, S.id == IS.signal_id)
+            .where(IS.incident_id == I.id, IS.signal_id == signal_id, *signal_scope(principal))
+            .exists()
+        )
     if origin:
         conds.append(I.origin == origin)
     if since:

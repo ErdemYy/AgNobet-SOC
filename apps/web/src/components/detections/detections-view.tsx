@@ -20,7 +20,7 @@ import {
   type SignalPage,
   type Summary,
 } from "@/lib/detections";
-import { errorMessage } from "@/lib/error-messages";
+import { errorMessage, failureDiagnostic } from "@/lib/error-messages";
 import { format, formatDateTime } from "@/lib/format";
 
 import { DataTable, type Column } from "../ui/data-table";
@@ -112,13 +112,16 @@ function SummaryCards({ summary, labels }: { summary: Summary; labels: Detection
   );
 }
 
-export function DetectionsView({ labels, locale }: { labels: DetectionLabels; locale: string }) {
+export function DetectionsView({ labels, locale, initialSignal = null, initialEvent = null, initialOrigin = "" }: {
+  labels: DetectionLabels; locale: string; initialSignal?: string | null; initialEvent?: string | null; initialOrigin?: SignalFilters["origin"];
+}) {
   const { request } = useSession();
   const [reload, setReload] = useState(0);
-  const [draft, setDraft] = useState<SignalFilters>(EMPTY_FILTERS);
-  const [filters, setFilters] = useState<SignalFilters>(EMPTY_FILTERS);
+  const initial = {...EMPTY_FILTERS, ...(initialEvent ? {event_id: initialEvent} : {}), origin: initialOrigin};
+  const [draft, setDraft] = useState<SignalFilters>(initial);
+  const [filters, setFilters] = useState<SignalFilters>(initial);
   const [offset, setOffset] = useState(0);
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(initialSignal);
   const [ipError, setIpError] = useState(false);
 
   const summary = useLoad<Summary>((s) => getSummary(request, s), [request, reload]);
@@ -148,6 +151,12 @@ export function DetectionsView({ labels, locale }: { labels: DetectionLabels; lo
     setDraft(EMPTY_FILTERS);
     setFilters(EMPTY_FILTERS);
     setOffset(0);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("event") || url.searchParams.has("origin")) {
+      url.searchParams.delete("event");
+      url.searchParams.delete("origin");
+      window.history.replaceState(null, "", url);
+    }
   }, []);
 
   const columns: Column<SignalItem>[] = [
@@ -237,6 +246,7 @@ export function DetectionsView({ labels, locale }: { labels: DetectionLabels; lo
         </Notice>
       )}
 
+      {filters.event_id && <p className="text-sm text-muted">{t.eventScope}</p>}
       <form role="search" aria-label={t.filters.label} onSubmit={apply} className="card-surface grid gap-4 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3 xl:grid-cols-[repeat(6,minmax(0,1fr))_auto]" data-testid="detections-filters">
         <SelectField label={t.filters.detector} value={draft.detector} options={options(DETECTOR_IDS, (d) => detectorName(t, d))}
           onChange={(e) => setDraft({ ...draft, detector: e.target.value as SignalFilters["detector"] })} data-testid="filter-detector" />
@@ -258,7 +268,7 @@ export function DetectionsView({ labels, locale }: { labels: DetectionLabels; lo
 
       {page.status === "loading" && (
         <div role="status" data-testid="detections-loading" className="space-y-2">
-          <p className="sr-only">{t.loading}</p>
+          <p className="text-sm text-muted">{t.loading}</p>
           <Skeleton className="h-14" />
           <Skeleton className="h-14" />
           <Skeleton className="h-14" />
@@ -273,6 +283,10 @@ export function DetectionsView({ labels, locale }: { labels: DetectionLabels; lo
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
             {unavailable(page.failure) ? t.states.unavailableBody : errorMessage(t.errors, page.failure)}
           </p>
+          <details className="mt-3 text-xs text-muted" data-testid="detections-diagnostic">
+            <summary className="cursor-pointer">{t.states.diagnostic}</summary>
+            <code>{failureDiagnostic(page.failure)}</code>
+          </details>
           <div className="mt-5">
             <Button onClick={() => setReload((n) => n + 1)} data-testid="detections-retry">{t.states.retry}</Button>
           </div>
@@ -324,7 +338,14 @@ export function DetectionsView({ labels, locale }: { labels: DetectionLabels; lo
 
       {catalog.status === "ready" && <DetectorCatalogView catalog={catalog.data} labels={t} locale={locale} />}
 
-      {openId && <SignalDetailDialog id={openId} labels={t} locale={locale} onClose={() => setOpenId(null)} />}
+      {openId && <SignalDetailDialog key={openId} id={openId} labels={t} locale={locale} onClose={() => {
+        setOpenId(null);
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("signal")) {
+          url.searchParams.delete("signal");
+          window.history.replaceState(null, "", url);
+        }
+      }} />}
     </div>
   );
 }

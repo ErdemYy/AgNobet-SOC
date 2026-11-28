@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 import type { ApiFailure } from "@/lib/api";
 import { getSignal, pick, titleOf, type SignalDetail } from "@/lib/detections";
+import { EMPTY_FILTERS as INCIDENT_FILTERS, listIncidents, titleOf as incidentTitle } from "@/lib/incidents";
+import { useResource } from "../ui/use-resource";
 import { errorMessage } from "@/lib/error-messages";
 import { format, formatDateTime } from "@/lib/format";
 
@@ -50,6 +53,9 @@ export function SignalDetailDialog({
   const { request } = useSession();
   const [state, setState] = useState<State>({ status: "loading" });
   const t = labels.detail;
+  const [relationRevision, retryRelations] = useState(0);
+  const cases = useResource(useCallback((signal: AbortSignal) =>
+    listIncidents(request, {...INCIDENT_FILTERS, signal_id: id}, 0, signal, 5), [request, id]), relationRevision);
   const numeric = (n: number) => n.toLocaleString(locale, {maximumFractionDigits: 20});
 
   useEffect(() => {
@@ -90,6 +96,17 @@ export function SignalDetailDialog({
             <Section title={t.explanation} testId="detail-explanation">
               <p className="leading-relaxed text-fg">{pick(s.context.explanation, locale)}</p>
               <p className="mt-2 text-xs text-muted">{t.heuristicNote}</p>
+            </Section>
+
+            <Section title={t.cases} testId="signal-cases">
+              {cases.status === "loading" && <p role="status" className="text-muted">{t.loading}</p>}
+              {cases.status === "error" && <p role="alert" className="text-muted">{t.casesUnavailable} <button type="button" className="text-primary underline" onClick={() => retryRelations(n => n + 1)}>{labels.states.retry}</button></p>}
+              {cases.status === "ready" && (cases.data.items.length ? <>
+                <ul className="space-y-2">{cases.data.items.map(item => <li key={item.id}>
+                  <Link className="text-primary underline [overflow-wrap:anywhere]" data-testid="signal-case-link" href={`/incidents/${item.id}`}>{incidentTitle(item, locale)}</Link>
+                </li>)}</ul>
+                {cases.data.total > cases.data.items.length && <Link className="text-primary underline" href={`/incidents?signal=${encodeURIComponent(id)}`}>{t.allCases}</Link>}
+              </> : <p className="text-muted">{t.noCases}</p>)}
             </Section>
 
             <Section title={t.conditions} testId="detail-conditions">
@@ -179,6 +196,7 @@ export function SignalDetailDialog({
                         <Pair k={t.protocol} v={`${e.transport} / ${e.app_protocol ?? "—"}`} />
                       </dl>
                     </details>
+                    <Link data-testid="signal-evidence-link" className="inline-block px-2 py-1 text-xs text-primary underline" href={`/telemetry?event=${encodeURIComponent(e.id)}`}>{t.openEvidence}</Link>
                   </li>
                 ))}
               </ul>

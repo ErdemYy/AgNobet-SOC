@@ -57,7 +57,9 @@ export function OrbitalView({labels,locale,initialIncident=""}:{labels:Dictionar
   const cases=useResource(useCallback((s:AbortSignal)=>listIncidents(request,CASE_FILTERS,0,s),[request]),revision);
   const page=result.status==="ready"&&!(mode==="incident"&&!filters.incident_id)?result.data:EMPTY;
   const graph=useMemo(()=>buildGraph(page),[page]);
-  const host=graph.nodes.find(n=>n.id===selected),edge=graph.edges.find(e=>e.id===selected);
+  const nodes=useMemo(()=>new Map(graph.nodes.map(n=>[n.id,n])),[graph]);
+  const scopedCase=page.incidents.find(i=>i.id===filters.incident_id);
+  const host=nodes.get(selected),edge=graph.edges.find(e=>e.id===selected);
   const eventIds=new Set(host?.events??edge?.events??[]);
   const evidence=page.observations.filter(o=>eventIds.has(o.id));
   const signals=page.signals.filter(s=>s.event_ids.some(id=>eventIds.has(id)));
@@ -105,6 +107,7 @@ export function OrbitalView({labels,locale,initialIncident=""}:{labels:Dictionar
       {(graph.omitted>0||page.context_limited)?<details className="orb-limit" data-testid="orbital-limit"><summary>{t.omitted}: <strong>{graph.omitted.toLocaleString(locale)}</strong>{page.context_limited&&<span> · {t.contextLimit}</span>}</summary><p>{t.limited}</p></details>:<p className="orb-page-note">{t.sample}</p>}
       <div className="orb-pagination"><Button disabled={!cursor} onClick={()=>{setCursor("");setSelected("");}}>{t.first}</Button><Button disabled={!page.next_cursor} onClick={()=>{setCursor(page.next_cursor!);setSelected("");}}>{t.next} <span aria-hidden="true">→</span></Button></div>
     </div>
+    {mode==="incident"&&scopedCase&&<Link className="inline-block text-sm text-primary underline" data-testid="orbital-case-link" href={`/incidents/${scopedCase.id}`}>{t.openIncident}: {titleOf(scopedCase,locale)}</Link>}
     <div className="orb-workspace" ref={stage}>
       <div className="orb-main">
         <div className="orb-stage" data-testid="orbital-stage" data-renderer={fallback?"static":sceneState}>
@@ -123,8 +126,8 @@ export function OrbitalView({labels,locale,initialIncident=""}:{labels:Dictionar
           </div>
         </div>
         <div className="orb-explore">
-          <Select label={t.quickSelect} value={host||edge?selected:""} onChange={select}><option value="">{t.select}</option><optgroup label={t.nodeList}>{graph.nodes.map(n=><option key={n.id} value={n.id}>{n.ip} · {n.events.length} · {n.run.slice(0,8)}</option>)}</optgroup><optgroup label={t.edgeList}>{graph.edges.map(e=><option key={e.id} value={e.id}>{graph.nodes.find(n=>n.id===e.source)!.ip} → {graph.nodes.find(n=>n.id===e.target)!.ip} · {e.protocol} · {e.src_port??"—"}:{e.dst_port??"—"}</option>)}</optgroup></Select>
-          <button type="button" className="orb-evidence-jump" disabled={!host&&!edge} onClick={()=>{const target=stage.current?.querySelector<HTMLElement>('.orb-detail h2');target?.scrollIntoView({block:"start",behavior:reduced?"instant":"smooth"});target?.focus({preventScroll:true});}}>{t.inspect} <span aria-hidden="true">↗</span></button>
+          <Select label={t.quickSelect} value={host||edge?selected:""} onChange={select}><option value="">{t.select}</option><optgroup label={t.nodeList}>{graph.nodes.map(n=><option key={n.id} value={n.id}>{n.ip} · {n.events.length} · {n.run.slice(0,8)}</option>)}</optgroup><optgroup label={t.edgeList}>{graph.edges.map(e=><option key={e.id} value={e.id}>{nodes.get(e.source)!.ip} → {nodes.get(e.target)!.ip} · {e.protocol} · {e.src_port??"—"}:{e.dst_port??"—"}</option>)}</optgroup></Select>
+          <button type="button" className="orb-evidence-jump" data-testid="orbital-evidence-jump" disabled={!host&&!edge} onClick={()=>{const target=stage.current?.querySelector<HTMLElement>('.orb-detail h2');target?.scrollIntoView({block:"start",behavior:reduced?"instant":"smooth"});target?.focus({preventScroll:true});}}>{t.inspect} <span aria-hidden="true">↗</span></button>
           <button type="button" aria-pressed={detailed} onClick={()=>setDetailed(v=>!v)}>{t.connections}</button>
         </div>
         <p className="orb-disclosure-note">{t.disclosure}</p>
@@ -133,13 +136,13 @@ export function OrbitalView({labels,locale,initialIncident=""}:{labels:Dictionar
         <div className="orb-legend" aria-label={t.legend}><span><i style={{background:COLORS.unknown}}/>{t.neutral}</span>{(["info","low","medium","high","critical"] as const).map(s=><span key={s}><i style={{background:COLORS[s]}}/>{labels.detections.severity[s]}</span>)}</div>
         <div className="orb-time"><span>{t.timeline}</span><strong>{bounds.length?`${formatDateTime(bounds[0])} → ${formatDateTime(bounds.at(-1))}`:"—"}</strong></div>
         <details className="orb-access card-surface"><summary>{t.nodeList} · {graph.nodes.length}</summary><div className="orb-node-list">{graph.nodes.map(n=><button type="button" key={n.id} aria-pressed={selected===n.id} onClick={()=>select(n.id)} title={`${n.ip} · ${n.run}`}>{n.ip}<small>{n.events.length} · {t[n.classification]}</small></button>)}</div></details>
-        <details className="orb-access card-surface"><summary>{t.edgeList} · {graph.edges.length}</summary><div className="orb-edge-list">{graph.edges.map(e=><button type="button" key={e.id} aria-pressed={selected===e.id} onClick={()=>select(e.id)}>{graph.nodes.find(n=>n.id===e.source)!.ip}:{e.src_port??"—"} → {graph.nodes.find(n=>n.id===e.target)!.ip}:{e.dst_port??"—"} · {e.protocol} · {e.events.length}</button>)}</div></details>
+        <details className="orb-access card-surface"><summary>{t.edgeList} · {graph.edges.length}</summary><div className="orb-edge-list">{graph.edges.map(e=><button type="button" key={e.id} aria-pressed={selected===e.id} onClick={()=>select(e.id)}>{nodes.get(e.source)!.ip}:{e.src_port??"—"} → {nodes.get(e.target)!.ip}:{e.dst_port??"—"} · {e.protocol} · {e.events.length}</button>)}</div></details>
       </div>
       <aside className="orb-detail card-surface" data-testid="orbital-selection" aria-live="polite">
         <p className="orb-eyebrow">{t.selected}</p><h2 tabIndex={-1}>{host?.ip??(edge?edge.protocol:t.select)}</h2>
         {!host&&!edge?<p>{t.selectHint}</p>:<>
           {host&&<p>{t[host.classification]}<br/><code>{host.run}</code></p>}
-          {edge&&<p className="orb-break">{graph.nodes.find(n=>n.id===edge.source)!.ip}:{edge.src_port??"—"} → {graph.nodes.find(n=>n.id===edge.target)!.ip}:{edge.dst_port??"—"}</p>}
+          {edge&&<p className="orb-break">{nodes.get(edge.source)!.ip}:{edge.src_port??"—"} → {nodes.get(edge.target)!.ip}:{edge.dst_port??"—"}</p>}
           <p>{t.count}: <strong>{eventIds.size.toLocaleString(locale)}</strong> · {t.unknown}</p>
           <h3>{t.signals}</h3>{signals.length?signals.map(s=><button type="button" key={s.id} className="orb-context-link" onClick={()=>setSignal(s.id)}>{titleOf(s,locale)} <span>{labels.detections.severity[s.severity]}</span></button>):<p>{t.noContext}</p>}
           <h3>{t.incidents}</h3>{incidents.length?incidents.map(i=><Link className="orb-context-link" key={i.id} href={`/incidents/${i.id}`}>{titleOf(i,locale)}<span>{t.risk}: {i.risk_score.toLocaleString(locale)} / 100 · {labels.incidents.severity[i.severity]}</span></Link>):<p>{t.emptyContext}</p>}

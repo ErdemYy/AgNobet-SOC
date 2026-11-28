@@ -337,6 +337,30 @@ export interface EventFilters {
 
 export const EMPTY_FILTERS: EventFilters = { engine: "", kind: "", protocol: "", since: "", until: "" };
 
+export function eventFiltersFromQuery(params: Pick<URLSearchParams, "get">): EventFilters {
+  const engine = params.get("engine");
+  const kind = params.get("kind");
+  const protocol = params.get("protocol");
+  const time = (key: string) => {
+    const value = params.get(key) ?? "";
+    return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(value) ? value : "";
+  };
+  return {
+    engine: engine === "suricata" || engine === "zeek" ? engine : "",
+    kind: EVENT_KINDS.find(value => value === kind) ?? "",
+    protocol: protocol && /^[a-z0-9][a-z0-9_.-]{0,31}$/i.test(protocol) ? protocol : "",
+    since: time("since"), until: time("until"),
+  };
+}
+
+export function eventViewQuery(filters: EventFilters, event: string | null): string {
+  const params = new URLSearchParams();
+  for (const [name, value] of Object.entries(filters)) if (value) params.set(name, value);
+  if (event) params.set("event", event);
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
+
 export function hasActiveFilters(filters: EventFilters): boolean {
   return Object.values(filters).some((v) => v !== "");
 }

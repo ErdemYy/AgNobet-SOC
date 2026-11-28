@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
@@ -33,7 +34,9 @@ function ObservationsTable({ signal, labels }: { signal: EvidenceSignal; labels:
       className: "font-mono text-xs",
       cell: (o) => (
         <span className="min-w-0 text-right break-all md:text-left" data-testid="evidence-source">
-          {o.log_file}:{o.line_number}
+          <Link className="text-primary underline [overflow-wrap:anywhere]" data-testid="incident-evidence-link" href={`/telemetry?event=${encodeURIComponent(o.id)}`} aria-label={`${t.openObservation}: ${o.log_file}:${o.line_number}`}>
+            {o.log_file}:{o.line_number}
+          </Link>
         </span>
       ),
     },

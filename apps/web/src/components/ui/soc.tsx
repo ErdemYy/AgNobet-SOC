@@ -1,17 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 
-export function MetricCard({ label, value, note, testId }: { label: string; value: ReactNode; note: ReactNode; testId?: string }) {
-  return <div className="soc-metric card-surface"><p className="soc-metric-label">{label}</p><p className={`soc-metric-value ${typeof value === "string" && value.length > 12 ? "is-text" : ""}`} data-testid={testId}>{value}</p><div className="soc-metric-note">{note}</div></div>;
+export function MetricCard({ label, value, note, testId, href }: { label: string; value: ReactNode; note: ReactNode; testId?: string; href?: string }) {
+  return <div className="soc-metric card-surface"><p className="soc-metric-label">{label}</p><p className={`soc-metric-value ${typeof value === "string" && value.length > 12 ? "is-text" : ""}`} data-testid={testId}>{href ? <Link href={href} className="rounded-sm hover:underline" aria-label={`${label}: ${value}`} data-testid={testId && `${testId}-link`}>{value}</Link> : value}</p><div className="soc-metric-note">{note}</div></div>;
 }
 
 /** Native meters expose real values to assistive technology without a chart runtime. */
-export function Distribution({ rows, empty, locale = "tr" }: { rows: {label: string; value: number; color?: string}[]; empty: string; locale?: string }) {
+export function Distribution({ rows, empty, locale = "tr" }: { rows: {label: string; value: number; color?: string; href?: string}[]; empty: string; locale?: string }) {
   const total = rows.reduce((n, r) => n + r.value, 0);
   if (!total) return <p className="text-sm text-muted">{empty}</p>;
   return <div className="soc-distribution">{rows.map((r) => <div key={r.label} className="soc-distribution-row" style={{"--bar-color": r.color} as CSSProperties}>
-    <span>{r.label}</span><meter min={0} max={total} value={r.value} aria-label={r.label} /><output>{r.value.toLocaleString(locale)}</output>
+    {r.href ? <Link href={r.href} className="text-primary underline">{r.label}</Link> : <span>{r.label}</span>}<meter min={0} max={total} value={r.value} aria-label={r.label} /><output>{r.value.toLocaleString(locale)}</output>
   </div>)}</div>;
 }
 

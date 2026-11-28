@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
-import { errorMessage } from "@/lib/error-messages";
+import { errorMessage, failureDiagnostic } from "@/lib/error-messages";
 import { format, formatDateTime } from "@/lib/format";
 import {
   DETECTOR_IDS,
@@ -140,11 +140,14 @@ function SummaryCards({ summary, labels, locale }: { summary: Summary; labels: I
   );
 }
 
-export function IncidentsView({ labels, locale }: { labels: IncidentLabels; locale: string }) {
+export function IncidentsView({ labels, locale, initialSignal = null, initialStatus = "" }: {
+  labels: IncidentLabels; locale: string; initialSignal?: string | null; initialStatus?: IncidentFilters["status"];
+}) {
   const { request } = useSession();
   const [reload, setReload] = useState(0);
-  const [draft, setDraft] = useState<IncidentFilters>(EMPTY_FILTERS);
-  const [filters, setFilters] = useState<IncidentFilters>(EMPTY_FILTERS);
+  const initial = {...EMPTY_FILTERS, ...(initialSignal ? {signal_id: initialSignal} : {}), status: initialStatus};
+  const [draft, setDraft] = useState<IncidentFilters>(initial);
+  const [filters, setFilters] = useState<IncidentFilters>(initial);
   const [offset, setOffset] = useState(0);
   const t = labels;
 
@@ -165,6 +168,12 @@ export function IncidentsView({ labels, locale }: { labels: IncidentLabels; loca
     setDraft(EMPTY_FILTERS);
     setFilters(EMPTY_FILTERS);
     setOffset(0);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("signal") || url.searchParams.has("status")) {
+      url.searchParams.delete("signal");
+      url.searchParams.delete("status");
+      window.history.replaceState(null, "", url);
+    }
   }, []);
 
   const columns: Column<IncidentItem>[] = [
@@ -271,6 +280,7 @@ export function IncidentsView({ labels, locale }: { labels: IncidentLabels; loca
         </Notice>
       )}
 
+      {filters.signal_id && <p className="text-sm text-muted">{t.signalScope}</p>}
       <form
         role="search"
         aria-label={t.filters.label}
@@ -321,7 +331,7 @@ export function IncidentsView({ labels, locale }: { labels: IncidentLabels; loca
 
       {page.status === "loading" && (
         <div role="status" data-testid="incidents-loading" className="space-y-2">
-          <p className="sr-only">{t.loading}</p>
+          <p className="text-sm text-muted">{t.loading}</p>
           <Skeleton className="h-14" />
           <Skeleton className="h-14" />
           <Skeleton className="h-14" />
@@ -333,6 +343,7 @@ export function IncidentsView({ labels, locale }: { labels: IncidentLabels; loca
           testId={isUnavailable(page.failure) ? "incidents-unavailable" : "incidents-error"}
           title={isUnavailable(page.failure) ? t.states.unavailableTitle : t.states.errorTitle}
           body={isUnavailable(page.failure) ? t.states.unavailableBody : errorMessage(t.errors, page.failure)}
+          diagnostic={{ label: t.states.diagnostic, code: failureDiagnostic(page.failure) }}
           retryLabel={t.states.retry}
           retryTestId="incidents-retry"
           onRetry={() => setReload((n) => n + 1)}

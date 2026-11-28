@@ -133,6 +133,7 @@ export function FailurePanel({
   retryLabel,
   onRetry,
   retryTestId,
+  diagnostic,
 }: {
   title: string;
   body: string;
@@ -140,11 +141,18 @@ export function FailurePanel({
   retryLabel: string;
   onRetry: () => void;
   retryTestId?: string;
+  diagnostic?: { label: string; code: string };
 }) {
   return (
     <div role="alert" className="card-surface p-6 sm:p-8" data-testid={testId}>
       <p className="font-display text-xl font-semibold text-danger">{title}</p>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{body}</p>
+      {diagnostic && (
+        <details className="mt-3 text-xs text-muted" data-testid="incidents-diagnostic">
+          <summary className="cursor-pointer">{diagnostic.label}</summary>
+          <code>{diagnostic.code}</code>
+        </details>
+      )}
       <div className="mt-5">
         <Button onClick={onRetry} data-testid={retryTestId}>
           {retryLabel}

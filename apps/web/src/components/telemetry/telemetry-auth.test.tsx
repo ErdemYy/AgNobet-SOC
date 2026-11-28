@@ -56,23 +56,23 @@ describe("TelemetryView with a session", () => {
   it("tells an analyst that no data is visible to THEM (never that no data exists)", async () => {
     ui("analyst", {
       ...ready,
-      "GET /api/v1/telemetry/summary": () => json(200, { ...SUMMARY, total_events: 0, by_engine: {}, by_kind: {}, by_app_protocol: {}, last_run: null }),
+      "GET /api/v1/telemetry/summary": () => json(200, { ...SUMMARY, total_events: 0, by_engine: {}, by_kind: {}, by_app_protocol: {}, runs_total: 0, last_run: null }),
     });
     const empty = await screen.findByTestId("telemetry-empty");
     expect(screen.getByTestId("telemetry-empty-analyst")).toHaveTextContent(tr.telemetry.states.emptyAnalystTitle);
     expect(empty).not.toHaveTextContent(tr.telemetry.states.emptyTitle);
-    expect(empty).not.toHaveTextContent("agnobet-ingest");
+    expect(empty).toHaveTextContent(tr.telemetry.states.labHint);
     vi.unstubAllGlobals();
   });
 
   it("keeps the generic empty state with the CLI hints for admins", async () => {
     ui("admin", {
       ...ready,
-      "GET /api/v1/telemetry/summary": () => json(200, { ...SUMMARY, total_events: 0, by_engine: {}, by_kind: {}, by_app_protocol: {}, last_run: null }),
+      "GET /api/v1/telemetry/summary": () => json(200, { ...SUMMARY, total_events: 0, by_engine: {}, by_kind: {}, by_app_protocol: {}, runs_total: 0, last_run: null }),
     });
     const empty = await screen.findByTestId("telemetry-empty");
     expect(empty).toHaveTextContent(tr.telemetry.states.emptyTitle);
-    expect(empty).toHaveTextContent("agnobet-ingest fixture");
+    expect(empty).toHaveTextContent("scripts.v1_local_acceptance");
     vi.unstubAllGlobals();
   });
 

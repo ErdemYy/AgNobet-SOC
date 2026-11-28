@@ -614,6 +614,7 @@ export function parseNote(v: unknown): NoteOut | null {
 // --------------------------------------------------------------------------- requests
 
 export interface IncidentFilters {
+  signal_id?: string;
   /** `open` expands to every non-final status. */
   status: Status | "open" | "";
   severity: Severity | "";
@@ -633,7 +634,7 @@ export const EMPTY_FILTERS: IncidentFilters = {
 
 /** True when any narrowing filter is set (the sort order does not narrow). */
 export const isFiltered = (f: IncidentFilters): boolean =>
-  Object.entries(f).some(([k, v]) => k !== "sort" && v !== "");
+  Object.entries(f).some(([k, v]) => k !== "sort" && Boolean(v));
 
 const toUtc = (local: string) => (local ? `${local.length === 16 ? `${local}:00` : local}Z` : "");
 
@@ -645,6 +646,7 @@ export function buildIncidentQuery(f: IncidentFilters, offset: number, limit = P
   if (f.assignee) p.set("assignee", f.assignee);
   if (f.rule) p.set("rule", f.rule);
   if (f.detector) p.set("detector", f.detector);
+  if (f.signal_id) p.set("signal_id", f.signal_id);
   if (f.origin) p.set("origin", f.origin);
   if (f.since) p.set("since", toUtc(f.since));
   if (f.until) p.set("until", toUtc(f.until));
@@ -658,8 +660,8 @@ export function buildIncidentQuery(f: IncidentFilters, offset: number, limit = P
 const BASE = "/api/v1/incidents";
 const withSignal = (signal?: AbortSignal) => (signal ? { signal } : {});
 
-export const listIncidents = (request: RequestFn, f: IncidentFilters, offset: number, signal?: AbortSignal) =>
-  request(`${BASE}?${buildIncidentQuery(f, offset)}`, { parse: parseIncidentPage, ...withSignal(signal) });
+export const listIncidents = (request: RequestFn, f: IncidentFilters, offset: number, signal?: AbortSignal, limit?: number) =>
+  request(`${BASE}?${buildIncidentQuery(f, offset, limit)}`, { parse: parseIncidentPage, ...withSignal(signal) });
 export const getSummary = (request: RequestFn, signal?: AbortSignal) =>
   request(`${BASE}/summary`, { parse: parseSummary, ...withSignal(signal) });
 export const getAssignees = (request: RequestFn, signal?: AbortSignal) =>

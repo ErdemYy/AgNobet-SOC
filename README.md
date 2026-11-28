@@ -130,6 +130,43 @@ docker build -f deploy/production-example/Dockerfile.suricata -t agnobet-suricat
 docker build -f deploy/production-example/Dockerfile.zeek -t agnobet-zeek:9.0.1-runtime .
 ```
 
+### v1.0 yerel PCAP kabulü
+
+Windows'ta Linux x86-64 container modundaki Docker Desktop, Python 3.12 ve
+`uv` ile depo kökünde çalıştırın:
+
+```powershell
+uv run --locked python -m scripts.v1_local_acceptance --prepare-images
+```
+
+Komut Python bağımlılıklarını kilitli sürümlerden kurar ve eksik imajları
+sabit registry digest'leriyle çeker. Ayrı PostgreSQL 17.6 ve Redis 8.2.11
+kaynaklarını otomatik açar, sentetik PCAP zincirini ve oturum gerektiren
+Overview/Orbital API'lerini kontrol eder. Mevcut yerel uygulama veya
+veritabanını başlatmanız gerekmez. Docker test kaynakları temizlendikten
+sonra `data/v1-acceptance/<kimlik>.json` dosyasında sayaçlar, risk
+bileşenleri, köken, replay, kuyruk ve Orbital kanıtları kalır.
+
+- Yalnız motor ve kural kontrolü için komuta `--preflight` ekleyin.
+- İmajlar hazırsa ağdan imaj çekmeden çalışmak için `--prepare-images`
+  seçeneğini kaldırın.
+- Varsayılan laboratuvar profili sabit digest ile Suricata 8.0.8 ve Zeek
+  9.0.1 dağıtım imajlarını seçer. Phase 0'ın tam imajlarını karşılaştırmak
+  için `--phase0-images` kullanın. Bu seçenekte iki yerel aday önceden
+  denetlenmiş arşivden `docker load -i <arşiv>` ile yüklenir. Komut,
+  beklenen kimlik ve binary sürümünü kontrol eder. Digest'ler
+  [Faz 1A raporunda](docs/reports/V1_PHASE_1A_REPORT.md).
+- `PASSED` kabul kontrollerinin geçtiğini, `REVIEW_REQUIRED` tutarlı
+  zincirin referans sayaçlardan ayrıldığını, `FAILED` bir kontrolün
+  geçmediğini gösterir. Farkta önce JSON'daki imajları, motor
+  normalizasyonunu ve işçi sonuçlarını inceleyin.
+
+Komutun sentetik sonuçları yalnız geçici profilde ve JSON kanıtında yer alır.
+Kendi yerel çalışma alanınızdaki kayıtları Genel Bakış, Telemetri, Tespitler,
+Olaylar ve Yörünge üzerinden inceleyin. Genel yerel kullanımda R9C güvenli
+Redis başlangıç yolunu izleyin. Bu kabul profili çevrimdışı laboratuvar
+kapsamındadır.
+
 Phase 5C security acceptance remains **BLOCKED**: Zeek still reports 5 CRITICAL /
 150 HIGH package findings. See the [remediation report](docs/reports/phase-5c-remediation.md).
 
@@ -157,6 +194,11 @@ failure, `4` Redis unavailable. Every run keeps its verified input, genuine
 engine output and a `manifest.json` under `data/runs/<run id>/` (git-ignored).
 Generated lab traffic is always labelled **synthetic** (`lab_simulation`), even
 though real engines analysed it.
+
+Add `--reuse-existing` to `analyze` to reuse a published or persisted run
+for the same PCAP and classification. The command returns `status: reused`
+and the original run ID. Requests using this option are serialized per input.
+Use the standard `analyze` command to rerun the engines with a new analysis ID.
 
 ## Behavioral detection (Phase 2B)
 

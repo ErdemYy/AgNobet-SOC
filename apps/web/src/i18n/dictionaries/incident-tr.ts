@@ -148,13 +148,13 @@ export const incidentTr = {
     loading: "Olaylar yükleniyor…",
     states: {
       emptyTitle: "Henüz olay yok",
-      emptyBody:
-        "Korelasyon çalışanı henüz bir olay oluşturmadı. Bu, ağda sorun olmadığı anlamına gelmez; yalnızca yapılandırılmış hiçbir korelasyon kuralının sağlanmadığını gösterir.",
+      emptyBody: "Görülebilen bir vaka yok. İlk kurulumda Telemetri ekranındaki sentetik örnekle başlayın. Tespit sinyalleri varsa korelasyon çalışanının ilerlemesini kontrol edin.",
       noMatchTitle: "Eşleşen olay yok",
-      noMatchBody: "Seçili filtrelerle eşleşen olay bulunamadı.",
+      noMatchBody: "Seçili filtrelerle eşleşen vaka yok. Tarih aralığını genişletin veya filtreleri sıfırlayın.",
       errorTitle: "Olaylar yüklenemedi",
       unavailableTitle: "Olay verisi şu anda kullanılamıyor",
-      unavailableBody: "Veritabanına ulaşılamadı. Sistem durumu düzeldiğinde yeniden deneyin.",
+      unavailableBody: "Vakalar şu anda alınamıyor. Yerel servisler hazır olduğunda yeniden deneyin.",
+      diagnostic: "Hata ayrıntısı",
       retry: "Yeniden dene",
     },
     errors: {
@@ -315,7 +315,9 @@ export const incidentTr = {
       overrideRevert: "hesaplanan değere döndürüldü",
       unknownUser: "bilinmeyen kullanıcı",
     },
+    signalScope: "Bu tespiti içeren vakalar",
     evidence: {
+      openObservation: "Kaynak gözlemi aç",
       title: "Kanıt ve köken",
       lead: "Her olay, kaynağına kadar izlenebilir: PCAP → motor kaydı → ağ olayı → tespit sinyali → olay.",
       loading: "Kanıt zinciri yükleniyor…",

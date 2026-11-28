@@ -7,5 +7,10 @@ import { apiFailureCode, type ApiFailure } from "./api";
  */
 export function errorMessage(messages: Record<string, string>, failure: ApiFailure): string {
   const code = apiFailureCode(failure);
-  return messages[code] ?? messages.unknown ?? code;
+  return Object.hasOwn(messages, code) ? messages[code]! : messages.unknown ?? failureDiagnostic(failure);
+}
+
+export function failureDiagnostic(failure: ApiFailure): string {
+  if (failure.kind === "api") return `HTTP ${failure.status}`;
+  return failure.kind === "network" ? "network_error" : "malformed_response";
 }

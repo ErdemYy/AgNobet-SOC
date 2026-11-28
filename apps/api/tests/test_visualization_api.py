@@ -82,6 +82,38 @@ async def test_evidence_membership_pagination_and_replay(ikit: AuthKit) -> None:
 
 
 @pytest.mark.integration
+async def test_investigation_joins_respect_both_endpoint_scopes(ikit: AuthKit) -> None:
+    incident_id = await make_incident(ikit)
+    analyst = await ikit.login("analyst")
+    admin = await ikit.login("admin")
+    cases, signals = "/api/v1/incidents", "/api/v1/detections/signals"
+    chain = (await analyst.get(f"{cases}/{incident_id}/evidence")).json()
+    member = next(item for item in chain["signals"] if item["observations"])
+    signal_id = member["id"]
+    event_id = member["observations"][0]["id"]
+
+    assert (await ikit.client().get(signals, params={"event_id": event_id})).status_code == 401
+    related = await analyst.get(signals, params={"event_id": event_id})
+    assert related.status_code == 200
+    assert signal_id in {item["id"] for item in related.json()["items"]}
+    joined = await analyst.get(cases, params={"signal_id": signal_id})
+    assert joined.status_code == 200
+    assert str(incident_id) in {item["id"] for item in joined.json()["items"]}
+    for route, key in [(cases, "signal_id"), (signals, "event_id")]:
+        assert (await analyst.get(route, params={key: str(uuid4())})).json()["total"] == 0
+
+    hidden_id = await make_incident(ikit, hidden=True, src="10.59.0.67")
+    hidden = (await admin.get(f"{cases}/{hidden_id}/evidence")).json()["signals"][0]
+    hidden_event = hidden["observations"][0]["id"]
+    assert hidden["id"] not in {
+        item["id"]
+        for item in (await analyst.get(signals, params={"event_id": hidden_event})).json()["items"]
+    }
+    assert (await analyst.get(cases, params={"signal_id": hidden["id"]})).json()["total"] == 0
+    assert (await admin.get(cases, params={"signal_id": hidden["id"]})).json()["total"] > 0
+
+
+@pytest.mark.integration
 async def test_hidden_sensors_and_cases_do_not_leak(ikit: AuthKit) -> None:
     iid = await make_incident(ikit, hidden=True, src="10.59.0.66")
     analyst = await ikit.login("analyst")

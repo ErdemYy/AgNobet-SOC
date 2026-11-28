@@ -235,6 +235,7 @@ async def list_signals(
     severity: Annotated[list[SeverityName] | None, Query()] = None,
     origin: Literal["derived", "lab_simulation"] | None = None,
     src_ip: IpParam = None,
+    event_id: UUID | None = None,
     since: UtcDatetime | None = None,
     until: UtcDatetime | None = None,
     sort: Literal["window_end", "detected_at", "severity", "confidence"] = "window_end",
@@ -255,6 +256,14 @@ async def list_signals(
         conds.append(S.origin == origin)
     if src_ip:
         conds.append(S.src_ip == src_ip)
+    if event_id:
+        obs = NetworkObservation
+        conds.extend(
+            (
+                S.event_ids.contains([event_id]),
+                select(obs.id).where(obs.id == event_id, *scope(principal)).exists(),
+            )
+        )
     if since:
         conds.append(S.window_end > since)
     if until:

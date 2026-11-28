@@ -93,6 +93,28 @@ describe("TelemetryView states", () => {
     expect(screen.getByTestId("telemetry-error-code")).toHaveTextContent("malformed_response");
   });
 
+  it("uses the status instead of exposing an unknown error message", async () => {
+    mockApi({
+      ...readyRoutes(),
+      "/summary": () => json(503, { error: "internal-only diagnostic" }),
+    });
+    ui();
+    const failure = await screen.findByTestId("telemetry-error");
+    expect(failure).toHaveTextContent("HTTP 503");
+    expect(failure).not.toHaveTextContent("internal-only diagnostic");
+  });
+
+  it("distinguishes a pending run from a fresh setup", async () => {
+    mockApi({
+      ...readyRoutes(),
+      "/summary": () => json(200, { ...SUMMARY, total_events: 0, last_run: { ...RUN, status: "published" } }),
+    });
+    ui();
+    expect(await screen.findByTestId("telemetry-processing")).toHaveTextContent(tr.telemetry.states.processing);
+    expect(screen.getByTestId("telemetry-empty")).toHaveTextContent(tr.telemetry.states.noOutput);
+    expect(screen.getByTestId("telemetry-empty")).not.toHaveTextContent("scripts.v1_local_acceptance");
+  });
+
   it("retries after an error", async () => {
     let healthy = false;
     const routes = readyRoutes();

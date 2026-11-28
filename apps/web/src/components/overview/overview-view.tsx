@@ -9,7 +9,7 @@ import { useResource, type Resource } from "@/components/ui/use-resource";
 import { Skeleton } from "@/components/telemetry/shared";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 import { fetchTelemetrySummary } from "@/lib/telemetry";
-import { getSummary as detectionSummary } from "@/lib/detections";
+import { EMPTY_FILTERS as SIGNAL_FILTERS, getSummary as detectionSummary, listSignals, titleOf as signalTitle } from "@/lib/detections";
 import { getSummary as incidentSummary, SEVERITIES, titleOf } from "@/lib/incidents";
 import { getSummary as intelSummary } from "@/lib/intelligence";
 import { getHealth as mlHealth } from "@/lib/ml";
@@ -32,23 +32,33 @@ export function OverviewView({labels, locale}: {labels: Dictionary; locale: stri
     const r = await fetchTelemetrySummary("", {signal});
     if (!r.ok && r.failure.kind === "api" && r.failure.status === 401) expire();
     return r;
-  }, [expire]), revision);
-  const detections = useResource(useCallback((s: AbortSignal) => detectionSummary(request, s), [request]), revision);
-  const incidents = useResource(useCallback((s: AbortSignal) => incidentSummary(request, s), [request]), revision);
-  const sensors = useResource(useCallback((s: AbortSignal) => listSensors(request, s), [request]), revision);
-  const intel = useResource(useCallback((s: AbortSignal) => intelSummary(request, s), [request]), revision);
-  const ml = useResource(useCallback((s: AbortSignal) => mlHealth(request, s), [request]), revision);
+  }, [expire]), revision, true);
+  const detections = useResource(useCallback((s: AbortSignal) => detectionSummary(request, s), [request]), revision, true);
+  const incidents = useResource(useCallback((s: AbortSignal) => incidentSummary(request, s), [request]), revision, true);
+  const sensors = useResource(useCallback((s: AbortSignal) => listSensors(request, s), [request]), revision, true);
+  const intel = useResource(useCallback((s: AbortSignal) => intelSummary(request, s), [request]), revision, true);
+  const ml = useResource(useCallback((s: AbortSignal) => mlHealth(request, s), [request]), revision, true);
+  const recent = useResource(useCallback((s: AbortSignal) => listSignals(request, SIGNAL_FILTERS, 0, s, 3), [request]), revision, true);
+  const refreshing = [telemetry, detections, incidents, sensors, intel, ml, recent].some(r => r.status === "ready" && r.refreshing);
   const value = (r: Resource<unknown>, n: number | undefined) => r.status === "error" ? "—" : r.status === "loading" ? "…" : n?.toLocaleString(locale) ?? "—";
   return <div className="space-y-6" data-testid="soc-overview">
     <div className="soc-toolbar"><p className="max-w-4xl text-xs leading-relaxed text-muted">{t.scope}</p><Button onClick={() => setRevision(n => n + 1)}>{t.refresh} <span aria-hidden>↻</span></Button></div>
+    {refreshing && <p role="status" className="text-sm text-muted" data-testid="overview-refreshing">{t.loading}</p>}
+    {telemetry.status === "ready" && telemetry.data.runs_total === 0 && (
+      <section className="card-surface space-y-2 p-5" data-testid="overview-first-run">
+        <h2 className="font-display text-lg font-semibold">{t.firstRunTitle}</h2>
+        <p className="text-sm text-muted">{t.firstRunBody}</p>
+        <Link className="inline-block text-sm text-primary underline" href="/telemetry">{t.firstRunLink}</Link>
+      </section>
+    )}
     <div className="soc-metric-grid" aria-live="polite">
-      <MetricCard label={t.observations} testId="overview-observations" value={value(telemetry, telemetry.status === "ready" ? telemetry.data.total_events : undefined)} note={telemetry.status === "error" ? t.unavailable : t.observationNote} />
-      <MetricCard label={t.signals} testId="overview-signals" value={value(detections, detections.status === "ready" ? detections.data.total : undefined)} note={detections.status === "error" ? t.unavailable : t.signalNote} />
-      <MetricCard label={t.incidents} testId="overview-incidents" value={value(incidents, incidents.status === "ready" ? incidents.data.open : undefined)} note={incidents.status === "error" ? t.unavailable : t.incidentNote} />
+      <MetricCard label={t.observations} testId="overview-observations" href="/telemetry" value={value(telemetry, telemetry.status === "ready" ? telemetry.data.total_events : undefined)} note={telemetry.status === "error" ? t.unavailable : t.observationNote} />
+      <MetricCard label={t.signals} testId="overview-signals" href="/detections" value={value(detections, detections.status === "ready" ? detections.data.total : undefined)} note={detections.status === "error" ? t.unavailable : t.signalNote} />
+      <MetricCard label={t.incidents} testId="overview-incidents" href="/incidents?status=open" value={value(incidents, incidents.status === "ready" ? incidents.data.open : undefined)} note={incidents.status === "error" ? t.unavailable : t.incidentNote} />
       <MetricCard label={t.sensors} testId="overview-sensors" value={value(sensors, sensors.status === "ready" ? sensors.data.items.length : undefined)} note={sensors.status === "error" ? t.unavailable : t.sensorNote} />
     </div>
     <div className="soc-overview-grid">
-      <Panel title={t.severity} href="/incidents" labels={t}><Content resource={incidents} labels={t}>{d => <>
+      <Panel title={t.severity} href="/incidents?status=open" labels={t}><Content resource={incidents} labels={t}>{d => <>
         <Distribution locale={locale} empty={t.empty} rows={SEVERITIES.map((s) => ({label: labels.incidents.severity[s], value: d.open_by_severity[s], color: {critical:"#ff6b81",high:"#ff9b72",medium:"#ffc062",low:"#7196ff",info:"#9ba8bd"}[s]}))} />
         <div className="mt-4 flex items-center gap-3"><HelpTip label={t.help}>{t.severityHelp}</HelpTip><span className="text-xs text-muted">{t.incidentNote}</span></div>
       </>}</Content></Panel>
@@ -64,6 +74,14 @@ export function OverviewView({labels, locale}: {labels: Dictionary; locale: stri
           <time className="font-mono text-[10px] text-muted" dateTime={c.occurred_at}>{formatDateTime(c.occurred_at)}</time>
         </li>)}</ol>}
       </>}</Content></Panel>
+      <Panel title={t.recentSignals} href="/detections" labels={t}><Content resource={recent} labels={t}>{d =>
+        !d.items.length ? <p className="text-sm text-muted">{t.empty}</p> : <ul data-testid="overview-recent-signals">{d.items.map(s =>
+          <li key={s.id} className="soc-system-row">
+            <Link className="min-w-0 break-words text-primary" href={`/detections?signal=${s.id}`}>{signalTitle(s, locale)}</Link>
+            <Chip tone="muted">{s.is_synthetic ? t.lab : labels.detections.severity[s.severity]}</Chip>
+          </li>
+        )}</ul>
+      }</Content></Panel>
       <div className="space-y-5">
         <Panel title={t.processing} href="/ml" labels={t}><Content resource={ml} labels={t}>{d => <>
           <Notice tone={d.active_model ? "info" : "warning"} live={false}>{d.active_model ?? t.noActiveModel} · {d.operational_inference === "enabled" ? t.enabled : t.disabled}</Notice>
@@ -71,7 +89,7 @@ export function OverviewView({labels, locale}: {labels: Dictionary; locale: stri
         </>}</Content><Content resource={incidents} labels={t}>{d => <div className="soc-system-row"><span>{t.correlator}</span><span className="text-muted">{t.correlatorStates[d.correlator.state]}</span></div>}</Content></Panel>
         <Panel title={t.sensors} href="/sensors" labels={t}><Content resource={sensors} labels={t}>{d => d.items.length === 0 ? <p className="text-sm text-muted">{t.empty}</p> : <ul>{d.items.map(s => <li key={s.id} className="soc-system-row"><Link href={`/sensors/${s.id}`} className="min-w-0 break-words hover:text-primary">{s.name}</Link><Chip tone="muted">{t.sensorStates[s.status]}</Chip></li>)}</ul>}</Content></Panel>
       </div>
-      <Panel title={t.protocols} href="/telemetry" labels={t}><Content resource={telemetry} labels={t}>{d => <Distribution locale={locale} empty={t.empty} rows={Object.entries(d.by_app_protocol).sort((a,b) => b[1]-a[1]).map(([label,value]) => ({label:label.toUpperCase(),value}))} />}</Content></Panel>
+      <Panel title={t.protocols} href="/telemetry" labels={t}><Content resource={telemetry} labels={t}>{d => <Distribution locale={locale} empty={t.empty} rows={Object.entries(d.by_app_protocol).sort((a,b) => b[1]-a[1]).map(([label,value]) => ({label:label.toUpperCase(),value,href:`/telemetry?protocol=${encodeURIComponent(label)}`}))} />}</Content></Panel>
       <Panel title={t.intel} href="/intelligence" labels={t}><Content resource={intel} labels={t}>{d => <>
         <dl><div className="soc-system-row"><dt>{t.enabledProviders}</dt><dd className="font-mono">{d.providers_enabled}</dd></div><div className="soc-system-row"><dt>{t.activeIndicators}</dt><dd className="font-mono">{d.indicators_active}</dd></div></dl>
         <ul className="mt-3 flex flex-wrap gap-2">{Object.entries(d.providers_by_status).map(([s,n]) => <li key={s}><Chip tone={s === "healthy" ? "success" : s === "failed" ? "danger" : "muted"}>{(t.providerStates as Record<string,string>)[s] ?? s} {n}</Chip></li>)}</ul>

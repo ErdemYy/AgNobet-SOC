@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { format, formatDateTime } from "@/lib/format";
 import { ENTITY_ROLES, mitreUrl, titleOf, type EntityRole, type IncidentDetail, type MemberSignal } from "@/lib/incidents";
 
@@ -19,9 +20,9 @@ export function SignalsSection({ detail, labels, locale }: { detail: IncidentDet
       header: t.columns.signal,
       cell: (s) => (
         <span className="min-w-0 text-right md:text-left">
-          <span className="block text-sm text-fg" data-testid="incident-signal-title">
+          <Link href={`/detections?signal=${encodeURIComponent(s.id)}`} className="block text-sm text-primary underline [overflow-wrap:anywhere]" data-testid="incident-signal-title">
             {titleOf(s, locale)}
-          </span>
+          </Link>
           <span className="mt-0.5 block font-mono text-[11px] text-muted [overflow-wrap:anywhere]">
             {s.detector}.{s.rule} · {format(t.evidenceCount, { n: s.evidence_count })}
           </span>

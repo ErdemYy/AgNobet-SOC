@@ -341,6 +341,7 @@ export function parseCatalog(v: unknown): DetectorCatalog | null {
 // --------------------------------------------------------------------------- requests
 
 export interface SignalFilters {
+  event_id?: string;
   detector: DetectorId | "";
   severity: Severity | "";
   origin: SignalOrigin | "";
@@ -357,6 +358,7 @@ const toUtc = (local: string) => (local ? `${local.length === 16 ? `${local}:00`
 export function buildSignalQuery(f: SignalFilters, offset: number, limit = PAGE_SIZE): string {
   const p = new URLSearchParams();
   if (f.detector) p.set("detector", f.detector);
+  if (f.event_id) p.set("event_id", f.event_id);
   if (f.severity) p.set("severity", f.severity);
   if (f.origin) p.set("origin", f.origin);
   if (f.src_ip.trim()) p.set("src_ip", f.src_ip.trim());
@@ -371,8 +373,8 @@ export function buildSignalQuery(f: SignalFilters, offset: number, limit = PAGE_
 
 const BASE = "/api/v1/detections";
 
-export const listSignals = (request: RequestFn, f: SignalFilters, offset: number, signal?: AbortSignal) =>
-  request(`${BASE}/signals?${buildSignalQuery(f, offset)}`, { parse: parseSignalPage, ...(signal ? { signal } : {}) });
+export const listSignals = (request: RequestFn, f: SignalFilters, offset: number, signal?: AbortSignal, limit?: number) =>
+  request(`${BASE}/signals?${buildSignalQuery(f, offset, limit)}`, { parse: parseSignalPage, ...(signal ? { signal } : {}) });
 export const getSignal = (request: RequestFn, id: string, signal?: AbortSignal) =>
   request(`${BASE}/signals/${encodeURIComponent(id)}`, { parse: parseSignalDetail, ...(signal ? { signal } : {}) });
 export const getSummary = (request: RequestFn, signal?: AbortSignal) =>

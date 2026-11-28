@@ -3,10 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
+import { isUuid } from "@/lib/incidents";
 
 import {
   buildEventsQuery,
   EMPTY_FILTERS,
+  eventFiltersFromQuery,
+  eventViewQuery,
   failureCode,
   fetchEvents,
   fetchTelemetryHealth,
@@ -41,6 +44,13 @@ function errorHint(labels: TelemetryLabels, code: string): string {
   return hints[code] ?? labels.states.errorHints.unknown;
 }
 
+function safeFailureCode(failure: TelemetryFailure, labels: TelemetryLabels): string {
+  const code = failureCode(failure);
+  return failure.kind !== "api" || Object.hasOwn(labels.states.errorHints, code)
+    ? code
+    : `HTTP ${failure.status}`;
+}
+
 function RetryButton({ label, onClick, testId }: { label: string; onClick: () => void; testId?: string }) {
   return (
     <button
@@ -69,15 +79,38 @@ function LoadingSkeleton({ label }: { label: string }) {
 const isUnauthorized = (f: TelemetryFailure) => f.kind === "api" && f.status === 401;
 
 /** `apiUrl` defaults to "" = same-origin: the BFF rewrite forwards `/api/*` to the API. */
-export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string; labels: TelemetryLabels; locale: string }) {
+export function TelemetryView({ apiUrl = "", labels, locale, initialFilters = EMPTY_FILTERS, initialEvent = null }: {
+  apiUrl?: string; labels: TelemetryLabels; locale: string; initialFilters?: EventFilters; initialEvent?: string | null;
+}) {
   const { expire, role } = useSession();
   const [overview, setOverview] = useState<Overview>({ status: "loading" });
-  const [filters, setFilters] = useState<EventFilters>(EMPTY_FILTERS);
+  const [filters, setFilters] = useState<EventFilters>(initialFilters);
   const [events, setEvents] = useState<EventsState | null>(null);
   const [more, setMore] = useState<{ loading: boolean; failure: TelemetryFailure | null }>({ loading: false, failure: null });
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(initialEvent);
   const [reload, setReload] = useState(0);
   const moreController = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    function restore() {
+      const query = new URLSearchParams(window.location.search);
+      const event = query.get("event");
+      setFilters(eventFiltersFromQuery(query));
+      setSelected(isUuid(event) ? event : null);
+    }
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+
+  const changeFilters = useCallback((next: EventFilters) => {
+    setFilters(next);
+    window.history.pushState(null, "", window.location.pathname + eventViewQuery(next, selected));
+  }, [selected]);
+
+  const openDetail = useCallback((id: string) => {
+    setSelected(id);
+    window.history.pushState(null, "", window.location.pathname + eventViewQuery(filters, id));
+  }, [filters]);
 
   // Overview: data-source health + summary (+ last run), fetched together.
   useEffect(() => {
@@ -100,10 +133,10 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
       }
       // An unreachable API takes precedence over an API-reported error.
       if (failures.some((f) => f.kind === "network")) setOverview({ status: "disconnected" });
-      else setOverview({ status: "error", code: failureCode(failures[0]!) });
+      else setOverview({ status: "error", code: safeFailureCode(failures[0]!, labels) });
     })();
     return () => ctrl.abort();
-  }, [apiUrl, reload, expire]);
+  }, [apiUrl, reload, expire, labels]);
 
   // Events: first page for the current filters. Filter changes refetch from scratch.
   const currentKey = useMemo(() => eventsKey(filters, reload), [filters, reload]);
@@ -158,7 +191,10 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
     setMore({ loading: false, failure: null });
   }, [apiUrl, events, filters, expire]);
 
-  const closeDetail = useCallback(() => setSelected(null), []);
+  const closeDetail = useCallback(() => {
+    setSelected(null);
+    window.history.replaceState(null, "", window.location.pathname + eventViewQuery(filters, null));
+  }, [filters]);
 
   const protocols = useMemo(
     () => (overview.status === "ready" ? Object.keys(overview.summary.by_app_protocol).sort() : []),
@@ -206,9 +242,16 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
         <>
           {overview.summary.last_run && <ProvenanceBanner run={overview.summary.last_run} labels={t.provenance} />}
 
+          {overview.summary.last_run && ["running", "published"].includes(overview.summary.last_run.status) && (
+            <div role="status" className="card-surface flex flex-wrap items-center justify-between gap-3 p-4 text-sm text-muted" data-testid="telemetry-processing">
+              <span>{t.states.processing}</span>
+              <RetryButton label={t.refresh} onClick={refresh} />
+            </div>
+          )}
+
           {state !== "empty" && <SummaryPanel summary={overview.summary} labels={t} locale={locale} />}
 
-          <details className="card-surface p-4" data-testid="telemetry-processing-details">
+          <details className="card-surface p-4" data-testid="telemetry-processing-details" open={overview.summary.last_run?.status === "failed" || undefined}>
             <summary className="cursor-pointer font-mono text-xs text-muted">{t.source.title} · {t.run.title}</summary>
           <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <SourceStatus health={overview.health} labels={t} locale={locale} />
@@ -234,17 +277,15 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
                 <>
                   <p className="font-display text-xl font-semibold text-fg">{t.states.emptyTitle}</p>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t.states.emptyBody}</p>
-                  <ol className="mt-5 max-w-full space-y-2">
-                    {t.states.emptySteps.map((step, i) => (
-                      <li key={step} className="flex min-w-0 items-center gap-3">
-                        <span className="font-mono text-xs text-muted">{i + 1}.</span>
-                        <code className="min-w-0 rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-xs break-all text-fg">
-                          {step}
-                        </code>
-                      </li>
-                    ))}
-                  </ol>
                 </>
+              )}
+              {overview.summary.runs_total === 0 ? (
+                <div className="mt-4 space-y-2">
+                  <p className="text-sm text-muted">{t.states.labHint}</p>
+                  {t.states.emptySteps.map((step) => <code key={step} className="block w-fit max-w-full break-all rounded-md border border-line bg-surface px-3 py-1.5 text-xs">{step}</code>)}
+                </div>
+              ) : (
+                <p className="mt-4 text-sm text-muted">{t.states.noOutput}</p>
               )}
             </section>
           ) : (
@@ -263,7 +304,7 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
                 </div>
 
                 <div className="card-surface p-4 sm:p-5">
-                  <EventFiltersForm filters={filters} protocols={protocols} labels={t} onChange={setFilters} />
+                  <EventFiltersForm filters={filters} protocols={protocols} labels={t} onChange={changeFilters} />
                 </div>
 
                 {current === null ? (
@@ -276,9 +317,9 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
                 ) : "failure" in current ? (
                   <div role="alert" className="card-surface p-5" data-testid="events-error">
                     <p className="font-display text-lg font-semibold text-danger">{t.events.listError}</p>
-                    <p className="mt-2 text-sm text-muted">{errorHint(t, failureCode(current.failure))}</p>
+                    <p className="mt-2 text-sm text-muted">{errorHint(t, safeFailureCode(current.failure, t))}</p>
                     <p className="mt-3 font-mono text-xs text-fg">
-                      {t.states.errorCode}: <span data-testid="events-error-code">{failureCode(current.failure)}</span>
+                      {t.states.errorCode}: <span data-testid="events-error-code">{safeFailureCode(current.failure, t)}</span>
                     </p>
                   </div>
                 ) : current.items.length === 0 ? (
@@ -287,7 +328,7 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
                   </p>
                 ) : (
                   <>
-                    <EventsTable items={current.items} labels={t} onOpen={setSelected} selectedId={selected} />
+                    <EventsTable items={current.items} labels={t} onOpen={openDetail} selectedId={selected} />
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="font-mono text-xs text-muted" role="status" data-testid="events-count">
                         {t.events.loadedCount}: {current.items.length.toLocaleString(locale)}
@@ -307,7 +348,7 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
                     </div>
                     {more.failure && (
                       <p role="alert" className="font-mono text-xs text-danger" data-testid="events-more-error">
-                        {t.events.listError} · {t.states.errorCode}: {failureCode(more.failure)}
+                        {t.events.listError} · {t.states.errorCode}: {safeFailureCode(more.failure, t)}
                       </p>
                     )}
                   </>
@@ -318,7 +359,7 @@ export function TelemetryView({ apiUrl = "", labels, locale }: { apiUrl?: string
         </>
       )}
 
-      {selected && <EventDetailDrawer key={selected} apiUrl={apiUrl} eventId={selected} labels={t} onClose={closeDetail} onUnauthorized={expire} />}
+      {selected && <EventDetailDrawer key={selected} apiUrl={apiUrl} eventId={selected} showRelationships locale={locale} labels={t} onClose={closeDetail} onUnauthorized={expire} />}
     </div>
   );
 }
