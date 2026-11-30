@@ -62,6 +62,7 @@ export const appTr = {
 
   sensors: {
     operations: sensorOperationsTr,
+    panel: { search: "Sensör ara", searchHint: "Ad, açıklama veya ana makine", all: "Tümü", source: "Kaynak", traffic: "Trafik kanıtı", heartbeat: "Heartbeat", trust: "Güven ve sertifika", noMatch: "Filtrelerle eşleşen sensör yok.", clear: "Filtreleri temizle", previous: "Önceki", next: "Sonraki", rows: "{total} kayıttan {from}–{to} arası", missing: "Kanıt yok", openEvidence: "Sensör gözlemlerini Yörünge’de aç", identity: "Kimlik kaydı", capabilityHint: "Kaynak seçimi kullanılabilen işlemleri belirler. Laboratuvar işlemleri yetkili güven ilişkisi ve izole dinleyici gerektirir.", capabilities: { offline_pcap: "Çevrimdışı PCAP", lab_mtls: "Lab mTLS", lab_heartbeat: "Lab heartbeat", lab_batch: "Lab fixture kabulü" } },
     metaTitle: "Sensörler",
     metaDescription: "Kayıtlı sensörler ve kanıta dayalı durumları.",
     eyebrow: "N.01",
@@ -87,7 +88,7 @@ export const appTr = {
       no_recent_data: "Bu sensörden gözlem alınmış, ancak son {minutes} dakikada yeni veri yok.",
       administratively_disabled: "Bir yönetici bu sensörü devre dışı bıraktı.",
       last_analysis_engine_failed: "Son analiz çalışmasında bu sensörün motoru başarısız oldu ve sonrasında veri kalıcılaştırılmadı.",
-      unknown: "Durum nedeni: {code}",
+      unknown: "Bu durum için açıklama bulunamadı.",
     },
     remoteNote: "Genel uzak alım kapalı. Kontrollü laboratuvar kabulü ayrıca yetkilendirilir.",
     columns: {
@@ -120,6 +121,8 @@ export const appTr = {
       errorCode: "Hata kodu",
     },
     errors: {
+      sensor_changed: "Düzenleme sırasında sensör değişti. İşlemi yinelemeden önce güncel kaydı yükleyin.",
+      internal_error: "Sensör servisinde bir hata oluştu.",
       sensor_conflict: "Bu ad zaten kullanılıyor ya da bu tür için çevrimdışı PCAP sensörü zaten kayıtlı (her tür için bir tane).",
       validation_error: "Girilen değerler API tarafından reddedildi. Alanları denetleyin.",
       forbidden: "Bu işlem için yönetici yetkisi gerekir.",

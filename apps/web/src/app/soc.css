@@ -62,7 +62,7 @@
 .soc-app button { cursor: pointer; }
 .soc-app button:disabled { cursor: not-allowed; }
 .soc-app button:not([role=tab]):not(.soc-menu-toggle) { min-height: 36px; }
-.soc-app button.rounded-full.bg-fg { border-radius: 7px; background: #5b78ff; color: #fff; }
+.soc-app button.rounded-full.bg-fg { border-radius: 7px; background: #405bd1; color: #fff; }
 .soc-app [role=table] { font-size: 12px; }
 .soc-app [role=columnheader] { background: #111824; font-size: 9px; letter-spacing: .12em; color: #afbbd0; }
 .soc-app [role=cell] { border-bottom: 1px solid var(--color-line); }

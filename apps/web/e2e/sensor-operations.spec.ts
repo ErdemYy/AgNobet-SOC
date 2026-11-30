@@ -50,6 +50,49 @@ test("analyst cannot see operational administration",async({page})=>{
   await expect(page.getByRole("button",{name:"Parmak izini hazırla",exact:true})).toHaveCount(0);
 });
 
+test("mobile registry persists edits and separates empty evidence", async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  await signIn(page,"admin","/sensors");
+  const name=uniqueName("registry");
+  await page.getByTestId("sensor-name").fill(name);
+  await page.getByTestId("sensor-kind").selectOption("zeek");
+  await page.getByTestId("sensor-submit").click();
+  await expect(page.getByTestId("sensor-form-saved")).toContainText(name);
+  await page.getByTestId("sensor-search").fill(name);
+  const row=page.getByTestId("sensor-row");
+  await expect(row).toHaveCount(1);
+  await expect(row.getByTestId("sensor-row-heartbeat")).toContainText("Ölçülmüyor");
+  await row.getByTestId("sensor-name-link").click();
+  await expect(page.getByTestId("sensor-evidence-link")).toHaveCount(0);
+  await page.getByTestId("sensor-edit").click();
+  await page.getByTestId("sensor-edit-form").getByRole("textbox",{name:/Açıklama/}).fill("Lab gözlem kaydı");
+  await page.getByTestId("sensor-enabled").click();
+  await page.getByTestId("sensor-submit").click();
+  await expect(page.getByTestId("sensor-status")).toHaveAttribute("data-value","disabled");
+  const persisted = await apiFetch(page,`/api/v1${new URL(page.url()).pathname}`);
+  expect(persisted.status).toBe(200);
+  expect(persisted.body).toMatchObject({name,description:"Lab gözlem kaydı",enabled:false});
+  expect(await overflow(page)).toBe(0);
+});
+
+test("sensor evidence opens Orbital with the persisted sensor scope", async ({ page }) => {
+  await page.setViewportSize({ width:1440,height:900 });
+  await signIn(page,"analyst","/sensors");
+  await page.locator('[data-mode="offline_pcap"]').getByTestId("sensor-name-link").first().click();
+  await expect(page).toHaveURL(/\/sensors\/[0-9a-f-]{36}$/);
+  const sensor = new URL(page.url()).pathname.split("/").at(-1);
+  await expect(page.getByTestId("sensor-evidence-link")).toHaveAttribute("href",`/orbital?sensor=${sensor}`);
+  const response = page.waitForResponse(r =>
+    new URL(r.url()).pathname === "/api/v1/visualization/observations"
+    && new URL(r.url()).searchParams.get("sensor_id") === sensor
+  );
+  await page.getByTestId("sensor-evidence-link").click();
+  const data = await (await response).json() as { observations: {sensor_id:string}[] };
+  expect(data.observations.length).toBeGreaterThan(0);
+  expect(data.observations.every(row => row.sensor_id === sensor)).toBe(true);
+  await expect(page.getByTestId("orbital-view")).toHaveAttribute("data-state","ready");
+});
+
 test("operations errors and empty inventory remain explicit",async({page})=>{
   await page.setViewportSize({width:375,height:1000});
   await signIn(page,"admin","/sensors");

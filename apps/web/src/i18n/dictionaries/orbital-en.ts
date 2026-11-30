@@ -1,4 +1,5 @@
 export const orbitalEn={orbital:{
+  fit:"Fit network to view",focus:"Focus selection",direction:"Observed direction",connected:"Connected endpoints",engine:"Source engine",openTelemetry:"Open in Telemetry",
   navigation:"Zoom and home",rotation:"Rotation",pan:"Pan",homeCamera:"Home",moreCamera:"Camera options",quickSelect:"Choose a host or relationship",inspect:"Inspect evidence",connections:"Emphasize connections",disclosure:"Selection highlights related connections. All hosts and relationships remain available in the lists.",contextLimit:"Context limited",
   title:"Orbit",eyebrow:"Evidence-driven network view",lead:"From observations to relationships. Explore historical network records, signals and investigation cases in one space.",
   topology:"Network topology",globe:"Illustrative globe",incident:"Incident explorer",scope:"Historical / offline observations · Not a live feed. Lines represent observed communication, not confirmed attacks.",

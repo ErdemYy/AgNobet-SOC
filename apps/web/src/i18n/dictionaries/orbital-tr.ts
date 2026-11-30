@@ -1,4 +1,5 @@
 export const orbitalTr={orbital:{
+  fit:"Ağı kadraja sığdır",focus:"Seçime odaklan",direction:"Gözlenen yön",connected:"Bağlı uçlar",engine:"Kaynak motor",openTelemetry:"Telemetride aç",
   navigation:"Yakınlaştırma ve başlangıç",rotation:"Döndürme",pan:"Kaydırma",homeCamera:"Başlangıç",moreCamera:"Kamera seçenekleri",quickSelect:"Uç veya ilişki seçin",inspect:"Kanıtı incele",connections:"Bağlantıları belirginleştir",disclosure:"Seçim, ilgili bağlantıları öne çıkarır. Tüm uçlar ve ilişkiler listelerde erişilebilir.",contextLimit:"Bağlam sınırlı",
   title:"Yörünge",eyebrow:"Kanıta dayalı ağ görünümü",lead:"Gözlemden ilişkiye. Tarihsel ağ kayıtlarını, sinyalleri ve inceleme vakalarını aynı uzayda araştırın.",
   topology:"Ağ topolojisi",globe:"İllüstratif küre",incident:"Olay incelemesi",scope:"Tarihsel / çevrimdışı gözlemler · Canlı akış değil. Çizgiler gözlenen iletişimi gösterir; doğrulanmış saldırı anlamına gelmez.",

@@ -63,7 +63,11 @@ async def _timed(name: str, fn: Callable[[], Awaitable[str | None]], limit_s: fl
 
 
 async def check_database(
-    engine: AsyncEngine, expected_revision: str | None, limit_s: float
+    engine: AsyncEngine,
+    expected_revision: str | None,
+    limit_s: float,
+    *,
+    local_development: bool = False,
 ) -> CheckResult:
     async def run() -> str | None:
         async with engine.connect() as conn:
@@ -72,7 +76,10 @@ async def check_database(
                 current = await conn.scalar(text("SELECT version_num FROM alembic_version"))
             except ProgrammingError:
                 return "schema_missing"
-        if expected_revision is not None and current != expected_revision:
+        # 0012 only adds an index. A local 0011 database can serve every query
+        # during review, before the operator applies the performance migration.
+        index_pending = local_development and (current, expected_revision) == ("0011", "0012")
+        if expected_revision is not None and current != expected_revision and not index_pending:
             return "schema_outdated"
         return None
 

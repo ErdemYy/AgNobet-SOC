@@ -107,6 +107,10 @@ def connection_state(
         credential is None
         or credential.revoked_at
         or credential.expires_at <= now
+        or (
+            credential.certificate_expires_at is not None
+            and credential.certificate_expires_at <= now
+        )
         or credential.authenticated_at is None
         or evidence.credential_id != credential.id
     ):

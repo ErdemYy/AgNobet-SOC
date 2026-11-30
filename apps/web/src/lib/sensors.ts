@@ -1,12 +1,18 @@
 import { bool, isRec, num, oneOf, str, strOrNull } from "./validate";
+import { CERTIFICATE_STATES, CONNECTION_STATES, TRUST_STATES, type TrustState } from "./sensor-operations";
 
 export const SENSOR_KINDS = ["suricata", "zeek"] as const;
 export const SENSOR_MODES = ["offline_pcap", "remote"] as const;
 export const SENSOR_STATUSES = ["registered", "active", "inactive", "disabled", "error"] as const;
+export const SENSOR_CAPABILITIES = ["offline_pcap", "lab_mtls", "lab_heartbeat", "lab_batch"] as const;
 
 export type SensorKind = (typeof SENSOR_KINDS)[number];
 export type SensorMode = (typeof SENSOR_MODES)[number];
 export type SensorStatus = (typeof SENSOR_STATUSES)[number];
+export type SensorCapability = (typeof SENSOR_CAPABILITIES)[number];
+export const MODE_CAPABILITIES: Record<SensorMode, readonly SensorCapability[]> = {
+  offline_pcap: ["offline_pcap"], remote: ["lab_mtls", "lab_heartbeat", "lab_batch"],
+};
 
 export interface Sensor {
   id: string;
@@ -14,7 +20,7 @@ export interface Sensor {
   kind: SensorKind;
   mode: SensorMode;
   status: SensorStatus;
-  /** Backend reason code; unknown codes are kept verbatim and shown as-is. */
+  /** Backend reason code. Presentation uses localized, allow-listed messages. */
   status_reason: string;
   enabled: boolean;
   analyst_visible: boolean;
@@ -28,6 +34,12 @@ export interface Sensor {
   last_activity_at: string | null;
   last_traffic_at: string | null;
   observation_count: number;
+  capabilities?: SensorCapability[];
+  trust_state?: TrustState;
+  connection_state?: (typeof CONNECTION_STATES)[number];
+  certificate_state?: (typeof CERTIFICATE_STATES)[number];
+  last_authenticated_heartbeat_at?: string | null;
+  active_window_minutes?: number;
 }
 
 export interface SensorList {
@@ -62,6 +74,19 @@ export function parseSensor(value: unknown): Sensor | null {
   for (const key of OPTIONAL_TEXT) opt[key] = strOrNull(value[key]);
   if (!kind || !mode || !status || !id || !name || reason === null || enabled === null || visible === null) return null;
   if (!registered || !updated || count === null || Object.values(opt).some((v) => v === undefined)) return null;
+  const capabilities = value.capabilities;
+  const trust = oneOf(value.trust_state, TRUST_STATES);
+  const connection = oneOf(value.connection_state, CONNECTION_STATES);
+  const certificate = oneOf(value.certificate_state, CERTIFICATE_STATES);
+  const heartbeat = strOrNull(value.last_authenticated_heartbeat_at);
+  const window = num(value.active_window_minutes);
+  if (capabilities !== undefined && (!Array.isArray(capabilities) || !capabilities.every(c => oneOf(c, SENSOR_CAPABILITIES)))) return null;
+  if ((value.trust_state !== undefined && !trust)
+    || (value.connection_state !== undefined && !connection)
+    || (value.certificate_state !== undefined && !certificate)
+    || heartbeat === undefined || (heartbeat !== null && !Number.isFinite(Date.parse(heartbeat)))
+    || (connection && ((connection === "not_measured") !== (heartbeat === null)))
+    || (value.active_window_minutes !== undefined && (window === null || window < 1))) return null;
   return {
     id,
     name,
@@ -81,6 +106,12 @@ export function parseSensor(value: unknown): Sensor | null {
     last_activity_at: opt.last_activity_at ?? null,
     last_traffic_at: opt.last_traffic_at ?? null,
     observation_count: count,
+    ...(capabilities !== undefined ? { capabilities: capabilities as SensorCapability[] } : {}),
+    ...(trust ? { trust_state: trust } : {}),
+    ...(connection ? { connection_state: connection } : {}),
+    ...(certificate ? { certificate_state: certificate } : {}),
+    ...(value.last_authenticated_heartbeat_at !== undefined ? { last_authenticated_heartbeat_at: heartbeat } : {}),
+    ...(window !== null ? { active_window_minutes: window } : {}),
   };
 }
 
@@ -109,7 +140,7 @@ export interface SensorInput {
   analyst_visible?: boolean;
 }
 
-export type SensorPatch = Partial<Omit<SensorInput, "kind" | "mode">>;
+export type SensorPatch = Partial<Omit<SensorInput, "kind" | "mode">> & { expected_updated_at?: string };
 
 export const listSensors = (request: RequestFn, signal?: AbortSignal) =>
   request("/api/v1/sensors", signal ? { parse: parseSensorList, signal } : { parse: parseSensorList });

@@ -46,6 +46,7 @@ async def write_audit(
     target_id: str | None = None,
     request_id: str | None = None,
     details: dict[str, Any] | None = None,
+    transaction: AsyncSession | None = None,
 ) -> None:
     event = AuditEvent(
         id=uuid4(),
@@ -59,8 +60,11 @@ async def write_audit(
         request_id=_identifier(request_id),
         details=details or {},
     )
-    async with AsyncSession(engine) as session, session.begin():
-        await record_audit_event(session, event)
+    if transaction is not None:
+        await record_audit_event(transaction, event)
+    else:
+        async with AsyncSession(engine) as session, session.begin():
+            await record_audit_event(session, event)
 
 
 async def audit_request(
@@ -72,6 +76,7 @@ async def audit_request(
     target_type: str | None = None,
     target_id: str | None = None,
     details: dict[str, Any] | None = None,
+    transaction: AsyncSession | None = None,
 ) -> None:
     """Audit an HTTP action; the actor defaults to the authenticated principal."""
     principal = getattr(request.state, "principal", None)
@@ -85,4 +90,5 @@ async def audit_request(
         target_id=target_id,
         request_id=getattr(request.state, "request_id", None),
         details={"client": request.client.host if request.client else "unknown", **(details or {})},
+        transaction=transaction,
     )

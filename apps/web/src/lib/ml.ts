@@ -53,6 +53,8 @@ export interface Health {
   research_inference_rows: number;
   abstained_rows: number;
   last_inference_at: string | null;
+  explained_rows?: number | null;
+  last_anomaly_at?: string | null;
   drift: Record<string, string>;
   host_windows: Record<string, number>;
   signals_from_ml: "not_implemented";
@@ -126,6 +128,9 @@ export interface ModelDetail extends ModelItem {
   mean_abs_shap: { feature: string; value: number }[];
   explanation_method: string | null;
   activation_blockers: string[];
+  artifact_verified?: boolean | null;
+  has_visible_inferences?: boolean;
+  artifact_files?: Record<string, string>;
   events: ModelEvent[];
   limitations: Limitations;
 }
@@ -224,6 +229,8 @@ export interface InferenceDetail extends InferenceItem {
   explanation_status: string;
   feature_schema: string;
   model_artifact_sha256: string;
+  model_version?: string | null;
+  observation_linked?: boolean;
 }
 
 export interface DriftItem {
@@ -353,6 +360,7 @@ export function parseHealth(v: unknown): Health | null {
   return {
     models, active_model: active, operational_inference: op, operational_detail: detail, research_inference_rows: rows,
     abstained_rows: abstained, last_inference_at: last, drift, host_windows: host, signals_from_ml: "not_implemented", limitations,
+    explained_rows: nullableNum(v.explained_rows), last_anomaly_at: str(v.last_anomaly_at),
   };
 }
 
@@ -469,6 +477,9 @@ export function parseModelDetail(v: unknown): ModelDetail | null {
     mean_abs_shap: shap,
     explanation_method: str(expl.method),
     activation_blockers: blockers,
+    artifact_verified: bool(v.artifact_verified),
+    has_visible_inferences: v.has_visible_inferences === true,
+    artifact_files: stringMap(v.artifact_files) ?? {},
     events,
     limitations,
   };
@@ -624,6 +635,7 @@ export function parseInferenceDetail(v: unknown): InferenceDetail | null {
   return {
     ...base, raw_score: rawScore, calibrated, missing_features: missing, ood_features: ood, features, explanation,
     explanation_status: status, feature_schema: schema, model_artifact_sha256: sha,
+    model_version: str(v.model_version), observation_linked: v.observation_linked === true,
   };
 }
 
@@ -753,6 +765,8 @@ export const listEvaluations = (request: RequestFn, modelId: string, signal?: Ab
   request(`${BASE}/evaluations?${new URLSearchParams({ model_id: modelId }).toString()}`, { parse: parseEvaluationList, ...withSignal(signal) });
 export const listInferences = (request: RequestFn, f: InferenceFilters, offset: number, signal?: AbortSignal) =>
   request(`${BASE}/inferences?${buildInferenceQuery(f, offset)}`, { parse: parseInferencePage, ...withSignal(signal) });
+export const inferencesForObservation = (request: RequestFn, id: string, signal: AbortSignal) =>
+  request(`${BASE}/inferences?${new URLSearchParams({ observation_id: id, limit: "5" })}`, { parse: parseInferencePage, signal });
 export const getInference = (request: RequestFn, id: string, signal?: AbortSignal) =>
   request(`${BASE}/inferences/${encodeURIComponent(id)}`, { parse: parseInferenceDetail, ...withSignal(signal) });
 export const getDrift = (request: RequestFn, signal?: AbortSignal) => request(`${BASE}/drift`, { parse: parseDriftReport, ...withSignal(signal) });

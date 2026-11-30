@@ -33,12 +33,12 @@ function writeHash(tab: TabId) {
   }
 }
 
-export function MlView({ labels, locale }: { labels: MlLabels; locale: string }) {
+export function MlView({ labels, locale, initialModel = "" }: { labels: MlLabels; locale: string; initialModel?: string }) {
   const { request } = useSession();
   // The hash is only readable on the client (the server snapshot is empty); an explicit choice wins over it.
   const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
   const [chosen, setChosen] = useState<TabId | null>(null);
-  const tab: TabId = chosen ?? (isTab(hash) ? hash : "overview");
+  const tab: TabId = chosen ?? (isTab(hash) ? hash : initialModel ? "inferences" : "overview");
   const [reloadModels, setReloadModels] = useState(0);
   const refs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
 
@@ -97,9 +97,9 @@ export function MlView({ labels, locale }: { labels: MlLabels; locale: string })
       </div>
 
       <div role="tabpanel" id={`ml-panel-${tab}`} aria-labelledby={`ml-tab-${tab}`} tabIndex={0} data-testid="ml-panel" data-panel={tab} className="min-w-0 rounded-md focus-visible:outline-offset-4">
-        {tab === "overview" && <OverviewPanel labels={labels} locale={locale} onShowModels={() => select("models", true)} />}
+        {tab === "overview" && <OverviewPanel labels={labels} locale={locale} models={models.status === "ready" ? models.data : undefined} onShowModels={() => select("models", true)} />}
         {tab === "models" && <ModelsPanel labels={labels} models={models} onReload={() => setReloadModels((n) => n + 1)} />}
-        {tab === "inferences" && <InferencesPanel labels={labels} models={models} />}
+        {tab === "inferences" && <InferencesPanel labels={labels} models={models} initialModel={initialModel} />}
         {tab === "anomalies" && <AnomaliesPanel labels={labels} />}
         {tab === "drift" && <DriftPanel labels={labels} />}
       </div>

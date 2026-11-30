@@ -22,6 +22,7 @@ nothing blocks anything.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 from datetime import UTC, datetime
@@ -48,6 +49,8 @@ from agnobet_api.ml_models import (
     MLModelEvent,
 )
 from agnobet_api.telemetry import require_local_access
+from agnobet_api.telemetry import scope as observation_scope
+from agnobet_api.telemetry_models import NetworkObservation
 from agnobet_schema.common import UtcDatetime
 from agnobet_schema.models import AuditOutcome
 
@@ -131,6 +134,8 @@ class ModelDetail(ModelItem):
     explanations: dict[str, Any]
     runtime_evaluation: dict[str, Any] | None
     activation_blockers: list[str]
+    artifact_verified: bool
+    has_visible_inferences: bool
     events: list[ModelEventItem]
     limitations: dict[str, list[str]]
 
@@ -177,6 +182,8 @@ class InferenceDetail(InferenceItem):
     explanation_status: str
     feature_schema: str
     model_artifact_sha256: str
+    model_version: str | None
+    observation_linked: bool
 
 
 class InferencePage(BaseModel):
@@ -238,6 +245,8 @@ class Health(BaseModel):
     research_inference_rows: int
     abstained_rows: int
     last_inference_at: datetime | None
+    explained_rows: int
+    last_anomaly_at: datetime | None
     drift: dict[str, str]
     host_windows: dict[str, int]
     signals_from_ml: Literal["not_implemented"]
@@ -309,6 +318,13 @@ def _item(m: MLModel) -> dict[str, Any]:
 
 
 def verify_artifact(root: Path, m: MLModel) -> bool:
+    try:
+        return _verify_artifact(root, m)
+    except OSError:
+        return False
+
+
+def _verify_artifact(root: Path, m: MLModel) -> bool:
     """SHA-256 of every registered file (hashlib only; the API never parses models)."""
     d = (root / m.id).resolve()
     if d.parent != root.resolve() or not d.is_dir():
@@ -371,6 +387,10 @@ async def health(request: Request, principal: CurrentUser) -> Health:
                         func.count(),
                         func.count().filter(MLInference.outcome == "abstained"),
                         func.max(MLInference.inferred_at),
+                        func.count().filter(
+                            MLInference.explanation_status == "computed",
+                            MLInference.explanation.is_not(None),
+                        ),
                     ).where(*scope)
                 )
             ).one()
@@ -401,14 +421,15 @@ async def health(request: Request, principal: CurrentUser) -> Health:
                     )
                 ).all()
             }
-            hw["anomalous"] = int(
-                await session.scalar(
-                    select(func.count())
-                    .select_from(MLHostAnomaly)
-                    .where(MLHostAnomaly.anomalous.is_(True), *anomaly_scope(principal))
+            flagged, last_anomaly = (
+                await session.execute(
+                    select(
+                        func.count().filter(MLHostAnomaly.anomalous.is_(True)),
+                        func.max(MLHostAnomaly.computed_at),
+                    ).where(*anomaly_scope(principal))
                 )
-                or 0
-            )
+            ).one()
+            hw["anomalous"] = int(flagged)
     except SQLAlchemyError as exc:
         raise _unavailable(exc) from exc
     rank = {"insufficient_data": 0, "stable": 1, "warning": 2, "alert": 3}
@@ -428,6 +449,8 @@ async def health(request: Request, principal: CurrentUser) -> Health:
         research_inference_rows=int(agg[0] or 0),
         abstained_rows=int(agg[1] or 0),
         last_inference_at=agg[2],
+        explained_rows=int(agg[3]),
+        last_anomaly_at=last_anomaly,
         drift=drift,
         host_windows={k: int(v) for k, v in hw.items()},
         signals_from_ml="not_implemented",
@@ -454,7 +477,7 @@ async def models(request: Request, _: CurrentUser) -> ModelList:
 
 
 @router.get("/models/{model_id}", response_model=ModelDetail)
-async def model(request: Request, _: CurrentUser, model_id: str) -> ModelDetail:
+async def model(request: Request, principal: CurrentUser, model_id: str) -> ModelDetail:
     if len(model_id) > 64:
         raise HTTPException(status_code=404, detail="not_found")
     try:
@@ -462,6 +485,15 @@ async def model(request: Request, _: CurrentUser, model_id: str) -> ModelDetail:
             m = await session.get(MLModel, model_id)
             if m is None:
                 raise HTTPException(status_code=404, detail="not_found")
+            visible_inferences = bool(
+                await session.scalar(
+                    select(
+                        select(MLInference.id)
+                        .where(MLInference.model_id == model_id, *inference_scope(principal))
+                        .exists()
+                    )
+                )
+            )
             events = (
                 (
                     await session.execute(
@@ -477,6 +509,10 @@ async def model(request: Request, _: CurrentUser, model_id: str) -> ModelDetail:
     except SQLAlchemyError as exc:
         raise _unavailable(exc) from exc
     root = request.app.state.settings.ml_models_dir
+    artifact_verified = await asyncio.to_thread(verify_artifact, root, m)
+    blockers = activation_blockers(m, None) if m.status != "active" else []
+    if not artifact_verified:
+        blockers.append("artifact_integrity_failed")
     return ModelDetail(
         **_item(m),
         dataset=m.dataset,
@@ -490,7 +526,9 @@ async def model(request: Request, _: CurrentUser, model_id: str) -> ModelDetail:
         gates=m.gates,
         explanations=m.explanations,
         runtime_evaluation=m.runtime_evaluation,
-        activation_blockers=activation_blockers(m, root) if m.status != "active" else [],
+        activation_blockers=blockers,
+        artifact_verified=artifact_verified,
+        has_visible_inferences=visible_inferences,
         events=[
             ModelEventItem(
                 occurred_at=e.occurred_at,
@@ -544,6 +582,7 @@ async def inferences(
     above_threshold: bool | None = None,
     origin: Origin | None = None,
     sensor_id: UUID | None = None,
+    observation_id: UUID | None = None,
     since: UtcDatetime | None = None,
     until: UtcDatetime | None = None,
     limit: Annotated[int, Query(ge=1, le=MAX_PAGE)] = 25,
@@ -553,6 +592,19 @@ async def inferences(
         raise HTTPException(status_code=422, detail="invalid_time_range")
     conds = list(inference_scope(principal))
     i = MLInference
+    if observation_id is not None:
+        conds.extend(
+            (
+                i.observation_id == observation_id,
+                select(NetworkObservation.id)
+                .where(
+                    NetworkObservation.id == observation_id,
+                    NetworkObservation.sensor_id == i.sensor_id,
+                    *observation_scope(principal),
+                )
+                .exists(),
+            )
+        )
     for col, val in (
         (i.model_id, model_id),
         (i.outcome, outcome),
@@ -594,18 +646,45 @@ async def inference(
 ) -> InferenceDetail:
     try:
         async with _session(request) as session:
-            r = (
+            i, m, o = MLInference, MLModel, NetworkObservation
+            row = (
                 await session.execute(
-                    select(MLInference).where(
-                        MLInference.id == inference_id, *inference_scope(principal)
+                    select(
+                        i,
+                        m.version,
+                        select(o.id)
+                        .where(
+                            o.id == i.observation_id,
+                            o.sensor_id == i.sensor_id,
+                            *observation_scope(principal),
+                        )
+                        .exists(),
                     )
+                    .outerjoin(
+                        m,
+                        (m.id == i.model_id)
+                        & (m.artifact_sha256 == i.model_artifact_sha256)
+                        & (m.feature_schema == i.feature_schema),
+                    )
+                    .where(i.id == inference_id, *inference_scope(principal))
                 )
-            ).scalar_one_or_none()
+            ).one_or_none()
     except SQLAlchemyError as exc:
         raise _unavailable(exc) from exc
-    if r is None:
+    if row is None:
         raise HTTPException(status_code=404, detail="not_found")
-    return InferenceDetail(**{k: getattr(r, k) for k in InferenceDetail.model_fields})
+    record, version, linked = row
+    return InferenceDetail.model_validate(
+        {
+            **{
+                key: getattr(record, key)
+                for key in InferenceDetail.model_fields
+                if key not in {"model_version", "observation_linked"}
+            },
+            "model_version": version,
+            "observation_linked": linked,
+        }
+    )
 
 
 @router.get("/drift", response_model=DriftReport)
@@ -664,6 +743,8 @@ async def anomalies(
     for col, val in ((a.status, status), (a.anomalous, anomalous), (a.origin, origin)):
         if val is not None:
             conds.append(col == val)
+    if anomalous is not None:
+        conds.append(a.status == "scored")
     try:
         async with _session(request) as session:
             total = int(

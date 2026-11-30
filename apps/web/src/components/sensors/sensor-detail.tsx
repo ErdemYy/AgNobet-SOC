@@ -5,15 +5,15 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
 import { apiFailureCode, type ApiFailure } from "@/lib/api";
-import { errorMessage } from "@/lib/error-messages";
+import { errorMessage, failureDiagnostic } from "@/lib/error-messages";
 import { formatDateTime } from "@/lib/format";
-import { getSensor, listSensors, type Sensor } from "@/lib/sensors";
+import { getSensor, type Sensor } from "@/lib/sensors";
 
 import { Skeleton } from "../telemetry/shared";
 import { Button } from "../ui/primitives";
 import { SensorForm } from "./sensor-form";
 import { SensorOperationsPanel } from "./sensor-operations";
-import { reasonText, SensorStatusChip, type SensorLabels } from "./sensor-status";
+import { reasonText, SensorCapabilities, SensorStatusChip, type SensorLabels } from "./sensor-status";
 
 type State =
   | { status: "loading" }
@@ -36,23 +36,29 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
   const { request, isAdmin } = useSession();
   const [state, setState] = useState<State>({ status: "loading" });
   const [editing, setEditing] = useState(false);
+  const [revision, setRevision] = useState(0);
   const t = labels;
   const d = t.detail;
 
   useEffect(() => {
     const ctrl = new AbortController();
     void (async () => {
-      // The list endpoint carries the configured activity window used to explain the status.
-      const [one, list] = await Promise.all([getSensor(request, id, ctrl.signal), listSensors(request, ctrl.signal)]);
+      const one = await getSensor(request, id, ctrl.signal);
       if (ctrl.signal.aborted) return;
       if (!one.ok) {
         setState({ status: "error", failure: one.failure });
         return;
       }
-      setState({ status: "ready", sensor: one.data, windowMinutes: list.ok ? list.data.active_window_minutes : 15 });
+      setState({ status: "ready", sensor: one.data, windowMinutes: one.data.active_window_minutes ?? 15 });
     })();
     return () => ctrl.abort();
-  }, [request, id]);
+  }, [request, id, revision]);
+
+  function refresh() {
+    setEditing(false);
+    setState({ status: "loading" });
+    setRevision(value => value + 1);
+  }
 
   const none = d.none;
 
@@ -84,8 +90,9 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
               </p>
               <p className="mt-2 text-sm text-muted">{errorMessage(t.errors, state.failure)}</p>
               <p className="mt-4 font-mono text-xs text-fg">
-                {t.states.errorCode}: {apiFailureCode(state.failure)}
+                {t.states.errorCode}: {Object.hasOwn(t.errors, apiFailureCode(state.failure)) ? apiFailureCode(state.failure) : failureDiagnostic(state.failure)}
               </p>
+              <Button onClick={refresh} className="mt-4">{t.retry}</Button>
             </>
           )}
         </div>
@@ -103,7 +110,10 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
                   {state.sensor.name}
                 </h2>
               </div>
-              <SensorStatusChip sensor={state.sensor} labels={t} />
+              <div className="flex flex-wrap items-center gap-2">
+                <SensorStatusChip sensor={state.sensor} labels={t} />
+                <Button onClick={refresh} disabled={editing}>{t.refresh}</Button>
+              </div>
             </div>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted" data-testid="sensor-reason">
               {reasonText(state.sensor.status_reason, t, state.windowMinutes)}
@@ -113,9 +123,12 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
                 {t.remoteNote}
               </p>
             )}
+            <div className="mt-4">
+              <SensorCapabilities mode={state.sensor.mode} {...(state.sensor.capabilities ? {capabilities:state.sensor.capabilities} : {})} labels={t} />
+            </div>
           </section>
 
-          <SensorOperationsPanel sensor={state.sensor} labels={t.operations}/>
+          <SensorOperationsPanel key={state.sensor.updated_at} sensor={state.sensor} labels={t.operations} identityLabel={t.panel.identity}/>
           <section className="card-surface p-5 sm:p-7" aria-labelledby="evidence-title">
             <h2 id="evidence-title" className="section-index">
               {d.evidence}
@@ -131,6 +144,11 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
                 <span className="font-mono text-xs">{state.sensor.observation_count.toLocaleString()}</span>
               </Row>
             </dl>
+            {state.sensor.observation_count > 0 && (
+              <Link href={`/orbital?sensor=${encodeURIComponent(state.sensor.id)}`} data-testid="sensor-evidence-link" className="mt-3 inline-flex min-h-10 items-center text-sm font-medium text-primary underline underline-offset-4">
+                {t.panel.openEvidence}
+              </Link>
+            )}
           </section>
 
           <section className="card-surface p-5 sm:p-7" aria-labelledby="meta-title">
@@ -152,6 +170,7 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
                   labels={t}
                   sensor={state.sensor}
                   onCancel={() => setEditing(false)}
+                  onReload={refresh}
                   onSaved={(saved) => {
                     setState({ status: "ready", sensor: saved, windowMinutes: state.windowMinutes });
                     setEditing(false);

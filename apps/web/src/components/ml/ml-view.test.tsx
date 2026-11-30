@@ -229,8 +229,11 @@ describe("Host anomalies", () => {
     expect(within(rows[1]!).getByTestId("anomaly-status")).toHaveAttribute("data-value", "insufficient_baseline");
     expect(within(rows[1]!).getByTestId("anomaly-status-note")).toHaveTextContent(tr.ml.anomalies.statusNotes.insufficient_baseline);
     expect(within(rows[1]!).getByTestId("anomaly-score")).toHaveTextContent("—");
+    expect(within(rows[1]!).queryByTestId("anomaly-flag")).toBeNull();
+    expect(within(rows[1]!).getByText(tr.ml.workbench.unscored)).toBeVisible();
     expect(within(rows[2]!).getByTestId("anomaly-status")).toHaveAttribute("data-value", "excluded_shared");
     expect(within(rows[2]!).getByTestId("anomaly-status-note")).toHaveTextContent(tr.ml.anomalies.statusNotes.excluded_shared);
+    expect(within(rows[2]!).queryByTestId("anomaly-flag")).toBeNull();
   });
 
   it("filters by anomalous", async () => {

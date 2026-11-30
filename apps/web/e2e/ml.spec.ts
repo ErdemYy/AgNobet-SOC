@@ -101,6 +101,37 @@ test("inferences list matches the API and rows open a detail page", async ({ pag
   await expect(page.getByTestId("inference-not-verdict")).toBeVisible();
 });
 
+for (const width of [390, 1440]) {
+  test(`research evidence round trip at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await signIn(page, "analyst", "/ml");
+    const response = await apiFetch(page, "/api/v1/ml/inferences?outcome=scored&origin=lab_simulation&limit=1");
+    const row = (response.body as { items: { id: string; model_id: string; observation_id: string }[] }).items[0];
+    test.skip(!row, "Requires the isolated real-model laboratory fixture.");
+    if (!row) return;
+    const detail = (await apiFetch(page, `/api/v1/ml/inferences/${row.id}`)).body as {
+      model_version: string;
+      explanation: { space: string; top: { feature: string; contribution: number }[] };
+    };
+    await page.goto(`/telemetry?event=${row.observation_id}`);
+    const inference = page.locator(`[data-testid="event-research-link"][href="/ml/inferences/${row.id}"]`);
+    await inference.click();
+    await expect(page.getByTestId("inference-model-version")).toHaveText(detail.model_version);
+    await expect(page.getByTestId("inference-source-link")).toHaveAttribute("href", `/telemetry?event=${row.observation_id}`);
+    expect(detail.explanation.space).toBe("raw_margin");
+    for (const item of detail.explanation.top) {
+      await expect(page.locator(`[data-testid="shap-row"][data-feature="${item.feature}"]`).getByTestId("shap-contribution"))
+        .toHaveText(`${item.contribution > 0 ? "+" : ""}${item.contribution.toFixed(4)}`);
+    }
+    expect(await overflow(page)).toBe(0);
+    await page.getByTestId("inference-model-link").click();
+    await expect(page.getByTestId("model-integrity")).toContainText(/SHA-256/);
+    await page.getByTestId("model-inferences-link").click();
+    await expect(page.getByTestId("filter-model")).toHaveValue(row.model_id);
+    await expect(page.getByTestId("inference-row").first()).toBeVisible();
+  });
+}
+
 test("host anomalies state that anomalous is not malicious; drift lists statuses", async ({ page }) => {
   await signIn(page, "analyst", "/ml");
   await tab(page, "anomalies");

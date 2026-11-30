@@ -283,6 +283,10 @@ def trust_state(
         return (
             "expired"
             if credential.expires_at <= now
+            or (
+                credential.certificate_expires_at is not None
+                and credential.certificate_expires_at <= now
+            )
             else "enrolled"
             if credential.authenticated_at
             else "credential_prepared"

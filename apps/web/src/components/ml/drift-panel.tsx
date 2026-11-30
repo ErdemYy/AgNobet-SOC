@@ -60,6 +60,10 @@ export function DriftPanel({ labels }: { labels: MlLabels }) {
                   <span>{t.overall}:</span>
                   <DriftChip status={report.overall} labels={labels} testId="drift-overall" />
                 </p>
+                <p className="text-xs text-muted">{labels.workbench.metricKey}</p>
+                <p className="text-xs text-muted">{labels.workbench.lastDrift} · {
+                  formatDateTime(report.items.reduce((latest, row) => Date.parse(row.computed_at) > Date.parse(latest) ? row.computed_at : latest, report.items[0]!.computed_at))
+                }</p>
                 <MlTable
                   columns={columns(labels)}
                   rows={report.items}

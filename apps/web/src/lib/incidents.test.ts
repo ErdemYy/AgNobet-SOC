@@ -6,6 +6,7 @@ import {
   assignIncident,
   buildIncidentQuery,
   EMPTY_FILTERS,
+  incidentPath,
   isFiltered,
   isReopen,
   isUuid,
@@ -19,6 +20,7 @@ import {
   parseNote,
   parseSummary,
   parseTimeline,
+  readIncidentFilters,
   reasonRequired,
   setDisposition,
   setSeverity,
@@ -38,6 +40,23 @@ import {
   SUMMARY,
   TIMELINE,
 } from "./incidents.fixtures";
+
+describe("incident page scope", () => {
+  it("preserves applied filters on a case link and rejects unknown values", () => {
+    const filters = readIncidentFilters({
+      signal: INCIDENT_ID, status: "open", origin: "lab_simulation", sort: "risk_score",
+      since: "2026-03-01T09:50", until: "2026-03-01T10:00",
+      severity: ["high", "critical"], return: "//example.invalid",
+    });
+    const target = new URL(incidentPath(filters, INCIDENT_ID), "http://127.0.0.1");
+    expect(target.pathname).toBe(`/incidents/${INCIDENT_ID}`);
+    expect(target.searchParams.has("return")).toBe(false);
+    expect(target.searchParams.has("severity")).toBe(false);
+    expect(readIncidentFilters(Object.fromEntries(target.searchParams))).toEqual(filters);
+    expect(incidentPath(filters)).toBe(`/incidents${target.search}`);
+    expect(readIncidentFilters({ since: "2026-02-30T00:00", status: "invalid" })).toEqual(EMPTY_FILTERS);
+  });
+});
 
 describe("incident list parsing", () => {
   it("parses an item and a page", () => {

@@ -3,6 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
+import { apiFailureCode } from "@/lib/api";
 import { format } from "@/lib/format";
 import { errorMessage } from "@/lib/error-messages";
 import {
@@ -21,7 +22,7 @@ import {
 } from "@/lib/sensors";
 
 import { Button, CheckboxField, CONTROL, FieldShell, Notice, SelectField, TextField } from "../ui/primitives";
-import type { SensorLabels } from "./sensor-status";
+import { SensorCapabilities, type SensorLabels } from "./sensor-status";
 
 interface Values extends SensorFormValues {
   kind: SensorKind;
@@ -70,11 +71,13 @@ export function SensorForm({
   sensor,
   onSaved,
   onCancel,
+  onReload,
 }: {
   labels: SensorLabels;
   sensor?: Sensor;
   onSaved: (saved: Sensor) => void;
   onCancel?: () => void;
+  onReload?: () => void;
 }) {
   const { request } = useSession();
   const t = labels.form;
@@ -84,6 +87,7 @@ export function SensorForm({
   const [apiError, setApiError] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [conflict, setConflict] = useState(false);
   const descId = useId();
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
@@ -94,7 +98,7 @@ export function SensorForm({
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || conflict) return;
     const problems = validateSensorForm(values);
     setFieldErrors(problems);
     setApiError(null);
@@ -117,7 +121,7 @@ export function SensorForm({
         onCancel?.();
         return;
       }
-      result = await updateSensor(request, sensor.id, patch);
+      result = await updateSensor(request, sensor.id, { ...patch, expected_updated_at: sensor.updated_at });
     } else {
       result = await registerSensor(request, {
         name: values.name.trim(),
@@ -136,6 +140,7 @@ export function SensorForm({
 
     if (!result.ok) {
       setApiError(errorMessage(labels.errors, result.failure));
+      setConflict(apiFailureCode(result.failure) === "sensor_changed");
       return;
     }
     if (editing) {
@@ -185,6 +190,10 @@ export function SensorForm({
           </div>
         )}
         {!editing && <p className="text-xs leading-relaxed text-muted sm:col-span-2">{t.modeHint}</p>}
+        <div className="space-y-2 sm:col-span-2">
+          <SensorCapabilities mode={values.mode} labels={labels} />
+          <p className="text-xs leading-relaxed text-muted">{labels.panel.capabilityHint}</p>
+        </div>
         <TextField
           label={t.engineVersion}
           optionalLabel={t.optional}
@@ -255,9 +264,10 @@ export function SensorForm({
       )}
 
       <div className="flex flex-wrap gap-3">
-        <Button type="submit" variant="primary" loading={busy} data-testid="sensor-submit">
+        <Button type="submit" variant="primary" loading={busy} disabled={conflict} data-testid="sensor-submit">
           {editing ? (busy ? t.saving : t.save) : busy ? t.submitting : t.submit}
         </Button>
+        {conflict && onReload && <Button type="button" onClick={onReload}>{labels.refresh}</Button>}
         {onCancel && (
           <Button type="button" onClick={onCancel} disabled={busy}>
             {t.cancel}

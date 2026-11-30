@@ -3,15 +3,16 @@ registry, telemetry protection, audit history, security headers."""
 
 from __future__ import annotations
 
+import asyncio
 from datetime import UTC, datetime
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from agnobet_api.auth import PUBLIC_ROUTES
-from agnobet_api.auth_models import User
+from agnobet_api.auth_models import SensorRecord, User
 from agnobet_api.db import AuditEventRecord
 from agnobet_api.main import create_app
 from agnobet_api.sensor_ids import offline_sensor_id
@@ -251,6 +252,9 @@ async def test_sensor_registry_admin_and_analyst(kit: AuthKit) -> None:
     assert hidden["status_reason"] == "no_ingestion_path"  # never shown as connected
     assert hidden["hostname"] == "sensor-01.lab.test"
     assert hidden["network_scope"] == "10.20.0.0/16"
+    assert hidden["capabilities"] == ["lab_mtls", "lab_heartbeat", "lab_batch"]
+    assert hidden["connection_state"] == "not_measured"
+    assert hidden["trust_state"] == "unprepared"
     sid = hidden["id"]
 
     # Analysts cannot see hidden sensors: 404, not 403 (existence not revealed).
@@ -270,6 +274,39 @@ async def test_sensor_registry_admin_and_analyst(kit: AuthKit) -> None:
         assert (await admin.patch(f"/api/v1/admin/sensors/{sid}", json=bad)).status_code == 422
 
 
+async def test_sensor_update_precondition_and_audit_share_registry_commit(kit: AuthKit) -> None:
+    admin = await kit.login("admin")
+    created = await admin.post(
+        "/api/v1/admin/sensors",
+        json={"name": f"Lab {uuid4().hex[:8]}", "kind": "zeek", "mode": "remote"},
+    )
+    assert created.status_code == 201
+    sensor = created.json()
+    path = f"/api/v1/admin/sensors/{sensor['id']}"
+    assert (await admin.patch(path, json={"enabled": None})).status_code == 422
+    requests = await asyncio.gather(
+        *(
+            admin.patch(
+                path, json={"description": text, "expected_updated_at": sensor["updated_at"]}
+            )
+            for text in ("Lab update A", "Lab update B")
+        )
+    )
+    assert sorted(response.status_code for response in requests) == [200, 409]
+    committed = next(response.json() for response in requests if response.status_code == 200)
+    assert next(response.json() for response in requests if response.status_code == 409) == {
+        "error": "sensor_changed"
+    }
+    async with AsyncSession(kit.app.state.engine) as session:
+        row = await session.get(SensorRecord, UUID(sensor["id"]))
+        actions = await session.scalars(
+            select(AuditEventRecord.action).where(AuditEventRecord.target_id == sensor["id"])
+        )
+        assert row is not None
+        assert row.description == committed["description"]
+        assert sorted(actions) == ["sensor.register", "sensor.update"]
+
+
 async def test_offline_sensor_status_derives_from_real_evidence(kit: AuthKit) -> None:
     admin = await kit.login("admin")
     r = await admin.post(
@@ -281,6 +318,8 @@ async def test_offline_sensor_status_derives_from_real_evidence(kit: AuthKit) ->
     assert s["id"] == str(offline_sensor_id("zeek"))
     assert s["status"] == "registered"
     assert s["observation_count"] == 0
+    assert s["capabilities"] == ["offline_pcap"]
+    assert s["trust_state"] == "local_offline"
     # A second offline sensor for the same engine is a conflict.
     dup = await admin.post(
         "/api/v1/admin/sensors", json={"name": "Zeek again", "kind": "zeek", "mode": "offline_pcap"}

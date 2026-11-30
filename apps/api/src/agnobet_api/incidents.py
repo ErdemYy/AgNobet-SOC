@@ -33,7 +33,8 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
-from sqlalchemy import ColumnElement, case, func, literal_column, select
+from sqlalchemy import ColumnElement, Uuid, any_, case, func, literal, literal_column, select
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -857,15 +858,17 @@ async def evidence(request: Request, principal: CurrentUser, incident_id: UUID) 
             out: list[EvidenceSignal] = []
             run_ids: set[UUID] = set()
             sensor_ids: set[UUID] = set()
-            # One bounded query for every member's evidence (signals list at most
-            # 1000 event ids each), instead of two queries per signal.
+            # One UUID array keeps the bind count fixed even for many members.
             wanted = {e for sig, _ in members for e in sig.event_ids}
             by_id = (
                 {
                     o.id: o
                     for o in (
                         await session.scalars(
-                            select(O).where(O.id.in_(list(wanted)), *scope(principal))
+                            select(O).where(
+                                O.id == any_(literal(list(wanted), ARRAY(Uuid))),
+                                *scope(principal),
+                            )
                         )
                     ).all()
                 }

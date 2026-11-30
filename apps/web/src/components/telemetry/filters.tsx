@@ -1,13 +1,18 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useSyncExternalStore } from "react";
 
 import { ENGINES, EVENT_KINDS, hasActiveFilters, EMPTY_FILTERS, type EventFilters } from "@/lib/telemetry";
+import { utcInputToIso, validUtcRange } from "@/lib/utc-range";
 
 import { labelOf, type TelemetryLabels } from "./shared";
 
 const CONTROL =
   "w-full min-w-0 rounded-md border border-line bg-surface px-3 py-2 text-sm text-fg transition-colors hover:border-line-strong focus-visible:border-primary [color-scheme:dark]";
+
+const subscribe = () => () => {};
+const browserZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+const serverZone = () => "";
 
 function Control({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
@@ -24,15 +29,22 @@ export function EventFiltersForm({
   filters,
   protocols,
   labels,
+  locale,
   onChange,
 }: {
   filters: EventFilters;
   protocols: string[];
   labels: TelemetryLabels;
+  locale: string;
   onChange: (next: EventFilters) => void;
 }) {
   const uid = useId();
   const t = labels.events;
+  const zone = useSyncExternalStore(subscribe, browserZone, serverZone);
+  const display = zone ? new Intl.DateTimeFormat(locale, {
+    timeZone: zone, year: "numeric", month: "short", day: "numeric", hour: "2-digit",
+    minute: "2-digit", second: "2-digit", timeZoneName: "longOffset",
+  }) : null;
   const set = <K extends keyof EventFilters>(key: K, value: EventFilters[K]) => onChange({ ...filters, [key]: value });
   // Offer only protocols the backend actually reported, plus the active one.
   const protocolOptions = filters.protocol && !protocols.includes(filters.protocol) ? [...protocols, filters.protocol] : protocols;
@@ -92,30 +104,28 @@ export function EventFiltersForm({
           ))}
         </select>
       </Control>
-      <Control id={`${uid}-since`} label={t.since}>
-        <input
-          id={`${uid}-since`}
-          type="datetime-local"
-          data-testid="filter-since"
-          className={CONTROL}
-          value={filters.since}
-          max={filters.until || undefined}
-          onChange={(e) => set("since", e.target.value)}
-        />
-      </Control>
-      <Control id={`${uid}-until`} label={t.until}>
-        <input
-          id={`${uid}-until`}
-          type="datetime-local"
-          data-testid="filter-until"
-          className={CONTROL}
-          value={filters.until}
-          min={filters.since || undefined}
-          onChange={(e) => set("until", e.target.value)}
-        />
-      </Control>
+      {(["since", "until"] as const).map(key => {
+        const id = `${uid}-${key}`;
+        const bound = filters[key];
+        const input = bound.endsWith("Z") && validUtcRange({ since: bound, until: "" }) ? bound.slice(0, -1) : "";
+        return <Control key={key} id={id} label={t[key]}>
+          <input
+            id={id}
+            type="datetime-local"
+            step="0.001"
+            data-testid={`filter-${key}`}
+            className={CONTROL}
+            value={input}
+            aria-describedby={`${uid}-time-hint`}
+            onChange={(e) => set(key, utcInputToIso(e.target.value) ?? e.target.value)}
+          />
+          {display && input && <p className="mt-1 text-xs text-muted">
+            {t.localTime} · {display.format(new Date(bound))} ({zone})
+          </p>}
+        </Control>;
+      })}
       <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2 lg:col-span-5">
-        <p className="font-mono text-[11px] leading-relaxed text-muted">{t.timeHint}</p>
+        <p id={`${uid}-time-hint`} className="font-mono text-[11px] leading-relaxed text-muted">{t.timeHint}</p>
         <button
           type="button"
           data-testid="filter-reset"

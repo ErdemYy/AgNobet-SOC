@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 import { useSession } from "@/components/auth/session-provider";
 import { formatDateTime } from "@/lib/format";
-import { getHealth, limitationsOf, MODEL_STATUSES } from "@/lib/ml";
+import { getHealth, limitationsOf, MODEL_STATUSES, type ModelItem } from "@/lib/ml";
 
 import { Chip, Notice } from "../ui/primitives";
 import { MetricCard } from "../ui/soc";
@@ -14,7 +15,7 @@ function Stat({ label, value, note, testId }: { label: string; value: string; no
   return <MetricCard label={label} value={value} note={note} testId={testId} />;
 }
 
-export function OverviewPanel({ labels, locale, onShowModels }: { labels: MlLabels; locale: string; onShowModels: () => void }) {
+export function OverviewPanel({ labels, locale, models, onShowModels }: { labels: MlLabels; locale: string; models: ModelItem[] | undefined; onShowModels: () => void }) {
   const { request } = useSession();
   const t = labels.overview;
   const [retry, setRetry] = useState(0);
@@ -50,6 +51,9 @@ export function OverviewPanel({ labels, locale, onShowModels }: { labels: MlLabe
               <div className="grid gap-4 lg:grid-cols-3">
                 <div className="card-surface p-5">
                   <Eyebrow>{t.models}</Eyebrow>
+                  <p className="mt-2 text-lg font-semibold text-fg" data-testid="ml-registry-total">
+                    {MODEL_STATUSES.reduce((sum, key) => sum + (h.models[key] ?? 0), 0).toLocaleString(locale)}
+                  </p>
                   <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.models} data-testid="ml-model-counts">
                     {MODEL_STATUSES.map((s) => (
                       <li key={s} data-status={s} data-count={h.models[s] ?? 0}>
@@ -59,6 +63,9 @@ export function OverviewPanel({ labels, locale, onShowModels }: { labels: MlLabe
                       </li>
                     ))}
                   </ul>
+                  {models?.length ? <ul className="mt-3 space-y-1 text-xs">
+                    {models.map(model => <li key={model.id}><Link href={`/ml/models/${encodeURIComponent(model.id)}`} className="break-all text-primary underline">{model.id}</Link> · {model.version}</li>)}
+                  </ul> : null}
                   <button type="button" onClick={onShowModels} className="mt-4 font-mono text-xs tracking-wide text-primary uppercase underline-offset-2 hover:underline" data-testid="ml-view-models">
                     {labels.tabs.models}
                   </button>
@@ -99,6 +106,7 @@ export function OverviewPanel({ labels, locale, onShowModels }: { labels: MlLabe
                       ))}
                     </ul>
                   )}
+                  <p className="mt-3 text-xs text-muted">{labels.workbench.latestAnomaly} · {formatDateTime(h.last_anomaly_at, labels.never)}</p>
                 </div>
               </div>
 
@@ -109,7 +117,8 @@ export function OverviewPanel({ labels, locale, onShowModels }: { labels: MlLabe
                     {h.last_inference_at ? formatDateTime(h.last_inference_at) : labels.never}
                   </p>
                 </div>
-                <div className="card-surface p-5 lg:col-span-2">
+                <Stat label={labels.workbench.explained} value={h.explained_rows?.toLocaleString(locale) ?? labels.none} note={labels.workbench.scopeNote} testId="summary-explanations" />
+                <div className="card-surface p-5">
                   <Eyebrow>{t.signals}</Eyebrow>
                   <p className="mt-2 font-mono text-sm text-fg" data-testid="summary-signals">
                     {t.signalsValue}

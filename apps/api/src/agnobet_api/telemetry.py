@@ -277,13 +277,6 @@ async def _persisted_counts(session: AsyncSession, run_ids: list[UUID]) -> dict[
     return {r[0]: r[1] for r in rows}
 
 
-async def _counts(
-    session: AsyncSession, column: Any, conds: list[ColumnElement[bool]]
-) -> dict[Any, Any]:
-    stmt = select(column, func.count()).where(*conds).group_by(column)
-    return dict((await session.execute(stmt)).tuples().all())
-
-
 # --------------------------------------------------------------------------- routes
 
 
@@ -427,47 +420,55 @@ async def get_run(request: Request, run_id: UUID) -> RunDetail:
 async def summary(request: Request, principal: CurrentUser) -> Summary:
     obs = NetworkObservation
     conds = scope(principal)
-    async with _session(request) as session:
-        total = await session.scalar(select(func.count()).select_from(obs).where(*conds)) or 0
-        synthetic = (
-            await session.scalar(
-                select(func.count()).select_from(obs).where(obs.is_synthetic, *conds)
-            )
-            or 0
+    # GROUPING sets a bit for each omitted column (engine, kind, protocol).
+    by_engine, by_kind, by_protocol, all_events = 0b011, 0b101, 0b110, 0b111
+    grouping = func.grouping(obs.engine, obs.kind, obs.app_protocol)
+    count = func.count()
+    aggregates = (
+        select(
+            grouping.label("grouping"),
+            obs.engine,
+            obs.kind,
+            obs.app_protocol,
+            count.label("total"),
+            func.count().filter(obs.is_synthetic).label("synthetic"),
+            func.min(obs.observed_at).label("first"),
+            func.max(obs.observed_at).label("last"),
+            func.row_number()
+            .over(partition_by=grouping, order_by=(count.desc(), obs.app_protocol))
+            .label("rank"),
         )
-        by_engine = await _counts(session, obs.engine, conds)
-        by_kind = await _counts(session, obs.kind, conds)
-        by_app = dict(
-            (
-                await session.execute(
-                    select(obs.app_protocol, func.count())
-                    .where(obs.app_protocol.is_not(None), *conds)
-                    .group_by(obs.app_protocol)
-                    .order_by(func.count().desc())
-                    .limit(10)
+        .where(*conds)
+        .group_by(
+            func.grouping_sets(
+                tuple_(obs.engine), tuple_(obs.kind), tuple_(obs.app_protocol), tuple_()
+            )
+        )
+        .having(obs.app_protocol.is_not(None) | (grouping != by_protocol))
+        .subquery()
+    )
+    async with _session(request) as session:
+        rows = (
+            await session.execute(
+                select(aggregates).where(
+                    (aggregates.c.grouping != by_protocol) | (aggregates.c.rank <= 10)
                 )
             )
-            .tuples()
-            .all()
-        )
-        first, last = (
-            await session.execute(
-                select(func.min(obs.observed_at), func.max(obs.observed_at)).where(*conds)
-            )
-        ).one()
+        ).all()
         runs_total = await session.scalar(select(func.count()).select_from(AnalysisRun)) or 0
         last_run = await session.scalar(
             select(AnalysisRun).order_by(AnalysisRun.started_at.desc()).limit(1)
         )
         counts = await _persisted_counts(session, [last_run.id] if last_run else [])
+    totals = next(r for r in rows if r.grouping == all_events)
     return Summary(
-        total_events=total,
-        synthetic_events=synthetic,
-        by_engine={str(k): int(v) for k, v in by_engine.items()},
-        by_kind={str(k): int(v) for k, v in by_kind.items()},
-        by_app_protocol={str(k): int(v) for k, v in by_app.items()},
-        first_observed_at=first,
-        last_observed_at=last,
+        total_events=totals.total,
+        synthetic_events=totals.synthetic,
+        by_engine={r.engine: r.total for r in rows if r.grouping == by_engine},
+        by_kind={r.kind: r.total for r in rows if r.grouping == by_kind},
+        by_app_protocol={r.app_protocol: r.total for r in rows if r.grouping == by_protocol},
+        first_observed_at=totals.first,
+        last_observed_at=totals.last,
         runs_total=runs_total,
         last_run=_run_item(last_run, counts.get(last_run.id, 0)) if last_run else None,
     )

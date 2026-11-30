@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
 import { isUuid } from "@/lib/incidents";
+import { validUtcRange } from "@/lib/utc-range";
 
 import {
   buildEventsQuery,
@@ -157,7 +158,10 @@ export function TelemetryView({ apiUrl = "", labels, locale, initialFilters = EM
           : { key, failure: result.failure },
       );
     });
-    return () => ctrl.abort();
+    return () => {
+      ctrl.abort();
+      moreController.current?.abort();
+    };
   }, [apiUrl, filters, reload, expire]);
 
   const refresh = useCallback(() => {
@@ -210,6 +214,13 @@ export function TelemetryView({ apiUrl = "", labels, locale, initialFilters = EM
 
   const t = labels;
   const current = events !== null && events.key === currentKey ? events : null;
+  const invalidRange = !validUtcRange(filters);
+  const filterForm = (
+    <div className="card-surface p-4 sm:p-5">
+      <EventFiltersForm filters={filters} protocols={protocols} labels={t} locale={locale} onChange={changeFilters} />
+      {invalidRange && <p className="mt-3 text-sm text-danger" role="alert">{t.states.errorHints.invalid_time_range}</p>}
+    </div>
+  );
 
   return (
     <div data-testid="telemetry-state" data-state={state} aria-busy={state === "loading"} className="space-y-6">
@@ -263,19 +274,20 @@ export function TelemetryView({ apiUrl = "", labels, locale, initialFilters = EM
           </div>
           </details>
 
+          {state === "empty" && invalidRange && filterForm}
           {state === "empty" ? (
             <section className="card-surface p-6 sm:p-8" data-testid="telemetry-empty">
               {role === "analyst" ? (
                 // Analysts only see sensors marked visible to them: never claim that no data exists.
                 <>
-                  <p className="font-display text-xl font-semibold text-fg" data-testid="telemetry-empty-analyst">
+                  <h2 className="font-display text-xl font-semibold text-fg" data-testid="telemetry-empty-analyst">
                     {t.states.emptyAnalystTitle}
-                  </p>
+                  </h2>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t.states.emptyAnalystBody}</p>
                 </>
               ) : (
                 <>
-                  <p className="font-display text-xl font-semibold text-fg">{t.states.emptyTitle}</p>
+                  <h2 className="font-display text-xl font-semibold text-fg">{t.states.emptyTitle}</h2>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t.states.emptyBody}</p>
                 </>
               )}
@@ -283,6 +295,7 @@ export function TelemetryView({ apiUrl = "", labels, locale, initialFilters = EM
                 <div className="mt-4 space-y-2">
                   <p className="text-sm text-muted">{t.states.labHint}</p>
                   {t.states.emptySteps.map((step) => <code key={step} className="block w-fit max-w-full break-all rounded-md border border-line bg-surface px-3 py-1.5 text-xs">{step}</code>)}
+                  {role === "admin" && <p className="text-sm text-muted">{t.states.localImportHint}</p>}
                 </div>
               ) : (
                 <p className="mt-4 text-sm text-muted">{t.states.noOutput}</p>
@@ -303,11 +316,9 @@ export function TelemetryView({ apiUrl = "", labels, locale, initialFilters = EM
                   <RetryButton label={t.refresh} onClick={refresh} testId="telemetry-refresh" />
                 </div>
 
-                <div className="card-surface p-4 sm:p-5">
-                  <EventFiltersForm filters={filters} protocols={protocols} labels={t} onChange={changeFilters} />
-                </div>
+                {filterForm}
 
-                {current === null ? (
+                {invalidRange ? null : current === null ? (
                   <div role="status" data-testid="events-loading" className="space-y-2">
                     <p className="sr-only">{t.events.loadingList}</p>
                     <Skeleton className="h-14" />
@@ -321,6 +332,7 @@ export function TelemetryView({ apiUrl = "", labels, locale, initialFilters = EM
                     <p className="mt-3 font-mono text-xs text-fg">
                       {t.states.errorCode}: <span data-testid="events-error-code">{safeFailureCode(current.failure, t)}</span>
                     </p>
+                    <RetryButton label={t.states.retry} onClick={refresh} />
                   </div>
                 ) : current.items.length === 0 ? (
                   <p className="card-surface p-6 text-sm text-muted" data-testid="events-empty" role="status">

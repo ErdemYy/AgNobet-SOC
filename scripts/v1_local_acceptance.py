@@ -41,7 +41,8 @@ from scripts.phase5cr_redis_secure import (
 API_USER = "agnobet_api_v1"
 WORKER = "agnobet_worker_v1"
 PG_IMAGE = "postgres@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94"
-REDIS_IMAGE = "redis@sha256:da23c2478319ceb4903857d77a2fd7aa5137d9e9d4c8165dafbacedac6403e95"
+REDIS_IMAGE = "redis@sha256:35b3979c49e47dd206645bf8416fad4f93dd7527f925a6426a2594cf16bf6e63"
+REDIS_VERSION = "8.4.8"
 SURICATA_ID = "sha256:23ce8a329e7789affedb7127d23ec677a54f573686af8beace20a57872c1b7d8"
 SURICATA_PARENT = (
     "jasonish/suricata@sha256:d5a3a1785299ab40918d465e54fedf8e3afeeedba76bb64b0cc74dbc20bda2c3"
@@ -191,7 +192,7 @@ def engine_images(prepare: bool, *, phase0: bool = False) -> dict[str, dict[str,
         ("suricata", suricata, "8.0.8"),
         ("zeek", zeek, "9.0.1"),
         ("postgres", PG_IMAGE, "17.6"),
-        ("redis", REDIS_IMAGE, "8.2.11"),
+        ("redis", REDIS_IMAGE, REDIS_VERSION),
     ):
         if prepare and "@" in reference and not image_id(reference):
             print(f"Preparing pinned {key} image.", flush=True)
@@ -375,7 +376,8 @@ def provision(cleanup: ExitStack, work: Path, tag: str, images: dict) -> dict[st
     pg_version = docker("exec", postgres, "postgres", "--version").decode()
     redis_version = docker("exec", redis, "redis-server", "--version").decode()
     require(
-        re.search(r"\b17\.6\b", pg_version) and re.search(r"\bv=8\.2\.11\b", redis_version),
+        re.search(r"\b17\.6\b", pg_version)
+        and re.search(rf"\bv={re.escape(REDIS_VERSION)}\b", redis_version),
         "Unexpected PostgreSQL or Redis runtime version.",
     )
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("AGNOBET_", "PW_"))}

@@ -234,6 +234,8 @@ async def test_reads_and_no_artifact_path_disclosure(kit: Kit, env: dict[str, An
     d = r.json()
     assert "runtime_evaluation_missing" in d["activation_blockers"]
     assert "artifact_integrity_failed" not in d["activation_blockers"]
+    assert d["artifact_verified"] is True
+    assert d["has_visible_inferences"] is True
     assert set(d["artifact_files"]) == {"model.txt", "calibration.json", "report.json"}
     for leak in (str(env["models"]), env["models"].as_posix(), "model_str", "tree\n"):
         assert leak not in r.text
@@ -268,6 +270,21 @@ async def test_inference_and_anomaly_sensor_scope(kit: Kit, env: dict[str, Any])
     assert det["outcome"] == "scored"
     assert det["explanation"]["method"] == "treeshap_pred_contrib"
     assert det["explanation"]["top"]
+    assert det["model_version"]
+    assert det["observation_linked"] is True
+    assert det["explanation"]["space"] == "raw_margin"
+    related = (
+        await analyst.get(f"{B}/inferences", params={"observation_id": det["observation_id"]})
+    ).json()
+    assert {item["id"] for item in related["items"]} == {str(env["visible_inf"])}
+    hidden = (await admin.get(f"{B}/inferences/{env['hidden_inf']}")).json()
+    unseen = (
+        await analyst.get(f"{B}/inferences", params={"observation_id": hidden["observation_id"]})
+    ).json()
+    assert unseen["total"] == 0
+    health = (await analyst.get(f"{B}/health")).json()
+    assert health["explained_rows"] == sum(row["outcome"] == "scored" for row in a_rows)
+    assert health["last_anomaly_at"] is not None
     ab = (await analyst.get(f"{B}/inferences", params=q | {"outcome": "abstained"})).json()
     assert ab["total"] >= 1
     assert all(r["probability"] is None for r in ab["items"])
@@ -281,6 +298,8 @@ async def test_inference_and_anomaly_sensor_scope(kit: Kit, env: dict[str, Any])
     assert not any(r["host"] == "10.96.0.1" for r in an_a)
     assert any(r["host"] == "10.96.0.1" for r in an_x)
     assert any(r["host"] == "10.95.0.1" for r in an_a)
+    normal = (await analyst.get(f"{B}/anomalies", params={"anomalous": "false"})).json()
+    assert all(row["status"] == "scored" for row in normal["items"])
 
 
 async def _version(c: AsyncClient, mid: str) -> int:

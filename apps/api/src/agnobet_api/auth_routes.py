@@ -24,6 +24,7 @@ from agnobet_api.auth import (
     AuthUnavailable,
     CurrentAdmin,
     WeakPassword,
+    auth_transaction,
     check_password_policy,
     clear_login_failures,
     clear_session_cookie,
@@ -101,10 +102,9 @@ auth_router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 
 @auth_router.post("/login", response_model=SessionOut)
 async def login(request: Request, body: LoginRequest, response: Response) -> SessionOut:
-    settings, redis, engine = (
+    settings, redis = (
         request.app.state.settings,
         request.app.state.redis,
-        request.app.state.engine,
     )
     username = body.username.strip().lower()
     client = client_address(request)
@@ -130,7 +130,7 @@ async def login(request: Request, body: LoginRequest, response: Response) -> Ses
     user_id: UUID | None = None
     out: SessionOut | None = None
     # 1. Short read; the pooled connection is released before the (slow) hash.
-    async with AsyncSession(engine) as session:
+    async with auth_transaction(request) as session:
         found = await session.scalar(select(User).where(User.username == username))
         stored_id = found.id if found else None
         stored_hash = found.password_hash if found else None
@@ -143,7 +143,7 @@ async def login(request: Request, body: LoginRequest, response: Response) -> Ses
     )
     # 3. Re-read in the write transaction. If the hash changed meanwhile
     #    (concurrent reset), the verified password is stale: treat as failure.
-    async with AsyncSession(engine, expire_on_commit=False) as session, session.begin():
+    async with auth_transaction(request) as session:
         user = await session.get(User, stored_id) if stored_id else None
         if user is not None and user.password_hash != stored_hash:
             ok = False
@@ -196,10 +196,7 @@ async def logout(request: Request) -> Response:
     clear_session_cookie(response, settings)
     if token is None:
         return response
-    async with (
-        AsyncSession(request.app.state.engine, expire_on_commit=False) as session,
-        session.begin(),
-    ):
+    async with auth_transaction(request) as session:
         principal = await load_principal(session, token, settings)
         revoked = await revoke_session(session, token, "logout")
     if revoked and principal is not None:
@@ -215,10 +212,7 @@ async def current_session(request: Request, response: Response) -> SessionOut:
     token = session_token(request)
     if token is None:
         raise HTTPException(status_code=401, detail="not_authenticated")
-    async with (
-        AsyncSession(request.app.state.engine, expire_on_commit=False) as session,
-        session.begin(),
-    ):
+    async with auth_transaction(request) as session:
         principal = await load_principal(session, token, request.app.state.settings)
         user = await session.get(User, principal.user_id) if principal else None
     if principal is None or user is None:

@@ -60,6 +60,7 @@ export const appEn: typeof appTr = {
 
   sensors: {
     operations: sensorOperationsEn,
+    panel: { search: "Search sensors", searchHint: "Name, description or hostname", all: "All", source: "Source", traffic: "Traffic evidence", heartbeat: "Heartbeat", trust: "Trust and certificate", noMatch: "No sensors match these filters.", clear: "Clear filters", previous: "Previous", next: "Next", rows: "{from}–{to} of {total}", missing: "Evidence unavailable", openEvidence: "View sensor observations in Orbital", identity: "Credential ID", capabilityHint: "The selected source determines the available operations. Laboratory operations require authorized trust and an isolated listener.", capabilities: { offline_pcap: "Offline PCAP", lab_mtls: "Lab mTLS", lab_heartbeat: "Lab heartbeat", lab_batch: "Lab fixture admission" } },
     metaTitle: "Sensors",
     metaDescription: "Registered sensors and their evidence-based status.",
     eyebrow: "N.01",
@@ -85,7 +86,7 @@ export const appEn: typeof appTr = {
       no_recent_data: "Observations were received from this sensor, but there is no new data in the last {minutes} minutes.",
       administratively_disabled: "An administrator disabled this sensor.",
       last_analysis_engine_failed: "This sensor's engine failed in the latest analysis run and no data has been persisted since.",
-      unknown: "Status reason: {code}",
+      unknown: "No reason is available for this status.",
     },
     remoteNote: "General remote ingestion is disabled. Controlled laboratory admission requires separate authorization.",
     columns: {
@@ -118,6 +119,8 @@ export const appEn: typeof appTr = {
       errorCode: "Error code",
     },
     errors: {
+      sensor_changed: "This sensor changed while you were editing. Load the current record before applying your changes again.",
+      internal_error: "The sensor service encountered an internal error.",
       sensor_conflict: "This name is already in use, or an offline-PCAP sensor of this kind is already registered (one per kind).",
       validation_error: "The API rejected the submitted values. Check the fields.",
       forbidden: "This action requires administrator privileges.",

@@ -62,9 +62,11 @@ function columns(labels: MlLabels): Column<AnomalyItem>[] {
               {t.statusNotes[a.status]}
             </span>
           )}
-          <Chip tone={a.anomalous ? "warning" : "muted"} testId="anomaly-flag" data={String(a.anomalous)}>
-            {a.anomalous ? t.anomalous : t.normal}
-          </Chip>
+          {a.status === "scored" ? (
+            <Chip tone={a.anomalous ? "warning" : "muted"} testId="anomaly-flag" data={String(a.anomalous)}>
+              {a.anomalous ? t.anomalous : t.normal}
+            </Chip>
+          ) : <span className="text-xs text-muted">{labels.workbench.unscored}</span>}
         </span>
       ),
     },

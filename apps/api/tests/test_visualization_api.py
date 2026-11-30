@@ -1,6 +1,6 @@
 """Read-only visualization contract on the existing isolated incident fixture."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta, timezone
 from uuid import uuid4
 
 import pytest
@@ -166,8 +166,22 @@ async def test_filters_and_validation(ikit: AuthKit) -> None:
     assert all(r["transport"] == "tcp" for r in page["observations"])
     severity = page["signals"][0]["severity"]
     filtered = (await client.get(B, params={"incident_id": str(iid), "severity": severity})).json()
+    assert filtered["observations"]
     covered = {e for s in filtered["signals"] if s["severity"] == severity for e in s["event_ids"]}
     assert {r["id"] for r in filtered["observations"]} <= covered
+
+    event = page["observations"][0]
+    stamp = datetime.fromisoformat(event["observed_at"])
+    eastern = stamp.astimezone(timezone(timedelta(hours=-5))).isoformat()
+    for route, id_key in [(B, "observations"), ("/api/v1/telemetry/events", "items")]:
+        bounds = {"since": stamp.isoformat(), "until": eastern}
+        exact = await client.get(route, params=bounds)
+        assert exact.status_code == 200
+        assert event["id"] in {r["id"] for r in exact.json()[id_key]}
+        reverse = await client.get(
+            route, params={**bounds, "since": (stamp + timedelta(microseconds=1)).isoformat()}
+        )
+        assert reverse.status_code == 422
 
 
 @pytest.mark.integration

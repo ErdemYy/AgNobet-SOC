@@ -405,7 +405,7 @@ describe("IncidentDetailView: analyst actions are gated by `allowed`", () => {
     const closed = detail({ status: "closed", version: 4, closure_reason: "Done", allowed: allowed({ transitions: ["investigating"], assign: null, disposition: false, severity: false }) });
     const f = ui(routes({ [`GET ${BASE}`]: () => json(200, resolved), [`POST ${BASE}/transition`]: () => json(200, closed) }));
     await screen.findByTestId("action-transition-select");
-    expect(calls(f, "GET", `${BASE}/timeline`)).toHaveLength(1);
+    await waitFor(() => expect(calls(f, "GET", `${BASE}/timeline`)).toHaveLength(1));
 
     fireEvent.change(screen.getByTestId("action-transition-select"), { target: { value: "closed" } });
     fireEvent.click(screen.getByTestId("action-transition-submit"));

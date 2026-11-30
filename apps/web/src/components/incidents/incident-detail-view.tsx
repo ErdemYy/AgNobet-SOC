@@ -28,15 +28,15 @@ function Fact({ label, children, testId }: { label: string; children: ReactNode;
   );
 }
 
-function BackLink({ labels }: { labels: IncidentLabels }) {
+function BackLink({ labels, href }: { labels: IncidentLabels; href: string }) {
   return (
-    <Link href="/incidents" className={LINK_BUTTON} data-testid="incident-back">
+    <Link href={href} className={LINK_BUTTON} data-testid="incident-back">
       <span aria-hidden>←</span> {labels.detail.back}
     </Link>
   );
 }
 
-function NotFound({ labels }: { labels: IncidentLabels }) {
+function NotFound({ labels, backHref }: { labels: IncidentLabels; backHref: string }) {
   const t = labels.detail;
   return (
     <div className="space-y-6" data-testid="incident-state" data-state="not_found">
@@ -44,7 +44,7 @@ function NotFound({ labels }: { labels: IncidentLabels }) {
         <p className="font-display text-xl font-semibold text-fg">{t.notFoundTitle}</p>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{t.notFoundBody}</p>
       </div>
-      <BackLink labels={labels} />
+      <BackLink labels={labels} href={backHref} />
     </div>
   );
 }
@@ -142,7 +142,9 @@ function Header({ detail, labels, locale }: { detail: IncidentDetail; labels: In
   );
 }
 
-function Loaded({ id, labels, locale }: { id: string; labels: IncidentLabels; locale: string }) {
+type DetailProps = { id: string; labels: IncidentLabels; locale: string; backHref?: string };
+
+function Loaded({ id, labels, locale, backHref }: DetailProps & { backHref: string }) {
   const { request } = useSession();
   const [state, setState] = useState<Load<IncidentDetail>>({ status: "loading" });
   const [reloadKey, setReloadKey] = useState(0);
@@ -192,7 +194,7 @@ function Loaded({ id, labels, locale }: { id: string; labels: IncidentLabels; lo
 
   if (state.status === "error") {
     const f = state.failure;
-    if (isNotFound(f)) return <NotFound labels={labels} />;
+    if (isNotFound(f)) return <NotFound labels={labels} backHref={backHref} />;
     const unavailable = isUnavailable(f);
     return (
       <div className="space-y-6" data-testid="incident-state" data-state="error">
@@ -204,7 +206,7 @@ function Loaded({ id, labels, locale }: { id: string; labels: IncidentLabels; lo
           retryTestId="incident-retry"
           onRetry={retry}
         />
-        <BackLink labels={labels} />
+        <BackLink labels={labels} href={backHref} />
       </div>
     );
   }
@@ -215,7 +217,7 @@ function Loaded({ id, labels, locale }: { id: string; labels: IncidentLabels; lo
   return (
     <div className="space-y-6" data-testid="incident-state" data-state="ready" data-version={detail.version}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <BackLink labels={labels} />
+        <BackLink labels={labels} href={backHref} />
       </div>
 
       <Notice tone="info" testId="incident-not-compromise" live={false}>
@@ -259,7 +261,7 @@ function Loaded({ id, labels, locale }: { id: string; labels: IncidentLabels; lo
 }
 
 /** Incident case page. The id is validated before any request is made. */
-export function IncidentDetailView({ id, labels, locale }: { id: string; labels: IncidentLabels; locale: string }) {
-  if (!isUuid(id)) return <NotFound labels={labels} />;
-  return <Loaded id={id} labels={labels} locale={locale} />;
+export function IncidentDetailView({ id, labels, locale, backHref = "/incidents" }: DetailProps) {
+  if (!isUuid(id)) return <NotFound labels={labels} backHref={backHref} />;
+  return <Loaded id={id} labels={labels} locale={locale} backHref={backHref} />;
 }

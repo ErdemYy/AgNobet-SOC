@@ -219,7 +219,7 @@ async def test_verified_lineage_blocks_destructive_downgrade(
     with pytest.raises(RuntimeError, match="Refusing to discard TLS lineage"):
         _alembic(kit.settings.database_url.get_secret_value(), "downgrade", "0010")
     async with kit.app.state.engine.connect() as connection:
-        assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0011"
+        assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0012"
 
 
 async def test_forwarded_headers_cannot_replace_actual_tls(

@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useSession } from "@/components/auth/session-provider";
 import { EMPTY_FILTERS, listSignals, titleOf } from "@/lib/detections";
+import { inferencesForObservation } from "@/lib/ml";
+import { mlEn } from "@/i18n/dictionaries/ml-en";
+import { mlTr } from "@/i18n/dictionaries/ml-tr";
 import { useResource } from "../ui/use-resource";
 import { createPortal } from "react-dom";
 import { CopyValue } from "../ui/soc";
-import { useModalEnvironment } from "../ui/use-modal-environment";
+import { useModalEnvironment, usePortalBody } from "../ui/use-modal-environment";
 
 import {
   failureCode,
@@ -19,8 +22,6 @@ import {
 } from "@/lib/telemetry";
 
 import { Field, labelOf, ProvenanceBadge, Skeleton, type TelemetryLabels } from "./shared";
-
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 type DetailState = { status: "loading" } | { status: "ready"; detail: EventDetail } | { status: "error"; failure: TelemetryFailure };
 
@@ -43,74 +44,44 @@ function safeDetailCode(failure: TelemetryFailure, labels: TelemetryLabels) {
   return failure.kind !== "api" || Object.hasOwn(labels.states.errorHints, code) ? code : `HTTP ${failure.status}`;
 }
 
+type DrawerProps = {
+  apiUrl?: string;
+  eventId: string;
+  labels: TelemetryLabels;
+  onClose: () => void;
+  showRelationships?: boolean;
+  telemetryLinkLabel?: string;
+  locale?: string;
+  /** Called when the API answers 401 (session ended). */
+  onUnauthorized?: () => void;
+};
+
+export function EventDetailDrawer(props: DrawerProps) {
+  const container = usePortalBody();
+  return container ? <MountedEventDetailDrawer {...props} container={container} /> : null;
+}
+
 /**
  * Modal drawer with the full record of one observation. Mounted only while
  * open (parent keys it by event id), so mount == open: focus moves into the
  * dialog, Tab is trapped, Esc closes and focus returns to the opener.
  */
-export function EventDetailDrawer({
+function MountedEventDetailDrawer({
   apiUrl = "",
   eventId,
   labels,
   onClose,
   onUnauthorized,
   showRelationships = false,
+  telemetryLinkLabel,
   locale = "tr",
-}: {
-  apiUrl?: string;
-  eventId: string;
-  labels: TelemetryLabels;
-  onClose: () => void;
-  showRelationships?: boolean;
-  locale?: string;
-  /** Called when the API answers 401 (session ended). */
-  onUnauthorized?: () => void;
-}) {
-  useModalEnvironment();
+  container,
+}: DrawerProps & { container: HTMLElement }) {
   const [state, setState] = useState<DetailState>({ status: "loading" });
   const panelRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const onCloseRef = useRef(onClose);
+  useModalEnvironment(panelRef, onClose);
   const titleId = useId();
   const t = labels.detail;
-
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
-
-  useEffect(() => {
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    closeRef.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onCloseRef.current();
-        return;
-      }
-      if (e.key !== "Tab" || !panelRef.current) return;
-      const nodes = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
-      if (nodes.length === 0) return;
-      const first = nodes[0]!;
-      const last = nodes[nodes.length - 1]!;
-      const active = document.activeElement;
-      if (!panelRef.current.contains(active)) {
-        e.preventDefault();
-        first.focus();
-      } else if (e.shiftKey && active === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && active === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      if (opener?.isConnected) opener.focus();
-    };
-  }, []);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -137,6 +108,7 @@ export function EventDetailDrawer({
       <div
         ref={panelRef}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby={titleId}
         aria-busy={state.status === "loading"}
@@ -152,9 +124,10 @@ export function EventDetailDrawer({
                 ? `${labelOf(labels.engines, state.detail.engine)} · ${labelOf(labels.kinds, state.detail.kind)}`
                 : t.title}
             </h2>
+            {state.status === "ready" && telemetryLinkLabel && <Link className="mt-2 inline-block text-sm text-primary underline" data-testid="event-telemetry-link" href={`/telemetry?event=${encodeURIComponent(state.detail.id)}`}>{telemetryLinkLabel}</Link>}
           </div>
           <button
-            ref={closeRef}
+            data-autofocus
             type="button"
             data-testid="event-detail-close"
             onClick={onClose}
@@ -186,12 +159,40 @@ export function EventDetailDrawer({
           )}
 
           {state.status === "ready" && <DetailBody detail={state.detail} labels={labels} dash={dash}
-            related={showRelationships ? <RelatedSignals id={state.detail.id} labels={labels} locale={locale} /> : undefined} />}
+            related={showRelationships ? <>
+              <RelatedSignals id={state.detail.id} labels={labels} locale={locale} />
+              {state.detail.engine === "zeek" && state.detail.kind === "flow" && <RelatedResearch id={state.detail.id} locale={locale} />}
+            </> : undefined} />}
         </div>
       </div>
     </div>,
-    document.body,
+    container,
   );
+}
+
+function RelatedResearch({ id, locale }: { id: string; locale: string }) {
+  const { request } = useSession();
+  const labels = (locale === "en" ? mlEn : mlTr).ml;
+  const [revision, setRevision] = useState(0);
+  const result = useResource(
+    useCallback((signal: AbortSignal) => inferencesForObservation(request, id, signal), [request, id]),
+    revision,
+  );
+  if (result.status === "loading" || (result.status === "ready" && !result.data.items.length)) return null;
+  return <Section title={labels.workbench.records}>
+    {result.status === "error" ? <p className="text-xs text-muted">{labels.workbench.unavailable}{" "}
+      <button type="button" className="text-primary underline" onClick={() => setRevision(n => n + 1)}>{labels.workbench.retry}</button>
+    </p> : <>
+      <p className="mb-3 text-xs text-muted">{labels.researchBanner}</p>
+      <ul className="space-y-2 text-sm">
+        {result.data.items.map(row => <li key={row.id}>
+          <Link href={`/ml/inferences/${encodeURIComponent(row.id)}`} className="break-all text-primary underline" data-testid="event-research-link">
+            {row.model_id} · {labels.outcomes[row.outcome]}
+          </Link>
+        </li>)}
+      </ul>
+    </>}
+  </Section>;
 }
 
 function RelatedSignals({ id, labels, locale }: {id: string; labels: TelemetryLabels; locale: string}) {

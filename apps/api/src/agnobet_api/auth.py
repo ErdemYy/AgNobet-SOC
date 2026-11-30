@@ -25,6 +25,7 @@ import hashlib
 import hmac
 import secrets
 import threading
+from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
@@ -350,12 +351,8 @@ async def require_user(request: Request) -> Principal:
     token = session_token(request)
     if token is None:
         raise HTTPException(status_code=401, detail="not_authenticated")
-    try:
-        async with AsyncSession(request.app.state.engine) as session, session.begin():
-            principal = await load_principal(session, token, request.app.state.settings)
-    except (SQLAlchemyError, OSError) as exc:
-        # Cannot verify the session: fail closed, without leaking driver details.
-        raise HTTPException(status_code=503, detail="auth_unavailable") from exc
+    async with auth_transaction(request) as session:
+        principal = await load_principal(session, token, request.app.state.settings)
     if principal is None:
         raise HTTPException(status_code=401, detail="session_expired")
     if request.method in UNSAFE_METHODS:
@@ -364,6 +361,21 @@ async def require_user(request: Request) -> Principal:
             raise HTTPException(status_code=403, detail="csrf_failed")
     request.state.principal = principal
     return principal
+
+
+@contextlib.asynccontextmanager
+async def auth_transaction(request: Request) -> AsyncIterator[AsyncSession]:
+    """Bound pool waits and session queries during a database outage."""
+    state = request.app.state
+    try:
+        async with (
+            asyncio.timeout(state.settings.dependency_timeout_seconds),
+            AsyncSession(state.engine, expire_on_commit=False) as session,
+            session.begin(),
+        ):
+            yield session
+    except (SQLAlchemyError, OSError) as exc:
+        raise HTTPException(status_code=503, detail="auth_unavailable") from exc
 
 
 async def require_admin(

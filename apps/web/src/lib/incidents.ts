@@ -14,6 +14,7 @@
 import type { ApiFailure, RequestFn } from "./api";
 import { DETECTOR_IDS, SEVERITIES, SIGNAL_ORIGINS, type DetectorId, type Severity, type SignalOrigin } from "./detections";
 import { bool, isRec, num, oneOf, str, type Rec } from "./validate";
+import { utcInputToIso } from "./utc-range";
 
 export { DETECTOR_IDS, SEVERITIES, SIGNAL_ORIGINS };
 export type { DetectorId, Severity, SignalOrigin };
@@ -635,6 +636,32 @@ export const EMPTY_FILTERS: IncidentFilters = {
 /** True when any narrowing filter is set (the sort order does not narrow). */
 export const isFiltered = (f: IncidentFilters): boolean =>
   Object.entries(f).some(([k, v]) => k !== "sort" && Boolean(v));
+
+export function readIncidentFilters(params: Record<string, string | string[] | undefined>): IncidentFilters {
+  const bound = (value: unknown) => typeof value === "string" && utcInputToIso(value) ? value : "";
+  const { signal, status, severity, assignee, origin, rule, detector, sort, since, until } = params;
+  return {
+    ...(isUuid(signal) ? { signal_id: signal } : {}),
+    status: status === "open" ? status : oneOf(status, STATUSES) ?? "",
+    severity: oneOf(severity, SEVERITIES) ?? "",
+    assignee: assignee === "me" || assignee === "unassigned" ? assignee : "",
+    origin: oneOf(origin, SIGNAL_ORIGINS) ?? "",
+    rule: oneOf(rule, RULE_IDS) ?? "",
+    detector: oneOf(detector, DETECTOR_IDS) ?? "",
+    sort: oneOf(sort, SORT_KEYS) ?? EMPTY_FILTERS.sort,
+    since: bound(since),
+    until: bound(until),
+  };
+}
+
+export function incidentPath(filters: IncidentFilters, id?: string) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value && (key !== "sort" || value !== EMPTY_FILTERS.sort)) query.set(key === "signal_id" ? "signal" : key, value);
+  }
+  const path = id ? `/incidents/${encodeURIComponent(id)}` : "/incidents";
+  return query.size ? `${path}?${query}` : path;
+}
 
 const toUtc = (local: string) => (local ? `${local.length === 16 ? `${local}:00` : local}Z` : "");
 

@@ -27,8 +27,9 @@ export function AppNavigation({ labels, locale, user, links, pathname, signOut, 
     const previous = document.body.style.overflow;
     const opener = toggle.current;
     document.body.style.overflow = "hidden";
-    const background = Array.from(document.querySelectorAll<HTMLElement>(".soc-content, .soc-footer, .soc-topbar"));
-    background.forEach((el) => { el.inert = true; });
+    const background = Array.from(document.querySelectorAll<HTMLElement>(".soc-content, .soc-footer, .soc-topbar, .soc-skip"))
+      .map(element => ({ element, inert: element.inert }));
+    background.forEach(({element}) => { element.inert = true; });
     const focusable = () => Array.from(panel.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled])') ?? []);
     focusable()[0]?.focus();
     const keydown = (e: KeyboardEvent) => {
@@ -45,10 +46,10 @@ export function AppNavigation({ labels, locale, user, links, pathname, signOut, 
     window.addEventListener("resize", resize);
     return () => {
       document.body.style.overflow = previous;
-      background.forEach((el) => { el.inert = false; });
+      background.forEach(({element,inert}) => { element.inert = inert; });
       document.removeEventListener("keydown", keydown);
       window.removeEventListener("resize", resize);
-      opener?.focus();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, [open]);
 

@@ -81,6 +81,9 @@ class LaboratoryPKI:
             .not_valid_after(now + timedelta(days=2))
             .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
             .add_extension(
+                x509.SubjectKeyIdentifier.from_public_key(self.key.public_key()), critical=False
+            )
+            .add_extension(
                 x509.KeyUsage(True, False, False, False, False, True, True, False, False),
                 critical=True,
             )
@@ -158,6 +161,10 @@ class LaboratoryPKI:
                 else min(now + timedelta(hours=12), self.ca.not_valid_after_utc)
             )
             .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
+            .add_extension(
+                x509.AuthorityKeyIdentifier.from_issuer_public_key(self.key.public_key()),
+                critical=False,
+            )
             .add_extension(
                 x509.KeyUsage(True, False, False, False, False, False, False, False, False),
                 critical=True,

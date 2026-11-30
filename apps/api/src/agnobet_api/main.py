@@ -52,6 +52,7 @@ SAFE_ERROR_CODES = {
     "last_admin",
     "no_changes",
     "sensor_conflict",
+    "sensor_changed",
     "password_too_short",
     "password_too_long",
     "password_contains_username",

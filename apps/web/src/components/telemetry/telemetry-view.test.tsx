@@ -235,7 +235,7 @@ describe("TelemetryView events", () => {
     expect(last.searchParams.get("engine")).toBe("suricata");
     expect(last.searchParams.get("kind")).toBe("ids_alert");
     expect(last.searchParams.get("app_protocol")).toBe("http");
-    expect(last.searchParams.get("since")).toBe(new Date("2026-01-15T10:00").toISOString());
+    expect(last.searchParams.get("since")).toBe("2026-01-15T10:00:00.000Z");
     expect(last.searchParams.has("cursor")).toBe(false);
     expect(screen.getByTestId("event-row")).toHaveAttribute("data-kind", "ids_alert");
   });

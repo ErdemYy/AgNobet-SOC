@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { tr } from "@/i18n/dictionaries/tr";
 import { en } from "@/i18n/dictionaries/en";
@@ -42,7 +42,8 @@ describe("SOC overview", () => {
     ui({"GET /api/v1/detections/summary": () => json(503,{error:"detections_unavailable"})});
     await waitFor(() => expect(screen.getByTestId("overview-signals")).toHaveTextContent("—"));
     expect(screen.getByTestId("overview-observations")).toHaveTextContent(TELEMETRY.total_events.toLocaleString("tr"));
-    expect(screen.getByText(tr.soc.unavailable)).toBeInTheDocument();
+    const signalValue = screen.getByTestId("overview-signals");
+    expect(within(signalValue.parentElement!).getByText(tr.soc.unavailable)).toBeInTheDocument();
   });
   it("rejects malformed payloads instead of presenting unvalidated numbers", async () => {
     ui({"GET /api/v1/telemetry/summary": () => json(200,{total_events:999})});

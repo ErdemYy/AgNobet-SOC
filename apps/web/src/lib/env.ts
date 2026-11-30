@@ -7,6 +7,6 @@
  * server-only address is `AGNOBET_API_INTERNAL_URL` (see `lib/api-origin.ts`).
  * `NEXT_PUBLIC_AGNOBET_API_URL` is deprecated and ignored.
  */
-export const publicEnv = {
-  version: "0.1.0",
-} as const;
+import { version } from "../../package.json";
+
+export const publicEnv = { version } as const;

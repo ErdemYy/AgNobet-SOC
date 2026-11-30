@@ -9,7 +9,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel
-from sqlalchemy import any_, literal, select, text, tuple_
+from sqlalchemy import func, literal, select, text, tuple_
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -145,26 +145,22 @@ async def observations(
                 )
                 if incident is None:
                     raise HTTPException(404, "not_found")
-                membership = (
-                    select(S.id)
+                event_ids = (
+                    select(func.unnest(S.event_ids))
                     .join(IncidentSignal, IncidentSignal.signal_id == S.id)
                     .where(
                         IncidentSignal.incident_id == incident_id,
-                        O.id == any_(S.event_ids),
                         *signal_scope(principal),
                     )
-                    .exists()
                 )
-                conds.append(membership)
+                conds.append(O.id.in_(event_ids))
             if severity:
                 conds.append(
-                    select(S.id)
-                    .where(
-                        O.id == any_(S.event_ids),
-                        S.severity == severity,
-                        *signal_scope(principal),
+                    O.id.in_(
+                        select(func.unnest(S.event_ids)).where(
+                            S.severity == severity, *signal_scope(principal)
+                        )
                     )
-                    .exists()
                 )
             rows = list(
                 (

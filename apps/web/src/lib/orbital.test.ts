@@ -1,5 +1,5 @@
 import { describe,it,expect } from "vitest";
-import {buildGraph,parseEvidencePage,query,EMPTY_FILTERS,MAX_HOSTS,MAX_EDGES,type EvidencePage,type Observation} from "./orbital";
+import {buildGraph,parseEvidencePage,query,readOrbitalFilters,validOrbitalRange,writeOrbitalFilters,EMPTY_FILTERS,MAX_HOSTS,MAX_EDGES,type EvidencePage,type Observation} from "./orbital";
 
 const uuid=(n:number)=>`00000000-0000-4000-8000-${n.toString(16).padStart(12,"0")}`;
 const observation=(n:number,run=uuid(9000)):Observation=>({id:uuid(n),run_id:run,sensor_id:uuid(9001),origin:"lab_simulation",is_synthetic:true,observed_at:"2026-01-01T00:00:00Z",src_ip:"10.0.0.1",dst_ip:`10.1.${Math.floor(n/250)}.${n%250+1}`,src_class:"laboratory",dst_class:"laboratory",src_port:40000,dst_port:443,transport:"tcp",protocol:"tls",engine:"zeek",kind:"flow",log_file:"conn.log",line_number:n,record_sha256:"a".repeat(64)});
@@ -37,5 +37,19 @@ describe("orbital evidence contract",()=>{
     expect(parseEvidencePage(page(Array.from({length:501},(_,i)=>observation(i+1))))).toBeNull();
     const q=new URLSearchParams(query({...EMPTY_FILTERS,since:"2026-01-01T00:00",protocol:"dns"},"a+b="));
     expect(q.get("since")).toBe("2026-01-01T00:00:00Z");expect(q.get("cursor")).toBe("a+b=");
+  });
+  it("round-trips incident, sensor and UTC bounds without dropping unrelated URL fields",()=>{
+    const url=new URL("http://127.0.0.1/orbital?return=1#evidence");
+    const initial=readOrbitalFilters({incident:uuid(7),sensor:uuid(8),protocol:"dns",since:"2026-01-01T03:01:42.123+03:00"});
+    expect(initial.since).toBe("2026-01-01T00:01:42.123");
+    writeOrbitalFilters(url,initial);
+    expect(readOrbitalFilters(Object.fromEntries(url.searchParams))).toEqual(initial);
+    expect(url.hash).toBe("#evidence");
+    expect(url.searchParams.get("return")).toBe("1");
+    writeOrbitalFilters(url,EMPTY_FILTERS);
+    expect(url.search).toBe("?return=1");
+    expect(validOrbitalRange({...initial,until:"2025-12-31T23:58"})).toBe(false);
+    expect(validOrbitalRange({...initial,until:"2028-01-01T00:00"})).toBe(false);
+    expect(validOrbitalRange({...initial,until:"2026-02-30T00:00"})).toBe(false);
   });
 });

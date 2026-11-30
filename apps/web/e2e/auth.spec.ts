@@ -273,14 +273,14 @@ test.describe("admin: sensors", () => {
     await expect(row).toBeVisible();
     await expect(row.getByTestId("sensor-status")).toHaveAttribute("data-value", "registered");
     await expect(row.getByTestId("sensor-status")).toHaveText("Kayıtlı");
-    await expect(row.getByTestId("sensor-reason")).toContainText("veri alım yolu yok");
+    await expect(row.getByTestId("sensor-reason")).toContainText("Genel uzak veri alımı kapalı");
     // A registered sensor is never presented as connected / active.
     await expect(row).not.toContainText(/aktif|bağlı|canlı/i);
 
     // Detail page: remote note + evidence timestamps are empty ("Hiç").
     await row.getByTestId("sensor-name-link").click();
     await expect(page.getByTestId("sensor-detail-state")).toHaveAttribute("data-state", "ready", { timeout: 20_000 });
-    await expect(page.getByTestId("sensor-remote-note")).toContainText("veri alım yolu yok");
+    await expect(page.getByTestId("sensor-remote-note")).toContainText("Genel uzak alım kapalı");
     await expect(page.getByTestId("sensor-last-activity")).toContainText("Hiç");
     await expect(page.getByTestId("sensor-last-traffic")).toContainText("Hiç");
     await expect(page.getByTestId("sensor-observations")).toContainText("0");

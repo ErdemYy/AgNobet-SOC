@@ -62,7 +62,11 @@ def test_production_rules() -> None:
     with pytest.raises(ValidationError, match="https"):
         make(env="production", cors_origins="http://app.example.org")
     with pytest.raises(ValidationError, match="password"):
-        make(env="production", redis_url="redis://localhost:6379/0")
+        make(
+            env="production",
+            cors_origins="https://app.example.org",
+            redis_url="redis://localhost:6379/0",
+        )
     # Phase 1: unauthenticated telemetry must be explicitly disabled in production.
     with pytest.raises(ValidationError, match="TELEMETRY_ACCESS"):
         make(env="production", cors_origins="https://app.example.org")

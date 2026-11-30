@@ -67,6 +67,7 @@ class DetectionSignalRecord(Base):
         Index("ix_detection_signals_detector", "detector_id", "window_end"),
         Index("ix_detection_signals_src_ip", "src_ip"),
         Index("ix_detection_signals_dst_ip", "dst_ip"),  # added in 0005 (correlation)
+        Index("ix_detection_signals_event_ids", "event_ids", postgresql_using="gin"),
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True)

@@ -104,12 +104,12 @@ function columns(labels: MlLabels): Column<InferenceItem>[] {
   ];
 }
 
-export function InferencesPanel({ labels, models }: { labels: MlLabels; models: Load<ModelItem[]> }) {
+export function InferencesPanel({ labels, models, initialModel = "" }: { labels: MlLabels; models: Load<ModelItem[]>; initialModel?: string }) {
   const { request } = useSession();
   const t = labels.inferences;
   const [reload, setReload] = useState(0);
-  const [draft, setDraft] = useState<InferenceFilters>(EMPTY_INFERENCE_FILTERS);
-  const [filters, setFilters] = useState<InferenceFilters>(EMPTY_INFERENCE_FILTERS);
+  const [draft, setDraft] = useState<InferenceFilters>({ ...EMPTY_INFERENCE_FILTERS, model: initialModel });
+  const [filters, setFilters] = useState<InferenceFilters>(draft);
   const [offset, setOffset] = useState(0);
 
   const page = useLoad<Page<InferenceItem>>((s) => listInferences(request, filters, offset, s), [request, reload, filters, offset]);

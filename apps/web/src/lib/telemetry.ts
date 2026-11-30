@@ -7,6 +7,8 @@
  * partially trusted data, and nothing here ever fabricates a value.
  */
 
+import { utcQueryBound, validUtcRange } from "./utc-range";
+
 export type EventEngine = "suricata" | "zeek";
 
 export const ENGINES: readonly EventEngine[] = ["suricata", "zeek"];
@@ -330,7 +332,7 @@ export interface EventFilters {
   engine: "" | EventEngine;
   kind: string;
   protocol: string;
-  /** `datetime-local` input value (local wall-clock time) or "". */
+  /** Absolute UTC ISO timestamp or "". */
   since: string;
   until: string;
 }
@@ -341,10 +343,7 @@ export function eventFiltersFromQuery(params: Pick<URLSearchParams, "get">): Eve
   const engine = params.get("engine");
   const kind = params.get("kind");
   const protocol = params.get("protocol");
-  const time = (key: string) => {
-    const value = params.get(key) ?? "";
-    return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(value) ? value : "";
-  };
+  const time = (key: string) => utcQueryBound(params.get(key) ?? "");
   return {
     engine: engine === "suricata" || engine === "zeek" ? engine : "",
     kind: EVENT_KINDS.find(value => value === kind) ?? "",
@@ -355,7 +354,9 @@ export function eventFiltersFromQuery(params: Pick<URLSearchParams, "get">): Eve
 
 export function eventViewQuery(filters: EventFilters, event: string | null): string {
   const params = new URLSearchParams();
-  for (const [name, value] of Object.entries(filters)) if (value) params.set(name, value);
+  for (const [name, value] of Object.entries(filters)) {
+    if (value) params.set(name, name === "since" || name === "until" ? utcQueryBound(value) : value);
+  }
   if (event) params.set("event", event);
   const query = params.toString();
   return query ? `?${query}` : "";
@@ -363,16 +364,6 @@ export function eventViewQuery(filters: EventFilters, event: string | null): str
 
 export function hasActiveFilters(filters: EventFilters): boolean {
   return Object.values(filters).some((v) => v !== "");
-}
-
-/**
- * Converts a `datetime-local` value (interpreted in the browser's time zone)
- * to a UTC ISO-8601 string, or null when empty / not a valid date-time.
- */
-export function localInputToUtcIso(value: string): string | null {
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?$/.test(value)) return null;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
 export function buildEventsQuery(
@@ -383,10 +374,8 @@ export function buildEventsQuery(
   if (filters.engine) params.set("engine", filters.engine);
   if (filters.kind) params.set("kind", filters.kind);
   if (filters.protocol) params.set("app_protocol", filters.protocol);
-  const since = localInputToUtcIso(filters.since);
-  const until = localInputToUtcIso(filters.until);
-  if (since) params.set("since", since);
-  if (until) params.set("until", until);
+  if (filters.since) params.set("since", utcQueryBound(filters.since));
+  if (filters.until) params.set("until", utcQueryBound(filters.until));
   params.set("limit", String(Math.min(200, Math.max(1, options.limit ?? DEFAULT_PAGE_SIZE))));
   if (options.cursor) params.set("cursor", options.cursor);
   return params.toString();
@@ -396,6 +385,7 @@ export function buildEventsQuery(
 
 export type TelemetryFailure =
   | { kind: "network" }
+  | { kind: "timeout" }
   | { kind: "api"; status: number; code: string }
   | { kind: "malformed" };
 
@@ -408,6 +398,7 @@ export function failureState(failure: TelemetryFailure): "disconnected" | "error
 
 export function failureCode(failure: TelemetryFailure): string {
   if (failure.kind === "api") return failure.code;
+  if (failure.kind === "timeout") return "timeout";
   return failure.kind === "network" ? "network_error" : "malformed_response";
 }
 
@@ -426,7 +417,8 @@ async function request<T>(
   options: RequestOptions,
 ): Promise<TelemetryResult<T>> {
   const { timeoutMs = 8000, fetchImpl = fetch } = options;
-  const signals = [AbortSignal.timeout(timeoutMs)];
+  const timeout = AbortSignal.timeout(timeoutMs);
+  const signals = [timeout];
   if (options.signal) signals.push(options.signal);
 
   let response: Response;
@@ -439,13 +431,14 @@ async function request<T>(
       signal: AbortSignal.any(signals),
     });
   } catch {
-    return { ok: false, failure: { kind: "network" } };
+    return { ok: false, failure: { kind: timeout.aborted ? "timeout" : "network" } };
   }
 
   let body: unknown;
   try {
     body = await response.json();
   } catch {
+    if (timeout.aborted) return { ok: false, failure: { kind: "timeout" } };
     body = undefined;
   }
 
@@ -471,7 +464,10 @@ export function fetchEvents(
   filters: EventFilters,
   paging: { limit?: number; cursor?: string | null } = {},
   options: RequestOptions = {},
-) {
+): Promise<TelemetryResult<EventsPage>> {
+  if (!validUtcRange(filters)) {
+    return Promise.resolve({ ok: false, failure: { kind: "api", status: 422, code: "invalid_time_range" } });
+  }
   return request(baseUrl, `/events?${buildEventsQuery(filters, paging)}`, parseEventsPage, options);
 }
 

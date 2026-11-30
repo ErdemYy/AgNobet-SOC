@@ -10,6 +10,7 @@ import {
   DETECTOR_IDS,
   EMPTY_FILTERS,
   getSummary,
+  incidentPath,
   isFiltered,
   isUnavailable,
   listIncidents,
@@ -140,14 +141,13 @@ function SummaryCards({ summary, labels, locale }: { summary: Summary; labels: I
   );
 }
 
-export function IncidentsView({ labels, locale, initialSignal = null, initialStatus = "" }: {
-  labels: IncidentLabels; locale: string; initialSignal?: string | null; initialStatus?: IncidentFilters["status"];
+export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }: {
+  labels: IncidentLabels; locale: string; initialFilters?: IncidentFilters;
 }) {
   const { request } = useSession();
   const [reload, setReload] = useState(0);
-  const initial = {...EMPTY_FILTERS, ...(initialSignal ? {signal_id: initialSignal} : {}), status: initialStatus};
-  const [draft, setDraft] = useState<IncidentFilters>(initial);
-  const [filters, setFilters] = useState<IncidentFilters>(initial);
+  const [draft, setDraft] = useState(initialFilters);
+  const [filters, setFilters] = useState(initialFilters);
   const [offset, setOffset] = useState(0);
   const t = labels;
 
@@ -160,6 +160,7 @@ export function IncidentsView({ labels, locale, initialSignal = null, initialSta
       e.preventDefault();
       setOffset(0);
       setFilters(draft);
+      window.history.replaceState(null, "", incidentPath(draft));
     },
     [draft],
   );
@@ -168,12 +169,7 @@ export function IncidentsView({ labels, locale, initialSignal = null, initialSta
     setDraft(EMPTY_FILTERS);
     setFilters(EMPTY_FILTERS);
     setOffset(0);
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("signal") || url.searchParams.has("status")) {
-      url.searchParams.delete("signal");
-      url.searchParams.delete("status");
-      window.history.replaceState(null, "", url);
-    }
+    window.history.replaceState(null, "", incidentPath(EMPTY_FILTERS));
   }, []);
 
   const columns: Column<IncidentItem>[] = [
@@ -252,7 +248,7 @@ export function IncidentsView({ labels, locale, initialSignal = null, initialSta
       header: t.columns.actions,
       unlabeled: true,
       cell: (i) => (
-        <Link href={`/incidents/${i.id}`} className={LINK_BUTTON} data-testid="incident-open" aria-label={`${t.open}: ${titleOf(i, locale)}`}>
+        <Link href={incidentPath(filters, i.id)} className={LINK_BUTTON} data-testid="incident-open" aria-label={`${t.open}: ${titleOf(i, locale)}`}>
           {t.open}
         </Link>
       ),

@@ -6,16 +6,18 @@ import { useCallback, useEffect, useState } from "react";
 import { useSession } from "@/components/auth/session-provider";
 import { apiFailureCode, isForbidden, type ApiFailure } from "@/lib/api";
 import { formatDateTime, format } from "@/lib/format";
-import { errorMessage } from "@/lib/error-messages";
-import { listSensors, updateSensor, type Sensor, type SensorList } from "@/lib/sensors";
+import { errorMessage, failureDiagnostic } from "@/lib/error-messages";
+import { SENSOR_MODES, SENSOR_STATUSES, listSensors, updateSensor, type Sensor, type SensorList } from "@/lib/sensors";
 
 import { DataTable, type Column } from "../ui/data-table";
-import { Button, Dialog, Notice } from "../ui/primitives";
+import { Button, Chip, Dialog, Notice, SelectField, TextField } from "../ui/primitives";
 import { Skeleton } from "../telemetry/shared";
 import { SensorForm } from "./sensor-form";
 import { OperationsHealthPanel } from "./sensor-operations";
 import {MetricCard} from "../ui/soc";
-import { reasonText, SensorStatusChip, type SensorLabels } from "./sensor-status";
+import { reasonText, SensorCapabilities, SensorStatusChip, type SensorLabels } from "./sensor-status";
+
+const PAGE_SIZE = 25;
 
 type State =
   | { status: "loading" }
@@ -29,6 +31,11 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
   const [notice, setNotice] = useState<{ tone: "success" | "danger"; text: string } | null>(null);
   const [confirmDisable, setConfirmDisable] = useState<Sensor | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [source, setSource] = useState("");
+  const [status, setStatus] = useState("");
+  const [connection, setConnection] = useState("");
+  const [offset, setOffset] = useState(0);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -63,10 +70,11 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
   async function patch(sensor: Sensor, change: { enabled?: boolean; analyst_visible?: boolean }) {
     setBusyId(sensor.id);
     setNotice(null);
-    const result = await updateSensor(request, sensor.id, change);
+    const result = await updateSensor(request, sensor.id, { ...change, expected_updated_at: sensor.updated_at });
     setBusyId(null);
     if (!result.ok) {
       setNotice({ tone: "danger", text: errorMessage(labels.errors, result.failure) });
+      if (apiFailureCode(result.failure) === "sensor_changed") refresh();
       return;
     }
     // Status is derived server-side; reload the list so it reflects the new evidence.
@@ -76,20 +84,30 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
 
   const t = labels;
   const windowMinutes = state.status === "ready" ? state.list.active_window_minutes : 15;
+  const items = state.status === "ready" ? state.list.items : [];
+  const needle = query.trim().toLowerCase();
+  const matches = items.filter(s =>
+    (!source || s.mode === source) && (!status || s.status === status)
+    && (!connection || s.connection_state === connection)
+    && (!needle || [s.name, s.description, s.hostname].some(value => value?.toLowerCase().includes(needle)))
+  );
+  const start = Math.min(offset, Math.max(0, Math.floor((matches.length - 1) / PAGE_SIZE) * PAGE_SIZE));
+  const page = matches.slice(start, start + PAGE_SIZE);
 
   const columns: Column<Sensor>[] = [
     {
       key: "name",
       header: t.columns.name,
       cell: (s) => (
-        <span className="min-w-0 text-right md:text-left">
-          <Link href={`/sensors/${s.id}`} className="font-medium text-fg underline-offset-4 hover:text-primary hover:underline" data-testid="sensor-name-link">
+        <div className="min-w-0 space-y-2 break-words text-right md:text-left">
+          <Link href={`/sensors/${s.id}`} className="inline-flex min-h-8 items-center font-medium text-fg underline-offset-4 hover:text-primary hover:underline" data-testid="sensor-name-link">
             {s.name}
           </Link>
           <span className="mt-1 block font-mono text-[11px] text-muted">
             {t.kinds[s.kind]} · {t.modes[s.mode]}
           </span>
-        </span>
+          <SensorCapabilities mode={s.mode} {...(s.capabilities ? { capabilities: s.capabilities } : {})} labels={t} />
+        </div>
       ),
     },
     {
@@ -105,16 +123,32 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
       ),
     },
     {
-      key: "obs",
-      header: t.columns.observations,
-      className: "font-mono text-xs",
-      cell: (s) => <span>{s.observation_count.toLocaleString()}</span>,
+      key: "trust",
+      header: t.panel.trust,
+      cell: (s) => <div className="min-w-0 space-y-2 text-xs" data-testid="sensor-row-trust">
+        <p>{s.trust_state ? t.operations.states[s.trust_state] : t.panel.missing}</p>
+        {s.mode === "remote" && <p className="text-muted">{t.operations.certificateStates[s.certificate_state ?? "unknown"]}</p>}
+      </div>,
     },
     {
       key: "activity",
-      header: t.columns.lastActivity,
-      className: "font-mono text-xs",
-      cell: (s) => <span className="text-right md:text-left">{formatDateTime(s.last_activity_at, t.never)}</span>,
+      header: t.panel.traffic,
+      cell: (s) => <dl className="min-w-0 space-y-2 break-words text-xs" data-testid="sensor-row-evidence">
+        <div><dt className="text-muted">{t.detail.lastActivity}</dt><dd>{formatDateTime(s.last_activity_at, t.never)}</dd></div>
+        <div><dt className="text-muted">{t.detail.lastTraffic}</dt><dd>{formatDateTime(s.last_traffic_at, t.never)}</dd></div>
+        <div><dt className="text-muted">{t.columns.observations}</dt><dd>{s.observation_count.toLocaleString()}</dd></div>
+      </dl>,
+    },
+    {
+      key: "heartbeat", header: t.panel.heartbeat,
+      cell: (s) => <div className="min-w-0 space-y-2 break-words text-xs" data-testid="sensor-row-heartbeat">
+        {s.mode === "offline_pcap" ? <span className="text-muted">—</span> : <>
+          <Chip tone={s.connection_state === "verified_recent" ? "success" : s.connection_state === "stale" ? "warning" : "muted"}>
+            {s.connection_state ? t.operations.connectionStates[s.connection_state] : t.panel.missing}
+          </Chip>
+          <p className="text-muted">{formatDateTime(s.last_authenticated_heartbeat_at ?? null, t.never)}</p>
+        </>}
+      </div>,
     },
     ...(isAdmin
       ? [
@@ -133,13 +167,14 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
                 <Button
                   data-testid="sensor-toggle-enabled"
                   loading={busyId === s.id}
+                  disabled={busyId !== null}
                   onClick={() => (s.enabled ? setConfirmDisable(s) : void patch(s, { enabled: true }))}
                 >
                   {s.enabled ? t.form.disable : t.form.enable}
                 </Button>
                 <Button
                   data-testid="sensor-toggle-visible"
-                  disabled={busyId === s.id}
+                  disabled={busyId !== null}
                   onClick={() => void patch(s, { analyst_visible: !s.analyst_visible })}
                 >
                   {s.analyst_visible ? t.form.makeHidden : t.form.makeVisible}
@@ -174,7 +209,7 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
             {state.failure.kind === "network" ? t.states.disconnectedBody : errorMessage(t.errors, state.failure)}
           </p>
           <p className="mt-4 font-mono text-xs text-fg">
-            {t.states.errorCode}: <span data-testid="sensors-error-code">{apiFailureCode(state.failure)}</span>
+            {t.states.errorCode}: <span data-testid="sensors-error-code">{Object.hasOwn(t.errors, apiFailureCode(state.failure)) ? apiFailureCode(state.failure) : failureDiagnostic(state.failure)}</span>
           </p>
           <div className="mt-5">
             <Button onClick={refresh}>{t.retry}</Button>
@@ -204,17 +239,34 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
               <p className="font-display text-xl font-semibold text-fg">{t.states.emptyTitle}</p>
               <p className="mt-2 text-sm text-muted">{isAdmin ? t.states.emptyAdmin : t.states.emptyAnalyst}</p>
             </div>
-          ) : (
-            <DataTable
+          ) : <>
+            <div className="card-surface grid min-w-0 gap-4 p-4 sm:grid-cols-2 xl:grid-cols-4">
+              <TextField label={t.panel.search} placeholder={t.panel.searchHint} value={query} onChange={e => {setQuery(e.target.value);setOffset(0);}} data-testid="sensor-search" />
+              <SelectField label={t.panel.source} value={source} onChange={e => {setSource(e.target.value);setOffset(0);}}
+                options={[{value:"",label:t.panel.all}, ...SENSOR_MODES.map(value => ({value,label:t.modes[value]}))]} />
+              <SelectField label={t.panel.traffic} value={status} onChange={e => {setStatus(e.target.value);setOffset(0);}}
+                options={[{value:"",label:t.panel.all}, ...SENSOR_STATUSES.map(value => ({value,label:t.statuses[value]}))]} />
+              <SelectField label={t.panel.heartbeat} value={connection} onChange={e => {setConnection(e.target.value);setOffset(0);}}
+                options={[{value:"",label:t.panel.all}, ...Object.entries(t.operations.connectionStates).map(([value,label]) => ({value,label}))]} />
+            </div>
+            {page.length ? <DataTable
               columns={columns}
-              rows={state.list.items}
+              rows={page}
               rowKey={(s) => s.id}
               rowTestId="sensor-row"
               testId="sensors-table"
               label={t.title}
               rowAttrs={(s) => ({ "data-sensor-name": s.name, "data-status": s.status, "data-mode": s.mode })}
-            />
-          )}
+            /> : <p className="card-surface p-5 text-sm text-muted" role="status">{t.panel.noMatch}</p>}
+            <div className="flex flex-wrap items-center gap-3">
+              {(needle || source || status || connection) && <Button onClick={() => {setQuery("");setSource("");setStatus("");setConnection("");setOffset(0);}}>{t.panel.clear}</Button>}
+              {matches.length > 0 && <p role="status" className="mr-auto text-xs text-muted">{format(t.panel.rows, {from:start+1,to:start+page.length,total:matches.length})}</p>}
+              {matches.length > PAGE_SIZE && <>
+                <Button disabled={start === 0} onClick={() => setOffset(start-PAGE_SIZE)}>{t.panel.previous}</Button>
+                <Button disabled={start+PAGE_SIZE >= matches.length} onClick={() => setOffset(start+PAGE_SIZE)}>{t.panel.next}</Button>
+              </>}
+            </div>
+          </>}
         </section>
       )}
 

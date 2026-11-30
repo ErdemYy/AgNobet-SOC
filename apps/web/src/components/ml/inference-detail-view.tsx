@@ -12,7 +12,7 @@ import { Skeleton } from "../telemetry/shared";
 import type { Column } from "../ui/data-table";
 import { Chip, Notice } from "../ui/primitives";
 import { OutcomeChip } from "./inferences-panel";
-import { Bar, CardSection, Fact, flowOf, labelFor, LINK_BUTTON, LoadGate, shortHash, useLoad, type MlLabels, MlTable } from "./shared";
+import { CardSection, Fact, flowOf, labelFor, LINK_BUTTON, LoadGate, shortHash, useLoad, type MlLabels, MlTable } from "./shared";
 
 function BackLink({ labels }: { labels: MlLabels }) {
   return (
@@ -37,13 +37,39 @@ function NotFound({ labels }: { labels: MlLabels }) {
 
 const featureText = (v: string | number | boolean | null): string => (v === null ? "—" : String(v));
 
+function inputUnits(feature: string, schema: string, labels: MlLabels): string | undefined {
+  if (schema !== "agnobet-flow-v1") return;
+  const t = labels.workbench;
+  if (feature === "duration_s") return t.seconds;
+  if (feature.endsWith("_bytes_per_s")) return t.bytesRate;
+  if (feature.startsWith("mean_") && feature.endsWith("_pkt_bytes")) return `${t.bytes}/${t.packets}`;
+  if (feature.endsWith("_bytes")) return t.bytes;
+  if (feature.endsWith("_pkts")) return t.packets;
+  if (feature.endsWith("_share")) return t.share;
+  if (["transport", "service", "dst_port_class"].includes(feature)) return t.category;
+}
+
+function SignedBar({ value, max }: { value: number; max: number }) {
+  const width = max > 0 ? (Math.abs(value) / max) * 100 : 0;
+  return <span className="grid h-2 w-full grid-cols-2" aria-hidden>
+    <span className="flex justify-end border-r border-line-strong bg-surface-2">
+      {value < 0 && <span className="bg-primary" style={{ width: `${width}%` }} />}
+    </span>
+    <span className="bg-surface-2">
+      {value > 0 && <span className="block h-full bg-warning" style={{ width: `${width}%` }} />}
+    </span>
+  </span>;
+}
+
 function Shap({ detail, labels }: { detail: InferenceDetail; labels: MlLabels }) {
   const t = labels.inferenceDetail.shap;
   const e = detail.explanation;
   const max = e ? e.top.reduce((m, c) => Math.max(m, Math.abs(c.contribution)), 0) : 0;
   const columns: Column<Contribution>[] = [
     { key: "feature", header: t.columns.feature, className: "font-mono text-xs", cell: (c) => <span className="break-all" data-testid="shap-feature">{c.feature}</span> },
-    { key: "value", header: t.columns.value, className: "font-mono text-xs", cell: (c) => <span className="break-all">{featureText(c.value)}</span> },
+    { key: "value", header: t.columns.value, className: "font-mono text-xs", cell: (c) => <span className="break-all">
+      {featureText(c.value)} {c.value !== null ? inputUnits(c.feature, detail.feature_schema, labels) : null}
+    </span> },
     {
       key: "contribution",
       header: t.columns.contribution,
@@ -53,7 +79,7 @@ function Shap({ detail, labels }: { detail: InferenceDetail; labels: MlLabels })
             {c.contribution > 0 ? "+" : ""}
             {c.contribution.toFixed(4)}
           </span>
-          <Bar value={c.contribution} max={max} tone={c.contribution >= 0 ? "danger" : "success"} />
+          <SignedBar value={c.contribution} max={max} />
         </span>
       ),
     },
@@ -69,7 +95,8 @@ function Shap({ detail, labels }: { detail: InferenceDetail; labels: MlLabels })
           <p className="font-mono text-[11px] text-muted [overflow-wrap:anywhere]">
             {format(t.method, { method: e.method ?? "—", space: e.space ?? "—", base: fmtNum(e.base_value) })}
           </p>
-          <MlTable columns={columns} rows={e.top} rowKey={(c) => c.feature} rowTestId="shap-row" label={t.title} testId="inference-shap-table" rowAttrs={(c) => ({ "data-feature": c.feature })} />
+          {e.space === "raw_margin" && <p className="text-sm leading-relaxed text-muted">{labels.workbench.scale}</p>}
+          <MlTable columns={columns} rows={[...e.top].sort((a,b) => Math.abs(b.contribution) - Math.abs(a.contribution))} rowKey={(c) => c.feature} rowTestId="shap-row" label={t.title} testId="inference-shap-table" rowAttrs={(c) => ({ "data-feature": c.feature })} />
         </div>
       )}
     </CardSection>
@@ -114,12 +141,13 @@ function Detail({ detail, labels }: { detail: InferenceDetail; labels: MlLabels 
           {flowOf(detail)}
         </h2>
         <dl className="mt-6 grid gap-x-6 gap-y-4 border-t border-line pt-5 sm:grid-cols-2 lg:grid-cols-4" aria-label={t.summary}>
-          <Fact label={t.facts.probability} testId="inference-probability">
+          <Fact label={detail.calibrated ? labels.workbench.calibratedProbability : t.facts.probability} testId="inference-probability">
             {fmtPercent(detail.probability, 2)}
           </Fact>
-          <Fact label={t.facts.rawScore}>{fmtNum(detail.raw_score)}</Fact>
+          <Fact label={detail.explanation?.space === "raw_margin" ? labels.workbench.rawMargin : t.facts.rawScore}>{fmtNum(detail.raw_score)}</Fact>
           <Fact label={t.facts.calibrated}>{detail.calibrated ? labels.yes : labels.no}</Fact>
           <Fact label={t.facts.model}>{detail.model_id}</Fact>
+          <Fact label={labels.workbench.modelVersion} testId="inference-model-version">{detail.model_version ?? labels.none}</Fact>
           <Fact label={t.facts.observed}>
             <span className="font-mono text-xs">{formatDateTime(detail.observed_at)}</span>
           </Fact>
@@ -134,6 +162,10 @@ function Detail({ detail, labels }: { detail: InferenceDetail; labels: MlLabels 
             </span>
           </Fact>
         </dl>
+        {(detail.model_version || detail.observation_linked) && <nav className="mt-5 flex flex-wrap gap-3" aria-label={labels.workbench.records}>
+          {detail.observation_linked && <Link href={`/telemetry?event=${encodeURIComponent(detail.observation_id)}`} className={LINK_BUTTON} data-testid="inference-source-link">{labels.workbench.source}</Link>}
+          {detail.model_version && <Link href={`/ml/models/${encodeURIComponent(detail.model_id)}`} className={LINK_BUTTON} data-testid="inference-model-link">{labels.workbench.model}</Link>}
+        </nav>}
       </header>
 
       <Notice tone="info" testId="inference-not-verdict" live={false}>

@@ -87,10 +87,43 @@ describe("SensorsView", () => {
     expect(await screen.findByTestId("sensors-empty")).toHaveTextContent(S.states.emptyAnalyst);
   });
 
+  it("combines search with the backend heartbeat state", async () => {
+    ui("analyst", { "GET /api/v1/sensors": () => json(200, list([
+      offline, { ...remote, connection_state: "stale", last_authenticated_heartbeat_at: "2026-11-14T10:00:00Z" },
+    ])) });
+    await screen.findAllByTestId("sensor-row");
+    fireEvent.change(screen.getByLabelText(S.panel.heartbeat), { target: { value: "stale" } });
+    expect(screen.getByTestId("sensor-row-heartbeat")).toHaveTextContent(S.operations.connectionStates.stale);
+    fireEvent.change(screen.getByTestId("sensor-search"), { target: { value: "Suricata" } });
+    expect(screen.getByText(S.panel.noMatch)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: S.panel.clear }));
+    expect(screen.getAllByTestId("sensor-row")).toHaveLength(2);
+  });
+
+  it("bounds the rendered inventory and resets paging after search", async () => {
+    const rows = Array.from({ length: 242 }, (_, index) => ({
+      ...remote, id: `sensor-${index}`, name: `Lab sensor ${index}`,
+    }));
+    ui("analyst", { "GET /api/v1/sensors": () => json(200, list(rows)) });
+    expect(await screen.findAllByTestId("sensor-row")).toHaveLength(25);
+    fireEvent.click(screen.getByRole("button", { name: S.panel.next }));
+    expect(screen.getAllByTestId("sensor-row")[0]).toHaveAttribute("data-sensor-name", "Lab sensor 25");
+    fireEvent.change(screen.getByTestId("sensor-search"), { target: { value: "Lab sensor 241" } });
+    expect(screen.getByTestId("sensor-row")).toHaveAttribute("data-sensor-name", "Lab sensor 241");
+  });
+
   it("shows an API error with its code and a retry", async () => {
     ui("analyst", { "GET /api/v1/sensors": () => json(500, { error: "internal_error" }) });
     expect(await screen.findByTestId("sensors-error")).toBeInTheDocument();
     expect(screen.getByTestId("sensors-error-code")).toHaveTextContent("internal_error");
+  });
+
+  it("does not display a verified heartbeat without its timestamp", async () => {
+    ui("analyst", { "GET /api/v1/sensors": () => json(200, list([
+      { ...remote, connection_state: "verified_recent", last_authenticated_heartbeat_at: null },
+    ])) });
+    expect(await screen.findByTestId("sensors-error")).toBeVisible();
+    expect(screen.queryByTestId("sensor-row-heartbeat")).toBeNull();
   });
 
   it("shows the disconnected state when the API is unreachable", async () => {
@@ -114,7 +147,7 @@ describe("SensorsView", () => {
     await waitFor(() => expect(f.mock.calls.some(([, i]) => i?.method === "PATCH")).toBe(true));
     const patch = f.mock.calls.find(([, i]) => i?.method === "PATCH")!;
     expect(headerOf(patch[1], "X-CSRF-Token")).toBe("csrf-admin");
-    expect(JSON.parse(patch[1]!.body as string)).toEqual({ enabled: false });
+    expect(JSON.parse(patch[1]!.body as string)).toEqual({ enabled: false, expected_updated_at: remote.updated_at });
   });
 });
 

@@ -10,6 +10,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from agnobet_api.config import Settings
+from agnobet_api.readiness import check_database
 
 from .conftest import _alembic
 
@@ -62,11 +63,17 @@ async def test_sensor_migration_preserves_existing_audit_and_refuses_loss(
                 ]
 
         before = await snapshot()
+        _alembic(target, "upgrade", "0011")
+        assert (await check_database(engine, "0012", 2, local_development=True)).status == "up"
+        assert (await check_database(engine, "0012", 2)).detail == "schema_outdated"
+        assert (
+            await check_database(engine, "0013", 2, local_development=True)
+        ).detail == "schema_outdated"
         for command, revision in [("upgrade", "head"), ("downgrade", "0007"), ("upgrade", "head")]:
             _alembic(target, command, revision)
             assert await snapshot() == before
         async with engine.begin() as conn:
-            assert await conn.scalar(text("SELECT version_num FROM alembic_version")) == "0011"
+            assert await conn.scalar(text("SELECT version_num FROM alembic_version")) == "0012"
             for statement in [
                 "UPDATE audit_events SET outcome='denied'",
                 "DELETE FROM audit_events",

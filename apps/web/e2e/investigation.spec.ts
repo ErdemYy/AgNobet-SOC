@@ -13,7 +13,10 @@ async function get<T>(page: Page, path: string): Promise<T> {
 }
 
 for (const [slot, width] of [1440, 390].entries()) {
-  test(`analyst follows persisted evidence end to end at ${width}px`, async ({ page }) => {
+  const scenario = test.extend({
+    timezoneId: slot === 0 ? "Europe/Istanbul" : "America/New_York",
+  });
+  scenario(`analyst follows persisted evidence end to end at ${width}px`, async ({ page, browser }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 900 });
     await signIn(page, "analyst", "/overview");
@@ -32,21 +35,33 @@ for (const [slot, width] of [1440, 390].entries()) {
     await page.getByTestId("overview-observations-link").click();
     await expect(page.getByTestId("telemetry-state")).toHaveAttribute("data-state", "ready");
 
-    const start = await page.evaluate(value => {
-      const date = new Date(Date.parse(value) - 2000);
-      return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-    }, event.observed_at);
+    const start = new Date(Date.parse(event.observed_at) - 2000).toISOString().slice(0, 19);
     await page.getByTestId("filter-engine").selectOption(event.engine);
     await page.getByTestId("filter-since").fill(start);
-    // Round the upper bound to the next minute, since the controls have minute precision.
-    const end = await page.evaluate(value => {
-      const date = new Date(Date.parse(value) + 62000);
-      return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-    }, event.observed_at);
+    const end = new Date(Date.parse(event.observed_at) + 2000).toISOString().slice(0, 19);
     await page.getByTestId("filter-until").fill(end);
     await expect(page).toHaveURL(/engine=/);
+    expect(new URL(page.url()).searchParams.get("since")).toBe(`${start}.000Z`);
     await page.reload();
     await expect(page.getByTestId("filter-engine")).toHaveValue(event.engine);
+    if (slot === 0) {
+      const other = await browser.newContext({
+        storageState: await page.context().storageState(),
+        timezoneId: "America/New_York",
+      });
+      try {
+        const shared = await other.newPage();
+        await shared.goto(page.url());
+        await expect(shared.getByText(/America\/New_York/).first()).toBeVisible();
+        const rows = (target: Page) => target.getByTestId("event-row")
+          .evaluateAll(elements => elements.map(element => element.getAttribute("data-event-id")));
+        await expect(page.getByTestId("event-row").first()).toBeVisible();
+        const expected = await rows(page);
+        await expect.poll(() => rows(shared)).toEqual(expected);
+      } finally {
+        await other.close();
+      }
+    }
     const row = page.locator(`[data-event-id="${event.id}"]`);
     for (let n = 0; n < 12 && await row.count() === 0; n++) {
       await expect(page.getByTestId("event-row").first()).toBeVisible();

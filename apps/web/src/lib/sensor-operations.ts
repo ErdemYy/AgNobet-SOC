@@ -5,6 +5,7 @@ import {isUuid} from "./incidents";
 
 export const TRUST_STATES = ["disabled","local_offline","unprepared","pending","approved","credential_prepared","enrolled","expired","revoked"] as const;
 export type TrustState = typeof TRUST_STATES[number];
+export const CONNECTION_STATES = ["not_measured","verified_recent","stale","credential_unavailable"] as const;
 export const CERTIFICATE_STATES=["valid","expiring_soon","expired","revoked","not_verified","unknown"] as const;
 const date = (value: unknown): value is string => typeof value === "string" && Number.isFinite(Date.parse(value));
 const nullableDate = (value: unknown): value is string|null => value === null || date(value);
@@ -16,7 +17,7 @@ export interface SensorOperations {
   accepted_batches?:number;rejected_batches?:number;pending_batches?:number;dead_letter_batches?:number;
   synthetic_observations:number;offline_pcap_observations:number;unverified_observations:number;
   enrollment:{id:string;expires_at:string;approved_at:string|null;consumed_at:string|null;revoked_at:string|null;certificate_sha256:string|null}|null;
-  credential:{id:string;expires_at:string;revoked_at:string|null;authenticated_at?:string|null;certificate_expires_at?:string|null}|null;
+  credential:{id:string;expires_at:string;revoked_at:string|null;authenticated_at?:string|null;certificate_expires_at?:string|null;certificate_sha256?:string|null}|null;
   audit:{occurred_at:string;action:string;outcome:string}[];
 }
 export function parseSensorOperations(value:unknown):SensorOperations|null {
@@ -28,6 +29,7 @@ export function parseSensorOperations(value:unknown):SensorOperations|null {
   if(c!==null&&(!isRec(c)||!isUuid(c.id)||!date(c.expires_at)||!nullableDate(c.revoked_at)))return null;
   if(c!==null&&isRec(c)&&c.authenticated_at!==undefined&&!nullableDate(c.authenticated_at))return null;
   if(c!==null&&isRec(c)&&c.certificate_expires_at!==undefined&&!nullableDate(c.certificate_expires_at))return null;
+  if(isRec(c)&&c.certificate_sha256!=null&&(typeof c.certificate_sha256!=="string"||!/^[a-f0-9]{64}$/.test(c.certificate_sha256)))return null;
   const cert=value.certificate;
   if(cert!==undefined){
     if(!isRec(cert)||!oneOf(cert.state,CERTIFICATE_STATES)||!nullableDate(cert.expires_at)||!count(cert.warning_seconds)||(cert.remaining_seconds!==null&&(typeof cert.remaining_seconds!=="number"||!Number.isSafeInteger(cert.remaining_seconds))))return null;

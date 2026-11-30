@@ -277,12 +277,14 @@ async def test_encrypted_synthetic_database_and_evidence_restore(
     before = await snapshot(source)
     async with AsyncSession(kit.app.state.engine) as session, session.begin():
         audit_before = await checkpoint(session)
+    revision = audit_before.migration
+    assert revision == kit.app.state.expected_revision
     dump = await asyncio.to_thread(postgres, "pg_dump", source)
     key = AESGCM.generate_key(bit_length=256)
     fixture = b"Synthetic source reference for isolated restore; no captured packets."
     encrypted = seal_backup(
         {"database.dump": dump, "evidence/synthetic.txt": fixture},
-        {"tables": before, "migration": "0011", "audit_sha256": audit_before.sha256},
+        {"tables": before, "migration": revision, "audit_sha256": audit_before.sha256},
         key,
     )
     archive = tmp_path / "synthetic.backup.aesgcm"
@@ -293,7 +295,7 @@ async def test_encrypted_synthetic_database_and_evidence_restore(
     verify_restore_requirements(
         files,
         metadata,
-        expected_migration="0011",
+        expected_migration=revision,
         evidence_hashes={"evidence/synthetic.txt": hashlib.sha256(fixture).hexdigest()},
     )
     from sqlalchemy.engine import make_url
@@ -314,7 +316,7 @@ async def test_encrypted_synthetic_database_and_evidence_restore(
         async with AsyncSession(restored) as session, session.begin():
             restored_checkpoint = await checkpoint(session)
             assert restored_checkpoint.sha256 == audit_before.sha256
-            assert restored_checkpoint.migration == "0011"
+            assert restored_checkpoint.migration == revision
             invalid_fks = await session.scalar(
                 text("SELECT count(*) FROM pg_constraint WHERE contype='f' AND NOT convalidated")
             )
@@ -331,7 +333,7 @@ async def test_encrypted_synthetic_database_and_evidence_restore(
         "tables_equal": before == after,
         "table_count": len(after),
         "audit_equal": True,
-        "migration": "0011",
+        "migration": revision,
         "evidence_equal": True,
         "power_loss": "NOT TESTED",
     }

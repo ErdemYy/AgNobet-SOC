@@ -47,7 +47,7 @@ test("admin sees the persisted signals with real counts, lab labelling and expla
   await expect(dialog.getByTestId("signal-detail-state")).toHaveAttribute("data-state", "ready", { timeout: 20_000 });
   await expect(dialog.getByTestId("detail-explanation")).not.toBeEmpty();
   await expect(dialog.getByTestId("detail-condition").first()).toHaveAttribute("data-met", "true");
-  await expect(dialog.getByTestId("detail-evidence-row").first()).toContainText(/(conn\.log|eve\.json|dns\.log|ssh\.log):\d+/);
+  await expect(dialog.getByTestId("detail-evidence-row").first()).toContainText(/(?:[\w.-]+\.log|eve\.json):[1-9]\d*/);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 

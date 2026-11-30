@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import {
   buildEventsQuery,
+  eventFiltersFromQuery,
+  eventViewQuery,
   EMPTY_FILTERS,
   failureCode,
   failureState,
@@ -12,7 +14,6 @@ import {
   formatEndpoint,
   formatTimestamp,
   hasActiveFilters,
-  localInputToUtcIso,
   parseEvent,
   parseEventDetail,
   parseEventsPage,
@@ -21,6 +22,7 @@ import {
   parseSummary,
   truncateHash,
 } from "./telemetry";
+import { utcInputToIso, validUtcRange } from "./utc-range";
 import { DETAIL_ALERT, EVENT_ALERT, EVENT_FLOW, HEALTH, RUN, SUMMARY } from "./telemetry.fixtures";
 
 function respond(status: number, body: unknown): typeof fetch {
@@ -110,13 +112,12 @@ describe("events parsing", () => {
 
 describe("filters and query builder", () => {
   it("converts datetime-local values to UTC ISO", () => {
-    expect(localInputToUtcIso("2026-01-15T10:00")).toBe(new Date("2026-01-15T10:00").toISOString());
-    expect(localInputToUtcIso("2026-01-15T10:00:30")).toBe(new Date("2026-01-15T10:00:30").toISOString());
-    expect(localInputToUtcIso("2026-01-15T10:00")).toMatch(/Z$/);
+    expect(utcInputToIso("2026-01-15T10:00")).toBe("2026-01-15T10:00:00.000Z");
+    expect(utcInputToIso("2026-01-15T10:00:30.123")).toBe("2026-01-15T10:00:30.123Z");
   });
 
-  it.each(["", "garbage", "2026-13-45T99:99", "2026-01-15"])("rejects %j", (v) => {
-    expect(localInputToUtcIso(v)).toBeNull();
+  it.each(["", "garbage", "2026-13-45T99:99", "2026-02-29T09:00", "2026-01-15T24:00", "2026-01-15"])("rejects %j", (v) => {
+    expect(utcInputToIso(v)).toBeNull();
   });
 
   it("omits empty filters and always sends a limit", () => {
@@ -126,19 +127,31 @@ describe("filters and query builder", () => {
 
   it("maps filters to API parameter names", () => {
     const q = new URLSearchParams(
-      buildEventsQuery({ engine: "suricata", kind: "ids_alert", protocol: "http", since: "2026-01-15T10:00", until: "" }),
+      buildEventsQuery({ engine: "suricata", kind: "ids_alert", protocol: "http", since: "2026-01-15T10:00:00.000Z", until: "" }),
     );
     expect(q.get("engine")).toBe("suricata");
     expect(q.get("kind")).toBe("ids_alert");
     expect(q.get("app_protocol")).toBe("http");
-    expect(q.get("since")).toBe(new Date("2026-01-15T10:00").toISOString());
+    expect(q.get("since")).toBe("2026-01-15T10:00:00.000Z");
     expect(q.has("until")).toBe(false);
     expect(hasActiveFilters({ ...EMPTY_FILTERS, kind: "dns" })).toBe(true);
   });
 
-  it("drops unparseable time values instead of sending them", () => {
-    const q = new URLSearchParams(buildEventsQuery({ ...EMPTY_FILTERS, since: "nonsense" }));
-    expect(q.has("since")).toBe(false);
+  it.each(["nonsense", "2026-11-01T01:30", "2026-11-01T08:00Z"])("blocks invalid or reversed ranges before fetching (%s)", async (since) => {
+    const fetchImpl = vi.fn<typeof fetch>();
+    const result = await fetchEvents("", { ...EMPTY_FILTERS, since, until: "2026-11-01T06:30Z" }, {}, { fetchImpl });
+    expect(result).toEqual({ ok: false, failure: { kind: "api", status: 422, code: "invalid_time_range" } });
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("keeps both occurrences of a DST fold distinct in a shared URL", () => {
+    const parsed = eventFiltersFromQuery(new URLSearchParams({
+      since: "2026-11-01T01:30-04:00", until: "2026-11-01T01:30-05:00",
+    }));
+    expect(parsed.since).toBe("2026-11-01T05:30:00.000Z");
+    expect(parsed.until).toBe("2026-11-01T06:30:00.000Z");
+    expect(eventFiltersFromQuery(new URLSearchParams(eventViewQuery(parsed, null)))).toEqual(parsed);
+    expect(validUtcRange({ since: parsed.since, until: parsed.since })).toBe(true);
   });
 
   it("clamps limit to 1..200 and URL-encodes opaque cursors", () => {
@@ -153,6 +166,15 @@ describe("filters and query builder", () => {
 });
 
 describe("request client", () => {
+  it("reports a query timeout separately from a connection failure", async () => {
+    const fetchImpl = vi.fn<typeof fetch>((_url, init) => new Promise((_, reject) => {
+      const signal = init?.signal;
+      signal?.addEventListener("abort", () => reject(signal.reason), { once: true });
+    }));
+    const result = await fetchEvents("", EMPTY_FILTERS, {}, { fetchImpl, timeoutMs: 5 });
+    expect(result).toEqual({ ok: false, failure: { kind: "timeout" } });
+  });
+
   it("returns parsed data and calls the same-origin telemetry prefix with safe fetch options", async () => {
     const fetchImpl = respond(200, HEALTH);
     const result = await fetchTelemetryHealth("", { fetchImpl });

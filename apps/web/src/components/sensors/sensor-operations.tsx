@@ -13,7 +13,7 @@ import type {SensorLabels} from "./sensor-status";
 type Labels=SensorLabels["operations"];
 const number=(value:number|null|undefined)=>value==null?"—":value.toLocaleString();
 
-export function SensorOperationsPanel({sensor,labels}:{sensor:Sensor;labels:Labels}) {
+export function SensorOperationsPanel({sensor,labels,identityLabel}:{sensor:Sensor;labels:Labels;identityLabel:string}) {
   const {request,isAdmin}=useSession();
   const [revision,setRevision]=useState(0),[fingerprint,setFingerprint]=useState("");
   const [confirm,setConfirm]=useState<TrustAction|null>(null),[busy,setBusy]=useState(false);
@@ -41,6 +41,10 @@ export function SensorOperationsPanel({sensor,labels}:{sensor:Sensor;labels:Labe
       <details className="border-t border-line pt-4"><summary className="cursor-pointer py-2 text-sm text-fg">{labels.metadata}</summary><div className="mt-4 space-y-3">
       {result.data.enrollment&&<dl className="grid gap-3 text-xs text-muted sm:grid-cols-2"><div><dt>{labels.expires}</dt><dd className="mt-1 font-mono text-fg">{formatDateTime(result.data.enrollment.expires_at)}</dd></div>{isAdmin&&result.data.enrollment.certificate_sha256&&<div className="min-w-0"><dt>{labels.fingerprint}</dt><dd className="mt-1 break-all font-mono text-fg">{result.data.enrollment.certificate_sha256}</dd></div>}</dl>}
       {result.data.credential&&<p className="text-xs text-muted">{labels.credentialExpires}: <span className="font-mono text-fg">{formatDateTime(result.data.credential.expires_at)}</span></p>}
+      {isAdmin && result.data.credential && <dl className="space-y-2 text-xs text-muted">
+        <div><dt>{identityLabel}</dt><dd className="break-all font-mono text-fg">{result.data.credential.id}</dd></div>
+        {result.data.credential.certificate_sha256 && <div><dt>{labels.fingerprint}</dt><dd className="break-all font-mono text-fg">{result.data.credential.certificate_sha256}</dd></div>}
+      </dl>}
       {result.data.credential?.authenticated_at&&<p className="text-xs text-muted">{labels.certificateVerified}: <span className="font-mono text-fg">{formatDateTime(result.data.credential.authenticated_at)}</span></p>}
       {result.data.credential?.certificate_expires_at&&<p className="text-xs text-muted">{labels.certificateExpires}: <span className="font-mono text-fg">{formatDateTime(result.data.credential.certificate_expires_at)}</span></p>}
       </div></details>

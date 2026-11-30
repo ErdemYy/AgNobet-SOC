@@ -65,11 +65,16 @@ async def live() -> LiveResponse:
     responses={503: {"model": ReadyResponse, "description": "A dependency is not ready"}},
 )
 async def ready(request: Request, response: Response) -> ReadyResponse:
-    """Readiness: PostgreSQL reachable with schema at head, and Redis answering PING."""
+    """Readiness: PostgreSQL reachable with a compatible schema, Redis answering PING."""
     state = request.app.state
     timeout = state.settings.dependency_timeout_seconds
     db, rd = await asyncio.gather(
-        check_database(state.engine, state.expected_revision, timeout),
+        check_database(
+            state.engine,
+            state.expected_revision,
+            timeout,
+            local_development=state.settings.env == "development",
+        ),
         check_redis(state.redis, timeout),
     )
     ok = db.status == "up" and rd.status == "up"
@@ -100,7 +105,12 @@ async def probe(request: Request) -> Probe:
     state = request.app.state
     timeout = state.settings.dependency_timeout_seconds
     db, rd = await asyncio.gather(
-        check_database(state.engine, state.expected_revision, timeout),
+        check_database(
+            state.engine,
+            state.expected_revision,
+            timeout,
+            local_development=state.settings.env == "development",
+        ),
         check_redis(state.redis, timeout),
     )
     db_ok = db.status == "up"

@@ -2,6 +2,7 @@ import type { RequestFn } from "./api";
 import { isRec, str, num, bool, oneOf } from "./validate";
 import { isUuid } from "./incidents";
 import { SEVERITIES, type Severity } from "./detections";
+import { utcInputToIso, utcQueryBound } from "./utc-range";
 
 export type AddressClass = "laboratory" | "private" | "reserved" | "public_unknown";
 export interface Observation {
@@ -35,9 +36,54 @@ export function parseEvidencePage(v: unknown): EvidencePage | null {
 }
 export interface Filters {sensor_id: string; incident_id: string; protocol: string; severity: string; since: string; until: string}
 export const EMPTY_FILTERS: Filters = {sensor_id:"",incident_id:"",protocol:"",severity:"",since:"",until:""};
+export const ORBITAL_PROTOCOLS = ["tcp","udp","icmp","dns","http","tls","ssh"];
+const urlKeys: Record<keyof Filters, string> = {
+  incident_id: "incident", sensor_id: "sensor", protocol: "protocol", severity: "severity",
+  since: "since", until: "until",
+};
+
+export function validOrbitalRange({since, until}: Filters) {
+  const start = since ? utcInputToIso(since) : "";
+  const end = until ? utcInputToIso(until) : "";
+  return start !== null && end !== null &&
+    (!start || !end || (start <= end && Date.parse(end) - Date.parse(start) <= 366 * 86400000));
+}
+
+export function readOrbitalFilters(params: Record<string, string | string[] | undefined>): Filters {
+  const read = (key: keyof Filters) => {
+    const value = params[urlKeys[key]];
+    return typeof value === "string" ? value : "";
+  };
+  const utc = (value: string) => {
+    const iso = utcQueryBound(value);
+    return iso.endsWith("Z") && utcInputToIso(iso.slice(0, -1)) ? iso.slice(0, -1) : "";
+  };
+  const incident = read("incident_id"), sensor = read("sensor_id");
+  const protocol = read("protocol"), severity = read("severity");
+  const filters = {
+    incident_id: isUuid(incident) ? incident : "",
+    sensor_id: isUuid(sensor) ? sensor : "",
+    protocol: ORBITAL_PROTOCOLS.includes(protocol) ? protocol : "",
+    severity: SEVERITIES.find(value => value === severity) ?? "",
+    since: utc(read("since")), until: utc(read("until")),
+  };
+  return validOrbitalRange(filters) ? filters : {...filters, since:"", until:""};
+}
+
+export function writeOrbitalFilters(url: URL, filters: Filters) {
+  for (const key of Object.keys(urlKeys) as (keyof Filters)[]) {
+    const value = key === "since" || key === "until" ? utcInputToIso(filters[key]) : filters[key];
+    if (value) url.searchParams.set(urlKeys[key], value);
+    else url.searchParams.delete(urlKeys[key]);
+  }
+}
+
 export function query(filters: Filters, cursor = "") {
   const params=new URLSearchParams({limit:"500"});
-  for(const [key,value] of Object.entries(filters)) if(value) params.set(key,key === "since" || key === "until" ? `${value}:00Z` : value);
+  for(const [key,value] of Object.entries(filters)) if(value) {
+    const bound = key === "since" || key === "until" ? utcInputToIso(value) : value;
+    if (bound) params.set(key, key === "since" || key === "until" ? bound.replace(/\.000Z$/, "Z") : bound);
+  }
   if(cursor) params.set("cursor",cursor);
   return params.toString();
 }
@@ -45,7 +91,7 @@ export const getObservations=(request: RequestFn, filters: Filters, cursor: stri
 export const COLORS: Record<Severity | "unknown",string>={unknown:"#6b829f",info:"#9ba8bd",low:"#7196ff",medium:"#ffc062",high:"#ff9b72",critical:"#ff6b81"};
 const rank=(s: Severity | "unknown")=>s === "unknown" ? -1 : SEVERITIES.indexOf(s);
 export interface Host {id: string; ip: string; run: string; origin: string; classification: AddressClass; events: string[]; severity: Severity | "unknown"; position: [number,number,number]}
-export interface Edge {id: string; source: string; target: string; protocol: string; src_port: number|null; dst_port: number|null; events: string[]; severity: Severity | "unknown"}
+export interface Edge {id: string; source: string; target: string; protocol: string; transport: string; src_port: number|null; dst_port: number|null; events: string[]; severity: Severity | "unknown"}
 export interface Graph {nodes: Host[]; edges: Edge[]; omitted: number; represented: number}
 export const MAX_HOSTS=96, MAX_EDGES=160;
 /** Layout coordinates are deterministic abstract positions. No geographic coordinates exist. */
@@ -64,7 +110,7 @@ export function buildGraph(page: EvidencePage): Graph {
       if(!nodes.has(key)) nodes.set(key,{id:key,ip,run:o.run_id,origin:o.origin,classification,events:[],severity:"unknown",position:[0,0,0]});
       const host=nodes.get(key)!;host.events.push(o.id);if(rank(severity)>rank(host.severity)) host.severity=severity;
     }
-    if(!edges.has(id)) edges.set(id,{id,source:a,target:b,protocol:o.protocol,src_port:o.src_port,dst_port:o.dst_port,events:[],severity:"unknown"});
+    if(!edges.has(id)) edges.set(id,{id,source:a,target:b,protocol:o.protocol,transport:o.transport,src_port:o.src_port,dst_port:o.dst_port,events:[],severity:"unknown"});
     const edge=edges.get(id)!;edge.events.push(o.id);if(rank(severity)>rank(edge.severity)) edge.severity=severity;
   }
   const ordered=[...nodes.values()].sort((a,b)=>a.id.localeCompare(b.id));

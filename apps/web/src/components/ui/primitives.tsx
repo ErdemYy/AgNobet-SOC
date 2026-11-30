@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useEffect,
   useId,
   useRef,
   useState,
@@ -11,7 +10,7 @@ import {
   type SelectHTMLAttributes,
 } from "react";
 import { createPortal } from "react-dom";
-import { useModalEnvironment } from "./use-modal-environment";
+import { useModalEnvironment, usePortalBody } from "./use-modal-environment";
 
 /* ------------------------------------------------------------------ Spinner */
 
@@ -258,22 +257,7 @@ export function Notice({
 
 /* ------------------------------------------------------------------- Dialog */
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), summary, input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-/**
- * Modal dialog. Mount it only while open (mount == open): focus moves inside,
- * Tab is trapped, Esc closes and focus returns to the opener.
- */
-export function Dialog({
-  title,
-  onClose,
-  children,
-  testId = "dialog",
-  closeOnBackdrop = true,
-  size = "compact",
-  closeLabel,
-}: {
+type DialogProps = {
   title: string;
   onClose: () => void;
   children: ReactNode;
@@ -281,50 +265,30 @@ export function Dialog({
   closeOnBackdrop?: boolean;
   size?: "compact" | "wide";
   closeLabel?: string;
-}) {
-  useModalEnvironment();
+};
+
+export function Dialog(props: DialogProps) {
+  const container = usePortalBody();
+  return container ? <MountedDialog {...props} container={container} /> : null;
+}
+
+/**
+ * Modal dialog. Mount it only while open (mount == open): focus moves inside,
+ * Tab is trapped, Esc closes and focus returns to the opener.
+ */
+function MountedDialog({
+  title,
+  onClose,
+  children,
+  testId = "dialog",
+  closeOnBackdrop = true,
+  size = "compact",
+  closeLabel,
+  container,
+}: DialogProps & { container: HTMLElement }) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const onCloseRef = useRef(onClose);
+  useModalEnvironment(panelRef, onClose);
   const titleId = useId();
-
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
-
-  useEffect(() => {
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const first = panelRef.current?.querySelector<HTMLElement>("[data-autofocus], input, select, textarea") ?? panelRef.current?.querySelector<HTMLElement>(FOCUSABLE);
-    first?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onCloseRef.current();
-        return;
-      }
-      if (e.key !== "Tab" || !panelRef.current) return;
-      const nodes = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
-      if (nodes.length === 0) return;
-      const head = nodes[0]!;
-      const tail = nodes[nodes.length - 1]!;
-      const active = document.activeElement;
-      if (!panelRef.current.contains(active)) {
-        e.preventDefault();
-        head.focus();
-      } else if (e.shiftKey && active === head) {
-        e.preventDefault();
-        tail.focus();
-      } else if (!e.shiftKey && active === tail) {
-        e.preventDefault();
-        head.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      if (opener?.isConnected) opener.focus();
-    };
-  }, []);
 
   return createPortal(
     <div className="soc-overlay fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-6">
@@ -332,6 +296,7 @@ export function Dialog({
       <div
         ref={panelRef}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby={titleId}
         data-testid={testId}
@@ -344,7 +309,7 @@ export function Dialog({
         <div className={closeLabel ? "soc-dialog-body" : "mt-3"}>{children}</div>
       </div>
     </div>,
-    document.body,
+    container,
   );
 }
 
@@ -355,7 +320,7 @@ export function Chip({ tone, children, testId, data }: { tone: "success" | "warn
     success: "border-success/40 bg-success/10 text-success",
     warning: "border-warning/40 bg-warning/10 text-warning",
     danger: "border-danger/40 bg-danger/10 text-danger",
-    primary: "border-primary/40 bg-primary/10 text-primary",
+    primary: "border-primary/40 bg-primary/10 text-[#8299ff]",
     muted: "border-line-strong bg-surface text-muted",
   } as const;
   return (

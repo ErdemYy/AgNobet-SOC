@@ -59,6 +59,7 @@ class CredentialInfo(BaseModel):
     revoked_at: datetime | None
     authenticated_at: datetime | None = None
     certificate_expires_at: datetime | None = None
+    certificate_sha256: str | None = None
 
 
 class SensorAuditInfo(BaseModel):
@@ -172,16 +173,17 @@ async def sensor_operations(
                         )
                     ).all()
                 ]
+            now = datetime.now(UTC)
             return SensorOperations(
                 sensor_id=sensor_id,
                 certificate=certificate_status(
                     credential,
-                    datetime.now(UTC),
+                    now,
                     request.app.state.settings.certificate_expiry_warning_seconds,
                 ),
-                trust_state=trust_state(sensor, enrollment, credential, datetime.now(UTC)),
+                trust_state=trust_state(sensor, enrollment, credential, now),
                 connection_state=connection_state(
-                    heartbeat, credential if sensor.enabled else None, datetime.now(UTC)
+                    heartbeat, credential if sensor.enabled else None, now
                 ),
                 last_authenticated_heartbeat_at=heartbeat.received_at if heartbeat else None,
                 last_batch_accepted_at=counters.last_accepted_at if counters else None,
@@ -216,6 +218,9 @@ async def sensor_operations(
                     revoked_at=credential.revoked_at,
                     authenticated_at=credential.authenticated_at,
                     certificate_expires_at=credential.certificate_expires_at,
+                    certificate_sha256=credential.certificate_sha256
+                    if principal.is_admin
+                    else None,
                 )
                 if credential
                 else None,

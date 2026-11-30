@@ -13,10 +13,8 @@ Status is **derived from evidence** on every read, never stored:
 ``registered``  no observation has ever been attributed to the sensor.
 ==============  ==========================================================
 
-``remote`` sensors are inventory only: there is no remote enrollment or
-ingestion path in this phase, so they can only ever be ``registered`` or
-``disabled``. Analysts see only sensors marked ``analyst_visible``; anything
-else answers 404 to them (existence is not revealed).
+The traffic status is separate from the authenticated laboratory heartbeat.
+Analysts only see sensors marked ``analyst_visible``.
 """
 
 from __future__ import annotations
@@ -27,7 +25,7 @@ from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
-from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, StringConstraints, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -36,13 +34,19 @@ from sqlalchemy.sql.elements import ColumnElement
 from agnobet_api.audit import audit_request
 from agnobet_api.auth import CurrentAdmin, CurrentUser, Principal, require_user
 from agnobet_api.auth_models import SensorRecord
+from agnobet_api.certificate_lifecycle import CertificateStatus, certificate_status
+from agnobet_api.sensor_connection import connection_state
+from agnobet_api.sensor_connection_models import SensorHeartbeat
 from agnobet_api.sensor_ids import offline_sensor_id
+from agnobet_api.sensor_trust import trust_state
+from agnobet_api.sensor_trust_models import SensorCredential, SensorEnrollment
 from agnobet_api.telemetry_models import AnalysisRun, NetworkObservation
 from agnobet_schema.models import AuditOutcome, Hostname
 
 SensorStatus = Literal["registered", "active", "inactive", "disabled", "error"]
 Kind = Literal["suricata", "zeek"]
 Mode = Literal["offline_pcap", "remote"]
+Capability = Literal["offline_pcap", "lab_mtls", "lab_heartbeat", "lab_batch"]
 SensorName = Annotated[
     str, StringConstraints(strip_whitespace=True, pattern=r"^[A-Za-z0-9][A-Za-z0-9 ._-]{1,63}$")
 ]
@@ -100,6 +104,14 @@ class SensorUpdate(_Strict):
     network_scope: str | None = None
     enabled: bool | None = None
     analyst_visible: bool | None = None
+    expected_updated_at: AwareDatetime | None = None
+
+    @field_validator("name", "enabled", "analyst_visible")
+    @classmethod
+    def _not_null(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("field cannot be null")
+        return value
 
     @field_validator("network_scope")
     @classmethod
@@ -133,6 +145,14 @@ class SensorOut(BaseModel):
     last_traffic_at: datetime | None
     """Newest traffic timestamp seen by the engine (may be old for recorded PCAPs)."""
     observation_count: int
+    capabilities: list[Capability]
+    trust_state: str
+    connection_state: str
+    certificate_state: Literal[
+        "valid", "expiring_soon", "expired", "revoked", "not_verified", "unknown"
+    ]
+    last_authenticated_heartbeat_at: datetime | None
+    active_window_minutes: int
 
 
 class SensorList(BaseModel):
@@ -200,10 +220,47 @@ async def _render(
         kind: await _last_engine_failure(session, kind)
         for kind in {r.kind for r in records if r.mode == "offline_pcap"}
     }
+    remote_ids = [r.id for r in records if r.mode == "remote"]
+    enrollments: dict[UUID, SensorEnrollment] = {}
+    credentials: dict[UUID, SensorCredential] = {}
+    heartbeats: dict[UUID, SensorHeartbeat] = {}
+    if remote_ids:
+        enrollment = SensorEnrollment
+        credential = SensorCredential
+        enrollments = {
+            row.sensor_id: row
+            for row in await session.scalars(
+                select(enrollment)
+                .where(enrollment.sensor_id.in_(remote_ids))
+                .distinct(enrollment.sensor_id)
+                .order_by(enrollment.sensor_id, enrollment.created_at.desc(), enrollment.id.desc())
+            )
+        }
+        credentials = {
+            row.sensor_id: row
+            for row in await session.scalars(
+                select(credential)
+                .where(credential.sensor_id.in_(remote_ids))
+                .distinct(credential.sensor_id)
+                .order_by(credential.sensor_id, credential.prepared_at.desc(), credential.id.desc())
+            )
+        }
+        heartbeats = {
+            row.sensor_id: row
+            for row in await session.scalars(
+                select(SensorHeartbeat).where(SensorHeartbeat.sensor_id.in_(remote_ids))
+            )
+        }
     out = []
     for r in records:
         last_activity, last_traffic, count = evidence.get(r.id, (None, None, 0))
-        status, reason = derive_status(r, last_activity, failures.get(r.kind), now, window)
+        failure = failures.get(r.kind) if r.mode == "offline_pcap" else None
+        status, reason = derive_status(r, last_activity, failure, now, window)
+        bound_credential = credentials.get(r.id)
+        heartbeat = heartbeats.get(r.id)
+        cert: CertificateStatus = certificate_status(
+            bound_credential, now, settings.certificate_expiry_warning_seconds
+        )
         out.append(
             SensorOut(
                 id=r.id,
@@ -224,6 +281,16 @@ async def _render(
                 last_activity_at=last_activity,
                 last_traffic_at=last_traffic,
                 observation_count=count,
+                capabilities=["offline_pcap"]
+                if r.mode == "offline_pcap"
+                else ["lab_mtls", "lab_heartbeat", "lab_batch"],
+                trust_state=trust_state(r, enrollments.get(r.id), bound_credential, now),
+                connection_state=connection_state(
+                    heartbeat, bound_credential if r.enabled else None, now
+                ),
+                certificate_state=cert.state,
+                last_authenticated_heartbeat_at=heartbeat.received_at if heartbeat else None,
+                active_window_minutes=settings.sensor_active_window_minutes,
             )
         )
     return out
@@ -285,6 +352,14 @@ async def register_sensor(
     try:
         async with AsyncSession(request.app.state.engine) as session, session.begin():
             session.add(record)
+            await session.flush()
+            await audit_request(
+                request, "sensor.register", AuditOutcome.SUCCESS,
+                target_type="sensor", target_id=str(sensor_id),
+                details={"kind": body.kind, "mode": body.mode, "name": body.name},
+                transaction=session,
+            )  # fmt: skip
+            [item] = await _render(request, session, [record])
     except IntegrityError as exc:
         await audit_request(
             request, "sensor.register", AuditOutcome.FAILURE,
@@ -292,16 +367,7 @@ async def register_sensor(
                                            "mode": body.mode},
         )  # fmt: skip
         raise HTTPException(status_code=409, detail="sensor_conflict") from exc
-    await audit_request(
-        request, "sensor.register", AuditOutcome.SUCCESS,
-        target_type="sensor", target_id=str(sensor_id),
-        details={"kind": body.kind, "mode": body.mode, "name": body.name},
-    )  # fmt: skip
     response.headers["Location"] = f"/api/v1/sensors/{sensor_id}"
-    async with AsyncSession(request.app.state.engine) as session:
-        fresh = await session.get(SensorRecord, sensor_id)
-        assert fresh is not None  # noqa: S101 - just committed
-        [item] = await _render(request, session, [fresh])
     return item
 
 
@@ -309,7 +375,7 @@ async def register_sensor(
 async def update_sensor(
     request: Request, sensor_id: UUID, body: SensorUpdate, admin: CurrentAdmin
 ) -> SensorOut:
-    changes = body.model_dump(exclude_unset=True)
+    changes = body.model_dump(exclude_unset=True, exclude={"expected_updated_at"})
     if not changes:
         raise HTTPException(status_code=422, detail="no_changes")
     try:
@@ -317,18 +383,24 @@ async def update_sensor(
             record = await session.get(SensorRecord, sensor_id, with_for_update=True)
             if record is None:
                 raise HTTPException(status_code=404, detail="not_found")
+            if (
+                body.expected_updated_at is not None
+                and record.updated_at != body.expected_updated_at
+            ):
+                raise HTTPException(status_code=409, detail="sensor_changed")
             for key, value in changes.items():
                 setattr(record, key, value)
-            record.updated_at = datetime.now(UTC)
+            record.updated_at = max(
+                datetime.now(UTC), record.updated_at + timedelta(microseconds=1)
+            )
+            await session.flush()
+            await audit_request(
+                request, "sensor.update", AuditOutcome.SUCCESS,
+                target_type="sensor", target_id=str(sensor_id),
+                details={f"changed.{k}": True for k in sorted(changes)},
+                transaction=session,
+            )  # fmt: skip
+            [item] = await _render(request, session, [record])
     except IntegrityError as exc:
         raise HTTPException(status_code=409, detail="sensor_conflict") from exc
-    await audit_request(
-        request, "sensor.update", AuditOutcome.SUCCESS,
-        target_type="sensor", target_id=str(sensor_id),
-        details={f"changed.{k}": True for k in sorted(changes)},
-    )  # fmt: skip
-    async with AsyncSession(request.app.state.engine) as session:
-        fresh = await session.get(SensorRecord, sensor_id)
-        assert fresh is not None  # noqa: S101
-        [item] = await _render(request, session, [fresh])
     return item
