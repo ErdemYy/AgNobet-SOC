@@ -83,6 +83,32 @@ def test_corrupt_persisted_state_flags_load_error(tmp_path, monkeypatch):
         srv.model_runtime.close()
 
 
+@pytest.mark.parametrize("name", ["soc-state.json", "audit-log.json"])
+def test_unreadable_profile_file_is_preserved_before_overwrite(tmp_path, monkeypatch, name):
+    """An analyst action after a corrupt load must not destroy the only copy of the unreadable file."""
+    import server as srv_mod
+
+    garbage = b"{ corrupt profile file"
+    (tmp_path / name).write_bytes(garbage)
+    monkeypatch.setattr(srv_mod, "API_PORT", 0)
+    srv = srv_mod.LabServer(tmp_path)
+    try:
+        assert srv.readiness()[0] == 503
+        copies = sorted(tmp_path.glob(name.replace(".json", ".corrupt-*.json")))
+        assert len(copies) == 1 and copies[0].read_bytes() == garbage
+        assert srv.soc.preserved_corrupt_files == [copies[0].name]
+        # The next write replaces the live file atomically; the preserved copy stays untouched.
+        srv.soc.record_audit(actor_type="admin", actor_id="qa", action="qa.probe", outcome="success")
+        incident = next(iter(srv.soc.incidents_by_id))
+        srv.soc.incident_add_note(incident, {"client_request_id": "qa-corrupt", "body": "probe"},
+                                  srv.soc.users_by_name["admin"])
+        assert copies[0].read_bytes() == garbage
+        assert json.loads((tmp_path / name).read_bytes())  # rewritten, valid JSON again
+    finally:
+        srv.server_close()
+        srv.model_runtime.close()
+
+
 def test_invalid_catalog_is_reported_not_hidden(server, monkeypatch):
     srv_mod, _, port = server
 

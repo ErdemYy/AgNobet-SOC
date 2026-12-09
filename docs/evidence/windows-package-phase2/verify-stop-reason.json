@@ -1,0 +1,14 @@
+{
+  "launcher": "C:\\Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/clean-install/app\\launch.py",
+  "webExit": {
+    "stderr": "AgNobet durduruldu / stopped: web server exited with code 3",
+    "captureStop": []
+  },
+  "resourceGate": {
+    "stderr": "AgNobet durduruldu / stopped: resource safety gate: Windows bellek rezervi azaldı. Demo güvenli biçimde durduruldu.",
+    "captureStop": [
+      "resource_pressure"
+    ]
+  },
+  "pass": true
+}

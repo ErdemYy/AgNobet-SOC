@@ -1,0 +1,62 @@
+{
+  "zip": "C:\\Users\\Erdem\\AppData\\Local\\AgNobet\\professional-soc-live\\windows-delivery-rc-20261209\\delivery\\Agnobet-SOC-Delivery-v1.2.4-Windows.zip",
+  "zipSha256": "71c5f94634f1fe580e5300cbcab370e1da0044716486b2011367d71b4f553614",
+  "zipBytes": 105936687,
+  "manifestEntries": 3408,
+  "filesOnDisk": 3409,
+  "hashMismatches": [],
+  "unlistedFiles": [],
+  "apiRewrites": [
+    "http://127.0.0.1:47632/api/:path*",
+    "http://127.0.0.1:47632/health/:path*"
+  ],
+  "fontLicenses": [
+    "JetBrainsMono-OFL.txt",
+    "Outfit-OFL.txt",
+    "Poppins-OFL.txt",
+    "fonts-manifest.json"
+  ],
+  "pythonModules": [
+    "capture.py",
+    "cicids2017.py",
+    "cicids2017_fanin.py",
+    "cicids2017_target_windows.py",
+    "ddos_relative_window.py",
+    "launch.py",
+    "live_alerts.py",
+    "live_ids.py",
+    "live_measurement.py",
+    "live_validation.py",
+    "model_lab.py",
+    "model_runtime.py",
+    "model_worker.py",
+    "pcap_features.py",
+    "server.py",
+    "showcase.py",
+    "soc_api.py",
+    "soc_contract.py",
+    "soc_engine.py",
+    "windows_budget.py",
+    "windows_job.py"
+  ],
+  "sourceMismatch": [],
+  "forbiddenFiles": [],
+  "appTestFiles": [],
+  "thirdPartyConftest": [
+    "app/python/packages/numpy/conftest.py",
+    "app/python/packages/scipy/conftest.py"
+  ],
+  "embeddedImport": {
+    "python": "3.12.10",
+    "modulesLoaded": 529,
+    "modulesOutsideInstall": [],
+    "sysPathOutside": [],
+    "hostReserveMiB": 2048,
+    "commitReserveMiB": 1024,
+    "workerMemoryMiB": 256,
+    "liveAlertDetectors": [
+      "portscan_behavior"
+    ],
+    "corruptPreservation": true
+  }
+}

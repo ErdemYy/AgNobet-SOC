@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "RUNTIME-corrupt-state-detected": {
+      "status": "PASS",
+      "stateExistedBefore": true,
+      "readinessStatus": 503,
+      "readinessBody": "not_ready",
+      "offlineEvidenceStillServed": 861,
+      "mutationStatus": 200,
+      "corruptFileOverwritten": true,
+      "corruptCopiesPreserved": 1
+    }
+  },
+  "memory": {
+    "beforeCorruptRestart": {
+      "freeRamMiB": 6061,
+      "freeCommitMiB": 14168,
+      "processes": [],
+      "totalWorkingSetMiB": 0,
+      "totalPrivateMiB": 0
+    }
+  },
+  "routes": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "apiErrors": [],
+  "external": [],
+  "corrupt": {
+    "stateExistedBefore": true,
+    "readinessStatus": 503,
+    "readinessBody": "not_ready",
+    "offlineEvidenceStillServed": 861,
+    "mutationStatus": 200,
+    "corruptFileOverwritten": true,
+    "corruptCopiesPreserved": 1
+  },
+  "launcherStderr": [
+    ""
+  ]
+}

@@ -187,7 +187,7 @@ class LabServer(ThreadingHTTPServer):
         200; a real fault (profile unwritable, persisted state unreadable) is a 503.
         """
         store_ok = (self.profile.is_dir() and os.access(self.profile, os.R_OK | os.W_OK)
-                    and not self.soc.state_load_error)
+                    and not self.soc.state_load_error and not self.soc.audit_load_error)
         restrictions = [name + "_blocked" for name in ("suricata_live_engine", "zeek_live_engine")
                         if IDS_DETECTORS[name]["gate"] == "blocked"]
         restrictions.append("production_ids_blocked")

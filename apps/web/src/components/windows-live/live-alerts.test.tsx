@@ -135,6 +135,38 @@ describe("LiveAlerts", () => {
     expect(screen.queryByTestId("ids-replay")).toBeNull(); // analyst: no replay control
   });
 
+  it.each([
+    ["offline_replay", "tr", "Offline replay · canlı sayılmaz", "Dedektör doğrulama kapısı", "Canlı aday"],
+    ["offline_replay", "en", "Offline replay · not live", "Detector validation gate", "Live candidate"],
+    ["lab_live", "tr", "Sanal lab · canlı sayılmaz", "Dedektör doğrulama kapısı", "Canlı aday"],
+    ["lab_live", "en", "Virtual lab · not live", "Detector validation gate", "Live candidate"],
+    ["live", "tr", "Canlı · fiziksel ağ", "Dedektör doğrulama kapısı", "Canlı aday"],
+    ["live", "en", "Live · physical network", "Detector validation gate", "Live candidate"],
+  ] as const)("labels a %s alert (%s) by its source and keeps the detector gate out of the badges", async (source, locale, badgeText, gateLabel, gate) => {
+    const fetch = stubFetch({
+      "GET /api/v1/windows/ids": () => json(200, status()),
+      "GET /api/v1/windows/ids/alerts": (url) => json(200, url.searchParams.get("source") === source
+        ? { items: [source === "live" ? alertFixture() : alertFixture({ id: "al-r", source, evidenceRefs: [], incidentId: null })], total: 1 } : { items: [], total: 0 }),
+    });
+    renderWithSession(<LiveAlerts locale={locale} />, "analyst", fetch);
+    fireEvent.click(await screen.findByTestId(`ids-source-${source}`));
+    const card = await screen.findByTestId("ids-alert");
+    expect(card).toHaveAttribute("data-source", source);
+    const row = within(card);
+    const badge = row.getByTestId("ids-alert-source");
+    expect(badge).toHaveAttribute("data-value", source);
+    expect(badge.textContent).toBe(badgeText);
+    // Only a physical live capture gets the live (primary) tone.
+    expect(badge.className.includes("text-[#8299ff]")).toBe(source === "live");
+    // The detector gate is a labelled detail field, never a badge beside the source.
+    const gateField = row.getByTestId("ids-alert-gate");
+    expect(gateField.tagName).toBe("DD");
+    expect(gateField).toHaveAttribute("data-value", "live_candidate");
+    expect(gateField.textContent).toBe(gate);
+    expect(gateField.previousElementSibling?.textContent).toBe(gateLabel);
+    expect(badge.parentElement).not.toHaveTextContent(gate);
+  });
+
   it("shows an honest empty state instead of placeholder alerts", async () => {
     const fetch = stubFetch({
       "GET /api/v1/windows/ids": () => json(200, status({ engine: { ...status().engine, alerts: { live: counts(), offline_replay: counts() }, shadowObservations: [] } })),

@@ -1,0 +1,1789 @@
+{
+  "checks": {
+    "SOC-01": "PASS",
+    "SOC-03-shells": "PASS",
+    "NET-01": "PASS",
+    "NET-07": "PASS",
+    "NET-06": "PASS",
+    "SOC-05": "PASS",
+    "NET-10": "PASS",
+    "SOC-08": "PASS",
+    "CICIDS-offline-boundary": "PASS",
+    "SOC-06": "PASS",
+    "REPLAY-DDoS-Friday-Extended": "PASS",
+    "REPLAY-PortScan-Windows-Matrix": "PASS",
+    "THREAT-labelled-evidence": "PASS",
+    "ML-01": "PASS",
+    "ML-02": "PASS",
+    "ML-08": "PASS",
+    "ML-09": "PASS",
+    "THREAT-offline-fixture": "PASS",
+    "ML-03": "PASS",
+    "ML-04": "PASS",
+    "ML-05": "PASS",
+    "ML-06": "PASS",
+    "ML-07": "PASS",
+    "SOC-mobile": "PASS",
+    "TABLET-landscape": "PASS",
+    "SOC-03-real-e2e": "PASS",
+    "SOC-sensors": "PASS",
+    "SOC-audit": "PASS",
+    "SOC-04-real-data": "PASS",
+    "SOC-04-WebGL": "PASS",
+    "ML-reliability-WebGL": "PASS",
+    "SOC-07": "PASS"
+  },
+  "predictions": [
+    {
+      "id": "55a49b53-1b0c-41ca-a13c-7a8b96345812",
+      "time": "2026-12-09T17:56:45.098013+00:00",
+      "model": "flow-bro-2026.11.1",
+      "version": "2026.11.1",
+      "schema": "agnobet-flow-v1",
+      "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "artifactSha256": "6e8d744a3a96f219b75d241c39753d0d19ee040443ed35f75d2a5b85f5e8bc16",
+      "sample": "http_exchange",
+      "source": "synthetic_feature_fixture",
+      "elapsedMs": 9.4206,
+      "scoreMs": 0.4536,
+      "cacheHit": false,
+      "probability": 0.9980353634577603,
+      "rawMargin": 7.179444845884121,
+      "threshold": 0.6190476190476191,
+      "prediction": "attack",
+      "explanation": {
+        "method": "TreeSHAP",
+        "space": "raw_margin",
+        "base": -10.410589108943412,
+        "top": [
+          {
+            "feature": "resp_ip_bytes_per_s",
+            "value": 2.8676746138833358
+          },
+          {
+            "feature": "mean_resp_pkt_bytes",
+            "value": 2.741618753130362
+          },
+          {
+            "feature": "service",
+            "value": 2.0710898703569933
+          },
+          {
+            "feature": "orig_ip_bytes_per_s",
+            "value": 1.7837519037300678
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "value": 1.5159570341600797
+          }
+        ]
+      },
+      "inferenceStatus": "completed",
+      "workerMs": 47,
+      "validation": {
+        "source": "synthetic_model_regression",
+        "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+        "expected": "attack",
+        "observed": "attack",
+        "expectedProbability": 0.9980353634577603,
+        "passed": true
+      },
+      "socEvent": {
+        "eventId": "55a49b53-1b0c-41ca-a13c-7a8b96345812",
+        "timestamp": "2026-12-09T17:56:45.098013+00:00",
+        "detectionSource": "demo",
+        "capabilityStatus": "demo",
+        "detectorName": "flow-bro-2026.11.1",
+        "modelVersion": "2026.11.1",
+        "attackType": "unknown",
+        "score": 0.9980353634577603,
+        "threshold": 0.6190476190476191,
+        "calibrationStatus": "isotonic_calibrated",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "sample": "http_exchange",
+          "schema": "agnobet-flow-v1",
+          "cacheHit": false
+        },
+        "evidenceRef": {
+          "id": "55a49b53-1b0c-41ca-a13c-7a8b96345812",
+          "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+          "artifactSha256": "6e8d744a3a96f219b75d241c39753d0d19ee040443ed35f75d2a5b85f5e8bc16",
+          "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf"
+        },
+        "dataQuality": {
+          "syntheticFixture": true,
+          "validationPassed": true
+        },
+        "maskedEndpoints": [],
+        "conflictStatus": "none"
+      }
+    },
+    {
+      "id": "8e130220-9037-4835-bf0b-473aab595c79",
+      "time": "2026-12-09T17:56:45.286091+00:00",
+      "model": "flow-bro-2026.11.1",
+      "version": "2026.11.1",
+      "schema": "agnobet-flow-v1",
+      "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "artifactSha256": "6e8d744a3a96f219b75d241c39753d0d19ee040443ed35f75d2a5b85f5e8bc16",
+      "sample": "http_exchange",
+      "source": "synthetic_feature_fixture",
+      "elapsedMs": 6.2688,
+      "scoreMs": 0.341,
+      "cacheHit": true,
+      "probability": 0.9980353634577603,
+      "rawMargin": 7.179444845884121,
+      "threshold": 0.6190476190476191,
+      "prediction": "attack",
+      "explanation": {
+        "method": "TreeSHAP",
+        "space": "raw_margin",
+        "base": -10.410589108943412,
+        "top": [
+          {
+            "feature": "resp_ip_bytes_per_s",
+            "value": 2.8676746138833358
+          },
+          {
+            "feature": "mean_resp_pkt_bytes",
+            "value": 2.741618753130362
+          },
+          {
+            "feature": "service",
+            "value": 2.0710898703569933
+          },
+          {
+            "feature": "orig_ip_bytes_per_s",
+            "value": 1.7837519037300678
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "value": 1.5159570341600797
+          }
+        ]
+      },
+      "inferenceStatus": "completed",
+      "workerMs": 15,
+      "validation": {
+        "source": "synthetic_model_regression",
+        "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+        "expected": "attack",
+        "observed": "attack",
+        "expectedProbability": 0.9980353634577603,
+        "passed": true
+      },
+      "socEvent": {
+        "eventId": "8e130220-9037-4835-bf0b-473aab595c79",
+        "timestamp": "2026-12-09T17:56:45.286091+00:00",
+        "detectionSource": "demo",
+        "capabilityStatus": "demo",
+        "detectorName": "flow-bro-2026.11.1",
+        "modelVersion": "2026.11.1",
+        "attackType": "unknown",
+        "score": 0.9980353634577603,
+        "threshold": 0.6190476190476191,
+        "calibrationStatus": "isotonic_calibrated",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "sample": "http_exchange",
+          "schema": "agnobet-flow-v1",
+          "cacheHit": true
+        },
+        "evidenceRef": {
+          "id": "8e130220-9037-4835-bf0b-473aab595c79",
+          "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+          "artifactSha256": "6e8d744a3a96f219b75d241c39753d0d19ee040443ed35f75d2a5b85f5e8bc16",
+          "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf"
+        },
+        "dataQuality": {
+          "syntheticFixture": true,
+          "validationPassed": true
+        },
+        "maskedEndpoints": [],
+        "conflictStatus": "none"
+      }
+    },
+    {
+      "id": "7639d515-dcec-453f-a884-5592042fe6a8",
+      "time": "2026-12-09T17:56:45.415492+00:00",
+      "model": "flow-csv-2026.11.1",
+      "version": "2026.11.1",
+      "schema": "agnobet-flow-v1",
+      "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "artifactSha256": "dffaba425a7b4a295d654068b85a1cae9d2b68bf5c8578b9b485f0a815ee6176",
+      "sample": "unanswered_tcp",
+      "source": "synthetic_feature_fixture",
+      "elapsedMs": 10.4577,
+      "scoreMs": 0.5323,
+      "cacheHit": false,
+      "probability": 0,
+      "rawMargin": -3.864390790832157,
+      "threshold": 0.5,
+      "prediction": "benign",
+      "explanation": {
+        "method": "TreeSHAP",
+        "space": "raw_margin",
+        "base": -6.922521713669582,
+        "top": [
+          {
+            "feature": "resp_ip_bytes_per_s",
+            "value": 4.3269849185117835
+          },
+          {
+            "feature": "dst_port_class",
+            "value": -1.7956232704958883
+          },
+          {
+            "feature": "transport",
+            "value": -1.6815823876787197
+          },
+          {
+            "feature": "mean_orig_pkt_bytes",
+            "value": 1.5413125882643448
+          },
+          {
+            "feature": "service",
+            "value": -0.9058408499240749
+          }
+        ]
+      },
+      "inferenceStatus": "completed",
+      "workerMs": 78,
+      "validation": {
+        "source": "synthetic_model_regression",
+        "fixtureSha256": "3b4f33e252cd0031b63324e5e2b347d9660fc33ba3ab609c9f81758463b75d23",
+        "expected": "benign",
+        "observed": "benign",
+        "expectedProbability": 0,
+        "passed": true
+      },
+      "socEvent": {
+        "eventId": "7639d515-dcec-453f-a884-5592042fe6a8",
+        "timestamp": "2026-12-09T17:56:45.415492+00:00",
+        "detectionSource": "demo",
+        "capabilityStatus": "demo",
+        "detectorName": "flow-csv-2026.11.1",
+        "modelVersion": "2026.11.1",
+        "attackType": "benign",
+        "score": 0,
+        "threshold": 0.5,
+        "calibrationStatus": "isotonic_calibrated",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "sample": "unanswered_tcp",
+          "schema": "agnobet-flow-v1",
+          "cacheHit": false
+        },
+        "evidenceRef": {
+          "id": "7639d515-dcec-453f-a884-5592042fe6a8",
+          "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+          "artifactSha256": "dffaba425a7b4a295d654068b85a1cae9d2b68bf5c8578b9b485f0a815ee6176",
+          "fixtureSha256": "3b4f33e252cd0031b63324e5e2b347d9660fc33ba3ab609c9f81758463b75d23"
+        },
+        "dataQuality": {
+          "syntheticFixture": true,
+          "validationPassed": true
+        },
+        "maskedEndpoints": [],
+        "conflictStatus": "none"
+      }
+    },
+    {
+      "id": "a4339803-26f0-412f-9a93-83bcd8e46417",
+      "time": "2026-12-09T17:56:55.022682+00:00",
+      "model": "flow-bro-2026.11.1",
+      "version": "2026.11.1",
+      "schema": "agnobet-flow-v1",
+      "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "artifactSha256": "6e8d744a3a96f219b75d241c39753d0d19ee040443ed35f75d2a5b85f5e8bc16",
+      "sample": "http_exchange",
+      "source": "synthetic_feature_fixture",
+      "elapsedMs": 7.1199,
+      "scoreMs": 0.4529,
+      "cacheHit": false,
+      "probability": 0.9980353634577603,
+      "rawMargin": 7.179444845884121,
+      "threshold": 0.6190476190476191,
+      "prediction": "attack",
+      "explanation": {
+        "method": "TreeSHAP",
+        "space": "raw_margin",
+        "base": -10.410589108943412,
+        "top": [
+          {
+            "feature": "resp_ip_bytes_per_s",
+            "value": 2.8676746138833358
+          },
+          {
+            "feature": "mean_resp_pkt_bytes",
+            "value": 2.741618753130362
+          },
+          {
+            "feature": "service",
+            "value": 2.0710898703569933
+          },
+          {
+            "feature": "orig_ip_bytes_per_s",
+            "value": 1.7837519037300678
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "value": 1.5159570341600797
+          }
+        ]
+      },
+      "inferenceStatus": "completed",
+      "workerMs": 32,
+      "validation": {
+        "source": "synthetic_model_regression",
+        "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+        "expected": "attack",
+        "observed": "attack",
+        "expectedProbability": 0.9980353634577603,
+        "passed": true
+      },
+      "socEvent": {
+        "eventId": "a4339803-26f0-412f-9a93-83bcd8e46417",
+        "timestamp": "2026-12-09T17:56:55.022682+00:00",
+        "detectionSource": "demo",
+        "capabilityStatus": "demo",
+        "detectorName": "flow-bro-2026.11.1",
+        "modelVersion": "2026.11.1",
+        "attackType": "unknown",
+        "score": 0.9980353634577603,
+        "threshold": 0.6190476190476191,
+        "calibrationStatus": "isotonic_calibrated",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "sample": "http_exchange",
+          "schema": "agnobet-flow-v1",
+          "cacheHit": false
+        },
+        "evidenceRef": {
+          "id": "a4339803-26f0-412f-9a93-83bcd8e46417",
+          "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+          "artifactSha256": "6e8d744a3a96f219b75d241c39753d0d19ee040443ed35f75d2a5b85f5e8bc16",
+          "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf"
+        },
+        "dataQuality": {
+          "syntheticFixture": true,
+          "validationPassed": true
+        },
+        "maskedEndpoints": [],
+        "conflictStatus": "none"
+      }
+    },
+    {
+      "id": "c1af2f6f-e0c6-4701-8a40-f1a0235ca2e3",
+      "time": "2026-12-09T17:56:55.083040+00:00",
+      "model": "flow-bro-2026.11.1",
+      "version": "2026.11.1",
+      "schema": "agnobet-flow-v1",
+      "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "artifactSha256": "6e8d744a3a96f219b75d241c39753d0d19ee040443ed35f75d2a5b85f5e8bc16",
+      "sample": "http_exchange",
+      "source": "synthetic_feature_fixture",
+      "elapsedMs": 5.2065,
+      "scoreMs": 0.3185,
+      "cacheHit": true,
+      "probability": 0.9980353634577603,
+      "rawMargin": 7.179444845884121,
+      "threshold": 0.6190476190476191,
+      "prediction": "attack",
+      "explanation": {
+        "method": "TreeSHAP",
+        "space": "raw_margin",
+        "base": -10.410589108943412,
+        "top": [
+          {
+            "feature": "resp_ip_bytes_per_s",
+            "value": 2.8676746138833358
+          },
+          {
+            "feature": "mean_resp_pkt_bytes",
+            "value": 2.741618753130362
+          },
+          {
+            "feature": "service",
+            "value": 2.0710898703569933
+          },
+          {
+            "feature": "orig_ip_bytes_per_s",
+            "value": 1.7837519037300678
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "value": 1.5159570341600797
+          }
+        ]
+      },
+      "inferenceStatus": "completed",
+      "workerMs": 15,
+      "validation": {
+        "source": "synthetic_model_regression",
+        "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+        "expected": "attack",
+        "observed": "attack",
+        "expectedProbability": 0.9980353634577603,
+        "passed": true
+      },
+      "socEvent": {
+        "eventId": "c1af2f6f-e0c6-4701-8a40-f1a0235ca2e3",
+        "timestamp": "2026-12-09T17:56:55.083040+00:00",
+        "detectionSource": "demo",
+        "capabilityStatus": "demo",
+        "detectorName": "flow-bro-2026.11.1",
+        "modelVersion": "2026.11.1",
+        "attackType": "unknown",
+        "score": 0.9980353634577603,
+        "threshold": 0.6190476190476191,
+        "calibrationStatus": "isotonic_calibrated",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "sample": "http_exchange",
+          "schema": "agnobet-flow-v1",
+          "cacheHit": true
+        },
+        "evidenceRef": {
+          "id": "c1af2f6f-e0c6-4701-8a40-f1a0235ca2e3",
+          "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+          "artifactSha256": "6e8d744a3a96f219b75d241c39753d0d19ee040443ed35f75d2a5b85f5e8bc16",
+          "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf"
+        },
+        "dataQuality": {
+          "syntheticFixture": true,
+          "validationPassed": true
+        },
+        "maskedEndpoints": [],
+        "conflictStatus": "none"
+      }
+    },
+    {
+      "id": "68453db3-3302-47bd-aa7b-a8ea831c99b9",
+      "time": "2026-12-09T17:56:55.175684+00:00",
+      "model": "flow-csv-2026.11.1",
+      "version": "2026.11.1",
+      "schema": "agnobet-flow-v1",
+      "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "artifactSha256": "dffaba425a7b4a295d654068b85a1cae9d2b68bf5c8578b9b485f0a815ee6176",
+      "sample": "http_exchange",
+      "source": "synthetic_feature_fixture",
+      "elapsedMs": 7.1116,
+      "scoreMs": 0.3602,
+      "cacheHit": false,
+      "probability": 0.967391304347826,
+      "rawMargin": 3.9648568869380725,
+      "threshold": 0.5,
+      "prediction": "attack",
+      "explanation": {
+        "method": "TreeSHAP",
+        "space": "raw_margin",
+        "base": -6.922521713669582,
+        "top": [
+          {
+            "feature": "mean_resp_pkt_bytes",
+            "value": 2.486966128318267
+          },
+          {
+            "feature": "orig_ip_bytes_per_s",
+            "value": 1.7753736680185686
+          },
+          {
+            "feature": "service",
+            "value": 1.4836229574673183
+          },
+          {
+            "feature": "duration_s",
+            "value": 1.2268815454845734
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "value": 0.9668384974664292
+          }
+        ]
+      },
+      "inferenceStatus": "completed",
+      "workerMs": 47,
+      "validation": {
+        "source": "synthetic_model_regression",
+        "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+        "expected": "attack",
+        "observed": "attack",
+        "expectedProbability": 0.967391304347826,
+        "passed": true
+      },
+      "socEvent": {
+        "eventId": "68453db3-3302-47bd-aa7b-a8ea831c99b9",
+        "timestamp": "2026-12-09T17:56:55.175684+00:00",
+        "detectionSource": "demo",
+        "capabilityStatus": "demo",
+        "detectorName": "flow-csv-2026.11.1",
+        "modelVersion": "2026.11.1",
+        "attackType": "unknown",
+        "score": 0.967391304347826,
+        "threshold": 0.5,
+        "calibrationStatus": "isotonic_calibrated",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "sample": "http_exchange",
+          "schema": "agnobet-flow-v1",
+          "cacheHit": false
+        },
+        "evidenceRef": {
+          "id": "68453db3-3302-47bd-aa7b-a8ea831c99b9",
+          "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+          "artifactSha256": "dffaba425a7b4a295d654068b85a1cae9d2b68bf5c8578b9b485f0a815ee6176",
+          "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf"
+        },
+        "dataQuality": {
+          "syntheticFixture": true,
+          "validationPassed": true
+        },
+        "maskedEndpoints": [],
+        "conflictStatus": "none"
+      }
+    },
+    {
+      "id": "010fcb95-ed61-48bb-b0df-3e7d4b022d8e",
+      "time": "2026-12-09T17:56:55.243596+00:00",
+      "model": "flow-csv-2026.11.1",
+      "version": "2026.11.1",
+      "schema": "agnobet-flow-v1",
+      "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "artifactSha256": "dffaba425a7b4a295d654068b85a1cae9d2b68bf5c8578b9b485f0a815ee6176",
+      "sample": "http_exchange",
+      "source": "synthetic_feature_fixture",
+      "elapsedMs": 7.2585,
+      "scoreMs": 0.4719,
+      "cacheHit": true,
+      "probability": 0.967391304347826,
+      "rawMargin": 3.9648568869380725,
+      "threshold": 0.5,
+      "prediction": "attack",
+      "explanation": {
+        "method": "TreeSHAP",
+        "space": "raw_margin",
+        "base": -6.922521713669582,
+        "top": [
+          {
+            "feature": "mean_resp_pkt_bytes",
+            "value": 2.486966128318267
+          },
+          {
+            "feature": "orig_ip_bytes_per_s",
+            "value": 1.7753736680185686
+          },
+          {
+            "feature": "service",
+            "value": 1.4836229574673183
+          },
+          {
+            "feature": "duration_s",
+            "value": 1.2268815454845734
+          },
+          {
+            "feature": "orig_ip_bytes",
+            "value": 0.9668384974664292
+          }
+        ]
+      },
+      "inferenceStatus": "completed",
+      "workerMs": 15,
+      "validation": {
+        "source": "synthetic_model_regression",
+        "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+        "expected": "attack",
+        "observed": "attack",
+        "expectedProbability": 0.967391304347826,
+        "passed": true
+      },
+      "socEvent": {
+        "eventId": "010fcb95-ed61-48bb-b0df-3e7d4b022d8e",
+        "timestamp": "2026-12-09T17:56:55.243596+00:00",
+        "detectionSource": "demo",
+        "capabilityStatus": "demo",
+        "detectorName": "flow-csv-2026.11.1",
+        "modelVersion": "2026.11.1",
+        "attackType": "unknown",
+        "score": 0.967391304347826,
+        "threshold": 0.5,
+        "calibrationStatus": "isotonic_calibrated",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "sample": "http_exchange",
+          "schema": "agnobet-flow-v1",
+          "cacheHit": true
+        },
+        "evidenceRef": {
+          "id": "010fcb95-ed61-48bb-b0df-3e7d4b022d8e",
+          "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+          "artifactSha256": "dffaba425a7b4a295d654068b85a1cae9d2b68bf5c8578b9b485f0a815ee6176",
+          "fixtureSha256": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf"
+        },
+        "dataQuality": {
+          "syntheticFixture": true,
+          "validationPassed": true
+        },
+        "maskedEndpoints": [],
+        "conflictStatus": "none"
+      }
+    }
+  ],
+  "capture": null,
+  "pageErrors": [],
+  "external": [],
+  "adapter": {
+    "id": "1D2BC3D8-8899-415F-A10A-CB4430ACCB25",
+    "name": "Wi-Fi",
+    "description": "Realtek 8852BE Wireless LAN WiFi 6 PCI-E NIC",
+    "ready": true
+  },
+  "cicidsEvaluation": {
+    "schema": "agnobet-pcap-flow-v1",
+    "source": "offline_cicids2017_evaluation",
+    "quality": "failed_quality_gate",
+    "macroF1": 0.4939921976592978,
+    "attackRecall": 0
+  },
+  "showcase": {
+    "portscan": {
+      "source": "offline_replay",
+      "case": "portscan",
+      "id": "f37e09e4-7221-4530-81ff-306e9f218270",
+      "time": "2026-12-09T17:56:41.247958+00:00",
+      "input": {
+        "sha256": "6c529ee4a0e8994ae81399dfb512fc0cab955f12fd5fae77e7c4201cf26c3e84",
+        "captureMd5": "7366c552425956e610bd69f57feb7e7a",
+        "packets": 2028,
+        "startUtc": 1499451720,
+        "seconds": 5
+      },
+      "alerts": 0,
+      "method": "LightGBM",
+      "model": "cicids2017-portscan-research",
+      "schema": "agnobet-pcap-flow-v1",
+      "modelSha256": "94e6a3c87bcec00709cd0c3d4c5935100f2b214a024aaaa6956876e59d4bcca1",
+      "threshold": 0.31697159189986013,
+      "completed": 997,
+      "portscanLike": 995,
+      "predictions": [
+        {
+          "startUs": 1499451722310321,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 43,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722310217,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 157,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722310421,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 72,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722310448,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 59,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722310441,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 110,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722310483,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 76,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722310551,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 73,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722310444,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 501,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722310584,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 634,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722313566,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 38,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722313557,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 72,
+          "ending": "tcp_rst_observed"
+        },
+        {
+          "startUs": 1499451722313623,
+          "score": 0.9999663531530854,
+          "portscanLike": true,
+          "durationUs": 50,
+          "ending": "tcp_rst_observed"
+        }
+      ],
+      "socEvent": {
+        "eventId": "f37e09e4-7221-4530-81ff-306e9f218270",
+        "timestamp": "2026-12-09T17:56:41.247958+00:00",
+        "detectionSource": "offline_replay",
+        "capabilityStatus": "offline_research",
+        "detectorName": "cicids2017-portscan-research",
+        "modelVersion": "research-v1",
+        "attackType": "PortScan",
+        "score": 0.9999663531530854,
+        "threshold": 0.31697159189986013,
+        "calibrationStatus": "platt_calibrated",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "packets": 2028,
+          "completedFlows": 997,
+          "portscanLikeFlows": 995,
+          "schema": "agnobet-pcap-flow-v1"
+        },
+        "evidenceRef": {
+          "id": "f37e09e4-7221-4530-81ff-306e9f218270",
+          "inputSha256": "6c529ee4a0e8994ae81399dfb512fc0cab955f12fd5fae77e7c4201cf26c3e84",
+          "modelSha256": "94e6a3c87bcec00709cd0c3d4c5935100f2b214a024aaaa6956876e59d4bcca1",
+          "captureMd5": "7366c552425956e610bd69f57feb7e7a"
+        },
+        "dataQuality": {
+          "snaplenBytes": 128,
+          "liveEligible": false,
+          "note": "calibration_window_excerpt_not_independent_test"
+        },
+        "maskedEndpoints": [
+          "target-1"
+        ],
+        "conflictStatus": "none"
+      },
+      "elapsedMs": 1437.96,
+      "inferenceStatus": "completed",
+      "workerMs": 1750
+    },
+    "dos": {
+      "source": "offline_replay",
+      "case": "dos",
+      "id": "0396c308-6d04-4877-b71b-1cbc3d560835",
+      "time": "2026-12-09T17:56:43.023500+00:00",
+      "input": {
+        "sha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4",
+        "captureMd5": "a8c9cd0ea22e3df6acc1c5972f38f0bf",
+        "packets": 335,
+        "startUtc": 1499259180,
+        "seconds": 15
+      },
+      "alerts": 0,
+      "method": "target_window_observation",
+      "windows": [
+        {
+          "start_utc": 1499259180,
+          "target": "target-1",
+          "packets": 81,
+          "packets_per_second": 16.2,
+          "monitored_destination_fraction": 1,
+          "protocol_packets": {
+            "TCP": 81
+          },
+          "incomplete_transport_headers": 0,
+          "distinct_inbound_tuples": 54,
+          "visibly_distinct_sources": 1,
+          "source_limit_hit": false,
+          "flow_limit_hit": false
+        },
+        {
+          "start_utc": 1499259185,
+          "target": "target-1",
+          "packets": 81,
+          "packets_per_second": 16.2,
+          "monitored_destination_fraction": 1,
+          "protocol_packets": {
+            "TCP": 81
+          },
+          "incomplete_transport_headers": 0,
+          "distinct_inbound_tuples": 53,
+          "visibly_distinct_sources": 1,
+          "source_limit_hit": false,
+          "flow_limit_hit": false
+        },
+        {
+          "start_utc": 1499259190,
+          "target": "target-1",
+          "packets": 82,
+          "packets_per_second": 16.4,
+          "monitored_destination_fraction": 1,
+          "protocol_packets": {
+            "TCP": 82
+          },
+          "incomplete_transport_headers": 0,
+          "distinct_inbound_tuples": 39,
+          "visibly_distinct_sources": 1,
+          "source_limit_hit": false,
+          "flow_limit_hit": false
+        }
+      ],
+      "ddosShadow": {
+        "shadowMode": true,
+        "source": "offline_replay",
+        "capabilityStatus": "offline_research",
+        "physicalNetwork": false,
+        "detectorName": "ddos-relative-window-v1",
+        "modelVersion": "1.0",
+        "modelValidationStatus": "research_shadow_only",
+        "schema": "agnobet-target-window-relative-v1",
+        "threshold": 3.1596,
+        "minWarmupWindows": 12,
+        "calibrationStatus": "benign_q99_calibrated",
+        "status": "INSUFFICIENT_BASELINE",
+        "evaluationState": "warming_up",
+        "alertsGenerated": 0,
+        "incidentsGenerated": 0,
+        "warmupWindows": 3,
+        "abstainedWindows": 3,
+        "evaluatedWindows": 0,
+        "aboveThresholdCandidates": 0,
+        "duplicateWindowsSkipped": 0,
+        "maxScore": null,
+        "baselines": {
+          "target-1": {
+            "count": 3,
+            "ready": false,
+            "reliability": "insufficient",
+            "frozen": false,
+            "rejectedUpdates": 0,
+            "ppsMedian": 16.2,
+            "ppsP90": 16.4,
+            "tuplesMedian": 53,
+            "tuplesP90": 54,
+            "tcpMean": 1,
+            "udpMean": 0,
+            "icmpMean": 0
+          }
+        },
+        "transitions": [
+          {
+            "sequence": 1,
+            "milestone": "first_warmup",
+            "timestamp": "2017-07-05T12:53:00+00:00",
+            "target": "target-1",
+            "baselineReadiness": {
+              "count": 1,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 16.2,
+              "ppsP90": 16.2,
+              "tuplesMedian": 54,
+              "tuplesP90": 54,
+              "tcpMean": 1,
+              "udpMean": 0,
+              "icmpMean": 0
+            },
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "score": null,
+            "threshold": 3.1596,
+            "candidate": false,
+            "evidenceRef": {
+              "id": "4dbe92c3-a85b-476d-a54a-2504ad3559db",
+              "windowSha256": "2f181301d875adeb2918338d0f24d220acc249317a9bcc1919ad36d13fe20319",
+              "inputSha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4"
+            }
+          }
+        ],
+        "recentObservations": [
+          {
+            "eventId": "f87e8bd5-2ed4-426c-9b86-f2898d71cab7",
+            "timestamp": "2017-07-05T12:53:10+00:00",
+            "detectionSource": "offline_replay",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1499259190,
+              "packets": 82,
+              "packetsPerSecond": 16.4,
+              "distinctInboundTuples": 39,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 82
+              }
+            },
+            "evidenceRef": {
+              "id": "f87e8bd5-2ed4-426c-9b86-f2898d71cab7",
+              "windowSha256": "93ad29bead48c22ef20d96662a9b5299fdcaf7df45cf09b84c740368007b61c7",
+              "inputSha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 3,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 16.2,
+              "ppsP90": 16.4,
+              "tuplesMedian": 53,
+              "tuplesP90": 54,
+              "tcpMean": 1,
+              "udpMean": 0,
+              "icmpMean": 0
+            }
+          },
+          {
+            "eventId": "1d2ba855-16d8-4a43-8c79-9bc4f4bad8a3",
+            "timestamp": "2017-07-05T12:53:05+00:00",
+            "detectionSource": "offline_replay",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1499259185,
+              "packets": 81,
+              "packetsPerSecond": 16.2,
+              "distinctInboundTuples": 53,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 81
+              }
+            },
+            "evidenceRef": {
+              "id": "1d2ba855-16d8-4a43-8c79-9bc4f4bad8a3",
+              "windowSha256": "76099ad018a3d4563c08a5925e2418a8ae1adf3e5e265ec0633c99264c87ce1d",
+              "inputSha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 2,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 16.2,
+              "ppsP90": 16.2,
+              "tuplesMedian": 53.5,
+              "tuplesP90": 54,
+              "tcpMean": 1,
+              "udpMean": 0,
+              "icmpMean": 0
+            }
+          },
+          {
+            "eventId": "4dbe92c3-a85b-476d-a54a-2504ad3559db",
+            "timestamp": "2017-07-05T12:53:00+00:00",
+            "detectionSource": "offline_replay",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1499259180,
+              "packets": 81,
+              "packetsPerSecond": 16.2,
+              "distinctInboundTuples": 54,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 81
+              }
+            },
+            "evidenceRef": {
+              "id": "4dbe92c3-a85b-476d-a54a-2504ad3559db",
+              "windowSha256": "2f181301d875adeb2918338d0f24d220acc249317a9bcc1919ad36d13fe20319",
+              "inputSha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 1,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 16.2,
+              "ppsP90": 16.2,
+              "tuplesMedian": 54,
+              "tuplesP90": 54,
+              "tcpMean": 1,
+              "udpMean": 0,
+              "icmpMean": 0
+            }
+          }
+        ]
+      },
+      "socEvent": {
+        "eventId": "0396c308-6d04-4877-b71b-1cbc3d560835",
+        "timestamp": "2026-12-09T17:56:43.023500+00:00",
+        "detectionSource": "offline_replay",
+        "capabilityStatus": "offline_research",
+        "detectorName": "target-window-observer-v1",
+        "modelVersion": "1.0",
+        "attackType": "unknown",
+        "score": null,
+        "threshold": null,
+        "calibrationStatus": "observation_only",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "packets": 335,
+          "windowCount": 3,
+          "maxPps": 16.4
+        },
+        "evidenceRef": {
+          "id": "0396c308-6d04-4877-b71b-1cbc3d560835",
+          "inputSha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4",
+          "captureMd5": "a8c9cd0ea22e3df6acc1c5972f38f0bf"
+        },
+        "dataQuality": {
+          "snaplenBytes": 128,
+          "natSourceCountUncertain": true,
+          "incompleteTransportHeaders": 0
+        },
+        "maskedEndpoints": [
+          "target-1"
+        ],
+        "conflictStatus": "none"
+      },
+      "elapsedMs": 5.16,
+      "inferenceStatus": "completed",
+      "workerMs": 93
+    },
+    "ddos": {
+      "source": "offline_replay",
+      "case": "ddos",
+      "id": "a9a6abe6-cb97-412c-a2ee-485f9f69d101",
+      "time": "2026-12-09T17:56:43.215254+00:00",
+      "input": {
+        "sha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974",
+        "captureMd5": "7366c552425956e610bd69f57feb7e7a",
+        "packets": 17033,
+        "startUtc": 1499453820,
+        "seconds": 15
+      },
+      "alerts": 0,
+      "method": "target_window_observation",
+      "windows": [
+        {
+          "start_utc": 1499453820,
+          "target": "target-1",
+          "packets": 3326,
+          "packets_per_second": 665.2,
+          "monitored_destination_fraction": 1,
+          "protocol_packets": {
+            "TCP": 3326
+          },
+          "incomplete_transport_headers": 0,
+          "distinct_inbound_tuples": 696,
+          "visibly_distinct_sources": 1,
+          "source_limit_hit": false,
+          "flow_limit_hit": false
+        },
+        {
+          "start_utc": 1499453825,
+          "target": "target-1",
+          "packets": 3430,
+          "packets_per_second": 686,
+          "monitored_destination_fraction": 1,
+          "protocol_packets": {
+            "TCP": 3430
+          },
+          "incomplete_transport_headers": 0,
+          "distinct_inbound_tuples": 963,
+          "visibly_distinct_sources": 2,
+          "source_limit_hit": false,
+          "flow_limit_hit": false
+        },
+        {
+          "start_utc": 1499453830,
+          "target": "target-1",
+          "packets": 3398,
+          "packets_per_second": 679.6,
+          "monitored_destination_fraction": 1,
+          "protocol_packets": {
+            "TCP": 3398
+          },
+          "incomplete_transport_headers": 0,
+          "distinct_inbound_tuples": 657,
+          "visibly_distinct_sources": 2,
+          "source_limit_hit": false,
+          "flow_limit_hit": false
+        }
+      ],
+      "ddosShadow": {
+        "shadowMode": true,
+        "source": "offline_replay",
+        "capabilityStatus": "offline_research",
+        "physicalNetwork": false,
+        "detectorName": "ddos-relative-window-v1",
+        "modelVersion": "1.0",
+        "modelValidationStatus": "research_shadow_only",
+        "schema": "agnobet-target-window-relative-v1",
+        "threshold": 3.1596,
+        "minWarmupWindows": 12,
+        "calibrationStatus": "benign_q99_calibrated",
+        "status": "INSUFFICIENT_BASELINE",
+        "evaluationState": "warming_up",
+        "alertsGenerated": 0,
+        "incidentsGenerated": 0,
+        "warmupWindows": 3,
+        "abstainedWindows": 3,
+        "evaluatedWindows": 0,
+        "aboveThresholdCandidates": 0,
+        "duplicateWindowsSkipped": 0,
+        "maxScore": null,
+        "baselines": {
+          "target-1": {
+            "count": 3,
+            "ready": false,
+            "reliability": "insufficient",
+            "frozen": false,
+            "rejectedUpdates": 0,
+            "ppsMedian": 679.6,
+            "ppsP90": 686,
+            "tuplesMedian": 696,
+            "tuplesP90": 963,
+            "tcpMean": 1,
+            "udpMean": 0,
+            "icmpMean": 0
+          }
+        },
+        "transitions": [
+          {
+            "sequence": 1,
+            "milestone": "first_warmup",
+            "timestamp": "2017-07-07T18:57:00+00:00",
+            "target": "target-1",
+            "baselineReadiness": {
+              "count": 1,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 665.2,
+              "ppsP90": 665.2,
+              "tuplesMedian": 696,
+              "tuplesP90": 696,
+              "tcpMean": 1,
+              "udpMean": 0,
+              "icmpMean": 0
+            },
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "score": null,
+            "threshold": 3.1596,
+            "candidate": false,
+            "evidenceRef": {
+              "id": "c6aba585-f54c-4eff-9632-9667a8d9ec96",
+              "windowSha256": "5b5b995f4bd2db5eb243bfa526d0ff3a1943b190283fa80caf2bd103eb1f130b",
+              "inputSha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974"
+            }
+          }
+        ],
+        "recentObservations": [
+          {
+            "eventId": "1a8e2603-0251-4053-abec-d26145785786",
+            "timestamp": "2017-07-07T18:57:10+00:00",
+            "detectionSource": "offline_replay",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1499453830,
+              "packets": 3398,
+              "packetsPerSecond": 679.6,
+              "distinctInboundTuples": 657,
+              "visiblyDistinctSources": 2,
+              "protocolPackets": {
+                "TCP": 3398
+              }
+            },
+            "evidenceRef": {
+              "id": "1a8e2603-0251-4053-abec-d26145785786",
+              "windowSha256": "27ef647d73e1a138aa31f7c29cfcde939ddbcd9190d729e07369c875506c20a9",
+              "inputSha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 3,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 679.6,
+              "ppsP90": 686,
+              "tuplesMedian": 696,
+              "tuplesP90": 963,
+              "tcpMean": 1,
+              "udpMean": 0,
+              "icmpMean": 0
+            }
+          },
+          {
+            "eventId": "8596f790-7bbb-48a9-a1d9-309069f759b7",
+            "timestamp": "2017-07-07T18:57:05+00:00",
+            "detectionSource": "offline_replay",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1499453825,
+              "packets": 3430,
+              "packetsPerSecond": 686,
+              "distinctInboundTuples": 963,
+              "visiblyDistinctSources": 2,
+              "protocolPackets": {
+                "TCP": 3430
+              }
+            },
+            "evidenceRef": {
+              "id": "8596f790-7bbb-48a9-a1d9-309069f759b7",
+              "windowSha256": "2dee3f5ef351f91a8458bb14beb70e78f97da18cc6ba381dedef2bbab7e00e84",
+              "inputSha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 2,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 675.6,
+              "ppsP90": 686,
+              "tuplesMedian": 829.5,
+              "tuplesP90": 963,
+              "tcpMean": 1,
+              "udpMean": 0,
+              "icmpMean": 0
+            }
+          },
+          {
+            "eventId": "c6aba585-f54c-4eff-9632-9667a8d9ec96",
+            "timestamp": "2017-07-07T18:57:00+00:00",
+            "detectionSource": "offline_replay",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1499453820,
+              "packets": 3326,
+              "packetsPerSecond": 665.2,
+              "distinctInboundTuples": 696,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 3326
+              }
+            },
+            "evidenceRef": {
+              "id": "c6aba585-f54c-4eff-9632-9667a8d9ec96",
+              "windowSha256": "5b5b995f4bd2db5eb243bfa526d0ff3a1943b190283fa80caf2bd103eb1f130b",
+              "inputSha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 1,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 665.2,
+              "ppsP90": 665.2,
+              "tuplesMedian": 696,
+              "tuplesP90": 696,
+              "tcpMean": 1,
+              "udpMean": 0,
+              "icmpMean": 0
+            }
+          }
+        ]
+      },
+      "socEvent": {
+        "eventId": "a9a6abe6-cb97-412c-a2ee-485f9f69d101",
+        "timestamp": "2026-12-09T17:56:43.215254+00:00",
+        "detectionSource": "offline_replay",
+        "capabilityStatus": "offline_research",
+        "detectorName": "target-window-observer-v1",
+        "modelVersion": "1.0",
+        "attackType": "unknown",
+        "score": null,
+        "threshold": null,
+        "calibrationStatus": "observation_only",
+        "modelReliability": "research_only",
+        "shadowMode": false,
+        "abstentionReason": null,
+        "trafficSummary": {
+          "packets": 17033,
+          "windowCount": 3,
+          "maxPps": 686
+        },
+        "evidenceRef": {
+          "id": "a9a6abe6-cb97-412c-a2ee-485f9f69d101",
+          "inputSha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974",
+          "captureMd5": "7366c552425956e610bd69f57feb7e7a"
+        },
+        "dataQuality": {
+          "snaplenBytes": 128,
+          "natSourceCountUncertain": true,
+          "incompleteTransportHeaders": 0
+        },
+        "maskedEndpoints": [
+          "target-1"
+        ],
+        "conflictStatus": "none"
+      },
+      "elapsedMs": 252.36,
+      "inferenceStatus": "completed",
+      "workerMs": 281
+    },
+    "ddos_friday_extended": {
+      "id": "7f2f5c05-3b0f-47be-bf40-36ef07826730",
+      "inputSha256": "92d8453aeeb7728343db0e57de07bd8e011a5a7b3380e2ebf865fa0711bddfa9",
+      "warmupWindows": 12,
+      "evaluatedWindows": 69,
+      "aboveThresholdCandidates": 64,
+      "maxScore": 5.7293,
+      "transitions": [
+        "first_warmup",
+        "baseline_ready",
+        "first_evaluated",
+        "first_candidate",
+        "peak_score"
+      ]
+    }
+  },
+  "labelledReplays": [
+    {
+      "id": "0b212400-36c8-4fe5-93c3-2ea33a55ca23",
+      "time": "2026-12-05T16:47:36.357368+00:00",
+      "case": "benign",
+      "source": "unsw_nb15_january_held_out",
+      "schema": "agnobet-flow-v1",
+      "model": "flow-bro-2026.11.1",
+      "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "testSha256": "de3292ba280e8e5ddb33b45b278349266fcf60d0b27f0075155b1a1b81cdebbe",
+      "fixtureSha256": "24920c715419b74dc667f3783705b913f3e7127072f4dfcdd716da1184ba3313",
+      "datasetLabel": "Normal",
+      "expected": "benign",
+      "observed": "benign",
+      "probability": 0,
+      "calibration": "isotonic",
+      "threshold": 0.6190476190476191,
+      "elapsedMs": 0.4183,
+      "passed": true
+    },
+    {
+      "id": "df249105-3762-4b23-8e78-22e52fe69bb2",
+      "time": "2026-12-05T16:47:36.359360+00:00",
+      "case": "negative_control",
+      "source": "unsw_nb15_january_held_out",
+      "schema": "agnobet-flow-v1",
+      "model": "flow-bro-2026.11.1",
+      "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "testSha256": "de3292ba280e8e5ddb33b45b278349266fcf60d0b27f0075155b1a1b81cdebbe",
+      "fixtureSha256": "c7a544074ee7c0bfcd822d8cdff732c38373e844418fe61d3f2c84c1502646ab",
+      "datasetLabel": "Normal",
+      "expected": "benign",
+      "observed": "benign",
+      "probability": 0.20245398773006135,
+      "calibration": "isotonic",
+      "threshold": 0.6190476190476191,
+      "elapsedMs": 0.4165,
+      "passed": true
+    },
+    {
+      "id": "0a161be1-d0a3-4f3c-9a10-ef4a850c4d78",
+      "time": "2026-12-05T16:47:36.360052+00:00",
+      "case": "dos",
+      "source": "unsw_nb15_january_held_out",
+      "schema": "agnobet-flow-v1",
+      "model": "flow-bro-2026.11.1",
+      "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "testSha256": "de3292ba280e8e5ddb33b45b278349266fcf60d0b27f0075155b1a1b81cdebbe",
+      "fixtureSha256": "ce017881f84ac1a353c6952277f7ccabebdff5335bc15a787c872e9608664040",
+      "datasetLabel": "DoS",
+      "expected": "attack",
+      "observed": "attack",
+      "probability": 0.9935483870967742,
+      "calibration": "isotonic",
+      "threshold": 0.6190476190476191,
+      "elapsedMs": 0.3832,
+      "passed": true
+    },
+    {
+      "id": "b670bf37-25ce-4840-a68d-73a1356fa3ec",
+      "time": "2026-12-05T16:47:36.360052+00:00",
+      "case": "reconnaissance",
+      "source": "unsw_nb15_january_held_out",
+      "schema": "agnobet-flow-v1",
+      "model": "flow-bro-2026.11.1",
+      "modelSha256": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "testSha256": "de3292ba280e8e5ddb33b45b278349266fcf60d0b27f0075155b1a1b81cdebbe",
+      "fixtureSha256": "2c7ac01dacc014a1783e12d9d4d23bcb06adb1e46e4953a5857b192188c5a215",
+      "datasetLabel": "Reconnaissance",
+      "expected": "attack",
+      "observed": "attack",
+      "probability": 0.9980353634577603,
+      "calibration": "isotonic",
+      "threshold": 0.6190476190476191,
+      "elapsedMs": 0.2896,
+      "passed": true
+    },
+    {
+      "id": "67c06ece-3058-4cd7-937a-7e3484d93bc3",
+      "time": "2026-12-05T16:48:09.860820+00:00",
+      "case": "benign",
+      "source": "unsw_nb15_january_held_out",
+      "schema": "agnobet-flow-v1",
+      "model": "flow-csv-2026.11.1",
+      "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "testSha256": "4f8fdd4ea011d3bac460d639aa152d3947ec70ef2e051c1232916c7df27d5160",
+      "fixtureSha256": "7ac7c2a29fa119c90c96d927da6f35c443fb120c939cf11bec3b6906c7809461",
+      "datasetLabel": "Normal",
+      "expected": "benign",
+      "observed": "benign",
+      "probability": 0,
+      "calibration": "isotonic",
+      "threshold": 0.5,
+      "elapsedMs": 0.464,
+      "passed": true
+    },
+    {
+      "id": "f6d5e187-f68b-42f8-a80b-908e76240e42",
+      "time": "2026-12-05T16:48:09.863833+00:00",
+      "case": "negative_control",
+      "source": "unsw_nb15_january_held_out",
+      "schema": "agnobet-flow-v1",
+      "model": "flow-csv-2026.11.1",
+      "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "testSha256": "4f8fdd4ea011d3bac460d639aa152d3947ec70ef2e051c1232916c7df27d5160",
+      "fixtureSha256": "01fb8a8670ff1dd1840f534b1de42db595c03875d8b07a16c556d09cd2c72565",
+      "datasetLabel": "Normal",
+      "expected": "benign",
+      "observed": "benign",
+      "probability": 0,
+      "calibration": "isotonic",
+      "threshold": 0.5,
+      "elapsedMs": 0.3896,
+      "passed": true
+    },
+    {
+      "id": "874cffc1-c223-4317-8371-0f0413c849ea",
+      "time": "2026-12-05T16:48:09.863833+00:00",
+      "case": "dos",
+      "source": "unsw_nb15_january_held_out",
+      "schema": "agnobet-flow-v1",
+      "model": "flow-csv-2026.11.1",
+      "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "testSha256": "4f8fdd4ea011d3bac460d639aa152d3947ec70ef2e051c1232916c7df27d5160",
+      "fixtureSha256": "3204b30528e89ad4976e9b6a95728e8e10614cf31d4d7c8274c000b578cbe0b7",
+      "datasetLabel": "DoS",
+      "expected": "attack",
+      "observed": "attack",
+      "probability": 0.9982466393921683,
+      "calibration": "isotonic",
+      "threshold": 0.5,
+      "elapsedMs": 0.2371,
+      "passed": true
+    },
+    {
+      "id": "2bb5ae49-a4ac-4201-9701-784b58566b8e",
+      "time": "2026-12-05T16:48:09.863833+00:00",
+      "case": "reconnaissance",
+      "source": "unsw_nb15_january_held_out",
+      "schema": "agnobet-flow-v1",
+      "model": "flow-csv-2026.11.1",
+      "modelSha256": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "testSha256": "4f8fdd4ea011d3bac460d639aa152d3947ec70ef2e051c1232916c7df27d5160",
+      "fixtureSha256": "af85487af14e00ac375a8f6199db9a4b188d10627d2e86adc6b9882b7eebcb2d",
+      "datasetLabel": "Reconnaissance",
+      "expected": "attack",
+      "observed": "attack",
+      "probability": 0.9982466393921683,
+      "calibration": "isotonic",
+      "threshold": 0.5,
+      "elapsedMs": 0.1449,
+      "passed": true
+    }
+  ],
+  "socReal": {
+    "telemetryTotal": 861,
+    "signalsTotal": 8,
+    "incidentsTotal": 8,
+    "incidentChecked": "9a10ed1e-4e79-5602-92ab-ea25dc76228f",
+    "sensorsCount": 2,
+    "auditTotal": 9
+  },
+  "orbital": {
+    "observations": 500,
+    "signals": 5,
+    "incidents": 5,
+    "geography": "unavailable",
+    "hosts": 14,
+    "edges": 160
+  },
+  "reliability": [
+    {
+      "model": "flow-bro-2026.11.1",
+      "time": "2026-12-09T17:56:55.022682+00:00",
+      "workerMs": 32,
+      "cacheHit": false,
+      "modelHash": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "fixtureHash": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+      "score": 0.9980353634577603
+    },
+    {
+      "model": "flow-bro-2026.11.1",
+      "time": "2026-12-09T17:56:55.083040+00:00",
+      "workerMs": 15,
+      "cacheHit": true,
+      "modelHash": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "fixtureHash": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+      "score": 0.9980353634577603
+    },
+    {
+      "model": "flow-csv-2026.11.1",
+      "time": "2026-12-09T17:56:55.175684+00:00",
+      "workerMs": 47,
+      "cacheHit": false,
+      "modelHash": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "fixtureHash": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+      "score": 0.967391304347826
+    },
+    {
+      "model": "flow-csv-2026.11.1",
+      "time": "2026-12-09T17:56:55.243596+00:00",
+      "workerMs": 15,
+      "cacheHit": true,
+      "modelHash": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "fixtureHash": "96dbf67b4d6a32bf0ad6db44ee958f7aa0c7c04653c10654038d53a9ffa46daf",
+      "score": 0.967391304347826
+    }
+  ],
+  "runtime": {
+    "state": "ready",
+    "memoryMiB": 256,
+    "deadlineSeconds": 7,
+    "recent": [
+      {
+        "status": "completed",
+        "stage": "serialization",
+        "detail": null,
+        "time": "2026-12-09T17:56:43.915576+00:00",
+        "durationMs": 15
+      },
+      {
+        "status": "completed",
+        "stage": "serialization",
+        "detail": null,
+        "time": "2026-12-09T17:56:45.098013+00:00",
+        "durationMs": 47
+      },
+      {
+        "status": "completed",
+        "stage": "serialization",
+        "detail": null,
+        "time": "2026-12-09T17:56:45.286091+00:00",
+        "durationMs": 15
+      },
+      {
+        "status": "completed",
+        "stage": "serialization",
+        "detail": null,
+        "time": "2026-12-09T17:56:45.419500+00:00",
+        "durationMs": 78
+      },
+      {
+        "status": "completed",
+        "stage": "serialization",
+        "detail": null,
+        "time": "2026-12-09T17:56:55.022682+00:00",
+        "durationMs": 32
+      },
+      {
+        "status": "completed",
+        "stage": "serialization",
+        "detail": null,
+        "time": "2026-12-09T17:56:55.085043+00:00",
+        "durationMs": 15
+      },
+      {
+        "status": "completed",
+        "stage": "serialization",
+        "detail": null,
+        "time": "2026-12-09T17:56:55.176752+00:00",
+        "durationMs": 47
+      },
+      {
+        "status": "completed",
+        "stage": "serialization",
+        "detail": null,
+        "time": "2026-12-09T17:56:55.243596+00:00",
+        "durationMs": 15
+      }
+    ]
+  },
+  "resources": {
+    "afterWebGL": [
+      {
+        "name": "python.exe",
+        "rss": 37527552,
+        "cpu": 1.109375
+      },
+      {
+        "name": "node.exe",
+        "rss": 172007424,
+        "cpu": 5.234375
+      },
+      {
+        "name": "python.exe",
+        "rss": 60366848,
+        "cpu": 1.96875
+      }
+    ]
+  },
+  "profileFiles": [
+    "audit-log.json",
+    "launch.lock",
+    "live-ids-replay.key",
+    "model-evidence.json",
+    "soc-state.json"
+  ]
+}

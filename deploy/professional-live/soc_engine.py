@@ -904,6 +904,7 @@ class LocalSocStore:
         self.lock = threading.RLock()
         self.state_path = profile / "soc-state.json"
         self.audit_path = profile / "audit-log.json"
+        self.preserved_corrupt_files = []
         self.users_by_name = dict(initial_users)
         self.users_by_id = {u["id"]: u for u in initial_users.values()}
 
@@ -1010,16 +1011,30 @@ class LocalSocStore:
                 for sid, sdata in (saved.get("sensors") or {}).items():
                     self.sensors_by_id[sid] = sdata
                 self.recent_changes = list(saved.get("recent_changes") or [])[:25]
-            except (OSError, ValueError):
+            except (OSError, ValueError, TypeError, AttributeError):
                 # Keep serving the verified offline evidence, but readiness must report the fault.
                 self.state_load_error = True
+                self._preserve_unreadable(self.state_path)
+        self.audit_load_error = False
         if self.audit_path.is_file():
             try:
                 rows = json.loads(self.audit_path.read_bytes())
-                if isinstance(rows, list):
-                    self.audit_entries = rows[:500]
+                if not isinstance(rows, list):
+                    raise ValueError("audit log is not a list")
+                self.audit_entries = rows[:500]
             except (OSError, ValueError):
-                pass
+                self.audit_load_error = True
+                self._preserve_unreadable(self.audit_path)
+
+    def _preserve_unreadable(self, path):
+        """Copy an unreadable profile file aside before the next atomic write replaces it for good."""
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+        target = path.with_name(f"{path.stem}.corrupt-{stamp}{path.suffix}")
+        try:
+            target.write_bytes(path.read_bytes())
+            self.preserved_corrupt_files.append(target.name)
+        except OSError:
+            pass
 
     def _persist_state(self):
         inc_patches = {}

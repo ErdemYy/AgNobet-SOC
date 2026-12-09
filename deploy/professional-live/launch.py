@@ -61,11 +61,17 @@ def await_ui(web):
     raise RuntimeError("Original SOC UI did not start")
 
 
+def stopped(reason):
+    """Say why the app stopped on its own; otherwise the browser only loses the connection."""
+    print(f"AgNobet durduruldu / stopped: {reason}", file=sys.stderr, flush=True)
+
+
 def monitor(server, web, initial):
     high_cpu = 0
     previous = initial
     while not server.stop_requested.wait(2):
         if web.poll() is not None:
+            stopped(f"web server exited with code {web.returncode}")
             break
         try:
             current = snapshot(server.profile)
@@ -74,7 +80,8 @@ def monitor(server, web, initial):
             previous = current
             if high_cpu >= 3:
                 raise BudgetError("Sustained CPU pressure")
-        except (OSError, BudgetError):
+        except (OSError, BudgetError) as exc:
+            stopped(f"resource safety gate: {exc}")
             server.capture.stop("resource_pressure")
             break
         server.model_runtime.expire_idle()

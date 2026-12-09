@@ -68,6 +68,24 @@ def copy_web(source, web):
     shutil.copyfile(REPO / "apps" / "web" / "node_modules" / "next" / "license.md", modules / "next" / "license.md")
 
 
+# Next.js bakes `/api` and `/health` rewrites into routes-manifest.json at build time. The packaged
+# web server must proxy to the local Windows API (server.API_HOST); a frontend built with the default
+# Docker API origin (127.0.0.1:8000) starts fine but every API call fails with 500.
+API_ORIGIN = "http://127.0.0.1:47632"
+
+
+def check_web_api_origin(dist):
+    """Refuse a Next build whose baked API rewrites do not target the local Windows API."""
+    rewrites = json.loads((dist / "routes-manifest.json").read_text(encoding="utf-8"))["rewrites"]
+    if isinstance(rewrites, dict):
+        rewrites = [rule for group in rewrites.values() for rule in group]
+    targets = {rule["source"]: rule["destination"] for rule in rewrites}
+    for prefix in ("/api", "/health"):
+        if targets.get(f"{prefix}/:path*") != f"{API_ORIGIN}{prefix}/:path*":
+            raise ValueError(f"Web build proxies {prefix} to {targets.get(prefix + '/:path*')!r}; rebuild with "
+                             f"AGNOBET_API_INTERNAL_URL={API_ORIGIN} and NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE=1")
+
+
 def path_name(name):
     path = PurePosixPath(name)
     if path.is_absolute() or name != path.as_posix() or any(
@@ -98,6 +116,7 @@ def stage(args):
     output = args.stage.resolve()
     if output.is_relative_to(REPO):
         raise ValueError("Candidate staging must be outside the working tree")
+    check_web_api_origin(args.web)
     output.mkdir()
     app = output / "app"
     app.mkdir()

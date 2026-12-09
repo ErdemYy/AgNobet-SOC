@@ -1,8 +1,11 @@
 """The Windows package must contain every local module the launcher and server import."""
 import ast
+import json
 from pathlib import Path
 
-from build import RUNTIME_MODULES
+import pytest
+
+from build import API_ORIGIN, RUNTIME_MODULES, check_web_api_origin
 
 HERE = Path(__file__).resolve().parent
 SEPARATELY_COPIED = {"windows_budget.py"}   # copied from deploy/professor-demo by build.py
@@ -44,3 +47,20 @@ def test_runtime_modules_exist_and_exclude_probe_tools():
         assert (HERE / name).is_file(), name
         assert not name.startswith("test_")
     assert not NEVER_PACKAGED & set(RUNTIME_MODULES)
+
+
+def _manifest(tmp_path, origin):
+    rules = [{"source": f"{p}/:path*", "destination": f"{origin}{p}/:path*"} for p in ("/api", "/health")]
+    (tmp_path / "routes-manifest.json").write_text(
+        json.dumps({"rewrites": {"beforeFiles": [], "afterFiles": rules, "fallback": []}}), encoding="utf-8")
+    return tmp_path
+
+
+def test_web_build_must_proxy_to_the_local_windows_api(tmp_path):
+    import server
+
+    assert API_ORIGIN == f"http://{server.API_HOST}"
+    check_web_api_origin(_manifest(tmp_path, API_ORIGIN))
+    # The Docker default (127.0.0.1:8000) builds fine but yields HTTP 500 on every packaged API call.
+    with pytest.raises(ValueError, match="AGNOBET_API_INTERNAL_URL"):
+        check_web_api_origin(_manifest(tmp_path, "http://127.0.0.1:8000"))

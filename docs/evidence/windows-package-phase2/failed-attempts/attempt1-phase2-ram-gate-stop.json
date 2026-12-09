@@ -1,0 +1,550 @@
+{
+  "checks": {
+    "RUNTIME-startup": {
+      "status": "PASS",
+      "startupMs": 2485
+    },
+    "RUNTIME-health-ready": {
+      "status": "PASS",
+      "mode": "restricted"
+    },
+    "AUTH-unauthenticated-401": "PASS",
+    "AUTH-logout-invalidates-session": "PASS",
+    "AUTH-wrong-password-rejected": {
+      "status": 401
+    },
+    "AUTH-login-admin": "PASS",
+    "IDS-gates": {
+      "status": "PASS",
+      "liveAlert": [
+        "portscan_behavior"
+      ]
+    },
+    "IDS-offline-replay-not-live": {
+      "status": "PASS",
+      "case": "portscan",
+      "signals": 1,
+      "decisions": {
+        "alerted": 1
+      },
+      "alerts": 1,
+      "incidents": 1,
+      "elapsedMs": 58.08,
+      "liveAlertsAfter": 0,
+      "labLiveAlertsAfter": 0,
+      "offlineReplayAlertsAfter": 1,
+      "incidentsBefore": 8,
+      "incidentsAfter": 9
+    },
+    "ML-drift-and-ctu13-labels": "PASS",
+    "MODEL-LAB-inference-memory": {
+      "status": "PASS",
+      "peakTotalWorkingSetMiB": 184,
+      "workerMs": 1234
+    }
+  },
+  "memory": {
+    "beforeLaunch": {
+      "freeRamMiB": 2940,
+      "freeCommitMiB": 2195,
+      "processes": [],
+      "totalWorkingSetMiB": 0,
+      "totalPrivateMiB": 0
+    },
+    "startup": {
+      "startupMs": 2485,
+      "freeRamMiB": 2671,
+      "freeCommitMiB": 1846,
+      "processes": [
+        {
+          "name": "python.exe",
+          "workingSetMiB": 34,
+          "privateMiB": 23
+        },
+        {
+          "name": "node.exe",
+          "workingSetMiB": 96,
+          "privateMiB": 104
+        }
+      ],
+      "totalWorkingSetMiB": 130,
+      "totalPrivateMiB": 126
+    },
+    "idle": {
+      "freeRamMiB": 2651,
+      "freeCommitMiB": 1722,
+      "processes": [
+        {
+          "name": "python.exe",
+          "workingSetMiB": 35,
+          "privateMiB": 24
+        },
+        {
+          "name": "node.exe",
+          "workingSetMiB": 119,
+          "privateMiB": 125
+        }
+      ],
+      "totalWorkingSetMiB": 154,
+      "totalPrivateMiB": 148
+    },
+    "beforeIdsReplay": {
+      "freeRamMiB": 2662,
+      "freeCommitMiB": 1721,
+      "processes": [
+        {
+          "name": "python.exe",
+          "workingSetMiB": 35,
+          "privateMiB": 24
+        },
+        {
+          "name": "node.exe",
+          "workingSetMiB": 119,
+          "privateMiB": 125
+        }
+      ],
+      "totalWorkingSetMiB": 155,
+      "totalPrivateMiB": 148
+    },
+    "afterIdsReplay": {
+      "freeRamMiB": 2686,
+      "freeCommitMiB": 1751,
+      "processes": [
+        {
+          "name": "python.exe",
+          "workingSetMiB": 37,
+          "privateMiB": 26
+        },
+        {
+          "name": "node.exe",
+          "workingSetMiB": 119,
+          "privateMiB": 125
+        }
+      ],
+      "totalWorkingSetMiB": 156,
+      "totalPrivateMiB": 151
+    },
+    "beforeModelLab": {
+      "freeRamMiB": 2672,
+      "freeCommitMiB": 1743,
+      "processes": [
+        {
+          "name": "python.exe",
+          "workingSetMiB": 37,
+          "privateMiB": 25
+        },
+        {
+          "name": "node.exe",
+          "workingSetMiB": 93,
+          "privateMiB": 96
+        }
+      ],
+      "totalWorkingSetMiB": 129,
+      "totalPrivateMiB": 120
+    },
+    "modelLabPeak": {
+      "freeRamMiB": 2715,
+      "freeCommitMiB": 1765,
+      "processes": [
+        {
+          "name": "python.exe",
+          "workingSetMiB": 37,
+          "privateMiB": 25
+        },
+        {
+          "name": "node.exe",
+          "workingSetMiB": 91,
+          "privateMiB": 94
+        },
+        {
+          "name": "python.exe",
+          "workingSetMiB": 56,
+          "privateMiB": 41
+        }
+      ],
+      "totalWorkingSetMiB": 184,
+      "totalPrivateMiB": 160
+    }
+  },
+  "routes": [
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/overview",
+      "overflow": 0,
+      "h1": "Genel Bakış",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-overview.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/live",
+      "overflow": 0,
+      "h1": "Canlı Ağ İzleme",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-live.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/telemetry",
+      "overflow": 0,
+      "h1": "Telemetri",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-telemetry.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/detections",
+      "overflow": 0,
+      "h1": "Tespit sinyalleri",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-detections.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/incidents",
+      "overflow": 0,
+      "h1": "Olaylar",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-incidents.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/incidents/[id]",
+      "overflow": 0,
+      "h1": "Olay ayrıntısı",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-incidents_detail.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/sensors",
+      "overflow": 0,
+      "h1": "Sensörler",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-sensors.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/admin/users",
+      "overflow": 0,
+      "h1": "Kullanıcılar",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-admin_users.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/admin/audit",
+      "overflow": 0,
+      "h1": "Denetim kaydı",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-admin_audit.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/orbital",
+      "overflow": 0,
+      "h1": "Yörünge",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-orbital.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/model-lab",
+      "overflow": 0,
+      "h1": "Yapay Zekâ Laboratuvarı",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-model-lab.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/ml",
+      "overflow": 0,
+      "h1": "Makine Öğrenmesi",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-ml.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/intelligence",
+      "overflow": 0,
+      "h1": "Tehdit istihbaratı merkezi",
+      "errorStates": 0,
+      "screenshot": "tr-desktop-intelligence.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/overview",
+      "overflow": 0,
+      "h1": "Genel Bakış",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-overview.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/live",
+      "overflow": 0,
+      "h1": "Canlı Ağ İzleme",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-live.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/telemetry",
+      "overflow": 0,
+      "h1": "Telemetri",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-telemetry.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/detections",
+      "overflow": 0,
+      "h1": "Tespit sinyalleri",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-detections.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/incidents",
+      "overflow": 0,
+      "h1": "Olaylar",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-incidents.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/incidents/[id]",
+      "overflow": 0,
+      "h1": "Olay ayrıntısı",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-incidents_detail.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/sensors",
+      "overflow": 0,
+      "h1": "Sensörler",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-sensors.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/admin/users",
+      "overflow": 0,
+      "h1": "Kullanıcılar",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-admin_users.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/admin/audit",
+      "overflow": 0,
+      "h1": "Denetim kaydı",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-admin_audit.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/orbital",
+      "overflow": 0,
+      "h1": "Yörünge",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-orbital.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/model-lab",
+      "overflow": 0,
+      "h1": "Yapay Zekâ Laboratuvarı",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-model-lab.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/ml",
+      "overflow": 0,
+      "h1": "Makine Öğrenmesi",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-ml.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/intelligence",
+      "overflow": 0,
+      "h1": "Tehdit istihbaratı merkezi",
+      "errorStates": 0,
+      "screenshot": "tr-mobile-intelligence.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/overview",
+      "overflow": 0,
+      "h1": "Overview",
+      "errorStates": 0,
+      "screenshot": "en-desktop-overview.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/live",
+      "overflow": 0,
+      "h1": "Live Network Monitoring",
+      "errorStates": 0,
+      "screenshot": "en-desktop-live.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/telemetry",
+      "overflow": 0,
+      "h1": "Telemetry",
+      "errorStates": 0,
+      "screenshot": "en-desktop-telemetry.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/detections",
+      "overflow": 0,
+      "h1": "Detection signals",
+      "errorStates": 0,
+      "screenshot": "en-desktop-detections.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/incidents",
+      "overflow": 0,
+      "h1": "Incidents",
+      "errorStates": 0,
+      "screenshot": "en-desktop-incidents.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/incidents/[id]",
+      "overflow": 0,
+      "h1": "Incident details",
+      "errorStates": 0,
+      "screenshot": "en-desktop-incidents_detail.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/sensors",
+      "overflow": 0,
+      "h1": "Sensors",
+      "errorStates": 0,
+      "screenshot": "en-desktop-sensors.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/admin/users",
+      "overflow": 0,
+      "h1": "Users",
+      "errorStates": 0,
+      "screenshot": "en-desktop-admin_users.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/admin/audit",
+      "overflow": 0,
+      "h1": "Audit log",
+      "errorStates": 0,
+      "screenshot": "en-desktop-admin_audit.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/orbital",
+      "overflow": 0,
+      "h1": "Orbit",
+      "errorStates": 0,
+      "screenshot": "en-desktop-orbital.png"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "apiErrors": [],
+  "external": [],
+  "readiness": {
+    "status": "ready",
+    "mode": "restricted",
+    "checks": {
+      "database": {
+        "status": "up",
+        "kind": "local_json_store"
+      },
+      "redis": {
+        "status": "not_used",
+        "kind": "not_used"
+      }
+    },
+    "restrictions": [
+      "suricata_live_engine_blocked",
+      "zeek_live_engine_blocked",
+      "production_ids_blocked"
+    ]
+  },
+  "idsGates": {
+    "portscan_behavior": "live_candidate",
+    "auth_abuse_rate": "shadow_ready",
+    "beacon_periodicity": "shadow_ready",
+    "dns_anomaly": "shadow_ready",
+    "outbound_volume": "shadow_ready",
+    "single_source_flood": "shadow_ready",
+    "ddos_relative_window": "shadow_ready",
+    "cicids2017_portscan_model": "research_only",
+    "ctu13_botnet_model": "blocked",
+    "suricata_live_engine": "blocked",
+    "zeek_live_engine": "blocked"
+  },
+  "idsReplay": {
+    "case": "portscan",
+    "signals": 1,
+    "decisions": {
+      "alerted": 1
+    },
+    "alerts": 1,
+    "incidents": 1,
+    "elapsedMs": 58.08,
+    "liveAlertsAfter": 0,
+    "labLiveAlertsAfter": 0,
+    "offlineReplayAlertsAfter": 1,
+    "incidentsBefore": 8,
+    "incidentsAfter": 9
+  },
+  "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:47631/model-lab\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:47631/model-lab\", waiting until \"load\"\u001b[22m\n\n    at run (C:\\Users\\Erdem\\Documents\\AgNobet\\docs\\evidence\\windows-package-phase2\\phase2_acceptance.cjs:260:22)",
+  "launcherStderr": [
+    "AgNobet durduruldu / stopped: resource safety gate: Windows bellek rezervi azald�. Demo g�venli bi�imde durduruldu.\r\n"
+  ]
+}

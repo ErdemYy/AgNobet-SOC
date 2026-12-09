@@ -41,6 +41,8 @@ const L = {
     notify: "Browser notifications for new live alerts", notifyDenied: "The browser blocked notifications.",
     capture: "Capture", pipeline: (p: number, s: number) => `${p.toLocaleString("en")} packets · ${s} signal(s)`,
     captureSource: { live: "Physical adapter", lab_live: "Virtual lab (isolated)", offline_replay: "Offline replay" },
+    alertSource: { live: "Live · physical network", lab_live: "Virtual lab · not live", offline_replay: "Offline replay · not live" },
+    detectorGate: "Detector validation gate",
     engines: "Suricata / Zeek live engines", loadFailed: "The live IDS status could not be loaded.",
   },
   tr: {
@@ -66,6 +68,8 @@ const L = {
     notify: "Yeni canlı alarmlar için tarayıcı bildirimi", notifyDenied: "Tarayıcı bildirimleri engelledi.",
     capture: "Yakalama", pipeline: (p: number, s: number) => `${p.toLocaleString("tr")} paket · ${s} sinyal`,
     captureSource: { live: "Fiziksel bağdaştırıcı", lab_live: "Sanal lab (izole)", offline_replay: "Offline replay" },
+    alertSource: { live: "Canlı · fiziksel ağ", lab_live: "Sanal lab · canlı sayılmaz", offline_replay: "Offline replay · canlı sayılmaz" },
+    detectorGate: "Dedektör doğrulama kapısı",
     engines: "Suricata / Zeek canlı motorları", loadFailed: "Canlı IDS durumu yüklenemedi.",
   },
 } as const;
@@ -174,7 +178,7 @@ export function LiveAlerts({ locale }: { locale: Locale }) {
       <h2>{t.title}</h2>
       <div role="tablist" className="flex flex-wrap gap-2">
         {(["live", "lab_live", "offline_replay"] as const).map((s) => <Button key={s} role="tab" aria-selected={source === s}
-          variant={source === s ? "primary" : "secondary"} onClick={() => { setSource(s); setAlerts(null); }} data-testid={`ids-source-${s}`}>
+          variant={source === s ? "primary" : "secondary"} onClick={() => { if (s !== source) { setSource(s); setAlerts(null); } }} data-testid={`ids-source-${s}`}>
           {t.sources[s]} <span className="font-mono">{status ? status.counts[s].open : "…"}</span>
         </Button>)}
       </div>
@@ -225,10 +229,10 @@ function AlertRow({ alert: a, locale, busy, onTransition }: {
   const next = NEXT_STATUSES[a.status];
   return <article className="rounded-md border border-line p-3 space-y-2" data-testid="ids-alert" data-source={a.source} data-status={a.status}>
     <div className="flex flex-wrap items-center gap-2">
+      {/* Where the alert came from is the first fact; only a physical live capture gets the live tone. */}
+      <Chip tone={a.source === "live" ? "primary" : "muted"} testId="ids-alert-source" data={a.source}>{t.alertSource[a.source]}</Chip>
       <SeverityMarker severity={a.severity} labels={t.severity} testId="ids-alert-severity" />
       <Chip tone="muted">{a.category}</Chip>
-      <Chip tone={GATE_TONE[a.gate]} testId="ids-alert-gate" data={a.gate}>{t.gate[a.gate]}</Chip>
-      <Chip tone={a.source === "live" ? "primary" : "muted"} data={a.source}>{t.sources[a.source]}</Chip>
       <Chip tone={a.status === "new" ? "warning" : "muted"} testId="ids-alert-status" data={a.status}>{t.status[a.status]}</Chip>
     </div>
     <p className="font-medium">{a.attackType} <span className="font-mono text-xs text-muted">{a.rule}</span></p>
@@ -238,6 +242,9 @@ function AlertRow({ alert: a, locale, busy, onTransition }: {
       <div><dt className="text-xs text-muted">{t.firstSeen}</dt><dd>{time(a.firstSeen, locale)}</dd></div>
       <div><dt className="text-xs text-muted">{t.lastSeen}</dt><dd>{time(a.lastSeen, locale)}</dd></div>
       <div><dt className="text-xs text-muted">{t.occurrences}</dt><dd className="font-mono">{a.occurrences}</dd></div>
+      {/* The gate describes the detector's validation, not this alert's source: it is never shown as a source badge. */}
+      <div className="col-span-2"><dt className="text-xs text-muted">{t.detectorGate}</dt>
+        <dd className="font-mono text-xs" data-testid="ids-alert-gate" data-value={a.gate}>{t.gate[a.gate]}</dd></div>
       <div className="col-span-2"><dt className="text-xs text-muted">src → dst</dt>
         <dd className="break-all font-mono text-xs">{a.sourceEndpoint} → {a.destinationEndpoint ?? "*"}{a.destinationPort !== null ? `:${a.destinationPort}` : ""}</dd></div>
       <div className="col-span-2"><dt className="text-xs text-muted">{t.quality}</dt>

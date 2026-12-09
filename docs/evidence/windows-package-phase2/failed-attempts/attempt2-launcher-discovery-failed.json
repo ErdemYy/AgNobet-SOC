@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "SOC-01": "PASS",
+    "SOC-03-shells": "PASS"
+  },
+  "predictions": [],
+  "capture": null,
+  "pageErrors": [],
+  "external": [],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'discovery_failed'\n- 'ready'\n"
+}

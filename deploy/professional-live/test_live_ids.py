@@ -397,6 +397,14 @@ def test_http_ids_routes_rbac_csrf_replay_and_dedup(tmp_path, monkeypatch):
         alerts = req("GET", "/api/v1/windows/ids/alerts?source=offline_replay", cookie=analyst)[1]
         assert alerts["total"] == 1
         alert = alerts["items"][0]
+        # Source and detector gate are separate facts: the replay alert keeps its detector's gate
+        # (live_candidate) but is never live, never lab_live and never live-verified.
+        assert alert["source"] == "offline_replay" and alert["gate"] == "live_candidate"
+        assert alert["liveVerified"] is False and alert["isSynthetic"] is False
+        for other in ("live", "lab_live"):
+            assert req("GET", f"/api/v1/windows/ids/alerts?source={other}", cookie=analyst)[1]["total"] == 0
+        counts = req("GET", "/api/v1/windows/ids", cookie=analyst)[1]["engine"]["alerts"]
+        assert counts["live"]["total"] == 0 and counts["offline_replay"]["total"] == 1
         assert req("GET", "/api/v1/windows/ids/alerts?source=lab_simulation", cookie=analyst)[0] == 422
         assert req("GET", f"/api/v1/windows/ids/alerts/{alert['id']}", cookie=analyst)[1]["id"] == alert["id"]
         path = f"/api/v1/windows/ids/alerts/{alert['id']}/status"

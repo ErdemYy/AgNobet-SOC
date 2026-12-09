@@ -115,3 +115,17 @@ Son güncelleme: 9 Aralık 2026 (Final Completion / Faz 1 — ayrıntı: `docs/r
 1. **Codex/Antigravity devri kapandı:** B1 (DDoS veri sözleşmesi), B2 (`sensor_patch` atomikliği) ve B3 (istemci kopması) Claude tarafından düzeltildi ve test edildi.
 2. **Canlı Üretim IDS (`PRODUCTION_IDS_READINESS`):** Gerçek Docker/WSL Suricata/Zeek pilotu için sert disk kotası, guest kimliği, AFET360 izolasyonu ve 6 GiB RAM kapısı için ayrı altyapı/izin gerekir.
 3. **Uzun Canlı Wi-Fi Benign Örneklemi:** Canlı DDoS alarmı değerlendirmesi için kullanıcı onaylı ≥25–30 dk (`n ≥ 300` pencere) yeni benign Wi-Fi yakalaması gerekir.
+
+### Faz 2 — Nihai Windows paketi (9 Aralık 2026)
+
+- Teslim adayı: `Agnobet-SOC-Delivery-v1.2.3-Windows.zip`, SHA-256 `a35b7914…fa3a0`. Temiz çıkarma + kabul: 32/32 başlatıcı, 14/14 tarayıcı/API, bozuk durum PASS; pytest 202/202.
+- Ara paketler: v1.2 reddedildi (API kökeni 8000), v1.2.1 ve v1.2.2 yerini yenisine bıraktı. Hiçbiri silinmedi.
+- Bu fazdaki düzeltmeler: web API kökeni koruması (`build.py`), bozuk profil dosyasının yedeklenmesi, başlatıcının durma nedenini yazması.
+- Açık: replay kartındaki "Canlı aday" rozeti (UX); paketle canlı PortScan test edilmedi (talimat).
+- Ayrıntı: `docs/reports/AGNOBET_FINAL_WINDOWS_PACKAGE_ACCEPTANCE_TR.md`.
+
+### Release candidate (9 Aralık 2026, akşam)
+
+- Nihai teslim adayı: `Agnobet-SOC-Delivery-v1.2.4-Windows.zip`, SHA-256 `71c5f946…53614`. Kabul: 32/32 başlatıcı, 14/14 tarayıcı/API, bozuk durum PASS. Testler: web 627/627, backend 202/202.
+- Düzeltilen: offline replay kartındaki "Canlı aday" rozeti. İlk rozet artık kaynağı adlandırıyor; dedektör kapısı ayrı bir detay alanında.
+- Ayrıntı: `docs/reports/AGNOBET_FINAL_RELEASE_CANDIDATE_TR.md`.
