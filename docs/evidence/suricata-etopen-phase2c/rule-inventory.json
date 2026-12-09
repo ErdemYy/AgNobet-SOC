@@ -1,0 +1,3808 @@
+{
+ "rule_files": {
+  "botcc.portgrouped.rules": {
+   "bytes": 2114,
+   "protocols": {},
+   "confidence": {},
+   "severity": {},
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "botcc.rules": {
+   "bytes": 4711,
+   "enabled": 5,
+   "protocols": {
+    "ip": 5
+   },
+   "confidence": {
+    "-": 5
+   },
+   "severity": {
+    "Major": 5
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "ciarmy.rules": {
+   "bytes": 335136,
+   "enabled": 300,
+   "protocols": {
+    "ip": 300
+   },
+   "confidence": {
+    "-": 300
+   },
+   "severity": {
+    "Major": 300
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "compromised.rules": {
+   "bytes": 48051,
+   "enabled": 53,
+   "protocols": {
+    "ip": 53
+   },
+   "confidence": {
+    "-": 53
+   },
+   "severity": {
+    "Major": 53
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "drop.rules": {
+   "bytes": 56057,
+   "enabled": 71,
+   "protocols": {
+    "ip": 71
+   },
+   "confidence": {
+    "-": 71
+   },
+   "severity": {
+    "Minor": 71
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "dshield.rules": {
+   "bytes": 2666,
+   "enabled": 1,
+   "protocols": {
+    "ip": 1
+   },
+   "confidence": {
+    "-": 1
+   },
+   "severity": {
+    "Major": 1
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-activex.rules": {
+   "bytes": 381671,
+   "enabled": 185,
+   "disabled": 351,
+   "protocols": {
+    "http": 161,
+    "tcp": 23,
+    "ssh": 1
+   },
+   "confidence": {
+    "Medium": 99,
+    "High": 53,
+    "Low": 33
+   },
+   "severity": {
+    "Major": 181,
+    "Unknown": 2,
+    "Informational": 2
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-adware_pup.rules": {
+   "bytes": 662718,
+   "disabled": 601,
+   "enabled": 682,
+   "protocols": {
+    "http": 569,
+    "dns": 41,
+    "tls": 36,
+    "http1": 26,
+    "tcp": 5,
+    "smtp": 3,
+    "udp": 1,
+    "tcp-pkt": 1
+   },
+   "confidence": {
+    "Medium": 220,
+    "High": 431,
+    "-": 31
+   },
+   "severity": {
+    "Minor": 625,
+    "Major": 20,
+    "Informational": 37
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-attack_response.rules": {
+   "bytes": 662675,
+   "disabled": 107,
+   "enabled": 690,
+   "protocols": {
+    "tls": 429,
+    "http": 149,
+    "dns": 62,
+    "tcp": 41,
+    "udp": 4,
+    "tcp-pkt": 3,
+    "ip": 1,
+    "http1": 1
+   },
+   "confidence": {
+    "High": 538,
+    "Medium": 124,
+    "-": 12,
+    "Low": 16
+   },
+   "severity": {
+    "Major": 569,
+    "Minor": 81,
+    "Informational": 19,
+    "Critical": 4,
+    "Unknown": 17
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-chat.rules": {
+   "bytes": 29201,
+   "enabled": 54,
+   "disabled": 12,
+   "protocols": {
+    "tcp": 45,
+    "http": 9
+   },
+   "confidence": {
+    "Medium": 36,
+    "-": 17,
+    "High": 1
+   },
+   "severity": {
+    "Informational": 53,
+    "Major": 1
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-coinminer.rules": {
+   "bytes": 20222,
+   "enabled": 25,
+   "disabled": 3,
+   "protocols": {
+    "tcp": 9,
+    "http": 5,
+    "dns": 5,
+    "tls": 2,
+    "tcp-pkt": 2,
+    "http1": 2
+   },
+   "confidence": {
+    "High": 20,
+    "Medium": 4,
+    "-": 1
+   },
+   "severity": {
+    "Major": 15,
+    "Minor": 4,
+    "Informational": 4,
+    "Critical": 2
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-current_events.rules": {
+   "bytes": 145918,
+   "disabled": 186,
+   "enabled": 60,
+   "protocols": {
+    "http": 19,
+    "tcp": 13,
+    "dns": 9,
+    "http1": 9,
+    "tls": 8,
+    "udp": 2
+   },
+   "confidence": {
+    "Medium": 11,
+    "High": 49
+   },
+   "severity": {
+    "Major": 58,
+    "Minor": 2
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-deleted.rules": {
+   "bytes": 1828970,
+   "disabled": 3468,
+   "protocols": {},
+   "confidence": {},
+   "severity": {},
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-dns.rules": {
+   "bytes": 22103,
+   "disabled": 23,
+   "enabled": 26,
+   "protocols": {
+    "dns": 18,
+    "udp": 6,
+    "tcp": 2
+   },
+   "confidence": {
+    "-": 5,
+    "Medium": 12,
+    "High": 9
+   },
+   "severity": {
+    "Informational": 11,
+    "Major": 13,
+    "Unknown": 1,
+    "Minor": 1
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-dos.rules": {
+   "bytes": 70124,
+   "disabled": 56,
+   "enabled": 59,
+   "protocols": {
+    "udp": 32,
+    "http": 14,
+    "tcp": 10,
+    "http1": 2,
+    "tcp-pkt": 1
+   },
+   "confidence": {
+    "Medium": 49,
+    "High": 9,
+    "-": 1
+   },
+   "severity": {
+    "Major": 58,
+    "Minor": 1
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-dyn_dns.rules": {
+   "bytes": 3787668,
+   "enabled": 6107,
+   "disabled": 26,
+   "protocols": {
+    "dns": 3057,
+    "http": 3047,
+    "tls": 2,
+    "udp": 1
+   },
+   "confidence": {
+    "High": 6073,
+    "Medium": 34
+   },
+   "severity": {
+    "Major": 1,
+    "Informational": 6106
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-exploit.rules": {
+   "bytes": 1506463,
+   "disabled": 388,
+   "enabled": 1726,
+   "protocols": {
+    "http": 1248,
+    "tcp": 260,
+    "udp": 79,
+    "smtp": 57,
+    "smb": 21,
+    "tcp-pkt": 16,
+    "http1": 14,
+    "tls": 11
+   },
+   "confidence": {
+    "Medium": 666,
+    "High": 825,
+    "-": 160,
+    "Low": 75
+   },
+   "severity": {
+    "Major": 1609,
+    "Critical": 101,
+    "Minor": 12,
+    "Informational": 3,
+    "Unknown": 1
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-exploit_kit.rules": {
+   "bytes": 3878355,
+   "disabled": 2801,
+   "enabled": 2718,
+   "protocols": {
+    "dns": 1124,
+    "tls": 1073,
+    "http": 502,
+    "http1": 17,
+    "tcp": 2
+   },
+   "confidence": {
+    "Medium": 323,
+    "High": 2359,
+    "-": 34,
+    "Low": 2
+   },
+   "severity": {
+    "Major": 630,
+    "Critical": 206,
+    "Minor": 1875,
+    "Unknown": 7
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-file_sharing.rules": {
+   "bytes": 100721,
+   "enabled": 190,
+   "disabled": 7,
+   "protocols": {
+    "dns": 96,
+    "tls": 87,
+    "tcp": 3,
+    "http": 3,
+    "udp": 1
+   },
+   "confidence": {
+    "High": 184,
+    "Medium": 5,
+    "Low": 1
+   },
+   "severity": {
+    "Informational": 185,
+    "Major": 5
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-ftp.rules": {
+   "bytes": 54855,
+   "disabled": 58,
+   "enabled": 58,
+   "protocols": {
+    "ftp": 37,
+    "tcp": 20,
+    "tcp-pkt": 1
+   },
+   "confidence": {
+    "Medium": 32,
+    "-": 24,
+    "High": 2
+   },
+   "severity": {
+    "Major": 30,
+    "Informational": 4,
+    "Minor": 2,
+    "Unknown": 22
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-games.rules": {
+   "bytes": 39021,
+   "disabled": 66,
+   "enabled": 23,
+   "protocols": {
+    "http": 14,
+    "tcp": 4,
+    "dns": 4,
+    "http1": 1
+   },
+   "confidence": {
+    "High": 19,
+    "Medium": 4
+   },
+   "severity": {
+    "Informational": 19,
+    "Major": 1,
+    "Minor": 3
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-hunting.rules": {
+   "bytes": 1001836,
+   "disabled": 104,
+   "enabled": 1430,
+   "protocols": {
+    "http": 696,
+    "tcp": 567,
+    "dns": 64,
+    "tls": 56,
+    "smtp": 18,
+    "http1": 10,
+    "udp": 9,
+    "tcp-pkt": 4
+   },
+   "confidence": {
+    "Medium": 1106,
+    "High": 266,
+    "Low": 57,
+    "-": 1
+   },
+   "severity": {
+    "Informational": 977,
+    "Minor": 165,
+    "Major": 264,
+    "Critical": 8,
+    "Unknown": 16
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-icmp.rules": {
+   "bytes": 34311,
+   "disabled": 91,
+   "enabled": 14,
+   "protocols": {
+    "icmp": 14
+   },
+   "confidence": {
+    "Medium": 14
+   },
+   "severity": {
+    "Informational": 14
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-imap.rules": {
+   "bytes": 15542,
+   "disabled": 16,
+   "enabled": 17,
+   "protocols": {
+    "tcp": 17
+   },
+   "confidence": {
+    "Medium": 15,
+    "High": 1,
+    "-": 1
+   },
+   "severity": {
+    "Major": 5,
+    "Minor": 12
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-inappropriate.rules": {
+   "bytes": 11698,
+   "disabled": 25,
+   "enabled": 1,
+   "protocols": {
+    "http": 1
+   },
+   "confidence": {
+    "High": 1
+   },
+   "severity": {
+    "Minor": 1
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-info.rules": {
+   "bytes": 3225482,
+   "disabled": 813,
+   "enabled": 4552,
+   "protocols": {
+    "tls": 2178,
+    "dns": 1306,
+    "http": 775,
+    "tcp": 170,
+    "udp": 36,
+    "http1": 31,
+    "smb": 20,
+    "tcp-pkt": 13
+   },
+   "confidence": {
+    "High": 4293,
+    "Medium": 236,
+    "Low": 15,
+    "-": 8
+   },
+   "severity": {
+    "Informational": 4296,
+    "Minor": 120,
+    "Major": 123,
+    "Critical": 1,
+    "Unknown": 12
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-ja3.rules": {
+   "bytes": 56692,
+   "enabled": 102,
+   "disabled": 14,
+   "protocols": {
+    "tls": 102
+   },
+   "confidence": {
+    "Low": 100,
+    "High": 1,
+    "Medium": 1
+   },
+   "severity": {
+    "Major": 98,
+    "Critical": 1,
+    "Informational": 3
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-malware.rules": {
+   "bytes": 18027228,
+   "disabled": 7681,
+   "enabled": 19554,
+   "protocols": {
+    "dns": 6925,
+    "tls": 5260,
+    "http": 4858,
+    "tcp": 1187,
+    "http1": 816,
+    "tcp-pkt": 205,
+    "rdp": 118,
+    "udp": 62
+   },
+   "confidence": {
+    "Medium": 3168,
+    "High": 15840,
+    "-": 491,
+    "Low": 55
+   },
+   "severity": {
+    "Major": 15877,
+    "Critical": 3555,
+    "Minor": 102,
+    "Informational": 8,
+    "Unknown": 12
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-misc.rules": {
+   "bytes": 24707,
+   "disabled": 40,
+   "enabled": 21,
+   "protocols": {
+    "tcp": 17,
+    "udp": 2,
+    "http": 2
+   },
+   "confidence": {
+    "-": 21
+   },
+   "severity": {
+    "Informational": 21
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-mobile_malware.rules": {
+   "bytes": 835839,
+   "disabled": 195,
+   "enabled": 1146,
+   "protocols": {
+    "dns": 697,
+    "tls": 244,
+    "http": 185,
+    "http1": 13,
+    "tcp": 7
+   },
+   "confidence": {
+    "Medium": 167,
+    "High": 963,
+    "-": 16
+   },
+   "severity": {
+    "Major": 880,
+    "Critical": 264,
+    "Minor": 2
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-netbios.rules": {
+   "bytes": 366478,
+   "enabled": 392,
+   "disabled": 82,
+   "protocols": {
+    "tcp": 379,
+    "udp": 13
+   },
+   "confidence": {
+    "Medium": 273,
+    "Low": 1,
+    "-": 103,
+    "High": 15
+   },
+   "severity": {
+    "Major": 35,
+    "Informational": 356,
+    "Minor": 1
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-p2p.rules": {
+   "bytes": 50747,
+   "enabled": 85,
+   "disabled": 34,
+   "protocols": {
+    "http": 34,
+    "udp": 25,
+    "tcp": 24,
+    "http1": 2
+   },
+   "confidence": {
+    "High": 73,
+    "Medium": 7,
+    "-": 5
+   },
+   "severity": {
+    "Informational": 73,
+    "Major": 7,
+    "Unknown": 5
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-phishing.rules": {
+   "bytes": 2251724,
+   "disabled": 332,
+   "enabled": 2954,
+   "protocols": {
+    "http": 2275,
+    "dns": 414,
+    "tls": 253,
+    "http1": 10,
+    "tcp-pkt": 1,
+    "tcp": 1
+   },
+   "confidence": {
+    "High": 841,
+    "Medium": 2090,
+    "Low": 16,
+    "-": 7
+   },
+   "severity": {
+    "Major": 1399,
+    "Critical": 1180,
+    "Minor": 371,
+    "Informational": 1,
+    "Unknown": 3
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-pop3.rules": {
+   "bytes": 9530,
+   "disabled": 11,
+   "enabled": 9,
+   "protocols": {
+    "tcp": 9
+   },
+   "confidence": {
+    "Medium": 8,
+    "-": 1
+   },
+   "severity": {
+    "Major": 9
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-remote_access.rules": {
+   "bytes": 66704,
+   "enabled": 87,
+   "disabled": 2,
+   "protocols": {
+    "tls": 32,
+    "dns": 32,
+    "tcp": 12,
+    "http": 9,
+    "udp": 2
+   },
+   "confidence": {
+    "Medium": 8,
+    "High": 75,
+    "-": 4
+   },
+   "severity": {
+    "Unknown": 6,
+    "Informational": 76,
+    "Minor": 3,
+    "Major": 2
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-retired.rules": {
+   "bytes": 361893,
+   "enabled": 417,
+   "disabled": 62,
+   "protocols": {
+    "http": 167,
+    "dns": 88,
+    "http1": 59,
+    "tcp": 58,
+    "tls": 36,
+    "tcp-pkt": 7,
+    "udp": 2
+   },
+   "confidence": {
+    "Low": 21,
+    "High": 313,
+    "Medium": 79,
+    "-": 4
+   },
+   "severity": {
+    "Informational": 19,
+    "Major": 380,
+    "Minor": 7,
+    "Critical": 8,
+    "Unknown": 3
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-rpc.rules": {
+   "bytes": 62524,
+   "enabled": 83,
+   "disabled": 34,
+   "protocols": {
+    "tcp": 45,
+    "udp": 38
+   },
+   "confidence": {
+    "-": 65,
+    "Medium": 12,
+    "High": 6
+   },
+   "severity": {
+    "Informational": 77,
+    "Major": 6
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-scada.rules": {
+   "bytes": 62185,
+   "enabled": 90,
+   "disabled": 2,
+   "protocols": {
+    "http": 33,
+    "tcp": 21,
+    "tls": 20,
+    "tcp-pkt": 15,
+    "ssh": 1
+   },
+   "confidence": {
+    "High": 69,
+    "Medium": 12,
+    "Low": 9
+   },
+   "severity": {
+    "Major": 20,
+    "Informational": 8,
+    "Minor": 62
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-scan.rules": {
+   "bytes": 171170,
+   "enabled": 286,
+   "disabled": 81,
+   "protocols": {
+    "http": 187,
+    "tcp": 51,
+    "udp": 24,
+    "icmp": 12,
+    "http1": 6,
+    "ssh": 2,
+    "ftp": 2,
+    "smtp": 1
+   },
+   "confidence": {
+    "Medium": 176,
+    "High": 96,
+    "-": 9,
+    "Low": 5
+   },
+   "severity": {
+    "Informational": 188,
+    "Major": 47,
+    "Minor": 50,
+    "Critical": 1
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-shellcode.rules": {
+   "bytes": 81340,
+   "disabled": 120,
+   "enabled": 57,
+   "protocols": {
+    "http": 37,
+    "ip": 17,
+    "tcp": 2,
+    "udp": 1
+   },
+   "confidence": {
+    "High": 27,
+    "-": 9,
+    "Medium": 20,
+    "Low": 1
+   },
+   "severity": {
+    "Major": 40,
+    "Minor": 14,
+    "Critical": 3
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-smtp.rules": {
+   "bytes": 13936,
+   "disabled": 9,
+   "enabled": 17,
+   "protocols": {
+    "tcp": 10,
+    "smtp": 7
+   },
+   "confidence": {
+    "Medium": 7,
+    "Low": 3,
+    "-": 7
+   },
+   "severity": {
+    "Informational": 5,
+    "Major": 6,
+    "Unknown": 6
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-snmp.rules": {
+   "bytes": 17425,
+   "disabled": 17,
+   "enabled": 16,
+   "protocols": {
+    "udp": 13,
+    "tcp": 3
+   },
+   "confidence": {
+    "Medium": 8,
+    "-": 8
+   },
+   "severity": {
+    "Informational": 13,
+    "Major": 1,
+    "Minor": 2
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-sql.rules": {
+   "bytes": 217356,
+   "enabled": 191,
+   "disabled": 120,
+   "protocols": {
+    "tcp": 189,
+    "udp": 1,
+    "http": 1
+   },
+   "confidence": {
+    "Medium": 7,
+    "-": 13,
+    "Low": 1,
+    "High": 170
+   },
+   "severity": {
+    "Informational": 19,
+    "Critical": 1,
+    "Major": 171
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-ta_abused_services.rules": {
+   "bytes": 71413,
+   "enabled": 120,
+   "disabled": 5,
+   "protocols": {
+    "dns": 62,
+    "tls": 58
+   },
+   "confidence": {
+    "High": 111,
+    "Medium": 9
+   },
+   "severity": {
+    "Informational": 95,
+    "Major": 7,
+    "Minor": 18
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-telnet.rules": {
+   "bytes": 6531,
+   "enabled": 8,
+   "disabled": 2,
+   "protocols": {
+    "tcp": 8
+   },
+   "confidence": {
+    "Medium": 4,
+    "-": 4
+   },
+   "severity": {
+    "Minor": 1,
+    "Unknown": 4,
+    "Major": 3
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-tftp.rules": {
+   "bytes": 9061,
+   "enabled": 13,
+   "disabled": 7,
+   "protocols": {
+    "udp": 13
+   },
+   "confidence": {
+    "Medium": 6,
+    "-": 6,
+    "High": 1
+   },
+   "severity": {
+    "Informational": 11,
+    "Minor": 1,
+    "Major": 1
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-user_agents.rules": {
+   "bytes": 168493,
+   "enabled": 280,
+   "disabled": 57,
+   "protocols": {
+    "http": 277,
+    "http1": 3
+   },
+   "confidence": {
+    "High": 262,
+    "Medium": 17,
+    "Low": 1
+   },
+   "severity": {
+    "Minor": 48,
+    "Major": 167,
+    "Informational": 65
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-voip.rules": {
+   "bytes": 11059,
+   "enabled": 16,
+   "disabled": 5,
+   "protocols": {
+    "udp": 7,
+    "tcp": 6,
+    "ip": 3
+   },
+   "confidence": {
+    "Medium": 13,
+    "-": 3
+   },
+   "severity": {
+    "Informational": 16
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-web_client.rules": {
+   "bytes": 513640,
+   "enabled": 475,
+   "disabled": 331,
+   "protocols": {
+    "http": 418,
+    "tcp": 32,
+    "dns": 16,
+    "tls": 8,
+    "udp": 1
+   },
+   "confidence": {
+    "Medium": 259,
+    "Low": 35,
+    "High": 132,
+    "-": 49
+   },
+   "severity": {
+    "Major": 397,
+    "Minor": 68,
+    "Critical": 2,
+    "Informational": 8
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-web_server.rules": {
+   "bytes": 531233,
+   "enabled": 721,
+   "disabled": 185,
+   "protocols": {
+    "http": 689,
+    "tcp": 18,
+    "http1": 9,
+    "dns": 4,
+    "snmp": 1
+   },
+   "confidence": {
+    "Medium": 528,
+    "High": 128,
+    "-": 64,
+    "Low": 1
+   },
+   "severity": {
+    "Major": 485,
+    "Minor": 74,
+    "Critical": 77,
+    "Informational": 38,
+    "Unknown": 47
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-web_specific_apps.rules": {
+   "bytes": 5801549,
+   "enabled": 6118,
+   "disabled": 881,
+   "protocols": {
+    "http": 6051,
+    "http1": 35,
+    "tcp": 29,
+    "smtp": 2,
+    "udp": 1
+   },
+   "confidence": {
+    "Low": 697,
+    "High": 1592,
+    "Medium": 3755,
+    "-": 74
+   },
+   "severity": {
+    "Major": 6060,
+    "Critical": 15,
+    "Minor": 24,
+    "Informational": 11,
+    "Unknown": 8
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "emerging-worm.rules": {
+   "bytes": 11293,
+   "disabled": 10,
+   "enabled": 9,
+   "protocols": {
+    "http": 7,
+    "udp": 1,
+    "tcp": 1
+   },
+   "confidence": {
+    "Medium": 9
+   },
+   "severity": {
+    "Informational": 1,
+    "Major": 8
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "threatview_CS_c2.rules": {
+   "bytes": 27022,
+   "enabled": 22,
+   "protocols": {
+    "ip": 22
+   },
+   "confidence": {
+    "-": 22
+   },
+   "severity": {
+    "Major": 22
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  },
+  "tor.rules": {
+   "bytes": 499687,
+   "enabled": 873,
+   "protocols": {
+    "tcp": 873
+   },
+   "confidence": {
+    "-": 873
+   },
+   "severity": {
+    "Informational": 873
+   },
+   "unknown_classtypes": [],
+   "requires": {}
+  }
+ },
+ "flowbits_set": {
+  "ET.Evil": [
+   "botcc.rules",
+   "drop.rules",
+   "dshield.rules"
+  ],
+  "ET.BotccIP": [
+   "botcc.rules"
+  ],
+  "ET.DROPIP": [
+   "drop.rules"
+  ],
+  "ET.DshieldIP": [
+   "dshield.rules"
+  ],
+  "winhlp32": [
+   "emerging-activex.rules"
+  ],
+  "is_proto_irc": [
+   "emerging-chat.rules"
+  ],
+  "ET.gadu.welcome": [
+   "emerging-chat.rules"
+  ],
+  "ET.gadu.loginsent": [
+   "emerging-chat.rules"
+  ],
+  "ET.gadu.loggedin": [
+   "emerging-chat.rules"
+  ],
+  "ET.crypto_drainer_fetch": [
+   "emerging-current_events.rules"
+  ],
+  "ET.memcached.ddos": [
+   "emerging-dos.rules"
+  ],
+  "ms.rdp.synack": [
+   "emerging-dos.rules"
+  ],
+  "ZBLEPON.1": [
+   "emerging-exploit.rules"
+  ],
+  "ET.vmware.2022.22947": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2020-22253_stage2": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-36884.Storm-0978": [
+   "emerging-exploit.rules"
+  ],
+  "ET.eximsmtp": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-42793": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-4966.LeakAttempt": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2017-12629": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-36851": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE20157547.primer": [
+   "emerging-exploit.rules"
+  ],
+  "ET.HB.Request.CI": [
+   "emerging-exploit.rules"
+  ],
+  "ET.HB.Response.CI": [
+   "emerging-exploit.rules"
+  ],
+  "ET.HB.Response.SI": [
+   "emerging-exploit.rules"
+  ],
+  "ET.20203956": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE20206287.2": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE20206287.1": [
+   "emerging-exploit.rules"
+  ],
+  "ET.cve20191653.1": [
+   "emerging-exploit.rules"
+  ],
+  "ET.cve20191653.2": [
+   "emerging-exploit.rules"
+  ],
+  "ET.cve.2021.34473": [
+   "emerging-exploit.rules"
+  ],
+  "ET.proxytoken": [
+   "emerging-exploit.rules"
+  ],
+  "ET.ApacheSpark_UnauthRegisterApplication": [
+   "emerging-exploit.rules"
+  ],
+  "dcerpc.rpcnetlogon.netrsrvreqchal.nullcc": [
+   "emerging-exploit.rules"
+  ],
+  "dcerpc.rpcnetlogon.netrsrvrauth.nosignnoseal": [
+   "emerging-exploit.rules"
+  ],
+  "ET.tvt_stage1": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2020-22253": [
+   "emerging-exploit.rules"
+  ],
+  "ET.GhostCat": [
+   "emerging-exploit.rules"
+  ],
+  "ET.HB.Request.SI": [
+   "emerging-exploit.rules"
+  ],
+  "ET.F5.key": [
+   "emerging-exploit.rules"
+  ],
+  "ETPRO.ETERNALROMANCE": [
+   "emerging-exploit.rules"
+  ],
+  "ET.ETERNALCHAMPIONsync": [
+   "emerging-exploit.rules"
+  ],
+  "ET.ETERNALBLUE": [
+   "emerging-exploit.rules"
+  ],
+  "ttyprompt": [
+   "emerging-exploit.rules"
+  ],
+  "ET.MP4Stagefright": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-22518.req": [
+   "emerging-exploit.rules"
+  ],
+  "ET.Selenium314159.RCE": [
+   "emerging-exploit.rules"
+  ],
+  "ET.Misfortune_Cookie": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-49103.request": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-49105.request": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2024-38063": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2024-20419.request": [
+   "emerging-exploit.rules"
+  ],
+  "ET.2024.8956": [
+   "emerging-exploit.rules"
+  ],
+  "ET.FMFG_CVE-2024-47575": [
+   "emerging-exploit.rules"
+  ],
+  "ET.F5AuthBypass": [
+   "emerging-exploit.rules"
+  ],
+  "ET.SophosAuthBypass": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-46747.pw.request": [
+   "emerging-exploit.rules"
+  ],
+  "ET.Cisco_ABypass": [
+   "emerging-exploit.rules"
+  ],
+  "ET.MSExchange.CVE-2026-62911.WCF": [
+   "emerging-exploit.rules"
+  ],
+  "et.exploitkitlanding": [
+   "emerging-exploit_kit.rules",
+   "emerging-hunting.rules",
+   "emerging-info.rules",
+   "emerging-malware.rules"
+  ],
+  "et.Nuclear.SilverLight": [
+   "emerging-exploit_kit.rules"
+  ],
+  "ET.Fiesta.Exploit.URI": [
+   "emerging-exploit_kit.rules"
+  ],
+  "SunDown.EK": [
+   "emerging-exploit_kit.rules"
+  ],
+  "ET.RIGEKExploit": [
+   "emerging-exploit_kit.rules"
+  ],
+  "ET.DisDain.EK": [
+   "emerging-exploit_kit.rules"
+  ],
+  "ET.Java.FTP.Logon": [
+   "emerging-ftp.rules"
+  ],
+  "ET.SuspExeTLDs": [
+   "emerging-hunting.rules"
+  ],
+  "ET.obfuscator_io_exclusion": [
+   "emerging-hunting.rules"
+  ],
+  "ET.telnet.busybox": [
+   "emerging-hunting.rules"
+  ],
+  "ET.tcpraw.png": [
+   "emerging-hunting.rules"
+  ],
+  "et.DocVBAProject": [
+   "emerging-hunting.rules"
+  ],
+  "ET.bmp_seen": [
+   "emerging-hunting.rules"
+  ],
+  "ET.http.binary": [
+   "emerging-hunting.rules",
+   "emerging-info.rules"
+  ],
+  "ET.generictelegram": [
+   "emerging-hunting.rules"
+  ],
+  "ET.BOM.utf16le": [
+   "emerging-hunting.rules"
+  ],
+  "ET.BOM.utf16be": [
+   "emerging-hunting.rules"
+  ],
+  "ET.BOM.utf32le": [
+   "emerging-hunting.rules"
+  ],
+  "ET.BOM.utf32be": [
+   "emerging-hunting.rules"
+  ],
+  "ET.BOM.utf7": [
+   "emerging-hunting.rules"
+  ],
+  "ET.BOM.utf1": [
+   "emerging-hunting.rules"
+  ],
+  "ET.BOM.utfebcdic": [
+   "emerging-hunting.rules"
+  ],
+  "ET.brooxml": [
+   "emerging-hunting.rules"
+  ],
+  "ET.JS.Obfus.Func": [
+   "emerging-hunting.rules"
+  ],
+  "ET.ZIP.Symlink.Inbound": [
+   "emerging-hunting.rules"
+  ],
+  "ET.implantjs.syn": [
+   "emerging-hunting.rules"
+  ],
+  "ET.VMware.SRP.Auth": [
+   "emerging-hunting.rules"
+  ],
+  "ET.VMware.SRP.Failed": [
+   "emerging-hunting.rules"
+  ],
+  "ET.Socks5.OnionReq": [
+   "emerging-info.rules"
+  ],
+  "ET.Symantec.Site.Download": [
+   "emerging-info.rules"
+  ],
+  "ET.Mcafee.Site.Download": [
+   "emerging-info.rules"
+  ],
+  "ETPRO.Maldoc.dotm": [
+   "emerging-info.rules"
+  ],
+  "ET.http.javaclient": [
+   "emerging-info.rules"
+  ],
+  "ET.GIOPsession": [
+   "emerging-info.rules"
+  ],
+  "ET.ApacheSpark_AuthAttempted": [
+   "emerging-info.rules"
+  ],
+  "ET.Maas.Site.Download": [
+   "emerging-info.rules"
+  ],
+  "et.WinHttpRequest": [
+   "emerging-info.rules"
+  ],
+  "ET.000webhostpost": [
+   "emerging-info.rules"
+  ],
+  "ET.autoit.ua": [
+   "emerging-info.rules"
+  ],
+  "ET.wininet.UA": [
+   "emerging-info.rules"
+  ],
+  "BE.Radmin.Auth.Challenge": [
+   "emerging-info.rules"
+  ],
+  "ET.smb.binary": [
+   "emerging-info.rules"
+  ],
+  "ET.ZoneAlarm.Site.Download": [
+   "emerging-info.rules"
+  ],
+  "ET.http.javaclient.vulnerable": [
+   "emerging-info.rules"
+  ],
+  "dcerpc.rpcnetlogon": [
+   "emerging-info.rules"
+  ],
+  "ET.ciscodcnm.1": [
+   "emerging-info.rules"
+  ],
+  "ET.LDAPSBindRequest": [
+   "emerging-info.rules"
+  ],
+  "ET.RMIRequest": [
+   "emerging-info.rules"
+  ],
+  "ET.LDAPAnonBindRequest": [
+   "emerging-info.rules"
+  ],
+  "ET.LDAPBindRequest": [
+   "emerging-info.rules"
+  ],
+  "ET.ApacheSpark_CE": [
+   "emerging-info.rules"
+  ],
+  "ET.zhtrap1": [
+   "emerging-info.rules"
+  ],
+  "ET.IDriveConnection": [
+   "emerging-info.rules"
+  ],
+  "ET.MSSQL": [
+   "emerging-info.rules"
+  ],
+  "ET.formdata": [
+   "emerging-info.rules"
+  ],
+  "SSlv2.ServerHello": [
+   "emerging-info.rules"
+  ],
+  "ET.pdf.in.smtp.attachment": [
+   "emerging-info.rules"
+  ],
+  "ET.F5.exposed.api": [
+   "emerging-info.rules"
+  ],
+  "HTTP.UncompressedFlash": [
+   "emerging-info.rules"
+  ],
+  "et.http.PK": [
+   "emerging-info.rules"
+  ],
+  "et.JavaArchiveOrClass": [
+   "emerging-info.rules"
+  ],
+  "et.MCOFF": [
+   "emerging-info.rules"
+  ],
+  "ET.atf.in.http": [
+   "emerging-info.rules"
+  ],
+  "ET.EOT.Download": [
+   "emerging-info.rules"
+  ],
+  "ET.ELFDownload": [
+   "emerging-info.rules"
+  ],
+  "ET.Adobe.Site.Download": [
+   "emerging-info.rules"
+  ],
+  "ET.opera.adblock": [
+   "emerging-info.rules"
+  ],
+  "ET.PS.Download": [
+   "emerging-info.rules"
+  ],
+  "ET.bit.do.shortener": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.rar": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.pdf": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.tgz": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.gz": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.zip": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.hta": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.vbs": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.ps": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.rtf": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.pptx": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.ppt": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.xlsx": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.xls": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.docx": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.doc": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost.dll": [
+   "emerging-info.rules"
+  ],
+  "et.MS.XMLHTTP.ip.request": [
+   "emerging-info.rules"
+  ],
+  "ET.armwget": [
+   "emerging-info.rules"
+  ],
+  "et.MS.XMLHTTP.no.exe.request": [
+   "emerging-info.rules"
+  ],
+  "ETPRO.Maldoc.dot": [
+   "emerging-info.rules"
+  ],
+  "min.gethttp": [
+   "emerging-info.rules"
+  ],
+  "exe.no.referer": [
+   "emerging-info.rules"
+  ],
+  "ET.vba-jpg-dl": [
+   "emerging-info.rules"
+  ],
+  "et.MS.WinHttpRequest.no.exe.request": [
+   "emerging-info.rules"
+  ],
+  "et.IE7.NoRef.NoCookie": [
+   "emerging-info.rules"
+  ],
+  "ET.QuickenUpdater": [
+   "emerging-info.rules"
+  ],
+  "ET.gocd.auth": [
+   "emerging-info.rules"
+  ],
+  "ET.Bluetrait.Initial.Checkin": [
+   "emerging-info.rules"
+  ],
+  "ET.Bluetrait.Heartbeat.Checkin": [
+   "emerging-info.rules"
+  ],
+  "ET.INFO.WindowsUpdate": [
+   "emerging-info.rules"
+  ],
+  "ET.pdf.in.http": [
+   "emerging-info.rules"
+  ],
+  "ET.HTA.Download": [
+   "emerging-info.rules"
+  ],
+  "http.dottedquadhost": [
+   "emerging-info.rules"
+  ],
+  "ET.ErlangOTPBanner": [
+   "emerging-info.rules"
+  ],
+  "ET.MongoDB_Auth_Attempt": [
+   "emerging-info.rules"
+  ],
+  "ET.BIGIP.Bash": [
+   "emerging-info.rules"
+  ],
+  "ET.SW.Bookmark": [
+   "emerging-info.rules"
+  ],
+  "ET.QuestKACE.SMB": [
+   "emerging-info.rules"
+  ],
+  "ET.IKE.MS_Sec_VID": [
+   "emerging-info.rules"
+  ],
+  "ET.MSExchange.CVE-2026-62911": [
+   "emerging-info.rules"
+  ],
+  "ET.deimosc2.ja3": [
+   "emerging-ja3.rules"
+  ],
+  "ET.rclone": [
+   "emerging-ja3.rules"
+  ],
+  "ET.cobaltstrike.ja3": [
+   "emerging-ja3.rules"
+  ],
+  "ET.meterpreter.ja3": [
+   "emerging-ja3.rules"
+  ],
+  "ET.rustybuer": [
+   "emerging-ja3.rules"
+  ],
+  "ET.NetWire": [
+   "emerging-malware.rules"
+  ],
+  "ET.Linux.HiddenWasp": [
+   "emerging-malware.rules"
+  ],
+  "ET.Godlua.heartbeat": [
+   "emerging-malware.rules"
+  ],
+  "ET.LinuxAgent.HX": [
+   "emerging-malware.rules"
+  ],
+  "ET.koobfacecheck": [
+   "emerging-malware.rules"
+  ],
+  "ET.Bicololo.Request": [
+   "emerging-malware.rules"
+  ],
+  "ET.Hiloti": [
+   "emerging-malware.rules"
+  ],
+  "ET.BARTALEX": [
+   "emerging-malware.rules"
+  ],
+  "ET.iotreaper": [
+   "emerging-malware.rules"
+  ],
+  "ET.JavaNotJar": [
+   "emerging-malware.rules"
+  ],
+  "ET.webc2": [
+   "emerging-malware.rules"
+  ],
+  "ET.zgRAT": [
+   "emerging-malware.rules"
+  ],
+  "ET.webc2ugx": [
+   "emerging-malware.rules"
+  ],
+  "ET.IIS-Raid.INJ": [
+   "emerging-malware.rules"
+  ],
+  "et.bumblebee": [
+   "emerging-malware.rules"
+  ],
+  "ET.kumquat": [
+   "emerging-malware.rules"
+  ],
+  "ET.easystealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.SockRacketClientChallenge": [
+   "emerging-malware.rules"
+  ],
+  "ET.ssdbackdoor": [
+   "emerging-malware.rules"
+  ],
+  "ET.QBScam.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.wikiloader": [
+   "emerging-malware.rules"
+  ],
+  "ET.misc.phpbackdoor": [
+   "emerging-malware.rules"
+  ],
+  "ET.BackConnect": [
+   "emerging-malware.rules"
+  ],
+  "ET.BunnyLoaderv3.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.BunnyLoaderv3.Heartbeat": [
+   "emerging-malware.rules"
+  ],
+  "ET.BunnyLoaderv3.Tasking": [
+   "emerging-malware.rules"
+  ],
+  "ET.Nukesped": [
+   "emerging-malware.rules"
+  ],
+  "ET.lethic.init": [
+   "emerging-malware.rules"
+  ],
+  "ET.zbot.ua.2106509": [
+   "emerging-malware.rules"
+  ],
+  "ET.centerpos": [
+   "emerging-malware.rules"
+  ],
+  "ET.tigerrat": [
+   "emerging-malware.rules"
+  ],
+  "BS.BPcheckin": [
+   "emerging-malware.rules"
+  ],
+  "ET.WEBC2KT3": [
+   "emerging-malware.rules"
+  ],
+  "ET.IRC.BOT.CntSOCPU": [
+   "emerging-malware.rules"
+  ],
+  "ET.rat.alienspy": [
+   "emerging-malware.rules"
+  ],
+  "ET.NanoCore": [
+   "emerging-malware.rules"
+  ],
+  "ncc.apt10.beacon_send": [
+   "emerging-malware.rules"
+  ],
+  "ETPRO.njratgeneric": [
+   "emerging-malware.rules"
+  ],
+  "ET.TROJAN.Sourtoff": [
+   "emerging-malware.rules"
+  ],
+  "ET.VirLock": [
+   "emerging-malware.rules"
+  ],
+  "ET.Reslurp.D.Client": [
+   "emerging-malware.rules"
+  ],
+  "ET.KLRemote": [
+   "emerging-malware.rules"
+  ],
+  "ET.Linux.Moose": [
+   "emerging-malware.rules"
+  ],
+  "BE.Bandook1.35": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-6": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-7": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-8": [
+   "emerging-malware.rules"
+  ],
+  "ET.bd1": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-9": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-10": [
+   "emerging-malware.rules"
+  ],
+  "ET.asproxfakeav": [
+   "emerging-malware.rules"
+  ],
+  "ET.PNScan.2": [
+   "emerging-malware.rules"
+  ],
+  "ET.OzoneRAT": [
+   "emerging-malware.rules"
+  ],
+  "ET.slightpulseM2": [
+   "emerging-malware.rules"
+  ],
+  "ET.kaseya1": [
+   "emerging-malware.rules"
+  ],
+  "ET.waterdropx": [
+   "emerging-malware.rules"
+  ],
+  "ET.gh0stFmly": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-14": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-16": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-15": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-17": [
+   "emerging-malware.rules"
+  ],
+  "ET.wacatacstealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.NetwireRAT.Client": [
+   "emerging-malware.rules"
+  ],
+  "ET.Netbooka.SessionIDSent": [
+   "emerging-malware.rules"
+  ],
+  "ET.stealc.browsers": [
+   "emerging-malware.rules"
+  ],
+  "ET.stealc.plugins": [
+   "emerging-malware.rules"
+  ],
+  "ET.kaseya2": [
+   "emerging-malware.rules"
+  ],
+  "snake-a8": [
+   "emerging-malware.rules"
+  ],
+  "snake-a4": [
+   "emerging-malware.rules"
+  ],
+  "snake-b81": [
+   "emerging-malware.rules"
+  ],
+  "snake-b8": [
+   "emerging-malware.rules"
+  ],
+  "snake-b41": [
+   "emerging-malware.rules"
+  ],
+  "ET.darkvision_cnc": [
+   "emerging-malware.rules"
+  ],
+  "srvrespghostbins": [
+   "emerging-malware.rules"
+  ],
+  "ET.Socks5Systemz.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.TA422.Mockingbird": [
+   "emerging-malware.rules"
+  ],
+  "mystic_stealer_conn_init": [
+   "emerging-malware.rules"
+  ],
+  "et.x0proto": [
+   "emerging-malware.rules"
+  ],
+  "ET.DarkCometJoin": [
+   "emerging-malware.rules"
+  ],
+  "et.shadyratinit": [
+   "emerging-malware.rules"
+  ],
+  "ET.qarallax": [
+   "emerging-malware.rules"
+  ],
+  "ET.Zberp": [
+   "emerging-malware.rules"
+  ],
+  "ET.Torn.toread_header": [
+   "emerging-malware.rules"
+  ],
+  "BS.BPset": [
+   "emerging-malware.rules"
+  ],
+  "ET.blackmoon": [
+   "emerging-malware.rules"
+  ],
+  "ET.XEHOOK.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.maceframework": [
+   "emerging-malware.rules"
+  ],
+  "ET.DarkGate.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.sharppanda.rtf": [
+   "emerging-malware.rules"
+  ],
+  "ET.mustangpanda.numbymane": [
+   "emerging-malware.rules"
+  ],
+  "ET.nimplant": [
+   "emerging-malware.rules"
+  ],
+  "ET.nginxspy": [
+   "emerging-malware.rules"
+  ],
+  "ET.sarwent.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.xls.dde.drop": [
+   "emerging-malware.rules"
+  ],
+  "ETPRO.Emotet": [
+   "emerging-malware.rules"
+  ],
+  "ET.Sage.Primer": [
+   "emerging-malware.rules"
+  ],
+  "ET.OSX.Mokes": [
+   "emerging-malware.rules"
+  ],
+  "ET.Tinba.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "et.citadel": [
+   "emerging-malware.rules"
+  ],
+  "ET.Drive.DDoS.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.Fareit.chk": [
+   "emerging-malware.rules"
+  ],
+  "ET.WSHRAT.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.Linux.Ngioweb": [
+   "emerging-malware.rules"
+  ],
+  "ET.WireLurkerUA": [
+   "emerging-malware.rules"
+  ],
+  "ET.Chroject": [
+   "emerging-malware.rules"
+  ],
+  "ET.Anunanak.HTTP.2": [
+   "emerging-malware.rules"
+  ],
+  "ET.TA557.20230515.Request": [
+   "emerging-malware.rules"
+  ],
+  "ET.SSLoad1_1.Registration": [
+   "emerging-malware.rules"
+  ],
+  "ET.Vawtrak": [
+   "emerging-malware.rules"
+  ],
+  "ET.zbot.dat": [
+   "emerging-malware.rules"
+  ],
+  "ET.nemucod.exerequest": [
+   "emerging-malware.rules"
+  ],
+  "ET.Proyecto.YopmailLogin": [
+   "emerging-malware.rules"
+  ],
+  "ET.Anuna.Backdoor": [
+   "emerging-malware.rules"
+  ],
+  "ET.TinyNuke": [
+   "emerging-malware.rules"
+  ],
+  "ET.ProcessKiller.Client": [
+   "emerging-malware.rules"
+  ],
+  "ET.SSLoad1_1.TaskingRequest": [
+   "emerging-malware.rules"
+  ],
+  "ET.rm3loader": [
+   "emerging-malware.rules"
+  ],
+  "ETGamut": [
+   "emerging-malware.rules"
+  ],
+  "ET.kimsukymisc": [
+   "emerging-malware.rules"
+  ],
+  "ET.Latrodectus.alive": [
+   "emerging-malware.rules"
+  ],
+  "ET.misc.loader": [
+   "emerging-malware.rules"
+  ],
+  "ET.OrbitalBeamToken": [
+   "emerging-malware.rules"
+  ],
+  "ET.nemucod.pdfrequest": [
+   "emerging-malware.rules"
+  ],
+  "ET.CozyDuke.HTTP": [
+   "emerging-malware.rules"
+  ],
+  "ET.Spyder2023.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.Suspicious.Domain.Fake.Browser": [
+   "emerging-malware.rules"
+  ],
+  "ET.Onelouder.bin": [
+   "emerging-malware.rules"
+  ],
+  "ET.OneLouderHeader": [
+   "emerging-malware.rules"
+  ],
+  "et.GENOME.AV": [
+   "emerging-malware.rules"
+  ],
+  "ET.OrbitalBeamInfo": [
+   "emerging-malware.rules"
+  ],
+  "ET.donotgroup": [
+   "emerging-malware.rules"
+  ],
+  "ET.Kuluoz": [
+   "emerging-malware.rules"
+  ],
+  "ET.APT33CharmingKitten.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.PhpMyAdminBrute.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.Goldoon.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ETPRO.wacatac.b.download": [
+   "emerging-malware.rules"
+  ],
+  "ET.ms08067_header": [
+   "emerging-malware.rules"
+  ],
+  "ET.AutoItDownload": [
+   "emerging-malware.rules"
+  ],
+  "ET.MintStealer.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.MintStealer.Exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.MintStealer.Inject": [
+   "emerging-malware.rules"
+  ],
+  "ET.Patchwork.CnC.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.privateloader.fishy": [
+   "emerging-malware.rules"
+  ],
+  "ET.Ailurophile.Exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.qwerty_stealer.exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.VenomRAT": [
+   "emerging-malware.rules"
+  ],
+  "ET.ExfiltracaoBot": [
+   "emerging-malware.rules"
+  ],
+  "ET.LokiBot": [
+   "emerging-malware.rules"
+  ],
+  "ET.Pushdo.S": [
+   "emerging-malware.rules"
+  ],
+  "ET.StealC.v2": [
+   "emerging-malware.rules"
+  ],
+  "ET.UNK.NSFWBOT": [
+   "emerging-malware.rules"
+  ],
+  "ET.Gremlin.Exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.TerraStealerV2.Exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.RATatouille.Connect": [
+   "emerging-malware.rules"
+  ],
+  "ET.Interlock": [
+   "emerging-malware.rules"
+  ],
+  "ET.CherrySpy.Backdoor.KeyExchange": [
+   "emerging-malware.rules"
+  ],
+  "ET.HATVIBE.Beacon": [
+   "emerging-malware.rules"
+  ],
+  "ET.GorillaBot.Probe": [
+   "emerging-malware.rules"
+  ],
+  "ET.GorillaBot.Config": [
+   "emerging-malware.rules"
+  ],
+  "ET.iplogger.checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.SillyRAT": [
+   "emerging-malware.rules"
+  ],
+  "ET.TinyLoader.C2": [
+   "emerging-malware.rules"
+  ],
+  "ET.TA450.Auth": [
+   "emerging-malware.rules"
+  ],
+  "ET.Vampire.Config": [
+   "emerging-malware.rules"
+  ],
+  "ET.Winos4.Login": [
+   "emerging-malware.rules"
+  ],
+  "ET.iMonitor.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.MEOWBACKCONN": [
+   "emerging-malware.rules"
+  ],
+  "ET.WallStealer.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.Arkanix.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.AuraStealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.EtherRAT.ping": [
+   "emerging-malware.rules"
+  ],
+  "ET.DesckVB.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.upStage": [
+   "emerging-malware.rules"
+  ],
+  "ET.TrustConnectHB": [
+   "emerging-malware.rules"
+  ],
+  "ET.BlackSantaPayload": [
+   "emerging-malware.rules"
+  ],
+  "ET.TrustConnect.Reg": [
+   "emerging-malware.rules"
+  ],
+  "ET.AuraC2": [
+   "emerging-malware.rules"
+  ],
+  "ET.QNAPCrypt.DetailReq": [
+   "emerging-malware.rules"
+  ],
+  "ET.MixShell.herokuapp": [
+   "emerging-malware.rules"
+  ],
+  "ET.MaskGramStealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.italianoStealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.MagicG": [
+   "emerging-malware.rules"
+  ],
+  "ET.sainbox.config": [
+   "emerging-malware.rules"
+  ],
+  "ET.implantjs.ack": [
+   "emerging-malware.rules"
+  ],
+  "ET.RevStealer.Sync": [
+   "emerging-malware.rules"
+  ],
+  "ET.TonRAT": [
+   "emerging-malware.rules"
+  ],
+  "ET.asyncrat": [
+   "emerging-malware.rules"
+  ],
+  "ET.ExvicyPanel": [
+   "emerging-malware.rules"
+  ],
+  "ET.CountLoader": [
+   "emerging-malware.rules"
+  ],
+  "ET.Matanbuchus": [
+   "emerging-malware.rules"
+  ],
+  "ET.StingerRAT.Payload": [
+   "emerging-malware.rules"
+  ],
+  "ET.marcherphish": [
+   "emerging-mobile_malware.rules"
+  ],
+  "et.trickmoconfig": [
+   "emerging-mobile_malware.rules"
+  ],
+  "smb.tree.bind.winreg": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.create.winreg": [
+   "emerging-netbios.rules"
+  ],
+  "dce.iactivation.bind": [
+   "emerging-netbios.rules"
+  ],
+  "dce.isystemactivator.bind": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.bind.irot": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.bind.llsrpc": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.bind.msqueue": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.bind.nddeapi": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.create.nddeapi": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.connect.ipc": [
+   "emerging-netbios.rules"
+  ],
+  "dce.isystemactivator.bind.call.attempt": [
+   "emerging-netbios.rules"
+  ],
+  "netbios.lsass.bind.attempt": [
+   "emerging-netbios.rules"
+  ],
+  "ET.genericphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.appspothosted": [
+   "emerging-phishing.rules"
+  ],
+  "ET.sparkassephishlanding": [
+   "emerging-phishing.rules"
+  ],
+  "ET.Lucy.CredPost": [
+   "emerging-phishing.rules"
+  ],
+  "ET.eduphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.realEDUrequest": [
+   "emerging-phishing.rules"
+  ],
+  "ET.tripod.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.irs.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.webeden.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.myfreesites.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.moonfruit.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.weebly.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.Cryptocurrency_Phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.Fedex_DHL_Phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.adpphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.bofaphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.wpphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.applephish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.GhostFramePhish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.EvilTokens": [
+   "emerging-phishing.rules"
+  ],
+  "ET.DeviceCodePhish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.teamviewerkeepaliveout": [
+   "emerging-remote_access.rules"
+  ],
+  "ET.Wacatac_B_Checkin": [
+   "emerging-retired.rules"
+  ],
+  "ET.Parallax-18": [
+   "emerging-retired.rules"
+  ],
+  "ET.ZenRATPing": [
+   "emerging-retired.rules"
+  ],
+  "ET.ZenRATStatus": [
+   "emerging-retired.rules"
+  ],
+  "ET.ZenRATUpdate": [
+   "emerging-retired.rules"
+  ],
+  "ET.MalformedTLSHB": [
+   "emerging-retired.rules"
+  ],
+  "ET.BellaCiao.UA": [
+   "emerging-retired.rules"
+  ],
+  "ET.IIS-Raid.PING": [
+   "emerging-retired.rules"
+  ],
+  "ET.BunnyLoader.Checkin": [
+   "emerging-retired.rules"
+  ],
+  "ET.BunnyLoader.Tasking": [
+   "emerging-retired.rules"
+  ],
+  "ET.BunnyLoader.Heartbeat": [
+   "emerging-retired.rules"
+  ],
+  "ET.ZenRATModuleRequest": [
+   "emerging-retired.rules"
+  ],
+  "ET.PlanetStealer.Checkin": [
+   "emerging-retired.rules"
+  ],
+  "ET.SSLoad1_1.PayloadRetrieval": [
+   "emerging-retired.rules"
+  ],
+  "ET.XMLRPC.PHP": [
+   "emerging-scan.rules"
+  ],
+  "ET.Tomcat.login.attempt": [
+   "emerging-scan.rules"
+  ],
+  "et.http.hta": [
+   "emerging-web_client.rules"
+  ],
+  "ET.ass.request": [
+   "emerging-web_client.rules"
+  ],
+  "ET.AVI.RIFF.Chunk": [
+   "emerging-web_client.rules"
+  ],
+  "DXF.Ext.Access": [
+   "emerging-web_client.rules"
+  ],
+  "NtDll.ImageBase.Module.Called": [
+   "emerging-web_client.rules"
+  ],
+  "OLE.CompoundFile": [
+   "emerging-web_client.rules"
+  ],
+  "ET.http.rtf.download": [
+   "emerging-web_client.rules"
+  ],
+  "ETPRO.RTF": [
+   "emerging-web_client.rules"
+  ],
+  "ETPRO.Microsoft.Excel": [
+   "emerging-web_client.rules"
+  ],
+  "OLE.WithFlash": [
+   "emerging-web_client.rules"
+  ],
+  "ET.flash.pdf": [
+   "emerging-web_client.rules"
+  ],
+  "ET_Assassin.ses": [
+   "emerging-web_client.rules"
+  ],
+  "Office.UA": [
+   "emerging-web_client.rules"
+  ],
+  "ET.WebDAVURL": [
+   "emerging-web_client.rules"
+  ],
+  "ET.PROPFIND": [
+   "emerging-web_client.rules"
+  ],
+  "et.ddwrt.infodis": [
+   "emerging-web_server.rules"
+  ],
+  "ET.GOOTKIT": [
+   "emerging-web_server.rules"
+  ],
+  "ET.CVE-2022-40684": [
+   "emerging-web_server.rules"
+  ],
+  "ET.BonitaDefaultCreds": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-32243": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-34362.CSRF_TOKEN": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-34362.APIToken": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-22515.step1.request": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-22515.step2.request": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.ScreenConnectAuthBypass.UserCreateAttempt": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.2021.34429.attempt": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-34362.FolderList": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2022-22733.Attempt": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Sharepoint.CVE-2023-24955": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Sharepoint.CVE-2024-38094": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.NextJS.CVE-2024-46982": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.QNAP.CVE-2024-53691.Upload": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.QNAP.CVE-2024-53691.Overwrite": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE_2024_53704": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Netfax.Info_disclosure": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2021-44529.Request": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.ScreenConnectAuthBypass.Attempt": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.VTENext.Bypass": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.GoAnywhere.CVE-2025-10035": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Citrix.CVE_2023_5914": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Adobe.CVE_2025_54236": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.N_able_N_central.CVE_2025_9316": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Citrix_NS.CVE_2026_3055": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Rejetto.CVE-2026-61500": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.TorIP": [
+   "tor.rules"
+  ]
+ },
+ "flowbits_need": {
+  "winhlp32": [
+   "emerging-activex.rules"
+  ],
+  "ET.Adobe.Site.Download": [
+   "emerging-adware_pup.rules",
+   "emerging-malware.rules"
+  ],
+  "ET.ApacheSpark_UnauthRegisterApplication": [
+   "emerging-attack_response.rules"
+  ],
+  "ET.gadu.welcome": [
+   "emerging-chat.rules"
+  ],
+  "ET.gadu.loggedin": [
+   "emerging-chat.rules"
+  ],
+  "ET.gadu.loginsent": [
+   "emerging-chat.rules"
+  ],
+  "ET.crypto_drainer_fetch": [
+   "emerging-current_events.rules"
+  ],
+  "ET.memcached.ddos": [
+   "emerging-dos.rules"
+  ],
+  "ms.rdp.synack": [
+   "emerging-dos.rules"
+  ],
+  "dcerpc.rpcnetlogon": [
+   "emerging-exploit.rules"
+  ],
+  "dcerpc.rpcnetlogon.netrsrvrauth.nosignnoseal": [
+   "emerging-exploit.rules"
+  ],
+  "ET.vmware.2022.22947": [
+   "emerging-exploit.rules"
+  ],
+  "dcerpc.rpcnetlogon.netrsrvreqchal.nullcc": [
+   "emerging-exploit.rules"
+  ],
+  "ET.BonitaDefaultCreds": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2020-22253": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2020-22253_stage2": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-36884.Storm-0978": [
+   "emerging-exploit.rules"
+  ],
+  "ET.eximsmtp": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-42793": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-4966.LeakAttempt": [
+   "emerging-exploit.rules"
+  ],
+  "ET.Misfortune_Cookie": [
+   "emerging-exploit.rules"
+  ],
+  "ETPRO.ETERNALROMANCE": [
+   "emerging-exploit.rules"
+  ],
+  "ET.ETERNALCHAMPIONsync": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2017-12629": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-36851": [
+   "emerging-exploit.rules"
+  ],
+  "ET.http.javaclient": [
+   "emerging-exploit.rules",
+   "emerging-exploit_kit.rules",
+   "emerging-hunting.rules",
+   "emerging-info.rules",
+   "emerging-malware.rules"
+  ],
+  "ET.http.binary": [
+   "emerging-exploit.rules",
+   "emerging-hunting.rules",
+   "emerging-info.rules",
+   "emerging-malware.rules",
+   "emerging-web_client.rules"
+  ],
+  "ZBLEPON.1": [
+   "emerging-exploit.rules"
+  ],
+  "ET.HB.Response.CI": [
+   "emerging-exploit.rules"
+  ],
+  "ET.HB.Request.CI": [
+   "emerging-exploit.rules"
+  ],
+  "ET.HB.Response.SI": [
+   "emerging-exploit.rules"
+  ],
+  "ET.HB.Request.SI": [
+   "emerging-exploit.rules"
+  ],
+  "ET.ApacheSpark_AuthAttempted": [
+   "emerging-exploit.rules"
+  ],
+  "ET.ApacheSpark_CE": [
+   "emerging-exploit.rules",
+   "emerging-info.rules"
+  ],
+  "ET.tvt_stage1": [
+   "emerging-exploit.rules"
+  ],
+  "ET.GhostCat": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-22518.req": [
+   "emerging-exploit.rules"
+  ],
+  "ET.F5.key": [
+   "emerging-exploit.rules"
+  ],
+  "ET.ETERNALBLUE": [
+   "emerging-exploit.rules"
+  ],
+  "ET.20203956": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE20206287.1": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE20206287.2": [
+   "emerging-exploit.rules"
+  ],
+  "ET.cve20191653.1": [
+   "emerging-exploit.rules"
+  ],
+  "ET.cve20191653.2": [
+   "emerging-exploit.rules"
+  ],
+  "ET.cve.2021.34473": [
+   "emerging-exploit.rules"
+  ],
+  "ET.proxytoken": [
+   "emerging-exploit.rules"
+  ],
+  "ET.gocd.auth": [
+   "emerging-exploit.rules"
+  ],
+  "ttyprompt": [
+   "emerging-exploit.rules"
+  ],
+  "et.IE7.NoRef.NoCookie": [
+   "emerging-exploit.rules",
+   "emerging-malware.rules"
+  ],
+  "ET.MP4Stagefright": [
+   "emerging-exploit.rules"
+  ],
+  "ET.Selenium314159.RCE": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-49103.request": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-49105.request": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2024-38063": [
+   "emerging-exploit.rules"
+  ],
+  "ET.FMFG_CVE-2024-47575": [
+   "emerging-exploit.rules"
+  ],
+  "ET.F5AuthBypass": [
+   "emerging-exploit.rules"
+  ],
+  "ET.SophosAuthBypass": [
+   "emerging-exploit.rules"
+  ],
+  "ET.2024.8956": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2024-20419.request": [
+   "emerging-exploit.rules"
+  ],
+  "ET.ErlangOTPBanner": [
+   "emerging-exploit.rules"
+  ],
+  "ET.MongoDB_Auth_Attempt": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE-2023-46747.pw.request": [
+   "emerging-exploit.rules"
+  ],
+  "ET.BIGIP.Bash": [
+   "emerging-exploit.rules"
+  ],
+  "ET.QuestKACE.SMB": [
+   "emerging-exploit.rules"
+  ],
+  "ET.IKE.MS_Sec_VID": [
+   "emerging-exploit.rules"
+  ],
+  "ET.CVE20157547.primer": [
+   "emerging-exploit.rules"
+  ],
+  "ET.Cisco_ABypass": [
+   "emerging-exploit.rules"
+  ],
+  "ET.MSExchange.CVE-2026-62911": [
+   "emerging-exploit.rules"
+  ],
+  "ET.MSExchange.CVE-2026-62911.WCF": [
+   "emerging-exploit.rules"
+  ],
+  "ET.VMware.SRP.Failed": [
+   "emerging-exploit.rules"
+  ],
+  "ET.JavaNotJar": [
+   "emerging-exploit_kit.rules"
+  ],
+  "et.exploitkitlanding": [
+   "emerging-exploit_kit.rules"
+  ],
+  "ET.pdf.in.http": [
+   "emerging-exploit_kit.rules",
+   "emerging-info.rules",
+   "emerging-web_client.rules"
+  ],
+  "ET.Fiesta.Exploit.URI": [
+   "emerging-exploit_kit.rules"
+  ],
+  "et.Nuclear.SilverLight": [
+   "emerging-exploit_kit.rules"
+  ],
+  "et.WinHttpRequest": [
+   "emerging-exploit_kit.rules",
+   "emerging-info.rules"
+  ],
+  "ETPRO.RTF": [
+   "emerging-exploit_kit.rules"
+  ],
+  "HTTP.UncompressedFlash": [
+   "emerging-exploit_kit.rules",
+   "emerging-hunting.rules"
+  ],
+  "ET.DisDain.EK": [
+   "emerging-exploit_kit.rules"
+  ],
+  "ET.opera.adblock": [
+   "emerging-exploit_kit.rules"
+  ],
+  "exe.no.referer": [
+   "emerging-exploit_kit.rules"
+  ],
+  "ET.Java.FTP.Logon": [
+   "emerging-ftp.rules"
+  ],
+  "ET.PS.Download": [
+   "emerging-hunting.rules"
+  ],
+  "ET.obfuscator_io_exclusion": [
+   "emerging-hunting.rules"
+  ],
+  "ET.PROPFIND": [
+   "emerging-hunting.rules",
+   "emerging-web_client.rules"
+  ],
+  "ET.bmp_seen": [
+   "emerging-hunting.rules"
+  ],
+  "et.http.PK": [
+   "emerging-hunting.rules"
+  ],
+  "et.JavaArchiveOrClass": [
+   "emerging-hunting.rules"
+  ],
+  "ET.Suspicious.Domain.Fake.Browser": [
+   "emerging-hunting.rules"
+  ],
+  "http.dottedquadhost": [
+   "emerging-hunting.rules",
+   "emerging-info.rules",
+   "emerging-malware.rules"
+  ],
+  "et.MCOFF": [
+   "emerging-hunting.rules",
+   "emerging-malware.rules"
+  ],
+  "ET.SuspExeTLDs": [
+   "emerging-hunting.rules"
+  ],
+  "ET.armwget": [
+   "emerging-hunting.rules",
+   "emerging-malware.rules"
+  ],
+  "ET.bit.do.shortener": [
+   "emerging-hunting.rules"
+  ],
+  "ET.INFO.WindowsUpdate": [
+   "emerging-hunting.rules",
+   "emerging-info.rules"
+  ],
+  "ET.brooxml": [
+   "emerging-hunting.rules"
+  ],
+  "ET.GoAnywhere.CVE-2025-10035": [
+   "emerging-hunting.rules",
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.VMware.SRP.Auth": [
+   "emerging-hunting.rules"
+  ],
+  "ET.GIOPsession": [
+   "emerging-info.rules"
+  ],
+  "ET.LDAPSBindRequest": [
+   "emerging-info.rules"
+  ],
+  "ET.LDAPAnonBindRequest": [
+   "emerging-info.rules"
+  ],
+  "ET.LDAPBindRequest": [
+   "emerging-info.rules"
+  ],
+  "et.MS.XMLHTTP.no.exe.request": [
+   "emerging-info.rules",
+   "emerging-malware.rules"
+  ],
+  "ET.http.javaclient.vulnerable": [
+   "emerging-info.rules",
+   "emerging-malware.rules"
+  ],
+  "ET.RMIRequest": [
+   "emerging-info.rules"
+  ],
+  "SSlv2.ServerHello": [
+   "emerging-info.rules"
+  ],
+  "ET.zhtrap1": [
+   "emerging-info.rules"
+  ],
+  "ET.ciscodcnm.1": [
+   "emerging-info.rules"
+  ],
+  "ET.F5.exposed.api": [
+   "emerging-info.rules"
+  ],
+  "BE.Radmin.Auth.Challenge": [
+   "emerging-info.rules"
+  ],
+  "min.gethttp": [
+   "emerging-info.rules",
+   "emerging-malware.rules"
+  ],
+  "ET.ELFDownload": [
+   "emerging-info.rules",
+   "emerging-malware.rules"
+  ],
+  "ET.Bluetrait.Initial.Checkin": [
+   "emerging-info.rules"
+  ],
+  "ET.Bluetrait.Heartbeat.Checkin": [
+   "emerging-info.rules"
+  ],
+  "ET.rustybuer": [
+   "emerging-ja3.rules"
+  ],
+  "ET.rclone": [
+   "emerging-ja3.rules"
+  ],
+  "ET.cobaltstrike.ja3": [
+   "emerging-ja3.rules"
+  ],
+  "ET.deimosc2.ja3": [
+   "emerging-ja3.rules"
+  ],
+  "et.x0proto": [
+   "emerging-malware.rules"
+  ],
+  "ET.Onelouder.bin": [
+   "emerging-malware.rules"
+  ],
+  "ET.rat.alienspy": [
+   "emerging-malware.rules"
+  ],
+  "ET.NetWire": [
+   "emerging-malware.rules"
+  ],
+  "ET.smb.binary": [
+   "emerging-malware.rules"
+  ],
+  "ET.Godlua.heartbeat": [
+   "emerging-malware.rules"
+  ],
+  "ET.LinuxAgent.HX": [
+   "emerging-malware.rules"
+  ],
+  "ET.TinyNuke": [
+   "emerging-malware.rules"
+  ],
+  "ET.xls.dde.drop": [
+   "emerging-malware.rules"
+  ],
+  "ET.OzoneRAT": [
+   "emerging-malware.rules"
+  ],
+  "ET.zgRAT": [
+   "emerging-malware.rules"
+  ],
+  "ET.Netbooka.SessionIDSent": [
+   "emerging-malware.rules"
+  ],
+  "ET.nginxspy": [
+   "emerging-malware.rules"
+  ],
+  "ET.nimplant": [
+   "emerging-malware.rules"
+  ],
+  "ET.kaseya1": [
+   "emerging-malware.rules"
+  ],
+  "ET.kaseya2": [
+   "emerging-malware.rules"
+  ],
+  "ET.sharppanda.rtf": [
+   "emerging-malware.rules"
+  ],
+  "ET.IIS-Raid.INJ": [
+   "emerging-malware.rules"
+  ],
+  "ET.kimsukymisc": [
+   "emerging-malware.rules"
+  ],
+  "ET.blackmoon": [
+   "emerging-malware.rules"
+  ],
+  "ET.wikiloader": [
+   "emerging-malware.rules"
+  ],
+  "et.bumblebee": [
+   "emerging-malware.rules"
+  ],
+  "ET.SockRacketClientChallenge": [
+   "emerging-malware.rules"
+  ],
+  "ET.Socks5Systemz.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.maceframework": [
+   "emerging-malware.rules"
+  ],
+  "ET.QBScam.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.TA422.Mockingbird": [
+   "emerging-malware.rules"
+  ],
+  "ET.Latrodectus.alive": [
+   "emerging-malware.rules"
+  ],
+  "ET.misc.loader": [
+   "emerging-malware.rules"
+  ],
+  "ET.misc.phpbackdoor": [
+   "emerging-malware.rules"
+  ],
+  "ET.BackConnect": [
+   "emerging-malware.rules"
+  ],
+  "ET.BunnyLoaderv3.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.BunnyLoaderv3.Heartbeat": [
+   "emerging-malware.rules"
+  ],
+  "ET.BunnyLoaderv3.Tasking": [
+   "emerging-malware.rules"
+  ],
+  "ET.Nukesped": [
+   "emerging-malware.rules"
+  ],
+  "ET.XEHOOK.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.lethic.init": [
+   "emerging-malware.rules"
+  ],
+  "et.shadyratinit": [
+   "emerging-malware.rules"
+  ],
+  "ET.autoit.ua": [
+   "emerging-malware.rules"
+  ],
+  "ET.TROJAN.Sourtoff": [
+   "emerging-malware.rules"
+  ],
+  "ET.Reslurp.D.Client": [
+   "emerging-malware.rules"
+  ],
+  "ET.MSSQL": [
+   "emerging-malware.rules"
+  ],
+  "ET.centerpos": [
+   "emerging-malware.rules"
+  ],
+  "ET.qarallax": [
+   "emerging-malware.rules"
+  ],
+  "ET.Anuna.Backdoor": [
+   "emerging-malware.rules"
+  ],
+  "is_proto_irc": [
+   "emerging-malware.rules"
+  ],
+  "ET.Zberp": [
+   "emerging-malware.rules"
+  ],
+  "ET.Linux.HiddenWasp": [
+   "emerging-malware.rules"
+  ],
+  "ET.Proyecto.YopmailLogin": [
+   "emerging-malware.rules"
+  ],
+  "ET.sarwent.1": [
+   "emerging-malware.rules"
+  ],
+  "ETPRO.Emotet": [
+   "emerging-malware.rules"
+  ],
+  "ET.kumquat": [
+   "emerging-malware.rules"
+  ],
+  "ET.donotgroup": [
+   "emerging-malware.rules"
+  ],
+  "ET.tigerrat": [
+   "emerging-malware.rules"
+  ],
+  "ET.webc2": [
+   "emerging-malware.rules"
+  ],
+  "ET.webc2ugx": [
+   "emerging-malware.rules"
+  ],
+  "ET.Drive.DDoS.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.Hiloti": [
+   "emerging-malware.rules"
+  ],
+  "ET.Tinba.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "et.DocVBAProject": [
+   "emerging-malware.rules"
+  ],
+  "ET.wininet.UA": [
+   "emerging-malware.rules"
+  ],
+  "ET.nemucod.exerequest": [
+   "emerging-malware.rules"
+  ],
+  "ET.nemucod.pdfrequest": [
+   "emerging-malware.rules"
+  ],
+  "et.MS.XMLHTTP.ip.request": [
+   "emerging-malware.rules"
+  ],
+  "ET.OSX.Mokes": [
+   "emerging-malware.rules"
+  ],
+  "ET.NetwireRAT.Client": [
+   "emerging-malware.rules"
+  ],
+  "BE.Bandook1.35": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-6": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-7": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-8": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-9": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-10": [
+   "emerging-malware.rules"
+  ],
+  "ET.slightpulseM2": [
+   "emerging-malware.rules"
+  ],
+  "ET.gh0stFmly": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-14": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-15": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-16": [
+   "emerging-malware.rules"
+  ],
+  "ET.Parallax-17": [
+   "emerging-malware.rules"
+  ],
+  "snake-a8": [
+   "emerging-malware.rules"
+  ],
+  "snake-a4": [
+   "emerging-malware.rules"
+  ],
+  "snake-b81": [
+   "emerging-malware.rules"
+  ],
+  "snake-b8": [
+   "emerging-malware.rules"
+  ],
+  "snake-b41": [
+   "emerging-malware.rules"
+  ],
+  "ET.darkvision_cnc": [
+   "emerging-malware.rules"
+  ],
+  "srvrespghostbins": [
+   "emerging-malware.rules"
+  ],
+  "ET.NanoCore": [
+   "emerging-malware.rules"
+  ],
+  "ET.Spyder2023.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.DarkCometJoin": [
+   "emerging-malware.rules"
+  ],
+  "ET.WEBC2KT3": [
+   "emerging-malware.rules"
+  ],
+  "ET.VirLock": [
+   "emerging-malware.rules"
+  ],
+  "ET.KLRemote": [
+   "emerging-malware.rules"
+  ],
+  "ET.Linux.Moose": [
+   "emerging-malware.rules"
+  ],
+  "ET.Torn.toread_header": [
+   "emerging-malware.rules"
+  ],
+  "ET.waterdropx": [
+   "emerging-malware.rules"
+  ],
+  "ET.wacatacstealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.OneLouderHeader": [
+   "emerging-malware.rules"
+  ],
+  "ET.WireLurkerUA": [
+   "emerging-malware.rules"
+  ],
+  "ET.Chroject": [
+   "emerging-malware.rules"
+  ],
+  "ET.CozyDuke.HTTP": [
+   "emerging-malware.rules"
+  ],
+  "et.MS.WinHttpRequest.no.exe.request": [
+   "emerging-malware.rules"
+  ],
+  "BS.BPset": [
+   "emerging-malware.rules"
+  ],
+  "ncc.apt10.beacon_send": [
+   "emerging-malware.rules"
+  ],
+  "BS.BPcheckin": [
+   "emerging-malware.rules"
+  ],
+  "ET.asproxfakeav": [
+   "emerging-malware.rules"
+  ],
+  "ET.zbot.dat": [
+   "emerging-malware.rules"
+  ],
+  "ETPRO.wacatac.b.download": [
+   "emerging-malware.rules"
+  ],
+  "ET.generictelegram": [
+   "emerging-malware.rules"
+  ],
+  "ET.stealc.browsers": [
+   "emerging-malware.rules"
+  ],
+  "ET.stealc.plugins": [
+   "emerging-malware.rules"
+  ],
+  "ET.ssdbackdoor": [
+   "emerging-malware.rules"
+  ],
+  "ET.easystealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.Linux.Ngioweb": [
+   "emerging-malware.rules"
+  ],
+  "ET.BARTALEX": [
+   "emerging-malware.rules"
+  ],
+  "ET.Kuluoz": [
+   "emerging-malware.rules"
+  ],
+  "ET.zbot.ua.2106509": [
+   "emerging-malware.rules"
+  ],
+  "et.citadel": [
+   "emerging-malware.rules"
+  ],
+  "ET.bd1": [
+   "emerging-malware.rules"
+  ],
+  "ET.Bicololo.Request": [
+   "emerging-malware.rules"
+  ],
+  "ET.DarkGate.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.WSHRAT.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.iotreaper": [
+   "emerging-malware.rules"
+  ],
+  "ETGamut": [
+   "emerging-malware.rules"
+  ],
+  "ET.Vawtrak": [
+   "emerging-malware.rules"
+  ],
+  "ET.OrbitalBeamToken": [
+   "emerging-malware.rules"
+  ],
+  "ET.OrbitalBeamInfo": [
+   "emerging-malware.rules"
+  ],
+  "ET.SSLoad1_1.TaskingRequest": [
+   "emerging-malware.rules"
+  ],
+  "ET.TA557.20230515.Request": [
+   "emerging-malware.rules"
+  ],
+  "ET.ProcessKiller.Client": [
+   "emerging-malware.rules"
+  ],
+  "ET.rm3loader": [
+   "emerging-malware.rules"
+  ],
+  "ET.mustangpanda.numbymane": [
+   "emerging-malware.rules"
+  ],
+  "ET.PNScan.2": [
+   "emerging-malware.rules"
+  ],
+  "ET.Sage.Primer": [
+   "emerging-malware.rules"
+  ],
+  "ET.APT33CharmingKitten.1": [
+   "emerging-malware.rules"
+  ],
+  "ET.Goldoon.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.ms08067_header": [
+   "emerging-malware.rules"
+  ],
+  "ET.AutoItDownload": [
+   "emerging-malware.rules"
+  ],
+  "ET.WebDAVURL": [
+   "emerging-malware.rules"
+  ],
+  "ET.MintStealer.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.MintStealer.Exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.MintStealer.Inject": [
+   "emerging-malware.rules"
+  ],
+  "ET.Patchwork.CnC.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.Ailurophile.Exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.qwerty_stealer.exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.ExfiltracaoBot": [
+   "emerging-malware.rules"
+  ],
+  "ET.SSLoad1_1.Registration": [
+   "emerging-malware.rules"
+  ],
+  "ET.LokiBot": [
+   "emerging-malware.rules"
+  ],
+  "ET.Pushdo.S": [
+   "emerging-malware.rules"
+  ],
+  "ET.Winos4.Login": [
+   "emerging-malware.rules"
+  ],
+  "ET.StealC.v2": [
+   "emerging-malware.rules"
+  ],
+  "ET.UNK.NSFWBOT": [
+   "emerging-malware.rules"
+  ],
+  "ET.Gremlin.Exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.TerraStealerV2.Exfil": [
+   "emerging-malware.rules"
+  ],
+  "ET.RATatouille.Connect": [
+   "emerging-malware.rules"
+  ],
+  "ET.Interlock": [
+   "emerging-malware.rules"
+  ],
+  "ET.CherrySpy.Backdoor.KeyExchange": [
+   "emerging-malware.rules"
+  ],
+  "ET.HATVIBE.Beacon": [
+   "emerging-malware.rules"
+  ],
+  "ET.ZoneAlarm.Site.Download": [
+   "emerging-malware.rules"
+  ],
+  "ET.QuickenUpdater": [
+   "emerging-malware.rules"
+  ],
+  "ET.Symantec.Site.Download": [
+   "emerging-malware.rules"
+  ],
+  "ET.Maas.Site.Download": [
+   "emerging-malware.rules"
+  ],
+  "ET.Mcafee.Site.Download": [
+   "emerging-malware.rules"
+  ],
+  "ET.GorillaBot.Probe": [
+   "emerging-malware.rules"
+  ],
+  "ET.GorillaBot.Config": [
+   "emerging-malware.rules"
+  ],
+  "ET.iplogger.checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.SillyRAT": [
+   "emerging-malware.rules"
+  ],
+  "ET.TinyLoader.C2": [
+   "emerging-malware.rules"
+  ],
+  "ET.TA450.Auth": [
+   "emerging-malware.rules"
+  ],
+  "ET.Vampire.Config": [
+   "emerging-malware.rules"
+  ],
+  "ET.iMonitor.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.MEOWBACKCONN": [
+   "emerging-malware.rules"
+  ],
+  "ET.WallStealer.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.Arkanix.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.AuraStealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.EtherRAT.ping": [
+   "emerging-malware.rules"
+  ],
+  "ET.DesckVB.Checkin": [
+   "emerging-malware.rules"
+  ],
+  "ET.upStage": [
+   "emerging-malware.rules"
+  ],
+  "ET.TrustConnectHB": [
+   "emerging-malware.rules"
+  ],
+  "ET.BlackSantaPayload": [
+   "emerging-malware.rules"
+  ],
+  "ET.TrustConnect.Reg": [
+   "emerging-malware.rules"
+  ],
+  "ET.AuraC2": [
+   "emerging-malware.rules"
+  ],
+  "ET.QNAPCrypt.DetailReq": [
+   "emerging-malware.rules"
+  ],
+  "ET.Socks5.OnionReq": [
+   "emerging-malware.rules"
+  ],
+  "ET.MixShell.herokuapp": [
+   "emerging-malware.rules"
+  ],
+  "ET.MaskGramStealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.italianoStealer": [
+   "emerging-malware.rules"
+  ],
+  "ET.MagicG": [
+   "emerging-malware.rules"
+  ],
+  "ET.sainbox.config": [
+   "emerging-malware.rules"
+  ],
+  "ET.implantjs.ack": [
+   "emerging-malware.rules"
+  ],
+  "ET.implantjs.syn": [
+   "emerging-malware.rules"
+  ],
+  "ET.RevStealer.Sync": [
+   "emerging-malware.rules"
+  ],
+  "ET.TonRAT": [
+   "emerging-malware.rules"
+  ],
+  "ET.asyncrat": [
+   "emerging-malware.rules"
+  ],
+  "ET.ExvicyPanel": [
+   "emerging-malware.rules"
+  ],
+  "ET.CountLoader": [
+   "emerging-malware.rules"
+  ],
+  "ET.Matanbuchus": [
+   "emerging-malware.rules"
+  ],
+  "ET.StingerRAT.Payload": [
+   "emerging-malware.rules"
+  ],
+  "ET.marcherphish": [
+   "emerging-mobile_malware.rules"
+  ],
+  "et.trickmoconfig": [
+   "emerging-mobile_malware.rules"
+  ],
+  "smb.tree.bind.winreg": [
+   "emerging-netbios.rules"
+  ],
+  "dce.isystemactivator.bind": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.bind.msqueue": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.bind.irot": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.bind.nddeapi": [
+   "emerging-netbios.rules"
+  ],
+  "dce.iactivation.bind": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.bind.llsrpc": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.connect.ipc": [
+   "emerging-netbios.rules"
+  ],
+  "netbios.lsass.bind.attempt": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.create.winreg": [
+   "emerging-netbios.rules"
+  ],
+  "smb.tree.create.nddeapi": [
+   "emerging-netbios.rules"
+  ],
+  "dce.isystemactivator.bind.call.attempt": [
+   "emerging-netbios.rules"
+  ],
+  "ET.genericphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.wpphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.appspothosted": [
+   "emerging-phishing.rules"
+  ],
+  "ET.sparkassephishlanding": [
+   "emerging-phishing.rules"
+  ],
+  "ET.Lucy.CredPost": [
+   "emerging-phishing.rules"
+  ],
+  "ET.Fedex_DHL_Phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.webeden.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.myfreesites.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.tripod.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.moonfruit.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.weebly.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.adpphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.realEDUrequest": [
+   "emerging-phishing.rules"
+  ],
+  "ET.000webhostpost": [
+   "emerging-phishing.rules"
+  ],
+  "ET.irs.phish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.bofaphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.applephish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.eduphish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.GhostFramePhish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.EvilTokens": [
+   "emerging-phishing.rules"
+  ],
+  "ET.DeviceCodePhish": [
+   "emerging-phishing.rules"
+  ],
+  "ET.teamviewerkeepaliveout": [
+   "emerging-remote_access.rules"
+  ],
+  "ET.Wacatac_B_Checkin": [
+   "emerging-retired.rules"
+  ],
+  "ET.Parallax-18": [
+   "emerging-retired.rules"
+  ],
+  "ET.BellaCiao.UA": [
+   "emerging-retired.rules"
+  ],
+  "ET.ZenRATModuleRequest": [
+   "emerging-retired.rules"
+  ],
+  "ET.ZenRATUpdate": [
+   "emerging-retired.rules"
+  ],
+  "ET.ZenRATStatus": [
+   "emerging-retired.rules"
+  ],
+  "ET.ZenRATPing": [
+   "emerging-retired.rules"
+  ],
+  "ET.MalformedTLSHB": [
+   "emerging-retired.rules"
+  ],
+  "ET.BunnyLoader.Tasking": [
+   "emerging-retired.rules"
+  ],
+  "ET.IIS-Raid.PING": [
+   "emerging-retired.rules"
+  ],
+  "ET.BunnyLoader.Heartbeat": [
+   "emerging-retired.rules"
+  ],
+  "ET.SSLoad1_1.PayloadRetrieval": [
+   "emerging-retired.rules"
+  ],
+  "ET.BunnyLoader.Checkin": [
+   "emerging-retired.rules"
+  ],
+  "ET.PlanetStealer.Checkin": [
+   "emerging-retired.rules"
+  ],
+  "ET.Tomcat.login.attempt": [
+   "emerging-scan.rules"
+  ],
+  "ET.XMLRPC.PHP": [
+   "emerging-scan.rules"
+  ],
+  "ET.telnet.busybox": [
+   "emerging-telnet.rules"
+  ],
+  "ET.AVI.RIFF.Chunk": [
+   "emerging-web_client.rules"
+  ],
+  "DXF.Ext.Access": [
+   "emerging-web_client.rules"
+  ],
+  "Office.UA": [
+   "emerging-web_client.rules"
+  ],
+  "ET.JS.Obfus.Func": [
+   "emerging-web_client.rules"
+  ],
+  "OLE.CompoundFile": [
+   "emerging-web_client.rules"
+  ],
+  "ET.ass.request": [
+   "emerging-web_client.rules"
+  ],
+  "et.http.hta": [
+   "emerging-web_client.rules"
+  ],
+  "ET.flash.pdf": [
+   "emerging-web_client.rules"
+  ],
+  "ET_Assassin.ses": [
+   "emerging-web_client.rules"
+  ],
+  "NtDll.ImageBase.Module.Called": [
+   "emerging-web_client.rules"
+  ],
+  "ET.CVE-2022-40684": [
+   "emerging-web_server.rules"
+  ],
+  "et.ddwrt.infodis": [
+   "emerging-web_server.rules"
+  ],
+  "ET.GOOTKIT": [
+   "emerging-web_server.rules"
+  ],
+  "ET.SW.Bookmark": [
+   "emerging-web_server.rules"
+  ],
+  "ET.CVE-2023-32243": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-34362.CSRF_TOKEN": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-34362.APIToken": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-34362.FolderList": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-22515.step1.request": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2023-22515.step2.request": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.ScreenConnectAuthBypass.Attempt": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.ScreenConnectAuthBypass.UserCreateAttempt": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.2021.34429.attempt": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2022-22733.Attempt": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Sharepoint.CVE-2023-24955": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Sharepoint.CVE-2024-38094": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.NextJS.CVE-2024-46982": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.ZIP.Symlink.Inbound": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.QNAP.CVE-2024-53691.Upload": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.QNAP.CVE-2024-53691.Overwrite": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE-2021-44529.Request": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.CVE_2024_53704": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Netfax.Info_disclosure": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.VTENext.Bypass": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Citrix.CVE_2023_5914": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Adobe.CVE_2025_54236": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.N_able_N_central.CVE_2025_9316": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Citrix_NS.CVE_2026_3055": [
+   "emerging-web_specific_apps.rules"
+  ],
+  "ET.Rejetto.CVE-2026-61500": [
+   "emerging-web_specific_apps.rules"
+  ]
+ }
+}

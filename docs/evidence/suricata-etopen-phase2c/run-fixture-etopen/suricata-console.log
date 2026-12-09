@@ -1,0 +1,7 @@
+Info: win32-service: Running as service: no
+i: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+i: runmodes: thread stack size of 0 too small: setting to 512k
+W: suricata: setrlimit unavailable.
+i: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 36 packets, 2536 bytes

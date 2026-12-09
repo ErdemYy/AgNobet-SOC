@@ -1,0 +1,6 @@
+NormalizationResult events: 13 rejected: n/a
+top keys: ['app_protocol', 'attributes', 'community_id', 'dst_ip', 'dst_port', 'id', 'ingested_at', 'kind', 'observed_at', 'provenance', 'schema_version', 'sensor_id', 'source', 'src_ip', 'src_port', 'transport']
+origins: Counter({'lab_simulation': 13})
+producers/sensors: Counter({'suricata-offline': 13, '26621e02-ded9-5401-aa85-74ef5cf2ebb2': 13})
+event classes: Counter({'flow': 6, 'dns': 4, 'ids_alert': 1, 'http': 1, 'ssh': 1})
+rulesets: Counter({'agnobet-fixture+etopen-experimental-v1': 13})

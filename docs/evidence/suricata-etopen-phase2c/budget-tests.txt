@@ -1,0 +1,27 @@
+==== T-all-enabled
+      9 2026-12-09 21:52:41 Error: detect-parse: unknown rule keyword 'file.magic'.
+      1 2026-12-09 21:52:43 Error: suricata: Loading signatures failed.
+      1 2026-12-09 21:52:43 Info: detect: 1 rule files processed. 53200 rules successfully loaded, 9 rules failed, 0 rules skipped
+      9 E: detect-parse: unknown rule keyword 'file.magic'.
+      1 E: suricata: Loading signatures failed.
+==== T-all-enabled-nonfatal
+      9 2026-12-09 21:52:53 Error: detect-parse: unknown rule keyword 'file.magic'.
+      1 2026-12-09 21:52:55 Error: suricata: Loading signatures failed.
+      1 2026-12-09 21:52:55 Info: detect: 1 rule files processed. 53200 rules successfully loaded, 9 rules failed, 0 rules skipped
+      9 E: detect-parse: unknown rule keyword 'file.magic'.
+      1 E: suricata: Loading signatures failed.
+==== T-all-nomagic
+      1 2026-12-09 21:53:07 Info: detect: 1 rule files processed. 53200 rules successfully loaded, 0 rules failed, 0 rules skipped
+      1 2026-12-09 21:53:07 Info: detect: 53205 signatures processed. 1325 are IP-only rules, 4550 are inspecting packet payload, 47287 inspect application layer, 0 are decoder event only
+      1 2026-12-09 21:53:08 Error: mem: Out of memory. The engine cannot be initialized. Exiting...
+      1 2026-12-09 21:53:08 Error: mem: SCRealloc failed: Not enough space, while trying to allocate 33554432 bytes
+      1 E: mem: Out of memory. The engine cannot be initialized. Exiting...
+      1 E: mem: SCRealloc failed: Not enough space, while trying to allocate 33554432 bytes
+
+==== peak memory (GetProcessMemoryInfo on the suricata.exe handle; Job Object limit 512 MiB, kill-on-close)
+pack (17 361 rules) -T --init-errors-fatal : exit 0x0  peak WS 466.2 MiB  peak commit 465.0 MiB  2.25 s
+pack (17 361 rules) -T (non-fatal)         : exit 0x0  peak WS 464.9 MiB  peak commit 463.2 MiB  2.60 s
+fixture + pack, -r fixture PCAP           : exit 0x0  peak WS 466.4 MiB  peak commit 464.6 MiB  2.79 s
+all enabled (53 209) -T fatal             : exit 0x1  peak WS 312.8 MiB  (stopped at rule parsing: 9 x file.magic)
+all enabled minus file.magic (53 200) -T  : exit 0x1  peak WS 500.4 MiB  peak commit 521.1 MiB  -> engine OOM inside the job, exited by itself
+reference: fixture rules only (Phase 2B)  : peak WS 52.5 MiB  peak commit 43.9 MiB

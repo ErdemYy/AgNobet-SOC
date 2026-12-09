@@ -1,0 +1,38 @@
+{
+  "cmd_flags": [
+    "-c",
+    "-S",
+    "--init-errors-fatal",
+    "--runmode",
+    "-r",
+    "-l"
+  ],
+  "exit_hex": "0x0",
+  "seconds": 2.79,
+  "peak_working_set_mib": 466.4,
+  "peak_commit_mib": 464.6,
+  "errors": [],
+  "warnings": [
+    "W: suricata: setrlimit unavailable."
+  ],
+  "unexpected_warnings": [],
+  "combined_rules_sha256": "feba625e2d917da73b626714a016c9e4f2e7d933974ad0128431192b286cc8ef",
+  "pcap_sha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+  "records": 13,
+  "event_types": {
+    "dns": 4,
+    "alert": 1,
+    "http": 1,
+    "ssh": 1,
+    "flow": 6
+  },
+  "alerts": [
+    {
+      "sid": 9000001,
+      "msg": "AGNOBET FIXTURE canary URI (harmless local test rule)",
+      "src": "10.20.0.10:41000",
+      "dst": "10.20.0.80:80",
+      "proto": "http"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+ "rules": 17361,
+ "noalert_setters": 77,
+ "detection_kinds": {
+  "DNS sorgusu: bilinen kötü amaçlı/C2 alan adı": 6245,
+  "TLS SNI: bilinen C2/kötü amaçlı alan adı": 4625,
+  "HTTP: C2 check-in, yük indirme, istek kalıbı": 4233,
+  "TLS sertifika alanı: kötü amaçlı sertifika": 992,
+  "TCP/UDP yük imzası (protokolsüz C2 / exploit baytı)": 954,
+  "diğer (rdp)": 118,
+  "diğer (smtp)": 57,
+  "diğer (dns)": 47,
+  "IP listesi: C2 adresine bağlantı": 35,
+  "diğer (icmp)": 15,
+  "diğer (ftp)": 13,
+  "diğer (ssh)": 10,
+  "diğer (smb)": 8,
+  "diğer (tls)": 3,
+  "diğer (ftp-data)": 2,
+  "diğer (tcp-pkt)": 2,
+  "diğer (bittorrent-dht)": 1,
+  "diğer (sip)": 1
+ },
+ "msg_prefix": {
+  "ET MALWARE": 15769,
+  "ET EXPLOIT": 824,
+  "ET ATTACK_RESPONSE": 487,
+  "ET WEB_SERVER": 116,
+  "ET CURRENT_EVENTS": 49,
+  "ET INFO": 29,
+  "ET SHELLCODE": 24,
+  "ET Threatview.io": 22,
+  "ET COINMINER": 17,
+  "ET DNS": 6,
+  "ET HUNTING": 5,
+  "ET CNC": 5
+ },
+ "classtypes": {
+  "domain-c2": 7000,
+  "trojan-activity": 6648,
+  "command-and-control": 2102,
+  "attempted-admin": 649,
+  "targeted-activity": 293,
+  "web-application-attack": 159,
+  "social-engineering": 148,
+  "attempted-user": 82,
+  "bad-unknown": 65,
+  "coin-mining": 37
+ },
+ "with_cve_reference": 614,
+ "created_year": {
+  "2010": 73,
+  "2011": 50,
+  "2012": 22,
+  "2013": 54,
+  "2014": 67,
+  "2015": 82,
+  "2016": 191,
+  "2017": 272,
+  "2018": 413,
+  "2019": 796,
+  "2020": 1285,
+  "2021": 1411,
+  "2022": 1722,
+  "2023": 1493,
+  "2024": 2886,
+  "2025": 4151,
+  "2026": 2393
+ },
+ "updated_year": {
+  "2019": 224,
+  "2020": 1017,
+  "2021": 568,
+  "2022": 733,
+  "2023": 877,
+  "2024": 7256,
+  "2025": 3718,
+  "2026": 2968
+ },
+ "sample_msgs": {
+  "TCP/UDP yük imzası (protokolsüz C2 / exploit baytı)": [
+   "ET EXPLOIT Pwdump3e Session Established Reg-Entry port 139",
+   "ET EXPLOIT Pwdump3e Session Established Reg-Entry port 445",
+   "ET EXPLOIT NTDump Session Established Reg-Entry port 139"
+  ],
+  "HTTP: C2 check-in, yük indirme, istek kalıbı": [
+   "ET MALWARE Zlob User Agent - updating (internetsecurity)",
+   "ET MALWARE Generic.Malware.SFL User-Agent (Rescue/9.11)",
+   "ET MALWARE Backdoor.Irc.MFV User Agent Detected (IRC-U)"
+  ],
+  "DNS sorgusu: bilinen kötü amaçlı/C2 alan adı": [
+   "ET MALWARE DNS query for Morto RDP worm related domain qfsl.net",
+   "ET MALWARE DNS query for Morto RDP worm related domain jaifr.com",
+   "ET MALWARE DNS query for Morto RDP worm related domain jifr.net"
+  ],
+  "TLS sertifika alanı: kötü amaçlı sertifika": [
+   "ET MALWARE ABUSE.CH SSL Fingerprint Blacklist Malicious SSL certificate detected (Likely Shylock/URLzone/Gootk",
+   "ET MALWARE Fake Virtually SSL Cert APT1",
+   "ET MALWARE EMAIL SSL Cert APT1"
+  ],
+  "diğer (dns)": [
+   "ET MALWARE DNS Reply Sinkhole - Microsoft - 131.253.18.11-12",
+   "ET MALWARE DNS Reply Sinkhole - Microsoft - 199.2.137.0/24",
+   "ET DNS Reply Sinkhole - sinkhole.cert.pl 148.81.111.111"
+  ],
+  "diğer (icmp)": [
+   "ET MALWARE NanoLocker Check-in (ICMP) M1",
+   "ET MALWARE Trickbot/Anchor ICMP Request",
+   "ET MALWARE Trickbot Anchor ICMP Request"
+  ],
+  "diğer (tls)": [
+   "ET MALWARE ABUSE.CH SSL Blacklist Malicious SSL certificate detected (Dridex)",
+   "ET MALWARE Observed OSX/Silver Sparrow Download Domain in TLS SNI",
+   "ET MALWARE Observed OSX/Silver Sparrow Download Domain in TLS SNI"
+  ],
+  "IP listesi: C2 adresine bağlantı": [
+   "ET SHELLCODE Linux/x86-64 - Polymorphic Flush IPTables Shellcode",
+   "ET SHELLCODE Linux/x86-64 - Polymorphic Setuid(0) & Execve(/bin/sh) Shellcode",
+   "ET SHELLCODE Linux/x86-64 - Reverse Shell Shellcode"
+  ],
+  "TLS SNI: bilinen C2/kötü amaçlı alan adı": [
+   "ET MALWARE OSX/Proton.B Domain in SNI",
+   "ET MALWARE OSX/Proton.C/D Domain (eltima .in in TLS SNI)",
+   "ET MALWARE OSX/Proton.C/D Domain (handbrakestore .com in TLS SNI)"
+  ],
+  "diğer (smtp)": [
+   "ET EXPLOIT Exim4 UAF Attempt (BDAT with non-printable chars)",
+   "ET EXPLOIT Exim Internet Mailer Remote Code Execution",
+   "ET EXPLOIT Ghostscript setpattern type confusion attempt (SMTP)"
+  ],
+  "diğer (ftp)": [
+   "ET EXPLOIT FTPShell client Stack Buffer Overflow",
+   "ET MALWARE MSIL.Orion Stealer Exfil via FTP",
+   "ET MALWARE [TGI] Py.Machete FTP Exfil 1"
+  ],
+  "diğer (smb)": [
+   "ET MALWARE Covenant .NET Framework P2P C&C Protocol Gruntsvc Named Pipe Interaction",
+   "ET EXPLOIT CreateService via SMB to Reset-ComputerMachinePassword - Observed Post Zerologon Activity",
+   "ET INFO Quest KACE Desktop Authority Server SMB Named Pipe Create"
+  ],
+  "diğer (ftp-data)": [
+   "ET MALWARE Kimsuky Related Malicious VBScript Inbound M3",
+   "ET MALWARE Kimsuky Related Malicious VBScript Inbound M4"
+  ],
+  "diğer (ssh)": [
+   "ET MALWARE [NCSC] Pygmy Goat SSH Banner",
+   "ET MALWARE Cindy C2 SSH Server Banner",
+   "ET MALWARE Moonly C2 SSH Server Banner"
+  ],
+  "diğer (rdp)": [
+   "ET MALWARE Observed Rogue RDP (UAC-0215) Domain (ca-central-1.awsplatform.online In TLS RDP Traffic)",
+   "ET MALWARE Observed Rogue RDP (UAC-0215) Domain (ca-west-1.mfa-gov.cloud In TLS RDP Traffic)",
+   "ET MALWARE Observed Rogue RDP (UAC-0215) Domain (central-2-aws.ua-aws.army In TLS RDP Traffic)"
+  ],
+  "diğer (tcp-pkt)": [
+   "ET MALWARE implant.js CnC Activity (Evil DBG_CMD_* Sent)",
+   "ET MALWARE implant.js CnC Activity (DBG_RESP_* Sent)"
+  ],
+  "diğer (bittorrent-dht)": [
+   "ET MALWARE PeerBlight BitTorrent DHT CnC Checkin"
+  ],
+  "diğer (sip)": [
+   "ET EXPLOIT HP Poly VVX 450 VoIP Unauthenticated Buffer Overflow (CVE-2026-0826)"
+  ]
+ }
+}

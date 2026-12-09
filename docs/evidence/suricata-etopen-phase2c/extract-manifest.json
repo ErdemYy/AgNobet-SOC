@@ -1,0 +1,311 @@
+{
+ "archive_sha256": "de3a777b82e46b814e5cfc44fa6b17d97c8a4b9338ffc46fe9f5be953884e52f",
+ "files": [
+  {
+   "name": "rules/BSD-License.txt",
+   "size": 1673,
+   "sha256": "2fba5e256c061fd24855c2a46d2ecf9f4eed7869cdf3b5a22d53fc26578ae906"
+  },
+  {
+   "name": "rules/LICENSE",
+   "size": 2243,
+   "sha256": "03ecce62500a3fbc131dc41b99b3e69632101542e3fc9a303698ef8578c4d4b3"
+  },
+  {
+   "name": "rules/botcc.portgrouped.rules",
+   "size": 2114,
+   "sha256": "3daac5427d24c2b31c9d92fb0e28215f1ee8e36012691f4c9f88585370753b7a"
+  },
+  {
+   "name": "rules/botcc.rules",
+   "size": 4711,
+   "sha256": "a094d12ab3029aafa0dd8ef477df1a59d54169391949ea8bb8c83aa609bd1d71"
+  },
+  {
+   "name": "rules/ciarmy.rules",
+   "size": 335136,
+   "sha256": "514f31be8d77fbfd2b6fc01169beea5114dc0ecc02e9403bcd3b1b5db112f207"
+  },
+  {
+   "name": "rules/classification.config",
+   "size": 3245,
+   "sha256": "94d360a6a9b47e4d5658b1bf9050407fff8317f47c295c8a801dbc3ecc982bad"
+  },
+  {
+   "name": "rules/compromised-ips.txt",
+   "size": 22750,
+   "sha256": "9cf206b40a7b9dc94dafe830c4c64ba2daf4c41afbeaa0720f96ea6a52faebab"
+  },
+  {
+   "name": "rules/compromised.rules",
+   "size": 48051,
+   "sha256": "aedc93be514fde0d9ec4e130283ba64b963f9dbfadcb4a998e311285bc815607"
+  },
+  {
+   "name": "rules/drop.rules",
+   "size": 56057,
+   "sha256": "593727f6e6f192c3b4ba9bea3db1e31ad219d51971883f6c3836e569a160d85a"
+  },
+  {
+   "name": "rules/dshield.rules",
+   "size": 2666,
+   "sha256": "3fb5d3ee7963c6f61c609d97bb74800158de5d2e410b4389479bba9f6ee32c11"
+  },
+  {
+   "name": "rules/emerging-activex.rules",
+   "size": 381671,
+   "sha256": "8a5b646620841fd88c1afaf208e9c339400da881ca7e9bcb4ad017da4ee55d75"
+  },
+  {
+   "name": "rules/emerging-adware_pup.rules",
+   "size": 662718,
+   "sha256": "dc479cc0e9bec5721f690efeb586e5d807b65a95a000331c31b7f2191c392f5a"
+  },
+  {
+   "name": "rules/emerging-attack_response.rules",
+   "size": 662675,
+   "sha256": "160d1b4af312ebb302e502181ec3ce0b1c15284b902f2cc614036fda0e3aeb9a"
+  },
+  {
+   "name": "rules/emerging-chat.rules",
+   "size": 29201,
+   "sha256": "c736227d796ae0521350a3245af67e74f3bb707da79a0bdc6024c52696232e50"
+  },
+  {
+   "name": "rules/emerging-coinminer.rules",
+   "size": 20222,
+   "sha256": "4668e35666896c1d31c2052d24149b920005d99e206602e48c2982296e8e3630"
+  },
+  {
+   "name": "rules/emerging-current_events.rules",
+   "size": 145918,
+   "sha256": "5390495bb4d03ec2267883235f026551850c669c3eff4557dd6766d5b50f25bb"
+  },
+  {
+   "name": "rules/emerging-deleted.rules",
+   "size": 1828970,
+   "sha256": "76b6a1fdf92939ea772a39ea6cecd6ee03813ee4ab7580ac891ebff4772a9189"
+  },
+  {
+   "name": "rules/emerging-dns.rules",
+   "size": 22103,
+   "sha256": "30f7c5e9a26c56ce2e12d613061c782d61e05b8236c628dde8c867b5413bdf3b"
+  },
+  {
+   "name": "rules/emerging-dos.rules",
+   "size": 70124,
+   "sha256": "1f947b87792bada09a5aabd0dc9cbb2f039ef64712aa403d8ef6d6e10f839872"
+  },
+  {
+   "name": "rules/emerging-dyn_dns.rules",
+   "size": 3787668,
+   "sha256": "1448aacf705459c0cf340024b977f773bf927b8df8d2d539655990017763b228"
+  },
+  {
+   "name": "rules/emerging-exploit.rules",
+   "size": 1506463,
+   "sha256": "b49c2f32cfc54502d898eda99552cd9b4df79dfb7d12827551b57aefce3496e2"
+  },
+  {
+   "name": "rules/emerging-exploit_kit.rules",
+   "size": 3878355,
+   "sha256": "d57c78796c36f7faeb832a1300441a5e65893fea17cbf3f285b5a698971d1232"
+  },
+  {
+   "name": "rules/emerging-file_sharing.rules",
+   "size": 100721,
+   "sha256": "6b53a3ffbd39653f783ab4dab4741ab90145c4241efeed257fe8a1838dc70e12"
+  },
+  {
+   "name": "rules/emerging-ftp.rules",
+   "size": 54855,
+   "sha256": "bf2437490618bdc4593a3c6b8a21cd788ac66384a4e36d3934e3a71a99fb2553"
+  },
+  {
+   "name": "rules/emerging-games.rules",
+   "size": 39021,
+   "sha256": "eb83e03dd8ec1d71e6ea6cfa687ad6fde8189ec522ba48831f0f72ec7e738ba9"
+  },
+  {
+   "name": "rules/emerging-hunting.rules",
+   "size": 1001836,
+   "sha256": "5e1824985406afb0b8395362585e76979babcb8ee9318aa885c9f8039f944a64"
+  },
+  {
+   "name": "rules/emerging-icmp.rules",
+   "size": 34311,
+   "sha256": "1f72497234427df644084add2d895de09366be9aa27c641657dc0d4af9d3c60a"
+  },
+  {
+   "name": "rules/emerging-imap.rules",
+   "size": 15542,
+   "sha256": "f908bec7f28ac2a0b042d9f2bf2ee85dfc825f2bed1b29805790a81b3d4c800b"
+  },
+  {
+   "name": "rules/emerging-inappropriate.rules",
+   "size": 11698,
+   "sha256": "1ce535b63b23da62b0d07a6261bee8934d2e71dfb6a13013880444570add5190"
+  },
+  {
+   "name": "rules/emerging-info.rules",
+   "size": 3225482,
+   "sha256": "48b674c485d52dc25d2e7ce0d2e814115c39ab29dbba887295a3b4db1b31ba52"
+  },
+  {
+   "name": "rules/emerging-ja3.rules",
+   "size": 56692,
+   "sha256": "9ace1cb29b1f829a22633841ec41167a720ed5d2119ad11d473afc839ae7532c"
+  },
+  {
+   "name": "rules/emerging-malware.rules",
+   "size": 18027228,
+   "sha256": "4d27f51e47cde04e991562cb6f14382e08bdd10c9210bad6e5bdf31ef8d8271a"
+  },
+  {
+   "name": "rules/emerging-misc.rules",
+   "size": 24707,
+   "sha256": "95160443511f1dc582741bc187937393353599e21d9572cf7060ff457fdb3d6d"
+  },
+  {
+   "name": "rules/emerging-mobile_malware.rules",
+   "size": 835839,
+   "sha256": "45dcc17606045f6d86aa9dadcd0bcc79fff8593f8dfe7aad2e91c7a07158d725"
+  },
+  {
+   "name": "rules/emerging-netbios.rules",
+   "size": 366478,
+   "sha256": "4ca5c143f3ed62566ad679506089ba316d07f8433c17bead52f2a1c74133c1e6"
+  },
+  {
+   "name": "rules/emerging-p2p.rules",
+   "size": 50747,
+   "sha256": "8ae7948ae3206b342ee683edf4e72f2c636773d0026315593f91dd0468ef509f"
+  },
+  {
+   "name": "rules/emerging-phishing.rules",
+   "size": 2251724,
+   "sha256": "8c21c5755d99fae18c87ea85e936b0cde49c78dfdb9bf6e4c422dc4ce2e8e0ce"
+  },
+  {
+   "name": "rules/emerging-pop3.rules",
+   "size": 9530,
+   "sha256": "bdc84e510c0ea54e458e171aad0dc2676c4233247385e5b065465cb86533e9b1"
+  },
+  {
+   "name": "rules/emerging-remote_access.rules",
+   "size": 66704,
+   "sha256": "b920def2f188a7c67fef48d161963931c3e14f8550da2c11ecc6e84b9c183f8c"
+  },
+  {
+   "name": "rules/emerging-retired.rules",
+   "size": 361893,
+   "sha256": "d5a332c1afe20d6ea944cbdcf2b4ffd785c8e2e9ee56593aa7cf54dac38bb385"
+  },
+  {
+   "name": "rules/emerging-rpc.rules",
+   "size": 62524,
+   "sha256": "fefd2961695d4e18d44e37a0ca3c2917d036760a8efb1172e5a8add740337c8c"
+  },
+  {
+   "name": "rules/emerging-scada.rules",
+   "size": 62185,
+   "sha256": "5c4d9dcaa394af92b420939eb99264fd08f678c9bcb928388f5bf458f91284e4"
+  },
+  {
+   "name": "rules/emerging-scan.rules",
+   "size": 171170,
+   "sha256": "08b5ca3317d17bbf248491d00618ec02d53b681fc11b3a3ad79a03a34b22f9f5"
+  },
+  {
+   "name": "rules/emerging-shellcode.rules",
+   "size": 81340,
+   "sha256": "8b3b053cf84442c11d51602a367e1ae571f70a29019b8244cb2e9296c1ce4c2f"
+  },
+  {
+   "name": "rules/emerging-smtp.rules",
+   "size": 13936,
+   "sha256": "e75f9af050ae54298d24b053ca54553b7bb64e8c1af2f9b4e56303d6d231d203"
+  },
+  {
+   "name": "rules/emerging-snmp.rules",
+   "size": 17425,
+   "sha256": "6285b906692bf6a4f193eb7c7e0a9d43864e8dce3a595b6c8758e69de6a85e54"
+  },
+  {
+   "name": "rules/emerging-sql.rules",
+   "size": 217356,
+   "sha256": "47a044eab34a24dd643c5b835cf631672a0dfd75a804db6820383dcb3e7efe85"
+  },
+  {
+   "name": "rules/emerging-ta_abused_services.rules",
+   "size": 71413,
+   "sha256": "2a78a2d58acc165d2bdf7d9ddc9f6a69bc70723d077882f3d7ce0507c9f79784"
+  },
+  {
+   "name": "rules/emerging-telnet.rules",
+   "size": 6531,
+   "sha256": "8720a5d006caec7d0a4cd17d03ac932ef0a8b7b248e5187661acd398714c11a7"
+  },
+  {
+   "name": "rules/emerging-tftp.rules",
+   "size": 9061,
+   "sha256": "181ec471c8dc9e476ccfc2326e761fba0923841820ba995cef95251fbbdecf0a"
+  },
+  {
+   "name": "rules/emerging-user_agents.rules",
+   "size": 168493,
+   "sha256": "3178223084da3dd37b131da8454a95e07683909728ae468f09c871c84651108b"
+  },
+  {
+   "name": "rules/emerging-voip.rules",
+   "size": 11059,
+   "sha256": "3eebf1fc9e7fe9f29c84874db8d7d3065d77bb3d76aaa242f9b20c5e76017959"
+  },
+  {
+   "name": "rules/emerging-web_client.rules",
+   "size": 513640,
+   "sha256": "ad4aba8725942381c27d4a60deeb2e6e4b465076e7c8580222943b3fe19ad3f4"
+  },
+  {
+   "name": "rules/emerging-web_server.rules",
+   "size": 531233,
+   "sha256": "d44e0204cc7026df4762a7eef0af00dd89e634d3934520abef29eae979d58a3d"
+  },
+  {
+   "name": "rules/emerging-web_specific_apps.rules",
+   "size": 5801549,
+   "sha256": "7e377c06a9955f1e1f7dd7f6265c7ff2c88d8e4a94a44eb162fb2075679659c5"
+  },
+  {
+   "name": "rules/emerging-worm.rules",
+   "size": 11293,
+   "sha256": "7ef6e45a220a7c6383b97460863a6b0de2433c2c72349f3fdf7b05e779175b1f"
+  },
+  {
+   "name": "rules/gpl-2.0.txt",
+   "size": 18092,
+   "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  },
+  {
+   "name": "rules/sid-msg.map",
+   "size": 10012196,
+   "sha256": "9dec2064d35b3a7d4d4b0c2ee852bdf694688ffd86cb285f1a74df0fb488b0c5"
+  },
+  {
+   "name": "rules/suricata-7.0.3-enhanced-open.txt",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "rules/threatview_CS_c2.rules",
+   "size": 27022,
+   "sha256": "58dfaa407fa7a037e0643e0f216c2458b31a93c18f01777d45be5bf453028d6a"
+  },
+  {
+   "name": "rules/tor.rules",
+   "size": 499687,
+   "sha256": "58c61069c8d6bf7a5a44e2c59f61541668d59ca7b7dad97c8801aac57c51a3a6"
+  }
+ ],
+ "rejected": []
+}
