@@ -1,0 +1,42 @@
+{
+  "run_id": "3a808ec8-bf50-480c-b407-0cb5855bffb3",
+  "status": "published",
+  "error_code": null,
+  "classification": "lab_fixture",
+  "origin": "lab_simulation",
+  "pcap": {
+    "display_name": "agnobet-lab-fixture.pcap",
+    "sha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+    "size_bytes": 3136,
+    "format": "pcap"
+  },
+  "started_at": "2026-12-09T18:34:19.064480+00:00",
+  "analyzed_at": "2026-12-09T18:34:19.473691+00:00",
+  "ruleset": "agnobet-local-fixture-v1@sha256:502d69d60071",
+  "config": {
+    "profile": "agnobet-suricata-windows-offline-v1",
+    "profile_sha256": "42689462fa88a408bd1336dc6f90bfb701064c8c8150918dde3329ce5c957241",
+    "rules_sha256": "502d69d60071ccc77e40a87be2b12beaeb6b360000e6d6aa45e0da04a8086c82",
+    "engine_warnings": [
+      "W: suricata: setrlimit unavailable."
+    ]
+  },
+  "engines": {
+    "suricata": {
+      "version": "8.0.8",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_s": 0.402,
+      "log_files": {
+        "eve.json": 13
+      },
+      "error_code": null,
+      "platform": "windows-native",
+      "binary_sha256": "5afc463e0e4f11634a2a1ed100d79e908506902e49f1f3633b5ce0d6b42a6672"
+    },
+    "zeek": {
+      "version": null,
+      "status": "not_run"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+records ref/win: 13 13
+event_type ref: {'dns': 4, 'alert': 1, 'http': 1, 'ssh': 1, 'flow': 6}
+event_type win: {'dns': 4, 'alert': 1, 'http': 1, 'ssh': 1, 'flow': 6}
+tuple+timestamp matches: 13 ref-only: [] win-only: []
+records differing after removing run-local fields: 0
+community ids (flow) equal: True 6
+community ids (all records) equal: True
+alert: 9000001 1 AGNOBET FIXTURE canary URI (harmless local test rule) 10.20.0.10 41000 -> 10.20.0.80 80 2026-01-15T13:00:00.068001+0300 flow_id 240519981729390
+win: every record's flow_id belongs to a flow record: True
+win: flow_id unique per flow: True
+ref flow_ids == win flow_ids: False
+flow start/end instants equal (UTC): True

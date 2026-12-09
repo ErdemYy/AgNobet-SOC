@@ -61,6 +61,8 @@ ZEEK_KINDS: dict[str, NetworkEventKind] = {
 }
 # Zeek's "ssl" analyser covers TLS; normalised app_protocol uses "tls".
 APP_PROTOCOL_ALIASES = {"ssl": "tls"}
+# The only origins an offline PCAP run can carry (see pipeline.Classification).
+OFFLINE_ORIGINS = frozenset({Origin.LAB_SIMULATION, Origin.PCAP_REPLAY})
 
 
 def sensor_id(engine: SensorKind) -> UUID:
@@ -77,6 +79,13 @@ class NormalizeContext:
     ingested_at: datetime
     engine_version: str
     ruleset: str | None = None
+
+    def __post_init__(self) -> None:
+        # This normaliser stamps every event with the offline-PCAP sensor id and an
+        # "<engine>-offline" producer. A live or external origin would therefore be a
+        # mislabelled record, so it is refused here, not only by the callers.
+        if self.origin not in OFFLINE_ORIGINS:
+            raise ValueError(f"offline normaliser cannot label events as {self.origin.value}")
 
 
 @dataclass(slots=True)

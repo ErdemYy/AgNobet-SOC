@@ -48,6 +48,8 @@ USERNAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{2,63}$")
 SENSOR_SURICATA_ID = str(uuid5(NAMESPACE_URL, "agnobet:sensor:offline-suricata-8.0.8"))
 SENSOR_ZEEK_ID = str(uuid5(NAMESPACE_URL, "agnobet:sensor:offline-zeek-9.0.1"))
 LIVE_ORIGINS = ("live", "lab_live", "offline_replay")
+# Origins a packaged offline Suricata/Zeek evidence run may carry (agnobet_ingest Classification).
+EVIDENCE_ORIGINS = ("lab_simulation", "pcap_replay")
 SIGNAL_ORIGIN_KEYS = ("derived", "lab_simulation", "live", "lab_live", "offline_replay")
 LIVE_INCIDENT_RULE = "live_alert_escalation"
 LIVE_INCIDENT_MIN_SEVERITY = "medium"
@@ -141,11 +143,18 @@ def _parse_run_events(run_dir: Path):
     manifest = json.loads((run_dir / "manifest.json").read_bytes())
     run_id = manifest["run_id"]
     origin = manifest.get("origin", "lab_simulation")
+    if origin not in EVIDENCE_ORIGINS:
+        # Packaged Suricata/Zeek evidence is offline by construction; a live label here would
+        # count recorded packets as live traffic, so the bundle is refused instead.
+        raise ValueError(f"evidence run {run_dir.name}: origin {origin!r} is not an offline origin")
     is_synthetic = origin == "lab_simulation"
     pcap = manifest.get("pcap") or {}
     engines = manifest.get("engines") or {}
-    suri_ver = (engines.get("suricata") or {}).get("version") or "8.0.8"
-    zeek_ver = (engines.get("zeek") or {}).get("version") or "9.0.1"
+    # Recorded runs predate per-engine version fields; an engine that did not run gets no invented version.
+    suri_ver = (engines.get("suricata") or {}).get("version") or (
+        "8.0.8" if (engines.get("suricata") or {}).get("status", "succeeded") == "succeeded" else None)
+    zeek_ver = (engines.get("zeek") or {}).get("version") or (
+        "9.0.1" if (engines.get("zeek") or {}).get("status", "succeeded") == "succeeded" else None)
     ruleset = manifest.get("ruleset") or "agnobet-local-fixture-v1"
     analyzed_at = _iso_from_ts(manifest.get("analyzed_at"))
     started_at = _iso_from_ts(manifest.get("started_at"))
@@ -662,8 +671,17 @@ def _run_detectors(events: list[dict]):
             )
 
     # 7. Suricata IDS Signature Alerts (from eve.json event_type == "alert")
-    alerts = [e for e in events if e["kind"] == "ids_alert"]
-    for alert_ev in alerts:
+    # The same PCAP analysed twice (e.g. the recorded container run and a native Windows run) yields the same
+    # packet-level alert twice. It is one detection: group by what the packet says, not by run, and keep the
+    # earliest analysis as the signal's identity so a single-run signal id never changes.
+    alert_groups = defaultdict(list)
+    for e in events:
+        if e["kind"] == "ids_alert":
+            alert_groups[(e["origin"], e.get("pcap_sha256") or e["id"], e["attributes"].get("signature_id"), e["observed_at"],
+                          e["src_ip"], e["src_port"], e["dst_ip"], e["dst_port"], e["transport"])].append(e)
+    for group in alert_groups.values():
+        group.sort(key=lambda e: (e["provenance"].get("ingested_at") or "", e["id"]))
+        alert_ev = group[0]
         sig_text = alert_ev.get("alert_signature") or "Suricata IDS Alert"
         sid = alert_ev["attributes"].get("signature_id", 0)
         add_signal(
@@ -681,7 +699,7 @@ def _run_detectors(events: list[dict]):
             dst_port=alert_ev["dst_port"],
             domain=alert_ev["attributes"].get("http_host"),
             entity_kind="ip_pair",
-            ev_list=[alert_ev],
+            ev_list=group,
             conditions=[
                 {"id": "suricata_sid", "metric": "signature_id", "operator": "==", "threshold": int(sid or 0), "observed": int(sid or 0), "met": True, "required": True},
             ],

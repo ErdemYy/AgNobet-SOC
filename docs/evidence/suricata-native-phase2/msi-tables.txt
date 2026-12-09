@@ -1,0 +1,34 @@
+tables: ActionText, AdminExecuteSequence, AdminUISequence, AdvtExecuteSequence, Binary, CheckBox, Component, Control, ControlCondition, ControlEvent, CreateFolder, CustomAction, Dialog, Directory, Error, EventMapping, Feature, FeatureComponents, File, Icon, InstallExecuteSequence, InstallUISequence, ListBox, Media, MsiFileHash, Property, RadioButton, Registry, RemoveFile, Shortcut, TextStyle, UIText, _Validation
+prop WIXUI_INSTALLDIR | INSTALLDIR
+prop Manufacturer | Open Information Security Foundation
+prop ProductCode | {42AB4288-8940-4B7D-97E2-75901A1D188F}
+prop ProductName | Suricata IDS/IPS 8.0.8-1-64bit
+prop ProductVersion | 8.0.8
+prop UpgradeCode | {984B0BEC-2BB9-479C-88B9-CB7FB0B241EA}
+== ServiceInstall (1)
+   <1: 2228 2: %USERPROFILE%/AppData/Local/AgNobet/suricata-phase2/download/Suricata-8.0.8-1-64bit.msi 3: ServiceInstall 4: SELECT * FROM ServiceInstall >
+== ServiceControl (1)
+   <1: 2228 2: %USERPROFILE%/AppData/Local/AgNobet/suricata-phase2/download/Suricata-8.0.8-1-64bit.msi 3: ServiceControl 4: SELECT * FROM ServiceControl >
+== CustomAction (1)
+   WixUIPrintEula | 65 | WixUIWixca | PrintEula | 
+== Environment (1)
+   <1: 2228 2: %USERPROFILE%/AppData/Local/AgNobet/suricata-phase2/download/Suricata-8.0.8-1-64bit.msi 3: Environment 4: SELECT * FROM Environment >
+== Shortcut (3)
+   startmenuSuricata | ProgramMenuDir | syxz4si9.8-6|Suricata 8.0.8-64bit IDS-IPS
+   desktopSuricata | DesktopFolder | mfwcieaa.8-6|Suricata 8.0.8-64bit IDS-IPS
+   startmenuSuricataHelp | ProgramMenuDir | ou2mfzot|Suricata HOW TO Windows
+== Directory (9)
+   INSTALLDIR | ProgramFiles64Folder | Suricata
+   rules | INSTALLDIR | rules
+   log | INSTALLDIR | log
+   files | log | files
+   ProgramMenuDir | ProgramMenuFolder | Suricata
+   ProgramFiles64Folder | TARGETDIR | PFiles
+   TARGETDIR |  | SourceDir
+   ProgramMenuFolder | TARGETDIR | Programs
+   DesktopFolder | TARGETDIR | Desktop
+== Registry (1)
+   <1: 2227 2: %USERPROFILE%/AppData/Local/AgNobet/suricata-phase2/download/Suricata-8.0.8-1-64bit.msi 3: Key 4: SELECT Root, Key, Name, Value FROM Registry >
+== File count 51
+== driver/capture-ish: ['b44-mmlf.sys|WinDivert64.sys', 'pakgywbh.dll|WinDivert.dll']
+== exe: ['suricata.exe', 'trji8meb.yam|suricata.yaml']

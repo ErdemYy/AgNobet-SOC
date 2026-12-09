@@ -1,0 +1,21 @@
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Info: cpu: CPUs/cores online: 16
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Notice: runmodes: thread stack size of 0 too small: setting to 512k
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Info: suricata: Setting engine mode to IDS mode by default
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Info: exception-policy: master exception-policy set to: auto
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Info: coredump-config: Configuring core dump is not yet supported on Windows.
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Error: rule-vars: Variable "TEREDO_PORTS" is not defined in configuration file
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Error: rule-vars: Variable "GENEVE_PORTS" is not defined in configuration file
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Error: rule-vars: Variable "VXLAN_PORTS" is not defined in configuration file
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Warning: counters: stats are enabled but no loggers are active
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Info: detect: 1 rule files processed. 1 rules successfully loaded, 0 rules failed, 0 rules skipped
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Warning: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Info: detect: 1 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 1 inspect application layer, 0 are decoder event only
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Warning: suricata: setrlimit unavailable.
+[3600 - W#01] 2026-12-09 21:18:04 Info: pcap: Starting file run for %USERPROFILE%\AppData\Local\AgNobet\suricata-phase2\runs\run1\input\capture.pcap
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Notice: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+[3600 - W#01] 2026-12-09 21:18:04 Info: pcap: pcap file %USERPROFILE%\AppData\Local\AgNobet\suricata-phase2\runs\run1\input\capture.pcap end of file reached (pcap err code 0)
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Notice: suricata: Signal Received.  Stopping engine.
+[22460 - Suricata-Main] 2026-12-09 21:18:04 Info: suricata: time elapsed 0.227s
+[3600 - W#01] 2026-12-09 21:18:04 Notice: pcap: read 1 file, 36 packets, 2536 bytes

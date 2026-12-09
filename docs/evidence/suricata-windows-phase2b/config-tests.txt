@@ -1,0 +1,27 @@
+== A Windows profile + fixture rule
+   exit=0 loaded=True E=0 W=0
+== B Windows profile + 27 variable-coverage rules
+   exit=0 loaded=True E=0 W=0
+== C Windows profile + 410 MSI event rules
+   exit=1 loaded=False E=37 W=0
+   E: detect-parse: protocol "dnp3" cannot be used in a signature.  Either detection for this protocol is not yet supported OR detection has been disabled for protocol throu
+   E: detect: error parsing signature "alert dnp3 any any -> any any (msg:"SURICATA DNP3 Request flood detected";       app-layer-event:dnp3.flooded; classtype:protocol-comm
+   E: detect-parse: protocol "dnp3" cannot be used in a signature.  Either detection for this protocol is not yet supported OR detection has been disabled for protocol throu
+   E: detect: error parsing signature "alert dnp3 any any -> any any (msg:"SURICATA DNP3 Length too small";       app-layer-event:dnp3.len_too_small; classtype:protocol-comm
+   E: detect-parse: protocol "dnp3" cannot be used in a signature.  Either detection for this protocol is not yet supported OR detection has been disabled for protocol throu
+   E: detect: error parsing signature "alert dnp3 any any -> any any (msg:"SURICATA DNP3 Bad link CRC";       app-layer-event:dnp3.bad_link_crc; classtype:protocol-command-d
+== C2 Windows profile + 392 MSI event rules without dnp3/modbus/enip
+   exit=0 loaded=True E=0 W=0
+== D Windows profile, cwd outside profile dir
+   exit=1 loaded=False E=2 W=1
+   W: classification-config: could not open: "classification.config": No such file or directory
+   E: classification-config: please check the "classification-file" option in your suricata.yaml file
+   E: suricata: initializing detection engine failed.
+== E Docker profile (stock + --include override, read-only) + coverage rules
+   exit=1 loaded=False E=54 W=1
+   W: counters: stats are enabled but no loggers are active
+   E: rule-vars: Variable "TEREDO_PORTS" is not defined in configuration file
+   E: rule-vars: Variable "GENEVE_PORTS" is not defined in configuration file
+   E: rule-vars: Variable "VXLAN_PORTS" is not defined in configuration file
+   E: rule-vars: Variable "HTTP_SERVERS" is not defined in configuration file
+   E: detect: error parsing signature "alert ip $HTTP_SERVERS any -> any any (msg:"AGNOBET vars-coverage address HTTP_SERVERS"; content:"agnobet-vars-coverage-never-9000903"

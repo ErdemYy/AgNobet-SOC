@@ -1,0 +1,2 @@
+fixture: exit=0 peak_ws=52.5 MiB peak_commit=43.9 MiB eve=13 alerts=1
+vars-coverage: exit=0 peak_ws=53.0 MiB peak_commit=44.4 MiB eve=12 alerts=0

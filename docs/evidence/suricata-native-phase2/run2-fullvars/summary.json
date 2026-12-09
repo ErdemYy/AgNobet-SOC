@@ -1,0 +1,32 @@
+{
+  "run_dir": "%USERPROFILE%\\AppData\\Local\\AgNobet\\suricata-phase2\\runs\\run2-fullvars",
+  "pcap_sha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+  "cmd": [
+    "C:\\Program Files\\Suricata\\suricata.exe",
+    "-c",
+    "C:\\Program Files\\Suricata\\suricata.yaml",
+    "--include",
+    "%USERPROFILE%\\AppData\\Local\\AgNobet\\suricata-phase2\\config-variant\\agnobet-overrides-fullvars.yaml",
+    "-S",
+    "%USERPROFILE%\\Documents\\AgNobet\\sensors\\suricata\\rules\\agnobet-fixture.rules",
+    "--init-errors-fatal",
+    "--runmode",
+    "single",
+    "-r",
+    "%USERPROFILE%\\AppData\\Local\\AgNobet\\suricata-phase2\\runs\\run2-fullvars\\input\\capture.pcap",
+    "-l",
+    "%USERPROFILE%\\AppData\\Local\\AgNobet\\suricata-phase2\\runs\\run2-fullvars\\suricata"
+  ],
+  "exit_code": 0,
+  "duration_s": 0.515,
+  "peak_working_set_mib": 52.6,
+  "peak_private_commit_mib": 43.9,
+  "host_available_before_gib": 7.32,
+  "output_files": {
+    "eve.json": 7807,
+    "suricata.log": 2190
+  },
+  "output_bytes": 9997,
+  "eve_records": 13,
+  "suricata_processes_after_exit": "INFO: No tasks are running which match the specified criteria."
+}

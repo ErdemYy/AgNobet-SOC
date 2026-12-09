@@ -1,0 +1,34 @@
+{
+  "run_dir": "%USERPROFILE%\\AppData\\Local\\AgNobet\\suricata-phase2b\\root\\ids_runs\\3a808ec8bf50480cb4070cb5855bffb3",
+  "wall_s": 0.648,
+  "engine": {
+    "version": "8.0.8",
+    "status": "succeeded",
+    "exit_code": 0,
+    "duration_s": 0.402,
+    "log_files": {
+      "eve.json": 13
+    },
+    "error_code": null,
+    "platform": "windows-native",
+    "binary_sha256": "5afc463e0e4f11634a2a1ed100d79e908506902e49f1f3633b5ce0d6b42a6672"
+  },
+  "config": {
+    "profile": "agnobet-suricata-windows-offline-v1",
+    "profile_sha256": "42689462fa88a408bd1336dc6f90bfb701064c8c8150918dde3329ce5c957241",
+    "rules_sha256": "502d69d60071ccc77e40a87be2b12beaeb6b360000e6d6aa45e0da04a8086c82",
+    "engine_warnings": [
+      "W: suricata: setrlimit unavailable."
+    ]
+  },
+  "sampled_peak_ws_mib": 0.0,
+  "host_avail_before_gib": 7.89,
+  "run_bytes": 11493,
+  "files": [
+    "manifest.json",
+    "suricata-console.log",
+    "suricata\\eve.json",
+    "suricata\\suricata.log"
+  ],
+  "console": "Info: win32-service: Running as service: no\ni: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode\ni: runmodes: thread stack size of 0 too small: setting to 512k\nW: suricata: setrlimit unavailable.\ni: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.\ni: suricata: Signal Received.  Stopping engine.\ni: pcap: read 1 file, 36 packets, 2536 bytes\n"
+}

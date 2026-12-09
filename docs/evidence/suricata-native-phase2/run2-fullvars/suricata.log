@@ -1,0 +1,18 @@
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Info: cpu: CPUs/cores online: 16
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Notice: runmodes: thread stack size of 0 too small: setting to 512k
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Info: suricata: Setting engine mode to IDS mode by default
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Info: exception-policy: master exception-policy set to: auto
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Info: coredump-config: Configuring core dump is not yet supported on Windows.
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Warning: counters: stats are enabled but no loggers are active
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Info: detect: 1 rule files processed. 1 rules successfully loaded, 0 rules failed, 0 rules skipped
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Warning: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Info: detect: 1 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 1 inspect application layer, 0 are decoder event only
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Warning: suricata: setrlimit unavailable.
+[19168 - W#01] 2026-12-09 21:19:50 Info: pcap: Starting file run for %USERPROFILE%\AppData\Local\AgNobet\suricata-phase2\runs\run2-fullvars\input\capture.pcap
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Notice: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+[19168 - W#01] 2026-12-09 21:19:50 Info: pcap: pcap file %USERPROFILE%\AppData\Local\AgNobet\suricata-phase2\runs\run2-fullvars\input\capture.pcap end of file reached (pcap err code 0)
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Notice: suricata: Signal Received.  Stopping engine.
+[15312 - Suricata-Main] 2026-12-09 21:19:50 Info: suricata: time elapsed 0.177s
+[19168 - W#01] 2026-12-09 21:19:50 Notice: pcap: read 1 file, 36 packets, 2536 bytes

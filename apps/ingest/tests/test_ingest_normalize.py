@@ -281,3 +281,45 @@ def test_attributes_are_bounded() -> None:
     assert attrs["attributes.truncated"] is True
     assert all(len(str(v)) <= 512 for v in attrs.values())
     assert flatten_attributes([("x", {"payload": "abc", "packet": "AAAA", "ok": 1})]) == {"x.ok": 1}
+
+
+# ------------------------------------------------------------------ live-readiness guards
+
+
+@pytest.mark.parametrize("origin", [Origin.LIVE_CAPTURE, Origin.EXTERNAL_FEED])
+def test_offline_normaliser_refuses_live_or_external_labels(origin: Origin) -> None:
+    # Every event from this normaliser carries the offline sensor id and an "-offline"
+    # producer, so a live label would misrepresent replayed packets as live traffic.
+    with pytest.raises(ValueError, match="offline normaliser"):
+        ctx(origin)
+
+
+def test_engines_seeing_the_same_flow_stay_separate_records() -> None:
+    # Suricata and Zeek describe the same 6 flows: they share community ids (the correlation
+    # key) but must remain distinct events from distinct sensors, never merged or overwritten.
+    sur = [e for e in normalize_suricata(GOLDEN / "suricata" / "eve.json", ctx()).events
+           if e.kind is NetworkEventKind.FLOW]
+    zk = [e for e in normalize_zeek(GOLDEN / "zeek", ctx(version="9.0.1")).events
+          if e.kind is NetworkEventKind.FLOW]
+    assert {e.community_id for e in sur} == {e.community_id for e in zk}
+    assert not {e.id for e in sur} & {e.id for e in zk}
+    assert {e.sensor_id for e in sur} == {sensor_id(SensorKind.SURICATA)}
+    assert {e.sensor_id for e in zk} == {sensor_id(SensorKind.ZEEK)}
+    assert sensor_id(SensorKind.SURICATA) != sensor_id(SensorKind.ZEEK)
+    assert {e.source.engine for e in sur} == {SensorKind.SURICATA}
+    assert {e.source.engine for e in zk} == {SensorKind.ZEEK}
+
+
+def test_zeek_9_streams_outside_the_contract_are_skipped_not_rejected(tmp_path: Path) -> None:
+    # Zeek 9.0 adds NTP logs; streams the contract does not map are counted as skipped.
+    d = tmp_path / "zeek"
+    shutil.copytree(GOLDEN / "zeek", d)
+    (d / "ntp.log").write_text(json.dumps({"ts": 1768471200.5, "uid": "Cntp1",
+                                           "id.orig_h": "10.0.0.1", "id.orig_p": 123,
+                                           "id.resp_h": "10.0.0.2", "id.resp_p": 123}) + "\n",
+                               encoding="utf-8")
+    base = normalize_zeek(GOLDEN / "zeek", ctx(version="9.0.1"))
+    res = normalize_zeek(d, ctx(version="9.0.1"))
+    assert res.skipped["zeek.ntp"] == 1
+    assert not res.rejections
+    assert [e.id for e in res.events] == [e.id for e in base.events]

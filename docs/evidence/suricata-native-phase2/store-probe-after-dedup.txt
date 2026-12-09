@@ -1,0 +1,5 @@
+baseline runs 2 events 861 signals 8 sid_signals 1 incidents 8 origins ['lab_simulation'] live-origin events 0
+with_windows_run runs 3 events 874 signals 8 sid_signals 1 incidents 8 origins ['lab_simulation'] live-origin events 0
+new signals: []
+new incidents: 0
+changed incidents: []

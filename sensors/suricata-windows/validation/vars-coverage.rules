@@ -1,0 +1,32 @@
+# AgNobet variable-coverage rules (agnobet-suricata-windows-offline-v1). Validation only, never deployed.
+# One rule per address-group and port-group the stock Suricata 8.0.8 config defines (the variables the
+# standard rule sets such as ET Open reference). Each rule needs a content that never occurs, so loading it
+# proves the variable resolves; it can never alert. Local sid range 9000900-9000999.
+
+alert ip $HOME_NET any -> any any (msg:"AGNOBET vars-coverage address HOME_NET"; content:"agnobet-vars-coverage-never-9000901"; sid:9000901; rev:1;)
+alert ip $EXTERNAL_NET any -> any any (msg:"AGNOBET vars-coverage address EXTERNAL_NET"; content:"agnobet-vars-coverage-never-9000902"; sid:9000902; rev:1;)
+alert ip $HTTP_SERVERS any -> any any (msg:"AGNOBET vars-coverage address HTTP_SERVERS"; content:"agnobet-vars-coverage-never-9000903"; sid:9000903; rev:1;)
+alert ip $SMTP_SERVERS any -> any any (msg:"AGNOBET vars-coverage address SMTP_SERVERS"; content:"agnobet-vars-coverage-never-9000904"; sid:9000904; rev:1;)
+alert ip $SQL_SERVERS any -> any any (msg:"AGNOBET vars-coverage address SQL_SERVERS"; content:"agnobet-vars-coverage-never-9000905"; sid:9000905; rev:1;)
+alert ip $DNS_SERVERS any -> any any (msg:"AGNOBET vars-coverage address DNS_SERVERS"; content:"agnobet-vars-coverage-never-9000906"; sid:9000906; rev:1;)
+alert ip $TELNET_SERVERS any -> any any (msg:"AGNOBET vars-coverage address TELNET_SERVERS"; content:"agnobet-vars-coverage-never-9000907"; sid:9000907; rev:1;)
+alert ip $AIM_SERVERS any -> any any (msg:"AGNOBET vars-coverage address AIM_SERVERS"; content:"agnobet-vars-coverage-never-9000908"; sid:9000908; rev:1;)
+alert ip $DC_SERVERS any -> any any (msg:"AGNOBET vars-coverage address DC_SERVERS"; content:"agnobet-vars-coverage-never-9000909"; sid:9000909; rev:1;)
+alert ip $DNP3_SERVER any -> any any (msg:"AGNOBET vars-coverage address DNP3_SERVER"; content:"agnobet-vars-coverage-never-9000910"; sid:9000910; rev:1;)
+alert ip $DNP3_CLIENT any -> any any (msg:"AGNOBET vars-coverage address DNP3_CLIENT"; content:"agnobet-vars-coverage-never-9000911"; sid:9000911; rev:1;)
+alert ip $MODBUS_CLIENT any -> any any (msg:"AGNOBET vars-coverage address MODBUS_CLIENT"; content:"agnobet-vars-coverage-never-9000912"; sid:9000912; rev:1;)
+alert ip $MODBUS_SERVER any -> any any (msg:"AGNOBET vars-coverage address MODBUS_SERVER"; content:"agnobet-vars-coverage-never-9000913"; sid:9000913; rev:1;)
+alert ip $ENIP_CLIENT any -> any any (msg:"AGNOBET vars-coverage address ENIP_CLIENT"; content:"agnobet-vars-coverage-never-9000914"; sid:9000914; rev:1;)
+alert ip $ENIP_SERVER any -> any any (msg:"AGNOBET vars-coverage address ENIP_SERVER"; content:"agnobet-vars-coverage-never-9000915"; sid:9000915; rev:1;)
+alert tcp any $HTTP_PORTS -> any any (msg:"AGNOBET vars-coverage port HTTP_PORTS"; content:"agnobet-vars-coverage-never-9000916"; sid:9000916; rev:1;)
+alert tcp any $SHELLCODE_PORTS -> any any (msg:"AGNOBET vars-coverage port SHELLCODE_PORTS"; content:"agnobet-vars-coverage-never-9000917"; sid:9000917; rev:1;)
+alert tcp any $ORACLE_PORTS -> any any (msg:"AGNOBET vars-coverage port ORACLE_PORTS"; content:"agnobet-vars-coverage-never-9000918"; sid:9000918; rev:1;)
+alert tcp any $SSH_PORTS -> any any (msg:"AGNOBET vars-coverage port SSH_PORTS"; content:"agnobet-vars-coverage-never-9000919"; sid:9000919; rev:1;)
+alert tcp any $DNP3_PORTS -> any any (msg:"AGNOBET vars-coverage port DNP3_PORTS"; content:"agnobet-vars-coverage-never-9000920"; sid:9000920; rev:1;)
+alert tcp any $MODBUS_PORTS -> any any (msg:"AGNOBET vars-coverage port MODBUS_PORTS"; content:"agnobet-vars-coverage-never-9000921"; sid:9000921; rev:1;)
+alert tcp any $FILE_DATA_PORTS -> any any (msg:"AGNOBET vars-coverage port FILE_DATA_PORTS"; content:"agnobet-vars-coverage-never-9000922"; sid:9000922; rev:1;)
+alert tcp any $FTP_PORTS -> any any (msg:"AGNOBET vars-coverage port FTP_PORTS"; content:"agnobet-vars-coverage-never-9000923"; sid:9000923; rev:1;)
+alert tcp any $GENEVE_PORTS -> any any (msg:"AGNOBET vars-coverage port GENEVE_PORTS"; content:"agnobet-vars-coverage-never-9000924"; sid:9000924; rev:1;)
+alert tcp any $VXLAN_PORTS -> any any (msg:"AGNOBET vars-coverage port VXLAN_PORTS"; content:"agnobet-vars-coverage-never-9000925"; sid:9000925; rev:1;)
+alert tcp any $TEREDO_PORTS -> any any (msg:"AGNOBET vars-coverage port TEREDO_PORTS"; content:"agnobet-vars-coverage-never-9000926"; sid:9000926; rev:1;)
+alert tcp any $SIP_PORTS -> any any (msg:"AGNOBET vars-coverage port SIP_PORTS"; content:"agnobet-vars-coverage-never-9000927"; sid:9000927; rev:1;)
