@@ -1,0 +1,242 @@
+"""Assemble and verify a new Windows archive outside the repository."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath, PureWindowsPath
+import re
+import shutil
+import stat
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from model_lab import PINS, verified
+from pcap_features import FEATURES, SCHEMA
+
+SOURCE = Path(__file__).resolve().parent
+REPO = SOURCE.parents[1]
+PYTHON_SHA = "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
+NAME = "Agnobet-Professional-SOC-Live-AI-Final-Windows.zip"
+CICIDS_NAME = "Agnobet-Professional-SOC-CICIDS2017-Validation-Windows.zip"
+SHOWCASE_NAME = "Agnobet-Professional-SOC-Showcase-v1-Windows.zip"
+MANIFEST = "WINDOWS_LIVE_MANIFEST.json"
+# Every local module the packaged launcher/server imports (directly or transitively).
+# `windows_budget.py` is copied separately from deploy/professor-demo. `virtual_lab.py` is an
+# active loopback probe tool used only by supervised lab drivers and is deliberately NOT packaged.
+RUNTIME_MODULES = (
+    "launch.py", "server.py", "soc_api.py", "soc_contract.py", "soc_engine.py",
+    "ddos_relative_window.py", "windows_job.py", "capture.py", "model_lab.py",
+    "model_worker.py", "model_runtime.py", "pcap_features.py", "showcase.py",
+    "cicids2017.py", "cicids2017_fanin.py", "cicids2017_target_windows.py",
+    "live_ids.py", "live_alerts.py", "live_measurement.py", "live_validation.py",
+)
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def keep(name):
+    lower = name.lower()
+    return (not lower.startswith(".env") and not lower.endswith((".key", ".pem", ".pyc", ".pyo"))
+            and lower not in {"__pycache__", ".git", "tests", "cache"})
+
+
+def copy_tree(source, destination):
+    shutil.copytree("\\\\?\\" + str(source.resolve()), "\\\\?\\" + str(destination.resolve()),
+                    ignore=lambda _, names: [name for name in names if not keep(name)])
+
+
+def copy_web(source, web):
+    # Next's Windows standalone trace contains absolute pnpm junctions.
+    # Materialize the traced packages at the common Node resolution root.
+    standalone = source / "standalone"
+    copy_tree(standalone / "apps" / "web" / source.name, web / "apps" / "web" / source.name)
+    for name in ("server.js", "package.json"):
+        shutil.copyfile(standalone / "apps" / "web" / name, web / "apps" / "web" / name)
+    modules = web / "node_modules"
+    store = standalone / "node_modules" / ".pnpm"
+    for entry in sorted(store.iterdir()):
+        if entry.name == "node_modules":
+            continue
+        name = entry.name[:entry.name.index("@", 1)].replace("+", "/", 1)
+        if entry.name.startswith("semver@7."):
+            continue
+        copy_tree(entry / "node_modules" / name, modules / name)
+    sharp_semver, = store.glob("semver@7.*")
+    copy_tree(sharp_semver / "node_modules" / "semver", modules / "sharp" / "node_modules" / "semver")
+    shutil.copyfile(REPO / "apps" / "web" / "node_modules" / "next" / "license.md", modules / "next" / "license.md")
+
+
+def path_name(name):
+    path = PurePosixPath(name)
+    if path.is_absolute() or name != path.as_posix() or any(
+        part in {".", ".."} or PureWindowsPath(part).is_reserved() or part.endswith((".", " "))
+        or any(c in '\\:<>|?*"\x00' for c in part) for part in path.parts
+    ):
+        raise ValueError(f"Unsafe bundle path: {name}")
+    return path
+
+
+FONT_LICENSES = ("Poppins-OFL.txt", "Outfit-OFL.txt", "JetBrainsMono-OFL.txt")
+
+
+def check_font_licenses(public):
+    """The bundled OFL fonts may only ship together with their license texts and manifest."""
+    folder = public / "licenses" / "fonts"
+    manifest = folder / "fonts-manifest.json"
+    if not manifest.is_file():
+        raise ValueError("Font license manifest missing")
+    needed = {entry["licenseFile"].rsplit("/", 1)[-1] for entry in json.loads(manifest.read_text(encoding="utf-8"))}
+    for name in needed | set(FONT_LICENSES):
+        text = (folder / name).read_text(encoding="utf-8") if (folder / name).is_file() else ""
+        if "SIL OPEN FONT LICENSE Version 1.1" not in text:
+            raise ValueError(f"Font license missing or not OFL 1.1: {name}")
+
+
+def stage(args):
+    output = args.stage.resolve()
+    if output.is_relative_to(REPO):
+        raise ValueError("Candidate staging must be outside the working tree")
+    output.mkdir()
+    app = output / "app"
+    app.mkdir()
+    copy_web(args.web, app / "web")
+    web = app / "web" / "apps" / "web"
+    copy_tree(args.web / "static", web / args.web.name / "static")
+    public = REPO / "apps" / "web" / "public"
+    if public.exists():
+        copy_tree(public, web / "public")
+    check_font_licenses(web / "public")
+    if not (web / "server.js").is_file():
+        raise ValueError("Original SOC standalone entry point missing")
+    python = app / "python"
+    python.mkdir()
+    if digest(args.python) != PYTHON_SHA:
+        raise ValueError("Python embed archive checksum mismatch")
+    with ZipFile(args.python) as runtime:
+        for member in runtime.infolist():
+            path = path_name(member.filename)
+            if len(path.parts) != 1 or not keep(path.name):
+                raise ValueError("Unexpected embedded Python member")
+            (python / path.name).write_bytes(runtime.read(member))
+    (python / "python312._pth").write_text("python312.zip\n.\n..\npackages\n", encoding="ascii")
+    packages = python / "packages"
+    packages.mkdir()
+    sites = REPO / ".venv" / "Lib" / "site-packages"
+    for name in ("lightgbm", "lightgbm-4.7.0.dist-info", "numpy", "numpy-2.5.4.dist-info", "numpy.libs",
+                 "scipy", "scipy-1.18.1.dist-info", "scipy.libs", "narwhals", "narwhals-2.28.0.dist-info"):
+        copy_tree(sites / name, packages / name)
+    node = app / "node"
+    node.mkdir()
+    shutil.copyfile(args.node, node / "node.exe")
+    shutil.copyfile(args.node_license, node / "LICENSE.txt")
+    for name in RUNTIME_MODULES:
+        shutil.copyfile(SOURCE / name, app / name)
+    ids_dest = app / "ids_runs"
+    for run_src in (
+        REPO / "data" / "e2e-test" / "runs" / "ed147e2d03dc43b58c31e93847e42f47",
+        REPO / "data" / "runs" / "596049a42fd34173b3c3377437254190",
+    ):
+        if (run_src / "manifest.json").is_file():
+            target_run = ids_dest / run_src.name
+            target_run.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(run_src / "manifest.json", target_run / "manifest.json")
+            for sub in ("suricata", "zeek"):
+                sub_src = run_src / sub
+                if sub_src.is_dir():
+                    sub_dst = target_run / sub
+                    sub_dst.mkdir(parents=True, exist_ok=True)
+                    for log_file in sub_src.iterdir():
+                        if log_file.is_file() and log_file.suffix in (".json", ".log"):
+                            shutil.copyfile(log_file, sub_dst / log_file.name)
+    shutil.copyfile(SOURCE.parent / "professor-demo" / "windows_budget.py", app / "windows_budget.py")
+    models = REPO / "data" / "ml" / "models"
+    for name in PINS:
+        raw, _, _, _ = verified(name, models)
+        directory = app / "models" / name
+        directory.mkdir(parents=True)
+        for filename, content in raw.items():
+            (directory / filename).write_bytes(content)
+    shutil.copyfile(args.evaluation, app / "evaluation.json")
+    if args.cicids_evaluation:
+        report = json.loads(args.cicids_evaluation.read_bytes())
+        if report["source"] != "CICIDS2017" or report["schema"] != SCHEMA or tuple(report["features"]) != FEATURES:
+            raise ValueError("CICIDS2017 evaluation schema mismatch")
+        shutil.copyfile(args.cicids_evaluation, app / "cicids2017-evaluation.json")
+    if args.showcase:
+        from showcase import PIN, catalog
+
+        if not args.cicids_evaluation:
+            raise ValueError("Showcase requires shared live feature counters")
+        directory = app / "showcase"
+        directory.mkdir()
+        for name in ("index.json", "portscan.pcap", "dos.pcap", "ddos.pcap"):
+            shutil.copyfile(args.showcase / name, directory / name)
+        if (args.showcase / "ddos_friday_extended.json").is_file():
+            shutil.copyfile(args.showcase / "ddos_friday_extended.json", directory / "ddos_friday_extended.json")
+        for source, dest in (("portscan-research.json", "portscan.json"), ("portscan-research.model.txt", "portscan.txt")):
+            shutil.copyfile(args.portscan / source, directory / dest)
+        descriptor = catalog(app)
+        if digest(directory / "portscan.txt") != PIN or any(
+            digest(directory / ("ddos_friday_extended.json" if name == "ddos_friday_extended" else f"{name}.pcap")) != case["sha256"]
+            for name, case in descriptor["cases"].items()
+        ):
+            raise ValueError("Showcase artefact integrity mismatch")
+        shutil.copyfile(REPO / "docs" / "PROFESSOR_SOC_SHOWCASE_TR.md", output / "PROFESSOR_SOC_SHOWCASE_TR.md")
+    cmd = (SOURCE / "Agnobet-Professional-SOC.cmd").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    (output / "Agnobet-Professional-SOC.cmd").write_bytes(cmd)
+    guide = "PROFESSOR_LIVE_AI_DEMO_TR.md"
+    shutil.copyfile(REPO / "docs" / guide, output / guide)
+
+
+def archive(source, output, extracted):
+    manifest = {}
+    for file in source.rglob("*"):
+        if file.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError(f"Reparse point in staging: {file}")
+        if file.is_file():
+            manifest[path_name(file.relative_to(source).as_posix()).as_posix()] = digest(file)
+    if len(manifest) != len({name.casefold() for name in manifest}):
+        raise ValueError("Windows path collision")
+    with ZipFile(output, "x", compression=ZIP_DEFLATED, compresslevel=5) as bundle:
+        for name in sorted(manifest):
+            bundle.write(source / name, name)
+        bundle.writestr(MANIFEST, json.dumps(manifest, indent=2))
+    with ZipFile(output) as bundle:
+        if len(bundle.namelist()) != len(manifest) + 1 or set(bundle.namelist()) != manifest.keys() | {MANIFEST}:
+            raise ValueError("Archive inventory mismatch")
+        extracted.mkdir()
+        for name in bundle.namelist():
+            target = extracted / path_name(name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("xb") as dest, bundle.open(name) as data:
+                shutil.copyfileobj(data, dest)
+            if name != MANIFEST and digest(target) != manifest[name]:
+                raise ValueError(f"Extracted payload hash mismatch: {name}")
+    return {"bytes": output.stat().st_size, "files": len(manifest), "sha256": digest(output),
+            "unpacked_bytes": sum((source / name).stat().st_size for name in manifest)}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("web", "python", "node", "node_license", "evaluation", "stage", "delivery", "extracted"):
+        parser.add_argument(key, type=Path)
+    parser.add_argument("--cicids-evaluation", type=Path)
+    parser.add_argument("--showcase", type=Path)
+    parser.add_argument("--portscan", type=Path)
+    parser.add_argument("--archive-name", help="explicit archive file name (Agnobet-*-Windows.zip)")
+    args = parser.parse_args()
+    if args.archive_name is not None and (
+        not re.fullmatch(r"Agnobet-[A-Za-z0-9.-]{1,80}-Windows\.zip", args.archive_name)
+        or "final" in args.archive_name.casefold()
+    ):
+        parser.error("Archive name must be Agnobet-<label>-Windows.zip and must not claim a final release")
+    if bool(args.showcase) != bool(args.portscan):
+        parser.error("Showcase replay inputs and PortScan evidence must be supplied together")
+    if any(path.resolve().is_relative_to(REPO) for path in (args.stage, args.delivery, args.extracted)):
+        parser.error("Use dedicated candidate paths outside the working tree")
+    stage(args)
+    args.delivery.mkdir(exist_ok=True)
+    name = args.archive_name or (SHOWCASE_NAME if args.showcase else CICIDS_NAME if args.cicids_evaluation else NAME)
+    print(json.dumps(archive(args.stage, args.delivery / name, args.extracted), indent=2))

@@ -13,7 +13,7 @@ import type { Dictionary } from "@/i18n/dictionaries/tr";
 import { listSensors } from "@/lib/sensors";
 import { listIncidents, EMPTY_FILTERS as CASE_FILTERS, titleOf, isUuid } from "@/lib/incidents";
 import { formatDateTime } from "@/lib/format";
-import { buildGraph, COLORS, EMPTY_FILTERS, getObservations, ORBITAL_PROTOCOLS, validOrbitalRange, writeOrbitalFilters, type Filters, type Graph, type EvidencePage } from "@/lib/orbital";
+import { buildGraph, COLORS, EMPTY_FILTERS, getObservations, isAlertEvidence, ORBITAL_PROTOCOLS, validOrbitalRange, writeOrbitalFilters, type Filters, type Graph, type EvidencePage } from "@/lib/orbital";
 import type { CameraAction } from "./orbital-scene";
 
 const Scene=dynamic(()=>import("./orbital-scene"),{ssr:false});
@@ -87,6 +87,8 @@ export function OrbitalView({labels,locale,initial}:{labels:Dictionary;locale:st
   ]))]:[];
   const protocols=[...new Set(evidence.map(o=>o.protocol))].sort();
   const origins=[...new Set(evidence.map(o=>o.origin))];
+  const originLabel=(o:string)=>(t.originLabels as Record<string,string>)[o]??o;
+  const alertOrigins=[...new Set(page.observations.filter(isAlertEvidence).map(o=>o.origin))];
   const engines=[...new Set(evidence.map(o=>o.engine))].sort();
   const sensorIds=[...new Set(evidence.map(o=>o.sensor_id))];
   const evidenceBounds=evidence.map(o=>o.observed_at).sort();
@@ -142,6 +144,7 @@ export function OrbitalView({labels,locale,initial}:{labels:Dictionary;locale:st
     {invalid&&<Notice tone="warning">{t.invalid}</Notice>}
     {result.status==="error"&&<Notice tone="danger"><span>{t.error}</span> <Button onClick={()=>setRevision(n=>n+1)}>{t.refresh}</Button></Notice>}
     {result.status==="loading"&&<p role="status">{t.loading}</p>}
+    {alertOrigins.length>0&&<Notice tone="info" testId="orbital-alert-scope"><span>{alertOrigins.map(originLabel).join(" · ")}</span> — {t.liveScope}</Notice>}
     <div className="orb-metrics"><MetricCard label={t.hosts} value={display(graph.nodes.length)} note={t.abstract}/><MetricCard label={t.edges} value={display(graph.edges.length)} note={t.connection}/><MetricCard label={t.records} value={display(page.observations.length)} note={t.sample}/></div>
     <div className="orb-page-bar">
       {(graph.omitted>0||page.context_limited)?<details className="orb-limit" data-testid="orbital-limit"><summary>{t.omitted}: <strong>{graph.omitted.toLocaleString(locale)}</strong>{page.context_limited&&<span> · {t.contextLimit}</span>}</summary><p>{t.limited}</p></details>:<p className="orb-page-note">{t.sample}</p>}
@@ -153,7 +156,7 @@ export function OrbitalView({labels,locale,initial}:{labels:Dictionary;locale:st
         <div className="orb-stage" data-testid="orbital-stage" data-renderer={fallback?"static":sceneState}>
           {!staticView&&<Scene graph={graph} globe={mode==="globe"} reduced={reduced} epoch={epoch} selected={selected} detailed={detailed} action={action} label={mode==="globe"?t.illustrative:t.abstract} countLabel={t.count} onSelect={select} onState={setSceneState}/>}
           {fallback&&<StaticGraph graph={graph} globe={mode==="globe"} selected={selected} detailed={detailed} label={mode==="globe"?t.illustrative:t.abstract} onSelect={select}/>}
-          <div className="orb-stage-head"><span>{mode==="globe"?t.illustrative:t.abstract}</span></div>
+          <div className="orb-stage-head"><span>{mode==="globe"?"DEMO · "+t.illustrative:t.abstract}</span></div>
           <div className="orb-stage-caption"><p>{mode==="globe"?t.geo:t.runNote}</p></div>
           {mode!=="globe"&&page.observations.length===0&&result.status==="ready"&&<div className="orb-empty">{mode==="incident"&&!filters.incident_id?t.choose:t.noData}</div>}
         </div>
@@ -189,10 +192,13 @@ export function OrbitalView({labels,locale,initial}:{labels:Dictionary;locale:st
             <div><dt>{t.timeline}</dt><dd>{formatDateTime(evidenceBounds[0])} → {formatDateTime(evidenceBounds.at(-1))}</dd></div>
             <div><dt>{t.engine}</dt><dd>{engines.join(", ")}</dd></div>
             <div><dt>{t.sensor}</dt><dd>{sensorIds.map(sensorName).join(", ")}</dd></div>
-            <div><dt>{t.origin}</dt><dd>{origins.join(", ")}</dd></div>
+            <div><dt>{t.origin}</dt><dd data-testid="orbital-origins">{origins.map(o=>originLabel(o)).join(", ")}</dd></div>
             <div><dt>{t.run}</dt><dd><code>{host?.run??nodes.get(edge!.source)!.run}</code></dd></div>
           </dl>
-          <h3>{t.evidence}</h3><ol className="orb-evidence">{evidence.map(o=><li key={o.id}><button type="button" onClick={()=>void openDetail(setEvent,o.id)}>{formatDateTime(o.observed_at)}<span>{o.engine} · {o.protocol} · {o.log_file}:{o.line_number}</span><code>{o.id}</code></button><details><summary>SHA-256 / {t.source}</summary><code>{o.record_sha256}</code><p>{t.sensor}: {o.sensor_id}</p><p>{t.origin}: {o.origin}</p><p>{t.run}: {o.run_id}</p></details></li>)}</ol>
+          <h3>{t.evidence}</h3><ol className="orb-evidence">{evidence.map(o=><li key={o.id}>{isAlertEvidence(o)
+            // Alert samples live in the incident evidence, not in engine telemetry: nothing to open there.
+            ?<div className="orb-evidence-sample" data-testid="orbital-alert-sample">{formatDateTime(o.observed_at)}<span>{o.engine} · {o.protocol} · {o.log_file}:{o.line_number}</span><span>{t.packetEvidence}</span><code>{o.id}</code></div>
+            :<button type="button" onClick={()=>void openDetail(setEvent,o.id)}>{formatDateTime(o.observed_at)}<span>{o.engine} · {o.protocol} · {o.log_file}:{o.line_number}</span><code>{o.id}</code></button>}<details><summary>SHA-256 / {t.source}</summary><code>{o.record_sha256}</code><p>{t.sensor}: {o.sensor_id}</p><p>{t.origin}: {originLabel(o.origin)}</p><p>{t.run}: {o.run_id}</p></details></li>)}</ol>
           {host&&<><h3>{t.connected}</h3><ul className="orb-neighbors">{connected.map(e=><li key={e.id}><button type="button" className="orb-context-link" onClick={()=>select(e.id)}>{endpoint(e.source,e.src_port)} → {endpoint(e.target,e.dst_port)}<span>{e.protocol} · {e.events.length.toLocaleString(locale)} {t.count}</span></button></li>)}</ul></>}
           <h3>{t.signals}</h3>{signals.length?signals.map(s=><button type="button" key={s.id} className="orb-context-link" onClick={()=>void openDetail(setSignal,s.id)}>{titleOf(s,locale)} <span>{labels.detections.severity[s.severity]}</span></button>):<p>{t.noContext}</p>}
           <h3>{t.incidents}</h3>{incidents.length?incidents.map(i=><Link className="orb-context-link" key={i.id} href={`/incidents/${i.id}`}>{titleOf(i,locale)}<span>{t.risk}: {i.risk_score.toLocaleString(locale)} / 100 · {labels.incidents.severity[i.severity]}</span></Link>):<p>{t.emptyContext}</p>}

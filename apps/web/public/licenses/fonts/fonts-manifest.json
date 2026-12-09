@@ -1,0 +1,110 @@
+[
+  {
+    "file": "jetbrains-mono-latin-ext.woff2",
+    "family": "JetBrains Mono (variable)",
+    "version": "2.211",
+    "sha256": "9c38cb2d0d2d93c1ee6e21fa78db76f13ea7e15e15cc64214c7ca89b6aaa35c4",
+    "copyright": "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/JetBrainsMono-OFL.txt"
+  },
+  {
+    "file": "jetbrains-mono-latin.woff2",
+    "family": "JetBrains Mono (variable)",
+    "version": "2.211",
+    "sha256": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4",
+    "copyright": "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/JetBrainsMono-OFL.txt"
+  },
+  {
+    "file": "outfit-latin-ext.woff2",
+    "family": "Outfit (variable)",
+    "version": "1.100",
+    "sha256": "9e38b3f1575daba3435ef09d33a202585ed5bd204bd0a8c744955c750c2b9091",
+    "copyright": "Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Outfit-OFL.txt"
+  },
+  {
+    "file": "outfit-latin.woff2",
+    "family": "Outfit (variable)",
+    "version": "1.100",
+    "sha256": "92684e4acde79ef07758cd09380b7e01e9824d8b061eddeda046f78c166d7b12",
+    "copyright": "Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Outfit-OFL.txt"
+  },
+  {
+    "file": "poppins-300-latin-ext.woff2",
+    "family": "Poppins",
+    "version": "4.004",
+    "sha256": "c2857fb5c3f971df45e8c2764709acbcc5c6d60b9e47d945ae2e7bc51415afeb",
+    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Poppins-OFL.txt"
+  },
+  {
+    "file": "poppins-300-latin.woff2",
+    "family": "Poppins",
+    "version": "4.004",
+    "sha256": "643e38d8c288a1da34a14a68a5012441929108d50054414ce8cc33fad36a2354",
+    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Poppins-OFL.txt"
+  },
+  {
+    "file": "poppins-400-latin-ext.woff2",
+    "family": "Poppins",
+    "version": "4.004",
+    "sha256": "1fae5e73d2788ee1dea1d76eca3a9f157a0386de6be8c280d076a53a64c358a1",
+    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Poppins-OFL.txt"
+  },
+  {
+    "file": "poppins-400-latin.woff2",
+    "family": "Poppins",
+    "version": "4.004",
+    "sha256": "3dc5d0c52428fe1696264907a1054ebbaac07f8cbe45832c105f819c2ae397c0",
+    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Poppins-OFL.txt"
+  },
+  {
+    "file": "poppins-500-latin-ext.woff2",
+    "family": "Poppins",
+    "version": "4.004",
+    "sha256": "f8f0c28661c88edbcee022a4a80657619e8931af8c2a47c28e230307e2af30e5",
+    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Poppins-OFL.txt"
+  },
+  {
+    "file": "poppins-500-latin.woff2",
+    "family": "Poppins",
+    "version": "4.004",
+    "sha256": "289e0afc8be731a86822349e54557296f145926496bd2138db1bac0db77f77a2",
+    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Poppins-OFL.txt"
+  },
+  {
+    "file": "poppins-600-latin-ext.woff2",
+    "family": "Poppins",
+    "version": "4.004",
+    "sha256": "72efc6a32cfd37c557108628cffa01153c480c3d4cde556744406e50b9d8e9f7",
+    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Poppins-OFL.txt"
+  },
+  {
+    "file": "poppins-600-latin.woff2",
+    "family": "Poppins",
+    "version": "4.004",
+    "sha256": "872e862918591a9e824dc03ed92f05729435ffbb8ebbb10eff7eda26592b1798",
+    "copyright": "Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)",
+    "license": "OFL-1.1",
+    "licenseFile": "public/licenses/fonts/Poppins-OFL.txt"
+  }
+]

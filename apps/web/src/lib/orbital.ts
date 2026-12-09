@@ -4,7 +4,10 @@ import { isUuid } from "./incidents";
 import { SEVERITIES, type Severity } from "./detections";
 import { utcInputToIso, utcQueryBound } from "./utc-range";
 
-export type AddressClass = "laboratory" | "private" | "reserved" | "public_unknown";
+/** `masked`: a per-session masked endpoint from a live, lab or replay alert sample; never an address or location. */
+export type AddressClass = "laboratory" | "private" | "reserved" | "public_unknown" | "masked";
+export const ALERT_ORIGINS = ["live", "lab_live", "offline_replay"] as const;
+export const isAlertEvidence = (o: Pick<Observation, "origin" | "engine">) => (ALERT_ORIGINS as readonly string[]).includes(o.origin) && o.engine === "agnobet-live-ids";
 export interface Observation {
   id: string; run_id: string; sensor_id: string; origin: string; is_synthetic: boolean;
   observed_at: string; src_ip: string; dst_ip: string; src_class: AddressClass; dst_class: AddressClass;
@@ -20,11 +23,15 @@ export interface EvidencePage {
 }
 const strings = (x: unknown): x is string[] => Array.isArray(x) && x.every(v=>typeof v === "string");
 const ids = (x: unknown): x is string[] => strings(x) && x.every(isUuid);
-const classes = ["laboratory","private","reserved","public_unknown"] as const;
+const classes = ["laboratory","private","reserved","public_unknown","masked"] as const;
 export function parseEvidencePage(v: unknown): EvidencePage | null {
   if (!isRec(v) || v.geography !== "unavailable" || !Array.isArray(v.observations) || v.observations.length > 500 || !Array.isArray(v.signals) || v.signals.length > 256 || !Array.isArray(v.incidents) || v.incidents.length > 512 || !Array.isArray(v.matches) || v.matches.length > 512 || num(v.limit) === null || !Number.isInteger(v.limit) || (v.limit as number)<1 || (v.limit as number)>500 || bool(v.context_limited) === null || (v.next_cursor !== null && str(v.next_cursor) === null)) return null;
   for (const o of v.observations) {
     if (!isRec(o) || ![o.id,o.run_id,o.sensor_id].every(isUuid) || ![o.src_ip,o.dst_ip,o.origin,o.protocol,o.transport,o.engine,o.kind,o.log_file].every(x=>typeof x === "string") || !oneOf(o.src_class,classes) || !oneOf(o.dst_class,classes) || bool(o.is_synthetic) === null || o.is_synthetic !== (o.origin === "lab_simulation") || (o.is_synthetic && (o.src_class !== "laboratory" || o.dst_class !== "laboratory")) || typeof o.observed_at !== "string" || !Number.isFinite(Date.parse(o.observed_at)) || ![o.src_port,o.dst_port].every(p=>p === null || (typeof p === "number" && Number.isInteger(p) && p>=0 && p<=65535)) || typeof o.record_sha256 !== "string" || !/^[a-f0-9]{64}$/.test(o.record_sha256) || !Number.isInteger(o.line_number) || (o.line_number as number)<1) return null;
+    // Masked endpoints exist only on live, lab and replay alert samples, and such samples are always masked.
+    const masked = o.src_class === "masked" || o.dst_class === "masked";
+    const alertSample = isAlertEvidence(o as unknown as Observation);
+    if (masked !== alertSample || (alertSample && (o.src_class !== "masked" || o.dst_class !== "masked"))) return null;
   }
   const eventIds=new Set(v.observations.map(o=>o.id));
   if(eventIds.size !== v.observations.length)return null;

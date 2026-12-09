@@ -25,10 +25,15 @@ export const detectTr = {
       bySeverity: "Önem derecesine göre",
     },
     severity: { info: "Bilgi", low: "Düşük", medium: "Orta", high: "Yüksek", critical: "Kritik" },
-    origin: { derived: "Gerçek kayıt", lab_simulation: "Laboratuvar" },
+    origin: { derived: "Gerçek kayıt", lab_simulation: "Laboratuvar", live: "Canlı IDS", lab_live: "Sanal lab (izole)", offline_replay: "Offline replay" },
     labBadge: "Laboratuvar / sentetik",
     labNote:
       "Laboratuvar sinyalleri sentetik test trafiğinden üretilmiştir; gerçek dünya tespit başarısının kanıtı değildir.",
+    originNote: {
+      live: "Yetkili fiziksel ağ yakalamasından üretilen canlı IDS alarmı.",
+      lab_live: "İzole sanal laboratuvarın gerçek paketlerinden (Npcap loopback) üretildi. Fiziksel ağ değildir; canlı tespit sayılmaz.",
+      offline_replay: "Sabit, kayıtlı trafiğin yeniden oynatımından üretildi. Canlı tespit sayılmaz.",
+    },
     detectors: {
       port_scan: "Port taraması",
       ssh_bruteforce: "SSH kaba kuvvet",

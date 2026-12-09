@@ -146,6 +146,9 @@ export function AuditView({ labels }: { labels: AuditLabels }) {
   ];
 
   const actorOptions = [{ value: "", label: t.filters.anyActor }, ...users.map((u) => ({ value: u.id, label: u.username }))];
+  const actionPrefixes = process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1"
+    ? [...AUDIT_ACTION_PREFIXES, "incident", "replay", "capture"] as const
+    : AUDIT_ACTION_PREFIXES;
 
   return (
     <div className="space-y-6" data-testid="audit-state" data-state={state.status}>
@@ -154,7 +157,7 @@ export function AuditView({ labels }: { labels: AuditLabels }) {
           label={t.filters.action}
           value={filters.action}
           onChange={(e) => change({ action: e.target.value })}
-          options={[{ value: "", label: t.filters.anyAction }, ...AUDIT_ACTION_PREFIXES.map((p) => ({ value: p, label: t.prefixes[p] }))]}
+          options={[{ value: "", label: t.filters.anyAction }, ...actionPrefixes.map((p) => ({ value: p, label: t.prefixes[p] }))]}
           data-testid="audit-filter-action"
         />
         <SelectField

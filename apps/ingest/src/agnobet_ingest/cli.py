@@ -2,6 +2,7 @@
 
     agnobet-ingest fixture [--out PATH]
     agnobet-ingest analyze PCAP --classification {lab_fixture,authorized_capture}
+                           [--engine-mode {parallel,sequential}]
     agnobet-ingest consume [--until-idle] [--name NAME]
     agnobet-ingest pending
 
@@ -15,6 +16,7 @@ import asyncio
 import contextlib
 import hashlib
 import json
+import os
 import signal
 import sys
 from pathlib import Path
@@ -24,6 +26,7 @@ from redis.asyncio import Redis
 from redis.exceptions import RedisError
 from sqlalchemy import select, text
 
+from agnobet_api.config import REPO_ROOT
 from agnobet_api.config import get_worker_settings as get_settings
 from agnobet_api.db import create_engine
 from agnobet_api.log import configure_logging
@@ -32,7 +35,8 @@ from agnobet_ingest.config import IngestSettings, get_ingest_settings
 from agnobet_ingest.engines import EngineError
 from agnobet_ingest.fixture import write_fixture
 from agnobet_ingest.pcap import PcapRejected, validate_pcap
-from agnobet_ingest.pipeline import Classification, analyze_pcap
+from agnobet_ingest.pipeline import RULESET_NAME, Classification, analyze_pcap
+from agnobet_ingest.sequential import analyze_sequential
 from agnobet_ingest.streams import StreamConsumer, ensure_group
 
 
@@ -131,6 +135,27 @@ async def cmd_analyze(args: argparse.Namespace, settings: IngestSettings) -> int
     return 0 if outcome.status == "published" else 3
 
 
+def cmd_analyze_sequential(args: argparse.Namespace) -> int:
+    if any(key.upper().startswith(("AGNOBET_", "DOCKER_", "COMPOSE_")) for key in os.environ):
+        _print({"status": "rejected", "code": "sequential_environment_override"})
+        return 2
+    try:
+        outcome = analyze_sequential(
+            Path(args.pcap),
+            Classification(args.classification).origin,
+            runs_dir=REPO_ROOT / "data" / "runs",
+            ruleset=RULESET_NAME,
+        )
+    except PcapRejected as exc:
+        _print({"status": "rejected", "code": exc.code})
+        return 2
+    except EngineError as exc:
+        _print({"status": "failed", "code": exc.code})
+        return 3
+    _print({"status": "accepted", "run_id": outcome.scope.run_id, "manifest": outcome.manifest})
+    return 0
+
+
 async def cmd_consume(args: argparse.Namespace, settings: IngestSettings) -> int:
     db, redis = create_engine(get_settings()), _redis()
     stop = asyncio.Event()
@@ -184,6 +209,12 @@ def main(argv: list[str] | None = None) -> int:
     p_an.add_argument("pcap")
     p_an.add_argument("--classification", required=True, choices=[c.value for c in Classification])
     p_an.add_argument(
+        "--engine-mode",
+        choices=("parallel", "sequential"),
+        default="parallel",
+        help="Sequential is offline-only and requires a resource-governed adapter.",
+    )
+    p_an.add_argument(
         "--reuse-existing",
         action="store_true",
         help="Reuse a published or persisted run of the same PCAP and classification.",
@@ -193,6 +224,11 @@ def main(argv: list[str] | None = None) -> int:
     p_con.add_argument("--name", help="stable consumer name (for restart recovery)")
     sub.add_parser("pending", help="inspect stream, consumer group and dead-letter state")
     args = parser.parse_args(argv)
+
+    if args.cmd == "analyze" and args.engine_mode == "sequential":
+        if args.reuse_existing:
+            p_an.error("--reuse-existing requires --engine-mode parallel")
+        return cmd_analyze_sequential(args)
 
     configure_logging(get_settings().log_level)
     settings = get_ingest_settings()

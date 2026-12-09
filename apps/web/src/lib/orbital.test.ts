@@ -53,3 +53,21 @@ describe("orbital evidence contract",()=>{
     expect(validOrbitalRange({...initial,until:"2026-02-30T00:00"})).toBe(false);
   });
 });
+
+describe("live and lab alert samples",()=>{
+  const sample=(n:number,origin="lab_live"):Observation=>({...observation(n),origin,is_synthetic:false,src_ip:"IPv4 peer · cefe5d5e",dst_ip:"IPv4 local · da1d3be3",src_class:"masked",dst_class:"masked",engine:"agnobet-live-ids",kind:"packet_header",log_file:"virtual-lab-ring-buffer",dst_port:20000+n});
+  it("accepts masked alert samples only from live, lab and replay alerts",()=>{
+    for(const origin of ["lab_live","live","offline_replay"]) expect(parseEvidencePage(page([sample(1,origin)]))).not.toBeNull();
+    expect(parseEvidencePage(page([{...sample(1),origin:"lab_simulation",is_synthetic:true}]))).toBeNull();
+    expect(parseEvidencePage(page([{...sample(1),origin:"derived"}]))).toBeNull();
+    expect(parseEvidencePage(page([{...sample(1),src_class:"private"}]))).toBeNull();
+    expect(parseEvidencePage(page([{...sample(1),engine:"zeek"}]))).toBeNull();
+    expect(parseEvidencePage(page([{...observation(1),src_class:"masked"}]))).toBeNull();
+  });
+  it("draws one masked node pair per session and keeps the lab origin",()=>{
+    const graph=buildGraph(page([sample(1),sample(2),sample(3)]));
+    expect(graph.nodes.map(n=>n.ip).sort()).toEqual(["IPv4 local · da1d3be3","IPv4 peer · cefe5d5e"]);
+    expect(graph.nodes.every(n=>n.origin==="lab_live"&&n.classification==="masked")).toBe(true);
+    expect(graph.edges).toHaveLength(3);
+  });
+});

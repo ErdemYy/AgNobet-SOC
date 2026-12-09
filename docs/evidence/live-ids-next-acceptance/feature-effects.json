@@ -1,0 +1,363 @@
+{
+ "threshold": 3.1596,
+ "note": "descriptive only; no threshold or rule is chosen here",
+ "A_decomposition": {
+  "2018_HOIC": {
+   "evaluated": 692,
+   "candidates": 648,
+   "candidatesPassingOnVolumeTermsAlone": 647,
+   "candidatesNeedingTupleOrProtocolTerms": 1,
+   "meanTermShareInCandidates": {
+    "volume": 0.6583,
+    "tuples": 0.2607,
+    "protocolDrift": 0.081
+   },
+   "continuity": {
+    "episodes": 1,
+    "candidatesInRunsOf2plus": 648,
+    "candidatesInRunsOf3plus": 648,
+    "longestRun": 648
+   },
+   "baselineReliability": [
+    "warmup_minimal"
+   ]
+  },
+  "2018_LOIC_UDP": {
+   "evaluated": 409,
+   "candidates": 409,
+   "candidatesPassingOnVolumeTermsAlone": 409,
+   "candidatesNeedingTupleOrProtocolTerms": 0,
+   "meanTermShareInCandidates": {
+    "volume": 0.8373,
+    "tuples": 0.1232,
+    "protocolDrift": 0.0395
+   },
+   "continuity": {
+    "episodes": 1,
+    "candidatesInRunsOf2plus": 409,
+    "candidatesInRunsOf3plus": 409,
+    "longestRun": 409
+   },
+   "baselineReliability": [
+    "warmup_minimal"
+   ]
+  },
+  "2017_Fri_DDoS": {
+   "evaluated": 69,
+   "candidates": 64,
+   "candidatesPassingOnVolumeTermsAlone": 63,
+   "candidatesNeedingTupleOrProtocolTerms": 1,
+   "meanTermShareInCandidates": {
+    "volume": 0.6854,
+    "tuples": 0.3086,
+    "protocolDrift": 0.0059
+   },
+   "continuity": {
+    "episodes": 1,
+    "candidatesInRunsOf2plus": 64,
+    "candidatesInRunsOf3plus": 64,
+    "longestRun": 64
+   },
+   "baselineReliability": [
+    "warmup_minimal"
+   ]
+  },
+  "2017_Wed_DoS": {
+   "evaluated": 72,
+   "candidates": 4,
+   "candidatesPassingOnVolumeTermsAlone": 0,
+   "candidatesNeedingTupleOrProtocolTerms": 4,
+   "meanTermShareInCandidates": {
+    "volume": 0.618,
+    "tuples": 0.3423,
+    "protocolDrift": 0.0397
+   },
+   "continuity": {
+    "episodes": 4,
+    "candidatesInRunsOf2plus": 0,
+    "candidatesInRunsOf3plus": 0,
+    "longestRun": 1
+   },
+   "baselineReliability": [
+    "warmup_minimal"
+   ]
+  },
+  "2018_Benign_28": {
+   "evaluated": 1508,
+   "candidates": 0,
+   "candidatesPassingOnVolumeTermsAlone": 0,
+   "candidatesNeedingTupleOrProtocolTerms": 0,
+   "meanTermShareInCandidates": null,
+   "continuity": {
+    "episodes": 0,
+    "candidatesInRunsOf2plus": 0,
+    "candidatesInRunsOf3plus": 0,
+    "longestRun": 0
+   },
+   "baselineReliability": [
+    "warmup_minimal"
+   ]
+  }
+ },
+ "B_features": {
+  "2018_HOIC": {
+   "pps": {
+    "p10": 1134.8,
+    "median": 1737.8,
+    "p90": 1998.2
+   },
+   "tcpShare": {
+    "p10": 0.9997,
+    "median": 1.0,
+    "p90": 1.0
+   },
+   "udpShare": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0003
+   },
+   "visiblyDistinctSources": {
+    "p10": 10,
+    "median": 11,
+    "p90": 12
+   },
+   "distinctInboundTuples": {
+    "p10": 1172,
+    "median": 1747,
+    "p90": 2007
+   },
+   "packetsPerFlow": {
+    "p10": 4.7829,
+    "median": 4.9703,
+    "p90": 4.989
+   },
+   "destinationFraction": {
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0
+   }
+  },
+  "2018_LOIC_UDP": {
+   "pps": {
+    "p10": 93714.0,
+    "median": 99993.2,
+    "p90": 100000.8
+   },
+   "tcpShare": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "udpShare": {
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0
+   },
+   "visiblyDistinctSources": {
+    "p10": 10,
+    "median": 10,
+    "p90": 11
+   },
+   "distinctInboundTuples": {
+    "p10": 100,
+    "median": 100,
+    "p90": 101
+   },
+   "packetsPerFlow": {
+    "p10": 4693.75,
+    "median": 4997.24,
+    "p90": 5000.16
+   },
+   "destinationFraction": {
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0
+   }
+  },
+  "2017_Fri_DDoS": {
+   "pps": {
+    "p10": 437.2,
+    "median": 652.2,
+    "p90": 774.0
+   },
+   "tcpShare": {
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0
+   },
+   "udpShare": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "visiblyDistinctSources": {
+    "p10": 1,
+    "median": 2,
+    "p90": 3
+   },
+   "distinctInboundTuples": {
+    "p10": 381,
+    "median": 730,
+    "p90": 1043
+   },
+   "packetsPerFlow": {
+    "p10": 3.4866,
+    "median": 4.2043,
+    "p90": 5.8152
+   },
+   "destinationFraction": {
+    "p10": 0.4809,
+    "median": 0.9014,
+    "p90": 0.9661
+   }
+  },
+  "2017_Wed_DoS": {
+   "pps": {
+    "p10": 16.4,
+    "median": 30.0,
+    "p90": 45.0
+   },
+   "tcpShare": {
+    "p10": 0.9939,
+    "median": 1.0,
+    "p90": 1.0
+   },
+   "udpShare": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0061
+   },
+   "visiblyDistinctSources": {
+    "p10": 1,
+    "median": 2,
+    "p90": 3
+   },
+   "distinctInboundTuples": {
+    "p10": 42,
+    "median": 77,
+    "p90": 123
+   },
+   "packetsPerFlow": {
+    "p10": 1.5175,
+    "median": 1.9467,
+    "p90": 2.3846
+   },
+   "destinationFraction": {
+    "p10": 0.0719,
+    "median": 0.4155,
+    "p90": 0.6214
+   }
+  },
+  "2018_Benign_28": {
+   "pps": {
+    "p10": 0.2,
+    "median": 0.2,
+    "p90": 1.4
+   },
+   "tcpShare": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 1.0
+   },
+   "udpShare": {
+    "p10": 0.0,
+    "median": 1.0,
+    "p90": 1.0
+   },
+   "visiblyDistinctSources": {
+    "p10": 1,
+    "median": 1,
+    "p90": 2
+   },
+   "distinctInboundTuples": {
+    "p10": 1,
+    "median": 1,
+    "p90": 2
+   },
+   "packetsPerFlow": {
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 4.0
+   },
+   "destinationFraction": {
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0
+   }
+  },
+  "auc_vs_2018_Benign_28": {
+   "2018_HOIC": {
+    "pps": 0.9676,
+    "tcpShare": 0.8492,
+    "udpShare": 0.1589,
+    "visiblyDistinctSources": 0.9645,
+    "distinctInboundTuples": 0.9643,
+    "packetsPerFlow": 0.887,
+    "destinationFraction": 0.5
+   },
+   "2018_LOIC_UDP": {
+    "pps": 1.0,
+    "tcpShare": 0.3707,
+    "udpShare": 0.6304,
+    "visiblyDistinctSources": 0.9995,
+    "distinctInboundTuples": 1.0,
+    "packetsPerFlow": 1.0,
+    "destinationFraction": 0.5
+   },
+   "2017_Fri_DDoS": {
+    "pps": 0.9936,
+    "tcpShare": 0.9075,
+    "udpShare": 0.0996,
+    "visiblyDistinctSources": 0.6102,
+    "distinctInboundTuples": 0.9844,
+    "packetsPerFlow": 0.9007,
+    "destinationFraction": 0.0
+   },
+   "2017_Wed_DoS": {
+    "pps": 1.0,
+    "tcpShare": 0.8974,
+    "udpShare": 0.1104,
+    "visiblyDistinctSources": 0.5895,
+    "distinctInboundTuples": 1.0,
+    "packetsPerFlow": 0.8053,
+    "destinationFraction": 0.0
+   }
+  }
+ },
+ "C_wifi_volume_only": {
+  "constraints": "volume(A4) >= t, volume(top non-candidate) < t, volume(A2) <= recorded session max score",
+  "feasible": false,
+  "feasibleBaselineMedianInboundPps": null,
+  "feasibleP90OverMedianRatios": [],
+  "minimumNonVolumeScoreA4Needed": 0.0184,
+  "volumeGapA2minusA4Min": 0.6138,
+  "recordedMaxMinusThreshold": 0.7028,
+  "extraNonVolumeScoreA4NeedsAt": {
+   "median=5,p90=10": {
+    "a4": 0.0,
+    "consistentWithRecordedMax": false
+   },
+   "median=10,p90=20": {
+    "a4": 0.0,
+    "consistentWithRecordedMax": false
+   },
+   "median=20,p90=40": {
+    "a4": 0.0,
+    "consistentWithRecordedMax": false
+   },
+   "median=30,p90=60": {
+    "a4": 0.1751,
+    "consistentWithRecordedMax": true
+   },
+   "median=45,p90=90": {
+    "a4": 0.4513,
+    "consistentWithRecordedMax": true
+   },
+   "median=60,p90=120": {
+    "a4": 0.6478,
+    "consistentWithRecordedMax": true
+   }
+  },
+  "context": "warm-up minute carried ~62 pps in both directions together; the inbound share was not recorded"
+ }
+}

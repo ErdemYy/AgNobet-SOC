@@ -1,0 +1,64 @@
+import { act, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { en } from "@/i18n/dictionaries/en";
+import { tr } from "@/i18n/dictionaries/tr";
+
+import { HealthProvider } from "./health-provider";
+import { StatusPanel } from "./status-panel";
+import { StatusPill } from "./status-pill";
+
+const windowsReady = {
+  status: "ready",
+  mode: "restricted",
+  checks: { database: { status: "up", kind: "local_json_store" }, redis: { status: "not_used", kind: "not_used" } },
+  restrictions: ["suricata_live_engine_blocked", "offline_replay_catalog_unavailable", "future_code"],
+};
+
+async function flush() {
+  await act(async () => {
+    await Promise.resolve();
+    await new Promise((r) => setTimeout(r, 0));
+  });
+}
+
+describe("restricted health UI", () => {
+  beforeEach(() => vi.stubGlobal("fetch", vi.fn()));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([["tr", tr], ["en", en]] as const)("shows restricted mode honestly (%s)", async (locale, dict) => {
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(windowsReady), { status: 200 }));
+    render(
+      <HealthProvider>
+        <StatusPill labels={dict.status} />
+        <StatusPanel labels={dict.status} locale={locale} />
+      </HealthProvider>,
+    );
+    await flush();
+    expect(screen.getByTestId("status-pill")).toHaveAttribute("data-state", "restricted");
+    expect(screen.getByTestId("status-pill")).toHaveTextContent(dict.status.states.restricted);
+    expect(screen.getByText(dict.status.stateHints.restricted)).toBeInTheDocument();
+    // The Windows store is not PostgreSQL and Redis is not used: neither is mislabelled.
+    expect(screen.getByText(dict.status.components.localStore)).toBeInTheDocument();
+    expect(screen.queryByText(dict.status.components.database)).toBeNull();
+    expect(screen.getByTestId("component-redis")).toHaveTextContent(dict.status.componentStates.not_used);
+    const list = screen.getByTestId("status-restrictions");
+    expect(list).toHaveTextContent(dict.status.restrictions.suricata_live_engine_blocked);
+    expect(list).toHaveTextContent(dict.status.restrictions.offline_replay_catalog_unavailable);
+    expect(list).toHaveTextContent("future_code");
+  });
+
+  it("shows a 503 as a service problem, not as restricted mode", async () => {
+    const body = { ...windowsReady, status: "not_ready", checks: { ...windowsReady.checks, database: { status: "down", kind: "local_json_store" } } };
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(body), { status: 503 }));
+    render(
+      <HealthProvider>
+        <StatusPanel labels={tr.status} locale="tr" />
+      </HealthProvider>,
+    );
+    await flush();
+    expect(screen.getByTestId("status-panel")).toHaveAttribute("data-state", "degraded");
+    expect(screen.getByText(tr.status.states.degraded)).toBeInTheDocument();
+    expect(screen.getByTestId("component-database")).toHaveTextContent(tr.status.componentStates.down);
+  });
+});

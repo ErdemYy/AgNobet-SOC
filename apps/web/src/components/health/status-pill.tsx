@@ -14,6 +14,7 @@ export interface StatusLabels {
 export const STATE_TONE: Record<ConnectionState, string> = {
   checking: "bg-muted",
   connected: "bg-success",
+  restricted: "bg-warning",
   degraded: "bg-warning",
   disconnected: "bg-danger",
 };

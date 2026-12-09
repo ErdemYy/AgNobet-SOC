@@ -1,0 +1,227 @@
+........................................................................ [ 40%]
+........................................................................ [ 81%]
+........................FFFFFFF..                                        [100%]
+================================== FAILURES ===================================
+__________ test_paced_probe_refuses_anything_outside_the_lab_limits ___________
+
+    def max_in_any_second(times):
+        times = sorted(times)
+        return max(sum(1 for u in times if t <= u < t + 1.0) for t in times)
+    
+    
+    def test_paced_probe_refuses_anything_outside_the_lab_limits():
+        made = []
+        bad = [
+            dict(target="127.77.0.10"), dict(target="10.0.0.1"), dict(target="8.8.8.8"),
+            dict(ports=range(1, MAX_PORTS + 2)), dict(ports=[0]), dict(ports=[70000]),
+            dict(per_second=PACED_MAX_CONNECTS_PER_SECOND + 1), dict(per_second=0), dict(max_seconds=61),
+>           dict(max_in_flight=0), dict(max_in_flight=MAX_IN_FLIGHT + 1), dict(wait=CONNECT_WAIT + 0.1),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ]
+E       TypeError: paced_connect_probe() missing 1 required keyword-only argument: 'guard'
+
+test_virtual_lab_paced_probe.py:88: TypeError
+_______ test_paced_probe_meets_high_within_rate_and_concurrency_limits ________
+
+    with pytest.raises(LabSafetyError):
+>       paced_connect_probe(args.pop("target"), args.pop("ports"), guard=None,
+                       ^^^^^^^^^^^^^^^^^^
+                            make_socket=lambda: made.append(1), **args)
+
+test_virtual_lab_paced_probe.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ports = [22001, 22002, 22003, 22004, 22005, 22006, ...], answer = None
+kw = {'per_second': 20}
+
+    def run(ports=HIGH_PORTS, *, answer=None, **kw):
+        """answer(port) -> 'open' | 'refused' | None (no answer within the wait: Windows loopback closed port)."""
+        clock, log, sockets = Clock(), [], []
+    
+        def make():
+            s = FakeSocket(log)
+            sockets.append(s)
+            return s
+    
+        def poll(_r, w, x, _t):
+            writable = [s for s in w if answer and answer(s.peer[1]) == "open"]
+            failed = [s for s in x if answer and answer(s.peer[1]) == "refused"]
+            return [], writable, failed
+    
+>       calibration = []
+                 ^^^^^^^^
+E       TypeError: paced_connect_probe() missing 1 required keyword-only argument: 'guard'
+
+test_virtual_lab_paced_probe.py:68: TypeError
+___ test_paced_probe_never_bursts_to_catch_up_when_the_in_flight_cap_binds ____
+
+    # Worst-case packet model stays inside 100 packets/s; the expected model leaves a wide margin.
+>   assert max_in_any_second(offsets) * WORST_PACKETS_PER_ATTEMPT <= 80 <= PPS_LIMIT
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_virtual_lab_paced_probe.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ports = [22001, 22002, 22003, 22004, 22005, 22006, ...], answer = None
+kw = {'per_second': 25, 'max_in_flight': 2}
+
+    def run(ports=HIGH_PORTS, *, answer=None, **kw):
+        """answer(port) -> 'open' | 'refused' | None (no answer within the wait: Windows loopback closed port)."""
+        clock, log, sockets = Clock(), [], []
+    
+        def make():
+            s = FakeSocket(log)
+            sockets.append(s)
+            return s
+    
+        def poll(_r, w, x, _t):
+            writable = [s for s in w if answer and answer(s.peer[1]) == "open"]
+            failed = [s for s in x if answer and answer(s.peer[1]) == "refused"]
+            return [], writable, failed
+    
+>       calibration = []
+                 ^^^^^^^^
+E       TypeError: paced_connect_probe() missing 1 required keyword-only argument: 'guard'
+
+test_virtual_lab_paced_probe.py:68: TypeError
+_________ test_paced_probe_stops_at_max_seconds_and_closes_everything _________
+
+    offsets = result["attemptOffsets"]
+>   assert result["maxInFlightObserved"] <= 2
+                         ^^^^^^^^^^^^^^^^^^^^^
+
+test_virtual_lab_paced_probe.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ports = [22001, 22002, 22003, 22004, 22005, 22006, ...], answer = None
+kw = {'per_second': 20, 'max_seconds': 1}
+
+    def run(ports=HIGH_PORTS, *, answer=None, **kw):
+        """answer(port) -> 'open' | 'refused' | None (no answer within the wait: Windows loopback closed port)."""
+        clock, log, sockets = Clock(), [], []
+    
+        def make():
+            s = FakeSocket(log)
+            sockets.append(s)
+            return s
+    
+        def poll(_r, w, x, _t):
+            writable = [s for s in w if answer and answer(s.peer[1]) == "open"]
+            failed = [s for s in x if answer and answer(s.peer[1]) == "refused"]
+            return [], writable, failed
+    
+>       calibration = []
+                 ^^^^^^^^
+E       TypeError: paced_connect_probe() missing 1 required keyword-only argument: 'guard'
+
+test_virtual_lab_paced_probe.py:68: TypeError
+_____________ test_paced_probe_classifies_answers_without_waiting _____________
+
+    def test_paced_probe_stops_at_max_seconds_and_closes_everything():
+        result, _, sockets = run(per_second=20, max_seconds=1)
+>       assert result["attempted"] <= 21 and result["elapsedSeconds"] <= 1.1
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_virtual_lab_paced_probe.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ports = [22001, 22002, 22003, 22004, 22005, 22006, ...]
+answer = <function test_paced_probe_classifies_answers_without_waiting.<locals>.<lambda> at 0x0000024A87E8BD80>
+kw = {'per_second': 25}
+
+    def run(ports=HIGH_PORTS, *, answer=None, **kw):
+        """answer(port) -> 'open' | 'refused' | None (no answer within the wait: Windows loopback closed port)."""
+        clock, log, sockets = Clock(), [], []
+    
+        def make():
+            s = FakeSocket(log)
+            sockets.append(s)
+            return s
+    
+        def poll(_r, w, x, _t):
+            writable = [s for s in w if answer and answer(s.peer[1]) == "open"]
+            failed = [s for s in x if answer and answer(s.peer[1]) == "refused"]
+            return [], writable, failed
+    
+>       calibration = []
+                 ^^^^^^^^
+E       TypeError: paced_connect_probe() missing 1 required keyword-only argument: 'guard'
+
+test_virtual_lab_paced_probe.py:68: TypeError
+____ test_paced_schedule_raises_one_live_high_signal_in_its_own_window[2] _____
+
+packets = 2
+
+    rows = sorted(rows) + [(close_at, kit.frame(SCANNER, TARGET, 59999, 18080, flags=kit.SYN))]
+    for record in kit.records(rows):
+>       pipe.observe(record)
+                   ^^^^^^^^^^
+
+test_virtual_lab_paced_probe.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ports = [22001, 22002, 22003, 22004, 22005, 22006, ...], answer = None
+kw = {'per_second': 20}
+
+    def run(ports=HIGH_PORTS, *, answer=None, **kw):
+        """answer(port) -> 'open' | 'refused' | None (no answer within the wait: Windows loopback closed port)."""
+        clock, log, sockets = Clock(), [], []
+    
+        def make():
+            s = FakeSocket(log)
+            sockets.append(s)
+            return s
+    
+        def poll(_r, w, x, _t):
+            writable = [s for s in w if answer and answer(s.peer[1]) == "open"]
+            failed = [s for s in x if answer and answer(s.peer[1]) == "refused"]
+            return [], writable, failed
+    
+>       calibration = []
+                 ^^^^^^^^
+E       TypeError: paced_connect_probe() missing 1 required keyword-only argument: 'guard'
+
+test_virtual_lab_paced_probe.py:68: TypeError
+____ test_paced_schedule_raises_one_live_high_signal_in_its_own_window[4] _____
+
+packets = 4
+
+    rows = sorted(rows) + [(close_at, kit.frame(SCANNER, TARGET, 59999, 18080, flags=kit.SYN))]
+    for record in kit.records(rows):
+>       pipe.observe(record)
+                   ^^^^^^^^^^
+
+test_virtual_lab_paced_probe.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ports = [22001, 22002, 22003, 22004, 22005, 22006, ...], answer = None
+kw = {'per_second': 20}
+
+    def run(ports=HIGH_PORTS, *, answer=None, **kw):
+        """answer(port) -> 'open' | 'refused' | None (no answer within the wait: Windows loopback closed port)."""
+        clock, log, sockets = Clock(), [], []
+    
+        def make():
+            s = FakeSocket(log)
+            sockets.append(s)
+            return s
+    
+        def poll(_r, w, x, _t):
+            writable = [s for s in w if answer and answer(s.peer[1]) == "open"]
+            failed = [s for s in x if answer and answer(s.peer[1]) == "refused"]
+            return [], writable, failed
+    
+>       calibration = []
+                 ^^^^^^^^
+E       TypeError: paced_connect_probe() missing 1 required keyword-only argument: 'guard'
+
+test_virtual_lab_paced_probe.py:68: TypeError
+=========================== short test summary info ===========================
+FAILED test_virtual_lab_paced_probe.py::test_paced_probe_refuses_anything_outside_the_lab_limits
+FAILED test_virtual_lab_paced_probe.py::test_paced_probe_meets_high_within_rate_and_concurrency_limits
+FAILED test_virtual_lab_paced_probe.py::test_paced_probe_never_bursts_to_catch_up_when_the_in_flight_cap_binds
+FAILED test_virtual_lab_paced_probe.py::test_paced_probe_stops_at_max_seconds_and_closes_everything
+FAILED test_virtual_lab_paced_probe.py::test_paced_probe_classifies_answers_without_waiting
+FAILED test_virtual_lab_paced_probe.py::test_paced_schedule_raises_one_live_high_signal_in_its_own_window[2]
+FAILED test_virtual_lab_paced_probe.py::test_paced_schedule_raises_one_live_high_signal_in_its_own_window[4]
+7 failed, 170 passed in 18.48s

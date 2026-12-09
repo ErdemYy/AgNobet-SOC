@@ -1,0 +1,641 @@
+"""Bounded, metadata-only Windows Wi-Fi observation using dumpcap stdout."""
+
+from collections import Counter, OrderedDict, deque
+from datetime import UTC, datetime
+import hashlib
+import hmac
+import ipaddress
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import struct
+import subprocess
+import threading
+import time
+from typing import NamedTuple
+
+WIRESHARK = Path(r"C:\Program Files\Wireshark")
+POWERSHELL = Path(r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe")
+NPF = re.compile(r"\\Device\\NPF_\{([0-9A-Fa-f-]{36})\}")
+MAX_SECONDS = 60
+MAX_PACKETS = 100_000
+MAX_CONSENTED_SECONDS = 3600      # hard ceiling for a consented benign measurement session
+MAX_CONSENTED_PACKETS = 5_000_000
+SNAPLEN = 128
+WINDOW = 5
+FLOW_TTL = 30
+MAX_FLOWS = 256
+TCP_FIN, TCP_SYN, TCP_RST, TCP_ACK = 0x01, 0x02, 0x04, 0x10
+# Isolated virtual lab: Npcap's loopback adapter, restricted to one private loopback subnet. Loopback
+# traffic is delivered inside the Windows TCP/IP stack and never reaches a network adapter.
+LAB_ADAPTER_ID = "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+LAB_DEVICE = r"\Device\NPF_Loopback"
+LAB_NETWORK = ipaddress.ip_network("127.77.0.0/24")
+LAB_TARGET = ipaddress.ip_address("127.77.0.20")
+LAB_SCANNER = ipaddress.ip_address("127.77.0.10")
+LAB_PURPOSE = "virtual_lab_portscan"
+LAB_SOURCE = "lab_live"
+LAB_EVIDENCE = {"captureScope": "isolated_virtual_lab", "acceptanceKind": "virtual_lab_validation",
+                "network": "npcap_loopback_127.77.0.0/24", "physicalNetwork": False}
+NULL_HEADER = 4                   # DLT_NULL: 4-byte address family, host byte order
+NULL_FAMILIES = {2: 0x0800, 23: 0x86dd, 24: 0x86dd, 28: 0x86dd, 30: 0x86dd}
+OPTIONS = {"creationflags": subprocess.CREATE_NO_WINDOW, "stdin": subprocess.DEVNULL, "shell": False}
+ADAPTERS = r"""
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+$addresses = Get-NetIPAddress -AddressState Preferred
+$adapters = Get-NetAdapter -Physical | Where-Object {
+    $_.Status -eq 'Up' -and ($_.NdisPhysicalMedium -in 1,9 -or $_.PhysicalMediaType -match '802\.11|Wireless')
+} | ForEach-Object {
+    $index = $_.InterfaceIndex
+    @{
+        id = [string]$_.InterfaceGuid; name = $_.Name; description = $_.InterfaceDescription
+        ips = @($addresses | Where-Object InterfaceIndex -eq $index | ForEach-Object IPAddress)
+    }
+}
+@{ adapters = @($adapters); npcap = [string](Get-Service npcap -ErrorAction SilentlyContinue).Status } |
+    ConvertTo-Json -Compress -Depth 5
+"""
+
+
+class CaptureError(ValueError):
+    pass
+
+
+def probe(*command):
+    raw = subprocess.check_output(command, stderr=subprocess.DEVNULL, timeout=8, **OPTIONS)
+    if len(raw) > 64 * 1024:
+        raise CaptureError("discovery_output_limit")
+    return raw.decode("utf-8", errors="replace")
+
+
+def discover():
+    tshark, dumpcap = (WIRESHARK / name for name in ("tshark.exe", "dumpcap.exe"))
+    if not tshark.is_file() or not dumpcap.is_file():
+        raise CaptureError("wireshark_missing")
+    windows = json.loads(probe(POWERSHELL, "-NoProfile", "-NonInteractive", "-Command", ADAPTERS))
+    if windows["npcap"] != "Running":
+        raise CaptureError("npcap_not_running")
+    interfaces = {}
+    for line in probe(tshark, "-D").splitlines():
+        entry = NPF.search(line)
+        if entry:
+            interfaces[entry.group(1).upper()] = entry.group(0)
+    adapters = []
+    for row in windows["adapters"]:
+        guid = row["id"].strip("{}").upper()
+        if guid not in interfaces:
+            continue
+        addresses = {ipaddress.ip_address(value.split("%")[0]) for value in row.pop("ips")}
+        addresses = frozenset(ip for ip in addresses if not (ip.is_multicast or ip.is_unspecified or ip.is_loopback))
+        if not 0 < len(addresses) <= 32:
+            continue
+        device = interfaces[guid]
+        try:
+            ethernet = any(line.strip().startswith("EN10MB ") for line in probe(dumpcap, "-i", device, "-L").splitlines())
+        except (OSError, subprocess.SubprocessError):
+            ethernet = False
+        adapters.append({**row, "id": guid, "device": device, "addresses": addresses, "ready": ethernet})
+    lab = lab_adapter(tshark, dumpcap)
+    if lab is not None:
+        adapters.append(lab)
+    return adapters
+
+
+def lab_adapter(tshark, dumpcap):
+    """The isolated lab adapter, offered only when Npcap loopback capture with DLT_NULL is available.
+
+    It can only be started with a virtual_lab_portscan consent (see Capture.start). Its only monitored
+    address is the lab target; the capture filter also requires both endpoints inside LAB_NETWORK.
+    """
+    try:
+        if not any(line.split(". ", 1)[-1].startswith(LAB_DEVICE + " ") or line.endswith(LAB_DEVICE)
+                   for line in probe(tshark, "-D").splitlines()):
+            return None
+        ready = any(line.strip().startswith("NULL ") for line in probe(dumpcap, "-i", LAB_DEVICE, "-L").splitlines())
+    except (OSError, subprocess.SubprocessError, CaptureError):
+        return None
+    return {"id": LAB_ADAPTER_ID, "name": "AğNöbet virtual lab", "lab": True, "device": LAB_DEVICE,
+            "description": f"Isolated virtual lab · Npcap loopback · {LAB_NETWORK} (no physical network)",
+            "addresses": frozenset({LAB_TARGET}), "ready": ready}
+
+
+def capture_args(adapter, seconds=MAX_SECONDS, packets=MAX_PACKETS):
+    if not (1 <= seconds <= MAX_CONSENTED_SECONDS and 1 <= packets <= MAX_CONSENTED_PACKETS):
+        raise CaptureError("capture_limit_invalid")
+    if adapter.get("lab"):
+        if adapter["device"] != LAB_DEVICE or set(adapter["addresses"]) != {LAB_TARGET}:
+            raise CaptureError("interface_not_allowed")
+        # Lab: IPv4 only, the lab target on one side and both endpoints inside the lab subnet. The
+        # 4-byte NULL header plus 124 bytes equals the 128-byte Ethernet snaplen used everywhere else.
+        return [str(WIRESHARK / "dumpcap.exe"), "-i", LAB_DEVICE, "-p", "-y", "NULL",
+                "-B", "2", "-s", str(SNAPLEN - 14 + NULL_HEADER),
+                "-f", f"ip and host {LAB_TARGET} and src net {LAB_NETWORK} and dst net {LAB_NETWORK}",
+                "-a", f"duration:{int(seconds)}", "-c", str(int(packets)), "-q", "-P", "-w", "-"]
+    hosts = " or ".join(f"host {ip}" for ip in sorted(map(str, adapter["addresses"])))
+    # "-w -": records stream to stdout and are parsed in memory; no capture file is written.
+    return [str(WIRESHARK / "dumpcap.exe"), "-i", adapter["device"], "-p", "-y", "EN10MB",
+            "-B", "2", "-s", str(SNAPLEN), "-f", f"(ip or ip6) and ({hosts})",
+            "-a", f"duration:{int(seconds)}", "-c", str(int(packets)), "-q", "-P", "-w", "-"]
+
+
+def packet_records(stream, snaplen_limit=SNAPLEN, *, allow_null=False):
+    """Parse only the record envelope from a single pcap pipe.
+
+    Ethernet records pass unchanged. With allow_null (isolated lab only), DLT_NULL loopback records are
+    re-framed as Ethernet: the 4-byte address family becomes a 14-byte header with zero MAC addresses
+    and the matching EtherType, so every downstream parser sees the same frame layout and snaplen.
+    """
+    header = stream.read(24)
+    formats = {b"\xd4\xc3\xb2\xa1": ("<", 1_000_000), b"\xa1\xb2\xc3\xd4": (">", 1_000_000),
+               b"\x4d\x3c\xb2\xa1": ("<", 1_000_000_000), b"\xa1\xb2\x3c\x4d": (">", 1_000_000_000)}
+    if len(header) != 24 or header[:4] not in formats:
+        raise CaptureError("pcap_header")
+    order, resolution = formats[header[:4]]
+    major, minor, _, _, snaplen, link = struct.unpack(order + "HHIIII", header[4:])
+    null = allow_null and link & 0xffff == 0
+    if null:
+        snaplen_limit = snaplen_limit - 14 + NULL_HEADER
+    if (major, minor) != (2, 4) or not 0 < snaplen <= snaplen_limit or (link & 0xffff != 1 and not null):
+        raise CaptureError("pcap_link_type")
+    yield None
+    while record := stream.read(16):
+        if len(record) != 16:
+            raise CaptureError("pcap_record")
+        sec, fraction, size, wire = struct.unpack(order + "IIII", record)
+        if size > min(snaplen, wire) or wire > 262_144 or fraction >= resolution:
+            raise CaptureError("pcap_record")
+        frame = stream.read(size)
+        if len(frame) != size:
+            raise CaptureError("pcap_record")
+        if null:
+            if size < NULL_HEADER:
+                raise CaptureError("pcap_record")
+            family = int.from_bytes(frame[:NULL_HEADER], "little")
+            family = family if family in NULL_FAMILIES else int.from_bytes(frame[:NULL_HEADER], "big")
+            kind = NULL_FAMILIES.get(family, 0)
+            frame = bytes(12) + kind.to_bytes(2, "big") + frame[NULL_HEADER:]
+            wire += 14 - NULL_HEADER
+        yield sec + fraction / resolution, wire, frame
+
+
+class PacketHeaders(NamedTuple):
+    src: ipaddress.IPv4Address | ipaddress.IPv6Address
+    dst: ipaddress.IPv4Address | ipaddress.IPv6Address
+    sport: int | None
+    dport: int | None
+    protocol: str
+    ip_bytes: int | None
+    tcp_flags: int | None
+    tcp_payload: int | None
+    transport_complete: bool
+
+
+def endpoints(frame, wire):
+    if len(frame) < 14:
+        return None
+    kind = int.from_bytes(frame[12:14], "big")
+    at = 14
+    for _ in range(2):
+        if kind not in (0x8100, 0x88a8) or len(frame) < at + 4:
+            break
+        kind = int.from_bytes(frame[at + 2:at + 4], "big")
+        at += 4
+    segment = frame[at:]
+    l4 = None
+    ip_bytes = None
+    if kind == 0x0800 and len(segment) >= 20 and segment[0] >> 4 == 4:
+        offset = (segment[0] & 15) * 4
+        end = int.from_bytes(segment[2:4], "big")
+        if not 20 <= offset <= end:
+            return None
+        flags_and_offset = int.from_bytes(segment[6:8], "big")
+        fragment = flags_and_offset & 0x1fff
+        src, dst, code = segment[12:16], segment[16:20], segment[9]
+        if not fragment:
+            l4 = segment[offset:end]
+        if not flags_and_offset & 0x3fff and end <= wire - at:
+            ip_bytes = end
+    elif kind == 0x86dd and len(segment) >= 40 and segment[0] >> 4 == 6:
+        src, dst, code = segment[8:24], segment[24:40], segment[6]
+        end = 40 + int.from_bytes(segment[4:6], "big")
+        l4 = segment[40:end]  # Extension headers remain explicit IP protocol observations.
+        if code in (6, 17, 58) and 40 < end <= wire - at:
+            ip_bytes = end
+    else:
+        return None
+    sport = dport = tcp_flags = tcp_payload = None
+    if code in (6, 17) and l4 is not None and len(l4) >= 4:
+        sport, dport = struct.unpack("!HH", l4[:4])
+    if code == 6 and ip_bytes is not None and l4 is not None and len(l4) >= 20:
+        header_size = (l4[12] >> 4) * 4
+        segment_size = ip_bytes - (offset if kind == 0x0800 else 40)
+        if 20 <= header_size <= min(len(l4), segment_size):
+            tcp_flags = l4[13]
+            tcp_payload = segment_size - header_size
+    udp_complete = (code == 17 and ip_bytes is not None and l4 is not None and len(l4) >= 8
+                    and int.from_bytes(l4[4:6], "big") == end - (offset if kind == 0x0800 else 40))
+    proto = {1: "ICMP", 6: "TCP", 17: "UDP", 58: "ICMPv6"}.get(code, f"IP-{code}")
+    return PacketHeaders(ipaddress.ip_address(src), ipaddress.ip_address(dst), sport, dport, proto,
+                         ip_bytes, tcp_flags, tcp_payload, tcp_flags is not None or udp_complete)
+
+
+def flow_summary(previous, item, end, ip_bytes, tcp_flags, tcp_payload):
+    """Observe both directions while retaining the first visible endpoint order."""
+    source = [item["source"], item["sourcePort"]]
+    destination = [item["destination"], item["destinationPort"]]
+    if previous is None:
+        flow = {"origin": source, "responder": destination, "first": end, "last": end,
+                "originPackets": 0, "responsePackets": 0, "originIpBytes": 0, "responseIpBytes": 0}
+    else:
+        flow = previous.copy()
+    forward = source == flow["origin"] and destination == flow["responder"]
+    count = "originPackets" if forward else "responsePackets"
+    size = "originIpBytes" if forward else "responseIpBytes"
+    flow[count] += 1
+    flow[size] = None if ip_bytes is None or flow[size] is None else flow[size] + ip_bytes
+    flow["first"] = min(flow["first"], end)
+    flow["last"] = max(flow["last"], end)
+    flow["durationSeconds"] = round(flow["last"] - flow["first"], 6)
+    if item["protocol"] == "TCP":
+        prior = flow.get("tcp")
+        tcp = prior.copy() if prior else {
+            "originFlags": 0, "responseFlags": 0, "completeHeaders": True,
+            "initialSyn": tcp_flags is not None and tcp_flags & (TCP_SYN | TCP_ACK | TCP_RST | TCP_FIN) == TCP_SYN,
+            "lastThroughClose": end,
+        }
+        if tcp_flags is None or (previous is not None and end < previous["last"]):
+            tcp["completeHeaders"] = False
+        both_fin = bool(tcp["originFlags"] & tcp["responseFlags"] & TCP_FIN)
+        if not (both_fin and tcp_flags == TCP_ACK and tcp_payload == 0):
+            tcp["lastThroughClose"] = max(tcp["lastThroughClose"], end)
+        key = "originFlags" if forward else "responseFlags"
+        tcp[key] |= tcp_flags or 0
+        clean_close = (tcp["completeHeaders"] and tcp["initialSyn"]
+                       and tcp["originFlags"] & tcp["responseFlags"] & TCP_FIN
+                       and not (tcp["originFlags"] | tcp["responseFlags"]) & TCP_RST)
+        tcp["durationThroughCloseSeconds"] = (
+            round(tcp["lastThroughClose"] - flow["first"], 6) if clean_close else None
+        )
+        flow["tcp"] = tcp
+    return flow
+
+
+class Capture:
+    def __init__(self, flow_features=False):
+        self.lock = threading.RLock()
+        self.proc = None
+        self.worker = None
+        self.adapters = []
+        self.dependency = "checking"
+        self.flow_features = flow_features
+        self.ids_sink = None       # set by the server: accepts live IDS signals
+        self.session_sink = None   # set by the server: called once when a consented session ends
+        self.ids = None
+        self.reset()
+
+    def reset(self):
+        self.key = secrets.token_bytes(32)
+        self.packets = self.bytes = 0
+        self.flows = OrderedDict()
+        self.recent = deque(maxlen=48)
+        self.buckets = deque(maxlen=WINDOW + 1)
+        self.protocols = Counter()
+        self.state = "idle"
+        self.reason = None
+        self.started = self.finished = None
+        self.selected = None
+        self.flow_complete = 0
+        self.flow_abstained = 0
+        self.flow_error = None
+        self.complete_reasons = Counter()
+        self.abstention_reasons = Counter()
+        self.flow_table_evicted = 0
+        self.target_windows = deque(maxlen=12)
+        # Created in start() once the source is known; an idle or reset capture has no shadow source.
+        self.ddos_shadow = None
+        self.ids = None
+        self.ids_errors = 0
+        self.limit_seconds, self.limit_packets = MAX_SECONDS, MAX_PACKETS
+        self.session = None        # consent-scoped session (purpose, consent id, granted limits)
+        self.ledger = None         # BenignLedger during benign measurement sessions
+        self.lab = False           # isolated virtual lab session (lab_live source, never "live")
+        self.feature_packets = self.feature_dropped = self.feature_skipped = 0
+        self.feature_total_ms = self.feature_max_ms = 0.0
+
+    def observe_features(self, extractor, stamp, header):
+        from pcap_features import FeatureStreamError
+
+        started = time.perf_counter()
+        active_before = len(extractor.active)
+        try:
+            for flow in extractor.feed_header(stamp, header):
+                with self.lock:
+                    if flow.values is not None:
+                        self.flow_complete += 1
+                        self.complete_reasons[flow.end_reason] += 1
+                    else:
+                        self.flow_abstained += 1
+                        self.abstention_reasons[flow.abstention or flow.end_reason] += 1
+        except FeatureStreamError as exc:
+            with self.lock:
+                self.flow_error = str(exc)
+                self.feature_dropped += active_before
+        finally:
+            elapsed = (time.perf_counter() - started) * 1000
+            with self.lock:
+                self.feature_packets += 1
+                self.feature_total_ms += elapsed
+                self.feature_max_ms = max(self.feature_max_ms, elapsed)
+
+    def refresh(self):
+        with self.lock:
+            if self.proc is not None:
+                raise CaptureError("capture_busy")
+            try:
+                self.adapters = discover()
+                self.dependency = "ready" if any(a["ready"] for a in self.adapters) else "wifi_unavailable"
+            except CaptureError as exc:
+                self.adapters, self.dependency = [], str(exc)
+            except (OSError, ValueError, subprocess.SubprocessError):
+                self.adapters, self.dependency = [], "discovery_failed"
+
+    def start(self, interface, consent=None):
+        """Start a bounded capture. With a redeemed consent, its granted limits and purpose apply."""
+        with self.lock:
+            if self.proc is not None:
+                raise CaptureError("capture_busy")
+            if not isinstance(interface, str) or not any(a["id"] == interface and a["ready"] for a in self.adapters):
+                raise CaptureError("interface_not_allowed")
+            self.refresh()
+            adapter = next((a for a in self.adapters if a["id"] == interface and a["ready"]), None)
+            if adapter is None:
+                raise CaptureError("interface_not_allowed")
+            # The lab adapter starts only under a lab consent; a lab consent never starts a physical adapter.
+            lab_consent = consent is not None and consent.get("purpose") == LAB_PURPOSE
+            if bool(adapter.get("lab")) != lab_consent:
+                raise CaptureError("lab_consent_required" if adapter.get("lab") else "interface_not_allowed")
+            self.reset()
+            self.lab = bool(adapter.get("lab"))
+            if self.flow_features:
+                from ddos_relative_window import DdosShadowDetector
+                self.ddos_shadow = DdosShadowDetector(source=self.capture_source())
+            if consent is not None:
+                if consent["interface"] != adapter["id"]:
+                    raise CaptureError("consent_interface_mismatch")
+                self.limit_seconds = min(int(consent["grantedSeconds"]), MAX_CONSENTED_SECONDS)
+                self.limit_packets = min(int(consent["maxPackets"]), MAX_CONSENTED_PACKETS)
+                self.session = {"consentId": consent["id"], "sessionId": consent["sessionId"],
+                                "purpose": consent["purpose"], "condition": consent["condition"],
+                                "grantedSeconds": self.limit_seconds, "maxPackets": self.limit_packets,
+                                "_consent": consent}
+                if consent["purpose"] == "benign_measurement":
+                    from live_measurement import BenignLedger
+
+                    self.ledger = BenignLedger(consent["condition"])
+            self.selected = adapter["id"]
+            self.started = time.monotonic()
+            try:
+                self.proc = subprocess.Popen(capture_args(adapter, self.limit_seconds, self.limit_packets), stdout=subprocess.PIPE,
+                                             stderr=subprocess.DEVNULL, **OPTIONS)
+            except OSError as exc:
+                self.state, self.reason = "failed", "capture_start_failed"
+                raise CaptureError(self.reason) from exc
+            self.state = "starting"
+            self.worker = threading.Thread(target=self.consume, args=(self.proc, adapter["addresses"]), daemon=True)
+            self.worker.start()
+
+    def capture_source(self):
+        """`lab_live` for the isolated virtual lab adapter, `live` only for an authorized physical adapter."""
+        return LAB_SOURCE if self.lab else "live"
+
+    def masked(self, ip, local):
+        prefix = "IPv4" if ip.version == 4 else "IPv6"
+        tag = hmac.new(self.key, ip.packed, hashlib.sha256).hexdigest()[:8]
+        return f"{prefix} {'local' if local else 'peer'} · {tag}"
+
+    def observe(self, record, addresses, now, extractor=None, window_stream=None):
+        stamp, wire, frame = record
+        row = endpoints(frame, wire)
+        if self.ledger is not None:
+            self.ledger.packet(stamp)
+        if self.ids is not None:
+            try:
+                self.ids.observe(record)
+            except InterruptedError:
+                pass
+            except (ValueError, KeyError, OSError):
+                with self.lock:
+                    self.ids_errors += 1
+        if extractor is not None:
+            if extractor.finished:
+                with self.lock:
+                    self.feature_skipped += 1
+            else:
+                self.observe_features(extractor, stamp, row)
+        if window_stream is not None:
+            try:
+                closed = window_stream.push(record)
+                if closed:
+                    with self.lock:
+                        self.target_windows.extend(closed)
+                        if self.ddos_shadow is not None:
+                            for w in closed:
+                                event = self.ddos_shadow.observe(w)
+                                if self.ledger is not None:
+                                    self.ledger.ddos_event(event)
+            except ValueError:
+                pass
+        if row is None:
+            return
+        src, dst, sport, dport, proto, ip_bytes, tcp_flags, tcp_payload, _ = row
+        if src not in addresses and dst not in addresses:
+            return
+        src, dst = self.masked(src, src in addresses), self.masked(dst, dst in addresses)
+        with self.lock:
+            self.packets += 1
+            self.bytes += wire
+            self.protocols[proto] += 1
+            sec = int(now)
+            if not self.buckets or self.buckets[-1][0] != sec:
+                self.buckets.append([sec, 0, 0])
+            self.buckets[-1][1] += 1
+            self.buckets[-1][2] += wire
+            item = {"id": self.packets, "time": datetime.fromtimestamp(stamp, UTC).isoformat(),
+                    "source": src, "destination": dst, "sourcePort": sport, "destinationPort": dport,
+                    "protocol": proto, "wireBytes": wire}
+            self.recent.append(item)
+            if sport is not None and dport is not None:
+                key = (proto, *sorted(((src, sport), (dst, dport))))
+                previous = self.flows.pop(key, None)
+                if previous and now - previous[0] > FLOW_TTL:
+                    previous = None
+                counts = flow_summary(previous[1]["flow"] if previous else None, item, stamp,
+                                      ip_bytes, tcp_flags, tcp_payload)
+                self.flows[key] = (now, {**item, "flow": counts})
+                if len(self.flows) > MAX_FLOWS:
+                    self.flows.popitem(last=False)
+                    self.flow_table_evicted += 1
+
+    def consume(self, proc, addresses):
+        from cicids2017_target_windows import TargetWindowStream
+        from pcap_features import FlowExtractor
+
+        error = None
+        if self.ids_sink is not None:
+            from live_ids import LiveIdsPipeline
+
+            session = hashlib.sha256(self.key).hexdigest()[:16]
+            sink, ledger = self.ids_sink, self.ledger
+            if ledger is not None:
+                from live_measurement import redact_for_measurement
+
+                # Benign measurement: the ledger counts the window; the alert store gets no ports, no
+                # endpoint tags and hashes keyed to this session only.
+                salt = secrets.token_bytes(32)
+
+                def sink(signal, _forward=self.ids_sink, _salt=salt):
+                    ledger.signal(signal)
+                    return _forward(redact_for_measurement(signal, _salt))
+            evidence = {"captureSession": session}
+            if self.session is not None:
+                evidence["validationSession"] = self.session["sessionId"]
+            if self.lab:
+                evidence |= LAB_EVIDENCE
+            pipeline = LiveIdsPipeline(source=self.capture_source(),
+                                       mask=lambda ip: self.masked(ip, ip in addresses),
+                                       evidence=evidence, local=set(addresses), sink=sink)
+            with self.lock:
+                self.ids = pipeline
+        extractor = FlowExtractor(self.key.hex(), addresses) if self.flow_features else None
+        window_stream = TargetWindowStream(addresses) if self.flow_features and addresses else None
+        timer = threading.Timer(self.limit_seconds + 5, self.stop, args=("watchdog_timeout", proc))
+        timer.start()
+        try:
+            for record in packet_records(proc.stdout, allow_null=self.lab):
+                if record is None:
+                    with self.lock:
+                        if self.state == "starting":
+                            self.state = "running"
+                else:
+                    self.observe(record, addresses, time.monotonic(), extractor, window_stream)
+            if proc.wait(timeout=3) != 0:
+                error = "capture_failed"
+        except (OSError, ValueError, subprocess.SubprocessError):
+            error = "capture_failed"
+        finally:
+            timer.cancel()
+            if proc.poll() is None:
+                proc.kill()
+            proc.wait()
+            proc.stdout.close()
+            if self.ids is not None:
+                try:
+                    self.ids.finish()
+                except (ValueError, KeyError, OSError):
+                    with self.lock:
+                        self.ids_errors += 1
+            with self.lock:
+                if extractor is not None and not extractor.finished:
+                    for flow in extractor.finish():
+                        if flow.values is not None:
+                            self.flow_complete += 1
+                            self.complete_reasons[flow.end_reason] += 1
+                        else:
+                            self.flow_abstained += 1
+                            self.abstention_reasons[flow.abstention or flow.end_reason] += 1
+                if window_stream is not None:
+                    flushed = window_stream.flush()
+                    self.target_windows.extend(flushed)
+                    if self.ddos_shadow is not None:
+                        for w in flushed:
+                            event = self.ddos_shadow.observe(w)
+                            if self.ledger is not None:
+                                self.ledger.ddos_event(event)
+                if error and self.state != "stopping":
+                    self.flow_error = error
+                if self.state != "stopping":
+                    self.state = "failed" if error else "stopped"
+                    self.reason = error or "capture_limit"
+                else:
+                    self.state = "stopped"
+                self.finished = time.monotonic()
+                self.proc = None
+                session, ledger, reason, packets = self.session, self.ledger, self.reason, self.packets
+            if session is not None and self.session_sink is not None:
+                try:
+                    self.session_sink(session["_consent"], ledger, reason, packets)
+                except (OSError, ValueError, KeyError) as exc:
+                    with self.lock:
+                        self.flow_error = self.flow_error or f"session_record_failed:{type(exc).__name__}"
+
+    def stop(self, reason="user_stopped", expected_process=None):
+        with self.lock:
+            proc, worker = self.proc, self.worker
+            if expected_process is not None and proc is not expected_process:
+                return
+            if proc is not None:
+                self.state, self.reason = "stopping", reason
+                if proc.poll() is None:
+                    proc.kill()
+        if proc is not None and worker is not threading.current_thread():
+            worker.join(5)
+
+    def status(self):
+        with self.lock:
+            now = time.monotonic()
+            if self.finished is not None and now - self.finished > 120:
+                self.reset()
+            while self.flows and now - next(iter(self.flows.values()))[0] > FLOW_TTL:
+                self.flows.popitem(last=False)
+            # Report complete 1s buckets in the previous five seconds.
+            window = [b for b in self.buckets if int(now) - WINDOW <= b[0] < int(now)]
+            seconds = min(WINDOW, max(0, int(now) - int(self.started))) if self.started else 0
+            live = self.state == "running"
+            elapsed = round((self.finished or now) - self.started, 3) if self.started else None
+            return {
+                "source": "local_wifi_metadata", "synthetic": False, "classification": "unanalysed_observation",
+                "captureScope": "isolated_virtual_lab" if self.lab else "physical_adapter",
+                "captureSource": self.capture_source() if self.started else None,
+                "engine": "not_started_quota_unverified", "detections": 0,
+                "dependency": self.dependency, "state": self.state, "reason": self.reason,
+                "selected": self.selected, "limitSeconds": self.limit_seconds, "packets": self.packets,
+                "session": {k: v for k, v in self.session.items() if not k.startswith("_")} if self.session else None,
+                "measurement": {"ledgerRows": self.ledger.rows, "truncated": self.ledger.truncated,
+                                "ddosWarmupWindows": self.ledger.ddos_warmup} if self.ledger is not None else None,
+                "bytes": self.bytes, "pps": round(sum(b[1] for b in window) / seconds, 1) if live and seconds else 0,
+                "bps": round(sum(b[2] for b in window) / seconds, 1) if live and seconds else 0,
+                "protocols": dict(self.protocols), "packetsRecent": list(reversed(self.recent)),
+                "active": [v[1] for v in reversed(self.flows.values())] if live else [],
+                "flowFeatures": {"complete": self.flow_complete, "abstained": self.flow_abstained,
+                                 "error": self.flow_error} if self.flow_features else None,
+                "featureTelemetry": {
+                    "snaplenBytes": SNAPLEN, "processedRecords": self.feature_packets,
+                    "discardedActiveFlows": self.feature_dropped, "skippedRecords": self.feature_skipped,
+                    "meanMs": round(self.feature_total_ms / self.feature_packets, 5) if self.feature_packets else None,
+                    "maxMs": round(self.feature_max_ms, 5) if self.feature_packets else None,
+                    "elapsedSeconds": elapsed,
+                } if self.flow_features else None,
+                "featureBreakdown": {
+                    "completeReasons": dict(self.complete_reasons),
+                    "abstentionReasons": dict(self.abstention_reasons),
+                    "vectorsPerSecond": round(self.flow_complete / elapsed, 4) if elapsed and elapsed > 0 else 0,
+                } if self.flow_features else None,
+                "capacityTelemetry": {
+                    "maxFlows": MAX_FLOWS,
+                    "maxPackets": self.limit_packets,
+                    "maxSeconds": self.limit_seconds,
+                    "snaplenBytes": SNAPLEN,
+                    "activeFlowCount": len(self.flows) if live else 0,
+                    "flowTableEvicted": self.flow_table_evicted,
+                    "featureCapacityDrops": self.feature_dropped,
+                    "observationPolicy": "strict_complete_flows_only",
+                    "natSourceCountUncertain": True,
+                } if self.flow_features else None,
+                "targetWindows": list(self.target_windows) if self.flow_features else [],
+                "ddosShadow": self.ddos_shadow.summary() if self.ddos_shadow is not None else None,
+                "liveIds": (self.ids.status() | {"errors": self.ids_errors}) if self.ids is not None else None,
+                "adapters": [{k: a[k] for k in ("id", "name", "description", "ready")} for a in self.adapters],
+            }

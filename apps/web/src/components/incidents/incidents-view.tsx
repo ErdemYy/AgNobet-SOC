@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
+import { ALERT_ORIGINS } from "@/lib/detections";
 import { errorMessage, failureDiagnostic } from "@/lib/error-messages";
 import { format, formatDateTime } from "@/lib/format";
 import {
@@ -30,7 +31,7 @@ import {
 import { Skeleton } from "../telemetry/shared";
 import { DataTable, type Column } from "../ui/data-table";
 import { Button, Chip, Notice, SelectField, TextField } from "../ui/primitives";
-import { FailurePanel, Eyebrow, LabBadge, LINK_BUTTON, riskText, SeverityChip, StatusChip, useLoad, type IncidentLabels } from "./shared";
+import { FailurePanel, Eyebrow, OriginBadge, LINK_BUTTON, riskText, SeverityChip, StatusChip, useLoad, type IncidentLabels } from "./shared";
 
 const fmtAction = (labels: IncidentLabels, action: string) => (labels.history as Record<string, string>)[action] ?? action;
 
@@ -50,6 +51,9 @@ function SummaryCards({ summary, labels, locale }: { summary: Summary; labels: I
             <span data-testid="summary-open">{summary.open}</span> {t.open} ·{" "}
             <span data-testid="summary-lab">{summary.by_origin.lab_simulation}</span> {t.lab} ·{" "}
             <span data-testid="summary-derived">{summary.by_origin.derived}</span> {t.derived}
+            {ALERT_ORIGINS.filter((o) => summary.by_origin[o] > 0).map((o) => (
+              <span key={o} data-testid={`summary-origin-${o}`}>{" · "}{summary.by_origin[o]} {labels.origin[o]}</span>
+            ))}
           </p>
         </div>
 
@@ -183,7 +187,7 @@ export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }
           </span>
           <span className="mt-0.5 flex flex-wrap items-center justify-end gap-1.5 md:justify-start">
             <span className="font-mono text-[11px] text-muted [overflow-wrap:anywhere]">{(t.rules as Record<string, string>)[i.rule_id] ?? i.rule_id}</span>
-            {i.is_synthetic && <LabBadge labels={t} />}
+            <OriginBadge origin={i.origin} labels={t} />
           </span>
         </span>
       ),

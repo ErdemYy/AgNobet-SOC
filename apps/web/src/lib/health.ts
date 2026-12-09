@@ -4,8 +4,14 @@
  * hardcoded: a missing, malformed or failed response is reported as such.
  */
 
-export type ComponentState = "up" | "degraded" | "down" | "unknown";
-export type ConnectionState = "checking" | "connected" | "degraded" | "disconnected";
+export type ComponentState = "up" | "degraded" | "down" | "unknown" | "not_used";
+/**
+ * `restricted`: the API and its store are ready, but the profile runs with declared design
+ * restrictions (for example the Windows profile: live Suricata/Zeek blocked). It is not a fault.
+ * `degraded`: a real dependency failed (HTTP 503).
+ */
+export type ConnectionState = "checking" | "connected" | "restricted" | "degraded" | "disconnected";
+export type StoreKind = "local_json_store";
 
 export interface BackendHealth {
   state: ConnectionState;
@@ -14,6 +20,10 @@ export interface BackendHealth {
   api: ComponentState;
   database: ComponentState;
   redis: ComponentState;
+  /** Which store the "database" check measured; absent = the server did not say (PostgreSQL profile). */
+  databaseKind?: StoreKind;
+  /** Declared restriction codes from the server; absent when the server declares none. */
+  restrictions?: string[];
 }
 
 export const INITIAL_HEALTH: BackendHealth = {
@@ -26,8 +36,12 @@ export const INITIAL_HEALTH: BackendHealth = {
 
 interface ReadyBody {
   status: "ready" | "not_ready";
-  checks: { database: { status: string }; redis: { status: string } };
+  checks: { database: { status: string; kind?: string }; redis: { status: string } };
+  mode?: "restricted";
+  restrictions?: string[];
 }
+
+const RESTRICTION_RE = /^[a-z0-9_]{1,64}$/;
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -43,11 +57,22 @@ export function parseReadyBody(value: unknown): ReadyBody | null {
   const rd = checks.redis;
   if (!isObject(db) || typeof db.status !== "string") return null;
   if (!isObject(rd) || typeof rd.status !== "string") return null;
-  return { status, checks: { database: { status: db.status }, redis: { status: rd.status } } };
+  const body: ReadyBody = { status, checks: { database: { status: db.status }, redis: { status: rd.status } } };
+  if (typeof db.kind === "string") body.checks.database.kind = db.kind;
+  if (value.mode !== undefined) {
+    if (value.mode !== "restricted") return null;
+    body.mode = "restricted";
+  }
+  if (value.restrictions !== undefined) {
+    const list = value.restrictions;
+    if (!Array.isArray(list) || list.length > 32 || !list.every((r) => typeof r === "string" && RESTRICTION_RE.test(r))) return null;
+    body.restrictions = list as string[];
+  }
+  return body;
 }
 
 function toComponent(status: string): ComponentState {
-  return status === "up" || status === "degraded" || status === "down" ? status : "unknown";
+  return status === "up" || status === "degraded" || status === "down" || status === "not_used" ? status : "unknown";
 }
 
 export interface ProbeOptions {
@@ -96,11 +121,16 @@ export async function probeBackend(baseUrl: string, options: ProbeOptions = {}):
   }
 
   const ready = response.status === 200 && body.status === "ready";
-  return {
-    state: ready ? "connected" : "degraded",
+  // A declared restricted mode is only "restricted" while every check is ready; a 503 stays a fault.
+  const state: ConnectionState = !ready ? "degraded" : body.mode === "restricted" ? "restricted" : "connected";
+  const result: BackendHealth = {
+    state,
     checkedAt,
     api: "up",
     database: toComponent(body.checks.database.status),
     redis: toComponent(body.checks.redis.status),
   };
+  if (body.checks.database.kind === "local_json_store") result.databaseKind = "local_json_store";
+  if (body.restrictions?.length) result.restrictions = body.restrictions;
+  return result;
 }

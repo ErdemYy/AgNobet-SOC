@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 
-export function MetricCard({ label, value, note, testId, href }: { label: string; value: ReactNode; note: ReactNode; testId?: string; href?: string }) {
-  return <div className="soc-metric card-surface"><p className="soc-metric-label">{label}</p><p className={`soc-metric-value ${typeof value === "string" && value.length > 12 ? "is-text" : ""}`} data-testid={testId}>{href ? <Link href={href} className="rounded-sm hover:underline" aria-label={`${label}: ${value}`} data-testid={testId && `${testId}-link`}>{value}</Link> : value}</p><div className="soc-metric-note">{note}</div></div>;
+/** `text` renders a word or date value at the smaller text size so it never breaks mid-word in a narrow card. */
+export function MetricCard({ label, value, note, testId, href, text }: { label: string; value: ReactNode; note: ReactNode; testId?: string; href?: string; text?: boolean }) {
+  return <div className="soc-metric card-surface"><p className="soc-metric-label">{label}</p><p className={`soc-metric-value ${text || (typeof value === "string" && value.length > 12) ? "is-text" : ""}`} data-testid={testId}>{href ? <Link href={href} className="rounded-sm hover:underline" aria-label={`${label}: ${value}`} data-testid={testId && `${testId}-link`}>{value}</Link> : value}</p><div className="soc-metric-note">{note}</div></div>;
 }
 
 /** Native meters expose real values to assistive technology without a chart runtime. */
@@ -16,9 +17,9 @@ export function Distribution({ rows, empty, locale = "tr" }: { rows: {label: str
   </div>)}</div>;
 }
 
-export function CopyValue({ value, labels }: { value: string; labels: {copy: string; copied: string; copyFailed: string} }) {
+export function CopyValue({ value, labels, preview }: { value: string; labels: {copy: string; copied: string; copyFailed: string}; preview?: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
-  return <span className="soc-copy"><code>{value}</code><button type="button" aria-label={`${labels.copy}: ${value}`} title={labels.copy}
+  return <span className="soc-copy"><code>{state === "failed" ? value : preview ?? value}</code><button type="button" aria-label={`${labels.copy}: ${value}`} title={labels.copy}
     onClick={() => { if (!navigator.clipboard) { setState("failed"); return; } void navigator.clipboard.writeText(value).then(() => setState("copied"), () => setState("failed")); }}><span aria-hidden>⧉</span></button>
     <span role="status" className={state === "failed" ? "text-xs text-warning" : "sr-only"}>{state === "copied" ? labels.copied : state === "failed" ? labels.copyFailed : ""}</span></span>;
 }

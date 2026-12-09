@@ -11,11 +11,14 @@ import { getEvidence, titleOf, type EvidenceChain, type EvidenceSignal, type Obs
 import { Skeleton } from "../telemetry/shared";
 import { DataTable, type Column } from "../ui/data-table";
 import { Chip } from "../ui/primitives";
+import { CopyValue } from "../ui/soc";
 import { CardSection, FailurePanel, shortHash, useLoad, useRetry, type IncidentLabels } from "./shared";
 
 const endpoint = (ip: string, port: number | null) => (port !== null ? `${ip}:${port}` : ip);
 
-function ObservationsTable({ signal, labels }: { signal: EvidenceSignal; labels: IncidentLabels }) {
+function ObservationsTable({ signal, labels, copyLabels }: {
+  signal: EvidenceSignal; labels: IncidentLabels; copyLabels: {copy: string; copied: string; copyFailed: string};
+}) {
   const t = labels.evidence;
   const columns: Column<Observation>[] = [
     {
@@ -46,7 +49,7 @@ function ObservationsTable({ signal, labels }: { signal: EvidenceSignal; labels:
       className: "font-mono text-xs",
       cell: (o) => (
         <span className="min-w-0 text-right break-all md:text-left" title={o.record_sha256} data-testid="evidence-hash">
-          {shortHash(o.record_sha256)}
+          <CopyValue value={o.record_sha256} preview={shortHash(o.record_sha256)} labels={copyLabels} />
         </span>
       ),
     },
@@ -83,6 +86,9 @@ function EvidenceBody({ data, labels, locale }: { data: EvidenceChain; labels: I
   const t = labels.evidence;
   const chain = t.chain as Record<string, string>;
   const classes = t.classifications as Record<string, string>;
+  const copyLabels = locale === "tr"
+    ? {copy: "Kopyala", copied: "Panoya kopyalandı.", copyFailed: "Panoya kopyalanamadı. Tam değeri seçebilirsiniz."}
+    : {copy: "Copy", copied: "Copied to clipboard.", copyFailed: "Clipboard unavailable. You can select the full value."};
   return (
     <div className="space-y-6">
       <ol aria-label={t.chainLabel} className="flex flex-wrap items-center gap-x-2 gap-y-2" data-testid="evidence-chain">
@@ -112,7 +118,7 @@ function EvidenceBody({ data, labels, locale }: { data: EvidenceChain; labels: I
                 </dd>
                 <dt className="text-muted">{t.sha256}</dt>
                 <dd className="font-mono break-all text-fg" title={r.pcap_sha256} data-testid="evidence-pcap-hash">
-                  {shortHash(r.pcap_sha256, 16)}
+                  {r.pcap_sha256 ? <CopyValue value={r.pcap_sha256} preview={shortHash(r.pcap_sha256, 16)} labels={copyLabels} /> : "—"}
                 </dd>
                 <dt className="text-muted">{t.classification}</dt>
                 <dd className="text-fg">
@@ -154,7 +160,7 @@ function EvidenceBody({ data, labels, locale }: { data: EvidenceChain; labels: I
                 </p>
               )}
             </div>
-            {s.observations.length > 0 ? <ObservationsTable signal={s} labels={labels} /> : <p className="text-sm text-muted">{t.noObservations}</p>}
+            {s.observations.length > 0 ? <ObservationsTable signal={s} labels={labels} copyLabels={copyLabels} /> : <p className="text-sm text-muted">{t.noObservations}</p>}
           </div>
         ))}
       </div>

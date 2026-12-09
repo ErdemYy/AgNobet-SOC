@@ -1,0 +1,6868 @@
+{
+ "schema": "agnobet-benign-30min-monitor-v1",
+ "samples": [
+  {
+   "t": 5.0,
+   "packets": 207,
+   "flowsComplete": 1,
+   "ddosEvaluated": 0,
+   "ledgerRows": 6,
+   "agnobet": {
+    "rssMiB": 32.8,
+    "privateMiB": 21.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.14,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 10.0,
+   "packets": 510,
+   "flowsComplete": 1,
+   "ddosEvaluated": 0,
+   "ledgerRows": 8,
+   "agnobet": {
+    "rssMiB": 33.0,
+    "privateMiB": 21.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 15.0,
+   "packets": 786,
+   "flowsComplete": 1,
+   "ddosEvaluated": 0,
+   "ledgerRows": 8,
+   "agnobet": {
+    "rssMiB": 33.2,
+    "privateMiB": 22.5,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 20.0,
+   "packets": 1057,
+   "flowsComplete": 1,
+   "ddosEvaluated": 0,
+   "ledgerRows": 14,
+   "agnobet": {
+    "rssMiB": 33.3,
+    "privateMiB": 22.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 25.0,
+   "packets": 1574,
+   "flowsComplete": 1,
+   "ddosEvaluated": 0,
+   "ledgerRows": 14,
+   "agnobet": {
+    "rssMiB": 33.6,
+    "privateMiB": 22.6,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 30.0,
+   "packets": 1951,
+   "flowsComplete": 1,
+   "ddosEvaluated": 0,
+   "ledgerRows": 16,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.6,
+    "cpuPct": 0.05,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 37.2,
+   "packets": 2292,
+   "flowsComplete": 9,
+   "ddosEvaluated": 0,
+   "ledgerRows": 18,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.6,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 42.2,
+   "packets": 2866,
+   "flowsComplete": 10,
+   "ddosEvaluated": 0,
+   "ledgerRows": 18,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.6,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 47.2,
+   "packets": 3073,
+   "flowsComplete": 13,
+   "ddosEvaluated": 0,
+   "ledgerRows": 20,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.6,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 52.2,
+   "packets": 3353,
+   "flowsComplete": 22,
+   "ddosEvaluated": 0,
+   "ledgerRows": 20,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 57.2,
+   "packets": 3558,
+   "flowsComplete": 24,
+   "ddosEvaluated": 0,
+   "ledgerRows": 22,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 62.2,
+   "packets": 3753,
+   "flowsComplete": 29,
+   "ddosEvaluated": 1,
+   "ledgerRows": 23,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 69.1,
+   "packets": 3972,
+   "flowsComplete": 35,
+   "ddosEvaluated": 2,
+   "ledgerRows": 26,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 74.1,
+   "packets": 4122,
+   "flowsComplete": 38,
+   "ddosEvaluated": 3,
+   "ledgerRows": 27,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 79.1,
+   "packets": 4293,
+   "flowsComplete": 41,
+   "ddosEvaluated": 4,
+   "ledgerRows": 34,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 84.1,
+   "packets": 4497,
+   "flowsComplete": 43,
+   "ddosEvaluated": 5,
+   "ledgerRows": 35,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 89.1,
+   "packets": 4657,
+   "flowsComplete": 44,
+   "ddosEvaluated": 6,
+   "ledgerRows": 38,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 94.1,
+   "packets": 4890,
+   "flowsComplete": 47,
+   "ddosEvaluated": 7,
+   "ledgerRows": 39,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 101.1,
+   "packets": 5174,
+   "flowsComplete": 47,
+   "ddosEvaluated": 9,
+   "ledgerRows": 43,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 106.1,
+   "packets": 5328,
+   "flowsComplete": 47,
+   "ddosEvaluated": 10,
+   "ledgerRows": 46,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 111.1,
+   "packets": 5490,
+   "flowsComplete": 47,
+   "ddosEvaluated": 11,
+   "ledgerRows": 47,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 116.1,
+   "packets": 6201,
+   "flowsComplete": 47,
+   "ddosEvaluated": 12,
+   "ledgerRows": 50,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.5,
+    "cpuPct": 0.12,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 121.1,
+   "packets": 7374,
+   "flowsComplete": 48,
+   "ddosEvaluated": 12,
+   "ledgerRows": 50,
+   "agnobet": {
+    "rssMiB": 34.0,
+    "privateMiB": 22.5,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 126.1,
+   "packets": 7593,
+   "flowsComplete": 52,
+   "ddosEvaluated": 14,
+   "ledgerRows": 54,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 133.1,
+   "packets": 8128,
+   "flowsComplete": 54,
+   "ddosEvaluated": 15,
+   "ledgerRows": 55,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 138.1,
+   "packets": 8350,
+   "flowsComplete": 56,
+   "ddosEvaluated": 16,
+   "ledgerRows": 62,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.12,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 143.1,
+   "packets": 8518,
+   "flowsComplete": 57,
+   "ddosEvaluated": 17,
+   "ledgerRows": 63,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 148.1,
+   "packets": 9669,
+   "flowsComplete": 57,
+   "ddosEvaluated": 18,
+   "ledgerRows": 66,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.16,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 153.1,
+   "packets": 9870,
+   "flowsComplete": 60,
+   "ddosEvaluated": 19,
+   "ledgerRows": 67,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 158.1,
+   "packets": 10167,
+   "flowsComplete": 64,
+   "ddosEvaluated": 20,
+   "ledgerRows": 70,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 165.2,
+   "packets": 10439,
+   "flowsComplete": 74,
+   "ddosEvaluated": 21,
+   "ledgerRows": 71,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 170.2,
+   "packets": 10520,
+   "flowsComplete": 74,
+   "ddosEvaluated": 22,
+   "ledgerRows": 74,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 175.2,
+   "packets": 10758,
+   "flowsComplete": 78,
+   "ddosEvaluated": 23,
+   "ledgerRows": 75,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.12,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 180.2,
+   "packets": 10838,
+   "flowsComplete": 81,
+   "ddosEvaluated": 24,
+   "ledgerRows": 78,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 22.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 185.2,
+   "packets": 12183,
+   "flowsComplete": 89,
+   "ddosEvaluated": 25,
+   "ledgerRows": 79,
+   "agnobet": {
+    "rssMiB": 34.0,
+    "privateMiB": 23.4,
+    "cpuPct": 0.21,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 190.2,
+   "packets": 16162,
+   "flowsComplete": 98,
+   "ddosEvaluated": 26,
+   "ledgerRows": 82,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.42,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 197.1,
+   "packets": 30272,
+   "flowsComplete": 103,
+   "ddosEvaluated": 28,
+   "ledgerRows": 90,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 1.8,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 202.1,
+   "packets": 30737,
+   "flowsComplete": 104,
+   "ddosEvaluated": 29,
+   "ledgerRows": 91,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 207.1,
+   "packets": 31033,
+   "flowsComplete": 105,
+   "ddosEvaluated": 30,
+   "ledgerRows": 94,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 212.1,
+   "packets": 31144,
+   "flowsComplete": 105,
+   "ddosEvaluated": 31,
+   "ledgerRows": 95,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 217.1,
+   "packets": 31302,
+   "flowsComplete": 134,
+   "ddosEvaluated": 32,
+   "ledgerRows": 98,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 222.1,
+   "packets": 32029,
+   "flowsComplete": 157,
+   "ddosEvaluated": 33,
+   "ledgerRows": 99,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.25,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.01,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 229.0,
+   "packets": 36838,
+   "flowsComplete": 178,
+   "ddosEvaluated": 34,
+   "ledgerRows": 102,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.37,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 234.0,
+   "packets": 36999,
+   "flowsComplete": 181,
+   "ddosEvaluated": 35,
+   "ledgerRows": 103,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 239.0,
+   "packets": 37123,
+   "flowsComplete": 182,
+   "ddosEvaluated": 36,
+   "ledgerRows": 106,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 244.0,
+   "packets": 37259,
+   "flowsComplete": 184,
+   "ddosEvaluated": 37,
+   "ledgerRows": 107,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 249.0,
+   "packets": 37524,
+   "flowsComplete": 192,
+   "ddosEvaluated": 38,
+   "ledgerRows": 110,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 254.0,
+   "packets": 37776,
+   "flowsComplete": 196,
+   "ddosEvaluated": 39,
+   "ledgerRows": 111,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 261.0,
+   "packets": 38438,
+   "flowsComplete": 200,
+   "ddosEvaluated": 40,
+   "ledgerRows": 118,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.14,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 266.0,
+   "packets": 38881,
+   "flowsComplete": 208,
+   "ddosEvaluated": 41,
+   "ledgerRows": 119,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 271.0,
+   "packets": 39403,
+   "flowsComplete": 209,
+   "ddosEvaluated": 42,
+   "ledgerRows": 122,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 276.0,
+   "packets": 40271,
+   "flowsComplete": 210,
+   "ddosEvaluated": 43,
+   "ledgerRows": 123,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 281.0,
+   "packets": 41353,
+   "flowsComplete": 211,
+   "ddosEvaluated": 44,
+   "ledgerRows": 126,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 286.0,
+   "packets": 42275,
+   "flowsComplete": 213,
+   "ddosEvaluated": 45,
+   "ledgerRows": 127,
+   "agnobet": {
+    "rssMiB": 34.1,
+    "privateMiB": 23.4,
+    "cpuPct": 0.13,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 292.9,
+   "packets": 43315,
+   "flowsComplete": 214,
+   "ddosEvaluated": 47,
+   "ledgerRows": 131,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.14,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 297.9,
+   "packets": 44398,
+   "flowsComplete": 217,
+   "ddosEvaluated": 48,
+   "ledgerRows": 134,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.2,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.0,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.1
+   }
+  },
+  {
+   "t": 302.9,
+   "packets": 46433,
+   "flowsComplete": 219,
+   "ddosEvaluated": 49,
+   "ledgerRows": 135,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.21,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 307.9,
+   "packets": 48747,
+   "flowsComplete": 222,
+   "ddosEvaluated": 50,
+   "ledgerRows": 138,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.37,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 312.9,
+   "packets": 52804,
+   "flowsComplete": 226,
+   "ddosEvaluated": 51,
+   "ledgerRows": 139,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.55,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 317.9,
+   "packets": 52883,
+   "flowsComplete": 230,
+   "ddosEvaluated": 52,
+   "ledgerRows": 146,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.07,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 324.8,
+   "packets": 95797,
+   "flowsComplete": 240,
+   "ddosEvaluated": 53,
+   "ledgerRows": 147,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 5.11,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.12,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 329.9,
+   "packets": 144995,
+   "flowsComplete": 240,
+   "ddosEvaluated": 54,
+   "ledgerRows": 150,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 6.23,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.18,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 334.9,
+   "packets": 191522,
+   "flowsComplete": 241,
+   "ddosEvaluated": 55,
+   "ledgerRows": 151,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 6.17,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.19,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 339.9,
+   "packets": 210937,
+   "flowsComplete": 246,
+   "ddosEvaluated": 56,
+   "ledgerRows": 154,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 2.5,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 344.9,
+   "packets": 211160,
+   "flowsComplete": 246,
+   "ddosEvaluated": 57,
+   "ledgerRows": 155,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 349.9,
+   "packets": 211375,
+   "flowsComplete": 248,
+   "ddosEvaluated": 58,
+   "ledgerRows": 158,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 356.9,
+   "packets": 211683,
+   "flowsComplete": 258,
+   "ddosEvaluated": 60,
+   "ledgerRows": 162,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 361.9,
+   "packets": 211989,
+   "flowsComplete": 264,
+   "ddosEvaluated": 61,
+   "ledgerRows": 163,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 366.9,
+   "packets": 212041,
+   "flowsComplete": 266,
+   "ddosEvaluated": 62,
+   "ledgerRows": 166,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 371.9,
+   "packets": 212166,
+   "flowsComplete": 272,
+   "ddosEvaluated": 63,
+   "ledgerRows": 167,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 376.9,
+   "packets": 212447,
+   "flowsComplete": 273,
+   "ddosEvaluated": 64,
+   "ledgerRows": 174,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 381.9,
+   "packets": 212654,
+   "flowsComplete": 276,
+   "ddosEvaluated": 65,
+   "ledgerRows": 175,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.01,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 388.8,
+   "packets": 212962,
+   "flowsComplete": 281,
+   "ddosEvaluated": 66,
+   "ledgerRows": 178,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.5,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 393.8,
+   "packets": 213166,
+   "flowsComplete": 284,
+   "ddosEvaluated": 67,
+   "ledgerRows": 179,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 398.8,
+   "packets": 213319,
+   "flowsComplete": 286,
+   "ddosEvaluated": 68,
+   "ledgerRows": 182,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 403.8,
+   "packets": 213459,
+   "flowsComplete": 291,
+   "ddosEvaluated": 69,
+   "ledgerRows": 183,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 408.8,
+   "packets": 213710,
+   "flowsComplete": 291,
+   "ddosEvaluated": 70,
+   "ledgerRows": 186,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 413.8,
+   "packets": 213980,
+   "flowsComplete": 293,
+   "ddosEvaluated": 71,
+   "ledgerRows": 187,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 420.7,
+   "packets": 214580,
+   "flowsComplete": 304,
+   "ddosEvaluated": 72,
+   "ledgerRows": 190,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 425.7,
+   "packets": 214916,
+   "flowsComplete": 304,
+   "ddosEvaluated": 73,
+   "ledgerRows": 191,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 430.7,
+   "packets": 215288,
+   "flowsComplete": 307,
+   "ddosEvaluated": 74,
+   "ledgerRows": 194,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 435.7,
+   "packets": 215808,
+   "flowsComplete": 310,
+   "ddosEvaluated": 75,
+   "ledgerRows": 195,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 440.8,
+   "packets": 216465,
+   "flowsComplete": 312,
+   "ddosEvaluated": 76,
+   "ledgerRows": 202,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 445.8,
+   "packets": 216656,
+   "flowsComplete": 313,
+   "ddosEvaluated": 77,
+   "ledgerRows": 203,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 452.7,
+   "packets": 216775,
+   "flowsComplete": 318,
+   "ddosEvaluated": 79,
+   "ledgerRows": 207,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 457.7,
+   "packets": 216987,
+   "flowsComplete": 318,
+   "ddosEvaluated": 80,
+   "ledgerRows": 210,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 462.7,
+   "packets": 217058,
+   "flowsComplete": 323,
+   "ddosEvaluated": 81,
+   "ledgerRows": 211,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 467.7,
+   "packets": 217274,
+   "flowsComplete": 348,
+   "ddosEvaluated": 82,
+   "ledgerRows": 214,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 472.7,
+   "packets": 217421,
+   "flowsComplete": 351,
+   "ddosEvaluated": 83,
+   "ledgerRows": 215,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 477.7,
+   "packets": 217481,
+   "flowsComplete": 351,
+   "ddosEvaluated": 84,
+   "ledgerRows": 218,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 484.6,
+   "packets": 217702,
+   "flowsComplete": 352,
+   "ddosEvaluated": 85,
+   "ledgerRows": 219,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 489.6,
+   "packets": 217760,
+   "flowsComplete": 352,
+   "ddosEvaluated": 86,
+   "ledgerRows": 222,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 494.6,
+   "packets": 217835,
+   "flowsComplete": 352,
+   "ddosEvaluated": 87,
+   "ledgerRows": 223,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 499.6,
+   "packets": 217970,
+   "flowsComplete": 357,
+   "ddosEvaluated": 88,
+   "ledgerRows": 230,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 504.6,
+   "packets": 218053,
+   "flowsComplete": 360,
+   "ddosEvaluated": 89,
+   "ledgerRows": 231,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 509.6,
+   "packets": 218151,
+   "flowsComplete": 360,
+   "ddosEvaluated": 90,
+   "ledgerRows": 234,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 516.5,
+   "packets": 218275,
+   "flowsComplete": 364,
+   "ddosEvaluated": 92,
+   "ledgerRows": 238,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 521.5,
+   "packets": 218366,
+   "flowsComplete": 364,
+   "ddosEvaluated": 93,
+   "ledgerRows": 239,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 526.5,
+   "packets": 218440,
+   "flowsComplete": 365,
+   "ddosEvaluated": 94,
+   "ledgerRows": 242,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 531.5,
+   "packets": 218535,
+   "flowsComplete": 366,
+   "ddosEvaluated": 95,
+   "ledgerRows": 243,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 536.5,
+   "packets": 218674,
+   "flowsComplete": 369,
+   "ddosEvaluated": 96,
+   "ledgerRows": 246,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 541.5,
+   "packets": 218741,
+   "flowsComplete": 369,
+   "ddosEvaluated": 97,
+   "ledgerRows": 247,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 548.4,
+   "packets": 218878,
+   "flowsComplete": 370,
+   "ddosEvaluated": 98,
+   "ledgerRows": 250,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 553.4,
+   "packets": 218921,
+   "flowsComplete": 370,
+   "ddosEvaluated": 99,
+   "ledgerRows": 251,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 558.4,
+   "packets": 219026,
+   "flowsComplete": 372,
+   "ddosEvaluated": 100,
+   "ledgerRows": 258,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 563.4,
+   "packets": 219107,
+   "flowsComplete": 378,
+   "ddosEvaluated": 101,
+   "ledgerRows": 259,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 568.4,
+   "packets": 219159,
+   "flowsComplete": 379,
+   "ddosEvaluated": 102,
+   "ledgerRows": 262,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 573.4,
+   "packets": 219223,
+   "flowsComplete": 379,
+   "ddosEvaluated": 103,
+   "ledgerRows": 263,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 580.3,
+   "packets": 219417,
+   "flowsComplete": 381,
+   "ddosEvaluated": 104,
+   "ledgerRows": 266,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 585.3,
+   "packets": 219472,
+   "flowsComplete": 381,
+   "ddosEvaluated": 105,
+   "ledgerRows": 267,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 590.3,
+   "packets": 219553,
+   "flowsComplete": 381,
+   "ddosEvaluated": 106,
+   "ledgerRows": 270,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 595.3,
+   "packets": 219626,
+   "flowsComplete": 382,
+   "ddosEvaluated": 107,
+   "ledgerRows": 271,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 600.3,
+   "packets": 219683,
+   "flowsComplete": 383,
+   "ddosEvaluated": 108,
+   "ledgerRows": 274,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 605.3,
+   "packets": 219737,
+   "flowsComplete": 383,
+   "ddosEvaluated": 109,
+   "ledgerRows": 275,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 612.1,
+   "packets": 220264,
+   "flowsComplete": 385,
+   "ddosEvaluated": 111,
+   "ledgerRows": 279,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 617.2,
+   "packets": 220355,
+   "flowsComplete": 385,
+   "ddosEvaluated": 112,
+   "ledgerRows": 286,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 622.2,
+   "packets": 220428,
+   "flowsComplete": 387,
+   "ddosEvaluated": 113,
+   "ledgerRows": 287,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 627.2,
+   "packets": 220483,
+   "flowsComplete": 390,
+   "ddosEvaluated": 114,
+   "ledgerRows": 290,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 632.2,
+   "packets": 220520,
+   "flowsComplete": 390,
+   "ddosEvaluated": 115,
+   "ledgerRows": 291,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 637.2,
+   "packets": 220558,
+   "flowsComplete": 390,
+   "ddosEvaluated": 116,
+   "ledgerRows": 294,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 644.1,
+   "packets": 220693,
+   "flowsComplete": 413,
+   "ddosEvaluated": 117,
+   "ledgerRows": 295,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 649.1,
+   "packets": 222161,
+   "flowsComplete": 415,
+   "ddosEvaluated": 118,
+   "ledgerRows": 298,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.21,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 654.1,
+   "packets": 222488,
+   "flowsComplete": 417,
+   "ddosEvaluated": 119,
+   "ledgerRows": 299,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 659.1,
+   "packets": 222557,
+   "flowsComplete": 419,
+   "ddosEvaluated": 120,
+   "ledgerRows": 302,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.5,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 664.1,
+   "packets": 222612,
+   "flowsComplete": 419,
+   "ddosEvaluated": 121,
+   "ledgerRows": 303,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 669.1,
+   "packets": 222689,
+   "flowsComplete": 420,
+   "ddosEvaluated": 122,
+   "ledgerRows": 306,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 676.0,
+   "packets": 222856,
+   "flowsComplete": 422,
+   "ddosEvaluated": 123,
+   "ledgerRows": 307,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 681.0,
+   "packets": 222993,
+   "flowsComplete": 424,
+   "ddosEvaluated": 124,
+   "ledgerRows": 314,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 686.0,
+   "packets": 223048,
+   "flowsComplete": 425,
+   "ddosEvaluated": 125,
+   "ledgerRows": 315,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 691.0,
+   "packets": 223118,
+   "flowsComplete": 428,
+   "ddosEvaluated": 126,
+   "ledgerRows": 318,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 696.0,
+   "packets": 223196,
+   "flowsComplete": 428,
+   "ddosEvaluated": 127,
+   "ledgerRows": 319,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 701.0,
+   "packets": 223284,
+   "flowsComplete": 429,
+   "ddosEvaluated": 128,
+   "ledgerRows": 322,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 707.9,
+   "packets": 223421,
+   "flowsComplete": 430,
+   "ddosEvaluated": 130,
+   "ledgerRows": 326,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 712.9,
+   "packets": 223546,
+   "flowsComplete": 432,
+   "ddosEvaluated": 131,
+   "ledgerRows": 327,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 717.9,
+   "packets": 223613,
+   "flowsComplete": 433,
+   "ddosEvaluated": 132,
+   "ledgerRows": 330,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 722.9,
+   "packets": 223727,
+   "flowsComplete": 435,
+   "ddosEvaluated": 133,
+   "ledgerRows": 331,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 727.9,
+   "packets": 223782,
+   "flowsComplete": 436,
+   "ddosEvaluated": 134,
+   "ledgerRows": 334,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 23.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 732.9,
+   "packets": 224248,
+   "flowsComplete": 438,
+   "ddosEvaluated": 135,
+   "ledgerRows": 335,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.11,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 739.8,
+   "packets": 224427,
+   "flowsComplete": 440,
+   "ddosEvaluated": 136,
+   "ledgerRows": 342,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 744.8,
+   "packets": 224463,
+   "flowsComplete": 442,
+   "ddosEvaluated": 137,
+   "ledgerRows": 343,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 749.8,
+   "packets": 224529,
+   "flowsComplete": 445,
+   "ddosEvaluated": 138,
+   "ledgerRows": 346,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 754.8,
+   "packets": 224605,
+   "flowsComplete": 447,
+   "ddosEvaluated": 139,
+   "ledgerRows": 347,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 759.8,
+   "packets": 224653,
+   "flowsComplete": 451,
+   "ddosEvaluated": 140,
+   "ledgerRows": 350,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 764.8,
+   "packets": 224759,
+   "flowsComplete": 455,
+   "ddosEvaluated": 141,
+   "ledgerRows": 351,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 771.7,
+   "packets": 224793,
+   "flowsComplete": 455,
+   "ddosEvaluated": 142,
+   "ledgerRows": 354,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 776.7,
+   "packets": 224846,
+   "flowsComplete": 455,
+   "ddosEvaluated": 144,
+   "ledgerRows": 358,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 781.7,
+   "packets": 224887,
+   "flowsComplete": 456,
+   "ddosEvaluated": 145,
+   "ledgerRows": 359,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 786.7,
+   "packets": 224916,
+   "flowsComplete": 459,
+   "ddosEvaluated": 145,
+   "ledgerRows": 359,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 791.7,
+   "packets": 224942,
+   "flowsComplete": 462,
+   "ddosEvaluated": 147,
+   "ledgerRows": 363,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 796.7,
+   "packets": 224999,
+   "flowsComplete": 463,
+   "ddosEvaluated": 148,
+   "ledgerRows": 370,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 803.6,
+   "packets": 225035,
+   "flowsComplete": 466,
+   "ddosEvaluated": 149,
+   "ledgerRows": 371,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 808.6,
+   "packets": 225051,
+   "flowsComplete": 467,
+   "ddosEvaluated": 149,
+   "ledgerRows": 371,
+   "agnobet": {
+    "rssMiB": 34.3,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 813.6,
+   "packets": 225060,
+   "flowsComplete": 468,
+   "ddosEvaluated": 150,
+   "ledgerRows": 374,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 818.6,
+   "packets": 225095,
+   "flowsComplete": 470,
+   "ddosEvaluated": 151,
+   "ledgerRows": 377,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 823.6,
+   "packets": 225141,
+   "flowsComplete": 470,
+   "ddosEvaluated": 152,
+   "ledgerRows": 378,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 828.6,
+   "packets": 225220,
+   "flowsComplete": 470,
+   "ddosEvaluated": 153,
+   "ledgerRows": 381,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 835.7,
+   "packets": 225314,
+   "flowsComplete": 470,
+   "ddosEvaluated": 154,
+   "ledgerRows": 382,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 840.7,
+   "packets": 225343,
+   "flowsComplete": 470,
+   "ddosEvaluated": 155,
+   "ledgerRows": 385,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 845.7,
+   "packets": 225395,
+   "flowsComplete": 473,
+   "ddosEvaluated": 156,
+   "ledgerRows": 386,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 850.7,
+   "packets": 225409,
+   "flowsComplete": 473,
+   "ddosEvaluated": 157,
+   "ledgerRows": 389,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 855.7,
+   "packets": 225419,
+   "flowsComplete": 475,
+   "ddosEvaluated": 158,
+   "ledgerRows": 390,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 860.7,
+   "packets": 225519,
+   "flowsComplete": 478,
+   "ddosEvaluated": 159,
+   "ledgerRows": 397,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 867.6,
+   "packets": 225546,
+   "flowsComplete": 483,
+   "ddosEvaluated": 161,
+   "ledgerRows": 401,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 872.6,
+   "packets": 225580,
+   "flowsComplete": 485,
+   "ddosEvaluated": 162,
+   "ledgerRows": 402,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 877.6,
+   "packets": 225615,
+   "flowsComplete": 488,
+   "ddosEvaluated": 163,
+   "ledgerRows": 405,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 882.6,
+   "packets": 225658,
+   "flowsComplete": 489,
+   "ddosEvaluated": 164,
+   "ledgerRows": 406,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 887.6,
+   "packets": 225739,
+   "flowsComplete": 489,
+   "ddosEvaluated": 165,
+   "ledgerRows": 409,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 892.6,
+   "packets": 225768,
+   "flowsComplete": 489,
+   "ddosEvaluated": 166,
+   "ledgerRows": 410,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 899.5,
+   "packets": 225820,
+   "flowsComplete": 489,
+   "ddosEvaluated": 167,
+   "ledgerRows": 413,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 904.5,
+   "packets": 225839,
+   "flowsComplete": 490,
+   "ddosEvaluated": 168,
+   "ledgerRows": 414,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 909.5,
+   "packets": 225894,
+   "flowsComplete": 491,
+   "ddosEvaluated": 169,
+   "ledgerRows": 417,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 914.5,
+   "packets": 225935,
+   "flowsComplete": 492,
+   "ddosEvaluated": 170,
+   "ledgerRows": 418,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 919.5,
+   "packets": 225991,
+   "flowsComplete": 492,
+   "ddosEvaluated": 171,
+   "ledgerRows": 425,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 924.5,
+   "packets": 226031,
+   "flowsComplete": 492,
+   "ddosEvaluated": 172,
+   "ledgerRows": 426,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 931.4,
+   "packets": 226044,
+   "flowsComplete": 494,
+   "ddosEvaluated": 173,
+   "ledgerRows": 429,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 936.4,
+   "packets": 226064,
+   "flowsComplete": 494,
+   "ddosEvaluated": 174,
+   "ledgerRows": 430,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 941.4,
+   "packets": 226152,
+   "flowsComplete": 497,
+   "ddosEvaluated": 176,
+   "ledgerRows": 434,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 946.4,
+   "packets": 226192,
+   "flowsComplete": 498,
+   "ddosEvaluated": 177,
+   "ledgerRows": 437,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 951.4,
+   "packets": 226268,
+   "flowsComplete": 498,
+   "ddosEvaluated": 177,
+   "ledgerRows": 437,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 956.4,
+   "packets": 226320,
+   "flowsComplete": 499,
+   "ddosEvaluated": 178,
+   "ledgerRows": 438,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 963.2,
+   "packets": 226373,
+   "flowsComplete": 499,
+   "ddosEvaluated": 180,
+   "ledgerRows": 442,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 968.2,
+   "packets": 226428,
+   "flowsComplete": 501,
+   "ddosEvaluated": 181,
+   "ledgerRows": 445,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 973.2,
+   "packets": 226481,
+   "flowsComplete": 504,
+   "ddosEvaluated": 182,
+   "ledgerRows": 446,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 978.2,
+   "packets": 226526,
+   "flowsComplete": 506,
+   "ddosEvaluated": 183,
+   "ledgerRows": 453,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 983.2,
+   "packets": 226610,
+   "flowsComplete": 508,
+   "ddosEvaluated": 184,
+   "ledgerRows": 454,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 988.2,
+   "packets": 226696,
+   "flowsComplete": 510,
+   "ddosEvaluated": 185,
+   "ledgerRows": 457,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.03,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 995.1,
+   "packets": 226743,
+   "flowsComplete": 512,
+   "ddosEvaluated": 186,
+   "ledgerRows": 458,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1000.2,
+   "packets": 226801,
+   "flowsComplete": 514,
+   "ddosEvaluated": 187,
+   "ledgerRows": 461,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1005.2,
+   "packets": 226881,
+   "flowsComplete": 514,
+   "ddosEvaluated": 188,
+   "ledgerRows": 462,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1010.2,
+   "packets": 226923,
+   "flowsComplete": 514,
+   "ddosEvaluated": 189,
+   "ledgerRows": 465,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1015.2,
+   "packets": 226992,
+   "flowsComplete": 514,
+   "ddosEvaluated": 190,
+   "ledgerRows": 466,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1020.2,
+   "packets": 227096,
+   "flowsComplete": 515,
+   "ddosEvaluated": 191,
+   "ledgerRows": 469,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1027.1,
+   "packets": 227144,
+   "flowsComplete": 515,
+   "ddosEvaluated": 193,
+   "ledgerRows": 473,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1032.1,
+   "packets": 227194,
+   "flowsComplete": 516,
+   "ddosEvaluated": 194,
+   "ledgerRows": 474,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1037.1,
+   "packets": 227278,
+   "flowsComplete": 520,
+   "ddosEvaluated": 195,
+   "ledgerRows": 481,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1042.1,
+   "packets": 227330,
+   "flowsComplete": 522,
+   "ddosEvaluated": 196,
+   "ledgerRows": 482,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1047.1,
+   "packets": 227395,
+   "flowsComplete": 523,
+   "ddosEvaluated": 197,
+   "ledgerRows": 485,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1052.1,
+   "packets": 227424,
+   "flowsComplete": 528,
+   "ddosEvaluated": 198,
+   "ledgerRows": 486,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1059.0,
+   "packets": 227486,
+   "flowsComplete": 528,
+   "ddosEvaluated": 199,
+   "ledgerRows": 489,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1064.0,
+   "packets": 227566,
+   "flowsComplete": 532,
+   "ddosEvaluated": 200,
+   "ledgerRows": 490,
+   "agnobet": {
+    "rssMiB": 33.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1069.0,
+   "packets": 227681,
+   "flowsComplete": 532,
+   "ddosEvaluated": 201,
+   "ledgerRows": 493,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1074.0,
+   "packets": 227771,
+   "flowsComplete": 534,
+   "ddosEvaluated": 202,
+   "ledgerRows": 494,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1079.0,
+   "packets": 227821,
+   "flowsComplete": 536,
+   "ddosEvaluated": 203,
+   "ledgerRows": 497,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1084.0,
+   "packets": 227843,
+   "flowsComplete": 537,
+   "ddosEvaluated": 204,
+   "ledgerRows": 498,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1090.9,
+   "packets": 227885,
+   "flowsComplete": 539,
+   "ddosEvaluated": 205,
+   "ledgerRows": 501,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1095.9,
+   "packets": 227937,
+   "flowsComplete": 542,
+   "ddosEvaluated": 206,
+   "ledgerRows": 502,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1100.9,
+   "packets": 227970,
+   "flowsComplete": 545,
+   "ddosEvaluated": 207,
+   "ledgerRows": 509,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1105.9,
+   "packets": 228048,
+   "flowsComplete": 548,
+   "ddosEvaluated": 208,
+   "ledgerRows": 510,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1110.9,
+   "packets": 228082,
+   "flowsComplete": 552,
+   "ddosEvaluated": 209,
+   "ledgerRows": 513,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1115.9,
+   "packets": 228106,
+   "flowsComplete": 552,
+   "ddosEvaluated": 210,
+   "ledgerRows": 514,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1122.8,
+   "packets": 228211,
+   "flowsComplete": 553,
+   "ddosEvaluated": 212,
+   "ledgerRows": 518,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1127.8,
+   "packets": 228465,
+   "flowsComplete": 553,
+   "ddosEvaluated": 213,
+   "ledgerRows": 521,
+   "agnobet": {
+    "rssMiB": 33.8,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1132.8,
+   "packets": 231600,
+   "flowsComplete": 555,
+   "ddosEvaluated": 214,
+   "ledgerRows": 522,
+   "agnobet": {
+    "rssMiB": 33.9,
+    "privateMiB": 24.2,
+    "cpuPct": 0.62,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1137.8,
+   "packets": 239221,
+   "flowsComplete": 556,
+   "ddosEvaluated": 215,
+   "ledgerRows": 525,
+   "agnobet": {
+    "rssMiB": 34.0,
+    "privateMiB": 24.2,
+    "cpuPct": 1.45,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.04,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1142.8,
+   "packets": 239295,
+   "flowsComplete": 556,
+   "ddosEvaluated": 216,
+   "ledgerRows": 526,
+   "agnobet": {
+    "rssMiB": 34.0,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1147.8,
+   "packets": 239393,
+   "flowsComplete": 557,
+   "ddosEvaluated": 217,
+   "ledgerRows": 529,
+   "agnobet": {
+    "rssMiB": 34.0,
+    "privateMiB": 24.2,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1154.6,
+   "packets": 248813,
+   "flowsComplete": 561,
+   "ddosEvaluated": 218,
+   "ledgerRows": 530,
+   "agnobet": {
+    "rssMiB": 34.2,
+    "privateMiB": 24.2,
+    "cpuPct": 1.73,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1159.7,
+   "packets": 261042,
+   "flowsComplete": 570,
+   "ddosEvaluated": 219,
+   "ledgerRows": 537,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 2.43,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.08,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1164.7,
+   "packets": 261190,
+   "flowsComplete": 613,
+   "ddosEvaluated": 220,
+   "ledgerRows": 538,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1169.7,
+   "packets": 261735,
+   "flowsComplete": 628,
+   "ddosEvaluated": 221,
+   "ledgerRows": 541,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1174.7,
+   "packets": 265055,
+   "flowsComplete": 649,
+   "ddosEvaluated": 222,
+   "ledgerRows": 542,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.62,
+    "peakRssMiB": 34.4
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1179.7,
+   "packets": 265869,
+   "flowsComplete": 651,
+   "ddosEvaluated": 223,
+   "ledgerRows": 545,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.11,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1186.6,
+   "packets": 266372,
+   "flowsComplete": 700,
+   "ddosEvaluated": 225,
+   "ledgerRows": 549,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.12,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1191.6,
+   "packets": 268196,
+   "flowsComplete": 727,
+   "ddosEvaluated": 226,
+   "ledgerRows": 550,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.31,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1196.6,
+   "packets": 269932,
+   "flowsComplete": 737,
+   "ddosEvaluated": 227,
+   "ledgerRows": 553,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.35,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1201.6,
+   "packets": 270335,
+   "flowsComplete": 788,
+   "ddosEvaluated": 228,
+   "ledgerRows": 554,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1206.6,
+   "packets": 273024,
+   "flowsComplete": 804,
+   "ddosEvaluated": 229,
+   "ledgerRows": 557,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.61,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1211.6,
+   "packets": 273369,
+   "flowsComplete": 816,
+   "ddosEvaluated": 230,
+   "ledgerRows": 558,
+   "agnobet": {
+    "rssMiB": 34.4,
+    "privateMiB": 24.2,
+    "cpuPct": 0.72,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.01,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1219.0,
+   "packets": 279618,
+   "flowsComplete": 839,
+   "ddosEvaluated": 231,
+   "ledgerRows": 565,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.37,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1224.0,
+   "packets": 280765,
+   "flowsComplete": 867,
+   "ddosEvaluated": 232,
+   "ledgerRows": 566,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.23,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1229.0,
+   "packets": 282307,
+   "flowsComplete": 908,
+   "ddosEvaluated": 233,
+   "ledgerRows": 569,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.35,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1234.0,
+   "packets": 282401,
+   "flowsComplete": 928,
+   "ddosEvaluated": 234,
+   "ledgerRows": 570,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1239.0,
+   "packets": 282447,
+   "flowsComplete": 934,
+   "ddosEvaluated": 235,
+   "ledgerRows": 573,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1244.0,
+   "packets": 282508,
+   "flowsComplete": 959,
+   "ddosEvaluated": 236,
+   "ledgerRows": 574,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1250.9,
+   "packets": 282625,
+   "flowsComplete": 974,
+   "ddosEvaluated": 237,
+   "ledgerRows": 577,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1255.9,
+   "packets": 282660,
+   "flowsComplete": 990,
+   "ddosEvaluated": 238,
+   "ledgerRows": 578,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1260.9,
+   "packets": 282784,
+   "flowsComplete": 995,
+   "ddosEvaluated": 239,
+   "ledgerRows": 581,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1265.9,
+   "packets": 282840,
+   "flowsComplete": 997,
+   "ddosEvaluated": 240,
+   "ledgerRows": 582,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1270.9,
+   "packets": 282897,
+   "flowsComplete": 997,
+   "ddosEvaluated": 241,
+   "ledgerRows": 585,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1275.9,
+   "packets": 282949,
+   "flowsComplete": 997,
+   "ddosEvaluated": 242,
+   "ledgerRows": 586,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1282.8,
+   "packets": 283035,
+   "flowsComplete": 997,
+   "ddosEvaluated": 244,
+   "ledgerRows": 594,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1287.8,
+   "packets": 283196,
+   "flowsComplete": 998,
+   "ddosEvaluated": 245,
+   "ledgerRows": 597,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1292.8,
+   "packets": 283401,
+   "flowsComplete": 1004,
+   "ddosEvaluated": 246,
+   "ledgerRows": 598,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1297.8,
+   "packets": 283548,
+   "flowsComplete": 1007,
+   "ddosEvaluated": 247,
+   "ledgerRows": 601,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1302.8,
+   "packets": 283588,
+   "flowsComplete": 1007,
+   "ddosEvaluated": 248,
+   "ledgerRows": 602,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1307.8,
+   "packets": 283704,
+   "flowsComplete": 1009,
+   "ddosEvaluated": 249,
+   "ledgerRows": 605,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1314.8,
+   "packets": 283865,
+   "flowsComplete": 1009,
+   "ddosEvaluated": 250,
+   "ledgerRows": 606,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1319.8,
+   "packets": 283947,
+   "flowsComplete": 1010,
+   "ddosEvaluated": 251,
+   "ledgerRows": 609,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1324.8,
+   "packets": 284077,
+   "flowsComplete": 1012,
+   "ddosEvaluated": 252,
+   "ledgerRows": 610,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1329.8,
+   "packets": 284208,
+   "flowsComplete": 1014,
+   "ddosEvaluated": 253,
+   "ledgerRows": 613,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1334.8,
+   "packets": 284302,
+   "flowsComplete": 1015,
+   "ddosEvaluated": 254,
+   "ledgerRows": 614,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1339.8,
+   "packets": 284379,
+   "flowsComplete": 1015,
+   "ddosEvaluated": 255,
+   "ledgerRows": 621,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1346.9,
+   "packets": 284482,
+   "flowsComplete": 1015,
+   "ddosEvaluated": 257,
+   "ledgerRows": 625,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1351.9,
+   "packets": 284572,
+   "flowsComplete": 1017,
+   "ddosEvaluated": 258,
+   "ledgerRows": 626,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1356.9,
+   "packets": 284678,
+   "flowsComplete": 1018,
+   "ddosEvaluated": 259,
+   "ledgerRows": 629,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1361.9,
+   "packets": 284894,
+   "flowsComplete": 1022,
+   "ddosEvaluated": 260,
+   "ledgerRows": 630,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1366.9,
+   "packets": 284965,
+   "flowsComplete": 1024,
+   "ddosEvaluated": 261,
+   "ledgerRows": 633,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1371.9,
+   "packets": 285017,
+   "flowsComplete": 1024,
+   "ddosEvaluated": 261,
+   "ledgerRows": 633,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1378.9,
+   "packets": 285120,
+   "flowsComplete": 1024,
+   "ddosEvaluated": 263,
+   "ledgerRows": 637,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1383.9,
+   "packets": 285214,
+   "flowsComplete": 1024,
+   "ddosEvaluated": 264,
+   "ledgerRows": 638,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1388.9,
+   "packets": 285246,
+   "flowsComplete": 1024,
+   "ddosEvaluated": 265,
+   "ledgerRows": 641,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1393.9,
+   "packets": 285338,
+   "flowsComplete": 1027,
+   "ddosEvaluated": 266,
+   "ledgerRows": 642,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1398.9,
+   "packets": 285434,
+   "flowsComplete": 1030,
+   "ddosEvaluated": 267,
+   "ledgerRows": 649,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.12,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1403.9,
+   "packets": 285673,
+   "flowsComplete": 1031,
+   "ddosEvaluated": 268,
+   "ledgerRows": 650,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.07,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1411.0,
+   "packets": 285805,
+   "flowsComplete": 1033,
+   "ddosEvaluated": 269,
+   "ledgerRows": 653,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1416.0,
+   "packets": 285886,
+   "flowsComplete": 1037,
+   "ddosEvaluated": 270,
+   "ledgerRows": 654,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1421.0,
+   "packets": 286020,
+   "flowsComplete": 1039,
+   "ddosEvaluated": 271,
+   "ledgerRows": 657,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1426.0,
+   "packets": 286092,
+   "flowsComplete": 1041,
+   "ddosEvaluated": 272,
+   "ledgerRows": 658,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1431.0,
+   "packets": 286189,
+   "flowsComplete": 1042,
+   "ddosEvaluated": 273,
+   "ledgerRows": 661,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1436.0,
+   "packets": 286251,
+   "flowsComplete": 1045,
+   "ddosEvaluated": 274,
+   "ledgerRows": 662,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1442.9,
+   "packets": 286435,
+   "flowsComplete": 1045,
+   "ddosEvaluated": 276,
+   "ledgerRows": 666,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1447.9,
+   "packets": 286523,
+   "flowsComplete": 1046,
+   "ddosEvaluated": 277,
+   "ledgerRows": 669,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1452.9,
+   "packets": 286580,
+   "flowsComplete": 1048,
+   "ddosEvaluated": 278,
+   "ledgerRows": 670,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1457.9,
+   "packets": 286614,
+   "flowsComplete": 1050,
+   "ddosEvaluated": 279,
+   "ledgerRows": 677,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1462.9,
+   "packets": 286638,
+   "flowsComplete": 1050,
+   "ddosEvaluated": 280,
+   "ledgerRows": 678,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1467.9,
+   "packets": 286769,
+   "flowsComplete": 1051,
+   "ddosEvaluated": 281,
+   "ledgerRows": 681,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1474.8,
+   "packets": 287072,
+   "flowsComplete": 1064,
+   "ddosEvaluated": 282,
+   "ledgerRows": 682,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1479.8,
+   "packets": 287146,
+   "flowsComplete": 1065,
+   "ddosEvaluated": 283,
+   "ledgerRows": 685,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1484.8,
+   "packets": 287177,
+   "flowsComplete": 1065,
+   "ddosEvaluated": 284,
+   "ledgerRows": 686,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1489.8,
+   "packets": 287255,
+   "flowsComplete": 1067,
+   "ddosEvaluated": 285,
+   "ledgerRows": 689,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1494.8,
+   "packets": 287383,
+   "flowsComplete": 1069,
+   "ddosEvaluated": 286,
+   "ledgerRows": 690,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1499.8,
+   "packets": 291103,
+   "flowsComplete": 1078,
+   "ddosEvaluated": 287,
+   "ledgerRows": 693,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.56,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.06,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1506.8,
+   "packets": 291578,
+   "flowsComplete": 1080,
+   "ddosEvaluated": 289,
+   "ledgerRows": 697,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1511.8,
+   "packets": 291824,
+   "flowsComplete": 1085,
+   "ddosEvaluated": 289,
+   "ledgerRows": 697,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1516.8,
+   "packets": 291861,
+   "flowsComplete": 1085,
+   "ddosEvaluated": 291,
+   "ledgerRows": 705,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1521.8,
+   "packets": 291923,
+   "flowsComplete": 1087,
+   "ddosEvaluated": 292,
+   "ledgerRows": 706,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1526.8,
+   "packets": 291950,
+   "flowsComplete": 1087,
+   "ddosEvaluated": 293,
+   "ledgerRows": 709,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1531.8,
+   "packets": 291968,
+   "flowsComplete": 1091,
+   "ddosEvaluated": 293,
+   "ledgerRows": 709,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.01,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1538.8,
+   "packets": 292096,
+   "flowsComplete": 1097,
+   "ddosEvaluated": 295,
+   "ledgerRows": 713,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1543.8,
+   "packets": 292140,
+   "flowsComplete": 1099,
+   "ddosEvaluated": 296,
+   "ledgerRows": 714,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1548.8,
+   "packets": 292244,
+   "flowsComplete": 1101,
+   "ddosEvaluated": 297,
+   "ledgerRows": 717,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1553.8,
+   "packets": 292305,
+   "flowsComplete": 1103,
+   "ddosEvaluated": 298,
+   "ledgerRows": 718,
+   "agnobet": {
+    "rssMiB": 34.5,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.5
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1558.8,
+   "packets": 292397,
+   "flowsComplete": 1104,
+   "ddosEvaluated": 299,
+   "ledgerRows": 721,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1563.8,
+   "packets": 293137,
+   "flowsComplete": 1110,
+   "ddosEvaluated": 300,
+   "ledgerRows": 722,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.15,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1570.9,
+   "packets": 293370,
+   "flowsComplete": 1118,
+   "ddosEvaluated": 301,
+   "ledgerRows": 725,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1575.9,
+   "packets": 293536,
+   "flowsComplete": 1119,
+   "ddosEvaluated": 302,
+   "ledgerRows": 726,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1580.9,
+   "packets": 293586,
+   "flowsComplete": 1120,
+   "ddosEvaluated": 303,
+   "ledgerRows": 733,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1585.9,
+   "packets": 293653,
+   "flowsComplete": 1121,
+   "ddosEvaluated": 304,
+   "ledgerRows": 734,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1591.0,
+   "packets": 293836,
+   "flowsComplete": 1126,
+   "ddosEvaluated": 305,
+   "ledgerRows": 737,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1596.0,
+   "packets": 293887,
+   "flowsComplete": 1130,
+   "ddosEvaluated": 306,
+   "ledgerRows": 738,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1602.9,
+   "packets": 293970,
+   "flowsComplete": 1132,
+   "ddosEvaluated": 308,
+   "ledgerRows": 742,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1607.9,
+   "packets": 294047,
+   "flowsComplete": 1134,
+   "ddosEvaluated": 309,
+   "ledgerRows": 745,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1612.9,
+   "packets": 294110,
+   "flowsComplete": 1135,
+   "ddosEvaluated": 310,
+   "ledgerRows": 746,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1617.9,
+   "packets": 294218,
+   "flowsComplete": 1138,
+   "ddosEvaluated": 311,
+   "ledgerRows": 749,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1622.9,
+   "packets": 294441,
+   "flowsComplete": 1139,
+   "ddosEvaluated": 312,
+   "ledgerRows": 750,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1627.9,
+   "packets": 294542,
+   "flowsComplete": 1140,
+   "ddosEvaluated": 313,
+   "ledgerRows": 753,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1635.0,
+   "packets": 294686,
+   "flowsComplete": 1140,
+   "ddosEvaluated": 314,
+   "ledgerRows": 754,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1640.0,
+   "packets": 295071,
+   "flowsComplete": 1141,
+   "ddosEvaluated": 315,
+   "ledgerRows": 761,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.1,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1645.0,
+   "packets": 295135,
+   "flowsComplete": 1144,
+   "ddosEvaluated": 316,
+   "ledgerRows": 762,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1650.0,
+   "packets": 295218,
+   "flowsComplete": 1153,
+   "ddosEvaluated": 317,
+   "ledgerRows": 765,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1655.0,
+   "packets": 295249,
+   "flowsComplete": 1156,
+   "ddosEvaluated": 318,
+   "ledgerRows": 766,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1660.0,
+   "packets": 295319,
+   "flowsComplete": 1160,
+   "ddosEvaluated": 319,
+   "ledgerRows": 769,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.01,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1667.1,
+   "packets": 295495,
+   "flowsComplete": 1167,
+   "ddosEvaluated": 321,
+   "ledgerRows": 773,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1672.1,
+   "packets": 295712,
+   "flowsComplete": 1169,
+   "ddosEvaluated": 322,
+   "ledgerRows": 774,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1677.1,
+   "packets": 295799,
+   "flowsComplete": 1171,
+   "ddosEvaluated": 323,
+   "ledgerRows": 777,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1682.1,
+   "packets": 296584,
+   "flowsComplete": 1186,
+   "ddosEvaluated": 324,
+   "ledgerRows": 778,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.16,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1687.1,
+   "packets": 297215,
+   "flowsComplete": 1194,
+   "ddosEvaluated": 325,
+   "ledgerRows": 781,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.16,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1692.1,
+   "packets": 297318,
+   "flowsComplete": 1196,
+   "ddosEvaluated": 326,
+   "ledgerRows": 782,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1699.0,
+   "packets": 297408,
+   "flowsComplete": 1199,
+   "ddosEvaluated": 327,
+   "ledgerRows": 789,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1704.1,
+   "packets": 297535,
+   "flowsComplete": 1202,
+   "ddosEvaluated": 328,
+   "ledgerRows": 790,
+   "agnobet": {
+    "rssMiB": 34.6,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.6
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1709.1,
+   "packets": 299693,
+   "flowsComplete": 1210,
+   "ddosEvaluated": 329,
+   "ledgerRows": 793,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.51,
+    "peakRssMiB": 34.7
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.02,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1714.1,
+   "packets": 301406,
+   "flowsComplete": 1237,
+   "ddosEvaluated": 330,
+   "ledgerRows": 794,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.35,
+    "peakRssMiB": 34.7
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1719.1,
+   "packets": 301530,
+   "flowsComplete": 1250,
+   "ddosEvaluated": 331,
+   "ledgerRows": 797,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.7
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1724.1,
+   "packets": 301716,
+   "flowsComplete": 1258,
+   "ddosEvaluated": 332,
+   "ledgerRows": 798,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.7
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1731.1,
+   "packets": 301810,
+   "flowsComplete": 1259,
+   "ddosEvaluated": 333,
+   "ledgerRows": 801,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.7
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1736.1,
+   "packets": 301894,
+   "flowsComplete": 1262,
+   "ddosEvaluated": 335,
+   "ledgerRows": 805,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.7
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1741.1,
+   "packets": 301968,
+   "flowsComplete": 1293,
+   "ddosEvaluated": 336,
+   "ledgerRows": 806,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.7
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1746.1,
+   "packets": 302543,
+   "flowsComplete": 1312,
+   "ddosEvaluated": 337,
+   "ledgerRows": 809,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.08,
+    "peakRssMiB": 34.7
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1751.1,
+   "packets": 302686,
+   "flowsComplete": 1322,
+   "ddosEvaluated": 337,
+   "ledgerRows": 809,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.04,
+    "peakRssMiB": 34.7
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1756.1,
+   "packets": 304248,
+   "flowsComplete": 1331,
+   "ddosEvaluated": 338,
+   "ledgerRows": 810,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.22,
+    "peakRssMiB": 34.8
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1763.1,
+   "packets": 304343,
+   "flowsComplete": 1335,
+   "ddosEvaluated": 340,
+   "ledgerRows": 818,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.8
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1768.1,
+   "packets": 304388,
+   "flowsComplete": 1335,
+   "ddosEvaluated": 341,
+   "ledgerRows": 821,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.8
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1773.1,
+   "packets": 304445,
+   "flowsComplete": 1340,
+   "ddosEvaluated": 342,
+   "ledgerRows": 822,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.06,
+    "peakRssMiB": 34.8
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1778.1,
+   "packets": 304503,
+   "flowsComplete": 1342,
+   "ddosEvaluated": 343,
+   "ledgerRows": 825,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.8
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1783.1,
+   "packets": 304584,
+   "flowsComplete": 1352,
+   "ddosEvaluated": 344,
+   "ledgerRows": 826,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.0,
+    "peakRssMiB": 34.8
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1788.1,
+   "packets": 304679,
+   "flowsComplete": 1354,
+   "ddosEvaluated": 345,
+   "ledgerRows": 829,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.03,
+    "peakRssMiB": 34.8
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  },
+  {
+   "t": 1795.1,
+   "packets": 304741,
+   "flowsComplete": 1354,
+   "ddosEvaluated": 346,
+   "ledgerRows": 830,
+   "agnobet": {
+    "rssMiB": 34.7,
+    "privateMiB": 24.2,
+    "cpuPct": 0.02,
+    "peakRssMiB": 34.8
+   },
+   "dumpcap": {
+    "rssMiB": 11.1,
+    "privateMiB": 2.4,
+    "cpuPct": 0.0,
+    "peakRssMiB": 11.2
+   }
+  }
+ ],
+ "stop": "hard_limit_1799s",
+ "wallSeconds": 1807.81,
+ "latencyMs": {
+  "records": 305069,
+  "mean": 0.118,
+  "max": 10.566
+ },
+ "final": {
+  "state": "stopped",
+  "reason": "hard_limit_1799s",
+  "packets": 305069,
+  "bytes": 287790891,
+  "limitSeconds": 1800,
+  "flowFeatures": {
+   "complete": 1354,
+   "abstained": 1725,
+   "error": null
+  },
+  "featureTelemetry": {
+   "snaplenBytes": 128,
+   "processedRecords": 305069,
+   "discardedActiveFlows": 0,
+   "skippedRecords": 0,
+   "meanMs": 0.01464,
+   "maxMs": 0.9231,
+   "elapsedSeconds": 1800.156
+  },
+  "capacityTelemetry": {
+   "maxFlows": 256,
+   "maxPackets": 5000000,
+   "maxSeconds": 1800,
+   "snaplenBytes": 128,
+   "activeFlowCount": 0,
+   "flowTableEvicted": 0,
+   "featureCapacityDrops": 0,
+   "observationPolicy": "strict_complete_flows_only",
+   "natSourceCountUncertain": true
+  },
+  "ddosShadow": {
+   "shadowMode": true,
+   "source": "live",
+   "capabilityStatus": "live_research_shadow",
+   "detectorName": "ddos-relative-window-v1",
+   "modelVersion": "1.0",
+   "modelValidationStatus": "research_shadow_only",
+   "schema": "agnobet-target-window-relative-v1",
+   "threshold": 3.1596,
+   "minWarmupWindows": 12,
+   "calibrationStatus": "benign_q99_calibrated",
+   "status": "SHADOW_CANDIDATE_OBSERVED",
+   "evaluationState": "evaluated",
+   "alertsGenerated": 0,
+   "incidentsGenerated": 0,
+   "warmupWindows": 12,
+   "abstainedWindows": 12,
+   "evaluatedWindows": 348,
+   "aboveThresholdCandidates": 4,
+   "duplicateWindowsSkipped": 0,
+   "maxScore": 3.8624
+  },
+  "ddosBaselines": {
+   "count": 1,
+   "ready": 1
+  },
+  "liveIds": {
+   "source": "live",
+   "packets": 305069,
+   "parsed": 305069,
+   "nonIp": 0,
+   "incompleteTransportHeaders": 0,
+   "timestampRegressions": 0,
+   "capacityEvents": 0,
+   "stateItems": 0,
+   "stateBudget": 120000,
+   "ringSize": 2048,
+   "ringCapacity": 2048,
+   "signals": 3,
+   "firstPacketAt": "2026-12-08T10:45:44.343917Z",
+   "lastPacketAt": "2026-12-08T11:15:44.023866Z",
+   "errors": 0
+  },
+  "measurement": {
+   "ledgerRows": 834,
+   "truncated": false,
+   "ddosWarmupWindows": 12
+  },
+  "protocols": {
+   "UDP": 13919,
+   "TCP": 291150
+  }
+ },
+ "alertEngine": {
+  "alerts": {
+   "live": {
+    "total": 0,
+    "open": 0,
+    "byStatus": {
+     "new": 0,
+     "acknowledged": 0,
+     "false_positive": 0,
+     "closed": 0
+    },
+    "bySeverity": {
+     "info": 0,
+     "low": 0,
+     "medium": 0,
+     "high": 0,
+     "critical": 0
+    },
+    "decisions": {
+     "alerted": 0,
+     "merged": 0,
+     "duplicate_evidence": 0,
+     "shadow": 3,
+     "abstained": 0,
+     "rate_limited": 0,
+     "suppressed_false_positive": 0,
+     "suppressed_cooldown": 0,
+     "rejected_source": 0
+    },
+    "lastAlertAt": null
+   },
+   "offline_replay": {
+    "total": 0,
+    "open": 0,
+    "byStatus": {
+     "new": 0,
+     "acknowledged": 0,
+     "false_positive": 0,
+     "closed": 0
+    },
+    "bySeverity": {
+     "info": 0,
+     "low": 0,
+     "medium": 0,
+     "high": 0,
+     "critical": 0
+    },
+    "decisions": {
+     "alerted": 0,
+     "merged": 0,
+     "duplicate_evidence": 0,
+     "shadow": 0,
+     "abstained": 0,
+     "rate_limited": 0,
+     "suppressed_false_positive": 0,
+     "suppressed_cooldown": 0,
+     "rejected_source": 0
+    },
+    "lastAlertAt": null
+   }
+  },
+  "policy": {
+   "cooldownSeconds": 300.0,
+   "rateWindowSeconds": 60.0,
+   "ratePerDetector": 10,
+   "rateGlobal": 30,
+   "maxAlerts": 500,
+   "alertSources": [
+    "live",
+    "offline_replay"
+   ]
+  },
+  "persistErrors": 0
+ },
+ "shadowObservationCount": 1,
+ "shadowObservationKinds": [
+  [
+   "beacon_periodicity",
+   "periodic_tcp_connection_starts",
+   "shadow"
+  ]
+ ],
+ "auditActions": [
+  {
+   "action": "capture.session_end",
+   "outcome": "success"
+  },
+  {
+   "action": "capture.start",
+   "outcome": "success"
+  },
+  {
+   "action": "capture.consent",
+   "outcome": "success"
+  }
+ ],
+ "validation": {
+  "reports": [
+   {
+    "id": "session-1",
+    "consentId": "consent-1",
+    "condition": "mixed",
+    "observedSeconds": 1799.68,
+    "packets": 305069,
+    "stopReason": "hard_limit_1799s",
+    "ddosWarmupWindows": 12,
+    "truncated": false
+   }
+  ],
+  "aggregate": {
+   "sessions": 1,
+   "ddosWarmupWindows": 12,
+   "detectors": {
+    "auth_abuse_rate": {
+     "benign": {
+      "sessions": 1,
+      "hours": 0.4999,
+      "evaluatedWindows": 31,
+      "falseAlarms": 0,
+      "lag1Rho": 0.0466,
+      "effectiveWindows": 28,
+      "fpr": 0.0,
+      "fprInterval95": [
+       0.0,
+       0.123436
+      ],
+      "falseAlarmsPerHour": 0.0,
+      "falseAlarmsPerHourInterval95": [
+       0.0,
+       7.3791
+      ],
+      "windowsByCondition": {
+       "mixed": 31
+      }
+     },
+     "gateDecision": {
+      "detector": "auth_abuse_rate",
+      "supportedGate": "shadow_ready",
+      "reasons": [
+       "no_live_acceptance_criteria"
+      ]
+     }
+    },
+    "beacon_periodicity": {
+     "benign": {
+      "sessions": 1,
+      "hours": 0.4999,
+      "evaluatedWindows": 31,
+      "falseAlarms": 2,
+      "lag1Rho": 0.0466,
+      "effectiveWindows": 28,
+      "fpr": 0.064516,
+      "fprInterval95": [
+       0.00877,
+       0.235035
+      ],
+      "falseAlarmsPerHour": 4.0007,
+      "falseAlarmsPerHourInterval95": [
+       0.4845,
+       14.4519
+      ],
+      "windowsByCondition": {
+       "mixed": 31
+      }
+     },
+     "gateDecision": {
+      "detector": "beacon_periodicity",
+      "supportedGate": "shadow_ready",
+      "reasons": [
+       "no_live_acceptance_criteria"
+      ]
+     }
+    },
+    "ddos_relative_window": {
+     "benign": {
+      "sessions": 1,
+      "hours": 0.4999,
+      "evaluatedWindows": 348,
+      "falseAlarms": 4,
+      "lag1Rho": 0.6984,
+      "effectiveWindows": 61,
+      "fpr": 0.011494,
+      "fprInterval95": [
+       0.000415,
+       0.087988
+      ],
+      "falseAlarmsPerHour": 8.0014,
+      "falseAlarmsPerHourInterval95": [
+       2.1801,
+       20.4868
+      ],
+      "windowsByCondition": {
+       "mixed": 348
+      }
+     },
+     "gateDecision": {
+      "detector": "ddos_relative_window",
+      "supportedGate": "shadow_ready",
+      "reasons": [
+       "benign_sessions_insufficient",
+       "benign_conditions_missing:web,file_transfer,media,idle",
+       "false_alarm_rate_upper_bound_too_high_or_unknown",
+       "effective_windows_below_300_after_dependence",
+       "fpr_upper_bound_too_high_or_unknown",
+       "isolated_attack_lab_validation_missing",
+       "alert_signal_evidence_incident_chain_unverified",
+       "user_approval_missing"
+      ],
+      "appliesAutomatically": false
+     }
+    },
+    "dns_anomaly": {
+     "benign": {
+      "sessions": 1,
+      "hours": 0.4999,
+      "evaluatedWindows": 31,
+      "falseAlarms": 0,
+      "lag1Rho": 0.0466,
+      "effectiveWindows": 28,
+      "fpr": 0.0,
+      "fprInterval95": [
+       0.0,
+       0.123436
+      ],
+      "falseAlarmsPerHour": 0.0,
+      "falseAlarmsPerHourInterval95": [
+       0.0,
+       7.3791
+      ],
+      "windowsByCondition": {
+       "mixed": 31
+      }
+     },
+     "gateDecision": {
+      "detector": "dns_anomaly",
+      "supportedGate": "shadow_ready",
+      "reasons": [
+       "no_live_acceptance_criteria"
+      ]
+     }
+    },
+    "outbound_volume": {
+     "benign": {
+      "sessions": 1,
+      "hours": 0.4999,
+      "evaluatedWindows": 31,
+      "falseAlarms": 0,
+      "lag1Rho": 0.0466,
+      "effectiveWindows": 28,
+      "fpr": 0.0,
+      "fprInterval95": [
+       0.0,
+       0.123436
+      ],
+      "falseAlarmsPerHour": 0.0,
+      "falseAlarmsPerHourInterval95": [
+       0.0,
+       7.3791
+      ],
+      "windowsByCondition": {
+       "mixed": 31
+      }
+     },
+     "gateDecision": {
+      "detector": "outbound_volume",
+      "supportedGate": "shadow_ready",
+      "reasons": [
+       "no_live_acceptance_criteria"
+      ]
+     }
+    },
+    "portscan_behavior": {
+     "benign": {
+      "sessions": 1,
+      "hours": 0.4999,
+      "evaluatedWindows": 181,
+      "falseAlarms": 0,
+      "lag1Rho": 0.4465,
+      "effectiveWindows": 69,
+      "fpr": 0.0,
+      "fprInterval95": [
+       0.0,
+       0.052058
+      ],
+      "falseAlarmsPerHour": 0.0,
+      "falseAlarmsPerHourInterval95": [
+       0.0,
+       7.3791
+      ],
+      "windowsByCondition": {
+       "mixed": 181
+      }
+     },
+     "gateDecision": {
+      "detector": "portscan_behavior",
+      "supportedGate": "live_candidate",
+      "reasons": [
+       "benign_sessions_insufficient",
+       "benign_conditions_missing:web,file_transfer,media,idle",
+       "false_alarm_rate_upper_bound_too_high_or_unknown",
+       "benign_hours_insufficient",
+       "controlled_positive_runs_insufficient_or_missed",
+       "detection_latency_unverified",
+       "negative_controls_insufficient_or_alerted",
+       "alert_signal_evidence_incident_chain_unverified",
+       "user_approval_missing"
+      ],
+      "appliesAutomatically": false
+     }
+    },
+    "single_source_flood": {
+     "benign": {
+      "sessions": 1,
+      "hours": 0.4999,
+      "evaluatedWindows": 181,
+      "falseAlarms": 0,
+      "lag1Rho": 0.4465,
+      "effectiveWindows": 69,
+      "fpr": 0.0,
+      "fprInterval95": [
+       0.0,
+       0.052058
+      ],
+      "falseAlarmsPerHour": 0.0,
+      "falseAlarmsPerHourInterval95": [
+       0.0,
+       7.3791
+      ],
+      "windowsByCondition": {
+       "mixed": 181
+      }
+     },
+     "gateDecision": {
+      "detector": "single_source_flood",
+      "supportedGate": "shadow_ready",
+      "reasons": [
+       "no_live_acceptance_criteria"
+      ]
+     }
+    }
+   },
+   "note": "benign evidence only; gates change only through a separate user-approved step"
+  }
+ },
+ "dumpcapAlive": false,
+ "checks": {
+  "adapter": {
+   "readyAdapters": 1,
+   "matching": 1,
+   "dependency": "ready"
+  },
+  "consent": {
+   "maxSessions": 1,
+   "grantedSeconds": 1800,
+   "id": "consent-1"
+  }
+ },
+ "date": "2026-12-08",
+ "provenance": {
+  "sourceSchema": "agnobet-benign-30min-monitor-v1",
+  "sourceSha256": "d0127e14d554aca20ad9cb1b941f55572b032c151b9091d3f1bfc03d5cd2d2f6",
+  "removed": [
+   "consents",
+   "checks.adapter.description",
+   "checks.consent.id",
+   "startedAtUtc",
+   "endedAtUtc"
+  ]
+ }
+}

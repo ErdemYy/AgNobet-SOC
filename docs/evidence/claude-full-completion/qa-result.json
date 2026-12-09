@@ -1,0 +1,185 @@
+{
+  "checked": [
+    "analyst RBAC navigation, sensors read-only, admin API 403",
+    "overview and real idle live",
+    "detection filters, signal to evidence and incident, telemetry filter/cursor, evidence clipboard",
+    "incident status, note idempotency, timeline, disposition, severity, 409 recovery",
+    "sensor offline status, create, edit, feedback, stale version and analyst RBAC",
+    "users list/create/role and audit filter with analyst denial",
+    "actual extended replay and evidence, TR/EN and responsive",
+    "real orbital topology 500, 14/160, evidence link, zero hosts in demo and WebGL fallback",
+    "ml and intelligence read-only empty states without unsupported controls or CLI hints",
+    "viewport sweep 1366x768, 1280x800, 375x812 on 10 screens"
+  ],
+  "pageErrors": [],
+  "external": [],
+  "endpoints": {
+    "analystAdminUsers": 403,
+    "csrf": {
+      "missingToken": [
+        403,
+        "csrf_failed"
+      ],
+      "badOrigin": [
+        403,
+        "csrf_origin"
+      ]
+    },
+    "sensorStale": "sensor_changed",
+    "sensorAtomic": {
+      "badScope": [
+        422,
+        "invalid_network_scope"
+      ],
+      "badHost": [
+        422,
+        "invalid_hostname"
+      ],
+      "dupRename": [
+        409,
+        "sensor_exists"
+      ],
+      "unchanged": true
+    },
+    "sensorDuplicate": [
+      409,
+      "sensor_exists"
+    ],
+    "catalog": {
+      "cases": [
+        "portscan",
+        "dos",
+        "ddos",
+        "ddos_friday_extended"
+      ],
+      "ext": {
+        "sha256": "92d8453aeeb7728343db0e57de07bd8e011a5a7b3380e2ebf865fa0711bddfa9",
+        "sourceArtifactSha256": "d3139f502773b577dffee203976ee06da884cdda541feaf4db7cec82bb551685",
+        "warmupWindows": 12,
+        "evaluationWindows": 69,
+        "windowSeconds": 5,
+        "packets": 207738,
+        "captureMd5": "7366c552425956e610bd69f57feb7e7a",
+        "name_tr": "CICIDS2017 Cuma DDoS Uzun Gölge Replay (12 Isınma + 69 Pencere)",
+        "name_en": "CICIDS2017 Friday DDoS Extended Shadow Replay (12 Warmup + 69 Windows)"
+      }
+    },
+    "extendedState": {
+      "evaluationState": "evaluated",
+      "status": "SHADOW_CANDIDATE_OBSERVED",
+      "minWarmupWindows": 12,
+      "capabilityStatus": "offline_research",
+      "socEventCapability": "offline_research",
+      "detectionSource": "offline_replay",
+      "shadowMode": true,
+      "source": "offline_replay",
+      "abstained": 12
+    },
+    "extended": {
+      "max": 5.7293,
+      "source": "d3139f502773b577dffee203976ee06da884cdda541feaf4db7cec82bb551685",
+      "input": "92d8453aeeb7728343db0e57de07bd8e011a5a7b3380e2ebf865fa0711bddfa9",
+      "transitions": [
+        {
+          "milestone": "first_warmup",
+          "sequence": 1,
+          "score": null,
+          "timestamp": "2017-07-07T18:36:05+00:00",
+          "window": "38feeccfe736558ad56bbdb04ce7db89a93df82c0706280cc61cc6b1c6a0bc4b"
+        },
+        {
+          "milestone": "baseline_ready",
+          "sequence": 12,
+          "score": null,
+          "timestamp": "2017-07-07T18:37:45+00:00",
+          "window": "84fcd8ee0e5314737ce48b0e01d74ee6b31f10beadcefe6945ff12218b093ca0"
+        },
+        {
+          "milestone": "first_evaluated",
+          "sequence": 13,
+          "score": 0.0411,
+          "timestamp": "2017-07-07T18:56:00+00:00",
+          "window": "0821959333ec00bb117329110005ac7cc0bfa98bca434c7488f8a81466da989c"
+        },
+        {
+          "milestone": "first_candidate",
+          "sequence": 18,
+          "score": 3.9328,
+          "timestamp": "2017-07-07T18:56:40+00:00",
+          "window": "2d0ec78d2c69c21d38acb2ce7ce8f9046a256e7f6d7accdceca50151c3534213"
+        },
+        {
+          "milestone": "peak_score",
+          "sequence": 81,
+          "score": 5.7293,
+          "timestamp": "2017-07-07T19:01:55+00:00",
+          "window": "5a35f781d0aa52123f383216708ae4464e326c9070ba4910857e740ce75fe81e"
+        }
+      ]
+    }
+  },
+  "mini": {
+    "/ml": {
+      "failed": [],
+      "alerts": [
+        ""
+      ],
+      "buttons": [
+        "GENEL BAKIŞ",
+        "MODELLER",
+        "ÇIKARIMLAR",
+        "ANA MAKİNE ANOMALİLERİ",
+        "KAYMA",
+        "MODELLER"
+      ],
+      "snippet": "07 / MAKİNE ÖĞRENMESİ\n\nMakine Öğrenmesi\n\nModellerin kaydı, ölçülen başarımı, çıkarım satırları, ana makine anomalileri ve veri kayması. Gösterilen her değer API'den gelir; arayüz hiçbir sayı üretmez.\n\nYalnızca araştırma/gölge: ML asla sinyal, olay oluşturmaz veya engelleme yapmaz.\nGENEL BAKIŞ\nMODELLER\nÇIKARIMLAR\nANA MAKİNE ANOMALİLERİ\nKAYMA\n\nOPERASYONEL ÇIKARIM\n\nKapalı\n\nresearch_shadow_only\n\nETKİN MODEL\n\nyok\n\nOperasyonel çıkarım yalnızca açıkça etkinleştirilmiş bir model varsa açıktır.\n\nARAŞTIRMA ÇIKARIM SATIRI\n\n0\n\nGölge modunda skorlanan veya çekimser kalan satırlar\n\nÇEKİMSER SATIR\n\n0\n\nEksik "
+    },
+    "/intelligence": {
+      "failed": [],
+      "alerts": [
+        ""
+      ],
+      "buttons": [
+        "GENEL BAKIŞ",
+        "SAĞLAYICILAR",
+        "GÖSTERGELER",
+        "EŞLEŞMELER",
+        "ZAFİYETLER (KEV)",
+        "TÜM EŞLEŞMELERİ GÖR"
+      ],
+      "snippet": "06 / TEHDİT İSTİHBARATI\n\nTehdit istihbaratı merkezi\n\nGenel tehdit kaynaklarındaki göstergeler ve bunların ağ gözlemlerinizle eşleşmeleri. Her kayıt sağlayıcısını, lisansını ve gözlem kaynağını taşır.\n\nBir eşleşme itibar bağlamıdır; doğrulanmış bir ele geçirilme değildir. Listelenen bir gösterge eski, paylaşılan (NAT, CDN, bulut) ya da hatalı olabilir. AğNöbet hiçbir şeyi engellemez; yalnızca gözlemleri ve analist kararlarını kaydeder.\nGENEL BAKIŞ\nSAĞLAYICILAR\nGÖSTERGELER\nEŞLEŞMELER\nZAFİYETLER (KEV)\nHenüz yapılandırılmış ya da yenilenmiş bir sağlayıcı yok. Bu Windows profilinde tehdit istihbara"
+    }
+  },
+  "viewports": {
+    "1366x768 /overview": 0,
+    "1366x768 /live": 0,
+    "1366x768 /telemetry": 0,
+    "1366x768 /detections": 0,
+    "1366x768 /incidents": 0,
+    "1366x768 /sensors": 0,
+    "1366x768 /admin/users": 0,
+    "1366x768 /admin/audit": 0,
+    "1366x768 /model-lab": 0,
+    "1366x768 /orbital": 0,
+    "1280x800 /overview": 0,
+    "1280x800 /live": 0,
+    "1280x800 /telemetry": 0,
+    "1280x800 /detections": 0,
+    "1280x800 /incidents": 0,
+    "1280x800 /sensors": 0,
+    "1280x800 /admin/users": 0,
+    "1280x800 /admin/audit": 0,
+    "1280x800 /model-lab": 0,
+    "1280x800 /orbital": 0,
+    "375x812 /overview": 0,
+    "375x812 /live": 0,
+    "375x812 /telemetry": 0,
+    "375x812 /detections": 0,
+    "375x812 /incidents": 0,
+    "375x812 /sensors": 0,
+    "375x812 /admin/users": 0,
+    "375x812 /admin/audit": 0,
+    "375x812 /model-lab": 0,
+    "375x812 /orbital": 0
+  }
+}

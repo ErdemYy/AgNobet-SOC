@@ -1,0 +1,130 @@
+name: agnobet-security-lab
+
+x-sandbox: &sandbox
+  restart: 'no'
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  dns: [127.0.0.1]
+  init: true
+  pids_limit: 64
+  tmpfs: [/tmp:size=16m,noexec,nosuid,nodev]
+  logging:
+    driver: local
+    options: {max-size: 2m, max-file: '2'}
+  labels: {org.agnobet.security-lab.owner: '${LAB_OWNER:?use the lab controller}'}
+
+x-health: &health
+  interval: 3s
+  timeout: 2s
+  retries: 10
+
+services:
+  postgres:
+    <<: *sandbox
+    image: postgres@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94
+    user: '70:70'
+    shm_size: 32m
+    mem_limit: 512m
+    cpus: 0.75
+    networks: [data]
+    environment:
+      POSTGRES_DB: agnobet_lab
+      POSTGRES_USER: lab_bootstrap
+      POSTGRES_PASSWORD_FILE: /run/lab-secrets/pg-bootstrap
+      POSTGRES_INITDB_ARGS: '--auth-host=scram-sha-256 --auth-local=scram-sha-256'
+    command: [postgres, -c, 'unix_socket_directories=/tmp', -c, shared_buffers=64MB, -c, max_connections=15]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - {type: bind, source: ./postgres-roles.sh, target: /docker-entrypoint-initdb.d/10-roles.sh, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: '${LAB_SECRETS:?use the lab controller}/pg-bootstrap', target: /run/lab-secrets/pg-bootstrap, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: '${LAB_SECRETS:?use the lab controller}/pg-migrator', target: /run/lab-secrets/pg-migrator, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: '${LAB_SECRETS:?use the lab controller}/pg-runtime', target: /run/lab-secrets/pg-runtime, read_only: true, bind: {create_host_path: false}}
+    healthcheck:
+      <<: *health
+      test: ['CMD-SHELL', 'test "$$(PGPASSWORD="$$(cat /run/lab-secrets/pg-runtime)" psql -X -w -h 127.0.0.1 -U agnobet_lab_runtime -d agnobet_lab -Atqc "SELECT 1" 2>/dev/null)" = 1']
+
+  migrate:
+    <<: *sandbox
+    image: agnobet-api@sha256:85769bb86713665f03e4a4f8c3fb12fb7ef1e290f917164033c1c4346a8399d6
+    user: '10001:10001'
+    mem_limit: 384m
+    cpus: 0.5
+    networks: [data]
+    entrypoint: [/bin/sh, /lab/migrate.sh]
+    command: []
+    healthcheck: {disable: true}
+    environment: {PYTHONDONTWRITEBYTECODE: '1', PYTHONPATH: /lab/api-src:/lab/schema-src}
+    volumes:
+      - {type: bind, source: ./migrate.sh, target: /lab/migrate.sh, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: ../../apps/api/alembic.ini, target: /lab/alembic.ini, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: ../../apps/api/migrations, target: /lab/migrations, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: ../../apps/api/src, target: /lab/api-src, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: ../../packages/schema/src, target: /lab/schema-src, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: '${LAB_SECRETS:?use the lab controller}/pg-migrator', target: /run/lab-secrets/pg-migrator, read_only: true, bind: {create_host_path: false}}
+
+  redis:
+    <<: *sandbox
+    image: redis@sha256:35b3979c49e47dd206645bf8416fad4f93dd7527f925a6426a2594cf16bf6e63
+    user: '999:1000'
+    mem_limit: 256m
+    cpus: 0.5
+    networks: [data]
+    command: [redis-server, /lab/redis.conf]
+    volumes:
+      - redis-data:/data
+      - {type: bind, source: ./redis.conf, target: /lab/redis.conf, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: '${LAB_SECRETS:?use the lab controller}/redis.acl', target: /run/lab-secrets/redis.acl, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: '${LAB_SECRETS:?use the lab controller}/redis-health', target: /run/lab-secrets/redis-health, read_only: true, bind: {create_host_path: false}}
+    healthcheck:
+      <<: *health
+      test: ['CMD-SHELL', 'test "$$(REDISCLI_AUTH="$$(cat /run/lab-secrets/redis-health)" redis-cli --user lab_health --raw ping 2>/dev/null)" = PONG']
+
+  target:
+    <<: *sandbox
+    image: agnobet-api@sha256:85769bb86713665f03e4a4f8c3fb12fb7ef1e290f917164033c1c4346a8399d6
+    user: '10001:10001'
+    mem_limit: 96m
+    cpus: 0.25
+    pids_limit: 24
+    networks: [traffic]
+    entrypoint: [python, -I, -B, /lab/target.py]
+    command: []
+    volumes:
+      - {type: bind, source: ./target.py, target: /lab/target.py, read_only: true, bind: {create_host_path: false}}
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -I, -c, 'import urllib.request; assert urllib.request.urlopen("http://127.0.0.1:8080/health", timeout=1).read() == b"agnobet-lab\n"']
+
+  client:
+    <<: *sandbox
+    image: agnobet-api@sha256:85769bb86713665f03e4a4f8c3fb12fb7ef1e290f917164033c1c4346a8399d6
+    user: '10001:10001'
+    mem_limit: 64m
+    cpus: 0.25
+    pids_limit: 16
+    networks: [traffic]
+    entrypoint: [python, -I, -B, -c, 'import signal; signal.pause()']
+    command: []
+    healthcheck: {disable: true}
+
+volumes:
+  postgres-data:
+    labels: {org.agnobet.security-lab.owner: '${LAB_OWNER:?use the lab controller}'}
+  redis-data:
+    labels: {org.agnobet.security-lab.owner: '${LAB_OWNER:?use the lab controller}'}
+
+networks:
+  data:
+    driver: bridge
+    internal: true
+    enable_ipv6: false
+    driver_opts: {com.docker.network.bridge.gateway_mode_ipv4: isolated}
+    labels: {org.agnobet.security-lab.owner: '${LAB_OWNER:?use the lab controller}'}
+  traffic:
+    driver: bridge
+    internal: true
+    enable_ipv6: false
+    driver_opts: {com.docker.network.bridge.gateway_mode_ipv4: isolated}
+    labels: {org.agnobet.security-lab.owner: '${LAB_OWNER:?use the lab controller}'}

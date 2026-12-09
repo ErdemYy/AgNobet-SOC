@@ -12,7 +12,7 @@
  * based on; the server answers 409 `incident_conflict` when it is stale.
  */
 import type { ApiFailure, RequestFn } from "./api";
-import { DETECTOR_IDS, SEVERITIES, SIGNAL_ORIGINS, type DetectorId, type Severity, type SignalOrigin } from "./detections";
+import { DETECTOR_IDS, OPTIONAL_ORIGINS, SEVERITIES, SIGNAL_ORIGINS, type DetectorId, type Severity, type SignalOrigin } from "./detections";
 import { bool, isRec, num, oneOf, str, type Rec } from "./validate";
 import { utcInputToIso } from "./utc-range";
 
@@ -290,7 +290,7 @@ function counts<K extends string>(v: unknown, keys: readonly K[]): Record<K, num
   if (!isRec(v)) return null;
   const out = {} as Record<K, number>;
   for (const k of keys) {
-    const n = num(v[k]);
+    const n = v[k] === undefined && OPTIONAL_ORIGINS.includes(k) ? 0 : num(v[k]);
     if (n === null) return null;
     out[k] = n;
   }

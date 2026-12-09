@@ -1,0 +1,1949 @@
+{
+  "kind": "portscan_merge_live_lab_acceptance",
+  "startedAt": "2026-12-09T13:55:11.255406+00:00",
+  "resources": [
+    {
+      "at": "2026-12-09T13:55:11.255406+00:00",
+      "freeRamMiB": 4851,
+      "freeCommitMiB": 3599
+    },
+    {
+      "at": "2026-12-09T13:55:49.370320+00:00",
+      "freeRamMiB": 4299,
+      "freeCommitMiB": 3470
+    }
+  ],
+  "limits": {
+    "maxPorts": 100,
+    "maxSeconds": 60,
+    "attemptsPerSecond": 20,
+    "maxInFlight": 8,
+    "ppsStop": 95,
+    "rateWindow": 1.0,
+    "maxSilence": 1.0,
+    "maxLatency": 1.0
+  },
+  "mergeWiring": "refresh_live_alert",
+  "labAdapter": {
+    "id": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+    "name": "AğNöbet virtual lab",
+    "description": "Isolated virtual lab · Npcap loopback · 127.77.0.0/24 (no physical network)",
+    "ready": true
+  },
+  "consent": {
+    "id": "01eb2dbe-3f94-4ce7-b75d-23053c647ee8",
+    "purpose": "virtual_lab_portscan",
+    "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+    "durationMinutes": 10,
+    "condition": null,
+    "scope": "AgNobet PortScan live merge acceptance 127.77.0.0/24 (loopback only, two attempts)",
+    "noRawPcap": true,
+    "sessionSeconds": 90,
+    "maxPackets": 20000,
+    "maxSessions": 6,
+    "sessionsUsed": 0,
+    "revoked": false,
+    "createdAt": "2026-12-09T13:55:14.994800Z",
+    "createdBy": "14a3e32a-a47b-436e-b71c-948821ee9dac",
+    "startDeadline": "2026-12-09T14:05:14.994800Z",
+    "expiresAt": "2026-12-09T14:05:14.994800Z",
+    "sessions": [],
+    "state": "active"
+  },
+  "session": {
+    "memoryBeforeStart": {
+      "freeRamMiB": 4851,
+      "freeCommitMiB": 3587,
+      "gateRamMiB": 2144,
+      "gateCommitMiB": 1120
+    },
+    "isolation": {
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    },
+    "start": {
+      "status": 200,
+      "error": null
+    },
+    "stateWhenRunning": "running",
+    "dumpcap": [
+      {
+        "loopbackDevice": true,
+        "physicalDevice": false,
+        "labFilter": true,
+        "nullLinkType": true
+      }
+    ],
+    "calibrationAt": "2026-12-09T13:55:21.119291+00:00",
+    "calibration": {
+      "limitPacketsPerWindow": 95,
+      "windowSeconds": 1.0,
+      "peakPacketsPerWindow": 11,
+      "calibrated": true,
+      "calibrationLatencySeconds": 0.187,
+      "stopReason": null,
+      "checks": 0
+    },
+    "attempts": [
+      {
+        "windowBoundaryEpoch": 1796824530.0,
+        "scanStartedAt": "2026-12-09T13:55:30.300512+00:00",
+        "scanEndedAt": "2026-12-09T13:55:32.320431+00:00",
+        "scanSeconds": 2.02,
+        "probe": {
+          "target": "127.77.0.20",
+          "source": "127.77.0.10",
+          "attempted": 30,
+          "elapsedSeconds": 2.016,
+          "open": [],
+          "notAttempted": 0,
+          "stopped": null,
+          "rateGuard": {
+            "limitPacketsPerWindow": 95,
+            "windowSeconds": 1.0,
+            "peakPacketsPerWindow": 34,
+            "calibrated": true,
+            "calibrationLatencySeconds": 0.187,
+            "stopReason": null,
+            "checks": 476
+          },
+          "maxConnectsPerSecond": 20,
+          "maxInFlightObserved": 4,
+          "packetBudgetPerSecond": 80
+        },
+        "maxAttemptsInAnySecond": 16,
+        "lastAttemptOffset": 1.813
+      },
+      {
+        "windowBoundaryEpoch": 1796824540.0,
+        "scanStartedAt": "2026-12-09T13:55:40.300866+00:00",
+        "scanEndedAt": "2026-12-09T13:55:46.692836+00:00",
+        "scanSeconds": 6.39,
+        "probe": {
+          "target": "127.77.0.20",
+          "source": "127.77.0.10",
+          "attempted": 100,
+          "elapsedSeconds": 6.391,
+          "open": [],
+          "notAttempted": 0,
+          "stopped": null,
+          "rateGuard": {
+            "limitPacketsPerWindow": 95,
+            "windowSeconds": 1.0,
+            "peakPacketsPerWindow": 34,
+            "calibrated": true,
+            "calibrationLatencySeconds": 0.187,
+            "stopReason": null,
+            "checks": 2021
+          },
+          "maxConnectsPerSecond": 20,
+          "maxInFlightObserved": 4,
+          "packetBudgetPerSecond": 80
+        },
+        "maxAttemptsInAnySecond": 17,
+        "lastAttemptOffset": 6.188
+      }
+    ],
+    "whileRunning": {
+      "state": "running",
+      "reason": null,
+      "captureScope": "isolated_virtual_lab",
+      "source": "local_wifi_metadata",
+      "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+      "packets": 271,
+      "bytes": 16251,
+      "limitSeconds": 90,
+      "session": {
+        "consentId": "01eb2dbe-3f94-4ce7-b75d-23053c647ee8",
+        "sessionId": "b292904c-c69e-4f73-8b8a-62dfa4f4eb9f",
+        "purpose": "virtual_lab_portscan",
+        "condition": null,
+        "grantedSeconds": 90,
+        "maxPackets": 20000
+      },
+      "protocols": {
+        "TCP": 271
+      },
+      "capacityTelemetry": {
+        "maxFlows": 256,
+        "maxPackets": 20000,
+        "maxSeconds": 90,
+        "snaplenBytes": 128,
+        "activeFlowCount": 131,
+        "flowTableEvicted": 0,
+        "featureCapacityDrops": 0,
+        "observationPolicy": "strict_complete_flows_only",
+        "natSourceCountUncertain": true
+      },
+      "ddosShadow": {
+        "shadowMode": true,
+        "source": "lab_live",
+        "capabilityStatus": "lab_research_shadow",
+        "physicalNetwork": false,
+        "detectorName": "ddos-relative-window-v1",
+        "modelVersion": "1.0",
+        "modelValidationStatus": "research_shadow_only",
+        "schema": "agnobet-target-window-relative-v1",
+        "threshold": 3.1596,
+        "minWarmupWindows": 12,
+        "calibrationStatus": "benign_q99_calibrated",
+        "status": "INSUFFICIENT_BASELINE",
+        "evaluationState": "warming_up",
+        "alertsGenerated": 0,
+        "incidentsGenerated": 0,
+        "warmupWindows": 3,
+        "abstainedWindows": 3,
+        "evaluatedWindows": 0,
+        "aboveThresholdCandidates": 0,
+        "duplicateWindowsSkipped": 0,
+        "maxScore": null,
+        "baselines": {
+          "target-1": {
+            "count": 3,
+            "ready": false,
+            "reliability": "insufficient",
+            "frozen": false,
+            "rejectedUpdates": 0,
+            "ppsMedian": 6.0,
+            "ppsP90": 15.2,
+            "tuplesMedian": 30.0,
+            "tuplesP90": 76.0,
+            "tcpMean": 1.0,
+            "udpMean": 0.0,
+            "icmpMean": 0.0
+          }
+        },
+        "transitions": [
+          {
+            "sequence": 1,
+            "milestone": "first_warmup",
+            "timestamp": "2026-12-09T13:55:20+00:00",
+            "target": "target-1",
+            "baselineReadiness": {
+              "count": 1,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 1.2,
+              "ppsP90": 1.2,
+              "tuplesMedian": 1.0,
+              "tuplesP90": 1.0,
+              "tcpMean": 1.0,
+              "udpMean": 0.0,
+              "icmpMean": 0.0
+            },
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "score": null,
+            "threshold": 3.1596,
+            "candidate": false,
+            "evidenceRef": {
+              "id": "d8a3f1d3-b8ff-479a-bbe2-ed51df788aab",
+              "windowSha256": "f27072f0bd3e05e8af8da2149936db2220565968a97b502dbd5257bf65e807b7"
+            }
+          }
+        ],
+        "recentObservations": [
+          {
+            "eventId": "d605a893-0cab-4f1e-b0dd-a0a791a2cff7",
+            "timestamp": "2026-12-09T13:55:40+00:00",
+            "detectionSource": "lab_live",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1796824540,
+              "packets": 76,
+              "packetsPerSecond": 15.2,
+              "distinctInboundTuples": 76,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 76
+              }
+            },
+            "evidenceRef": {
+              "id": "d605a893-0cab-4f1e-b0dd-a0a791a2cff7",
+              "windowSha256": "4bd342f51d1500a2ec2708a1a73de8fd49ebdbfc4833c495f4d8b027bbe1c46d"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 3,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 6.0,
+              "ppsP90": 15.2,
+              "tuplesMedian": 30.0,
+              "tuplesP90": 76.0,
+              "tcpMean": 1.0,
+              "udpMean": 0.0,
+              "icmpMean": 0.0
+            }
+          },
+          {
+            "eventId": "d0e79661-6fb6-4947-92de-a1eea8ff5657",
+            "timestamp": "2026-12-09T13:55:30+00:00",
+            "detectionSource": "lab_live",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1796824530,
+              "packets": 30,
+              "packetsPerSecond": 6.0,
+              "distinctInboundTuples": 30,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 30
+              }
+            },
+            "evidenceRef": {
+              "id": "d0e79661-6fb6-4947-92de-a1eea8ff5657",
+              "windowSha256": "ead277eeb6ac3e98a6118468f75c5432a1a36c8e170679d1080f0f54cc31e398"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 2,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 3.6,
+              "ppsP90": 6.0,
+              "tuplesMedian": 15.5,
+              "tuplesP90": 30.0,
+              "tcpMean": 1.0,
+              "udpMean": 0.0,
+              "icmpMean": 0.0
+            }
+          },
+          {
+            "eventId": "d8a3f1d3-b8ff-479a-bbe2-ed51df788aab",
+            "timestamp": "2026-12-09T13:55:20+00:00",
+            "detectionSource": "lab_live",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1796824520,
+              "packets": 6,
+              "packetsPerSecond": 1.2,
+              "distinctInboundTuples": 1,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 6
+              }
+            },
+            "evidenceRef": {
+              "id": "d8a3f1d3-b8ff-479a-bbe2-ed51df788aab",
+              "windowSha256": "f27072f0bd3e05e8af8da2149936db2220565968a97b502dbd5257bf65e807b7"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 1,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 1.2,
+              "ppsP90": 1.2,
+              "tuplesMedian": 1.0,
+              "tuplesP90": 1.0,
+              "tcpMean": 1.0,
+              "udpMean": 0.0,
+              "icmpMean": 0.0
+            }
+          }
+        ]
+      },
+      "liveIds": {
+        "source": "lab_live",
+        "packets": 271,
+        "parsed": 271,
+        "nonIp": 0,
+        "incompleteTransportHeaders": 0,
+        "timestampRegressions": 0,
+        "capacityEvents": 0,
+        "stateItems": 202,
+        "stateBudget": 120000,
+        "ringSize": 271,
+        "ringCapacity": 2048,
+        "signals": 1,
+        "firstPacketAt": "2026-12-09T13:55:21.119963Z",
+        "lastPacketAt": "2026-12-09T13:55:46.485571Z",
+        "errors": 0
+      }
+    },
+    "alertsBeforeStop": {
+      "items": [
+        {
+          "id": "3585c5cc-09ba-46d7-80ce-570cf972cca8",
+          "source": "lab_live",
+          "detector": "portscan_behavior",
+          "detectorVersion": "1.0.0",
+          "gate": "live_candidate",
+          "liveVerified": false,
+          "category": "reconnaissance",
+          "attackType": "PortScan",
+          "rule": "vertical_tcp_probe",
+          "severity": "medium",
+          "confidence": 0.619,
+          "mitre": [
+            "T1046"
+          ],
+          "firstSeen": "2026-12-09T13:55:30.301389Z",
+          "lastSeen": "2026-12-09T13:55:40Z",
+          "window": {
+            "start": "2026-12-09T13:55:30Z",
+            "end": "2026-12-09T13:55:40Z",
+            "seconds": 10
+          },
+          "sourceEndpoint": "IPv4 peer · 4b00599f",
+          "destinationEndpoint": "IPv4 local · 23231afa",
+          "destinationPort": null,
+          "metrics": {
+            "distinctProbedPorts": 30,
+            "payloadAnsweredShare": 0.0
+          },
+          "conditions": [
+            {
+              "metric": "distinct_probed_ports",
+              "operator": ">=",
+              "threshold": 20,
+              "observed": 30,
+              "met": true
+            },
+            {
+              "metric": "payload_answered_share",
+              "operator": "<=",
+              "threshold": 0.2,
+              "observed": 0.0,
+              "met": true
+            }
+          ],
+          "reason": {
+            "en": "30 distinct TCP ports on one target probed within 10 s; 0% of them carried payload.",
+            "tr": "10 sn içinde tek hedefte 30 farklı TCP portu yoklandı; bunların %0 kadarında veri taşındı."
+          },
+          "dataQuality": {
+            "status": "ok",
+            "flags": [],
+            "packets": 212,
+            "incompleteTransportRatio": 0.0,
+            "timestampRegressions": 0,
+            "capacityEvents": 0,
+            "snaplenBytes": 128
+          },
+          "evidence": {
+            "captureSession": "d8c2a67e0b8e34d0",
+            "validationSession": "b292904c-c69e-4f73-8b8a-62dfa4f4eb9f",
+            "captureScope": "isolated_virtual_lab",
+            "acceptanceKind": "virtual_lab_validation",
+            "network": "npcap_loopback_127.77.0.0/24",
+            "physicalNetwork": false,
+            "packetIndexRange": [
+              12,
+              70
+            ],
+            "windowSha256": "cc057b789dedb0c51c9bbf8c9787b6b563fd4c8f21b19b9da08f311107a0ef9b",
+            "samples": [
+              {
+                "index": 56,
+                "time": "2026-12-09T13:55:31.671039Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58662,
+                "destinationPort": 22023,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 58,
+                "time": "2026-12-09T13:55:31.734198Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58663,
+                "destinationPort": 22024,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 60,
+                "time": "2026-12-09T13:55:31.798797Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58664,
+                "destinationPort": 22025,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 62,
+                "time": "2026-12-09T13:55:31.861533Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58665,
+                "destinationPort": 22026,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 64,
+                "time": "2026-12-09T13:55:31.921388Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58666,
+                "destinationPort": 22027,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 66,
+                "time": "2026-12-09T13:55:31.986159Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58667,
+                "destinationPort": 22028,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 68,
+                "time": "2026-12-09T13:55:32.048202Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58668,
+                "destinationPort": 22029,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 70,
+                "time": "2026-12-09T13:55:32.110881Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58669,
+                "destinationPort": 22030,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              }
+            ]
+          },
+          "evidenceRefs": [
+            "cc057b789dedb0c51c9bbf8c9787b6b563fd4c8f21b19b9da08f311107a0ef9b"
+          ],
+          "dedupKey": "bc197523a4912d9cfe5463bc",
+          "occurrences": 1,
+          "status": "new",
+          "version": 1,
+          "createdAt": "2026-12-09T13:55:45.210272Z",
+          "updatedAt": "2026-12-09T13:55:45.210272Z",
+          "isSynthetic": false,
+          "shadowMode": false,
+          "incidentId": "d04d5a34-7f4a-58a0-bf07-f4700d2d3eb6",
+          "history": [
+            {
+              "status": "new",
+              "at": "2026-12-09T13:55:45.210272Z",
+              "actor": null,
+              "actorType": "alert_engine",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "total": 1
+    },
+    "stop": {
+      "status": 200
+    },
+    "afterStop": {
+      "state": "stopped",
+      "reason": "user_stopped",
+      "captureScope": "isolated_virtual_lab",
+      "source": "local_wifi_metadata",
+      "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+      "packets": 271,
+      "bytes": 16251,
+      "limitSeconds": 90,
+      "session": {
+        "consentId": "01eb2dbe-3f94-4ce7-b75d-23053c647ee8",
+        "sessionId": "b292904c-c69e-4f73-8b8a-62dfa4f4eb9f",
+        "purpose": "virtual_lab_portscan",
+        "condition": null,
+        "grantedSeconds": 90,
+        "maxPackets": 20000
+      },
+      "protocols": {
+        "TCP": 271
+      },
+      "capacityTelemetry": {
+        "maxFlows": 256,
+        "maxPackets": 20000,
+        "maxSeconds": 90,
+        "snaplenBytes": 128,
+        "activeFlowCount": 0,
+        "flowTableEvicted": 0,
+        "featureCapacityDrops": 0,
+        "observationPolicy": "strict_complete_flows_only",
+        "natSourceCountUncertain": true
+      },
+      "ddosShadow": {
+        "shadowMode": true,
+        "source": "lab_live",
+        "capabilityStatus": "lab_research_shadow",
+        "physicalNetwork": false,
+        "detectorName": "ddos-relative-window-v1",
+        "modelVersion": "1.0",
+        "modelValidationStatus": "research_shadow_only",
+        "schema": "agnobet-target-window-relative-v1",
+        "threshold": 3.1596,
+        "minWarmupWindows": 12,
+        "calibrationStatus": "benign_q99_calibrated",
+        "status": "INSUFFICIENT_BASELINE",
+        "evaluationState": "warming_up",
+        "alertsGenerated": 0,
+        "incidentsGenerated": 0,
+        "warmupWindows": 4,
+        "abstainedWindows": 4,
+        "evaluatedWindows": 0,
+        "aboveThresholdCandidates": 0,
+        "duplicateWindowsSkipped": 0,
+        "maxScore": null,
+        "baselines": {
+          "target-1": {
+            "count": 4,
+            "ready": false,
+            "reliability": "insufficient",
+            "frozen": false,
+            "rejectedUpdates": 0,
+            "ppsMedian": 5.4,
+            "ppsP90": 15.2,
+            "tuplesMedian": 27.0,
+            "tuplesP90": 76.0,
+            "tcpMean": 1.0,
+            "udpMean": 0.0,
+            "icmpMean": 0.0
+          }
+        },
+        "transitions": [
+          {
+            "sequence": 1,
+            "milestone": "first_warmup",
+            "timestamp": "2026-12-09T13:55:20+00:00",
+            "target": "target-1",
+            "baselineReadiness": {
+              "count": 1,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 1.2,
+              "ppsP90": 1.2,
+              "tuplesMedian": 1.0,
+              "tuplesP90": 1.0,
+              "tcpMean": 1.0,
+              "udpMean": 0.0,
+              "icmpMean": 0.0
+            },
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "score": null,
+            "threshold": 3.1596,
+            "candidate": false,
+            "evidenceRef": {
+              "id": "d8a3f1d3-b8ff-479a-bbe2-ed51df788aab",
+              "windowSha256": "f27072f0bd3e05e8af8da2149936db2220565968a97b502dbd5257bf65e807b7"
+            }
+          }
+        ],
+        "recentObservations": [
+          {
+            "eventId": "818a0054-8bfb-41ae-8c41-f25b49ee97d6",
+            "timestamp": "2026-12-09T13:55:45+00:00",
+            "detectionSource": "lab_live",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1796824545,
+              "packets": 24,
+              "packetsPerSecond": 4.8,
+              "distinctInboundTuples": 24,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 24
+              }
+            },
+            "evidenceRef": {
+              "id": "818a0054-8bfb-41ae-8c41-f25b49ee97d6",
+              "windowSha256": "e19f8311f53279ec669d32d5e1b2eddc9cc7d7fbb923da6acf40b8f33f1f0e80"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 4,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 5.4,
+              "ppsP90": 15.2,
+              "tuplesMedian": 27.0,
+              "tuplesP90": 76.0,
+              "tcpMean": 1.0,
+              "udpMean": 0.0,
+              "icmpMean": 0.0
+            }
+          },
+          {
+            "eventId": "d605a893-0cab-4f1e-b0dd-a0a791a2cff7",
+            "timestamp": "2026-12-09T13:55:40+00:00",
+            "detectionSource": "lab_live",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1796824540,
+              "packets": 76,
+              "packetsPerSecond": 15.2,
+              "distinctInboundTuples": 76,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 76
+              }
+            },
+            "evidenceRef": {
+              "id": "d605a893-0cab-4f1e-b0dd-a0a791a2cff7",
+              "windowSha256": "4bd342f51d1500a2ec2708a1a73de8fd49ebdbfc4833c495f4d8b027bbe1c46d"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 3,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 6.0,
+              "ppsP90": 15.2,
+              "tuplesMedian": 30.0,
+              "tuplesP90": 76.0,
+              "tcpMean": 1.0,
+              "udpMean": 0.0,
+              "icmpMean": 0.0
+            }
+          },
+          {
+            "eventId": "d0e79661-6fb6-4947-92de-a1eea8ff5657",
+            "timestamp": "2026-12-09T13:55:30+00:00",
+            "detectionSource": "lab_live",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1796824530,
+              "packets": 30,
+              "packetsPerSecond": 6.0,
+              "distinctInboundTuples": 30,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 30
+              }
+            },
+            "evidenceRef": {
+              "id": "d0e79661-6fb6-4947-92de-a1eea8ff5657",
+              "windowSha256": "ead277eeb6ac3e98a6118468f75c5432a1a36c8e170679d1080f0f54cc31e398"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 2,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 3.6,
+              "ppsP90": 6.0,
+              "tuplesMedian": 15.5,
+              "tuplesP90": 30.0,
+              "tcpMean": 1.0,
+              "udpMean": 0.0,
+              "icmpMean": 0.0
+            }
+          },
+          {
+            "eventId": "d8a3f1d3-b8ff-479a-bbe2-ed51df788aab",
+            "timestamp": "2026-12-09T13:55:20+00:00",
+            "detectionSource": "lab_live",
+            "capabilityStatus": "unknown",
+            "detectorName": "ddos-relative-window-v1",
+            "modelVersion": "1.0",
+            "attackType": "unknown",
+            "score": null,
+            "threshold": 3.1596,
+            "calibrationStatus": "benign_q99_calibrated",
+            "modelReliability": "research_shadow_only",
+            "shadowMode": true,
+            "abstentionReason": "INSUFFICIENT_BASELINE",
+            "trafficSummary": {
+              "startUtc": 1796824520,
+              "packets": 6,
+              "packetsPerSecond": 1.2,
+              "distinctInboundTuples": 1,
+              "visiblyDistinctSources": 1,
+              "protocolPackets": {
+                "TCP": 6
+              }
+            },
+            "evidenceRef": {
+              "id": "d8a3f1d3-b8ff-479a-bbe2-ed51df788aab",
+              "windowSha256": "f27072f0bd3e05e8af8da2149936db2220565968a97b502dbd5257bf65e807b7"
+            },
+            "dataQuality": {
+              "baselineReady": false,
+              "baselineReliability": "insufficient",
+              "incompleteObservation": false,
+              "natSourceCountUncertain": true
+            },
+            "maskedEndpoints": [
+              "target-1"
+            ],
+            "conflictStatus": "none",
+            "baselineReadiness": {
+              "count": 1,
+              "ready": false,
+              "reliability": "insufficient",
+              "frozen": false,
+              "rejectedUpdates": 0,
+              "ppsMedian": 1.2,
+              "ppsP90": 1.2,
+              "tuplesMedian": 1.0,
+              "tuplesP90": 1.0,
+              "tcpMean": 1.0,
+              "udpMean": 0.0,
+              "icmpMean": 0.0
+            }
+          }
+        ]
+      },
+      "liveIds": {
+        "source": "lab_live",
+        "packets": 271,
+        "parsed": 271,
+        "nonIp": 0,
+        "incompleteTransportHeaders": 0,
+        "timestampRegressions": 0,
+        "capacityEvents": 0,
+        "stateItems": 0,
+        "stateBudget": 120000,
+        "ringSize": 271,
+        "ringCapacity": 2048,
+        "signals": 2,
+        "firstPacketAt": "2026-12-09T13:55:21.119963Z",
+        "lastPacketAt": "2026-12-09T13:55:46.485571Z",
+        "errors": 0
+      }
+    },
+    "dumpcapAfterStop": 0
+  },
+  "targetAccepted": 1,
+  "ids": {
+    "gates": [
+      "research_only",
+      "shadow_ready",
+      "live_candidate",
+      "live_verified",
+      "blocked"
+    ],
+    "detectors": [
+      {
+        "id": "portscan_behavior",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "reconnaissance",
+        "attackType": "PortScan",
+        "gate": "live_candidate",
+        "liveAlert": true,
+        "mitre": [
+          "T1046"
+        ],
+        "dataNeeds": [
+          "TCP SYN / stealth-flag probes",
+          "TCP payload length from IP/TCP headers"
+        ],
+        "observability": "TCP SYN, NULL, FIN and Xmas probes are visible in 128-byte headers. UDP and ICMP scans are not covered.",
+        "falsePositiveRisk": "Network inventory and vulnerability scanners, service discovery bursts.",
+        "acceptance": {
+          "basis": "offline_replay",
+          "criteria": "100% episode recall on labelled scans, 0 alerts on labelled non-scan traffic in the evaluation corpus",
+          "report": "docs/reports/AGNOBET_REALTIME_IDS_ACCEPTANCE_TR.md",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "auth_abuse_rate",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "credential_access",
+        "attackType": "suspected_auth_abuse",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1110"
+        ],
+        "dataNeeds": [
+          "TCP connection starts to SSH/FTP/Telnet/RDP",
+          "FTP 530 replies inside the snaplen"
+        ],
+        "observability": "Connection rate is visible. SSH/RDP login outcomes are encrypted and never inferred. FTP 530 replies are counted only when visible in plaintext.",
+        "falsePositiveRisk": "Automation, monitoring probes and connection pools to the same service.",
+        "acceptance": {
+          "basis": "synthetic_lab_only",
+          "criteria": "no independent labelled brute-force capture available locally",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "beacon_periodicity",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "command_and_control",
+        "attackType": "periodic_beacon_candidate",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1071"
+        ],
+        "dataNeeds": [
+          "TCP connection start times per source, destination and port"
+        ],
+        "observability": "Periodic TCP connection starts are visible. Botnet identity and C&C content are not.",
+        "falsePositiveRisk": "Update checks, telemetry, keep-alive polling and monitoring agents are periodic by design.",
+        "acceptance": {
+          "basis": "offline_replay",
+          "criteria": "benign periodic services observed in the 2018 host captures",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "dns_anomaly",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "dns",
+        "attackType": "dns_anomaly",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1071.004",
+          "T1568.002"
+        ],
+        "dataNeeds": [
+          "Plain DNS over UDP/53 query names and response codes inside the snaplen"
+        ],
+        "observability": "Plain DNS names and NXDOMAIN codes are visible. DNS over TLS/HTTPS and truncated names are not analysed.",
+        "falsePositiveRisk": "CDN and cloud generated names, security products issuing encoded lookups.",
+        "acceptance": {
+          "basis": "synthetic_lab_only",
+          "criteria": "general anomaly only, no tunnel or DGA attribution",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "outbound_volume",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "exfiltration",
+        "attackType": "large_outbound_transfer",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1041"
+        ],
+        "dataNeeds": [
+          "IP total length per direction between an internal and an external host"
+        ],
+        "observability": "Byte volume and direction are visible. Content and intent are not.",
+        "falsePositiveRisk": "Backups, cloud sync and uploads.",
+        "acceptance": {
+          "basis": "synthetic_lab_only",
+          "criteria": "volume anomaly, not an exfiltration verdict",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "single_source_flood",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "availability",
+        "attackType": "single_source_dos_candidate",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1498",
+          "T1499"
+        ],
+        "dataNeeds": [
+          "Packet rate per visible source and target"
+        ],
+        "observability": "Rate floods from one visible address. NAT can merge many senders into one address; low-rate DoS (slowloris) is not visible by rate.",
+        "falsePositiveRisk": "Bulk transfers and streaming between two hosts.",
+        "acceptance": {
+          "basis": "offline_replay",
+          "criteria": "kept separate from the target-relative DDoS detector",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "ddos_relative_window",
+        "kind": "statistical_rule",
+        "version": "1.0",
+        "category": "availability",
+        "attackType": "DoS_DDoS_shadow_candidate",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1498"
+        ],
+        "dataNeeds": [
+          "5 s target windows",
+          "12 benign baseline windows per target"
+        ],
+        "observability": "Target-relative rate and protocol drift. Visible source count is uncertain behind NAT.",
+        "falsePositiveRisk": "Flash crowds and backups. Threshold 3.1596 is calibrated on CICIDS2017 only.",
+        "acceptance": {
+          "basis": "offline_replay",
+          "criteria": "independent benign and attack validation outstanding",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "cicids2017_portscan_model",
+        "kind": "research_model",
+        "version": "research-v1",
+        "category": "reconnaissance",
+        "attackType": "PortScan",
+        "gate": "research_only",
+        "liveAlert": false,
+        "mitre": [
+          "T1046"
+        ],
+        "dataNeeds": [
+          "16 strict complete-flow features"
+        ],
+        "observability": "Complete flows only.",
+        "falsePositiveRisk": "Evaluated on one lab network (55/71).",
+        "acceptance": {
+          "basis": "offline_research",
+          "criteria": "same-lab evaluation only",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "ctu13_botnet_model",
+        "kind": "research_model",
+        "version": "research-v1",
+        "category": "command_and_control",
+        "attackType": "Botnet",
+        "gate": "blocked",
+        "liveAlert": false,
+        "mitre": [
+          "T1071"
+        ],
+        "dataNeeds": [
+          "Complete flows"
+        ],
+        "observability": "Flow statistics only.",
+        "falsePositiveRisk": "Cross-network generalisation failed (CTU-13 -> 2018 AUC 0.4707, FPR 48.75%).",
+        "acceptance": {
+          "basis": "offline_research",
+          "criteria": "failed cross-network test",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "suricata_live_engine",
+        "kind": "ids_engine",
+        "version": "8.0.8",
+        "category": "signature",
+        "attackType": "signature",
+        "gate": "blocked",
+        "liveAlert": false,
+        "mitre": [],
+        "dataNeeds": [
+          "Full packets in an isolated guest"
+        ],
+        "observability": "Offline PCAP analysis only.",
+        "falsePositiveRisk": "n/a",
+        "acceptance": {
+          "basis": "blocked",
+          "criteria": "hard byte/inode quota, guest identity, isolation and RAM gates",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "zeek_live_engine",
+        "kind": "ids_engine",
+        "version": "9.0.1",
+        "category": "protocol_analysis",
+        "attackType": "protocol_logs",
+        "gate": "blocked",
+        "liveAlert": false,
+        "mitre": [],
+        "dataNeeds": [
+          "Full packets in an isolated guest"
+        ],
+        "observability": "Offline PCAP analysis only.",
+        "falsePositiveRisk": "n/a",
+        "acceptance": {
+          "basis": "blocked",
+          "criteria": "hard byte/inode quota, guest identity, isolation and RAM gates",
+          "liveVerified": false
+        }
+      }
+    ],
+    "engine": {
+      "alerts": {
+        "live": {
+          "total": 0,
+          "open": 0,
+          "byStatus": {
+            "new": 0,
+            "acknowledged": 0,
+            "false_positive": 0,
+            "closed": 0
+          },
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 0,
+            "critical": 0
+          },
+          "decisions": {
+            "alerted": 0,
+            "merged": 0,
+            "duplicate_evidence": 0,
+            "shadow": 0,
+            "abstained": 0,
+            "rate_limited": 0,
+            "suppressed_false_positive": 0,
+            "suppressed_cooldown": 0,
+            "rejected_source": 0
+          },
+          "lastAlertAt": null
+        },
+        "lab_live": {
+          "total": 1,
+          "open": 1,
+          "byStatus": {
+            "new": 1,
+            "acknowledged": 0,
+            "false_positive": 0,
+            "closed": 0
+          },
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "critical": 0
+          },
+          "decisions": {
+            "alerted": 1,
+            "merged": 1,
+            "duplicate_evidence": 0,
+            "shadow": 0,
+            "abstained": 0,
+            "rate_limited": 0,
+            "suppressed_false_positive": 0,
+            "suppressed_cooldown": 0,
+            "rejected_source": 0
+          },
+          "lastAlertAt": "2026-12-09T13:55:45.210272Z"
+        },
+        "offline_replay": {
+          "total": 0,
+          "open": 0,
+          "byStatus": {
+            "new": 0,
+            "acknowledged": 0,
+            "false_positive": 0,
+            "closed": 0
+          },
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 0,
+            "critical": 0
+          },
+          "decisions": {
+            "alerted": 0,
+            "merged": 0,
+            "duplicate_evidence": 0,
+            "shadow": 0,
+            "abstained": 0,
+            "rate_limited": 0,
+            "suppressed_false_positive": 0,
+            "suppressed_cooldown": 0,
+            "rejected_source": 0
+          },
+          "lastAlertAt": null
+        }
+      },
+      "shadowObservations": [],
+      "policy": {
+        "cooldownSeconds": 300.0,
+        "rateWindowSeconds": 60.0,
+        "ratePerDetector": 10,
+        "rateGlobal": 30,
+        "maxAlerts": 500,
+        "alertSources": [
+          "live",
+          "lab_live",
+          "offline_replay"
+        ]
+      },
+      "persistErrors": 0
+    },
+    "liveCapture": {
+      "state": "stopped",
+      "pipeline": {
+        "source": "lab_live",
+        "packets": 271,
+        "parsed": 271,
+        "nonIp": 0,
+        "incompleteTransportHeaders": 0,
+        "timestampRegressions": 0,
+        "capacityEvents": 0,
+        "stateItems": 0,
+        "stateBudget": 120000,
+        "ringSize": 271,
+        "ringCapacity": 2048,
+        "signals": 2,
+        "firstPacketAt": "2026-12-09T13:55:21.119963Z",
+        "lastPacketAt": "2026-12-09T13:55:46.485571Z",
+        "errors": 0
+      }
+    },
+    "lastReplay": null,
+    "replayCases": [
+      "portscan",
+      "dos",
+      "ddos"
+    ],
+    "engines": {
+      "suricata": "blocked",
+      "zeek": "blocked"
+    }
+  },
+  "alerts": {
+    "lab_live": {
+      "items": [
+        {
+          "id": "3585c5cc-09ba-46d7-80ce-570cf972cca8",
+          "source": "lab_live",
+          "detector": "portscan_behavior",
+          "detectorVersion": "1.0.0",
+          "gate": "live_candidate",
+          "liveVerified": false,
+          "category": "reconnaissance",
+          "attackType": "PortScan",
+          "rule": "vertical_tcp_probe",
+          "severity": "high",
+          "confidence": 0.756,
+          "mitre": [
+            "T1046"
+          ],
+          "firstSeen": "2026-12-09T13:55:30.301389Z",
+          "lastSeen": "2026-12-09T13:55:50Z",
+          "window": {
+            "start": "2026-12-09T13:55:40Z",
+            "end": "2026-12-09T13:55:50Z",
+            "seconds": 10
+          },
+          "sourceEndpoint": "IPv4 peer · 4b00599f",
+          "destinationEndpoint": "IPv4 local · 23231afa",
+          "destinationPort": null,
+          "metrics": {
+            "distinctProbedPorts": 100,
+            "payloadAnsweredShare": 0.0
+          },
+          "conditions": [
+            {
+              "metric": "distinct_probed_ports",
+              "operator": ">=",
+              "threshold": 20,
+              "observed": 100,
+              "met": true
+            },
+            {
+              "metric": "payload_answered_share",
+              "operator": "<=",
+              "threshold": 0.2,
+              "observed": 0.0,
+              "met": true
+            }
+          ],
+          "reason": {
+            "en": "100 distinct TCP ports on one target probed within 10 s; 0% of them carried payload.",
+            "tr": "10 sn içinde tek hedefte 100 farklı TCP portu yoklandı; bunların %0 kadarında veri taşındı."
+          },
+          "dataQuality": {
+            "status": "ok",
+            "flags": [],
+            "packets": 199,
+            "incompleteTransportRatio": 0.0,
+            "timestampRegressions": 0,
+            "capacityEvents": 0,
+            "snaplenBytes": 128
+          },
+          "evidence": {
+            "captureSession": "d8c2a67e0b8e34d0",
+            "validationSession": "b292904c-c69e-4f73-8b8a-62dfa4f4eb9f",
+            "captureScope": "isolated_virtual_lab",
+            "acceptanceKind": "virtual_lab_validation",
+            "network": "npcap_loopback_127.77.0.0/24",
+            "physicalNetwork": false,
+            "packetIndexRange": [
+              72,
+              270
+            ],
+            "windowSha256": "b65712dcdd2006e49f46430a686b48b4ba9610d61611b4d943084e2c39a97d26",
+            "samples": [
+              {
+                "index": 256,
+                "time": "2026-12-09T13:55:46.046191Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58764,
+                "destinationPort": 22093,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 258,
+                "time": "2026-12-09T13:55:46.110432Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58765,
+                "destinationPort": 22094,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 260,
+                "time": "2026-12-09T13:55:46.171336Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58766,
+                "destinationPort": 22095,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 262,
+                "time": "2026-12-09T13:55:46.234867Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58767,
+                "destinationPort": 22096,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 264,
+                "time": "2026-12-09T13:55:46.296860Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58768,
+                "destinationPort": 22097,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 266,
+                "time": "2026-12-09T13:55:46.360531Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58769,
+                "destinationPort": 22098,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 268,
+                "time": "2026-12-09T13:55:46.423620Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58770,
+                "destinationPort": 22099,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 270,
+                "time": "2026-12-09T13:55:46.485555Z",
+                "source": "IPv4 peer · 4b00599f",
+                "destination": "IPv4 local · 23231afa",
+                "sourcePort": 58771,
+                "destinationPort": 22100,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              }
+            ]
+          },
+          "evidenceRefs": [
+            "cc057b789dedb0c51c9bbf8c9787b6b563fd4c8f21b19b9da08f311107a0ef9b",
+            "b65712dcdd2006e49f46430a686b48b4ba9610d61611b4d943084e2c39a97d26"
+          ],
+          "dedupKey": "bc197523a4912d9cfe5463bc",
+          "occurrences": 2,
+          "status": "new",
+          "version": 1,
+          "createdAt": "2026-12-09T13:55:45.210272Z",
+          "updatedAt": "2026-12-09T13:55:47.699829Z",
+          "isSynthetic": false,
+          "shadowMode": false,
+          "incidentId": "d04d5a34-7f4a-58a0-bf07-f4700d2d3eb6",
+          "history": [
+            {
+              "status": "new",
+              "at": "2026-12-09T13:55:45.210272Z",
+              "actor": null,
+              "actorType": "alert_engine",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "total": 1
+    },
+    "live": {
+      "items": [],
+      "total": 0
+    }
+  },
+  "incidents": [
+    {
+      "summary": {
+        "id": "d04d5a34-7f4a-58a0-bf07-f4700d2d3eb6",
+        "title_en": "Isolated virtual lab: TCP port scan from IPv4 peer · 4b00599f",
+        "title_tr": "İzole sanal laboratuvar: IPv4 peer · 4b00599f kaynağından TCP port taraması",
+        "status": "new",
+        "severity": "high",
+        "computed_severity": "high",
+        "severity_overridden": false,
+        "risk_score": 65,
+        "evidence_strength": 62,
+        "score_basis": "heuristic",
+        "rule_id": "live_alert_escalation",
+        "rules": [
+          "live_alert_escalation"
+        ],
+        "detectors": [
+          "portscan_behavior"
+        ],
+        "anchor_ip": "IPv4 peer · 4b00599f",
+        "first_observed_at": "2026-12-09T13:55:30.301389Z",
+        "last_observed_at": "2026-12-09T13:55:50Z",
+        "created_at": "2026-12-09T13:55:45.210272Z",
+        "updated_at": "2026-12-09T13:55:47.699829Z",
+        "assignee": null,
+        "signal_count": 1,
+        "disposition": null,
+        "mitre_techniques": [
+          "T1046"
+        ],
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "version": 1
+      },
+      "detail": {
+        "id": "d04d5a34-7f4a-58a0-bf07-f4700d2d3eb6",
+        "title_en": "Isolated virtual lab: TCP port scan from IPv4 peer · 4b00599f",
+        "title_tr": "İzole sanal laboratuvar: IPv4 peer · 4b00599f kaynağından TCP port taraması",
+        "status": "new",
+        "severity": "high",
+        "computed_severity": "high",
+        "severity_overridden": false,
+        "risk_score": 65,
+        "evidence_strength": 62,
+        "score_basis": "heuristic",
+        "rule_id": "live_alert_escalation",
+        "rules": [
+          "live_alert_escalation"
+        ],
+        "detectors": [
+          "portscan_behavior"
+        ],
+        "anchor_ip": "IPv4 peer · 4b00599f",
+        "first_observed_at": "2026-12-09T13:55:30.301389Z",
+        "last_observed_at": "2026-12-09T13:55:50Z",
+        "created_at": "2026-12-09T13:55:45.210272Z",
+        "updated_at": "2026-12-09T13:55:47.699829Z",
+        "assignee": null,
+        "signal_count": 1,
+        "disposition": null,
+        "mitre_techniques": [
+          "T1046"
+        ],
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "version": 1,
+        "summary_en": "Opened by rule live_alert_escalation from a medium lab_live alert (portscan_behavior 1.0.0).",
+        "summary_tr": "live_alert_escalation kuralıyla lab_live kaynaklı medium alarmdan açıldı (portscan_behavior 1.0.0).",
+        "rule_version": "1.0.0",
+        "config_version": "live-ids-live_candidate",
+        "score_breakdown": {
+          "model": "agnobet-live-alert-correlator-v1",
+          "components": [
+            {
+              "id": "max_signal_severity",
+              "points": 65,
+              "max": 85,
+              "inputs": {
+                "max_severity": "high"
+              }
+            },
+            {
+              "id": "repeated_alerts",
+              "points": 0,
+              "max": 15,
+              "inputs": {
+                "alerts": 1
+              }
+            }
+          ],
+          "raw": 65,
+          "entity_factor": 1.0,
+          "anchor_internal": true,
+          "score": 65,
+          "severity": "high",
+          "bands": {
+            "low": 20,
+            "medium": 40,
+            "high": 65,
+            "critical": 85
+          },
+          "signals": [
+            {
+              "signal_id": "b626957b-3a55-597c-bbf3-7211fcf74988",
+              "role": "seed",
+              "independence": 1.0,
+              "counted": true
+            }
+          ],
+          "basis": "heuristic"
+        },
+        "severity_override": null,
+        "entities": [
+          {
+            "kind": "ip",
+            "value": "IPv4 peer · 4b00599f",
+            "role": "actor"
+          },
+          {
+            "kind": "ip",
+            "value": "IPv4 local · 23231afa",
+            "role": "target"
+          }
+        ],
+        "signals": [
+          {
+            "id": "b626957b-3a55-597c-bbf3-7211fcf74988",
+            "detector": "portscan_behavior",
+            "rule": "vertical_tcp_probe",
+            "title_en": "TCP port scan (isolated virtual lab alert)",
+            "title_tr": "TCP port taraması (izole sanal laboratuvar alarm)",
+            "severity": "high",
+            "confidence": 0.756,
+            "src_ip": "IPv4 peer · 4b00599f",
+            "dst_ip": "IPv4 local · 23231afa",
+            "dst_port": null,
+            "domain": null,
+            "first_observed_at": "2026-12-09T13:55:30.301389Z",
+            "last_observed_at": "2026-12-09T13:55:50Z",
+            "detected_at": "2026-12-09T13:55:45.210272Z",
+            "evidence_count": 8,
+            "mitre_techniques": [
+              "T1046"
+            ],
+            "role": "seed",
+            "rule_id": "live_alert_escalation",
+            "relation": null,
+            "partner_signal_id": null,
+            "duplicate_of": null,
+            "independence": 1.0,
+            "attached_at": "2026-12-09T13:55:45.210272Z"
+          }
+        ],
+        "duplicate_count": 0,
+        "related_incident_id": null,
+        "disposition_by": null,
+        "disposition_at": null,
+        "closure_reason": null,
+        "resolved_at": null,
+        "closed_at": null,
+        "allowed": {
+          "transitions": [
+            "triaged",
+            "investigating"
+          ],
+          "resolve_requires_disposition": true,
+          "assign": "any",
+          "disposition": true,
+          "severity": true,
+          "note": true
+        }
+      },
+      "evidence": {
+        "incident_id": "d04d5a34-7f4a-58a0-bf07-f4700d2d3eb6",
+        "chain": [
+          "virtual_lab_capture",
+          "packet_header",
+          "lab_live_signal",
+          "lab_live_alert",
+          "incident"
+        ],
+        "runs": [],
+        "sensors": [],
+        "signals": [
+          {
+            "id": "b626957b-3a55-597c-bbf3-7211fcf74988",
+            "detector": "portscan_behavior",
+            "rule": "vertical_tcp_probe",
+            "title_en": "TCP port scan (isolated virtual lab alert)",
+            "title_tr": "TCP port taraması (izole sanal laboratuvar alarm)",
+            "severity": "high",
+            "confidence": 0.756,
+            "src_ip": "IPv4 peer · 4b00599f",
+            "dst_ip": "IPv4 local · 23231afa",
+            "dst_port": null,
+            "domain": null,
+            "first_observed_at": "2026-12-09T13:55:30.301389Z",
+            "last_observed_at": "2026-12-09T13:55:50Z",
+            "detected_at": "2026-12-09T13:55:45.210272Z",
+            "evidence_count": 8,
+            "mitre_techniques": [
+              "T1046"
+            ],
+            "role": "seed",
+            "rule_id": "live_alert_escalation",
+            "relation": null,
+            "partner_signal_id": null,
+            "duplicate_of": null,
+            "independence": 1.0,
+            "attached_at": "2026-12-09T13:55:45.210272Z",
+            "run_ids": [],
+            "sensor_ids": [],
+            "producer": "agnobet-live-ids",
+            "producer_version": "1.0.0",
+            "config_version": "live-ids-live_candidate",
+            "observations": [
+              {
+                "id": "8c0a580f-7dc1-5eac-83f3-37c6565527f8",
+                "observed_at": "2026-12-09T13:55:46.046191Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · 4b00599f",
+                "src_port": 58764,
+                "dst_ip": "IPv4 local · 23231afa",
+                "dst_port": 22093,
+                "app_protocol": null,
+                "run_id": "d8c2a67e0b8e34d0",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 256,
+                "record_sha256": "ba705bed9b81e26daf590d15718d641a7071830d3e003613c07b416ddb2d74fe"
+              },
+              {
+                "id": "8d2b62fa-79f2-5a6c-a8ed-82825d9cf242",
+                "observed_at": "2026-12-09T13:55:46.110432Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · 4b00599f",
+                "src_port": 58765,
+                "dst_ip": "IPv4 local · 23231afa",
+                "dst_port": 22094,
+                "app_protocol": null,
+                "run_id": "d8c2a67e0b8e34d0",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 258,
+                "record_sha256": "e84bda1b00203235e85e8c17101ec59e4a7b6fec813e66905e778e1d2da31720"
+              },
+              {
+                "id": "32ae4d1f-9bf4-54e5-9a2d-2c9a15576796",
+                "observed_at": "2026-12-09T13:55:46.171336Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · 4b00599f",
+                "src_port": 58766,
+                "dst_ip": "IPv4 local · 23231afa",
+                "dst_port": 22095,
+                "app_protocol": null,
+                "run_id": "d8c2a67e0b8e34d0",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 260,
+                "record_sha256": "5cad877782a819826571312c043a61a1c99855f15770018ebf71d6cf8631c210"
+              },
+              {
+                "id": "2b6ba4ec-655c-58c0-8433-52c6acc75e98",
+                "observed_at": "2026-12-09T13:55:46.234867Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · 4b00599f",
+                "src_port": 58767,
+                "dst_ip": "IPv4 local · 23231afa",
+                "dst_port": 22096,
+                "app_protocol": null,
+                "run_id": "d8c2a67e0b8e34d0",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 262,
+                "record_sha256": "7cd349286cb96828f7dfcfb402cbe231234ad66d36083cd1dd549fb045af3792"
+              },
+              {
+                "id": "77011448-45ce-5e71-8def-1e24ac77a37d",
+                "observed_at": "2026-12-09T13:55:46.296860Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · 4b00599f",
+                "src_port": 58768,
+                "dst_ip": "IPv4 local · 23231afa",
+                "dst_port": 22097,
+                "app_protocol": null,
+                "run_id": "d8c2a67e0b8e34d0",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 264,
+                "record_sha256": "4211c3d1805e3e0211e835044e822c50233072b78937d03600dd2140b53df1d4"
+              },
+              {
+                "id": "323bf7b6-5e5c-58d5-9d3a-7681412fa045",
+                "observed_at": "2026-12-09T13:55:46.360531Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · 4b00599f",
+                "src_port": 58769,
+                "dst_ip": "IPv4 local · 23231afa",
+                "dst_port": 22098,
+                "app_protocol": null,
+                "run_id": "d8c2a67e0b8e34d0",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 266,
+                "record_sha256": "34161def334e8e4c23ffe4b8bf395c6377822c350562f2d7319bd36bd1307f09"
+              },
+              {
+                "id": "d3726f77-bb84-529e-b9e5-2c0076dab16f",
+                "observed_at": "2026-12-09T13:55:46.423620Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · 4b00599f",
+                "src_port": 58770,
+                "dst_ip": "IPv4 local · 23231afa",
+                "dst_port": 22099,
+                "app_protocol": null,
+                "run_id": "d8c2a67e0b8e34d0",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 268,
+                "record_sha256": "2085436f604c83f0bd4da45939794f9307cdaedae841ad7977ec40e5471a6037"
+              },
+              {
+                "id": "b0fbae90-c32a-5379-9f11-7b599f91ae2b",
+                "observed_at": "2026-12-09T13:55:46.485555Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · 4b00599f",
+                "src_port": 58771,
+                "dst_ip": "IPv4 local · 23231afa",
+                "dst_port": 22100,
+                "app_protocol": null,
+                "run_id": "d8c2a67e0b8e34d0",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 270,
+                "record_sha256": "8838ace65b78d1e3c1cc9d3dc6d8b6a28aa40787ffcdcaa51d5d109ea42695eb"
+              }
+            ],
+            "observations_listed": 8,
+            "observations_unavailable": 0
+          }
+        ]
+      }
+    }
+  ],
+  "labIncidentCount": 1,
+  "incidentTimelines": {
+    "d04d5a34-7f4a-58a0-bf07-f4700d2d3eb6": [
+      {
+        "kind": "incident_created",
+        "time": "2026-12-09T13:55:45.210272Z",
+        "end_time": null,
+        "details": {
+          "rule_id": "live_alert_escalation",
+          "signal_count": 1,
+          "alert_id": "3585c5cc-09ba-46d7-80ce-570cf972cca8"
+        }
+      },
+      {
+        "kind": "signal_observed",
+        "time": "2026-12-09T13:55:30.301389Z",
+        "end_time": "2026-12-09T13:55:40Z",
+        "details": {
+          "detector": "portscan_behavior",
+          "severity": "medium",
+          "evidence_count": 8
+        }
+      },
+      {
+        "kind": "signal_observed",
+        "time": "2026-12-09T13:55:40Z",
+        "end_time": "2026-12-09T13:55:50Z",
+        "details": {
+          "detector": "portscan_behavior",
+          "severity": "high",
+          "evidence_count": 8,
+          "alert_id": "3585c5cc-09ba-46d7-80ce-570cf972cca8",
+          "occurrences": 2,
+          "merged": true
+        }
+      }
+    ]
+  },
+  "finishedAt": "2026-12-09T13:55:49.370320+00:00",
+  "dumpcapAtEnd": 0
+}

@@ -1,0 +1,67 @@
+{
+  "monitor.json": {
+    "bytes": 130150,
+    "sha256": "d0127e14d554aca20ad9cb1b941f55572b032c151b9091d3f1bfc03d5cd2d2f6",
+    "findings": {
+      "adapterGuid": {
+        "$.consents[].interface": 1
+      }
+    }
+  },
+  "profile/audit-log.json": {
+    "bytes": 1559,
+    "sha256": "4d6abd60c525b735661c3955ca2446683b65bd973e025e96d9f720041a0014f2",
+    "findings": {
+      "adapterGuid": {
+        "$[].details.interface": 2
+      }
+    }
+  },
+  "profile/capture-consents.json": {
+    "bytes": 970,
+    "sha256": "1dfea79be9b23a7dc8284995bfa2e28a0a98424c4e341af2cf8ceb007f81d4d8",
+    "findings": {
+      "linkableHash": {
+        "$[].tokenSha256": 1
+      },
+      "adapterGuid": {
+        "$[].interface": 1
+      }
+    }
+  },
+  "profile/live-alerts.json": {
+    "bytes": 1956,
+    "sha256": "a10134e69fdc57a37cb4184fea4bf9bddb8d3c6922c23bf3883a613d0500bd90",
+    "findings": {
+      "maskedEndpointTag": {
+        "$.shadow[].sourceEndpoint": 1,
+        "$.shadow[].destinationEndpoint": 1
+      },
+      "port": {
+        "$.shadow[].destinationPort": 1
+      },
+      "linkableHash": {
+        "$.shadow[].dedupKey": 1,
+        "$.fingerprints[]": 3
+      }
+    }
+  },
+  "profile/live-ids-replay.key": {
+    "bytes": 32,
+    "sha256": "7a18feb610c504d46bb5ad4df454d3a88559737d31c55cedc796a2492d863cf0",
+    "findings": {
+      "secretKeyMaterial": {
+        "$file": 1
+      }
+    }
+  },
+  "profile/validation/benign-5694d516-efae-4689-8616-d7de5d8c607a.json": {
+    "bytes": 52245,
+    "sha256": "6632787a4e6b8ff0d680db6f3cb8014210b5c8c5d02102c926783e91695a7437",
+    "findings": {
+      "adapterGuid": {
+        "$.adapter": 1
+      }
+    }
+  }
+}

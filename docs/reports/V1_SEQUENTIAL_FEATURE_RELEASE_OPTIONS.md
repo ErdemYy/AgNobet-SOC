@@ -1,0 +1,24 @@
+# Ardışık analiz — Adaya dahil etme seçenekleri
+
+3 Aralık 2026 · İnceleme `cli.py`, `sequential.py`, `docker_sequential.py`, `docker_platform.py`, `docker_transport.py`, `runtime_bridge.py`, `runtime_quota.py` ve `runtime_lease.py` üzerinde statik. 4M-A3.2-R kapı testi tarihsel. Bu fazda import veya CLI çalıştırılmadı.
+
+## Giriş ve bağımlılık zinciri
+
+- `cli.py` üst düzeyde `analyze_sequential` içe aktarır. Bu nedenle **değişmiş CLI + çıkarılmış `sequential.py`** konfigürasyonu bütün CLI alt komutlarının import aşamasını bozabilir. `sequential.py`, mevcut engine/PCAP/normalizer/şema modüllerini kullanır. Diğer altı yeni modülü içe aktarmaz. Checkpoint diff’inde mevcut `cmd_analyze` gövdesi korunur. Varsayılan ve explicit `parallel` normal ayar/DB/Redis yoluna, yalnız explicit `sequential` ayrı dala gider.
+- Ardışık seçenek argüman listesinde görünür. Runtime adaptörü bağlanmaz, varsayılan `None` guard’ı dosya okuma/yazma ve çalışma oturumu öncesinde `sequential_runner_unavailable` üretir. Önceki kontrollü testte exit 3. `AGNOBET_*`, `DOCKER_*`, `COMPOSE_*` isimli değişkenler ardışık dalı etkinleştirmez, exit 2 ile reddettirir. `--reuse-existing` ile ardışık birlikte reddedilir. İncelenen CLI/entry-point’te gizli aktivasyon anahtarı veya otomatik provider discovery bulunmadı.
+- İncelenen modüllerin üst düzey tanımlarında Docker veya subprocess başlatma görülmedi. `LocalDockerTransport` çağrıldığında Linux-only yerel Unix socket, pinli executable, temiz ortam ve salt okunur argv allowlist uygular. Bu taşımanın mutasyon reddi gerçek motor yolunu kilitler. `DockerSequentialAdapter` ve `DockerPlatformProvider` programatik çağırana bırakılmış bağımlılık enjeksiyonu ile lifecycle isteği üretebilir. Keyfi bir dış Python caller’ın adaptör veya transport enjekte etmesi CLI’daki çevre bayrağı davranışından ayrı bir API yüzeyidir. Bu nedenle dağıtımda mevcut her modülü sırf CLI kapalı diye eşit riskte saymıyoruz.
+- `runtime_bridge`/`runtime_quota` kararları gerçek runtime bayraklarını sabit false döndürür. Lease modülü çağrıldığında yerel OS lock ve journal işlemleri yapabilir. Gerçek CLI’den bridge/lease/quota yoluna bağlantı bulunmadı. Guest attestation, hard quota ve gerçek lease/orphan kabulü açık.
+
+| Karar boyutu | A · Gated inclusion, önerilen A-min | B · Deferred inclusion |
+| --- | --- | --- |
+| Dosya kapsamı | Değişmiş CLI ve `sequential.py` bir çift. Diğer altı ürün modülü HOLD; daha geniş A için ayrı karar. | Checkpoint’in orijinal CLI baytları ve ardışık overlay hariç. Değişmiş CLI’yi modül olmadan seçmek geçersiz. |
+| Güvenlik | Kullanıcının mevcut CLI argüman sözleşmesi ve fail-closed davranışı korunur. Python offline API yüzeyi ve ek import kalır. | Yeni API yüzeyi final adaya taşınmaz. Geçmiş kaynak QA’da korunur ve ayrı onaylı orkestrasyon dalında değerlendirilebilir. |
+| Bağımlılık / kararlılık | Var olan bağımlılıkları kullanır, temiz adayda import ve diğer üç CLI alt komutu doğrulanmalı. Diğer altı modülün içe aktarımları finalden ayrıldığında kendilerine bağlı testler QA overlay’inde koşulur. | Checkpoint tabanlı CLI’de `--engine-mode` seçeneği yok. Varsayılan paralel davranış korunur, working-tree CLI seçenek sözleşmesi değişir. Baseline/aday farkı açık kabul edilmeli. |
+| Git ve manifest | İki yolun SHA’sı ve gated durumu açık yazılır. Mevcut RC allowlist’ine aykırı çalışma ağacından paket yok. | Onaylı temiz aday tabanından HEAD CLI seçilir. Çalışma ağacında revert/reset yapılmaz. Deferred dosyalar ve kapsam kararı manifestte kayıtlı. |
+| Test | Temiz adayda import/help; varsayılan ve explicit parallel routing; lock/env/reuse retleri; import/kapı sırasında ağ, Docker, subprocess, DB ve dosya mutasyonu yokluğu; mevcut paralel, fixture, consume, pending girişleri. A-min girişi için package/import smoke. | Temiz aday import/help, eski paralel/CLI kontratı, bilinmeyen engine-mode ret, test keşfinde dışlanmış modül import’u yok; mevcut paralel ve diğer alt komutlar. |
+| Kabul | Gated kod kabulü yalnız tanımlı kapı regresyonudur. Gerçek execution için ayrı approval, 4/3 GiB, VM, attestation, quota, digest, cgroup ve lease. | Deferred kapsamı kullanıcı onayı ister. Gerçek pilot eksiği ayrıca takip edilir. |
+
+A-min önerisi mevcut explicit/varsayılan CLI davranışını koruyarak çalışma zamanı yüzeyini sınırlar. Nihai seçim kullanıcıya aittir. Tarihsel `test_seq01_default_parallel`, `test_seq02_explicit_sequential` ve `test_seq16_no_live_dependencies` regresyon seçimi için referanstır. Son aday koşusu yok.
+
+[CLI](../../apps/ingest/src/agnobet_ingest/cli.py) · [Koordinatör](../../apps/ingest/src/agnobet_ingest/sequential.py) · [Transport](../../apps/ingest/src/agnobet_ingest/docker_transport.py) · [Platform](../../apps/ingest/src/agnobet_ingest/docker_platform.py) · [CLI testleri](../../apps/ingest/tests/test_ingest_sequential.py) · [Pilot kararı](V1_PHASE_4MA32_REAL_PILOT_DECISION.md)
+

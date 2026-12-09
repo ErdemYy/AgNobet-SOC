@@ -4,6 +4,7 @@ import { useEffect, useId, useState, type ComponentProps, type ReactNode } from 
 
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 import type { ApiFailure } from "@/lib/api";
+import type { SignalOrigin } from "@/lib/detections";
 import type { Severity, Status } from "@/lib/incidents";
 
 import { Button, CONTROL, Chip, FieldShell } from "../ui/primitives";
@@ -61,6 +62,17 @@ export function LabBadge({ labels }: { labels: IncidentLabels }) {
   return (
     <Chip tone="muted" testId="incident-lab" data="lab">
       {labels.labBadge}
+    </Chip>
+  );
+}
+
+/** Live, virtual lab and replay incidents name their source; synthetic lab ones keep the lab badge. */
+export function OriginBadge({ origin, labels }: { origin: SignalOrigin; labels: IncidentLabels }) {
+  if (origin === "derived") return null;
+  if (origin === "lab_simulation") return <LabBadge labels={labels} />;
+  return (
+    <Chip tone={origin === "live" ? "primary" : "muted"} testId="incident-origin" data={origin}>
+      {labels.origin[origin]}
     </Chip>
   );
 }

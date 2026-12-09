@@ -1,0 +1,4391 @@
+{
+ "schema": "agnobet-benign-ledger-v1+anonymised-copy",
+ "condition": "mixed",
+ "observedSeconds": 1799.68,
+ "packets": 305069,
+ "stopReason": "hard_limit_1799s",
+ "ddosWarmupWindows": 12,
+ "truncated": false,
+ "rawPcapStored": false,
+ "containsAddresses": false,
+ "detectors": {
+  "portscan_behavior": {
+   "windowSeconds": 10,
+   "rows": [
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 237
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 604
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 806
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 597
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 791
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 488
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 344
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 322
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 378
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 404
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 342
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 387
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1879
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 725
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1294
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 453
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 403
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 310
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1658
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 11555
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 7035
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 234
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3205
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2582
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 283
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 592
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 973
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1390
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2005
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2104
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4323
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4146
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 55444
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 98758
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4235
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 341
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 408
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 386
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 382
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 404
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 344
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 596
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 776
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1026
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 707
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 272
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 216
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 321
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 249
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 139
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 247
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 168
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 158
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 244
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 155
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 124
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 189
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 115
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 233
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 145
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 115
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 552
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 174
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 78
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 185
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1767
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 142
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 219
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 186
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 150
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 184
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 207
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 173
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 580
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 128
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 146
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 151
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 76
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 72
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 81
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 54
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 26
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 112
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 125
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 83
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 28
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 118
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 68
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 88
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 95
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 53
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 99
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 89
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 29
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 126
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 130
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 65
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 126
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 126
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 110
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 140
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 125
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 128
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 136
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 116
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 50
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 146
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 195
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 70
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 84
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 111
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 60
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 283
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 9592
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1352
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 20089
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1889
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3817
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1216
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3573
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 823
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 7562
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3606
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 499
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 140
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 111
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 180
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 109
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 114
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 429
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 186
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 205
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 200
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 240
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 155
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 197
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 271
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 141
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 144
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 170
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 363
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 122
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 206
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 159
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 238
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 118
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 157
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 320
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 132
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 245
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4108
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 288
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 90
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 41
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 207
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 135
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 872
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 335
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 155
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 195
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 116
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 202
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 286
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 255
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 402
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 108
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 207
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 285
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1402
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 230
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 177
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3952
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 251
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 133
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 648
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1707
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 113
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 117
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 149
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 276
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 166
+    }
+   ]
+  },
+  "auth_abuse_rate": {
+   "windowSeconds": 60,
+   "rows": [
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 841
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3348
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4115
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 15673
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 13931
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 14941
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 159572
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3528
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1904
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1096
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1349
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2565
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1480
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 654
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 428
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 521
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 565
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 765
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 661
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 31487
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 18880
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4645
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1374
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1078
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1206
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 5250
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1680
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1209
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2634
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 6868
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 821
+    }
+   ]
+  },
+  "beacon_periodicity": {
+   "windowSeconds": 60,
+   "rows": [
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 841
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": true,
+     "activity": 3348
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4115
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 15673
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 13931
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 14941
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 159572
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3528
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1904
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": true,
+     "activity": 1096
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1349
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2565
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1480
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 654
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 428
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 521
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 565
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 765
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 661
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 31487
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 18880
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4645
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1374
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1078
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1206
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 5250
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1680
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1209
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2634
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 6868
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 821
+    }
+   ]
+  },
+  "dns_anomaly": {
+   "windowSeconds": 60,
+   "rows": [
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 841
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3348
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4115
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 15673
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 13931
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 14941
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 159572
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3528
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1904
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1096
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1349
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2565
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1480
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 654
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 428
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 521
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 565
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 765
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 661
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 31487
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 18880
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4645
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1374
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1078
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1206
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 5250
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1680
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1209
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2634
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 6868
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 821
+    }
+   ]
+  },
+  "outbound_volume": {
+   "windowSeconds": 60,
+   "rows": [
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 841
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3348
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4115
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 15673
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 13931
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 14941
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 159572
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3528
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1904
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1096
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1349
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2565
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1480
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 654
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 428
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 521
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 565
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 765
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 661
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 31487
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 18880
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4645
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1374
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1078
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1206
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 5250
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1680
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1209
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2634
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 6868
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 821
+    }
+   ]
+  },
+  "single_source_flood": {
+   "windowSeconds": 10,
+   "rows": [
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 237
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 604
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 806
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 597
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 791
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 488
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 344
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 322
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 378
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 404
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 342
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 387
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1879
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 725
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1294
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 453
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 403
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 310
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1658
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 11555
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 7035
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 234
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3205
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2582
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 283
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 592
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 973
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1390
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2005
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2104
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4323
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4146
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 55444
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 98758
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4235
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 341
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 408
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 386
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 382
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 404
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 344
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 596
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 776
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1026
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 707
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 272
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 216
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 321
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 249
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 139
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 247
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 168
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 158
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 244
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 155
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 124
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 189
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 115
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 233
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 145
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 115
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 552
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 174
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 78
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 185
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1767
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 142
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 219
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 186
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 150
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 184
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 207
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 173
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 580
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 128
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 146
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 151
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 76
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 72
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 81
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 54
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 26
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 112
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 125
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 83
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 28
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 118
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 68
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 88
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 95
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 53
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 99
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 89
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 29
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 126
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 130
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 65
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 126
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 126
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 110
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 140
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 125
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 128
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 136
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 116
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 50
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 146
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 195
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 70
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 84
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 111
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 60
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 283
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 9592
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1352
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 20089
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1889
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3817
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1216
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3573
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 823
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 7562
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3606
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 499
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 140
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 111
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 180
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 109
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 114
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 429
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 186
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 205
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 200
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 240
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 155
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 197
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 271
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 141
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 144
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 170
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 363
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 122
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 206
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 159
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 238
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 118
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 157
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 320
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 132
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 245
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4108
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 288
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 90
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 41
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 207
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 135
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 872
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 335
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 155
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 195
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 116
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 202
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 286
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 255
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 402
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 108
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 207
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 285
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1402
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 230
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 177
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3952
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 251
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 133
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 648
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1707
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 113
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 117
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 149
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 276
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 166
+    }
+   ]
+  },
+  "ddos_relative_window": {
+   "windowSeconds": 5,
+   "rows": [
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 99
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 74
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 77
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 86
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 96
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 100
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 92
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 110
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 104
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 72
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 85
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 110
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 494
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 105
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 167
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 182
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 65
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 809
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 82
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 144
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 169
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 36
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 39
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 100
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 45
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 952
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2442
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4888
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4897
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 223
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 48
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 65
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 336
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1622
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1768
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 86
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 57
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 92
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 152
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 193
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 351
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 272
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 353
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 468
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 607
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 664
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 740
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 790
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1049
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1674
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 43
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2982
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 4101
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": true,
+     "activity": 33365
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": true,
+     "activity": 37136
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": true,
+     "activity": 35282
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2784
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 173
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 80
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 91
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 171
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 29
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 62
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 151
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 116
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 77
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 144
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 53
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 85
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 94
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 140
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 169
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 232
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 161
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 214
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 318
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 262
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 98
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 44
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 88
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 59
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 47
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 127
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 37
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 50
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 82
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 30
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 40
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 76
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 52
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 34
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 51
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 48
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 32
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 47
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 76
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 37
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 42
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 40
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 23
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 64
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 35
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 24
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 34
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 88
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 27
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 37
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 37
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 33
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 27
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 237
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 48
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 62
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 30
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 19
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 20
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 61
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 35
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 700
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 31
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 42
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 30
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 60
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 48
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 70
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 29
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 33
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 28
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 42
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 52
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 60
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 48
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 60
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 29
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 202
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 94
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 51
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 19
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 39
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 31
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 42
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 40
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 12
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 27
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 22
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 16
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 11
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 31
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 18
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 12
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 13
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 23
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 33
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 19
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 45
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 16
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 28
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 7
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 8
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 52
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 13
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 11
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 21
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 23
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 23
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 30
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 20
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 21
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 7
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 23
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 22
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 32
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 17
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 5
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 9
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 33
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 31
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 41
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 28
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 21
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 14
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 37
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 28
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 43
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 23
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 36
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 19
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 32
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 39
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 22
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 42
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 56
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 13
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 12
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 58
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 17
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 46
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 11
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 13
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 36
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 40
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 50
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 50
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 30
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 8
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 17
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 26
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 18
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 41
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 21
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 13
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 38
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 106
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1441
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 5203
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 880
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 32
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 133
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": true,
+     "activity": 13213
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1048
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 110
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1767
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 712
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 433
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 230
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 541
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2227
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 165
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 319
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1805
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 3634
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1110
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1429
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 267
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 46
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 27
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 49
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 44
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 17
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 67
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 30
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 32
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 27
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 27
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 34
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 152
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 67
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 38
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 55
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 71
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 47
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 86
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 29
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 93
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 38
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 50
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 37
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 51
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 60
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 119
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 25
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 41
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 41
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 30
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 48
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 30
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 63
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 47
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 148
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 23
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 44
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 74
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 35
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 55
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 32
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 81
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 54
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 46
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 18
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 14
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 70
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 52
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 106
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 39
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 32
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 25
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 102
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2855
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 93
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 143
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 19
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 32
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 15
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 12
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 10
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 62
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 40
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 47
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 24
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 61
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 463
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 88
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 88
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 27
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 52
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 77
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 26
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 38
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 21
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 43
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 58
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 66
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 79
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 45
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 77
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 165
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 34
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 39
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 14
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 48
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 57
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 62
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 123
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 166
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 603
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 85
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 40
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 34
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 51
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 2314
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 536
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 61
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 70
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 27
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 41
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 37
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 383
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 73
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 1107
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 18
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 41
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 38
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 22
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 44
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 33
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 45
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 107
+    },
+    {
+     "evaluated": true,
+     "falseAlarm": false,
+     "activity": 111
+    }
+   ]
+  }
+ },
+ "summary": {
+  "portscan_behavior": {
+   "sessions": 1,
+   "hours": 0.4999,
+   "evaluatedWindows": 181,
+   "falseAlarms": 0,
+   "lag1Rho": 0.4465,
+   "effectiveWindows": 69,
+   "fpr": 0.0,
+   "fprInterval95": [
+    0.0,
+    0.052058
+   ],
+   "falseAlarmsPerHour": 0.0,
+   "falseAlarmsPerHourInterval95": [
+    0.0,
+    7.337
+   ],
+   "windowsByCondition": {
+    "mixed": 181
+   },
+   "windowSeconds": 10
+  },
+  "auth_abuse_rate": {
+   "sessions": 1,
+   "hours": 0.4999,
+   "evaluatedWindows": 31,
+   "falseAlarms": 0,
+   "lag1Rho": 0.0466,
+   "effectiveWindows": 28,
+   "fpr": 0.0,
+   "fprInterval95": [
+    0.0,
+    0.123436
+   ],
+   "falseAlarmsPerHour": 0.0,
+   "falseAlarmsPerHourInterval95": [
+    0.0,
+    7.1398
+   ],
+   "windowsByCondition": {
+    "mixed": 31
+   },
+   "windowSeconds": 60
+  },
+  "beacon_periodicity": {
+   "sessions": 1,
+   "hours": 0.4999,
+   "evaluatedWindows": 31,
+   "falseAlarms": 2,
+   "lag1Rho": 0.0466,
+   "effectiveWindows": 28,
+   "fpr": 0.064516,
+   "fprInterval95": [
+    0.00877,
+    0.235035
+   ],
+   "falseAlarmsPerHour": 3.871,
+   "falseAlarmsPerHourInterval95": [
+    0.4688,
+    13.9833
+   ],
+   "windowsByCondition": {
+    "mixed": 31
+   },
+   "windowSeconds": 60
+  },
+  "dns_anomaly": {
+   "sessions": 1,
+   "hours": 0.4999,
+   "evaluatedWindows": 31,
+   "falseAlarms": 0,
+   "lag1Rho": 0.0466,
+   "effectiveWindows": 28,
+   "fpr": 0.0,
+   "fprInterval95": [
+    0.0,
+    0.123436
+   ],
+   "falseAlarmsPerHour": 0.0,
+   "falseAlarmsPerHourInterval95": [
+    0.0,
+    7.1398
+   ],
+   "windowsByCondition": {
+    "mixed": 31
+   },
+   "windowSeconds": 60
+  },
+  "outbound_volume": {
+   "sessions": 1,
+   "hours": 0.4999,
+   "evaluatedWindows": 31,
+   "falseAlarms": 0,
+   "lag1Rho": 0.0466,
+   "effectiveWindows": 28,
+   "fpr": 0.0,
+   "fprInterval95": [
+    0.0,
+    0.123436
+   ],
+   "falseAlarmsPerHour": 0.0,
+   "falseAlarmsPerHourInterval95": [
+    0.0,
+    7.1398
+   ],
+   "windowsByCondition": {
+    "mixed": 31
+   },
+   "windowSeconds": 60
+  },
+  "single_source_flood": {
+   "sessions": 1,
+   "hours": 0.4999,
+   "evaluatedWindows": 181,
+   "falseAlarms": 0,
+   "lag1Rho": 0.4465,
+   "effectiveWindows": 69,
+   "fpr": 0.0,
+   "fprInterval95": [
+    0.0,
+    0.052058
+   ],
+   "falseAlarmsPerHour": 0.0,
+   "falseAlarmsPerHourInterval95": [
+    0.0,
+    7.337
+   ],
+   "windowsByCondition": {
+    "mixed": 181
+   },
+   "windowSeconds": 10
+  },
+  "ddos_relative_window": {
+   "sessions": 1,
+   "hours": 0.4999,
+   "evaluatedWindows": 348,
+   "falseAlarms": 4,
+   "lag1Rho": 0.6984,
+   "effectiveWindows": 61,
+   "fpr": 0.011494,
+   "fprInterval95": [
+    0.000415,
+    0.087988
+   ],
+   "falseAlarmsPerHour": 8.2759,
+   "falseAlarmsPerHourInterval95": [
+    2.2549,
+    21.1895
+   ],
+   "windowsByCondition": {
+    "mixed": 348
+   },
+   "windowSeconds": 5
+  }
+ },
+ "id": "session-1",
+ "consentId": "consent-1",
+ "date": "2026-12-08",
+ "containsAdapterIdentifier": false,
+ "containsPorts": false,
+ "containsEndpointTags": false,
+ "provenance": {
+  "sourceSchema": "agnobet-benign-ledger-v1",
+  "sourceSha256": "6632787a4e6b8ff0d680db6f3cb8014210b5c8c5d02102c926783e91695a7437",
+  "removed": [
+   "adapter",
+   "id",
+   "consentId",
+   "startedAt",
+   "endedAt"
+  ]
+ }
+}

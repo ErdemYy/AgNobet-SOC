@@ -4,6 +4,10 @@
  * Wording rules: intelligence is reputation context, never proof of compromise.
  * AğNöbet blocks nothing. A vulnerability catalog is not a network indicator.
  */
+/** The local Windows profile has no feed refresh command; do not suggest one there. */
+const refreshHint = (prefix: string) => process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1"
+  ? "Bu Windows profilinde tehdit istihbaratı kaynak yenilemesi desteklenmiyor." : `${prefix}uv run agnobet-intel refresh --all`;
+
 export const intelTr = {
   intelligence: {
     metaTitle: "Tehdit istihbaratı",
@@ -22,7 +26,7 @@ export const intelTr = {
     none: "—",
     never: "hiç",
     emptyHint:
-      "Henüz yapılandırılmış ya da yenilenmiş bir sağlayıcı yok. Kaynakları çekmek için çalıştırın: uv run agnobet-intel refresh --all",
+      "Henüz yapılandırılmış ya da yenilenmiş bir sağlayıcı yok. " + refreshHint("Kaynakları çekmek için çalıştırın: "),
     tabs: {
       label: "İstihbarat bölümleri",
       overview: "Genel bakış",
@@ -138,7 +142,7 @@ export const intelTr = {
       states: {
         emptyTitle: "Henüz sağlayıcı yok",
         emptyBody:
-          "Henüz yapılandırılmış ya da yenilenmiş bir sağlayıcı yok. Çalıştırın: uv run agnobet-intel refresh --all",
+          "Henüz yapılandırılmış ya da yenilenmiş bir sağlayıcı yok. " + refreshHint("Çalıştırın: "),
         errorTitle: "Sağlayıcılar yüklenemedi",
         unavailableTitle: "İstihbarat verisine şu an ulaşılamıyor",
         unavailableBody: "Veritabanına ulaşılamadı. Sistem durumu düzeldiğinde yeniden deneyin.",
@@ -189,7 +193,7 @@ export const intelTr = {
       states: {
         emptyTitle: "Henüz gösterge yok",
         emptyBody:
-          "Henüz yapılandırılmış ya da yenilenmiş bir sağlayıcı yok. Çalıştırın: uv run agnobet-intel refresh --all",
+          "Henüz yapılandırılmış ya da yenilenmiş bir sağlayıcı yok. " + refreshHint("Çalıştırın: "),
         noMatchTitle: "Eşleşen gösterge yok",
         noMatchBody: "Seçilen filtrelere uyan gösterge bulunamadı.",
         errorTitle: "Göstergeler yüklenemedi",
@@ -208,7 +212,7 @@ export const intelTr = {
         status: "Durum",
         statuses: { active: "Etkin", withdrawn: "Geri çekildi", any: "Tümü" },
         origin: "Kaynak türü",
-        origins: { derived: "Gerçek kayıt", lab_simulation: "Laboratuvar" },
+        origins: { derived: "Gerçek kayıt", lab_simulation: "Laboratuvar", live: "Canlı IDS", lab_live: "Sanal lab (izole)", offline_replay: "Offline replay" },
         provider: "Sağlayıcı",
         indicatorType: "Gösterge türü",
         any: "Tümü",
@@ -303,7 +307,7 @@ export const intelTr = {
       states: {
         emptyTitle: "Zafiyet kataloğu boş",
         emptyBody:
-          "KEV kataloğu henüz alınmamış olabilir. Çalıştırın: uv run agnobet-intel refresh --all",
+          "KEV kataloğu henüz alınmamış olabilir. " + refreshHint("Çalıştırın: "),
         noMatchTitle: "Eşleşen zafiyet yok",
         noMatchBody: "Seçilen filtrelere uyan kayıt bulunamadı.",
         errorTitle: "Zafiyetler yüklenemedi",

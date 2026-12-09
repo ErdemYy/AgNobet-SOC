@@ -1,0 +1,8 @@
+1 2026-12-09T13:34:17Z exit=0 ramMiB/commitMiB=5393 4253 177 passed in 14.41s
+2 2026-12-09T13:34:33Z exit=0 ramMiB/commitMiB=5406 4302 177 passed in 11.69s
+3 2026-12-09T13:34:46Z exit=0 ramMiB/commitMiB=5541 4660 177 passed in 19.79s
+4 2026-12-09T13:35:08Z exit=0 ramMiB/commitMiB=5459 4615 177 passed in 14.73s
+5 2026-12-09T13:35:24Z exit=0 ramMiB/commitMiB=5531 4650 177 passed in 16.59s
+6 2026-12-09T13:35:43Z exit=1 ramMiB/commitMiB=5515 4651 7 failed, 170 passed in 18.34s
+7 2026-12-09T13:36:03Z exit=1 ramMiB/commitMiB=5491 4642 7 failed, 170 passed in 18.96s
+8 2026-12-09T13:36:23Z exit=1 ramMiB/commitMiB=5470 4577 7 failed, 170 passed in 18.48s

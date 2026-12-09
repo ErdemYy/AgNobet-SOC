@@ -27,6 +27,7 @@ from agnobet_api.db import create_engine
 from agnobet_api.telemetry_models import AnalysisRun, IngestionFailure
 from agnobet_ingest.config import IngestSettings
 from agnobet_ingest.normalize import NormalizeContext, normalize_suricata, normalize_zeek
+from agnobet_ingest.persistence import stream_message_key
 from agnobet_schema import NetworkEvent, Origin
 
 GOLDEN = Path(__file__).parent / "data" / "golden"
@@ -80,10 +81,14 @@ async def redis(live_settings: Settings, ingest_settings: IngestSettings) -> Asy
 class RunFactory:
     """Creates analysis_runs rows and removes them (and dependants) at teardown."""
 
-    def __init__(self, db: AsyncEngine) -> None:
+    def __init__(self, db: AsyncEngine, settings: IngestSettings) -> None:
         self.db = db
+        self.settings = settings
         self.ids: list[UUID] = []
         self.message_ids: set[str] = set()
+
+    def failure_key(self, message_id: str) -> str:
+        return stream_message_key(self.settings.stream_namespace, self.settings.stream, message_id)
 
     async def create(self, *, origin: Origin = Origin.LAB_SIMULATION, expected: int = 0) -> UUID:
         run_id = uuid4()
@@ -119,7 +124,9 @@ class RunFactory:
             # Failures of entries that carried no run id (e.g. trimmed entries).
             conds.append(
                 IngestionFailure.run_id.is_(None)
-                & IngestionFailure.stream_message_id.in_(self.message_ids)
+                & IngestionFailure.stream_message_id.in_(
+                    [self.failure_key(message_id) for message_id in self.message_ids]
+                )
             )
         if not conds:
             return
@@ -130,8 +137,8 @@ class RunFactory:
 
 
 @pytest.fixture
-async def runs(db: AsyncEngine) -> AsyncIterator[RunFactory]:
-    factory = RunFactory(db)
+async def runs(db: AsyncEngine, ingest_settings: IngestSettings) -> AsyncIterator[RunFactory]:
+    factory = RunFactory(db, ingest_settings)
     yield factory
     await factory.cleanup()
 

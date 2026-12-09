@@ -90,8 +90,8 @@
 .orb-context-link span { display:block; margin-top:6px; color:var(--color-muted); font:10px var(--font-mono); }
 .orb-evidence li { padding:12px 0; border-bottom:1px solid var(--color-line); }
 .orb-evidence { max-height:24rem; overflow:auto; padding:0 4px; }
-.orb-evidence button { text-align:left; width:100%; min-height:44px; font:11px/1.8 var(--font-mono); color:#dce7ff; overflow-wrap:anywhere; }
-.orb-evidence button span,.orb-evidence button code { display:block; color:var(--color-muted); }
+.orb-evidence button,.orb-evidence-sample { text-align:left; width:100%; min-height:44px; font:11px/1.8 var(--font-mono); color:#dce7ff; overflow-wrap:anywhere; }
+.orb-evidence button span,.orb-evidence button code,.orb-evidence-sample span,.orb-evidence-sample code { display:block; color:var(--color-muted); }
 .orb-evidence summary { cursor:pointer; padding:8px 0; font-size:10px; color:var(--color-muted); }
 .orb-neighbors { max-height:16rem; overflow:auto; padding:0 4px; }
 .orb-workspace:fullscreen { overflow:auto; background:#07090e; padding:20px; }

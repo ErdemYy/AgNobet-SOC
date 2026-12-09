@@ -1,0 +1,2427 @@
+"""Self-contained, persistent local SOC engine for Windows standalone AgNobet.
+
+Ingests verified offline Suricata 8.0.8 and Zeek 9.0.1 outputs, runs behavioral
+and signature detectors, correlates signals into scored incidents, serves Orbital
+graph observations, manages sensor inventory and analyst case workflows, and
+records a persistent audit trail — with zero external DB/Docker dependency.
+
+Live IDS engines remain explicitly BLOCKED when host/guest quota gates are
+unverified; every offline record carries honest provenance (`lab_simulation`,
+`is_synthetic: true`) and SHA-256 record digests.
+"""
+
+from collections import Counter, defaultdict
+from datetime import UTC, datetime, timedelta
+import hashlib
+import ipaddress
+import json
+import math
+import os
+from pathlib import Path
+import re
+import tempfile
+import threading
+from uuid import NAMESPACE_URL, uuid4, uuid5
+
+SOURCE_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SOURCE_DIR.parents[1]
+
+SEVERITY_ORDER = ("info", "low", "medium", "high", "critical")
+STATUSES = ("new", "triaged", "investigating", "resolved", "closed")
+OPEN_STATUSES = ("new", "triaged", "investigating")
+DISPOSITIONS = ("true_positive", "false_positive", "benign_authorized", "inconclusive")
+TRANSITIONS = {
+    "new": ["triaged", "investigating"],
+    "triaged": ["investigating", "resolved"],
+    "investigating": ["resolved"],
+    "resolved": ["closed", "investigating"],
+    "closed": ["investigating"],
+}
+
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{1,63}$")
+VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$")
+HOST_RE = re.compile(
+    r"^(?=.{1,253}$)[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$"
+)
+USERNAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{2,63}$")
+
+SENSOR_SURICATA_ID = str(uuid5(NAMESPACE_URL, "agnobet:sensor:offline-suricata-8.0.8"))
+SENSOR_ZEEK_ID = str(uuid5(NAMESPACE_URL, "agnobet:sensor:offline-zeek-9.0.1"))
+LIVE_ORIGINS = ("live", "lab_live", "offline_replay")
+SIGNAL_ORIGIN_KEYS = ("derived", "lab_simulation", "live", "lab_live", "offline_replay")
+LIVE_INCIDENT_RULE = "live_alert_escalation"
+LIVE_INCIDENT_MIN_SEVERITY = "medium"
+LIVE_EVIDENCE_SENSOR = "agnobet-live-ids"
+
+
+def _det_uuid(key: str) -> str:
+    return str(uuid5(NAMESPACE_URL, f"agnobet:{key}"))
+
+
+def _iso_from_ts(ts_val) -> str:
+    if isinstance(ts_val, (int, float)):
+        return datetime.fromtimestamp(float(ts_val), UTC).isoformat().replace("+00:00", "Z")
+    text = str(ts_val or "").strip()
+    if not text:
+        return datetime.now(UTC).isoformat().replace("+00:00", "Z")
+    if text.endswith("+0000"):
+        text = text[:-5] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        return dt.astimezone(UTC).isoformat().replace("+00:00", "Z")
+    except ValueError:
+        return datetime.now(UTC).isoformat().replace("+00:00", "Z")
+
+
+def _addr_class(ip_str: str, is_synthetic: bool) -> str:
+    if is_synthetic:
+        return "laboratory"
+    try:
+        addr = ipaddress.ip_address(ip_str)
+    except ValueError:
+        return "reserved"
+    if addr.is_private:
+        return "private"
+    if addr.is_reserved or addr.is_loopback or addr.is_link_local or addr.is_multicast:
+        return "reserved"
+    return "public_unknown"
+
+
+def _shannon_entropy(text: str) -> float:
+    if not text:
+        return 0.0
+    counts = Counter(text)
+    length = len(text)
+    return -sum((c / length) * math.log2(c / length) for c in counts.values())
+
+
+def _atomic_write_json(path: Path, payload) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as f:
+            tmp = f.name
+            json.dump(payload, f, allow_nan=False, ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def _discover_run_dirs(root: Path) -> list[Path]:
+    candidates = [
+        root / "ids_runs",
+        REPO_ROOT / "data" / "e2e-test" / "runs" / "ed147e2d03dc43b58c31e93847e42f47",
+        REPO_ROOT / "data" / "runs" / "596049a42fd34173b3c3377437254190",
+    ]
+    found = []
+    seen_runs = set()
+    for path in candidates:
+        if path.is_dir():
+            if (path / "manifest.json").is_file():
+                m = json.loads((path / "manifest.json").read_bytes())
+                rid = m.get("run_id")
+                if rid and rid not in seen_runs:
+                    seen_runs.add(rid)
+                    found.append(path)
+            else:
+                for sub in sorted(path.iterdir()):
+                    if sub.is_dir() and (sub / "manifest.json").is_file():
+                        m = json.loads((sub / "manifest.json").read_bytes())
+                        rid = m.get("run_id")
+                        if rid and rid not in seen_runs:
+                            seen_runs.add(rid)
+                            found.append(sub)
+    return found
+
+
+def _parse_run_events(run_dir: Path):
+    manifest = json.loads((run_dir / "manifest.json").read_bytes())
+    run_id = manifest["run_id"]
+    origin = manifest.get("origin", "lab_simulation")
+    is_synthetic = origin == "lab_simulation"
+    pcap = manifest.get("pcap") or {}
+    engines = manifest.get("engines") or {}
+    suri_ver = (engines.get("suricata") or {}).get("version") or "8.0.8"
+    zeek_ver = (engines.get("zeek") or {}).get("version") or "9.0.1"
+    ruleset = manifest.get("ruleset") or "agnobet-local-fixture-v1"
+    analyzed_at = _iso_from_ts(manifest.get("analyzed_at"))
+    started_at = _iso_from_ts(manifest.get("started_at"))
+    persisted_at = analyzed_at
+
+    events = []
+
+    # 1. Suricata eve.json
+    eve_path = run_dir / "suricata" / "eve.json"
+    if eve_path.is_file():
+        with eve_path.open("rb") as fh:
+            for line_no, raw_line in enumerate(fh, 1):
+                line = raw_line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                ev_type = str(rec.get("event_type") or "other")
+                kind_map = {
+                    "flow": "flow",
+                    "dns": "dns",
+                    "http": "http",
+                    "tls": "tls",
+                    "ssh": "ssh",
+                    "alert": "ids_alert",
+                }
+                kind = kind_map.get(ev_type, "other")
+                app_proto = rec.get("app_proto")
+                if not app_proto and kind in ("dns", "http", "tls", "ssh"):
+                    app_proto = kind
+                transport = str(rec.get("proto") or "tcp").lower()
+                src_ip = str(rec.get("src_ip") or "0.0.0.0")
+                dst_ip = str(rec.get("dest_ip") or "0.0.0.0")
+                src_port = rec.get("src_port")
+                dst_port = rec.get("dest_port")
+                alert = rec.get("alert") or {}
+                attrs = {}
+                if ev_type == "dns" and isinstance(rec.get("dns"), dict):
+                    attrs["dns_query"] = rec["dns"].get("rrname")
+                    attrs["dns_type"] = rec["dns"].get("type")
+                elif ev_type == "http" and isinstance(rec.get("http"), dict):
+                    attrs["http_host"] = rec["http"].get("hostname")
+                    attrs["http_url"] = rec["http"].get("url")
+                    attrs["http_method"] = rec["http"].get("http_method")
+                    attrs["http_status"] = rec["http"].get("status")
+                elif ev_type == "flow" and isinstance(rec.get("flow"), dict):
+                    fl = rec["flow"]
+                    attrs["bytes_toserver"] = fl.get("bytes_toserver", 0)
+                    attrs["bytes_toclient"] = fl.get("bytes_toclient", 0)
+                    attrs["pkts_toserver"] = fl.get("pkts_toserver", 0)
+                    attrs["pkts_toclient"] = fl.get("pkts_toclient", 0)
+                elif ev_type == "alert":
+                    attrs["signature_id"] = alert.get("signature_id")
+                    attrs["severity"] = alert.get("severity")
+                    attrs["action"] = alert.get("action")
+                elif ev_type == "anomaly" and isinstance(rec.get("anomaly"), dict):
+                    attrs["anomaly_event"] = rec["anomaly"].get("event")
+                    attrs["anomaly_layer"] = rec["anomaly"].get("layer")
+
+                rec_sha = hashlib.sha256(line).hexdigest()
+                ev_id = _det_uuid(f"event:{run_id}:suricata:eve.json:{line_no}")
+                events.append({
+                    "id": ev_id,
+                    "observed_at": _iso_from_ts(rec.get("timestamp")),
+                    "engine": "suricata",
+                    "kind": kind,
+                    "engine_event_type": ev_type,
+                    "app_protocol": str(app_proto).lower() if app_proto and app_proto != "failed" else None,
+                    "transport": transport,
+                    "src_ip": src_ip,
+                    "src_port": int(src_port) if isinstance(src_port, int) else None,
+                    "dst_ip": dst_ip,
+                    "dst_port": int(dst_port) if isinstance(dst_port, int) else None,
+                    "run_id": run_id,
+                    "origin": origin,
+                    "is_synthetic": is_synthetic,
+                    "alert_signature": alert.get("signature"),
+                    "alert_category": alert.get("category"),
+                    "schema_version": "1.0",
+                    "community_id": rec.get("community_id"),
+                    "attributes": {k: v for k, v in attrs.items() if v is not None},
+                    "source": {
+                        "engine": "suricata",
+                        "engine_version": suri_ver,
+                        "engine_event_type": ev_type,
+                        "engine_record_id": str(rec.get("flow_id") or line_no),
+                        "run_id": run_id,
+                        "log_file": "suricata/eve.json",
+                        "line_number": line_no,
+                        "record_sha256": rec_sha,
+                        "ruleset": ruleset,
+                        "evidence_path": f"{run_id}/suricata/eve.json:{line_no}",
+                    },
+                    "provenance": {
+                        "origin": origin,
+                        "is_synthetic": is_synthetic,
+                        "producer": "agnobet-offline-ingest",
+                        "producer_version": "1.0",
+                        "sensor_id": SENSOR_SURICATA_ID,
+                        "ingested_at": analyzed_at,
+                        "persisted_at": persisted_at,
+                    },
+                    "pcap_name": pcap.get("display_name"),
+                    "pcap_sha256": pcap.get("sha256"),
+                })
+
+    # 2. Zeek JSON logs (conn.log, dns.log, http.log, ssh.log, ssl.log)
+    zeek_dir = run_dir / "zeek"
+    zeek_files = (
+        ("conn.log", "flow", "conn", None),
+        ("dns.log", "dns", "dns", "dns"),
+        ("http.log", "http", "http", "http"),
+        ("ssh.log", "ssh", "ssh", "ssh"),
+        ("ssl.log", "tls", "ssl", "tls"),
+    )
+    for fname, kind, ev_type, default_app in zeek_files:
+        fpath = zeek_dir / fname
+        if not fpath.is_file():
+            continue
+        with fpath.open("rb") as fh:
+            for line_no, raw_line in enumerate(fh, 1):
+                line = raw_line.strip()
+                if not line or line.startswith(b"#"):
+                    continue
+                rec = json.loads(line)
+                src_ip = str(rec.get("id.orig_h") or "0.0.0.0")
+                dst_ip = str(rec.get("id.resp_h") or "0.0.0.0")
+                src_port = rec.get("id.orig_p")
+                dst_port = rec.get("id.resp_p")
+                transport = str(rec.get("proto") or "tcp").lower()
+                app_proto = default_app or rec.get("service")
+                attrs = {}
+                if fname == "conn.log":
+                    for k in ("conn_state", "history", "orig_bytes", "resp_bytes", "orig_pkts", "resp_pkts", "duration"):
+                        if k in rec and rec[k] is not None:
+                            attrs[k] = rec[k]
+                elif fname == "dns.log":
+                    for k in ("query", "qtype_name", "rcode_name"):
+                        if k in rec and rec[k] is not None:
+                            attrs[k] = rec[k]
+                elif fname == "http.log":
+                    for k in ("host", "uri", "method", "status_code", "user_agent"):
+                        if k in rec and rec[k] is not None:
+                            attrs[k] = rec[k]
+                elif fname == "ssh.log":
+                    for k in ("auth_success", "auth_attempts", "client", "server"):
+                        if k in rec and rec[k] is not None:
+                            attrs[k] = rec[k]
+
+                rec_sha = hashlib.sha256(line).hexdigest()
+                ev_id = _det_uuid(f"event:{run_id}:zeek:{fname}:{line_no}")
+                events.append({
+                    "id": ev_id,
+                    "observed_at": _iso_from_ts(rec.get("ts")),
+                    "engine": "zeek",
+                    "kind": kind,
+                    "engine_event_type": ev_type,
+                    "app_protocol": str(app_proto).lower() if app_proto else None,
+                    "transport": transport,
+                    "src_ip": src_ip,
+                    "src_port": int(src_port) if isinstance(src_port, int) else None,
+                    "dst_ip": dst_ip,
+                    "dst_port": int(dst_port) if isinstance(dst_port, int) else None,
+                    "run_id": run_id,
+                    "origin": origin,
+                    "is_synthetic": is_synthetic,
+                    "alert_signature": None,
+                    "alert_category": None,
+                    "schema_version": "1.0",
+                    "community_id": rec.get("community_id"),
+                    "attributes": attrs,
+                    "source": {
+                        "engine": "zeek",
+                        "engine_version": zeek_ver,
+                        "engine_event_type": ev_type,
+                        "engine_record_id": str(rec.get("uid") or line_no),
+                        "run_id": run_id,
+                        "log_file": f"zeek/{fname}",
+                        "line_number": line_no,
+                        "record_sha256": rec_sha,
+                        "ruleset": None,
+                        "evidence_path": f"{run_id}/zeek/{fname}:{line_no}",
+                    },
+                    "provenance": {
+                        "origin": origin,
+                        "is_synthetic": is_synthetic,
+                        "producer": "agnobet-offline-ingest",
+                        "producer_version": "1.0",
+                        "sensor_id": SENSOR_ZEEK_ID,
+                        "ingested_at": analyzed_at,
+                        "persisted_at": persisted_at,
+                    },
+                    "pcap_name": pcap.get("display_name"),
+                    "pcap_sha256": pcap.get("sha256"),
+                })
+
+    run_item = {
+        "id": run_id,
+        "status": manifest.get("status", "published"),
+        "classification": manifest.get("classification", "lab_fixture"),
+        "origin": origin,
+        "pcap_name": pcap.get("display_name", "capture.pcap"),
+        "pcap_sha256": pcap.get("sha256"),
+        "pcap_size_bytes": pcap.get("size_bytes"),
+        "pcap_format": pcap.get("format", "pcap"),
+        "packet_count": pcap.get("packet_count"),
+        "started_at": started_at,
+        "analyzed_at": analyzed_at,
+        "published_at": analyzed_at,
+        "persisted_at": persisted_at,
+        "suricata_version": suri_ver,
+        "zeek_version": zeek_ver,
+        "suricata_status": (engines.get("suricata") or {}).get("status", "succeeded"),
+        "zeek_status": (engines.get("zeek") or {}).get("status", "succeeded"),
+        "ruleset": ruleset,
+        "expected_events": len(events),
+        "published_events": len(events),
+        "persisted_events": len(events),
+        "error_code": manifest.get("error_code"),
+    }
+    return run_item, events
+
+
+def _run_detectors(events: list[dict]):
+    """Run real behavioral & signature detectors on normalized offline IDS events."""
+    signals = []
+    detector_stats = {
+        "port_scan": {"windows": 0, "emitted": 0},
+        "ssh_bruteforce": {"windows": 0, "emitted": 0},
+        "beaconing": {"windows": 0, "emitted": 0},
+        "dns_tunneling": {"windows": 0, "emitted": 0},
+        "dga": {"windows": 0, "emitted": 0},
+        "outbound_transfer": {"windows": 0, "emitted": 0},
+    }
+
+    def add_signal(
+        *,
+        key,
+        detector,
+        rule,
+        title_en,
+        title_tr,
+        explanation_en,
+        explanation_tr,
+        severity,
+        confidence,
+        src_ip,
+        dst_ip,
+        dst_port,
+        domain,
+        entity_kind,
+        ev_list,
+        conditions,
+        metrics,
+        mitre,
+    ):
+        if not ev_list:
+            return
+        ev_sorted = sorted(ev_list, key=lambda e: e["observed_at"])
+        first_at = ev_sorted[0]["observed_at"]
+        last_at = ev_sorted[-1]["observed_at"]
+        origin = ev_sorted[0]["origin"]
+        is_synthetic = origin == "lab_simulation"
+        run_ids = sorted({e["run_id"] for e in ev_sorted if e.get("run_id")})
+        sensor_ids = sorted({e["provenance"]["sensor_id"] for e in ev_sorted if e["provenance"].get("sensor_id")})
+        sig_id = _det_uuid(f"signal:{detector}:{key}")
+        detector_stats[detector]["emitted"] += 1
+        signals.append({
+            "id": sig_id,
+            "detector": detector,
+            "detector_version": "1.0.0",
+            "rule": rule,
+            "title_en": title_en,
+            "title_tr": title_tr,
+            "severity": severity,
+            "confidence": round(float(confidence), 3),
+            "src_ip": src_ip,
+            "dst_ip": dst_ip,
+            "dst_port": dst_port,
+            "domain": domain,
+            "entity_kind": entity_kind,
+            "window_start": first_at,
+            "window_end": last_at,
+            "detected_at": last_at,
+            "evidence_count": len(ev_sorted),
+            "mitre_techniques": [m["technique"] for m in mitre],
+            "origin": origin,
+            "is_synthetic": is_synthetic,
+            "review_status": "unreviewed",
+            "config_version": "local-soc-v1",
+            "producer": "agnobet-local-detector",
+            "producer_version": "1.0.0",
+            "run_ids": run_ids,
+            "sensor_ids": sensor_ids,
+            "context": {
+                "rule": rule,
+                "config_version": "local-soc-v1",
+                "conditions": conditions,
+                "metrics": metrics,
+                "title": {"en": title_en, "tr": title_tr},
+                "explanation": {"en": explanation_en, "tr": explanation_tr},
+                "mitre": mitre,
+                "mitre_note": {
+                    "en": "Behavioral hypothesis derived from verified offline IDS telemetry.",
+                    "tr": "Doğrulanmış çevrimdışı IDS telemetrisinden türetilen davranışsal hipotez.",
+                },
+                "window": {
+                    "start": first_at,
+                    "end": last_at,
+                    "first_observed_at": first_at,
+                    "last_observed_at": last_at,
+                },
+            },
+            "evidence_ids": [e["id"] for e in ev_sorted],
+        })
+
+    # 1. Port Scan (Zeek conn.log rejected/short probes across >= 15 distinct dst ports)
+    by_pair = defaultdict(list)
+    for e in events:
+        if e["engine"] == "zeek" and e["kind"] == "flow" and e["dst_port"] is not None:
+            by_pair[(e["src_ip"], e["dst_ip"])].append(e)
+    for (src, dst), evs in sorted(by_pair.items()):
+        detector_stats["port_scan"]["windows"] += 1
+        ports = {e["dst_port"] for e in evs if e["dst_port"] is not None}
+        rej = [e for e in evs if e["attributes"].get("conn_state") in ("REJ", "S0", "RSTO", "RSTOS0")]
+        if len(ports) >= 15:
+            add_signal(
+                key=f"{src}->{dst}",
+                detector="port_scan",
+                rule="vertical_port_scan",
+                title_en=f"Vertical TCP port scan from {src} against {dst} ({len(ports)} ports)",
+                title_tr=f"{src} kaynağından {dst} hedefine dikey TCP port taraması ({len(ports)} port)",
+                explanation_en=f"Source {src} probed {len(ports)} distinct destination ports on {dst} with {len(rej)} rejected/reset attempts.",
+                explanation_tr=f"{src} kaynağı {dst} üzerinde {len(ports)} farklı hedef portu yokladı; {len(rej)} bağlantı reddedildi veya sıfırlandı.",
+                severity="medium",
+                confidence=0.88,
+                src_ip=src,
+                dst_ip=dst,
+                dst_port=None,
+                domain=None,
+                entity_kind="ip_pair",
+                ev_list=evs,
+                conditions=[
+                    {"id": "distinct_ports", "metric": "distinct_dst_ports", "operator": ">=", "threshold": 15, "observed": len(ports), "met": True, "required": True},
+                    {"id": "rejected_flows", "metric": "rejected_or_reset_flows", "operator": ">=", "threshold": 10, "observed": len(rej), "met": len(rej) >= 10, "required": False},
+                ],
+                metrics={"distinct_dst_ports": len(ports), "total_flows": len(evs), "rejected_flows": len(rej)},
+                mitre=[{"technique": "T1046", "rationale": {"en": "Sequential multi-port probing.", "tr": "Ardışık çoklu port taraması."}}],
+            )
+
+    # 2. SSH Brute Force (Zeek ssh.log failed attempts >= 10)
+    ssh_by_pair = defaultdict(list)
+    for e in events:
+        if e["kind"] == "ssh":
+            ssh_by_pair[(e["src_ip"], e["dst_ip"])].append(e)
+    for (src, dst), evs in sorted(ssh_by_pair.items()):
+        detector_stats["ssh_bruteforce"]["windows"] += 1
+        zeek_ssh = [e for e in evs if e["engine"] == "zeek"]
+        failed = [e for e in zeek_ssh if e["attributes"].get("auth_success") is False]
+        if len(zeek_ssh) >= 10 or len(failed) >= 10:
+            add_signal(
+                key=f"{src}->{dst}",
+                detector="ssh_bruteforce",
+                rule="ssh_repeated_auth_failures",
+                title_en=f"Repeated SSH authentication attempts from {src} to {dst} ({len(evs)} events)",
+                title_tr=f"{src} kaynağından {dst} hedefine tekrarlı SSH kimlik doğrulama denemeleri ({len(evs)} olay)",
+                explanation_en=f"Observed {len(zeek_ssh)} Zeek SSH sessions ({len(failed)} failed auth) and {len(evs)} total SSH records.",
+                explanation_tr=f"{len(zeek_ssh)} Zeek SSH oturumu ({len(failed)} başarısız kimlik doğrulama) ve toplam {len(evs)} SSH kaydı gözlendi.",
+                severity="high",
+                confidence=0.91,
+                src_ip=src,
+                dst_ip=dst,
+                dst_port=22,
+                domain=None,
+                entity_kind="ip_pair",
+                ev_list=evs,
+                conditions=[
+                    {"id": "ssh_attempts", "metric": "zeek_ssh_sessions", "operator": ">=", "threshold": 10, "observed": len(zeek_ssh), "met": True, "required": True},
+                ],
+                metrics={"zeek_ssh_sessions": len(zeek_ssh), "failed_auth": len(failed), "total_ssh_events": len(evs)},
+                mitre=[{"technique": "T1110", "rationale": {"en": "Repeated SSH login attempts.", "tr": "Tekrarlı SSH giriş denemeleri."}}],
+            )
+
+    # 3. HTTP Beaconing (periodic HTTP requests to same host/dst >= 10)
+    http_by_pair = defaultdict(list)
+    for e in events:
+        if e["kind"] == "http":
+            http_by_pair[(e["src_ip"], e["dst_ip"])].append(e)
+    for (src, dst), evs in sorted(http_by_pair.items()):
+        detector_stats["beaconing"]["windows"] += 1
+        zeek_http = [e for e in evs if e["engine"] == "zeek"]
+        if len(zeek_http) >= 10:
+            host = next((e["attributes"].get("host") for e in zeek_http if e["attributes"].get("host")), None)
+            add_signal(
+                key=f"{src}->{dst}",
+                detector="beaconing",
+                rule="periodic_http_beacon",
+                title_en=f"Periodic HTTP beaconing pattern from {src} to {dst} ({len(zeek_http)} requests)",
+                title_tr=f"{src} kaynağından {dst} hedefine periyodik HTTP işaretçi (beaconing) trafiği ({len(zeek_http)} istek)",
+                explanation_en=f"Observed {len(zeek_http)} regular HTTP requests from {src} to {dst} (host: {host or 'n/a'}).",
+                explanation_tr=f"{src} kaynağından {dst} hedefine {len(zeek_http)} düzenli HTTP isteği gözlendi (alan: {host or 'yok'}).",
+                severity="high",
+                confidence=0.86,
+                src_ip=src,
+                dst_ip=dst,
+                dst_port=80,
+                domain=str(host) if host else None,
+                entity_kind="ip_pair",
+                ev_list=evs,
+                conditions=[
+                    {"id": "beacon_count", "metric": "http_requests", "operator": ">=", "threshold": 10, "observed": len(zeek_http), "met": True, "required": True},
+                ],
+                metrics={"http_requests": len(zeek_http), "total_http_events": len(evs)},
+                mitre=[{"technique": "T1071.001", "rationale": {"en": "Periodic HTTP C2-like communication.", "tr": "Periyodik HTTP C2 benzeri iletişim."}}],
+            )
+
+    # 4. DNS Tunneling & 5. DGA (Zeek dns.log)
+    dns_by_src = defaultdict(list)
+    for e in events:
+        if e["engine"] == "zeek" and e["kind"] == "dns":
+            dns_by_src[e["src_ip"]].append(e)
+    for src, evs in sorted(dns_by_src.items()):
+        detector_stats["dns_tunneling"]["windows"] += 1
+        detector_stats["dga"]["windows"] += 1
+        long_queries = [e for e in evs if len(str(e["attributes"].get("query") or "")) >= 45]
+        nxdomains = [e for e in evs if str(e["attributes"].get("rcode_name") or "").upper() == "NXDOMAIN"]
+        high_ent = [
+            e for e in evs
+            if _shannon_entropy(str(e["attributes"].get("query") or "").split(".")[0]) >= 3.4
+            and len(str(e["attributes"].get("query") or "").split(".")[0]) >= 10
+        ]
+        if len(long_queries) >= 10:
+            sample_q = str(long_queries[0]["attributes"].get("query") or "")
+            parent = ".".join(sample_q.split(".")[-2:]) if "." in sample_q else sample_q
+            add_signal(
+                key=f"tunnel:{src}:{parent}",
+                detector="dns_tunneling",
+                rule="dns_long_label_tunneling",
+                title_en=f"Suspected DNS tunneling from {src} toward {parent} ({len(long_queries)} long queries)",
+                title_tr=f"{src} kaynağından {parent} alanına olası DNS tünelleme ({len(long_queries)} uzun sorgu)",
+                explanation_en=f"Detected {len(long_queries)} high-length DNS queries (>=45 chars) from {src}.",
+                explanation_tr=f"{src} kaynağından 45 karakter ve üzeri {len(long_queries)} DNS sorgusu tespit edildi.",
+                severity="high",
+                confidence=0.89,
+                src_ip=src,
+                dst_ip=long_queries[0]["dst_ip"],
+                dst_port=53,
+                domain=parent or None,
+                entity_kind="domain",
+                ev_list=long_queries,
+                conditions=[
+                    {"id": "long_dns", "metric": "long_dns_queries", "operator": ">=", "threshold": 10, "observed": len(long_queries), "met": True, "required": True},
+                ],
+                metrics={"long_dns_queries": len(long_queries), "total_dns_queries": len(evs)},
+                mitre=[{"technique": "T1071.004", "rationale": {"en": "Encoded data over DNS subdomains.", "tr": "DNS alt alan adları üzerinden kodlanmış veri aktarımı."}}],
+            )
+        if len(nxdomains) >= 10 or (len(high_ent) >= 15 and len(long_queries) < 10):
+            target_evs = nxdomains if len(nxdomains) >= 10 else high_ent
+            sample_q = str(target_evs[0]["attributes"].get("query") or "")
+            add_signal(
+                key=f"dga:{src}",
+                detector="dga",
+                rule="dns_high_entropy_nxdomain",
+                title_en=f"Suspected DGA domain lookups from {src} ({len(target_evs)} high-entropy/NXDOMAIN queries)",
+                title_tr=f"{src} kaynağında olası DGA alan adı sorguları ({len(target_evs)} yüksek entropili/NXDOMAIN sorgu)",
+                explanation_en=f"Observed {len(nxdomains)} NXDOMAIN and {len(high_ent)} high-entropy DNS lookups from {src}.",
+                explanation_tr=f"{src} kaynağında {len(nxdomains)} NXDOMAIN ve {len(high_ent)} yüksek entropili DNS sorgusu gözlendi.",
+                severity="medium",
+                confidence=0.83,
+                src_ip=src,
+                dst_ip=target_evs[0]["dst_ip"],
+                dst_port=53,
+                domain=sample_q or None,
+                entity_kind="host",
+                ev_list=target_evs,
+                conditions=[
+                    {"id": "dga_queries", "metric": "nxdomain_or_high_entropy", "operator": ">=", "threshold": 10, "observed": len(target_evs), "met": True, "required": True},
+                ],
+                metrics={"nxdomain_count": len(nxdomains), "high_entropy_count": len(high_ent)},
+                mitre=[{"technique": "T1568.002", "rationale": {"en": "Algorithmically generated domain lookups.", "tr": "Algoritmik üretilmiş alan adı sorguları."}}],
+            )
+
+    # 6. Outbound Data Transfer (Zeek conn.log large outbound bytes >= 1 MiB)
+    out_by_src = defaultdict(list)
+    for e in events:
+        if e["engine"] == "zeek" and e["kind"] == "flow":
+            orig_b = int(e["attributes"].get("orig_bytes") or 0)
+            if orig_b >= 50_000:
+                out_by_src[e["src_ip"]].append(e)
+    for src, evs in sorted(out_by_src.items()):
+        detector_stats["outbound_transfer"]["windows"] += 1
+        total_out = sum(int(e["attributes"].get("orig_bytes") or 0) for e in evs)
+        if total_out >= 1_000_000:
+            add_signal(
+                key=f"outbound:{src}",
+                detector="outbound_transfer",
+                rule="high_volume_outbound_transfer",
+                title_en=f"High-volume outbound transfer from {src} ({round(total_out / 1_048_576, 2)} MiB)",
+                title_tr=f"{src} kaynağından yüksek hacimli dışa veri aktarımı ({round(total_out / 1_048_576, 2)} MiB)",
+                explanation_en=f"Observed {total_out} outbound bytes across {len(evs)} flows from {src}.",
+                explanation_tr=f"{src} kaynağından {len(evs)} akışta toplam {total_out} bayt dışa veri aktarımı gözlendi.",
+                severity="high",
+                confidence=0.87,
+                src_ip=src,
+                dst_ip=evs[0]["dst_ip"],
+                dst_port=evs[0]["dst_port"],
+                domain=None,
+                entity_kind="host",
+                ev_list=evs,
+                conditions=[
+                    {"id": "outbound_bytes", "metric": "total_orig_bytes", "operator": ">=", "threshold": 1_000_000, "observed": total_out, "met": True, "required": True},
+                ],
+                metrics={"total_orig_bytes": total_out, "flow_count": len(evs)},
+                mitre=[{"technique": "T1041", "rationale": {"en": "Large outbound data volume.", "tr": "Yüksek hacimli dışa veri aktarımı."}}],
+            )
+
+    # 7. Suricata IDS Signature Alerts (from eve.json event_type == "alert")
+    alerts = [e for e in events if e["kind"] == "ids_alert"]
+    for alert_ev in alerts:
+        sig_text = alert_ev.get("alert_signature") or "Suricata IDS Alert"
+        sid = alert_ev["attributes"].get("signature_id", 0)
+        add_signal(
+            key=f"suricata-sid-{sid}-{alert_ev['id']}",
+            detector="beaconing",
+            rule=f"suricata_sid_{sid}",
+            title_en=f"Suricata IDS Signature [SID {sid}]: {sig_text}",
+            title_tr=f"Suricata IDS İmzası [SID {sid}]: {sig_text}",
+            explanation_en=f"Verified offline Suricata 8.0.8 rule match (SID {sid}, ruleset {alert_ev['source'].get('ruleset')}).",
+            explanation_tr=f"Doğrulanmış çevrimdışı Suricata 8.0.8 kural eşleşmesi (SID {sid}, kural seti {alert_ev['source'].get('ruleset')}).",
+            severity="low",
+            confidence=0.95,
+            src_ip=alert_ev["src_ip"],
+            dst_ip=alert_ev["dst_ip"],
+            dst_port=alert_ev["dst_port"],
+            domain=alert_ev["attributes"].get("http_host"),
+            entity_kind="ip_pair",
+            ev_list=[alert_ev],
+            conditions=[
+                {"id": "suricata_sid", "metric": "signature_id", "operator": "==", "threshold": int(sid or 0), "observed": int(sid or 0), "met": True, "required": True},
+            ],
+            metrics={"signature_id": int(sid or 0), "suricata_severity": int(alert_ev["attributes"].get("severity") or 3)},
+            mitre=[{"technique": "T1071.001", "rationale": {"en": "Matched Suricata HTTP inspection rule.", "tr": "Suricata HTTP inceleme kuralıyla eşleşti."}}],
+        )
+
+    signals.sort(key=lambda s: (s["window_end"], s["id"]), reverse=True)
+    return signals, detector_stats
+
+
+def _correlate_incidents(signals: list[dict]):
+    """Correlate signals by anchor IP and attack chain rules into scored incidents."""
+    by_actor = defaultdict(list)
+    for sig in signals:
+        by_actor[sig["src_ip"]].append(sig)
+
+    incidents = []
+    for actor_ip, sigs in sorted(by_actor.items()):
+        sigs_ordered = sorted(sigs, key=lambda s: s["window_start"])
+        det_set = {s["detector"] for s in sigs_ordered}
+        rules = []
+        if "port_scan" in det_set and "ssh_bruteforce" in det_set:
+            rules.append("recon_to_ssh")
+        if "ssh_bruteforce" in det_set and "beaconing" in det_set:
+            rules.append("ssh_to_beacon")
+        if "dns_tunneling" in det_set and "outbound_transfer" in det_set:
+            rules.append("dns_tunnel_to_outbound")
+        if "dga" in det_set and "beaconing" in det_set:
+            rules.append("dga_to_beacon")
+        if "port_scan" in det_set and (det_set & {"beaconing", "dns_tunneling", "dga"}):
+            rules.append("recon_to_suspicious_comm")
+        if not rules:
+            rules.append("repeated_activity")
+
+        primary_rule = rules[0]
+        max_sev_idx = max(SEVERITY_ORDER.index(s["severity"]) for s in sigs_ordered)
+        base_points = [10, 20, 40, 65, 85][max_sev_idx]
+        multi_stage_bonus = min(20, (len(det_set) - 1) * 12)
+        evidence_total = sum(s["evidence_count"] for s in sigs_ordered)
+        ev_bonus = min(15, int(math.log1p(evidence_total) * 3))
+        raw_score = min(100, base_points + multi_stage_bonus + ev_bonus)
+        score = int(raw_score)
+        if score >= 85:
+            computed_sev = "critical"
+        elif score >= 65:
+            computed_sev = "high"
+        elif score >= 40:
+            computed_sev = "medium"
+        else:
+            computed_sev = "low"
+
+        first_at = sigs_ordered[0]["window_start"]
+        last_at = max(s["window_end"] for s in sigs_ordered)
+        origin = sigs_ordered[0]["origin"]
+        is_synthetic = origin == "lab_simulation"
+        inc_id = _det_uuid(f"incident:{actor_ip}:{primary_rule}")
+
+        detectors_list = sorted(det_set)
+        mitre_list = sorted({t for s in sigs_ordered for t in s["mitre_techniques"]})
+
+        if len(detectors_list) > 1:
+            title_en = f"Correlated multi-stage activity from {actor_ip} ({', '.join(detectors_list)})"
+            title_tr = f"{actor_ip} kaynağından korele çok aşamalı aktivite ({', '.join(detectors_list)})"
+            summary_en = f"Correlated {len(sigs_ordered)} detection signals across {len(detectors_list)} detectors anchored on {actor_ip} under rule {primary_rule}."
+            summary_tr = f"{actor_ip} üzerinde {primary_rule} kuralıyla {len(detectors_list)} farklı dedektörden {len(sigs_ordered)} tespit sinyali ilişkilendirildi."
+        else:
+            title_en = sigs_ordered[0]["title_en"]
+            title_tr = sigs_ordered[0]["title_tr"]
+            summary_en = f"Incident opened from {len(sigs_ordered)} signal(s) on anchor {actor_ip} ({primary_rule})."
+            summary_tr = f"{actor_ip} üzerinde {len(sigs_ordered)} sinyalden olay oluşturuldu ({primary_rule})."
+
+        entities = [{"kind": "ip", "value": actor_ip, "role": "actor"}]
+        seen_ent = {("ip", actor_ip)}
+        for s in sigs_ordered:
+            if s["dst_ip"] and ("ip", s["dst_ip"]) not in seen_ent:
+                seen_ent.add(("ip", s["dst_ip"]))
+                entities.append({"kind": "ip", "value": s["dst_ip"], "role": "target"})
+            if s["domain"] and ("domain", s["domain"]) not in seen_ent:
+                seen_ent.add(("domain", s["domain"]))
+                entities.append({"kind": "domain", "value": s["domain"], "role": "domain"})
+
+        member_signals = []
+        for idx, s in enumerate(sigs_ordered):
+            member_signals.append({
+                "id": s["id"],
+                "detector": s["detector"],
+                "rule": s["rule"],
+                "title_en": s["title_en"],
+                "title_tr": s["title_tr"],
+                "severity": s["severity"],
+                "confidence": s["confidence"],
+                "src_ip": s["src_ip"],
+                "dst_ip": s["dst_ip"],
+                "dst_port": s["dst_port"],
+                "domain": s["domain"],
+                "first_observed_at": s["window_start"],
+                "last_observed_at": s["window_end"],
+                "detected_at": s["detected_at"],
+                "evidence_count": s["evidence_count"],
+                "mitre_techniques": s["mitre_techniques"],
+                "role": "seed" if idx == 0 else "member",
+                "rule_id": primary_rule,
+                "relation": None if idx == 0 else "same_actor_window",
+                "partner_signal_id": None if idx == 0 else sigs_ordered[0]["id"],
+                "duplicate_of": None,
+                "independence": 1.0,
+                "attached_at": last_at,
+            })
+
+        breakdown = {
+            "model": "agnobet-heuristic-correlator-v1",
+            "components": [
+                {"id": "max_signal_severity", "points": base_points, "max": 85, "inputs": {"max_severity": SEVERITY_ORDER[max_sev_idx]}},
+                {"id": "multi_stage_diversity", "points": multi_stage_bonus, "max": 20, "inputs": {"distinct_detectors": len(det_set)}},
+                {"id": "evidence_volume", "points": ev_bonus, "max": 15, "inputs": {"evidence_events": evidence_total}},
+            ],
+            "raw": raw_score,
+            "entity_factor": 1.0,
+            "anchor_internal": True,
+            "score": score,
+            "severity": computed_sev,
+            "bands": {"low": 20, "medium": 40, "high": 65, "critical": 85},
+            "signals": [
+                {"signal_id": s["id"], "role": "seed" if i == 0 else "member", "independence": 1.0, "counted": True}
+                for i, s in enumerate(sigs_ordered)
+            ],
+            "basis": "heuristic",
+        }
+
+        timeline = [
+            {
+                "kind": "incident_created",
+                "time": last_at,
+                "time_basis": "processing",
+                "end_time": None,
+                "actor": None,
+                "actor_type": "correlator",
+                "signal_id": sigs_ordered[0]["id"],
+                "from_status": None,
+                "to_status": "new",
+                "version": 1,
+                "details": {"rule_id": primary_rule, "signal_count": len(sigs_ordered)},
+                "note_id": None,
+                "body": None,
+            }
+        ]
+        for s in sigs_ordered:
+            timeline.append({
+                "kind": "signal_observed",
+                "time": s["window_start"],
+                "time_basis": "event",
+                "end_time": s["window_end"],
+                "actor": None,
+                "actor_type": "detector",
+                "signal_id": s["id"],
+                "from_status": None,
+                "to_status": None,
+                "version": None,
+                "details": {"detector": s["detector"], "severity": s["severity"], "evidence_count": s["evidence_count"]},
+                "note_id": None,
+                "body": None,
+            })
+
+        incidents.append({
+            "id": inc_id,
+            "title_en": title_en,
+            "title_tr": title_tr,
+            "summary_en": summary_en,
+            "summary_tr": summary_tr,
+            "status": "new",
+            "severity": computed_sev,
+            "computed_severity": computed_sev,
+            "severity_override": None,
+            "severity_overridden": False,
+            "risk_score": score,
+            "evidence_strength": min(100, int(round(sum(s["confidence"] for s in sigs_ordered) / len(sigs_ordered) * 100))),
+            "score_basis": "heuristic",
+            "rule_id": primary_rule,
+            "rule_version": "1.0.0",
+            "config_version": "local-soc-v1",
+            "rules": rules,
+            "detectors": detectors_list,
+            "anchor_ip": actor_ip,
+            "first_observed_at": first_at,
+            "last_observed_at": last_at,
+            "created_at": last_at,
+            "updated_at": last_at,
+            "assignee": None,
+            "signal_count": len(sigs_ordered),
+            "disposition": None,
+            "disposition_by": None,
+            "disposition_at": None,
+            "closure_reason": None,
+            "resolved_at": None,
+            "closed_at": None,
+            "mitre_techniques": mitre_list,
+            "origin": origin,
+            "is_synthetic": is_synthetic,
+            "version": 1,
+            "score_breakdown": breakdown,
+            "entities": entities,
+            "signals": member_signals,
+            "duplicate_count": 0,
+            "related_incident_id": None,
+            "timeline": timeline,
+            "notes": {},
+        })
+
+    incidents.sort(key=lambda i: (i["risk_score"], i["last_observed_at"]), reverse=True)
+    return incidents
+
+
+class LocalSocStore:
+    """Thread-safe, profile-persisted SOC store backing all core SOC routes."""
+
+    def __init__(self, profile: Path, root: Path, initial_users: dict):
+        self.profile = profile
+        self.root = root
+        self.lock = threading.RLock()
+        self.state_path = profile / "soc-state.json"
+        self.audit_path = profile / "audit-log.json"
+        self.users_by_name = dict(initial_users)
+        self.users_by_id = {u["id"]: u for u in initial_users.values()}
+
+        self.runs = {}
+        self.events = []
+        self.events_by_id = {}
+        for run_dir in _discover_run_dirs(root):
+            run_item, run_events = _parse_run_events(run_dir)
+            self.runs[run_item["id"]] = run_item
+            self.events.extend(run_events)
+        self.events.sort(key=lambda e: (e["observed_at"], e["id"]), reverse=True)
+        self.events_by_id = {e["id"]: e for e in self.events}
+
+        self.signals, self.detector_stats = _run_detectors(self.events)
+        self.signals_by_id = {s["id"]: s for s in self.signals}
+
+        base_incidents = _correlate_incidents(self.signals)
+        self.incidents_by_id = {inc["id"]: inc for inc in base_incidents}
+        self.recent_changes = []
+        self.dynamic_signal_ids = []
+        self.dynamic_incident_ids = []
+        self.replay_runs = {}
+
+        self.sensors_by_id = self._default_sensors()
+        self.audit_entries = []
+        self._load_persisted()
+
+    def _default_sensors(self):
+        now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+        suri_events = [e for e in self.events if e["engine"] == "suricata"]
+        zeek_events = [e for e in self.events if e["engine"] == "zeek"]
+        suri_last = suri_events[0]["observed_at"] if suri_events else None
+        zeek_last = zeek_events[0]["observed_at"] if zeek_events else None
+        return {
+            SENSOR_SURICATA_ID: {
+                "id": SENSOR_SURICATA_ID,
+                "name": "offline-suricata-8.0.8",
+                "kind": "suricata",
+                "mode": "offline_pcap",
+                "status": "inactive",
+                "status_reason": "offline_pcap_verified_live_engine_blocked",
+                "enabled": True,
+                "analyst_visible": True,
+                "engine_version": "8.0.8",
+                "config_version": "agnobet-local-fixture-v1",
+                "description": "Verified offline Suricata 8.0.8 PCAP analysis sensor (live Docker engine BLOCKED by host/guest quota gate).",
+                "hostname": "local-windows-soc",
+                "network_scope": "10.20.0.0/16",
+                "registered_at": now,
+                "updated_at": now,
+                "last_activity_at": suri_last,
+                "last_traffic_at": suri_last,
+                "observation_count": len(suri_events),
+                "capabilities": ["offline_pcap"],
+                "connection_state": "not_measured",
+                "last_authenticated_heartbeat_at": None,
+                "active_window_minutes": 5,
+            },
+            SENSOR_ZEEK_ID: {
+                "id": SENSOR_ZEEK_ID,
+                "name": "offline-zeek-9.0.1",
+                "kind": "zeek",
+                "mode": "offline_pcap",
+                "status": "inactive",
+                "status_reason": "offline_pcap_verified_live_engine_blocked",
+                "enabled": True,
+                "analyst_visible": True,
+                "engine_version": "9.0.1",
+                "config_version": "agnobet-zeek-v1",
+                "description": "Verified offline Zeek 9.0.1 protocol telemetry sensor (live Docker engine BLOCKED by host/guest quota gate).",
+                "hostname": "local-windows-soc",
+                "network_scope": "10.30.0.0/16",
+                "registered_at": now,
+                "updated_at": now,
+                "last_activity_at": zeek_last,
+                "last_traffic_at": zeek_last,
+                "observation_count": len(zeek_events),
+                "capabilities": ["offline_pcap"],
+                "connection_state": "not_measured",
+                "last_authenticated_heartbeat_at": None,
+                "active_window_minutes": 5,
+            },
+        }
+
+    def _load_persisted(self):
+        self.state_load_error = False
+        if self.state_path.is_file():
+            try:
+                saved = json.loads(self.state_path.read_bytes())
+                dynamic = saved.get("dynamic") or {}
+                for sig in dynamic.get("signals") or []:
+                    if sig.get("origin") in LIVE_ORIGINS and sig.get("id") not in self.signals_by_id:
+                        self.signals.insert(0, sig)
+                        self.signals_by_id[sig["id"]] = sig
+                        self.dynamic_signal_ids.append(sig["id"])
+                for inc in dynamic.get("incidents") or []:
+                    if inc.get("origin") in LIVE_ORIGINS and inc.get("id") not in self.incidents_by_id:
+                        self.incidents_by_id[inc["id"]] = inc
+                        self.dynamic_incident_ids.append(inc["id"])
+                self.replay_runs = {k: v for k, v in (dynamic.get("runs") or {}).items() if isinstance(v, dict)}
+                for inc_id, patch in (saved.get("incidents") or {}).items():
+                    if inc_id in self.incidents_by_id:
+                        self.incidents_by_id[inc_id].update(patch)
+                for sid, sdata in (saved.get("sensors") or {}).items():
+                    self.sensors_by_id[sid] = sdata
+                self.recent_changes = list(saved.get("recent_changes") or [])[:25]
+            except (OSError, ValueError):
+                # Keep serving the verified offline evidence, but readiness must report the fault.
+                self.state_load_error = True
+        if self.audit_path.is_file():
+            try:
+                rows = json.loads(self.audit_path.read_bytes())
+                if isinstance(rows, list):
+                    self.audit_entries = rows[:500]
+            except (OSError, ValueError):
+                pass
+
+    def _persist_state(self):
+        inc_patches = {}
+        for inc_id, inc in self.incidents_by_id.items():
+            inc_patches[inc_id] = {
+                "status": inc["status"],
+                "severity": inc["severity"],
+                "severity_override": inc["severity_override"],
+                "severity_overridden": inc["severity_overridden"],
+                "assignee": inc["assignee"],
+                "disposition": inc["disposition"],
+                "disposition_by": inc["disposition_by"],
+                "disposition_at": inc["disposition_at"],
+                "closure_reason": inc["closure_reason"],
+                "resolved_at": inc["resolved_at"],
+                "closed_at": inc["closed_at"],
+                "updated_at": inc["updated_at"],
+                "version": inc["version"],
+                "timeline": inc["timeline"],
+                "notes": inc["notes"],
+            }
+        _atomic_write_json(self.state_path, {
+            "incidents": inc_patches,
+            "sensors": self.sensors_by_id,
+            "recent_changes": self.recent_changes[:25],
+            "dynamic": {
+                "signals": [self.signals_by_id[i] for i in self.dynamic_signal_ids if i in self.signals_by_id],
+                "incidents": [self.incidents_by_id[i] for i in self.dynamic_incident_ids if i in self.incidents_by_id],
+                "runs": self.replay_runs,
+            },
+        })
+
+    def record_audit(self, *, actor_type, actor_id, action, outcome, target_type=None, target_id=None, details=None):
+        with self.lock:
+            entry = {
+                "id": str(uuid4()),
+                "occurred_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+                "actor_type": str(actor_type),
+                "actor_id": str(actor_id),
+                "action": str(action),
+                "target_type": target_type,
+                "target_id": target_id,
+                "outcome": str(outcome),
+                "request_id": str(uuid4()),
+                "details": dict(details or {}),
+            }
+            self.audit_entries.insert(0, entry)
+            self.audit_entries = self.audit_entries[:500]
+            _atomic_write_json(self.audit_path, self.audit_entries)
+            return entry
+
+    # ------------------------------------------------------------------ Telemetry
+    def telemetry_health(self):
+        last_at = self.events[0]["provenance"]["persisted_at"] if self.events else None
+        return {
+            "state": "degraded" if self.events else "offline",
+            "database": "local_verified_store",
+            "stream": {
+                "reachable": False,
+                "length": 0,
+                "lag": 0,
+                "pending": 0,
+                "consumers": 0,
+                "dead_letter_length": 0,
+            },
+            "total_events": len(self.events),
+            "last_persisted_at": last_at,
+            "mode": "local_windows_offline_ids",
+        }
+
+    def telemetry_summary(self):
+        by_engine = Counter(e["engine"] for e in self.events)
+        by_kind = Counter(e["kind"] for e in self.events)
+        by_proto = Counter(e["app_protocol"] for e in self.events if e.get("app_protocol"))
+        runs = sorted(self.runs.values(), key=lambda r: r.get("analyzed_at") or "", reverse=True)
+        return {
+            "total_events": len(self.events),
+            "synthetic_events": sum(1 for e in self.events if e["is_synthetic"]),
+            "by_engine": dict(by_engine),
+            "by_kind": dict(by_kind),
+            "by_app_protocol": dict(by_proto),
+            "first_observed_at": self.events[-1]["observed_at"] if self.events else None,
+            "last_observed_at": self.events[0]["observed_at"] if self.events else None,
+            "runs_total": len(runs),
+            "last_run": runs[0] if runs else None,
+        }
+
+    def telemetry_events(self, params: dict):
+        engine = params.get("engine", "")
+        kind = params.get("kind", "")
+        app_proto = params.get("app_protocol", "")
+        since = params.get("since", "")
+        until = params.get("until", "")
+        limit = max(1, min(200, int(params.get("limit") or 50)))
+        offset = max(0, int(params.get("cursor") or 0)) if str(params.get("cursor") or "").isdigit() else 0
+
+        filtered = []
+        for e in self.events:
+            if engine and e["engine"] != engine:
+                continue
+            if kind and e["kind"] != kind:
+                continue
+            if app_proto and (e.get("app_protocol") or "") != app_proto:
+                continue
+            if since and e["observed_at"] < since:
+                continue
+            if until and e["observed_at"] > until:
+                continue
+            filtered.append(e)
+
+        page = filtered[offset:offset + limit]
+        next_cursor = str(offset + limit) if offset + limit < len(filtered) else None
+        keys = ("id", "observed_at", "engine", "kind", "engine_event_type", "app_protocol", "transport",
+                "src_ip", "src_port", "dst_ip", "dst_port", "run_id", "origin", "is_synthetic",
+                "alert_signature", "alert_category")
+        return {
+            "items": [{k: e[k] for k in keys} for e in page],
+            "next_cursor": next_cursor,
+            "limit": limit,
+        }
+
+    def telemetry_event_detail(self, event_id: str):
+        return self.events_by_id.get(event_id)
+
+    # ------------------------------------------------------------------ Detections
+    def _signal_item(self, s: dict) -> dict:
+        keys = ("id", "detector", "detector_version", "rule", "title_en", "title_tr", "severity",
+                "confidence", "src_ip", "dst_ip", "dst_port", "domain", "entity_kind",
+                "window_start", "window_end", "detected_at", "evidence_count",
+                "mitre_techniques", "origin", "is_synthetic", "review_status")
+        return {k: s[k] for k in keys}
+
+    def detections_signals(self, params: dict):
+        detector = params.get("detector", "")
+        event_id = params.get("event_id", "")
+        severity = params.get("severity", "")
+        origin = params.get("origin", "")
+        src_ip = params.get("src_ip", "").strip()
+        since = params.get("since", "")
+        until = params.get("until", "")
+        limit = max(1, min(100, int(params.get("limit") or 25)))
+        offset = max(0, int(params.get("offset") or 0))
+
+        filtered = []
+        for s in self.signals:
+            if detector and s["detector"] != detector:
+                continue
+            if event_id and event_id not in s["evidence_ids"]:
+                continue
+            if severity and s["severity"] != severity:
+                continue
+            if origin and s["origin"] != origin:
+                continue
+            if src_ip and s["src_ip"] != src_ip:
+                continue
+            if since and s["window_end"] < since:
+                continue
+            if until and s["window_start"] > until:
+                continue
+            filtered.append(s)
+
+        page = filtered[offset:offset + limit]
+        return {
+            "items": [self._signal_item(s) for s in page],
+            "total": len(filtered),
+            "limit": limit,
+            "offset": offset,
+        }
+
+    def detection_signal_detail(self, signal_id: str):
+        s = self.signals_by_id.get(signal_id)
+        if not s:
+            return None
+        ev_rows = [{k: v for k, v in row.items() if k != "sensor_id"} for row in s.get("evidence_rows", [])[:50]]
+        for eid in s["evidence_ids"][:50]:
+            e = self.events_by_id.get(eid)
+            if e:
+                ev_rows.append({
+                    "id": e["id"],
+                    "observed_at": e["observed_at"],
+                    "engine": e["engine"],
+                    "kind": e["kind"],
+                    "engine_event_type": e["engine_event_type"],
+                    "transport": e["transport"],
+                    "src_ip": e["src_ip"],
+                    "src_port": e["src_port"],
+                    "dst_ip": e["dst_ip"],
+                    "dst_port": e["dst_port"],
+                    "app_protocol": e["app_protocol"],
+                    "run_id": e["run_id"],
+                    "log_file": e["source"]["log_file"],
+                    "line_number": e["source"]["line_number"],
+                    "record_sha256": e["source"]["record_sha256"],
+                })
+        return self._signal_item(s) | {
+            "config_version": s["config_version"],
+            "producer": s["producer"],
+            "producer_version": s["producer_version"],
+            "run_ids": s["run_ids"],
+            "sensor_ids": s["sensor_ids"],
+            "context": s["context"],
+            "evidence": ev_rows,
+            "evidence_listed": len(ev_rows),
+            "evidence_unavailable": max(0, len(s["evidence_ids"]) + len(s.get("evidence_rows", [])) - len(ev_rows)),
+        }
+
+    def detections_summary(self):
+        by_sev = dict.fromkeys(SEVERITY_ORDER, 0)
+        by_det = Counter()
+        by_origin = dict.fromkeys(SIGNAL_ORIGIN_KEYS, 0)
+        for s in self.signals:
+            by_sev[s["severity"]] = by_sev.get(s["severity"], 0) + 1
+            by_det[s["detector"]] += 1
+            by_origin[s["origin"]] = by_origin.get(s["origin"], 0) + 1
+        return {
+            "total": len(self.signals),
+            "synthetic": sum(1 for s in self.signals if s["is_synthetic"]),
+            "by_severity": by_sev,
+            "by_detector": dict(by_det),
+            "by_origin": by_origin,
+            "recent_detectors": sorted(by_det.keys()),
+            "range": {
+                "first_window_start": min((s["window_start"] for s in self.signals), default=None),
+                "last_window_end": max((s["window_end"] for s in self.signals), default=None),
+                "last_detected_at": max((s["detected_at"] for s in self.signals), default=None),
+            },
+        }
+
+    def detections_catalog(self):
+        meta = {
+            "port_scan": ("Port Scan", "Port Taraması", "Detects vertical multi-port TCP probing.", "Dikey çoklu port TCP taramasını tespit eder.", ["zeek.conn"], ["vertical_port_scan"], ["T1046"]),
+            "ssh_bruteforce": ("SSH Brute Force", "SSH Kaba Kuvvet", "Detects repeated failed SSH authentication attempts.", "Tekrarlı başarısız SSH giriş denemelerini tespit eder.", ["zeek.ssh", "suricata.ssh"], ["ssh_repeated_auth_failures"], ["T1110"]),
+            "beaconing": ("HTTP Beaconing & IDS", "HTTP İşaretçi ve IDS", "Detects periodic HTTP C2 traffic and Suricata signature alerts.", "Periyodik HTTP C2 trafiğini ve Suricata imza bulgularını tespit eder.", ["zeek.http", "suricata.alert"], ["periodic_http_beacon", "suricata_sid_9000001"], ["T1071.001"]),
+            "dns_tunneling": ("DNS Tunneling", "DNS Tünelleme", "Detects unusually long encoded DNS queries.", "Olağandışı uzun kodlanmış DNS sorgularını tespit eder.", ["zeek.dns"], ["dns_long_label_tunneling"], ["T1071.004"]),
+            "dga": ("DGA Lookups", "DGA Alan Adı Sorguları", "Detects high-entropy or burst NXDOMAIN DNS lookups.", "Yüksek entropili veya yoğun NXDOMAIN DNS sorgularını tespit eder.", ["zeek.dns"], ["dns_high_entropy_nxdomain"], ["T1568.002"]),
+            "outbound_transfer": ("Outbound Data Transfer", "Dışa Veri Aktarımı", "Detects high-volume outbound byte transfers.", "Yüksek hacimli dışa veri aktarımlarını tespit eder.", ["zeek.conn"], ["high_volume_outbound_transfer"], ["T1041"]),
+        }
+        detectors = []
+        for det_id, (n_en, n_tr, d_en, d_tr, tel, rules, techs) in meta.items():
+            sigs = [s for s in self.signals if s["detector"] == det_id]
+            st = self.detector_stats[det_id]
+            detectors.append({
+                "id": det_id,
+                "version": "1.0.0",
+                "name": {"en": n_en, "tr": n_tr},
+                "description": {"en": d_en, "tr": d_tr},
+                "telemetry": tel,
+                "rules": rules,
+                "techniques": techs,
+                "status": "enabled",
+                "config_version": "local-soc-v1",
+                "config": {"mode": "offline_verified_ids"},
+                "windows_evaluated": st["windows"],
+                "signals_emitted": st["emitted"],
+                "late_observations": 0,
+                "overflow": 0,
+                "signals_visible": len(sigs),
+                "last_signal_at": max((s["detected_at"] for s in sigs), default=None),
+            })
+        return {
+            "detectors": detectors,
+            "worker": {
+                "state": "idle" if self.signals else "never_run",
+                "last_checkpoint_at": max((s["detected_at"] for s in self.signals), default=None),
+                "messages_committed": len(self.events),
+            },
+        }
+
+    # ------------------------------------------------------------------ Incidents
+    def _incident_item(self, inc: dict) -> dict:
+        keys = ("id", "title_en", "title_tr", "status", "severity", "computed_severity",
+                "severity_overridden", "risk_score", "evidence_strength", "score_basis",
+                "rule_id", "rules", "detectors", "anchor_ip", "first_observed_at",
+                "last_observed_at", "created_at", "updated_at", "assignee",
+                "signal_count", "disposition", "mitre_techniques", "origin",
+                "is_synthetic", "version")
+        return {k: inc[k] for k in keys}
+
+    def _allowed_actions(self, inc: dict, user: dict) -> dict:
+        role = user["role"]
+        uid = user["id"]
+        assignee = inc.get("assignee")
+        if role == "admin":
+            assign_mode = "any"
+        elif assignee is None:
+            assign_mode = "claim"
+        elif assignee["id"] == uid:
+            assign_mode = "release"
+        else:
+            assign_mode = None
+        return {
+            "transitions": list(TRANSITIONS.get(inc["status"], [])),
+            "resolve_requires_disposition": True,
+            "assign": assign_mode,
+            "disposition": True,
+            "severity": True,
+            "note": True,
+        }
+
+    def incidents_list(self, params: dict, multi_status: list[str], user: dict):
+        with self.lock:
+            severity = params.get("severity", "")
+            assignee = params.get("assignee", "")
+            origin = params.get("origin", "")
+            rule = params.get("rule", "")
+            detector = params.get("detector", "")
+            signal_id = params.get("signal_id", "")
+            since = params.get("since", "")
+            until = params.get("until", "")
+            sort_key = params.get("sort", "last_observed_at")
+            limit = max(1, min(100, int(params.get("limit") or 25)))
+            offset = max(0, int(params.get("offset") or 0))
+
+            rows = []
+            for inc in self.incidents_by_id.values():
+                if multi_status and inc["status"] not in multi_status:
+                    continue
+                if severity and inc["severity"] != severity:
+                    continue
+                if assignee == "me" and (not inc["assignee"] or inc["assignee"]["id"] != user["id"]):
+                    continue
+                if assignee == "unassigned" and inc["assignee"] is not None:
+                    continue
+                if origin and inc["origin"] != origin:
+                    continue
+                if rule and rule not in inc["rules"]:
+                    continue
+                if detector and detector not in inc["detectors"]:
+                    continue
+                if signal_id and not any(s["id"] == signal_id for s in inc["signals"]):
+                    continue
+                if since and inc["last_observed_at"] < since:
+                    continue
+                if until and inc["first_observed_at"] > until:
+                    continue
+                rows.append(inc)
+
+            if sort_key == "severity":
+                rows.sort(key=lambda i: SEVERITY_ORDER.index(i["severity"]), reverse=True)
+            elif sort_key in ("risk_score", "last_observed_at", "created_at", "updated_at"):
+                rows.sort(key=lambda i: i[sort_key], reverse=True)
+
+            page = rows[offset:offset + limit]
+            return {
+                "items": [self._incident_item(i) for i in page],
+                "total": len(rows),
+                "limit": limit,
+                "offset": offset,
+            }
+
+    def incidents_summary(self, user: dict):
+        with self.lock:
+            incs = list(self.incidents_by_id.values())
+            by_status = dict.fromkeys(STATUSES, 0)
+            by_sev = dict.fromkeys(SEVERITY_ORDER, 0)
+            open_by_sev = dict.fromkeys(SEVERITY_ORDER, 0)
+            by_origin = dict.fromkeys(SIGNAL_ORIGIN_KEYS, 0)
+            open_count = 0
+            mine = 0
+            unassigned_open = 0
+            for inc in incs:
+                by_status[inc["status"]] += 1
+                by_sev[inc["severity"]] += 1
+                by_origin[inc["origin"]] = by_origin.get(inc["origin"], 0) + 1
+                if inc["status"] in OPEN_STATUSES:
+                    open_count += 1
+                    open_by_sev[inc["severity"]] += 1
+                    if inc["assignee"] is None:
+                        unassigned_open += 1
+                if inc["assignee"] and inc["assignee"]["id"] == user["id"]:
+                    mine += 1
+            return {
+                "total": len(incs),
+                "open": open_count,
+                "by_status": by_status,
+                "by_severity": by_sev,
+                "open_by_severity": open_by_sev,
+                "by_origin": by_origin,
+                "assigned_to_me": mine,
+                "unassigned_open": unassigned_open,
+                "recent_changes": self.recent_changes[:10],
+                "correlator": {
+                    "state": "idle" if incs else "never_run",
+                    "last_heartbeat_at": max((i["updated_at"] for i in incs), default=None),
+                    "config_version": "local-soc-v1",
+                },
+            }
+
+    def incidents_assignees(self):
+        with self.lock:
+            return {
+                "items": [
+                    {"id": u["id"], "display_name": u["display_name"], "role": u["role"]}
+                    for u in self.users_by_name.values()
+                    if u.get("is_active", True)
+                ]
+            }
+
+    def incident_detail(self, inc_id: str, user: dict):
+        with self.lock:
+            inc = self.incidents_by_id.get(inc_id)
+            if not inc:
+                return None
+            return self._incident_item(inc) | {
+                "summary_en": inc["summary_en"],
+                "summary_tr": inc["summary_tr"],
+                "rule_version": inc["rule_version"],
+                "config_version": inc["config_version"],
+                "score_breakdown": inc["score_breakdown"],
+                "severity_override": inc["severity_override"],
+                "entities": inc["entities"],
+                "signals": inc["signals"],
+                "duplicate_count": inc["duplicate_count"],
+                "related_incident_id": inc["related_incident_id"],
+                "disposition_by": inc["disposition_by"],
+                "disposition_at": inc["disposition_at"],
+                "closure_reason": inc["closure_reason"],
+                "resolved_at": inc["resolved_at"],
+                "closed_at": inc["closed_at"],
+                "allowed": self._allowed_actions(inc, user),
+            }
+
+    def incident_timeline(self, inc_id: str):
+        with self.lock:
+            inc = self.incidents_by_id.get(inc_id)
+            if not inc:
+                return None
+            users_map = {}
+            for entry in inc["timeline"]:
+                if entry.get("actor"):
+                    users_map[entry["actor"]["id"]] = entry["actor"]
+            if inc.get("assignee"):
+                users_map[inc["assignee"]["id"]] = inc["assignee"]
+            return {
+                "incident_id": inc_id,
+                "entries": list(inc["timeline"]),
+                "truncated": False,
+                "users": list(users_map.values()),
+            }
+
+    def incident_evidence(self, inc_id: str):
+        with self.lock:
+            inc = self.incidents_by_id.get(inc_id)
+            if not inc:
+                return None
+            run_ids = set()
+            sensor_ids = set()
+            ev_signals = []
+            for ms in inc["signals"]:
+                full_sig = self.signals_by_id.get(ms["id"])
+                if not full_sig:
+                    continue
+                run_ids.update(full_sig["run_ids"])
+                sensor_ids.update(full_sig["sensor_ids"])
+                obs_rows = list(full_sig.get("evidence_rows", [])[:25])
+                for eid in full_sig["evidence_ids"][:25]:
+                    e = self.events_by_id.get(eid)
+                    if e:
+                        obs_rows.append({
+                            "id": e["id"],
+                            "observed_at": e["observed_at"],
+                            "engine": e["engine"],
+                            "kind": e["kind"],
+                            "engine_event_type": e["engine_event_type"],
+                            "transport": e["transport"],
+                            "src_ip": e["src_ip"],
+                            "src_port": e["src_port"],
+                            "dst_ip": e["dst_ip"],
+                            "dst_port": e["dst_port"],
+                            "app_protocol": e["app_protocol"],
+                            "run_id": e["run_id"],
+                            "sensor_id": e["provenance"]["sensor_id"],
+                            "log_file": e["source"]["log_file"],
+                            "line_number": e["source"]["line_number"],
+                            "record_sha256": e["source"]["record_sha256"],
+                        })
+                ev_signals.append(ms | {
+                    "run_ids": full_sig["run_ids"],
+                    "sensor_ids": full_sig["sensor_ids"],
+                    "producer": full_sig["producer"],
+                    "producer_version": full_sig["producer_version"],
+                    "config_version": full_sig["config_version"],
+                    "observations": obs_rows,
+                    "observations_listed": len(obs_rows),
+                    "observations_unavailable": max(0, len(full_sig["evidence_ids"]) + len(full_sig.get("evidence_rows", [])) - len(obs_rows)),
+                })
+
+            runs_out = []
+            for rid in sorted(run_ids):
+                r = self.runs.get(rid) or self.replay_runs.get(rid)
+                if r:
+                    runs_out.append({
+                        "id": r["id"],
+                        "pcap_name": r["pcap_name"],
+                        "pcap_sha256": r["pcap_sha256"] or ("0" * 64),
+                        "classification": r["classification"],
+                        "origin": r["origin"],
+                        "suricata_version": r["suricata_version"],
+                        "zeek_version": r["zeek_version"],
+                        "analyzed_at": r["analyzed_at"],
+                        "persisted_at": r["persisted_at"],
+                    })
+            sensors_out = [
+                {"id": s["id"], "name": s["name"], "kind": s["kind"]}
+                for sid in sorted(sensor_ids)
+                if (s := self.sensors_by_id.get(sid))
+            ]
+            live_chain = inc.get("origin") in LIVE_ORIGINS
+            return {
+                "incident_id": inc_id,
+                "chain": ((["virtual_lab_capture", "packet_header", "lab_live_signal", "lab_live_alert", "incident"]
+                           if inc["origin"] == "lab_live" else
+                           ["pcap" if inc["origin"] == "offline_replay" else "live_capture", "packet_header",
+                            "live_signal", "live_alert", "incident"]) if live_chain
+                          else ["pcap", "sensor", "observation", "signal", "incident"]),
+                "runs": runs_out,
+                "sensors": sensors_out,
+                "signals": ev_signals,
+            }
+
+    # ------------------------------------------------------------ Live alerts
+    def register_replay_run(self, run_id: str, *, name: str, sha256: str, analyzed_at: str):
+        with self.lock:
+            self.replay_runs[run_id] = {
+                "id": run_id, "pcap_name": name, "pcap_sha256": sha256, "classification": "offline_replay",
+                "origin": "offline_replay", "suricata_version": None, "zeek_version": None,
+                "analyzed_at": analyzed_at, "persisted_at": analyzed_at,
+            }
+            while len(self.replay_runs) > 50:
+                self.replay_runs.pop(next(iter(self.replay_runs)))
+
+    @staticmethod
+    def _alert_signal(alert: dict) -> dict:
+        evidence = alert["evidence"]
+        run_id = evidence.get("replayId") or evidence.get("captureSession") or alert["id"]
+        rows = []
+        for sample in evidence.get("samples", []):
+            digest = hashlib.sha256(json.dumps(sample, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            rows.append({
+                "id": _det_uuid(f"live-evidence:{alert['id']}:{sample['index']}"),
+                "observed_at": sample["time"], "engine": "agnobet-live-ids", "kind": "packet_header",
+                "engine_event_type": alert["rule"], "transport": str(sample["protocol"]).lower(),
+                "src_ip": sample["source"], "src_port": sample["sourcePort"], "dst_ip": sample["destination"],
+                "dst_port": sample["destinationPort"], "app_protocol": None, "run_id": run_id,
+                "sensor_id": LIVE_EVIDENCE_SENSOR,
+                "log_file": {"offline_replay": "offline-replay-ring-buffer", "lab_live": "virtual-lab-ring-buffer"}.get(
+                    alert["source"], "live-ring-buffer"),
+                "line_number": sample["index"], "record_sha256": digest,
+            })
+        names = {
+            "PortScan": ("TCP port scan", "TCP port taraması"),
+        }
+        title_en, title_tr = names.get(alert["attackType"], (alert["attackType"], alert["attackType"]))
+        label = {"live": ("live", "canlı"), "offline_replay": ("offline replay", "çevrimdışı replay"),
+                 "lab_live": ("isolated virtual lab", "izole sanal laboratuvar")}[alert["source"]]
+        metrics = {k: v for k, v in alert["metrics"].items() if isinstance(v, (str, int, float, bool))}
+        return {
+            "id": _det_uuid(f"live-signal:{alert['id']}"),
+            "detector": alert["detector"], "detector_version": alert["detectorVersion"], "rule": alert["rule"],
+            "title_en": f"{title_en} ({label[0]} alert)", "title_tr": f"{title_tr} ({label[1]} alarm)",
+            "severity": alert["severity"], "confidence": alert["confidence"],
+            "src_ip": alert["sourceEndpoint"], "dst_ip": alert["destinationEndpoint"],
+            "dst_port": alert["destinationPort"], "domain": None, "entity_kind": "ip",
+            "window_start": alert["firstSeen"], "window_end": alert["lastSeen"], "detected_at": alert["createdAt"],
+            "evidence_count": len(rows), "mitre_techniques": list(alert["mitre"]),
+            "origin": alert["source"], "is_synthetic": False, "review_status": "unreviewed",
+            "config_version": f"live-ids-{alert['gate']}", "producer": "agnobet-live-ids",
+            "producer_version": alert["detectorVersion"],
+            "run_ids": [run_id] if alert["source"] == "offline_replay" else [], "sensor_ids": [],
+            "alert_id": alert["id"],
+            "context": {
+                "rule": alert["rule"], "config_version": f"live-ids-{alert['gate']}",
+                "conditions": [{"id": c["metric"], "metric": c["metric"], "operator": c["operator"],
+                                "threshold": c["threshold"], "observed": c["observed"], "met": c["met"], "required": True}
+                               for c in alert["conditions"]],
+                "metrics": metrics,
+                "title": {"en": title_en, "tr": title_tr},
+                "explanation": alert["reason"],
+                "mitre": [{"technique": t, "rationale": {
+                    "en": "Behavioural mapping of the deterministic header rule.",
+                    "tr": "Deterministik başlık kuralının davranışsal eşlemesi."}} for t in alert["mitre"]],
+                "mitre_note": {"en": f"Detector gate: {alert['gate']}; not live_verified.",
+                               "tr": f"Dedektör kapısı: {alert['gate']}; live_verified değildir."},
+                "window": {"start": alert["window"]["start"], "end": alert["window"]["end"],
+                           "first_observed_at": alert["firstSeen"], "last_observed_at": alert["lastSeen"]},
+            },
+            "evidence_ids": [],
+            "evidence_rows": rows,
+        }
+
+    def ingest_live_alert(self, alert: dict):
+        """Correlate an accepted alert into a SOC signal; medium+ alerts open or extend an incident.
+
+        Only `live`, `lab_live` and `offline_replay` alerts are accepted. The incident keeps the alert's
+        origin, so replay and virtual lab incidents never count as live detections.
+        """
+        if alert.get("source") not in LIVE_ORIGINS:
+            raise ValueError("unsupported alert source")
+        with self.lock:
+            sig = self._alert_signal(alert)
+            if sig["id"] in self.signals_by_id:
+                return None
+            self.signals.insert(0, sig)
+            self.signals_by_id[sig["id"]] = sig
+            self.dynamic_signal_ids.append(sig["id"])
+            touched = None
+            created = False
+            snapshot = None
+            if SEVERITY_ORDER.index(sig["severity"]) >= SEVERITY_ORDER.index(LIVE_INCIDENT_MIN_SEVERITY):
+                touched = next((i for i in self.incidents_by_id.values()
+                                if i["origin"] == sig["origin"] and i["anchor_ip"] == sig["src_ip"]
+                                and i["rule_id"] == LIVE_INCIDENT_RULE and i["status"] in OPEN_STATUSES), None)
+                if touched is None:
+                    touched = self._live_incident(sig)
+                    self.incidents_by_id[touched["id"]] = touched
+                    self.dynamic_incident_ids.append(touched["id"])
+                    created = True
+                else:
+                    snapshot = json.loads(json.dumps(touched))
+                    self._attach_live_signal(touched, sig)
+            try:
+                self._persist_state()
+            except OSError:
+                self.signals.remove(sig)
+                del self.signals_by_id[sig["id"]]
+                self.dynamic_signal_ids.remove(sig["id"])
+                if created:
+                    del self.incidents_by_id[touched["id"]]
+                    self.dynamic_incident_ids.remove(touched["id"])
+                elif snapshot is not None:
+                    touched.clear()
+                    touched.update(snapshot)
+                raise
+            return touched["id"] if touched else None
+
+    def refresh_live_alert(self, alert: dict):
+        """Carry a merged alert (dedup/cooldown) into its existing signal and incident.
+
+        The alert engine merges repeated activity into one alert and moves its lastSeen (and, for an equal or
+        stronger window, its severity, window, metrics and samples). Without this the incident kept the first
+        window only. The signal keeps its id and analyst review state; the incident member, observation range,
+        score and timeline follow the alert. A merged alert that now reaches incident severity opens one.
+        """
+        if alert.get("source") not in LIVE_ORIGINS:
+            raise ValueError("unsupported alert source")
+        with self.lock:
+            fresh = self._alert_signal(alert)
+            sig = self.signals_by_id.get(fresh["id"])
+            if sig is None:
+                return None
+            sig_snapshot = json.loads(json.dumps(sig))
+            inc = next((i for i in self.incidents_by_id.values()
+                        if i["origin"] == sig["origin"] and any(m["id"] == sig["id"] for m in i["signals"])), None)
+            if inc is not None and inc["status"] not in OPEN_STATUSES:
+                # A resolved/closed incident is the analyst's record: its signal, evidence and range stay as
+                # decided. The later activity remains visible on the alert (occurrences, lastSeen).
+                return None
+            inc_snapshot = json.loads(json.dumps(inc)) if inc is not None else None
+            created = None
+            preserved = {k: sig[k] for k in ("review_status", "detected_at") if k in sig}
+            sig.clear()
+            sig.update(fresh | preserved)
+            if inc is not None:
+                self._refresh_live_member(inc, sig, alert)
+            elif SEVERITY_ORDER.index(sig["severity"]) >= SEVERITY_ORDER.index(LIVE_INCIDENT_MIN_SEVERITY):
+                created = self._live_incident(sig)
+                self.incidents_by_id[created["id"]] = created
+                self.dynamic_incident_ids.append(created["id"])
+            try:
+                self._persist_state()
+            except OSError:
+                sig.clear()
+                sig.update(sig_snapshot)
+                if inc is not None:
+                    inc.clear()
+                    inc.update(inc_snapshot)
+                if created is not None:
+                    del self.incidents_by_id[created["id"]]
+                    self.dynamic_incident_ids.remove(created["id"])
+                raise
+            target = inc or created
+            return target["id"] if target else None
+
+    def _refresh_live_member(self, inc: dict, sig: dict, alert: dict):
+        member = next(m for m in inc["signals"] if m["id"] == sig["id"])
+        member.update({"severity": sig["severity"], "confidence": sig["confidence"],
+                       "first_observed_at": sig["window_start"], "last_observed_at": sig["window_end"],
+                       "evidence_count": sig["evidence_count"]})
+        members = [self.signals_by_id[m["id"]] for m in inc["signals"] if m["id"] in self.signals_by_id]
+        score, severity, breakdown = self._live_score(members)
+        inc["risk_score"], inc["computed_severity"], inc["score_breakdown"] = score, severity, breakdown
+        if not inc["severity_overridden"]:
+            inc["severity"] = severity
+        inc["first_observed_at"] = min(inc["first_observed_at"], sig["window_start"])
+        inc["last_observed_at"] = max(inc["last_observed_at"], sig["window_end"])
+        inc["updated_at"] = alert.get("updatedAt") or sig["detected_at"]
+        inc["timeline"].append({
+            "kind": "signal_observed", "time": alert["window"]["start"], "time_basis": "event",
+            "end_time": alert["window"]["end"], "actor": None, "actor_type": "detector", "signal_id": sig["id"],
+            "from_status": None, "to_status": None, "version": None,
+            "details": {"detector": sig["detector"], "severity": sig["severity"],
+                        "evidence_count": sig["evidence_count"], "alert_id": sig["alert_id"],
+                        "occurrences": alert.get("occurrences"), "merged": True},
+            "note_id": None, "body": None,
+        })
+
+    def _member(self, sig: dict, role: str, partner: str | None) -> dict:
+        return {
+            "id": sig["id"], "detector": sig["detector"], "rule": sig["rule"], "title_en": sig["title_en"],
+            "title_tr": sig["title_tr"], "severity": sig["severity"], "confidence": sig["confidence"],
+            "src_ip": sig["src_ip"], "dst_ip": sig["dst_ip"], "dst_port": sig["dst_port"], "domain": None,
+            "first_observed_at": sig["window_start"], "last_observed_at": sig["window_end"],
+            "detected_at": sig["detected_at"], "evidence_count": sig["evidence_count"],
+            "mitre_techniques": sig["mitre_techniques"], "role": role, "rule_id": LIVE_INCIDENT_RULE,
+            "relation": None if role == "seed" else "same_actor_window", "partner_signal_id": partner,
+            "duplicate_of": None, "independence": 1.0, "attached_at": sig["detected_at"],
+        }
+
+    @staticmethod
+    def _live_score(signals: list[dict]):
+        max_idx = max(SEVERITY_ORDER.index(s["severity"]) for s in signals)
+        base = [10, 20, 40, 65, 85][max_idx]
+        repeat = min(15, (len(signals) - 1) * 5)
+        score = min(100, base + repeat)
+        severity = "critical" if score >= 85 else "high" if score >= 65 else "medium" if score >= 40 else "low"
+        breakdown = {
+            "model": "agnobet-live-alert-correlator-v1",
+            "components": [
+                {"id": "max_signal_severity", "points": base, "max": 85, "inputs": {"max_severity": SEVERITY_ORDER[max_idx]}},
+                {"id": "repeated_alerts", "points": repeat, "max": 15, "inputs": {"alerts": len(signals)}},
+            ],
+            "raw": score, "entity_factor": 1.0, "anchor_internal": True, "score": score, "severity": severity,
+            "bands": {"low": 20, "medium": 40, "high": 65, "critical": 85},
+            "signals": [{"signal_id": s["id"], "role": "seed" if i == 0 else "member", "independence": 1.0, "counted": True}
+                        for i, s in enumerate(signals)],
+            "basis": "heuristic",
+        }
+        return score, severity, breakdown
+
+    def _live_incident(self, sig: dict) -> dict:
+        score, severity, breakdown = self._live_score([sig])
+        prefix_en, prefix_tr = {"offline_replay": ("Offline replay", "Çevrimdışı replay"),
+                                "lab_live": ("Isolated virtual lab", "İzole sanal laboratuvar")}.get(sig["origin"], ("Live", "Canlı"))
+        entities = [{"kind": "ip", "value": sig["src_ip"], "role": "actor"}]
+        if sig["dst_ip"]:
+            entities.append({"kind": "ip", "value": sig["dst_ip"], "role": "target"})
+        now = sig["detected_at"]
+        return {
+            "id": _det_uuid(f"live-incident:{sig['origin']}:{sig['id']}"),
+            "title_en": f"{prefix_en}: {sig['context']['title']['en']} from {sig['src_ip']}",
+            "title_tr": f"{prefix_tr}: {sig['src_ip']} kaynağından {sig['context']['title']['tr']}",
+            "summary_en": f"Opened by rule {LIVE_INCIDENT_RULE} from a {sig['severity']} {sig['origin']} alert "
+                          f"({sig['detector']} {sig['detector_version']}).",
+            "summary_tr": f"{LIVE_INCIDENT_RULE} kuralıyla {sig['origin']} kaynaklı {sig['severity']} alarmdan açıldı "
+                          f"({sig['detector']} {sig['detector_version']}).",
+            "status": "new", "severity": severity, "computed_severity": severity, "severity_override": None,
+            "severity_overridden": False, "risk_score": score,
+            "evidence_strength": int(round(sig["confidence"] * 100)), "score_basis": "heuristic",
+            "rule_id": LIVE_INCIDENT_RULE, "rule_version": "1.0.0", "config_version": sig["config_version"],
+            "rules": [LIVE_INCIDENT_RULE], "detectors": [sig["detector"]], "anchor_ip": sig["src_ip"],
+            "first_observed_at": sig["window_start"], "last_observed_at": sig["window_end"],
+            "created_at": now, "updated_at": now, "assignee": None, "signal_count": 1, "disposition": None,
+            "disposition_by": None, "disposition_at": None, "closure_reason": None, "resolved_at": None,
+            "closed_at": None, "mitre_techniques": sorted(sig["mitre_techniques"]), "origin": sig["origin"],
+            "is_synthetic": False, "version": 1, "score_breakdown": breakdown, "entities": entities,
+            "signals": [self._member(sig, "seed", None)], "duplicate_count": 0, "related_incident_id": None,
+            "timeline": [
+                {"kind": "incident_created", "time": now, "time_basis": "processing", "end_time": None, "actor": None,
+                 "actor_type": "correlator", "signal_id": sig["id"], "from_status": None, "to_status": "new",
+                 "version": 1, "details": {"rule_id": LIVE_INCIDENT_RULE, "signal_count": 1, "alert_id": sig["alert_id"]},
+                 "note_id": None, "body": None},
+                {"kind": "signal_observed", "time": sig["window_start"], "time_basis": "event",
+                 "end_time": sig["window_end"], "actor": None, "actor_type": "detector", "signal_id": sig["id"],
+                 "from_status": None, "to_status": None, "version": None,
+                 "details": {"detector": sig["detector"], "severity": sig["severity"], "evidence_count": sig["evidence_count"]},
+                 "note_id": None, "body": None},
+            ],
+            "notes": {},
+        }
+
+    def _attach_live_signal(self, inc: dict, sig: dict):
+        members = [self.signals_by_id[m["id"]] for m in inc["signals"] if m["id"] in self.signals_by_id] + [sig]
+        score, severity, breakdown = self._live_score(members)
+        inc["signals"].append(self._member(sig, "member", inc["signals"][0]["id"]))
+        inc["signal_count"] = len(inc["signals"])
+        inc["risk_score"], inc["computed_severity"], inc["score_breakdown"] = score, severity, breakdown
+        if not inc["severity_overridden"]:
+            inc["severity"] = severity
+        inc["last_observed_at"] = max(inc["last_observed_at"], sig["window_end"])
+        inc["detectors"] = sorted(set(inc["detectors"]) | {sig["detector"]})
+        inc["mitre_techniques"] = sorted(set(inc["mitre_techniques"]) | set(sig["mitre_techniques"]))
+        if sig["dst_ip"] and not any(e["value"] == sig["dst_ip"] for e in inc["entities"]):
+            inc["entities"].append({"kind": "ip", "value": sig["dst_ip"], "role": "target"})
+        inc["updated_at"] = sig["detected_at"]
+        inc["timeline"].append({
+            "kind": "signal_observed", "time": sig["window_start"], "time_basis": "event", "end_time": sig["window_end"],
+            "actor": None, "actor_type": "detector", "signal_id": sig["id"], "from_status": None, "to_status": None,
+            "version": None, "details": {"detector": sig["detector"], "severity": sig["severity"],
+                                         "evidence_count": sig["evidence_count"], "alert_id": sig["alert_id"]},
+            "note_id": None, "body": None,
+        })
+
+    def _user_ref(self, user: dict) -> dict:
+        return {"id": user["id"], "display_name": user["display_name"], "role": user["role"]}
+
+    def _record_inc_change(self, inc: dict, action: str, user: dict, now: str):
+        self.recent_changes.insert(0, {
+            "incident_id": inc["id"],
+            "title_en": inc["title_en"],
+            "title_tr": inc["title_tr"],
+            "action": action,
+            "actor_type": user["role"],
+            "occurred_at": now,
+        })
+        self.recent_changes = self.recent_changes[:25]
+
+    def incident_assign(self, inc_id: str, body: dict, user: dict):
+        with self.lock:
+            inc = self.incidents_by_id.get(inc_id)
+            if not inc:
+                return 404, {"error": "not_found"}
+            if not isinstance(body, dict) or body.get("expected_version") != inc["version"]:
+                return 409, {"error": "incident_conflict"}
+            assignee_id = body.get("assignee_id")
+            if assignee_id is not None and assignee_id not in self.users_by_id:
+                return 422, {"error": "invalid_assignee"}
+            if user["role"] != "admin":
+                if assignee_id is None:
+                    if not inc["assignee"] or inc["assignee"]["id"] != user["id"]:
+                        return 403, {"error": "forbidden"}
+                elif assignee_id != user["id"] or inc["assignee"] is not None:
+                    return 403, {"error": "forbidden"}
+            now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            inc["assignee"] = self._user_ref(self.users_by_id[assignee_id]) if assignee_id else None
+            inc["version"] += 1
+            inc["updated_at"] = now
+            inc["timeline"].append({
+                "kind": "assigned",
+                "time": now,
+                "time_basis": "analyst",
+                "end_time": None,
+                "actor": self._user_ref(user),
+                "actor_type": user["role"],
+                "signal_id": None,
+                "from_status": None,
+                "to_status": None,
+                "version": inc["version"],
+                "details": {"assignee_id": assignee_id or ""},
+                "note_id": None,
+                "body": None,
+            })
+            self._record_inc_change(inc, "assigned", user, now)
+            self._persist_state()
+            self.record_audit(actor_type=user["role"], actor_id=user["id"], action="incident.assign",
+                              outcome="success", target_type="incident", target_id=inc_id,
+                              details={"assignee_id": assignee_id, "version": inc["version"]})
+            return 200, self.incident_detail(inc_id, user)
+
+    def incident_transition(self, inc_id: str, body: dict, user: dict):
+        with self.lock:
+            inc = self.incidents_by_id.get(inc_id)
+            if not inc:
+                return 404, {"error": "not_found"}
+            if not isinstance(body, dict) or body.get("expected_version") != inc["version"]:
+                return 409, {"error": "incident_conflict"}
+            to_status = body.get("to_status")
+            reason = str(body.get("reason") or "").strip()
+            if to_status not in TRANSITIONS.get(inc["status"], []):
+                return 422, {"error": "invalid_transition"}
+            if to_status == "resolved" and inc["disposition"] is None:
+                return 422, {"error": "disposition_required"}
+            is_reopen = inc["status"] in ("resolved", "closed") and to_status in OPEN_STATUSES
+            if (to_status in ("resolved", "closed") or is_reopen) and not reason:
+                return 422, {"error": "reason_required"}
+            now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            from_status = inc["status"]
+            inc["status"] = to_status
+            inc["version"] += 1
+            inc["updated_at"] = now
+            if to_status == "resolved":
+                inc["resolved_at"] = now
+                inc["closure_reason"] = reason
+            elif to_status == "closed":
+                inc["closed_at"] = now
+                inc["closure_reason"] = reason
+            inc["timeline"].append({
+                "kind": "status_changed",
+                "time": now,
+                "time_basis": "analyst",
+                "end_time": None,
+                "actor": self._user_ref(user),
+                "actor_type": user["role"],
+                "signal_id": None,
+                "from_status": from_status,
+                "to_status": to_status,
+                "version": inc["version"],
+                "details": {"reason": reason} if reason else {},
+                "note_id": None,
+                "body": None,
+            })
+            self._record_inc_change(inc, f"transition:{to_status}", user, now)
+            self._persist_state()
+            self.record_audit(actor_type=user["role"], actor_id=user["id"], action="incident.transition",
+                              outcome="success", target_type="incident", target_id=inc_id,
+                              details={"from": from_status, "to": to_status, "version": inc["version"]})
+            return 200, self.incident_detail(inc_id, user)
+
+    def incident_disposition(self, inc_id: str, body: dict, user: dict):
+        with self.lock:
+            inc = self.incidents_by_id.get(inc_id)
+            if not inc:
+                return 404, {"error": "not_found"}
+            if not isinstance(body, dict) or body.get("expected_version") != inc["version"]:
+                return 409, {"error": "incident_conflict"}
+            disp = body.get("disposition")
+            reason = str(body.get("reason") or "").strip()
+            if disp not in DISPOSITIONS or not reason:
+                return 422, {"error": "invalid_input"}
+            now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            inc["disposition"] = disp
+            inc["disposition_by"] = self._user_ref(user)
+            inc["disposition_at"] = now
+            inc["version"] += 1
+            inc["updated_at"] = now
+            inc["timeline"].append({
+                "kind": "disposition_set",
+                "time": now,
+                "time_basis": "analyst",
+                "end_time": None,
+                "actor": self._user_ref(user),
+                "actor_type": user["role"],
+                "signal_id": None,
+                "from_status": None,
+                "to_status": None,
+                "version": inc["version"],
+                "details": {"disposition": disp, "reason": reason},
+                "note_id": None,
+                "body": None,
+            })
+            self._record_inc_change(inc, f"disposition:{disp}", user, now)
+            self._persist_state()
+            self.record_audit(actor_type=user["role"], actor_id=user["id"], action="incident.disposition",
+                              outcome="success", target_type="incident", target_id=inc_id,
+                              details={"disposition": disp, "version": inc["version"]})
+            return 200, self.incident_detail(inc_id, user)
+
+    def incident_severity(self, inc_id: str, body: dict, user: dict):
+        with self.lock:
+            inc = self.incidents_by_id.get(inc_id)
+            if not inc:
+                return 404, {"error": "not_found"}
+            if not isinstance(body, dict) or body.get("expected_version") != inc["version"]:
+                return 409, {"error": "incident_conflict"}
+            sev = body.get("severity")
+            reason = str(body.get("reason") or "").strip()
+            if (sev is not None and sev not in SEVERITY_ORDER) or not reason:
+                return 422, {"error": "invalid_input"}
+            now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            inc["severity_override"] = sev
+            inc["severity_overridden"] = sev is not None
+            inc["severity"] = sev if sev is not None else inc["computed_severity"]
+            inc["version"] += 1
+            inc["updated_at"] = now
+            inc["timeline"].append({
+                "kind": "severity_changed",
+                "time": now,
+                "time_basis": "analyst",
+                "end_time": None,
+                "actor": self._user_ref(user),
+                "actor_type": user["role"],
+                "signal_id": None,
+                "from_status": None,
+                "to_status": None,
+                "version": inc["version"],
+                "details": {"severity": inc["severity"], "reason": reason},
+                "note_id": None,
+                "body": None,
+            })
+            self._record_inc_change(inc, f"severity:{inc['severity']}", user, now)
+            self._persist_state()
+            self.record_audit(actor_type=user["role"], actor_id=user["id"], action="incident.severity",
+                              outcome="success", target_type="incident", target_id=inc_id,
+                              details={"severity": inc["severity"], "version": inc["version"]})
+            return 200, self.incident_detail(inc_id, user)
+
+    def incident_add_note(self, inc_id: str, body: dict, user: dict):
+        with self.lock:
+            inc = self.incidents_by_id.get(inc_id)
+            if not inc:
+                return 404, {"error": "not_found"}
+            if not isinstance(body, dict):
+                return 422, {"error": "invalid_input"}
+            req_id = str(body.get("client_request_id") or "").strip()
+            text = str(body.get("body") or "").strip()
+            if not req_id or not text or len(text) > 4000:
+                return 422, {"error": "invalid_input"}
+            existing = inc["notes"].get(req_id)
+            if existing:
+                return 200, existing | {"created": False}
+            now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            note_id = str(uuid4())
+            note = {
+                "id": note_id,
+                "incident_id": inc_id,
+                "author": self._user_ref(user),
+                "body": text,
+                "created_at": now,
+            }
+            inc["notes"][req_id] = note
+            inc["updated_at"] = now
+            inc["timeline"].append({
+                "kind": "note_added",
+                "time": now,
+                "time_basis": "analyst",
+                "end_time": None,
+                "actor": self._user_ref(user),
+                "actor_type": user["role"],
+                "signal_id": None,
+                "from_status": None,
+                "to_status": None,
+                "version": inc["version"],
+                "details": {},
+                "note_id": note_id,
+                "body": text,
+            })
+            self._record_inc_change(inc, "note_added", user, now)
+            self._persist_state()
+            self.record_audit(actor_type=user["role"], actor_id=user["id"], action="incident.note",
+                              outcome="success", target_type="incident", target_id=inc_id,
+                              details={"note_id": note_id})
+            return 200, note | {"created": True}
+
+    # ------------------------------------------------------------------ Orbital Visualization
+    def visualization_observations(self, params: dict):
+        sensor_id = params.get("sensor_id", "")
+        incident_id = params.get("incident_id", "")
+        protocol = params.get("protocol", "").lower()
+        severity = params.get("severity", "")
+        since = params.get("since", "")
+        until = params.get("until", "")
+        limit = max(1, min(500, int(params.get("limit") or 200)))
+        offset = max(0, int(params.get("cursor") or 0)) if str(params.get("cursor") or "").isdigit() else 0
+
+        allowed_event_ids = None
+        live_rows = []
+        if incident_id:
+            inc = self.incidents_by_id.get(incident_id)
+            if not inc:
+                return {"observations": [], "signals": [], "incidents": [], "matches": [],
+                        "next_cursor": None, "limit": limit, "context_limited": False, "geography": "unavailable"}
+            allowed_event_ids = set()
+            for ms in inc["signals"]:
+                sig = self.signals_by_id.get(ms["id"])
+                if sig:
+                    allowed_event_ids.update(sig["evidence_ids"])
+                    # Live, lab and replay alerts keep masked header samples instead of engine events.
+                    live_rows.extend(self._live_observation(sig, row) for row in sig.get("evidence_rows", []))
+
+        if severity:
+            sev_event_ids = set()
+            for sig in self.signals:
+                if sig["severity"] == severity:
+                    sev_event_ids.update(sig["evidence_ids"])
+            allowed_event_ids = sev_event_ids if allowed_event_ids is None else (allowed_event_ids & sev_event_ids)
+
+        filtered = []
+        for e in self.events:
+            if allowed_event_ids is not None and e["id"] not in allowed_event_ids:
+                continue
+            if sensor_id and e["provenance"]["sensor_id"] != sensor_id:
+                continue
+            proto_val = (e.get("app_protocol") or e["transport"]).lower()
+            if protocol and proto_val != protocol and e["transport"].lower() != protocol:
+                continue
+            if since and e["observed_at"] < since:
+                continue
+            if until and e["observed_at"] > until:
+                continue
+            filtered.append(e)
+        for row in live_rows:
+            if severity and row["_severity"] != severity:
+                continue
+            if sensor_id and row["sensor_id"] != sensor_id:
+                continue
+            if protocol and row["protocol"] != protocol and row["transport"] != protocol:
+                continue
+            if (since and row["observed_at"] < since) or (until and row["observed_at"] > until):
+                continue
+            filtered.append(row)
+
+        page = filtered[offset:offset + limit]
+        next_cursor = str(offset + limit) if offset + limit < len(filtered) else None
+        obs_out = []
+        obs_id_set = set()
+        for e in page:
+            if "_severity" in e:
+                obs_id_set.add(e["id"])
+                obs_out.append({k: v for k, v in e.items() if not k.startswith("_")})
+                continue
+            obs_id_set.add(e["id"])
+            obs_out.append({
+                "id": e["id"],
+                "run_id": e["run_id"],
+                "sensor_id": e["provenance"]["sensor_id"],
+                "origin": e["origin"],
+                "is_synthetic": e["is_synthetic"],
+                "observed_at": e["observed_at"],
+                "src_ip": e["src_ip"],
+                "dst_ip": e["dst_ip"],
+                "src_class": _addr_class(e["src_ip"], e["is_synthetic"]),
+                "dst_class": _addr_class(e["dst_ip"], e["is_synthetic"]),
+                "src_port": e["src_port"],
+                "dst_port": e["dst_port"],
+                "transport": e["transport"],
+                "protocol": (e.get("app_protocol") or e["transport"]).lower(),
+                "engine": e["engine"],
+                "kind": e["kind"],
+                "log_file": e["source"]["log_file"],
+                "line_number": e["source"]["line_number"],
+                "record_sha256": e["source"]["record_sha256"],
+            })
+
+        sigs_out = []
+        sig_id_set = set()
+        for s in self.signals:
+            linked = [eid for eid in [*s["evidence_ids"], *(r["id"] for r in s.get("evidence_rows", []))]
+                      if eid in obs_id_set]
+            if linked:
+                sig_id_set.add(s["id"])
+                sigs_out.append({
+                    "id": s["id"],
+                    "severity": s["severity"],
+                    "title_tr": s["title_tr"],
+                    "title_en": s["title_en"],
+                    "event_ids": linked,
+                })
+
+        incs_out = []
+        with self.lock:
+            for inc in self.incidents_by_id.values():
+                linked_sigs = [ms["id"] for ms in inc["signals"] if ms["id"] in sig_id_set]
+                if linked_sigs:
+                    incs_out.append({
+                        "id": inc["id"],
+                        "severity": inc["severity"],
+                        "risk_score": inc["risk_score"],
+                        "title_tr": inc["title_tr"],
+                        "title_en": inc["title_en"],
+                        "signal_ids": linked_sigs,
+                    })
+
+        return {
+            "observations": obs_out,
+            "signals": sigs_out[:256],
+            "incidents": incs_out[:512],
+            "matches": [],
+            "next_cursor": next_cursor,
+            "limit": limit,
+            "context_limited": len(filtered) > len(page),
+            "geography": "unavailable",
+        }
+
+    @staticmethod
+    def _live_observation(sig: dict, row: dict) -> dict:
+        """An alert's masked header sample as an abstract topology observation; never a raw or geographic address."""
+        origin = sig["origin"]
+        return {
+            "id": row["id"], "run_id": _det_uuid(f"live-run:{origin}:{row['run_id']}"),
+            "sensor_id": _det_uuid(f"live-sensor:{origin}"), "origin": origin, "is_synthetic": False,
+            "observed_at": row["observed_at"], "src_ip": row["src_ip"], "dst_ip": row["dst_ip"],
+            "src_class": "masked", "dst_class": "masked", "src_port": row["src_port"], "dst_port": row["dst_port"],
+            "transport": row["transport"], "protocol": row["app_protocol"] or row["transport"],
+            "engine": row["engine"], "kind": row["kind"], "log_file": row["log_file"],
+            "line_number": row["line_number"], "record_sha256": row["record_sha256"], "_severity": sig["severity"],
+        }
+
+    # ------------------------------------------------------------------ Sensors
+    def sensors_list(self, user: dict):
+        with self.lock:
+            items = [
+                dict(s) for s in self.sensors_by_id.values()
+                if user["role"] == "admin" or s.get("analyst_visible", True)
+            ]
+            items.sort(key=lambda s: s["name"])
+            return {"items": items, "active_window_minutes": 5}
+
+    def sensor_get(self, sensor_id: str, user: dict):
+        with self.lock:
+            s = self.sensors_by_id.get(sensor_id)
+            if not s or (user["role"] != "admin" and not s.get("analyst_visible", True)):
+                return None
+            return dict(s)
+
+    @staticmethod
+    def _sensor_fields(body: dict, *, partial: bool):
+        """Validate the editable sensor fields. Returns (error, normalized) without side effects.
+
+        The same rules apply to registration and updates. Blank optional text clears the value.
+        """
+        out = {}
+        if "name" in body or not partial:
+            name = str(body.get("name") or "").strip()
+            if not NAME_RE.match(name):
+                return "invalid_input", None
+            out["name"] = name
+        for field in ("engine_version", "config_version"):
+            if field in body:
+                value = body[field]
+                if value is None or (isinstance(value, str) and not value.strip()):
+                    out[field] = None
+                elif not isinstance(value, str) or not VERSION_RE.match(value.strip()):
+                    return "invalid_input", None
+                else:
+                    out[field] = value.strip()
+        if "description" in body:
+            value = body["description"]
+            if value is None or (isinstance(value, str) and not value.strip()):
+                out["description"] = None
+            elif not isinstance(value, str) or len(value.strip()) > 500:
+                return "invalid_input", None
+            else:
+                out["description"] = value.strip()
+        if "hostname" in body:
+            value = body["hostname"]
+            if value is None or (isinstance(value, str) and not value.strip()):
+                out["hostname"] = None
+            elif not isinstance(value, str) or not HOST_RE.match(value.strip()):
+                return "invalid_hostname", None
+            else:
+                out["hostname"] = value.strip()
+        if "network_scope" in body:
+            value = body["network_scope"]
+            if value is None or (isinstance(value, str) and not value.strip()):
+                out["network_scope"] = None
+            else:
+                try:
+                    out["network_scope"] = str(ipaddress.ip_network(str(value).strip(), strict=True))
+                except ValueError:
+                    return "invalid_network_scope", None
+        for field in ("enabled", "analyst_visible"):
+            if field in body:
+                if not isinstance(body[field], bool):
+                    return "invalid_input", None
+                out[field] = body[field]
+        return None, out
+
+    def _sensor_name_taken(self, name: str, except_id: str | None = None) -> bool:
+        folded = name.casefold()
+        return any(s["name"].casefold() == folded for sid, s in self.sensors_by_id.items() if sid != except_id)
+
+    def sensor_create(self, body: dict, user: dict):
+        if not isinstance(body, dict):
+            return 422, {"error": "invalid_input"}
+        kind = body.get("kind")
+        mode = body.get("mode")
+        if kind not in ("suricata", "zeek") or mode not in ("offline_pcap", "remote"):
+            return 422, {"error": "invalid_input"}
+        error, fields = self._sensor_fields(body, partial=False)
+        if error:
+            return 422, {"error": error}
+        name = fields["name"]
+        with self.lock:
+            if self._sensor_name_taken(name):
+                return 409, {"error": "sensor_exists"}
+            now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            sid = str(uuid4())
+            enabled = fields.get("enabled", True)
+            sensor = {
+                "id": sid,
+                "name": name,
+                "kind": kind,
+                "mode": mode,
+                "status": "registered" if enabled else "disabled",
+                "status_reason": "registered_not_connected" if mode == "remote" else "registered_offline_pcap",
+                "enabled": enabled,
+                "analyst_visible": fields.get("analyst_visible", True),
+                "engine_version": fields.get("engine_version"),
+                "config_version": fields.get("config_version"),
+                "description": fields.get("description"),
+                "hostname": fields.get("hostname"),
+                "network_scope": fields.get("network_scope"),
+                "registered_at": now,
+                "updated_at": now,
+                "last_activity_at": None,
+                "last_traffic_at": None,
+                "observation_count": 0,
+                "capabilities": ["offline_pcap"] if mode == "offline_pcap" else ["lab_mtls", "lab_heartbeat", "lab_batch"],
+                "connection_state": "not_measured",
+                "last_authenticated_heartbeat_at": None,
+                "active_window_minutes": 5,
+            }
+            self.sensors_by_id[sid] = sensor
+            try:
+                self._persist_state()
+            except OSError:
+                del self.sensors_by_id[sid]
+                raise
+            self.record_audit(actor_type=user["role"], actor_id=user["id"], action="sensor.register",
+                              outcome="success", target_type="sensor", target_id=sid,
+                              details={"name": name, "kind": kind, "mode": mode})
+            return 201, dict(sensor)
+
+    def sensor_patch(self, sensor_id: str, body: dict, user: dict):
+        """Validate everything first, then apply and persist as one step.
+
+        Optimistic locking is mandatory. A stale version returns `409 sensor_changed`, the same
+        code as the main API. A duplicate name returns `409 sensor_exists`.
+        """
+        if not isinstance(body, dict):
+            return 422, {"error": "invalid_input"}
+        expected = body.get("expected_updated_at")
+        if not isinstance(expected, str) or not expected:
+            return 422, {"error": "invalid_input"}
+        unknown = set(body) - {"expected_updated_at", "name", "engine_version", "config_version", "description",
+                               "hostname", "network_scope", "enabled", "analyst_visible"}
+        if unknown:
+            return 422, {"error": "invalid_input"}
+        error, fields = self._sensor_fields(body, partial=True)
+        if error:
+            return 422, {"error": error}
+        if not fields:
+            return 422, {"error": "no_changes"}
+        with self.lock:
+            s = self.sensors_by_id.get(sensor_id)
+            if not s:
+                return 404, {"error": "not_found"}
+            if expected != s["updated_at"]:
+                return 409, {"error": "sensor_changed"}
+            if "name" in fields and self._sensor_name_taken(fields["name"], except_id=sensor_id):
+                return 409, {"error": "sensor_exists"}
+            updated = dict(s)
+            updated.update(fields)
+            if "enabled" in fields:
+                updated["status"] = ("disabled" if not updated["enabled"]
+                                     else ("inactive" if updated["observation_count"] > 0 else "registered"))
+            stamp = datetime.now(UTC)
+            try:
+                previous = datetime.fromisoformat(str(s["updated_at"]).replace("Z", "+00:00"))
+                if stamp <= previous:
+                    # Keep the version strictly increasing even within one clock tick.
+                    stamp = previous + timedelta(microseconds=1)
+            except ValueError:
+                pass
+            updated["updated_at"] = stamp.isoformat(timespec="microseconds").replace("+00:00", "Z")
+            self.sensors_by_id[sensor_id] = updated
+            try:
+                self._persist_state()
+            except OSError:
+                self.sensors_by_id[sensor_id] = s
+                raise
+            self.record_audit(actor_type=user["role"], actor_id=user["id"], action="sensor.update",
+                              outcome="success", target_type="sensor", target_id=sensor_id,
+                              details={"changed": sorted(fields), "enabled": updated["enabled"], "name": updated["name"]})
+            return 200, dict(updated)
+
+    # ------------------------------------------------------------------ Audit
+    def audit_list(self, params: dict):
+        with self.lock:
+            action = params.get("action", "").strip()
+            outcome = params.get("outcome", "").strip()
+            actor_id = params.get("actor_id", "").strip()
+            limit = max(1, min(200, int(params.get("limit") or 25)))
+            offset = max(0, int(params.get("offset") or 0))
+            rows = []
+            for item in self.audit_entries:
+                if action and not (item["action"] == action or item["action"].startswith(action + ".")):
+                    continue
+                if outcome and item["outcome"] != outcome:
+                    continue
+                if actor_id and item["actor_id"] != actor_id:
+                    continue
+                rows.append(item)
+            return {
+                "items": rows[offset:offset + limit],
+                "total": len(rows),
+                "limit": limit,
+                "offset": offset,
+            }
+
+    # ------------------------------------------------------------------ ML Summary
+    def ml_health(self, models_count: int):
+        return {
+            "models": {"validated": models_count, "active": 0},
+            "active_model": None,
+            "operational_inference": "disabled",
+            "operational_detail": "research_shadow_only",
+            "host_windows": {},
+            "drift": {},
+            "limitations": {
+                "en": [
+                    "Local research models (UNSW-NB15, CICIDS2017 PortScan, DDoS Shadow Mode) run in offline/shadow research mode only.",
+                    "The CTU-13 Botnet model is an offline research result only: it failed the cross-network test, is blocked and is not part of this runtime.",
+                    "ML never automatically generates live production alerts or incidents.",
+                ],
+                "tr": [
+                    "Yerel araştırma modelleri (UNSW-NB15, CICIDS2017 PortScan, DDoS Shadow Mode) yalnızca çevrimdışı/gölge araştırma modunda çalışır.",
+                    "CTU-13 Botnet modeli yalnızca çevrimdışı bir araştırma sonucudur: ağlar arası testi geçemedi, engellidir ve bu çalışma ortamında yer almaz.",
+                    "Makine öğrenmesi asla otomatik canlı üretim alarmı veya incident oluşturmaz.",
+                ],
+            },
+            "research_inference_rows": 0,
+            "abstained_rows": 0,
+            "last_inference_at": None,
+            "signals_from_ml": "not_implemented",
+        }

@@ -1,0 +1,11 @@
+burners: 1985 1986 1988 1989
+1 exit=0 63 passed in 5.86s
+2 exit=0 63 passed in 5.81s
+3 exit=0 63 passed in 5.92s
+4 exit=0 63 passed in 5.82s
+5 exit=0 63 passed in 5.75s
+6 exit=0 63 passed in 5.80s
+7 exit=0 63 passed in 5.93s
+8 exit=0 63 passed in 5.91s
+9 exit=0 63 passed in 5.75s
+10 exit=0 63 passed in 5.88s

@@ -192,3 +192,12 @@ export function validateSensorForm(values: SensorFormValues): SensorFieldError[]
 
 /** Blank optional text becomes `null` (clears the value on PATCH). */
 export const blankToNull = (v: string): string | null => (v.trim() === "" ? null : v.trim());
+
+/**
+ * Whether an update failure means the record changed since it was loaded. Both the main API and the
+ * local Windows API report a stale `expected_updated_at` as `sensor_changed`. A duplicate name is
+ * `sensor_conflict` on the main API and `sensor_exists` on the Windows API.
+ */
+export function isStaleSensorUpdate(code: string | null): boolean {
+  return code === "sensor_changed";
+}

@@ -25,9 +25,11 @@ const securityHeaders = [
 const apiOrigin = resolveApiOrigin(process.env.AGNOBET_API_INTERNAL_URL);
 const distDir=process.env.AGNOBET_WEB_DIST_DIR??".next";
 if(!/^\.next(?:-phase5c-[a-f0-9]{12})?$/.test(distDir))throw new Error("Dedicated Next build directory required");
+const windowsLive = process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1";
 
 const nextConfig: NextConfig = {
   distDir,
+  ...(windowsLive ? { output: "standalone" } : {}),
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: { root: repoRoot },

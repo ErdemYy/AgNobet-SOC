@@ -8,6 +8,7 @@ import { format } from "@/lib/format";
 import { errorMessage } from "@/lib/error-messages";
 import {
   blankToNull,
+  isStaleSensorUpdate,
   registerSensor,
   SENSOR_KINDS,
   SENSOR_MODES,
@@ -139,8 +140,10 @@ export function SensorForm({
     setBusy(false);
 
     if (!result.ok) {
-      setApiError(errorMessage(labels.errors, result.failure));
-      setConflict(apiFailureCode(result.failure) === "sensor_changed");
+      const code = apiFailureCode(result.failure);
+      const changed = editing && isStaleSensorUpdate(code);
+      setApiError(changed ? labels.errors.sensor_changed : errorMessage(labels.errors, result.failure));
+      setConflict(changed);
       return;
     }
     if (editing) {

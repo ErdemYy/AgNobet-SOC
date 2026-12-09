@@ -1,31 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Outfit, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { getDictionary, getLocale } from "@/i18n/server";
 
+// Fonts are self-hosted (./fonts.css): the build and the Windows SOC never fetch from the network.
+import "./fonts.css";
 import "./globals.css";
-
-const poppins = Poppins({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
-const outfit = Outfit({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = getDictionary(await getLocale());
@@ -47,7 +27,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
   return (
-    <html lang={locale} className={`${poppins.variable} ${outfit.variable} ${jetbrains.variable}`}>
+    <html lang={locale}>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

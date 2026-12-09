@@ -1,0 +1,71 @@
+{
+  "alertId": "2a14f2f2-bbe0-4468-9344-5f0686d066a2",
+  "incidentId": "e090814d-051d-5a4a-b9fb-b6eb0c4ad984",
+  "before": {
+    "occurrences": 1,
+    "alertLastSeen": "2026-12-09T13:50:00Z",
+    "incidentLastObserved": "2026-12-09T13:50:00Z",
+    "incidentSeverity": "high",
+    "timeline": 2,
+    "version": 1
+  },
+  "steps": [
+    {
+      "offsetSeconds": 60,
+      "signalSeverity": "medium",
+      "decision": "merged",
+      "sameAlert": true,
+      "occurrences": 2,
+      "alertSeverity": "high",
+      "alertLastSeen": "2026-12-09T13:51:00Z",
+      "incidentLastObserved": "2026-12-09T13:51:00Z",
+      "incidentSeverity": "high",
+      "incidentStatus": "new",
+      "timeline": 3,
+      "lastTimeline": {
+        "type": null,
+        "details": {
+          "detector": "portscan_behavior",
+          "severity": "high",
+          "evidence_count": 8,
+          "alert_id": "2a14f2f2-bbe0-4468-9344-5f0686d066a2",
+          "occurrences": 2,
+          "merged": true
+        }
+      },
+      "incidentError": null,
+      "labIncidents": 1
+    },
+    {
+      "offsetSeconds": 120,
+      "signalSeverity": "high",
+      "decision": "merged",
+      "sameAlert": true,
+      "occurrences": 3,
+      "alertSeverity": "high",
+      "alertLastSeen": "2026-12-09T13:53:00Z",
+      "incidentLastObserved": "2026-12-09T13:53:00Z",
+      "incidentSeverity": "high",
+      "incidentStatus": "new",
+      "timeline": 4,
+      "lastTimeline": {
+        "type": null,
+        "details": {
+          "detector": "portscan_behavior",
+          "severity": "high",
+          "evidence_count": 8,
+          "alert_id": "2a14f2f2-bbe0-4468-9344-5f0686d066a2",
+          "occurrences": 3,
+          "merged": true
+        }
+      },
+      "incidentError": null,
+      "labIncidents": 1
+    }
+  ],
+  "afterRestart": {
+    "incidentLastObserved": "2026-12-09T13:53:00Z",
+    "timeline": 4
+  },
+  "liveProfileUnchanged": true
+}

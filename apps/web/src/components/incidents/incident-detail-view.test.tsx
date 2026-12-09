@@ -249,6 +249,13 @@ describe("IncidentDetailView: timeline", () => {
     expect(document.body.querySelector("script, img")).toBeNull();
   });
 
+  it("renders a Windows note_added entry with a body and deduplicates repeated note IDs", async () => {
+    const note = { ...TIMELINE.entries.at(-1), kind: "note_added", body: "Windows analyst note" };
+    ui(routes({ [`GET ${BASE}/timeline`]: () => json(200, { ...TIMELINE, entries: [note, note] }) }));
+    expect(await screen.findByTestId("timeline-note-body")).toHaveTextContent("Windows analyst note");
+    expect(screen.getAllByTestId("timeline-note-body")).toHaveLength(1);
+  });
+
   it("states a truncated timeline and has its own error state with retry", async () => {
     let n = 0;
     ui(routes({ [`GET ${BASE}/timeline`]: () => (++n === 1 ? json(500, { error: "boom" }) : json(200, { ...TIMELINE, truncated: true })) }));
@@ -278,7 +285,8 @@ describe("IncidentDetailView: evidence and provenance", () => {
     const run = within(box).getByTestId("evidence-run");
     expect(within(run).getByTestId("evidence-pcap")).toHaveTextContent("agnobet-correlation-scenarios.pcap");
     const hash = within(run).getByTestId("evidence-pcap-hash");
-    expect(hash.textContent).toBe(`${"cd".repeat(8)}…`);
+    expect(within(hash).getByText(`${"cd".repeat(8)}…`)).toBeVisible();
+    expect(within(hash).getByRole("button")).toHaveAccessibleName(expect.stringContaining("cd".repeat(32)));
     expect(hash).toHaveAttribute("title", "cd".repeat(32));
     expect(run).toHaveTextContent("Suricata 7.0.8 · Zeek 7.0.4");
     expect(run).toHaveTextContent("Laboratuvar kaydı");
@@ -288,7 +296,7 @@ describe("IncidentDetailView: evidence and provenance", () => {
     const row = within(box).getByTestId("evidence-observation-row");
     expect(row).toHaveTextContent("zeek · flow/conn");
     expect(within(row).getByTestId("evidence-source")).toHaveTextContent("conn.log:7");
-    expect(within(row).getByTestId("evidence-hash").textContent).toBe(`${"ab".repeat(6)}…`);
+    expect(within(within(row).getByTestId("evidence-hash")).getByText(`${"ab".repeat(6)}…`)).toBeVisible();
     expect(within(row).getByTestId("evidence-hash")).toHaveAttribute("title", "ab".repeat(32));
     expect(row).toHaveTextContent("10.30.0.66:40000 → 10.30.0.80:20");
   });

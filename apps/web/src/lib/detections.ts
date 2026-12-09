@@ -11,7 +11,10 @@ import { bool, isRec, num, oneOf, str, type Rec } from "./validate";
 
 export const DETECTOR_IDS = ["port_scan", "ssh_bruteforce", "beaconing", "dns_tunneling", "dga", "outbound_transfer"] as const;
 export const SEVERITIES = ["info", "low", "medium", "high", "critical"] as const;
-export const SIGNAL_ORIGINS = ["derived", "lab_simulation"] as const;
+export const SIGNAL_ORIGINS = ["derived", "lab_simulation", "live", "lab_live", "offline_replay"] as const;
+/** Origins added by the live IDS; older APIs omit their counters, which then read as zero. */
+export const ALERT_ORIGINS = ["live", "lab_live", "offline_replay"] as const;
+export const OPTIONAL_ORIGINS: readonly string[] = ALERT_ORIGINS;
 export const PAGE_SIZE = 25;
 
 export type DetectorId = (typeof DETECTOR_IDS)[number];
@@ -159,7 +162,7 @@ function counts<K extends string>(v: unknown, keys: readonly K[]): Record<K, num
   if (!isRec(v)) return null;
   const out = {} as Record<K, number>;
   for (const k of keys) {
-    const n = num(v[k]);
+    const n = v[k] === undefined && OPTIONAL_ORIGINS.includes(k) ? 0 : num(v[k]);
     if (n === null) return null;
     out[k] = n;
   }

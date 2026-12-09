@@ -62,6 +62,7 @@ export const appTr = {
 
   sensors: {
     operations: sensorOperationsTr,
+    windowsOperationsUnavailable: "Bu Windows profili sensör envanteri yönetimini destekler. Uzak sensör kaydı için güven kurulumu ve bağlantı doğrulaması kullanılamıyor.",
     panel: { search: "Sensör ara", searchHint: "Ad, açıklama veya ana makine", all: "Tümü", source: "Kaynak", traffic: "Trafik kanıtı", heartbeat: "Heartbeat", trust: "Güven ve sertifika", noMatch: "Filtrelerle eşleşen sensör yok.", clear: "Filtreleri temizle", previous: "Önceki", next: "Sonraki", rows: "{total} kayıttan {from}–{to} arası", missing: "Kanıt yok", openEvidence: "Sensör gözlemlerini Yörünge’de aç", identity: "Kimlik kaydı", capabilityHint: "Kaynak seçimi kullanılabilen işlemleri belirler. Laboratuvar işlemleri yetkili güven ilişkisi ve izole dinleyici gerektirir.", capabilities: { offline_pcap: "Çevrimdışı PCAP", lab_mtls: "Lab mTLS", lab_heartbeat: "Lab heartbeat", lab_batch: "Lab fixture kabulü" } },
     metaTitle: "Sensörler",
     metaDescription: "Kayıtlı sensörler ve kanıta dayalı durumları.",
@@ -82,6 +83,9 @@ export const appTr = {
       error: "Hata",
     },
     reasons: {
+      offline_pcap_verified_live_engine_blocked: "Doğrulanmış çevrimdışı PCAP gözlemleri mevcut. Canlı motor etkin değil.",
+      registered_not_connected: "Sensör envantere kayıtlı. Kimliği doğrulanmış bağlantı ölçülmedi.",
+      registered_offline_pcap: "Çevrimdışı PCAP analizi için kayıtlı. Henüz PCAP gözlemi kaydedilmedi.",
       no_data_yet: "Bu sensöre atfedilen hiçbir gözlem henüz kalıcılaştırılmadı.",
       no_ingestion_path: "Genel uzak veri alımı kapalı; envanter kaydı doğrulanmış sensör bağlantısı değildir.",
       recent_data: "Son {minutes} dakika içinde bu sensöre atfedilen gözlemler kalıcılaştırıldı.",
@@ -122,6 +126,10 @@ export const appTr = {
     },
     errors: {
       sensor_changed: "Düzenleme sırasında sensör değişti. İşlemi yinelemeden önce güncel kaydı yükleyin.",
+      sensor_exists: "Bu adla kayıtlı bir sensör zaten var.",
+      invalid_network_scope: "Uç adresi bitleri sıfır olan geçerli bir ağ CIDR değeri girin.",
+      invalid_hostname: "Geçerli bir ana makine adı girin.",
+      invalid_input: "API gönderilen değerleri reddetti. Alanları kontrol edin.",
       internal_error: "Sensör servisinde bir hata oluştu.",
       sensor_conflict: "Bu ad zaten kullanılıyor ya da bu tür için çevrimdışı PCAP sensörü zaten kayıtlı (her tür için bir tane).",
       validation_error: "Girilen değerler API tarafından reddedildi. Alanları denetleyin.",
@@ -332,6 +340,9 @@ export const appTr = {
         user: "Kullanıcı yönetimi (user)",
         sensor: "Sensör (sensor)",
         access: "Erişim reddi (access)",
+        incident: "Olay yönetimi",
+        replay: "Çevrimdışı replay",
+        capture: "Paket yakalama",
       },
       outcomes: { success: "Başarılı", failure: "Başarısız", denied: "Reddedildi" },
       columns: {

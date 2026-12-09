@@ -55,3 +55,8 @@ Thumbs.db
 # (node_modules/next/dist/server/lib/generate-agent-files.js). It is not a
 # project instruction file, so it stays local and untracked.
 /apps/web/AGENTS.md
+
+# Offline-replay showcase reused from a verified Windows package (stage_showcase.py).
+# Derived CICIDS2017 excerpts stay local; integrity is pinned in code, not in git.
+/deploy/professional-live/showcase/
+/deploy/professional-live/cicids2017-evaluation.json

@@ -10,7 +10,7 @@ import { formatDateTime } from "@/lib/format";
 import { getSensor, type Sensor } from "@/lib/sensors";
 
 import { Skeleton } from "../telemetry/shared";
-import { Button } from "../ui/primitives";
+import { Button, Notice } from "../ui/primitives";
 import { SensorForm } from "./sensor-form";
 import { SensorOperationsPanel } from "./sensor-operations";
 import { reasonText, SensorCapabilities, SensorStatusChip, type SensorLabels } from "./sensor-status";
@@ -36,6 +36,7 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
   const { request, isAdmin } = useSession();
   const [state, setState] = useState<State>({ status: "loading" });
   const [editing, setEditing] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [revision, setRevision] = useState(0);
   const t = labels;
   const d = t.detail;
@@ -56,6 +57,7 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
 
   function refresh() {
     setEditing(false);
+    setSaved(false);
     setState({ status: "loading" });
     setRevision(value => value + 1);
   }
@@ -128,7 +130,9 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
             </div>
           </section>
 
-          <SensorOperationsPanel key={state.sensor.updated_at} sensor={state.sensor} labels={t.operations} identityLabel={t.panel.identity}/>
+          {process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1"
+            ? <Notice live={false}>{t.windowsOperationsUnavailable}</Notice>
+            : <SensorOperationsPanel key={state.sensor.updated_at} sensor={state.sensor} labels={t.operations} identityLabel={t.panel.identity}/>}
           <section className="card-surface p-5 sm:p-7" aria-labelledby="evidence-title">
             <h2 id="evidence-title" className="section-index">
               {d.evidence}
@@ -157,11 +161,12 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
                 {d.metadata}
               </h2>
               {isAdmin && !editing && (
-                <Button onClick={() => setEditing(true)} data-testid="sensor-edit">
+                <Button onClick={() => { setSaved(false); setEditing(true); }} data-testid="sensor-edit">
                   {d.edit}
                 </Button>
               )}
             </div>
+            {saved && <div className="mt-4"><Notice tone="success" testId="sensor-edit-saved">{t.form.updated}</Notice></div>}
             {editing && isAdmin ? (
               <div className="mt-5">
                 <h3 className="font-display text-xl font-semibold text-fg">{d.editTitle}</h3>
@@ -174,6 +179,7 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
                   onSaved={(saved) => {
                     setState({ status: "ready", sensor: saved, windowMinutes: state.windowMinutes });
                     setEditing(false);
+                    setSaved(true);
                   }}
                 />
               </div>

@@ -32,6 +32,7 @@ export function reasonText(reason: string, labels: SensorLabels, windowMinutes: 
 export function SensorCapabilities({ mode, capabilities, labels }: {
   mode: Sensor["mode"]; capabilities?: readonly SensorCapability[]; labels: SensorLabels;
 }) {
+  if (mode === "remote" && process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1") return null;
   return <ul className="flex min-w-0 flex-wrap gap-1" aria-label={labels.panel.source}>
     {(capabilities ?? MODE_CAPABILITIES[mode]).map(capability =>
       <li key={capability}><Chip tone="muted">{labels.panel.capabilities[capability]}</Chip></li>

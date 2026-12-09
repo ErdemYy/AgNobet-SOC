@@ -8,8 +8,10 @@ import { STATE_TONE } from "./status-pill";
 export interface StatusPanelLabels {
   states: Record<ConnectionState, string>;
   stateHints: Record<ConnectionState, string>;
-  components: { api: string; database: string; redis: string };
+  components: { api: string; database: string; redis: string; localStore: string };
   componentStates: Record<ComponentState, string>;
+  restrictionsTitle: string;
+  restrictions: Record<string, string>;
   lastChecked: string;
   never: string;
   retry: string;
@@ -20,6 +22,7 @@ const COMPONENT_TONE: Record<ComponentState, string> = {
   degraded: "text-warning",
   down: "text-danger",
   unknown: "text-muted",
+  not_used: "text-muted",
 };
 
 export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; locale: string }) {
@@ -30,7 +33,12 @@ export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; loc
 
   const rows = [
     { key: "api", name: labels.components.api, state: health.api },
-    { key: "database", name: labels.components.database, state: health.database },
+    {
+      key: "database",
+      // The Windows profile has no PostgreSQL: its readiness check measures the local JSON store.
+      name: health.databaseKind === "local_json_store" ? labels.components.localStore : labels.components.database,
+      state: health.database,
+    },
     { key: "redis", name: labels.components.redis, state: health.redis },
   ] as const;
 
@@ -62,6 +70,16 @@ export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; loc
           </div>
         ))}
       </dl>
+      {health.restrictions && health.restrictions.length > 0 && (
+        <div className="border-t border-line px-5 py-3.5 sm:px-6" data-testid="status-restrictions">
+          <p className="text-sm text-fg">{labels.restrictionsTitle}</p>
+          <ul className="mt-1.5 space-y-1 text-xs text-muted">
+            {health.restrictions.map((code) => (
+              <li key={code} data-code={code}>{Object.hasOwn(labels.restrictions, code) ? labels.restrictions[code] : code}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p className="border-t border-line px-5 py-3 font-mono text-[11px] text-muted sm:px-6">
         {labels.lastChecked}: <time dateTime={health.checkedAt ?? undefined}>{checked}</time>
       </p>

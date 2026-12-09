@@ -1,0 +1,886 @@
+"""Loopback API profile for the original Next.js SOC on Windows."""
+
+from collections import deque
+from datetime import UTC, datetime, timedelta
+from http.cookies import CookieError, SimpleCookie
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+import secrets
+import socket
+import tempfile
+import threading
+import time
+from urllib.parse import parse_qs, unquote, urlsplit
+from uuid import uuid4
+
+from capture import Capture, CaptureError
+from live_alerts import AlertEngine
+from live_measurement import ConsentError, ConsentStore, ValidationStore
+from live_ids import DETECTORS as IDS_DETECTORS, GATES as IDS_GATES, hmac_mask, matrix as ids_matrix, run_replay
+from model_lab import ROOT, ModelError, inputs, registry, validate_fixture
+from model_runtime import ModelRuntime, RuntimeFailure
+from pcap_features import FEATURES as PCAP_FEATURES, SCHEMA as PCAP_SCHEMA
+from showcase import catalog as showcase_catalog
+from soc_api import RESPONSES
+from soc_contract import build_soc_event, resolve_detection_conflicts
+from soc_engine import LocalSocStore, USERNAME_RE
+from windows_budget import MIB, HOST_RESERVE, COMMIT_RESERVE, keep_running, snapshot
+
+WEB_PORT = 47631
+API_PORT = 47632
+WEB_HOST = f"127.0.0.1:{WEB_PORT}"
+API_HOST = f"127.0.0.1:{API_PORT}"
+WEB_ORIGIN = f"http://{WEB_HOST}"
+COOKIE = "__Host-agnobet_session"
+SESSION_SECONDS = 3600
+EVIDENCE_LIMIT = 64 * 1024
+LIVE = "/windows/live"
+MODELS = "/windows/models"
+REPLAY = "/windows/replay"
+IDS = "/windows/ids"
+IDS_REPLAY_CASES = ("portscan", "dos", "ddos")
+IDS_REPLAY_PACKETS = 50_000
+CICIDS_EVALUATION = "cicids2017-evaluation.json"
+
+
+def cicids_summary(root):
+    path = root / CICIDS_EVALUATION
+    if not path.is_file():
+        return None
+    with path.open("rb") as file:
+        raw = file.read(131_073)
+    if len(raw) > 131_072:
+        raise ValueError("CICIDS2017 evaluation exceeds the size limit")
+    report = json.loads(raw)
+    if report["source"] != "CICIDS2017" or report["schema"] != PCAP_SCHEMA or tuple(report["features"]) != PCAP_FEATURES:
+        raise ValueError("CICIDS2017 feature schema mismatch")
+    test = report["Wednesday_to_Friday"]
+    metrics = test.get("test_unique_unambiguous")
+    return {"schema": PCAP_SCHEMA, "source": "offline_cicids2017_evaluation",
+            "quality": test["status"], "macroF1": metrics["macro_f1"] if metrics else None,
+            "attackRecall": metrics["classes"]["attack"]["recall"] if metrics else None}
+
+
+# Network write failures that mean the client went away. They are not service errors.
+CLIENT_GONE = (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)
+
+
+class ClientDisconnected(Exception):
+    """The client closed the connection while a response was being written.
+
+    Deliberately not an OSError, so request handlers that turn OSError into a 503 do not try to
+    write a second response to the closed socket.
+    """
+
+
+class LabServer(ThreadingHTTPServer):
+    daemon_threads = True
+    request_queue_size = 16
+    allow_reuse_address = False
+
+    def server_bind(self):
+        self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+    def handle_error(self, request, client_address):
+        # A client that disconnects mid-response is normal; anything else keeps the default report.
+        import sys
+        exc = sys.exc_info()[1]
+        if isinstance(exc, ClientDisconnected) or isinstance(exc, CLIENT_GONE):
+            self.client_disconnects = getattr(self, "client_disconnects", 0) + 1
+            return
+        super().handle_error(request, client_address)
+
+    def __init__(self, profile):
+        super().__init__(("127.0.0.1", API_PORT), Handler)
+        self.profile = profile
+        self.cicids = cicids_summary(ROOT)
+        self.capture = Capture(flow_features=self.cicids is not None)
+        self.last_replay = None
+        self.lock = threading.RLock()
+        self.clients = threading.BoundedSemaphore(16)
+        self.model_runtime = ModelRuntime()
+        self.inference_slot = threading.Lock()
+        self.stop_requested = threading.Event()
+        self.sessions = {}
+        self.credentials = {role: secrets.token_urlsafe(24) for role in ("admin", "analyst")}
+        self.users = {role: self.user(role) for role in self.credentials}
+        self.bad_logins = deque(maxlen=5)
+        self.evidence_path = profile / "model-evidence.json"
+        self.evaluation = json.loads((ROOT / "evaluation.json").read_bytes()) if (ROOT / "evaluation.json").is_file() else {}
+        self.soc = LocalSocStore(profile, ROOT, self.users)
+        self.ids = AlertEngine(profile / "live-alerts.json", on_alert=self.soc.ingest_live_alert,
+                               on_merge=self.soc.refresh_live_alert)
+        self.capture.ids_sink = self.ids.ingest
+        self.consents = ConsentStore(profile / "capture-consents.json")
+        self.validation = ValidationStore(profile / "validation")
+        self.capture.session_sink = self.finish_session
+        self.ids_slot = threading.Lock()
+        self.ids_cancel = threading.Event()
+        self.last_ids_replay = None
+        key_path = profile / "live-ids-replay.key"
+        try:
+            with key_path.open("xb") as stream:
+                stream.write(secrets.token_bytes(32))
+        except FileExistsError:
+            pass
+        self.replay_mask = hmac_mask(key_path.read_bytes())
+
+    @staticmethod
+    def user(role):
+        now = datetime.now(UTC).isoformat()
+        return {"id": str(uuid4()), "username": role, "display_name": "Windows SOC / " + role,
+                "role": role, "is_active": True, "created_at": now, "password_changed_at": now,
+                "last_login_at": None}
+
+    def get_request(self):
+        connection, address = super().get_request()
+        connection.settimeout(18)
+        return connection, address
+
+    def process_request(self, request, address):
+        if not self.clients.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, address)
+        except BaseException:
+            self.clients.release()
+            raise
+
+    def process_request_thread(self, request, address):
+        try:
+            super().process_request_thread(request, address)
+        finally:
+            self.clients.release()
+
+    def reserve(self, memory):
+        current = snapshot(self.profile)
+        keep_running(current)
+        if current.ram < HOST_RESERVE + memory * MIB or current.commit < COMMIT_RESERVE + memory * MIB:
+            raise ValueError("resource_pressure")
+
+    def live_status(self):
+        return self.capture.status() | {"cicidsEvaluation": self.cicids}
+
+    def finish_session(self, consent, ledger, reason, packets):
+        """Close a consented capture session; benign measurement ledgers are stored without addresses."""
+        self.consents.finish(consent["id"], consent["sessionId"], reason, packets)
+        details = {"consentId": consent["id"], "purpose": consent["purpose"], "reason": reason, "packets": packets}
+        if ledger is not None:
+            report = ledger.report(consent, stop_reason=reason, packets=packets)
+            self.validation.save(report)
+            details |= {"reportId": report["id"], "ddosWarmupWindows": report["ddosWarmupWindows"]}
+        self.soc.record_audit(actor_type="system", actor_id=None, action="capture.session_end",
+                              outcome="success", details=details)
+
+    def validation_status(self):
+        return {"reports": self.validation.listing(), "aggregate": self.validation.aggregate()}
+
+    def readiness(self):
+        """Real readiness of this loopback profile.
+
+        The Windows profile has no PostgreSQL or Redis: its store is the local JSON profile
+        (`soc-state.json`, `audit-log.json`). A design restriction (live Suricata/Zeek blocked,
+        no replay catalogue in a source checkout) is reported as `mode: restricted` with a
+        200; a real fault (profile unwritable, persisted state unreadable) is a 503.
+        """
+        store_ok = (self.profile.is_dir() and os.access(self.profile, os.R_OK | os.W_OK)
+                    and not self.soc.state_load_error)
+        restrictions = [name + "_blocked" for name in ("suricata_live_engine", "zeek_live_engine")
+                        if IDS_DETECTORS[name]["gate"] == "blocked"]
+        restrictions.append("production_ids_blocked")
+        try:
+            if showcase_catalog() is None:
+                restrictions.append("offline_replay_catalog_unavailable")
+        except (ValueError, OSError):
+            restrictions.append("offline_replay_catalog_invalid")
+        if self.cicids is None:
+            restrictions.append("flow_features_unavailable")
+        body = {"status": "ready" if store_ok else "not_ready", "mode": "restricted",
+                "checks": {"database": {"status": "up" if store_ok else "down", "kind": "local_json_store"},
+                           "redis": {"status": "not_used", "kind": "not_used"}},
+                "restrictions": restrictions}
+        return (200 if store_ok else 503), body
+
+    def ids_status(self):
+        capture = self.capture.status()
+        with self.lock:
+            last = self.last_ids_replay
+        return {
+            "gates": list(IDS_GATES), "detectors": ids_matrix(), "engine": self.ids.summary(),
+            "liveCapture": {"state": capture["state"], "pipeline": capture.get("liveIds")},
+            "lastReplay": last, "replayCases": list(IDS_REPLAY_CASES),
+            "engines": {"suricata": IDS_DETECTORS["suricata_live_engine"]["gate"],
+                        "zeek": IDS_DETECTORS["zeek_live_engine"]["gate"]},
+        }
+
+    def ids_replay(self, case):
+        from hashlib import sha256
+        from io import BytesIO
+
+        data = showcase_catalog()
+        if data is None or case not in IDS_REPLAY_CASES or case not in data["cases"]:
+            raise ModelError("invalid_input")
+        info = data["cases"][case]
+        with (ROOT / "showcase" / f"{case}.pcap").open("rb") as stream:
+            raw = stream.read(4 * 1024 * 1024 + 1)
+        if len(raw) > 4 * 1024 * 1024:
+            raise ModelError("replay_budget")
+        digest = sha256(raw).hexdigest()
+        if digest != info["sha256"]:
+            raise ModelError("replay_capture_integrity")
+        if not self.ids_slot.acquire(blocking=False):
+            raise ModelError("model_busy")
+        try:
+            self.reserve(64)
+            replay_id = str(uuid4())
+            started = time.perf_counter()
+            now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            self.soc.register_replay_run(replay_id, name=f"{case}.pcap", sha256=digest, analyzed_at=now)
+            outcomes = []
+            pipe = run_replay(BytesIO(raw), mask=self.replay_mask, cancel=self.ids_cancel,
+                              evidence={"inputSha256": digest, "replayId": replay_id, "case": case},
+                              budget_packets=IDS_REPLAY_PACKETS, sink=lambda s: outcomes.append(self.ids.ingest(s)))
+            decisions = {}
+            for row in outcomes:
+                decisions[row["decision"]] = decisions.get(row["decision"], 0) + 1
+            result = {
+                "source": "offline_replay", "case": case, "id": replay_id, "time": now,
+                "input": {"sha256": digest, "packets": info.get("packets"), "captureMd5": info.get("captureMd5")},
+                "pipeline": pipe.status(), "signals": len(pipe.signals), "decisions": decisions,
+                "alertIds": sorted({r["alertId"] for r in outcomes if r["decision"] == "alerted"}),
+                "incidentIds": sorted({r["incidentId"] for r in outcomes if r.get("incidentId")}),
+                "liveCounted": False,
+                "elapsedMs": round((time.perf_counter() - started) * 1000, 2),
+            }
+            with self.lock:
+                self.last_ids_replay = result
+            return result
+        except InterruptedError as exc:
+            raise ModelError("replay_cancelled") from exc
+        except OverflowError as exc:
+            raise ModelError("replay_budget") from exc
+        finally:
+            self.ids_slot.release()
+
+    def evidence(self):
+        if self.evidence_path.exists():
+            with self.evidence_path.open("rb") as payload:
+                raw = payload.read(EVIDENCE_LIMIT + 1)
+            if len(raw) > EVIDENCE_LIMIT:
+                raise ValueError("evidence_limit")
+            rows = json.loads(raw)
+            if not isinstance(rows, list) or len(rows) > 32:
+                raise ValueError("evidence_invalid")
+            return rows
+        return []
+
+    @staticmethod
+    def attach_soc_event(row):
+        validation = row.get("validation") or {}
+        event = build_soc_event(
+            event_id=row["id"],
+            timestamp=row["time"],
+            detection_source="demo",
+            detector_name=row["model"],
+            model_version=row.get("version", "unknown"),
+            attack_type="unknown" if row.get("prediction") == "attack" else "benign",
+            score=row.get("probability"),
+            threshold=row.get("threshold"),
+            calibration_status="isotonic_calibrated",
+            traffic_summary={"sample": row.get("sample"), "schema": row.get("schema"),
+                             "cacheHit": row.get("cacheHit", False)},
+            evidence_ref={"id": row["id"], "modelSha256": row.get("modelSha256"),
+                          "artifactSha256": row.get("artifactSha256"),
+                          "fixtureSha256": validation.get("fixtureSha256")},
+            data_quality={"syntheticFixture": True, "validationPassed": validation.get("passed")},
+            masked_endpoints=[],
+        )
+        return row | {"socEvent": event}
+
+    def infer(self, body):
+        inputs(body)
+        if not self.inference_slot.acquire(blocking=False):
+            raise ModelError("model_busy")
+        try:
+            result = self.model_runtime.run(body, self.reserve)
+            result["validation"] = validate_fixture(result)
+            with self.lock:
+                rows = [result, *self.evidence()[:31]]
+                temporary = None
+                try:
+                    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=self.profile, delete=False) as stream:
+                        temporary = stream.name
+                        json.dump(rows, stream, allow_nan=False)
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                    os.replace(temporary, self.evidence_path)
+                finally:
+                    if temporary and os.path.exists(temporary):
+                        os.unlink(temporary)
+            return self.attach_soc_event(result)
+        except (OSError, ValueError) as exc:
+            if isinstance(exc, (ModelError, RuntimeFailure)):
+                raise
+            raise RuntimeFailure("model_evidence_write_failed", "evidence") from exc
+        finally:
+            self.inference_slot.release()
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "AgnobetLocalSOC"
+    sys_version = ""
+
+    def log_message(self, *_):
+        pass
+
+    def reply(self, code, data=None, cookie=None):
+        if getattr(self, "client_gone", False):
+            raise ClientDisconnected()
+        payload = json.dumps(data, allow_nan=False, ensure_ascii=False).encode() if data is not None else b""
+        try:
+            self._write_reply(code, payload, cookie)
+        except CLIENT_GONE as exc:
+            self.client_gone = True
+            self.close_connection = True
+            raise ClientDisconnected() from exc
+
+    def _write_reply(self, code, payload, cookie):
+        self.send_response(code)
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        if cookie is not None:
+            age = SESSION_SECONDS if cookie else 0
+            self.send_header("Set-Cookie", f"{COOKIE}={cookie}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age={age}")
+        if code == 429:
+            self.send_header("Retry-After", "60")
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def error(self, code, name):
+        self.reply(code, {"error": name})
+
+    def route(self):
+        if self.headers.get_all("Host") not in ([API_HOST], [WEB_HOST]):
+            self.error(403, "local_only")
+            return None
+        path = urlsplit(self.path).path
+        if path == "/health/ready":
+            return path
+        if not path.startswith("/api/v1/"):
+            self.error(404, "not_found")
+            return None
+        return path.removeprefix("/api/v1")
+
+    def session(self):
+        jar = SimpleCookie()
+        try:
+            jar.load(self.headers.get("Cookie", ""))
+        except CookieError:
+            return None, None
+        value = jar.get(COOKIE)
+        if value is None:
+            return None, None
+        with self.server.lock:
+            token = value.value
+            entry = self.server.sessions.get(token)
+            if entry is None:
+                return token, None
+            expires, session = entry
+            if expires <= time.monotonic():
+                del self.server.sessions[token]
+                return token, None
+            return token, session
+
+    def query_params(self):
+        parsed = parse_qs(urlsplit(self.path).query, keep_blank_values=False)
+        single = {k: v[0] for k, v in parsed.items() if v}
+        return single, parsed
+
+    def body(self):
+        if self.headers.get_all("Transfer-Encoding"):
+            raise ValueError("invalid_input")
+        fields = self.headers.get_all("Content-Length") or []
+        if len(fields) > 1:
+            raise ValueError("invalid_input")
+        length = int(fields[0]) if fields else 0
+        if length == 0:
+            return {}
+        ct_values = self.headers.get_all("Content-Type") or []
+        ct_ok = len(ct_values) == 1 and ct_values[0].split(";", 1)[0].strip().lower() == "application/json"
+        if not 0 < length <= 8192 or not ct_ok:
+            raise ValueError("invalid_input")
+        return json.loads(self.rfile.read(length))
+
+    def login(self, body):
+        if not isinstance(body, dict) or set(body) != {"username", "password"}:
+            return self.error(422, "invalid_input")
+        username, password = body["username"], body["password"]
+        if not isinstance(username, str) or not isinstance(password, str):
+            return self.error(422, "invalid_input")
+        with self.server.lock:
+            now = time.monotonic()
+            attempts = self.server.bad_logins
+            while attempts and now - attempts[0] > 60:
+                attempts.popleft()
+            if len(attempts) >= attempts.maxlen:
+                self.server.soc.record_audit(actor_type="anonymous", actor_id=username, action="auth.login",
+                                             outcome="denied", details={"reason": "rate_limited"})
+                return self.error(429, "rate_limited")
+            valid = self.server.credentials.get(username)
+            user_obj = self.server.users.get(username)
+            if (valid is None or user_obj is None or not user_obj.get("is_active", True)
+                    or not secrets.compare_digest(valid.encode(), password.encode())):
+                attempts.append(now)
+                self.server.soc.record_audit(actor_type="anonymous", actor_id=username, action="auth.login",
+                                             outcome="failure", details={"reason": "invalid_credentials"})
+                return self.error(401, "invalid_credentials")
+            expiry = (datetime.now(UTC) + timedelta(seconds=SESSION_SECONDS)).isoformat()
+            user_obj["last_login_at"] = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            previous = [key for key, (_, value) in self.server.sessions.items() if value["user"]["username"] == username]
+            for key in previous:
+                del self.server.sessions[key]
+            if previous and user_obj["role"] == "admin":
+                self.server.capture.stop("session_ended")
+            session = {"user": user_obj, "csrf_token": secrets.token_urlsafe(32),
+                       "idle_expires_at": expiry, "absolute_expires_at": expiry}
+            token = secrets.token_urlsafe(32)
+            self.server.sessions[token] = now + SESSION_SECONDS, session
+        self.server.soc.record_audit(actor_type=user_obj["role"], actor_id=user_obj["id"], action="auth.login",
+                                     outcome="success", details={"username": username})
+        self.reply(200, session, token)
+
+    def do_GET(self):
+        path = self.route()
+        if path is None:
+            return
+        if path == "/health/ready":
+            return self.reply(*self.server.readiness())
+        _, session = self.session()
+        if session is None:
+            return self.error(401, "session_expired")
+        user = session["user"]
+        if path.startswith("/admin/") and user["role"] != "admin":
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="access.admin",
+                                         outcome="denied", details={"path": path})
+            return self.error(403, "forbidden")
+        if path == "/auth/session":
+            return self.reply(200, session)
+        params, multi = self.query_params()
+        soc = self.server.soc
+        try:
+            if path == LIVE:
+                return self.reply(200, self.server.live_status())
+            if path == LIVE + "/consents":
+                if user["role"] != "admin":
+                    return self.error(403, "forbidden")
+                return self.reply(200, {"items": self.server.consents.list()})
+            if path == "/windows/validation":
+                if user["role"] not in ("admin", "analyst"):
+                    return self.error(403, "forbidden")
+                return self.reply(200, self.server.validation_status())
+            if path.startswith("/windows/validation/"):
+                if user["role"] not in ("admin", "analyst"):
+                    return self.error(403, "forbidden")
+                report = self.server.validation.get(unquote(path.removeprefix("/windows/validation/")))
+                return self.reply(200, report) if report else self.error(404, "not_found")
+            if path == IDS:
+                return self.reply(200, self.server.ids_status())
+            if path == IDS + "/alerts":
+                source = params.get("source", "")
+                status = params.get("status", "")
+                if source not in ("", "live", "lab_live", "offline_replay") or status not in ("", "new", "acknowledged", "false_positive", "closed"):
+                    return self.error(422, "invalid_input")
+                try:
+                    limit = int(params.get("limit") or 100)
+                except ValueError:
+                    return self.error(422, "invalid_input")
+                return self.reply(200, self.server.ids.list(source=source, status=status, limit=limit))
+            if path.startswith(IDS + "/alerts/"):
+                alert = self.server.ids.get(unquote(path.removeprefix(IDS + "/alerts/")))
+                return self.reply(200, alert) if alert else self.error(404, "not_found")
+            if path == REPLAY:
+                data = showcase_catalog()
+                if data is None:
+                    # A source checkout carries no showcase excerpts (see stage_showcase.py).
+                    return self.error(404, "showcase_unavailable")
+                with self.server.lock:
+                    return self.reply(200, data | {"evidence": self.server.last_replay})
+            if path == MODELS:
+                catalog = registry()
+                catalog["worker"] = self.server.model_runtime.status()
+                for model in catalog["models"]:
+                    evaluation = self.server.evaluation.get(model["id"], {})
+                    if evaluation.get("artifact_sha256") == model.get("artifact") and evaluation:
+                        model["recomputed"] = evaluation
+                return self.reply(200, catalog)
+            if path == MODELS + "/runtime":
+                return self.reply(200, self.server.model_runtime.status())
+            if path == MODELS + "/evidence":
+                items = [self.server.attach_soc_event(row) for row in self.server.evidence()]
+                resolved = resolve_detection_conflicts([row["socEvent"] for row in items])
+                for row, event in zip(items, resolved, strict=True):
+                    row["socEvent"] = event
+                return self.reply(200, {"items": items})
+            # Telemetry
+            if path == "/telemetry/health":
+                return self.reply(200, soc.telemetry_health())
+            if path == "/telemetry/summary":
+                return self.reply(200, soc.telemetry_summary())
+            if path == "/telemetry/events":
+                return self.reply(200, soc.telemetry_events(params))
+            if path.startswith("/telemetry/events/"):
+                ev_id = unquote(path.removeprefix("/telemetry/events/"))
+                detail = soc.telemetry_event_detail(ev_id)
+                return self.reply(200, detail) if detail else self.error(404, "not_found")
+            # Detections
+            if path == "/detections/signals":
+                return self.reply(200, soc.detections_signals(params))
+            if path.startswith("/detections/signals/"):
+                sig_id = unquote(path.removeprefix("/detections/signals/"))
+                detail = soc.detection_signal_detail(sig_id)
+                return self.reply(200, detail) if detail else self.error(404, "not_found")
+            if path == "/detections/summary":
+                return self.reply(200, soc.detections_summary())
+            if path == "/detections/detectors":
+                return self.reply(200, soc.detections_catalog())
+            # Incidents
+            if path == "/incidents":
+                return self.reply(200, soc.incidents_list(params, multi.get("status", []), user))
+            if path == "/incidents/summary":
+                return self.reply(200, soc.incidents_summary(user))
+            if path == "/incidents/assignees":
+                return self.reply(200, soc.incidents_assignees())
+            if path.startswith("/incidents/"):
+                rest = path.removeprefix("/incidents/").split("/")
+                inc_id = unquote(rest[0])
+                if len(rest) == 1:
+                    detail = soc.incident_detail(inc_id, user)
+                    return self.reply(200, detail) if detail else self.error(404, "not_found")
+                if len(rest) == 2 and rest[1] == "timeline":
+                    tl = soc.incident_timeline(inc_id)
+                    return self.reply(200, tl) if tl else self.error(404, "not_found")
+                if len(rest) == 2 and rest[1] == "evidence":
+                    ev = soc.incident_evidence(inc_id)
+                    return self.reply(200, ev) if ev else self.error(404, "not_found")
+                return self.error(404, "not_found")
+            # Orbital visualization
+            if path == "/visualization/observations":
+                return self.reply(200, soc.visualization_observations(params))
+            # Sensors
+            if path == "/sensors":
+                return self.reply(200, soc.sensors_list(user))
+            if path.startswith("/sensors/"):
+                sid = unquote(path.removeprefix("/sensors/"))
+                sensor = soc.sensor_get(sid, user)
+                return self.reply(200, sensor) if sensor else self.error(404, "not_found")
+            # ML health
+            if path == "/ml/health":
+                try:
+                    n_models = len(registry()["models"])
+                except Exception:
+                    n_models = 0
+                return self.reply(200, soc.ml_health(n_models))
+            # Admin users & audit
+            if path == "/admin/users":
+                with self.server.lock:
+                    return self.reply(200, {"items": list(self.server.users.values())})
+            if path.startswith("/admin/users/") and path.endswith("/sessions"):
+                uid = unquote(path.removeprefix("/admin/users/").removesuffix("/sessions"))
+                with self.server.lock:
+                    count = sum(1 for _, s in self.server.sessions.values() if s["user"]["id"] == uid)
+                return self.reply(200, {"active_sessions": count})
+            if path == "/admin/audit":
+                return self.reply(200, soc.audit_list(params))
+            if path in RESPONSES:
+                return self.reply(200, RESPONSES[path])
+        except (ValueError, OSError):
+            return self.error(503, "local_evidence_unavailable")
+        self.error(404, "not_found")
+
+    def _require_csrf_session(self):
+        if self.headers.get_all("Origin") != [WEB_ORIGIN]:
+            self.error(403, "csrf_origin")
+            return None, None
+        with self.server.lock:
+            token, session = self.session()
+            if session is None:
+                self.error(401, "session_expired")
+                return None, None
+            csrf = self.headers.get("X-CSRF-Token", "").encode()
+            if not secrets.compare_digest(csrf, session["csrf_token"].encode()):
+                self.error(403, "csrf_failed")
+                return None, None
+            return token, session
+
+    def do_PATCH(self):
+        path = self.route()
+        if path is None:
+            return
+        _, session = self._require_csrf_session()
+        if session is None:
+            return
+        user = session["user"]
+        if user["role"] != "admin":
+            return self.error(403, "forbidden")
+        try:
+            body = self.body()
+        except (ValueError, OSError):
+            return self.error(422, "invalid_input")
+        if path.startswith("/admin/sensors/"):
+            sid = unquote(path.removeprefix("/admin/sensors/"))
+            code, payload = self.server.soc.sensor_patch(sid, body, user)
+            return self.reply(code, payload)
+        if path.startswith("/admin/users/"):
+            uid = unquote(path.removeprefix("/admin/users/"))
+            return self.admin_patch_user(uid, body, user)
+        self.error(404, "not_found")
+
+    def admin_create_user(self, body, actor):
+        if not isinstance(body, dict):
+            return self.error(422, "invalid_input")
+        username = str(body.get("username") or "").strip().lower()
+        display_name = str(body.get("display_name") or "").strip()
+        role = body.get("role")
+        password = body.get("password")
+        if (not USERNAME_RE.match(username) or not 1 <= len(display_name) <= 128
+                or role not in ("admin", "analyst") or not isinstance(password, str)
+                or not 12 <= len(password) <= 128 or username in password.lower()):
+            return self.error(422, "invalid_input")
+        with self.server.lock:
+            if username in self.server.users:
+                return self.error(409, "user_exists")
+            now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            new_user = {
+                "id": str(uuid4()), "username": username, "display_name": display_name,
+                "role": role, "is_active": True, "created_at": now,
+                "password_changed_at": now, "last_login_at": None,
+            }
+            self.server.users[username] = new_user
+            self.server.credentials[username] = password
+            self.server.soc.users_by_name[username] = new_user
+            self.server.soc.users_by_id[new_user["id"]] = new_user
+        self.server.soc.record_audit(actor_type=actor["role"], actor_id=actor["id"], action="user.create",
+                                     outcome="success", target_type="user", target_id=new_user["id"],
+                                     details={"username": username, "role": role})
+        return self.reply(201, new_user)
+
+    def admin_patch_user(self, uid, body, actor):
+        if not isinstance(body, dict):
+            return self.error(422, "invalid_input")
+        with self.server.lock:
+            target = next((u for u in self.server.users.values() if u["id"] == uid), None)
+            if not target:
+                return self.error(404, "not_found")
+            if "display_name" in body:
+                dn = str(body["display_name"] or "").strip()
+                if not 1 <= len(dn) <= 128:
+                    return self.error(422, "invalid_input")
+                target["display_name"] = dn
+            if "role" in body:
+                if body["role"] not in ("admin", "analyst"):
+                    return self.error(422, "invalid_input")
+                target["role"] = body["role"]
+            if "is_active" in body:
+                target["is_active"] = bool(body["is_active"])
+                if not target["is_active"]:
+                    for tok in [k for k, (_, s) in self.server.sessions.items() if s["user"]["id"] == uid]:
+                        del self.server.sessions[tok]
+        self.server.soc.record_audit(actor_type=actor["role"], actor_id=actor["id"], action="user.update",
+                                     outcome="success", target_type="user", target_id=uid,
+                                     details={"is_active": target["is_active"], "role": target["role"]})
+        return self.reply(200, target)
+
+    def do_POST(self):
+        path = self.route()
+        if path is None:
+            return
+        if self.headers.get_all("Origin") != [WEB_ORIGIN]:
+            return self.error(403, "csrf_origin")
+        try:
+            body = self.body()
+        except (ValueError, OSError):
+            return self.error(422, "invalid_input")
+        if path == "/auth/login":
+            return self.login(body)
+        with self.server.lock:
+            token, session = self.session()
+            if session is None:
+                return self.error(401, "session_expired")
+            csrf = self.headers.get("X-CSRF-Token", "").encode()
+            if not secrets.compare_digest(csrf, session["csrf_token"].encode()):
+                return self.error(403, "csrf_failed")
+            user = session["user"]
+            if path == "/auth/logout":
+                del self.server.sessions[token]
+                if user["role"] == "admin":
+                    self.server.capture.stop("session_ended")
+                self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="auth.logout", outcome="success")
+                return self.reply(204, cookie="")
+        # Live alert workflow (analyst + admin)
+        if path.startswith(IDS + "/alerts/") and path.endswith("/status"):
+            alert_id = unquote(path.removeprefix(IDS + "/alerts/").removesuffix("/status"))
+            code, payload = self.server.ids.transition(alert_id, body, user)
+            if code == 200:
+                self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="alert.status",
+                                             outcome="success", target_type="alert", target_id=alert_id,
+                                             details={"status": payload["status"], "source": payload["source"]})
+            return self.reply(code, payload)
+        if path == IDS + "/replay":
+            if user["role"] != "admin":
+                return self.error(403, "forbidden")
+            if not isinstance(body, dict) or set(body) != {"case"} or body["case"] not in IDS_REPLAY_CASES:
+                return self.error(422, "invalid_input")
+            try:
+                result = self.server.ids_replay(body["case"])
+            except ModelError as exc:
+                return self.error(409 if str(exc) == "model_busy" else 422, str(exc))
+            except (OSError, ValueError):
+                return self.error(503, "resource_pressure")
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="ids.replay",
+                                         outcome="success", details={"case": body["case"], "decisions": result["decisions"]})
+            return self.reply(200, result)
+        # Incident case mutations (analyst + admin)
+        if path.startswith("/incidents/"):
+            rest = path.removeprefix("/incidents/").split("/")
+            if len(rest) == 2:
+                inc_id, action = unquote(rest[0]), rest[1]
+                soc = self.server.soc
+                if action == "assign":
+                    code, payload = soc.incident_assign(inc_id, body, user)
+                    return self.reply(code, payload)
+                if action == "transition":
+                    code, payload = soc.incident_transition(inc_id, body, user)
+                    return self.reply(code, payload)
+                if action == "disposition":
+                    code, payload = soc.incident_disposition(inc_id, body, user)
+                    return self.reply(code, payload)
+                if action == "severity":
+                    code, payload = soc.incident_severity(inc_id, body, user)
+                    return self.reply(code, payload)
+                if action == "notes":
+                    code, payload = soc.incident_add_note(inc_id, body, user)
+                    return self.reply(code, payload)
+            return self.error(404, "not_found")
+        # Admin sensor & user mutations
+        if path.startswith("/admin/"):
+            if user["role"] != "admin":
+                return self.error(403, "forbidden")
+            if path == "/admin/sensors":
+                code, payload = self.server.soc.sensor_create(body, user)
+                return self.reply(code, payload)
+            if path == "/admin/users":
+                return self.admin_create_user(body, user)
+            if path.startswith("/admin/users/") and path.endswith("/password"):
+                uid = unquote(path.removeprefix("/admin/users/").removesuffix("/password"))
+                pwd = body.get("password") if isinstance(body, dict) else None
+                with self.server.lock:
+                    target = next((u for u in self.server.users.values() if u["id"] == uid), None)
+                    if not target:
+                        return self.error(404, "not_found")
+                    if not isinstance(pwd, str) or not 12 <= len(pwd) <= 128 or target["username"] in pwd.lower():
+                        return self.error(422, "invalid_input")
+                    self.server.credentials[target["username"]] = pwd
+                    target["password_changed_at"] = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+                self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="user.password_reset",
+                                             outcome="success", target_type="user", target_id=uid)
+                return self.reply(204)
+            if path.startswith("/admin/users/") and path.endswith("/sessions/revoke"):
+                uid = unquote(path.removeprefix("/admin/users/").removesuffix("/sessions/revoke"))
+                with self.server.lock:
+                    toks = [k for k, (_, s) in self.server.sessions.items() if s["user"]["id"] == uid]
+                    for k in toks:
+                        del self.server.sessions[k]
+                self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="user.sessions_revoke",
+                                             outcome="success", target_type="user", target_id=uid, details={"revoked": len(toks)})
+                return self.reply(200, {"revoked": len(toks)})
+            return self.error(404, "not_found")
+        # Windows capture & shutdown (admin only)
+        if path not in (MODELS + "/infer", REPLAY):
+            if user["role"] != "admin":
+                return self.error(403, "forbidden")
+            return self.capture_action(path, body, user)
+        try:
+            if path == REPLAY:
+                data = showcase_catalog()
+                if (data is None or not isinstance(body, dict) or set(body) != {"case"}
+                        or not isinstance(body["case"], str) or body["case"] not in data["cases"]):
+                    return self.error(422, "invalid_input")
+                result = self.server.model_runtime.run({"replay": body["case"]}, self.server.reserve)
+                with self.server.lock:
+                    self.server.last_replay = result
+                self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="replay.run",
+                                             outcome="success", details={"case": body["case"]})
+                return self.reply(200, result)
+            self.reply(200, self.server.infer(body))
+        except ModelError as exc:
+            self.error(409 if str(exc) == "model_busy" else 422, str(exc))
+        except RuntimeFailure as exc:
+            self.reply(503, {"error": str(exc), "stage": exc.stage})
+
+    def capture_action(self, path, body, user=None):
+        capture = self.server.capture
+        try:
+            if path == LIVE + "/consents":
+                code, payload = self.server.consents.create(body, user, capture.adapters)
+                if code == 201:
+                    # The token is never written to the audit log.
+                    self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.consent",
+                                                 outcome="success", target_type="consent", target_id=payload["id"],
+                                                 details={k: payload[k] for k in ("purpose", "interface", "durationMinutes",
+                                                                                   "condition", "maxSessions", "expiresAt")})
+                return self.reply(code, payload)
+            if path.startswith(LIVE + "/consents/") and path.endswith("/revoke") and body == {}:
+                consent_id = unquote(path.removeprefix(LIVE + "/consents/").removesuffix("/revoke"))
+                code, payload = self.server.consents.revoke(consent_id)
+                if code == 200:
+                    self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.consent_revoke",
+                                                 outcome="success", target_type="consent", target_id=consent_id)
+                    selected = capture.status().get("session") or {}
+                    if selected.get("consentId") == consent_id:
+                        capture.stop("consent_revoked")
+                return self.reply(code, payload)
+            if path == LIVE + "/start":
+                consent = None
+                if isinstance(body, dict) and set(body) == {"interface", "consent"}:
+                    try:
+                        consent = self.server.consents.redeem(body["consent"], body["interface"])
+                    except ConsentError as exc:
+                        return self.error(409 if str(exc) != "capture_consent_required" else 422, str(exc))
+                elif not isinstance(body, dict) or set(body) != {"interface", "authorized"} or body["authorized"] is not True:
+                    return self.error(422, "capture_consent_required")
+                try:
+                    self.server.reserve(96)
+                    capture.start(body["interface"], consent=consent)
+                except BaseException:
+                    if consent is not None:
+                        self.server.consents.release(consent["id"], consent["sessionId"])
+                    raise
+                if user:
+                    details = {"interface": body["interface"]}
+                    if consent is not None:
+                        details |= {"consentId": consent["id"], "purpose": consent["purpose"],
+                                    "grantedSeconds": consent["grantedSeconds"]}
+                    self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.start",
+                                                 outcome="success", details=details)
+            elif path == LIVE + "/stop" and body == {}:
+                capture.stop()
+                if user:
+                    self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.stop", outcome="success")
+            elif path == LIVE + "/adapters" and body == {}:
+                capture.refresh()
+            elif path == "/windows/shutdown" and body == {}:
+                self.server.ids_cancel.set()
+                self.server.stop_requested.set()
+                return self.reply(204)
+            else:
+                return self.error(404, "not_found")
+        except CaptureError as exc:
+            return self.error(409, str(exc))
+        except (OSError, ValueError):
+            return self.error(503, "resource_pressure")
+        self.reply(200, self.server.live_status())

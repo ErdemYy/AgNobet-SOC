@@ -12,6 +12,7 @@ import {
   listSignals,
   PAGE_SIZE,
   SEVERITIES,
+  ALERT_ORIGINS,
   SIGNAL_ORIGINS,
   titleOf,
   type DetectorCatalog,
@@ -27,7 +28,7 @@ import { DataTable, type Column } from "../ui/data-table";
 import { Button, Chip, Notice, SelectField, TextField } from "../ui/primitives";
 import { Skeleton } from "../telemetry/shared";
 import { DetectorCatalogView } from "./detector-catalog";
-import { detectorName, LabBadge, SeverityChip } from "./shared";
+import { detectorName, OriginBadge, SeverityChip } from "./shared";
 import { SignalDetailDialog, type DetectionLabels } from "./signal-detail";
 
 type Load<T> = { status: "loading" } | { status: "ready"; data: T } | { status: "error"; failure: ApiFailure };
@@ -71,6 +72,11 @@ function SummaryCards({ summary, labels }: { summary: Summary; labels: Detection
         <p className="mt-2 font-mono text-xs text-muted">
           <span data-testid="summary-lab">{summary.by_origin.lab_simulation}</span> {t.lab} ·{" "}
           <span data-testid="summary-derived">{summary.by_origin.derived}</span> {t.derived}
+          {ALERT_ORIGINS.filter((o) => summary.by_origin[o] > 0).map((o) => (
+            <span key={o} data-testid={`summary-origin-${o}`}>
+              {" · "}{summary.by_origin[o]} {labels.origin[o]}
+            </span>
+          ))}
         </p>
       </div>
       <div className="card-surface p-5">
@@ -176,7 +182,7 @@ export function DetectionsView({ labels, locale, initialSignal = null, initialEv
             <span className="font-mono text-[11px] text-muted [overflow-wrap:anywhere]">
               {s.detector}.{s.rule}
             </span>
-            {s.is_synthetic && <LabBadge labels={t} />}
+            <OriginBadge origin={s.origin} labels={t} />
           </span>
         </span>
       ),

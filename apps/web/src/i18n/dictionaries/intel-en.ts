@@ -1,6 +1,10 @@
 import type { intelTr } from "./intel-tr";
 
 /** Phase 3A strings (Threat Intelligence Center), English. Mirrors `intel-tr.ts`. */
+/** The local Windows profile has no feed refresh command; do not suggest one there. */
+const refreshHint = (prefix: string) => process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1"
+  ? "Threat intelligence feed refresh is not supported in this Windows profile." : `${prefix}uv run agnobet-intel refresh --all`;
+
 export const intelEn: typeof intelTr = {
   intelligence: {
     metaTitle: "Threat intelligence",
@@ -19,7 +23,7 @@ export const intelEn: typeof intelTr = {
     none: "—",
     never: "never",
     emptyHint:
-      "No provider has been configured or refreshed yet. To pull the feeds, run: uv run agnobet-intel refresh --all",
+      "No provider has been configured or refreshed yet. " + refreshHint("To pull the feeds, run: "),
     tabs: {
       label: "Intelligence sections",
       overview: "Overview",
@@ -135,7 +139,7 @@ export const intelEn: typeof intelTr = {
       states: {
         emptyTitle: "No providers yet",
         emptyBody:
-          "No provider has been configured or refreshed yet. Run: uv run agnobet-intel refresh --all",
+          "No provider has been configured or refreshed yet. " + refreshHint("Run: "),
         errorTitle: "Providers could not be loaded",
         unavailableTitle: "Intelligence data is currently unavailable",
         unavailableBody: "The database could not be reached. Try again once system status recovers.",
@@ -186,7 +190,7 @@ export const intelEn: typeof intelTr = {
       states: {
         emptyTitle: "No indicators yet",
         emptyBody:
-          "No provider has been configured or refreshed yet. Run: uv run agnobet-intel refresh --all",
+          "No provider has been configured or refreshed yet. " + refreshHint("Run: "),
         noMatchTitle: "No matching indicators",
         noMatchBody: "No indicator matches the selected filters.",
         errorTitle: "Indicators could not be loaded",
@@ -205,7 +209,7 @@ export const intelEn: typeof intelTr = {
         status: "Status",
         statuses: { active: "Active", withdrawn: "Withdrawn", any: "Any" },
         origin: "Origin",
-        origins: { derived: "Real record", lab_simulation: "Laboratory" },
+        origins: { derived: "Real record", lab_simulation: "Laboratory", live: "Live IDS", lab_live: "Virtual lab (isolated)", offline_replay: "Offline replay" },
         provider: "Provider",
         indicatorType: "Indicator type",
         any: "Any",
@@ -299,7 +303,7 @@ export const intelEn: typeof intelTr = {
       paging: "Vulnerability pagination",
       states: {
         emptyTitle: "The vulnerability catalog is empty",
-        emptyBody: "The KEV catalog may not have been fetched yet. Run: uv run agnobet-intel refresh --all",
+        emptyBody: "The KEV catalog may not have been fetched yet. " + refreshHint("Run: "),
         noMatchTitle: "No matching vulnerabilities",
         noMatchBody: "No record fits the selected filters.",
         errorTitle: "Vulnerabilities could not be loaded",

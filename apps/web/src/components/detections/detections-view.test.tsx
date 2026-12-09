@@ -164,4 +164,22 @@ describe("DetectionsView", () => {
     expect(statuses[1]).toHaveTextContent(tr.detections.catalog.status.not_deployed);
     expect(screen.getByTestId("worker-status")).toHaveAttribute("data-state", "idle");
   });
+
+  it("labels a virtual lab alert as lab_live, never as live, and counts it apart in the summary", async () => {
+    const labLive = { ...SIGNAL_REAL, id: "33333333-3333-5333-8333-333333333333", origin: "lab_live", src_ip: "IPv4 · 1a2b3c4d",
+      dst_ip: "IPv4 · 5e6f7a8b" };
+    ui(routes({
+      "GET /api/v1/detections/summary": () => json(200, { ...SUMMARY, total: 3, by_origin: { ...SUMMARY.by_origin, lab_live: 1 } }),
+      "GET /api/v1/detections/signals": () => json(200, page([SIGNAL_LAB, SIGNAL_REAL, labLive])),
+    }));
+    await waitFor(() => expect(screen.getAllByTestId("signal-row")).toHaveLength(3));
+    const [lab, real, virtual] = screen.getAllByTestId("signal-row");
+    expect(within(virtual!).getByTestId("signal-origin")).toHaveAttribute("data-value", "lab_live");
+    expect(within(virtual!).getByTestId("signal-origin")).toHaveTextContent(tr.detections.origin.lab_live);
+    expect(within(virtual!).queryByTestId("signal-lab")).toBeNull();          // not a synthetic lab record either
+    expect(within(lab!).queryByTestId("signal-origin")).toBeNull();
+    expect(within(real!).queryByTestId("signal-origin")).toBeNull();
+    expect(screen.getByTestId("summary-origin-lab_live")).toHaveTextContent("1");
+    expect(screen.queryByTestId("summary-origin-live")).toBeNull();           // no physical live alert was produced
+  });
 });

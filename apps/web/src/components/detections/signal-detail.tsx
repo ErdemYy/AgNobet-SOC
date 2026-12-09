@@ -14,7 +14,7 @@ import { format, formatDateTime } from "@/lib/format";
 
 import { Dialog, Notice } from "../ui/primitives";
 import { Skeleton } from "../telemetry/shared";
-import { LabBadge, SeverityChip } from "./shared";
+import { OriginBadge, SeverityChip } from "./shared";
 
 export type DetectionLabels = Dictionary["detections"];
 
@@ -89,9 +89,12 @@ export function SignalDetailDialog({
               <span className="font-mono text-xs text-muted" data-testid="detail-confidence">
                 {s.confidence.toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2})} · {labels.confidenceHeuristic}
               </span>
-              {s.is_synthetic && <LabBadge labels={labels} />}
+              <OriginBadge origin={s.origin} labels={labels} />
             </div>
             {s.is_synthetic && <Notice tone="warning">{labels.labNote}</Notice>}
+            {s.origin !== "derived" && s.origin !== "lab_simulation" && (
+              <Notice tone={s.origin === "live" ? "info" : "warning"} testId="detail-origin-note">{labels.originNote[s.origin]}</Notice>
+            )}
 
             <Section title={t.explanation} testId="detail-explanation">
               <p className="leading-relaxed text-fg">{pick(s.context.explanation, locale)}</p>

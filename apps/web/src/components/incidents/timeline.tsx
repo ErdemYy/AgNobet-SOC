@@ -148,8 +148,11 @@ function EntryBody({
         </Line>
       ) : null;
     }
-    case "assigned":
-      return <Line>{format(t.assignedTo, { name: userName(dStr(d, "to_assignee")) })}</Line>;
+    case "assigned": {
+      const localAssignee = dStr(d, "assignee_id");
+      return <Line>{localAssignee === "" ? labels.unassigned
+        : format(t.assignedTo, { name: userName(dStr(d, "to_assignee") ?? localAssignee) })}</Line>;
+    }
     case "unassigned":
       return <Line>{format(t.unassignedFrom, { name: userName(dStr(d, "from_assignee")) })}</Line>;
     case "status_changed":
@@ -164,7 +167,8 @@ function EntryBody({
     case "disposition_set":
       return (
         <>
-          <Line>{format(t.statusChange, { from: disposition(dStr(d, "from")), to: disposition(dStr(d, "to")) })}</Line>
+          <Line>{dStr(d, "disposition") ? disposition(dStr(d, "disposition"))
+            : format(t.statusChange, { from: disposition(dStr(d, "from")), to: disposition(dStr(d, "to")) })}</Line>
           {reasonLine}
         </>
       );
@@ -172,7 +176,8 @@ function EntryBody({
       return (
         <>
           <Line>
-            {format(t.severityChange, { from: severity(dStr(d, "from")), to: severity(dStr(d, "to")) })}
+            {dStr(d, "severity") ? severity(dStr(d, "severity"))
+              : format(t.severityChange, { from: severity(dStr(d, "from")), to: severity(dStr(d, "to")) })}
             {d.override === null ? ` · ${t.overrideRevert}` : ""}
           </Line>
           {reasonLine}
@@ -196,8 +201,14 @@ function TimelineList({ timeline, labels, locale, known }: { timeline: Timeline;
   for (const e of timeline.entries) if (e.actor) names.set(e.actor.id, e.actor.display_name);
   const userName = (id: string | null) => (id ? (names.get(id) ?? `${t.unknownUser} (${id.slice(0, 8)})`) : t.unknownUser);
 
-  // `note_added` is the audit marker of a note; the `note` entry carries its text.
-  const entries = timeline.entries.filter((e) => e.kind !== "note_added");
+  const noteIds = new Set(timeline.entries.filter(e => e.kind === "note" && e.note_id).map(e => e.note_id));
+  const entries = timeline.entries.flatMap(e => {
+    if (e.kind !== "note_added") return [e];
+    // The local Windows API can carry the note body on the audit entry itself.
+    if (!e.body || (e.note_id && noteIds.has(e.note_id))) return [];
+    if (e.note_id) noteIds.add(e.note_id);
+    return [{...e, kind: "note"}];
+  });
   if (entries.length === 0) return <p className="text-sm text-muted">{t.empty}</p>;
 
   return (

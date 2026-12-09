@@ -15,6 +15,7 @@ import { Spinner } from "../ui/primitives";
 import { Logo } from "./logo";
 import { LanguageSwitcher } from "./language-switcher";
 import { AppNavigation } from "./app-navigation";
+import { windowsLiveLabels } from "@/i18n/windows-live";
 
 export interface HeaderLabels {
   nav: Dictionary["nav"];
@@ -73,6 +74,10 @@ export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: L
         { href: "/ml", label: labels.nav.ml, match: "/ml", testId: "nav-ml" },
         { href: "/sensors", label: labels.nav.sensors, match: "/sensors", testId: "nav-sensors" },
         { href: "/orbital", label: labels.nav.orbital, match: "/orbital", testId: "nav-orbital" },
+        ...(process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1" ? [
+          { href: "/live", label: windowsLiveLabels[locale].live.title, match: "/live", testId: "nav-live" },
+          { href: "/model-lab", label: windowsLiveLabels[locale].lab.title, match: "/model-lab", testId: "nav-model-lab" },
+        ] : []),
         ...(isAdmin
           ? [
               { href: "/admin/users", label: labels.nav.users, match: "/admin/users", testId: "nav-users" },

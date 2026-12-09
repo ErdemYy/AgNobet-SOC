@@ -191,6 +191,25 @@ describe("IncidentsView", () => {
   });
 });
 
+describe("IncidentsView sources", () => {
+  it("labels a virtual lab incident as lab_live, keeps the lab badge for synthetic ones and counts sources apart", async () => {
+    const labLive = { ...ITEM_REAL, id: "c9999999-9999-4999-8999-999999999999", origin: "lab_live", is_synthetic: false };
+    ui(routes({
+      "GET /api/v1/incidents/summary": () => json(200, { ...SUMMARY, by_origin: { ...SUMMARY.by_origin, lab_live: 1 } }),
+      "GET /api/v1/incidents": () => json(200, page([ITEM_LAB, ITEM_REAL, labLive])),
+    }));
+    await waitFor(() => expect(screen.getAllByTestId("incident-row")).toHaveLength(3));
+    const [lab, real, virtual] = screen.getAllByTestId("incident-row");
+    expect(within(lab!).getByTestId("incident-lab")).toBeInTheDocument();
+    expect(within(real!).queryByTestId("incident-origin")).toBeNull();
+    expect(within(virtual!).getByTestId("incident-origin")).toHaveAttribute("data-value", "lab_live");
+    expect(within(virtual!).getByTestId("incident-origin")).toHaveTextContent(tr.incidents.origin.lab_live);
+    expect(within(virtual!).queryByTestId("incident-lab")).toBeNull();
+    expect(screen.getByTestId("summary-origin-lab_live")).toHaveTextContent("1");
+    expect(screen.queryByTestId("summary-origin-live")).toBeNull();
+  });
+});
+
 describe("incident dictionaries", () => {
   const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
 

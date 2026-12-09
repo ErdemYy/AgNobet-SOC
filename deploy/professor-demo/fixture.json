@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "origin": "synthetic_demo",
+  "stamp": "2026-11-27T09:00:00Z",
+  "sensors": [
+    {
+      "id": "SEN-01",
+      "name": "Suricata · edge-a",
+      "engine": "Suricata",
+      "state": "offline"
+    },
+    {
+      "id": "SEN-02",
+      "name": "Zeek · edge-b",
+      "engine": "Zeek",
+      "state": "offline"
+    }
+  ],
+  "runs": [
+    {
+      "id": "ANA-01",
+      "capture": "egitim-oturumu.pcap",
+      "time": "2026-11-27T09:00:00Z",
+      "purpose": [
+        "İstemci oturumu örneği",
+        "Client session example"
+      ]
+    },
+    {
+      "id": "ANA-02",
+      "capture": "ag-envanteri.pcap",
+      "time": "2026-11-27T09:16:00Z",
+      "purpose": [
+        "Ağ envanteri örneği",
+        "Network inventory example"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-01",
+      "run": "ANA-01",
+      "sensor": "SEN-01",
+      "time": "2026-11-27T09:00:03Z",
+      "kind": "TLS",
+      "src": "192.0.2.14",
+      "dst": "198.51.100.12",
+      "summary": [
+        "Yeni TLS akışı örneği",
+        "New TLS flow example"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "run": "ANA-01",
+      "sensor": "SEN-02",
+      "time": "2026-11-27T09:00:08Z",
+      "kind": "DNS",
+      "src": "192.0.2.14",
+      "dst": "198.51.100.12",
+      "summary": [
+        "Örnek alan adı sorgusu",
+        "Example domain lookup"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "run": "ANA-01",
+      "sensor": "SEN-02",
+      "time": "2026-11-27T09:00:10Z",
+      "kind": "CONN",
+      "src": "192.0.2.14",
+      "dst": "198.51.100.12",
+      "summary": [
+        "Bağlantı süresi gözlemi",
+        "Connection duration observation"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "run": "ANA-02",
+      "sensor": "SEN-01",
+      "time": "2026-11-27T09:16:03Z",
+      "kind": "FLOW",
+      "src": "192.0.2.28",
+      "dst": "203.0.113.28",
+      "summary": [
+        "Envanter akışı örneği",
+        "Inventory flow example"
+      ]
+    },
+    {
+      "id": "OBS-05",
+      "run": "ANA-02",
+      "sensor": "SEN-02",
+      "time": "2026-11-27T09:16:11Z",
+      "kind": "CONN",
+      "src": "192.0.2.28",
+      "dst": "203.0.113.28",
+      "summary": [
+        "Envanter bağlantısı",
+        "Inventory connection"
+      ]
+    },
+    {
+      "id": "OBS-06",
+      "run": "ANA-02",
+      "sensor": "SEN-01",
+      "time": "2026-11-27T09:16:18Z",
+      "kind": "TLS",
+      "src": "192.0.2.28",
+      "dst": "203.0.113.28",
+      "summary": [
+        "Örnek servis oturumu",
+        "Example service session"
+      ]
+    }
+  ],
+  "detections": [
+    {
+      "id": "DET-01",
+      "severity": "medium",
+      "time": "2026-11-27T09:00:12Z",
+      "title": [
+        "İlk görülen TLS eşleşmesi",
+        "First-seen TLS relationship"
+      ],
+      "reason": [
+        "Sentetik TLS ve DNS kayıtları aynı istemciyle eşleşiyor.",
+        "The synthetic TLS and DNS records share a client."
+      ],
+      "observations": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    },
+    {
+      "id": "DET-02",
+      "severity": "low",
+      "time": "2026-11-27T09:00:15Z",
+      "title": [
+        "Oturum süresi incelemesi",
+        "Session duration review"
+      ],
+      "reason": [
+        "Aynı örnek hedef için bağlantı süresi gözlemi var.",
+        "A connection duration observation exists for the same example destination."
+      ],
+      "observations": [
+        "OBS-03"
+      ]
+    },
+    {
+      "id": "DET-03",
+      "severity": "low",
+      "time": "2026-11-27T09:16:20Z",
+      "title": [
+        "Envanter akışı eşleşmesi",
+        "Inventory flow relationship"
+      ],
+      "reason": [
+        "Envanter örneğinde iki sensör aynı akışı gözlemliyor.",
+        "Two sensors observe the same flow in the inventory example."
+      ],
+      "observations": [
+        "OBS-04",
+        "OBS-05",
+        "OBS-06"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-01",
+      "severity": "medium",
+      "status": "review",
+      "time": "2026-11-27T09:00:19Z",
+      "title": [
+        "İstemci iletişim zinciri",
+        "Client communication chain"
+      ],
+      "reason": [
+        "İki örnek tespit aynı istemci ve hedef üzerinden ilişkilendirildi.",
+        "Two example detections are linked by a shared client and destination."
+      ],
+      "detections": [
+        "DET-01",
+        "DET-02"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "schema": "agnobet-live-ids-offline-evaluation-v1",
+  "snaplenBytes": 128,
+  "note": "offline_replay and lab_simulation evidence; not live acceptance",
+  "captures": [
+    {
+      "name": "cicids2017_portscan",
+      "kind": "real",
+      "source": "offline_replay",
+      "sha256": "6c529ee4a0e8994ae81399dfb512fc0cab955f12fd5fae77e7c4201cf26c3e84",
+      "bytes": 146412,
+      "packets": 2028,
+      "hours": 0.0004,
+      "capacityEvents": 0,
+      "timestampRegressions": 0,
+      "incompleteTransportHeaders": 0,
+      "elapsedSeconds": 0.09,
+      "packetsPerSecond": 22288,
+      "portscanEpisodes": 1,
+      "portscanEpisodesFound": 1,
+      "botsWithCncBeacon": [],
+      "detectors": {
+        "portscan_behavior": {
+          "signals": 1,
+          "tp": 1,
+          "fp": 0,
+          "degraded": 0,
+          "rules": {
+            "vertical_tcp_probe": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "cicids2017_dos",
+      "kind": "real",
+      "source": "offline_replay",
+      "sha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4",
+      "bytes": 27574,
+      "packets": 335,
+      "hours": 0.0041,
+      "capacityEvents": 0,
+      "timestampRegressions": 0,
+      "incompleteTransportHeaders": 0,
+      "elapsedSeconds": 0.02,
+      "packetsPerSecond": 21087,
+      "portscanEpisodes": 0,
+      "portscanEpisodesFound": 0,
+      "botsWithCncBeacon": [],
+      "detectors": {}
+    },
+    {
+      "name": "cicids2017_ddos",
+      "kind": "real",
+      "source": "offline_replay",
+      "sha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974",
+      "bytes": 1224534,
+      "packets": 17033,
+      "hours": 0.0041,
+      "capacityEvents": 0,
+      "timestampRegressions": 0,
+      "incompleteTransportHeaders": 0,
+      "elapsedSeconds": 0.67,
+      "packetsPerSecond": 25403,
+      "portscanEpisodes": 0,
+      "portscanEpisodesFound": 0,
+      "botsWithCncBeacon": [],
+      "detectors": {
+        "single_source_flood": {
+          "signals": 2,
+          "tp": 0,
+          "fp": 0,
+          "degraded": 0,
+          "rules": {
+            "visible_source_packet_rate": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "agnobet_lab_scenarios",
+      "kind": "synthetic",
+      "source": "lab_simulation",
+      "sha256": "30fd99cb5954f08422041f44e372a852fb66c9eda243a432e78a2060a2439ed5",
+      "bytes": 27669512,
+      "packets": 35551,
+      "hours": 0.4537,
+      "capacityEvents": 0,
+      "timestampRegressions": 0,
+      "incompleteTransportHeaders": 0,
+      "elapsedSeconds": 1.87,
+      "packetsPerSecond": 19025,
+      "portscanEpisodes": 2,
+      "portscanEpisodesFound": 2,
+      "botsWithCncBeacon": [],
+      "detectors": {
+        "portscan_behavior": {
+          "signals": 2,
+          "tp": 2,
+          "fp": 0,
+          "degraded": 0,
+          "rules": {
+            "vertical_tcp_probe": 1,
+            "horizontal_tcp_sweep": 1
+          }
+        },
+        "auth_abuse_rate": {
+          "signals": 2,
+          "tp": 2,
+          "fp": 0,
+          "degraded": 0,
+          "rules": {
+            "connection_rate_only": 2
+          }
+        },
+        "dns_anomaly": {
+          "signals": 2,
+          "tp": 2,
+          "fp": 0,
+          "degraded": 0,
+          "rules": {
+            "encoded_label_query_burst": 1,
+            "nxdomain_burst": 1
+          }
+        },
+        "beacon_periodicity": {
+          "signals": 1,
+          "tp": 1,
+          "fp": 0,
+          "degraded": 0,
+          "rules": {
+            "periodic_tcp_connection_starts": 1
+          }
+        },
+        "outbound_volume": {
+          "signals": 1,
+          "tp": 1,
+          "fp": 0,
+          "degraded": 0,
+          "rules": {
+            "large_asymmetric_upload": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "cic2018_172.31.69.26",
+      "kind": "real",
+      "source": "offline_replay",
+      "sha256": "ed0b57eac080732e41535b0228b114a7c90a9e4da88faa140621ff8117cbeebd",
+      "bytes": 48385666,
+      "packets": 228488,
+      "hours": 7.5078,
+      "capacityEvents": 0,
+      "timestampRegressions": 0,
+      "incompleteTransportHeaders": 0,
+      "elapsedSeconds": 16.28,
+      "packetsPerSecond": 14036,
+      "portscanEpisodes": 0,
+      "portscanEpisodesFound": 0,
+      "botsWithCncBeacon": [],
+      "detectors": {
+        "beacon_periodicity": {
+          "signals": 39,
+          "tp": 0,
+          "fp": 39,
+          "degraded": 0,
+          "rules": {
+            "periodic_tcp_connection_starts": 39
+          }
+        }
+      }
+    },
+    {
+      "name": "cic2018_172.31.69.26a",
+      "kind": "real",
+      "source": "offline_replay",
+      "sha256": "fba330bc747e822f3951819d4666b00530e236ecd82e3855e5755d3cccbcfad5",
+      "bytes": 13122020,
+      "packets": 37682,
+      "hours": 1.1974,
+      "capacityEvents": 0,
+      "timestampRegressions": 0,
+      "incompleteTransportHeaders": 0,
+      "elapsedSeconds": 2.75,
+      "packetsPerSecond": 13720,
+      "portscanEpisodes": 0,
+      "portscanEpisodesFound": 0,
+      "botsWithCncBeacon": [],
+      "detectors": {
+        "beacon_periodicity": {
+          "signals": 38,
+          "tp": 0,
+          "fp": 38,
+          "degraded": 0,
+          "rules": {
+            "periodic_tcp_connection_starts": 38
+          }
+        }
+      }
+    },
+    {
+      "name": "cic2018_172.31.69.29",
+      "kind": "real",
+      "source": "offline_replay",
+      "sha256": "799081247a14ea82ccfda77756bc6212f428e59b474b5b18fe688326a7b4a378",
+      "bytes": 76878855,
+      "packets": 323651,
+      "hours": 8.6862,
+      "capacityEvents": 0,
+      "timestampRegressions": 0,
+      "incompleteTransportHeaders": 0,
+      "elapsedSeconds": 22.82,
+      "packetsPerSecond": 14180,
+      "portscanEpisodes": 0,
+      "portscanEpisodesFound": 0,
+      "botsWithCncBeacon": [],
+      "detectors": {
+        "beacon_periodicity": {
+          "signals": 91,
+          "tp": 0,
+          "fp": 91,
+          "degraded": 0,
+          "rules": {
+            "periodic_tcp_connection_starts": 91
+          }
+        }
+      }
+    },
+    {
+      "name": "cic2018_172.31.69.30",
+      "kind": "real",
+      "source": "offline_replay",
+      "sha256": "4e129df72cf04e3bc425d649bace9dddf214d25f1461de3b229aa86add0ab01b",
+      "bytes": 78349250,
+      "packets": 320039,
+      "hours": 8.7118,
+      "capacityEvents": 0,
+      "timestampRegressions": 0,
+      "incompleteTransportHeaders": 0,
+      "elapsedSeconds": 23.03,
+      "packetsPerSecond": 13897,
+      "portscanEpisodes": 0,
+      "portscanEpisodesFound": 0,
+      "botsWithCncBeacon": [],
+      "detectors": {
+        "beacon_periodicity": {
+          "signals": 354,
+          "tp": 0,
+          "fp": 354,
+          "degraded": 0,
+          "rules": {
+            "periodic_tcp_connection_starts": 354
+          }
+        },
+        "auth_abuse_rate": {
+          "signals": 1,
+          "tp": 0,
+          "fp": 0,
+          "degraded": 0,
+          "rules": {
+            "connection_rate_only": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "cic2018_172.31.69.10",
+      "kind": "real",
+      "source": "offline_replay",
+      "sha256": "a9809e5f843e189a29b914aec535beaec6b3c18061db9b376d23f5ac24169b60",
+      "bytes": 63392864,
+      "packets": 193413,
+      "hours": 9.0032,
+      "capacityEvents": 0,
+      "timestampRegressions": 0,
+      "incompleteTransportHeaders": 0,
+      "elapsedSeconds": 13.29,
+      "packetsPerSecond": 14553,
+      "portscanEpisodes": 0,
+      "portscanEpisodesFound": 0,
+      "botsWithCncBeacon": [],
+      "detectors": {
+        "beacon_periodicity": {
+          "signals": 108,
+          "tp": 0,
+          "fp": 108,
+          "degraded": 0,
+          "rules": {
+            "periodic_tcp_connection_starts": 108
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "portscan_behavior": {
+      "episodes": 3,
+      "found": 3,
+      "tp": 3,
+      "fp": 0,
+      "negativeCaptures": 7,
+      "negativeHours": 35.114599999999996,
+      "recall": 1.0,
+      "precision": 1.0,
+      "negativeCapturesWithFalseAlarm": 0,
+      "realNegativeHours": 35.115,
+      "realFalseAlarmsPerHour": 0.0,
+      "fpr": 0.0
+    },
+    "beacon_periodicity": {
+      "hostHours": 35.106,
+      "signals": 630,
+      "cncSignals": 0,
+      "otherPeriodicSignals": 630,
+      "botsWithCncBeacon": [],
+      "botRecall": 0.0,
+      "otherPeriodicSignalsPerHostHour": 17.9457
+    },
+    "signalRatesOnRealCaptures": {
+      "portscan_behavior": {
+        "realSignals": 1,
+        "realHours": 35.115,
+        "signalsPerHour": 0.0285
+      },
+      "auth_abuse_rate": {
+        "realSignals": 1,
+        "realHours": 35.115,
+        "signalsPerHour": 0.0285
+      },
+      "beacon_periodicity": {
+        "realSignals": 630,
+        "realHours": 35.115,
+        "signalsPerHour": 17.9411
+      },
+      "dns_anomaly": {
+        "realSignals": 0,
+        "realHours": 35.115,
+        "signalsPerHour": 0.0
+      },
+      "outbound_volume": {
+        "realSignals": 0,
+        "realHours": 35.115,
+        "signalsPerHour": 0.0
+      },
+      "single_source_flood": {
+        "realSignals": 2,
+        "realHours": 35.115,
+        "signalsPerHour": 0.057
+      }
+    }
+  }
+}

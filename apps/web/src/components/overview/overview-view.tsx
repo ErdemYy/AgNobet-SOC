@@ -8,6 +8,7 @@ import { Distribution, HelpTip, MetricCard } from "@/components/ui/soc";
 import { useResource, type Resource } from "@/components/ui/use-resource";
 import { Skeleton } from "@/components/telemetry/shared";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
+import { windowsLiveLabels } from "@/i18n/windows-live";
 import { fetchTelemetrySummary } from "@/lib/telemetry";
 import { EMPTY_FILTERS as SIGNAL_FILTERS, getSummary as detectionSummary, listSignals, titleOf as signalTitle } from "@/lib/detections";
 import { getSummary as incidentSummary, SEVERITIES, titleOf } from "@/lib/incidents";
@@ -28,6 +29,8 @@ function Panel({title, href, labels, children}: {title: string; href: string; la
 
 export function OverviewView({labels, locale}: {labels: Dictionary; locale: string}) {
   const t = labels.soc; const {request, expire} = useSession(); const [revision, setRevision] = useState(0);
+  const windows = process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1"
+    ? windowsLiveLabels[locale === "en" ? "en" : "tr"] : null;
   const telemetry = useResource(useCallback(async (signal: AbortSignal) => {
     const r = await fetchTelemetrySummary("", {signal});
     if (!r.ok && r.failure.kind === "api" && r.failure.status === 401) expire();
@@ -42,13 +45,13 @@ export function OverviewView({labels, locale}: {labels: Dictionary; locale: stri
   const refreshing = [telemetry, detections, incidents, sensors, intel, ml, recent].some(r => r.status === "ready" && r.refreshing);
   const value = (r: Resource<unknown>, n: number | undefined) => r.status === "error" ? "—" : r.status === "loading" ? "…" : n?.toLocaleString(locale) ?? "—";
   return <div className="space-y-6" data-testid="soc-overview">
-    <div className="soc-toolbar"><p className="max-w-4xl text-xs leading-relaxed text-muted">{t.scope}</p><Button onClick={() => setRevision(n => n + 1)}>{t.refresh} <span aria-hidden>↻</span></Button></div>
+    <div className="soc-toolbar"><p className="max-w-4xl text-xs leading-relaxed text-muted">{windows?.overviewScope ?? t.scope}</p><Button onClick={() => setRevision(n => n + 1)}>{t.refresh} <span aria-hidden>↻</span></Button></div>
     {refreshing && <p role="status" className="text-sm text-muted" data-testid="overview-refreshing">{t.loading}</p>}
     {telemetry.status === "ready" && telemetry.data.runs_total === 0 && (
       <section className="card-surface space-y-2 p-5" data-testid="overview-first-run">
         <h2 className="font-display text-lg font-semibold">{t.firstRunTitle}</h2>
-        <p className="text-sm text-muted">{t.firstRunBody}</p>
-        <Link className="inline-block text-sm text-primary underline" href="/telemetry">{t.firstRunLink}</Link>
+        <p className="text-sm text-muted">{windows?.overviewEmpty ?? t.firstRunBody}</p>
+        <Link className="inline-block text-sm text-primary underline" href={windows ? "/live" : "/telemetry"}>{windows?.live.title ?? t.firstRunLink}</Link>
       </section>
     )}
     <div className="soc-metric-grid" aria-live="polite">
@@ -83,7 +86,7 @@ export function OverviewView({labels, locale}: {labels: Dictionary; locale: stri
         )}</ul>
       }</Content></Panel>
       <div className="space-y-5">
-        <Panel title={t.processing} href="/ml" labels={t}><Content resource={ml} labels={t}>{d => <>
+        <Panel title={t.processing} href={windows ? "/model-lab" : "/ml"} labels={t}><Content resource={ml} labels={t}>{d => <>
           <Notice tone={d.active_model ? "info" : "warning"} live={false}>{d.active_model ?? t.noActiveModel} · {d.operational_inference === "enabled" ? t.enabled : t.disabled}</Notice>
           <dl className="mt-3"><div className="soc-system-row"><dt>{t.research}</dt><dd className="font-mono">{d.research_inference_rows}</dd></div></dl>
         </>}</Content><Content resource={incidents} labels={t}>{d => <div className="soc-system-row"><span>{t.correlator}</span><span className="text-muted">{t.correlatorStates[d.correlator.state]}</span></div>}</Content></Panel>

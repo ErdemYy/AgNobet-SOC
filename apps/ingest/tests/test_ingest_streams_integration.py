@@ -13,7 +13,8 @@ from uuid import uuid4
 import pytest
 from pydantic import SecretStr
 from redis.asyncio import Redis
-from redis.exceptions import RedisError
+from redis.exceptions import RedisError, ResponseError
+from redis.exceptions import TimeoutError as RedisTimeout
 from redis.typing import EncodableT, FieldT
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
@@ -233,7 +234,7 @@ async def test_invalid_messages_are_dead_lettered(
     assert await _pending(redis, ingest_settings) == 0
     [failure] = await _failures(db, run_id=run_id)
     assert failure.error_code == code
-    assert failure.stream_message_id == mid
+    assert failure.stream_message_id == runs.failure_key(mid)
 
 
 async def test_envelope_mismatch_rejected(
@@ -281,8 +282,72 @@ async def test_trimmed_pending_entry_is_not_stuck(
     stats = await StreamConsumer(redis, db, ingest_settings).run(until_idle=True)
     assert stats.dead_lettered == 1
     assert await _pending(redis, ingest_settings) == 0
-    [failure] = await _failures(db, stream_message_id=mid)
+    [failure] = await _failures(db, stream_message_id=runs.failure_key(mid))
     assert failure.error_code == "entry_missing"
+
+
+async def test_trimmed_pending_survives_rejected_dlq_write(
+    db: AsyncEngine, redis: Redis, ingest_settings: IngestSettings, runs: RunFactory
+) -> None:
+    await ensure_group(redis, ingest_settings)
+    await redis.xadd(ingest_settings.stream, {"schema_version": "unsupported"})
+    [mid] = await read_as(redis, ingest_settings.consumer_group, "gone", ingest_settings.stream)
+    runs.message_ids.add(mid)
+    await redis.xdel(ingest_settings.stream, mid)
+    await redis.set(ingest_settings.dead_letter_stream, "wrong_type")
+    await asyncio.sleep(ingest_settings.reclaim_idle_ms / 1000 + 0.1)
+    worker = StreamConsumer(redis, db, ingest_settings, name="qa-reclaimer")
+    with pytest.raises(ResponseError, match="WRONGTYPE"):
+        await worker.step()
+    assert await _pending(redis, ingest_settings) == 1
+    [failure] = await _failures(db, stream_message_id=runs.failure_key(mid))
+    assert failure.error_code == "entry_missing"
+
+    await redis.delete(ingest_settings.dead_letter_stream)
+    recovery = StreamConsumer(redis, db, ingest_settings, name="qa-restart")
+    assert (await recovery.run(until_idle=True)).dead_lettered == 1
+    assert await _pending(redis, ingest_settings) == 0
+    [(_, entry)] = await entries(redis, ingest_settings.dead_letter_stream)
+    assert (entry["source_stream"], entry["source_group"], entry["original_id"]) == (
+        ingest_settings.stream,
+        ingest_settings.consumer_group,
+        mid,
+    )
+    assert entry["source_message_key"] == runs.failure_key(mid)
+    assert len(await _failures(db, stream_message_id=runs.failure_key(mid))) == 1
+
+
+async def test_dlq_reply_lost_after_redis_execution(
+    db: AsyncEngine,
+    redis: Redis,
+    ingest_settings: IngestSettings,
+    runs: RunFactory,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    run_id = await runs.create()
+    await ensure_group(redis, ingest_settings)
+    fields = {"schema_version": "unsupported", "run_id": str(run_id)}
+    await redis.xadd(
+        ingest_settings.stream, {"schema_version": "unsupported", "run_id": str(run_id)}
+    )
+    [mid] = await read_as(redis, ingest_settings.consumer_group, "gone", ingest_settings.stream)
+    real_eval = redis.eval
+
+    async def lose_reply(*args: str, **kwargs: str) -> None:
+        await real_eval(*args, **kwargs)  # type: ignore[arg-type]
+        raise RedisTimeout("reply lost after Redis execution")
+
+    worker = StreamConsumer(redis, db, ingest_settings, name="qa-original")
+    with monkeypatch.context() as fault:
+        fault.setattr(redis, "eval", lose_reply)
+        with pytest.raises(RedisTimeout, match="reply lost"):
+            await worker.process([(mid, fields)])
+
+    assert await _pending(redis, ingest_settings) == 0
+    recovery = StreamConsumer(redis, db, ingest_settings, name="qa-restart")
+    await recovery.process([(mid, fields)])  # stale delivery from the earlier read
+    assert await redis.xlen(ingest_settings.dead_letter_stream) == 1
+    assert len(await _failures(db, run_id=run_id)) == 1
 
 
 async def test_backpressure(

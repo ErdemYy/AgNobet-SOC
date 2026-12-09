@@ -40,6 +40,11 @@ class IngestSettings(BaseSettings):
     zeek_image: str = ZEEK_IMAGE
 
     stream: str = Field(default=TELEMETRY_STREAM, pattern=r"^[a-z0-9:._-]{1,128}$")
+    stream_namespace: str = Field(
+        default="local",
+        pattern=r"^[a-z0-9:._-]{1,128}$",
+        description="Stable identity of the Redis keyspace when sharing a PostgreSQL database.",
+    )
     dead_letter_stream: str = Field(default=TELEMETRY_DLQ, pattern=r"^[a-z0-9:._-]{1,128}$")
     consumer_group: str = Field(default=TELEMETRY_GROUP, pattern=r"^[a-z0-9._-]{1,64}$")
     stream_maxlen: int = Field(default=100_000, ge=1000)

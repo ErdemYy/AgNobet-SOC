@@ -60,6 +60,7 @@ export const appEn: typeof appTr = {
 
   sensors: {
     operations: sensorOperationsEn,
+    windowsOperationsUnavailable: "This Windows profile supports inventory management. Remote sensor enrollment and connection verification are unavailable.",
     panel: { search: "Search sensors", searchHint: "Name, description or hostname", all: "All", source: "Source", traffic: "Traffic evidence", heartbeat: "Heartbeat", trust: "Trust and certificate", noMatch: "No sensors match these filters.", clear: "Clear filters", previous: "Previous", next: "Next", rows: "{from}–{to} of {total}", missing: "Evidence unavailable", openEvidence: "View sensor observations in Orbital", identity: "Credential ID", capabilityHint: "The selected source determines the available operations. Laboratory operations require authorized trust and an isolated listener.", capabilities: { offline_pcap: "Offline PCAP", lab_mtls: "Lab mTLS", lab_heartbeat: "Lab heartbeat", lab_batch: "Lab fixture admission" } },
     metaTitle: "Sensors",
     metaDescription: "Registered sensors and their evidence-based status.",
@@ -80,6 +81,9 @@ export const appEn: typeof appTr = {
       error: "Error",
     },
     reasons: {
+      offline_pcap_verified_live_engine_blocked: "Verified offline PCAP observations are available. The live engine is inactive.",
+      registered_not_connected: "The sensor is registered. An authenticated connection has not been measured.",
+      registered_offline_pcap: "Registered for offline PCAP analysis. No PCAP observation has been recorded yet.",
       no_data_yet: "No observation attributed to this sensor has been persisted yet.",
       no_ingestion_path: "General remote ingestion is disabled; inventory registration is not authenticated sensor connectivity.",
       recent_data: "Observations attributed to this sensor were persisted within the last {minutes} minutes.",
@@ -120,6 +124,10 @@ export const appEn: typeof appTr = {
     },
     errors: {
       sensor_changed: "This sensor changed while you were editing. Load the current record before applying your changes again.",
+      sensor_exists: "A sensor with this name already exists.",
+      invalid_network_scope: "Enter a valid network CIDR with the host bits set to zero.",
+      invalid_hostname: "Enter a valid hostname.",
+      invalid_input: "The API rejected the submitted values. Check the fields.",
       internal_error: "The sensor service encountered an internal error.",
       sensor_conflict: "This name is already in use, or an offline-PCAP sensor of this kind is already registered (one per kind).",
       validation_error: "The API rejected the submitted values. Check the fields.",
@@ -330,6 +338,9 @@ export const appEn: typeof appTr = {
         user: "User management (user)",
         sensor: "Sensor (sensor)",
         access: "Access denied (access)",
+        incident: "Incident management",
+        replay: "Offline replay",
+        capture: "Packet capture",
       },
       outcomes: { success: "Success", failure: "Failure", denied: "Denied" },
       columns: {

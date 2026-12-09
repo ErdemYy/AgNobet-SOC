@@ -23,9 +23,14 @@ export const detectEn: typeof detectTr = {
       bySeverity: "By severity",
     },
     severity: { info: "Info", low: "Low", medium: "Medium", high: "High", critical: "Critical" },
-    origin: { derived: "Real recording", lab_simulation: "Laboratory" },
+    origin: { derived: "Real recording", lab_simulation: "Laboratory", live: "Live IDS", lab_live: "Virtual lab (isolated)", offline_replay: "Offline replay" },
     labBadge: "Laboratory / synthetic",
     labNote: "Laboratory signals come from synthetic test traffic; they are not evidence of real-world detection efficacy.",
+    originNote: {
+      live: "Live IDS alert from an authorised physical network capture.",
+      lab_live: "Raised from real packets in the isolated virtual lab (Npcap loopback). Not a physical network; never counted as a live detection.",
+      offline_replay: "Raised from a replay of fixed recorded traffic. Never counted as a live detection.",
+    },
     detectors: {
       port_scan: "Port scanning",
       ssh_bruteforce: "SSH brute force",

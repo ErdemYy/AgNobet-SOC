@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-01",
+  "git_head": "899eb486c876b1bef73df699e1fc4a7079c294c5",
+  "index_empty": true,
+  "docker_context": "desktop-linux",
+  "compose_config_valid": true,
+  "lab_inventory": {
+    "services": {},
+    "volumes": [],
+    "networks": []
+  },
+  "preflight": {
+    "capacity": {
+      "host": [
+        {
+          "ram": 4547858432,
+          "cpu": 17,
+          "logical": 16
+        },
+        {
+          "ram": 4580167680,
+          "cpu": 15,
+          "logical": 16
+        },
+        {
+          "ram": 4594962432,
+          "cpu": 8,
+          "logical": 16
+        }
+      ],
+      "docker_cpus": 16,
+      "docker_memory": 7927103488,
+      "wsl_available": 7107235840,
+      "docker_disk": 987322937344,
+      "host_disk": 236870221824
+    },
+    "decision": "LAB_START_ALLOWED = FALSE",
+    "reason": "stable host available RAM below 6 GiB"
+  },
+  "policy_cases": [
+    "test_connection_url",
+    "test_docker_endpoint_env_override",
+    "test_external_network",
+    "test_live_secret_mount",
+    "test_live_volume",
+    "test_project_collision",
+    "test_public_port",
+    "test_resource_overflow",
+    "test_stop_rejects_unknown_service",
+    "test_unknown_image",
+    "test_wrong_context"
+  ],
+  "stop_without_resources": {
+    "stopped": 0,
+    "volumes_preserved": true
+  },
+  "runtime_checks": "BLOCKED: no lab services",
+  "offline": {
+    "config": {
+      "sensors/suricata/agnobet-overrides.yaml": "a3afd2a8a67ce5800418218d5e1d785f710f4639b3d114bcefdc0bb08185cf78",
+      "sensors/suricata/rules/agnobet-fixture.rules": "502d69d60071ccc77e40a87be2b12beaeb6b360000e6d6aa45e0da04a8086c82",
+      "sensors/zeek/agnobet.zeek": "1ea7a1f5ddeea17d51ca37dd0ce59a29bef9316f31234167d8029f3e44a83d6a",
+      "apps/detector/config/detectors.toml": "202f77f0cc653b964ba6fe8bd114f477d0c7b6a5cb79afb636461a14cc20d023",
+      "apps/correlator/config/correlation.toml": "2291e2dca9be110250a2891dc3100b1bdf25a3b81a0296b0da7a8dec8ff3287a",
+      "deploy/local-redis/redis.conf": "63b343fd901b7c7923a6aa77f2656df69bdf8c9d68da814244e3f2820679a667"
+    },
+    "rc2_expected": "c143271d65557502c896e52d9fb604efb24536084a4b9f76d37f5456045d02aa",
+    "historical_counts": {
+      "packets": 19259,
+      "suricata": 711,
+      "zeek": 619,
+      "events": 1330,
+      "signals": 16,
+      "incidents": 3
+    },
+    "fixtures": [
+      {
+        "path": "data/fixtures/agnobet-lab-fixture.pcap",
+        "bytes": 3136,
+        "sha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c"
+      },
+      {
+        "path": "data/e2e-test/fixtures/agnobet-detection-scenarios.pcap",
+        "bytes": 27669512,
+        "sha256": "30fd99cb5954f08422041f44e372a852fb66c9eda243a432e78a2060a2439ed5"
+      }
+    ],
+    "parser_pcap_valid": true,
+    "parser_packet_count": 36,
+    "engines_started": false
+  },
+  "preservation": {
+    "all_cells_equal": true,
+    "rc2_zip_sha256": "3ae5ff93f9a407e233cb46ff2aa7abf9646484363e8ad3620ba5d8cb17ea6277",
+    "pg_samples_before_after": [
+      [
+        "17.6|0011",
+        "0|0|0"
+      ],
+      [
+        "17.6|0011",
+        "0|0|0"
+      ]
+    ],
+    "redis_samples_before_after": [
+      "Redis server v=8.4.8 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=4a461b82230aee57",
+      "Redis server v=8.4.8 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=4a461b82230aee57"
+    ],
+    "backups": {
+      "phase4k": "e595e14407094c62b85d385f48aef2aa55c197445154410d30db9f74d6ba2d3c",
+      "phase4kt": "7abd408d8ac14ec3c5b4eb4d3b2af3570ea690132e5599b66d83638900d46af9"
+    },
+    "model_hashes": {
+      "data/ml/models/flow-bro-2026.11.1/calibration.json": "6ca8fa2c39864c13045918e2b7ec937e84aec296c42aaa5f8a74d34bbbc15b61",
+      "data/ml/models/flow-bro-2026.11.1/manifest.json": "fbf8a32295222be5f1b83ff0c3a748f13cf8577430b5ac5c85f65dc96c2a8e94",
+      "data/ml/models/flow-bro-2026.11.1/model.txt": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+      "data/ml/models/flow-bro-2026.11.1/report.json": "a656359627101c6e18d3132e9f78cdd872b1599e3ec678afa3e741954903f50d",
+      "data/ml/models/flow-csv-2026.11.1/calibration.json": "dd31e41a14c9721d0f486a657b79e56f8f0274470c4e9a60ae26d9f2358b10b3",
+      "data/ml/models/flow-csv-2026.11.1/manifest.json": "d5aa7f5a6d1f1bf6403fb721b4770e728ceb0f5a12bc4ffe1c00d336be079668",
+      "data/ml/models/flow-csv-2026.11.1/model.txt": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+      "data/ml/models/flow-csv-2026.11.1/report.json": "6b8bb8e3196e38a1629fdb8dda5b951a425098da051ecf516c834d106ea52d1b"
+    },
+    "archive_model_count": 8,
+    "archive_models_match_disk": true,
+    "container_fingerprints": {
+      "agnobet-phase4kt-20261201-validation-1": "9be0e1190ce1cc0434a4e19b6c8db6dd1b20144d80f408b15944c921b53575d3",
+      "agnobet-phase4kt-20261201-rollback-1": "9b5382b7493ae7931cec75bb097799ba9b5514007764bc7703716e6f9cc096cd",
+      "agnobet-phase4k-20261201-validation-1": "5777015ae9f6f08678477d3a30cf1344350e57c9e408eaabc7138702613e0aed",
+      "agnobet-phase4k-20261201-rollback-1": "e4c49d8cfdded96aa9ba00f9ff8b0452df3eef280fa6d3d78566ad5bc6aa0236",
+      "agnobet-redis-1": "c69c423cea9ef5d76bb2cad89d518ab67f51987bf1cb495f657640dd34a11dc5",
+      "agnobet-r9b-40e3b09b97-rdb-redis-1": "c8fbbca4b7665ebaa6b42c37ef5404e3c83cf5c3409b2ed7b85b6de4c36f869d",
+      "agnobet-r9b-40e3b09b97-aof-redis-1": "5a0b1436e29ec99ca096c4145514d1a0a03521310524fa26a510f6a5ecc4145b",
+      "agnobet-r9b-40e3b09b97-preflight-redis-1": "c7d22d15acbc8679da4cb8e62854e39201645256cd131359b7b9f699ec15b4af",
+      "agnobet-r9b-cd59c15c52-exact-redis-1": "adc58e352418294c4f044a6ab518bca010cdbb51749089838a71535fec0d6423",
+      "agnobet-r9b-7bf2ae4dbc-rdb-redis-1": "ab8156b705995652da383101cb69b68c4baf63e8c5f97f3b3bae4a14fd177eba",
+      "agnobet-r9b-7bf2ae4dbc-rollback-redis-1": "fc012e48d84f4620e869af08ffd608326d4ce72d01b859e9b5ef667a0ec555c7",
+      "agnobet-r9b-7bf2ae4dbc-candidate-redis-1": "4463da7d3174127b6478a63b6aa1ba92f911685b30fd8adcedc4a4bab94ee2c6",
+      "agnobet-r9b-7bf2ae4dbc-secure-redis-1": "5683582e53f91403b7ce1280f71faf92d9ef7663d8cc49862d315a3c88d4594e",
+      "agnobet-r9b-7bf2ae4dbc-legacy-redis-1": "a4096006d00e31d0b2e412216ee4036976f92c0ec9b854335c3e450ec68f484a",
+      "agnobet-r9b-b4e1661aee-secure-redis-1": "e7712ca974eb7eff5e2d9626543153a8b077024844b67595dcec96af6341e863",
+      "agnobet-r9b-b4e1661aee-legacy-redis-1": "b2e60590375c458234ff6cd7216049959fd7ee191fe2bac76fbbe467ece1c791",
+      "agnobet-r9b-d8b2a0cc9d-legacy-redis-1": "0651fb594fdff633b9e96ad30d9cc905eefb1d57475b3f5fc78c3a46853d4c57",
+      "agnobet-r9b-d26d026882-legacy-redis-1": "39460114d4eec9180a6ee217607a06a97a5708cd83a81c031253598b569baf0c",
+      "agnobet-r6-cutover-check-postgres-1": "1678599b793e292b3a8e1e0befcf5176b31199f4bb8db550a0f389b8ee076d80",
+      "agnobet-postgres-1": "388ce8d408f231872c09999b89b7b1f300bbd1c6d528453dcd5a6e18462c28ec",
+      "afet360-db-1": "cc2d2caf25a6d4be004badf1f4809c101c0277bbca413b4bc5ee5a075a522bf9"
+    },
+    "network_fingerprints": {
+      "afet360_database": "ce305f7e688ca1999c2fa11bd466babc6a15565394ffe1dfc343c90199b2c1c3",
+      "agnobet-phase4k-20261201_default": "b680453031519df58c3fac72cbff07395659b4ff26057b09e3adbca4050afd09",
+      "agnobet-phase4kt-20261201_default": "0760acf3742d8a61604fbc15c2a324210a0eab758fa980c2cf871f6903754dda",
+      "agnobet-r6-cutover-check_default": "1a313591495e683292ef68de5a4bedd5f8197cfeb3eacadd1b4efcf4a313689a",
+      "agnobet-r9b-7bf2ae4dbc-candidate_default": "8e5c5c28d470e4de1bbbb5a4854322757ea62cac41169b3f545cec3c96225f3b",
+      "agnobet-r9b-7bf2ae4dbc-legacy_default": "cecae298d1ae70728a07c6c971e15a603dd5161cc2c5ca52043969fe63c909e6",
+      "agnobet-r9b-7bf2ae4dbc-rdb_default": "9a90e1e22e8aabefa3fe5ac217b852096dcd9fe81f33a4ae524bd547d47fe6c8",
+      "agnobet-r9b-7bf2ae4dbc-rollback_default": "ff2131411ae16e6113db9ea6e09a00aab7ced7e595db12262a2f1d98d092f4a2",
+      "agnobet-r9b-7bf2ae4dbc-secure_default": "16af61359312fb28f9af735ab53cae51d8f46ec2eb1a949fbbbdb0a0506624bf",
+      "agnobet-r9b-40e3b09b97-aof_default": "07cf0706333e31bed94b96f83574c189c45d9e1af9d0b62843cc4de50464b7b7",
+      "agnobet-r9b-40e3b09b97-preflight_default": "7bb0670fe766eef4758a38ca9c19fe00fdf2986393012c2e782fe8083436b3be",
+      "agnobet-r9b-40e3b09b97-rdb_default": "0bbb660f50f9822a7dc1f1ca4079d5eaeb903ba701ed0365af2956c44b22274f",
+      "agnobet-r9b-b4e1661aee-legacy_default": "af2b86618d8394dccb439ef660ddb66142b39c88b3a1d1ce9e038db82f05eec9",
+      "agnobet-r9b-b4e1661aee-secure_default": "c5a5ebabf998081ca506ff354780e8786806710b0263838d891d429fd2482799",
+      "agnobet-r9b-cd59c15c52-exact_default": "5db4d4e5d715e1500bece5aec60eeb58fc7a425b5da51fb49a0345d4e144c9a0",
+      "agnobet-r9b-d8b2a0cc9d-legacy_default": "be2026141fcbc11e61c07968c1c8e5986293c5bbbd18033e2704a8baff8956ab",
+      "agnobet-r9b-d26d026882-legacy_default": "ac06068e56fea10e2db6483d20eca7ffd52313de0f3f5cebf741dab6b4a4b342",
+      "agnobet_default": "c7cdb538b09cfa5645c9445201a33ba98b3da4f9c5da0bbdd8da966313d9cd6a",
+      "bridge": "e90d633c39c6e88201874cd798d7047023931c0571f8b71319072b85833f830a",
+      "host": "0edb8f759ac7392402816116a799e7f318295586d97ff5f81a1453a2f90edef2",
+      "none": "ae6f61cb6b4789b37fec99189231ab8b33079daca5ddac392af4e5b31a165f7a"
+    },
+    "volume_fingerprints": {
+      "1acfcf494aa30f4a031cade7aead87fb8608963392ee003bd19b8aabf25b6db5": "27bce30575b81f7444cf9888380d1907ed66f71fb0c34de08819c2a25552dc5d",
+      "6ce0d0fdcee83f3ce8faeb2c6824f15abdbe2ed47aba8acc3ac8ce297f08b50e": "e0ca1ff8b2c46c9ddd57843142f3319cb4f1de304499d7720102a8ca5d3efc29",
+      "06fb968ddf6ed639aebeda2bd279c65513608a36473e0e0c3167c8867783cfbc": "0247bbe82905c1e387b0d7b3073be2c9b0b6fa9e7a383373ff793edeee8a26ab",
+      "9b78980a56113f4bcca76503467f560a372c310d47c9154f718fc7f919fb6ab0": "5afd3ab9b76ef35ee925c9fe67df05f7662021afc310dab9c4d57df338f6990d",
+      "28e4b8441b5909e6e7b343815474ec92261588c32cb8381b54cba1a0961252f3": "6ee78d2be990a92fa98c081d4940aac150e0336a23b63ca5cbddc7afa53799f7",
+      "38bcaef9fd50a8712cd54e560ba4e4279b16b514feef21a10da0adc1a8d2be68": "d4e61ad13eaf23145166b47a7f16c885339a442421a56fe0cdfcaa4eb2d3a668",
+      "490e0217c12fdb568312ae893bca68aeb2d53840bf8b7a723c46321664923dc3": "ba9c29c203838d660d3b6ea6d61ac540bafe6b6d521feaf167a2a936cdd3256d",
+      "1831b366501ab2472bde014eefc0aec3154bce2065d1693aa5eb3a707724ec87": "cc3c097ffd5939b6d2a2f9e61866254efb24a1c7f12d952a1d19842fabfbe913",
+      "5707e252162129043bb3cdad7c75d3c4f0b970d95c6f3c02ac443ec50f188b74": "ff08aad5533b72af0a417ce8423322052a35cbae23bfc384665df23d9b709e44",
+      "6297f75720b80d8792c899272eed41a84b5a2223e5277bb38100cd281d64dda8": "35ea087ddd5e4cb4a698a790349095c361c2daf7402ab9510ffbe6149c4e16e3",
+      "34647430c3a3fc1726f761044188838d24586f0e2023803a15917a0d3a01525e": "d26ce97e5916241c4ba30d475443c071df4ef880d37164ccb27d3a84da07e218",
+      "afet360_postgres_data": "12021293601b03b38ed67c654abb21210918dff93afc2bd38b5cf3dccef8480b",
+      "agnobet-phase4k-20261201_rollback": "1f90b4a6402d6e24b4ecdd1fab7b1f7601a2acbfaff5fc7773536e0e62f056f9",
+      "agnobet-phase4k-20261201_validation": "09fefb6fd77557bda23ff38f268ef4b8cf74ef3e240d122fa6e14d00f0c6f1bb",
+      "agnobet-phase4kt-20261201_rollback": "ca7429b45577092ff0a590276d1cea00acc63d70c7771743c3ad0172a447f391",
+      "agnobet-phase4kt-20261201_validation": "0875d3bad086c716f76ae6d9ec5cfee98eeffbebb0011c81424f8ad521650f50",
+      "agnobet-r5-39e31b7d-pg176-data": "ffebb51b8b8b1027379c4a649589313547f1cf791c41b160622f81ea13791522",
+      "agnobet-r5-39e31b7d-pg1712-data": "175142f19b8be2dfd4dd15f44536142b466383187b7d7f5bf3c8b81e0f3ecb9d",
+      "agnobet-r5-39e31b7d-pg1712-patched-data": "e02aac4642369590bbdc8419eba900ad6a25776e8f26fe51a43446e3805b9527",
+      "agnobet-r6-20261128-pg176-patched-data": "f1d5e0dbcb98837244aaff9aa8f74c9fbadc219e4606ed148a5339217eaa259f",
+      "agnobet-r6-20261128-pg1712-patched-data": "4b9d88c8169bc44fc23c66c1e9bb3103471d405bfcde00b25c03180711c01299",
+      "agnobet-redis-4i-20261130-candidate": "054b0f6185e7d89d84b96e24af2d9d191c48bc2cca004c419f54215d066ad9ae",
+      "agnobet-redis-4i-20261130-rdb": "051a60e6989e5d1df0b87650039d34e3ff96a4d62a144d68650ece0b22064f28",
+      "agnobet-redis-4i-20261130-rollback": "13e0d186eea985bead86846c290c85d8c548de29f07743f04fae76b05319d129",
+      "agnobet-redis-secure-credentials-agnobet-r9b-7bf2ae4dbc": "9ca0ba04881c9377e0f598a193c68175d3431b9312267acccf8a06a30e6f127b",
+      "agnobet-redis-secure-credentials-agnobet-r9b-7bf2ae4dbc-backup": "a12dac7b99e27029381a1bb6e6a3d03924b99f5345cd72a5e0f2fb5e03075c3c",
+      "agnobet-redis-secure-credentials-agnobet-r9b-7bf2ae4dbc-legacy": "d2b79352fe223c7c6538027b3282534050c702c87d860632043905c2d523e134",
+      "agnobet-redis-secure-credentials-agnobet-r9b-b4e1661aee": "b554a2ef98dea485bb4e3236295b1b0117c15711e0a0fa0537a5141923ba6c46",
+      "agnobet-redis-secure-credentials-agnobet-r9b-b4e1661aee-backup": "fd20826efe8ebc116766827507a898bfd5f997024de174ad863780b11505f437",
+      "agnobet-redis-secure-credentials-agnobet-r9b-b4e1661aee-legacy": "fc176dcd9e116a1bf5806d856faa6f6408bf6fa6210a8f87182ef822d1ff76e7",
+      "agnobet-redis-secure-credentials-agnobet-r9b-cd59c15c52": "03b7e7f800480dae1e6fe7ce8dfb132209e684b71653b53e103d9185a92eb608",
+      "agnobet-redis-secure-credentials-agnobet-r9b-d8b2a0cc9d": "62b1e6dd517b54ea170ada1ce6847ee81aaa3d3c424514b8d2ed68aa4a08df71",
+      "agnobet-redis-secure-credentials-agnobet-r9b-d8b2a0cc9d-legacy": "9d25534e42d546ae6c99872a2b6e5656708f11d2f99430379697f867bd2b7e04",
+      "agnobet-redis-secure-credentials-agnobet-r9b-d26d026882": "1252409af0077e68d393e3d3cb8450d0c1ca7cf2b43c750da5dee4d007ea2826",
+      "agnobet-redis-secure-credentials-agnobet-r9b-d26d026882-legacy": "17ba3ae7d30c570c2e238b34b03cf16fef9008813ae4370da3c2c775e8538c5e",
+      "agnobet-redis-secure-credentials-r9c-d7154360753a": "d3f12f2849099e1a042ea1ae251be4cc02b882dff2ab5d9a3aa7e1870e0ab2e2",
+      "agnobet_postgres-data": "95939a8630d49289404472f1631c94cb05312a012ff7dd610232ff92a40d6eb8",
+      "agnobet_redis-data": "822611a74a056fcb4123ae714d3e28c647cb4e8ce43f4085f1292f7021616f16",
+      "d3588fda63e4f9bd38983fb11f2f64d73a48ddd43b2abe893754e42097127afe": "4fe18407ca634c2ef3a1078e372bbaf468ca2df062f8f4fdd3af14b0d8dc97ad",
+      "e2a1dacc246ed0f2b7c069ca738f2689f295e437cb825620e31c562c5cd1d8e6": "b8c98f23549fd297e939cbc1868870ba5d0433e83e125a3e159f43e04cce9e1b",
+      "e5fb668697b5e843cf5ab5e1b01c479b8624f352ec466b8f2e4d902de25d5659": "cc8652a42ac6c61e4add0ed94d50fbd9968f747e87787bd05251d782e3e30c33"
+    }
+  }
+}

@@ -14,7 +14,7 @@ import { ActionsPanel } from "./actions-panel";
 import { EntitiesSection, MitreSection, SignalsSection } from "./detail-sections";
 import { EvidenceSection } from "./evidence-panel";
 import { RiskBreakdown } from "./risk-breakdown";
-import { FailurePanel, LabBadge, LINK_BUTTON, riskText, SeverityChip, StatusChip, type IncidentLabels, type Load } from "./shared";
+import { FailurePanel, LINK_BUTTON, OriginBadge, riskText, SeverityChip, StatusChip, type IncidentLabels, type Load } from "./shared";
 import { TimelineSection } from "./timeline";
 
 function Fact({ label, children, testId }: { label: string; children: ReactNode; testId?: string }) {
@@ -62,7 +62,7 @@ function Header({ detail, labels, locale }: { detail: IncidentDetail; labels: In
             {labels.overriddenBadge} · {format(t.computedSeverity, { severity: labels.severity[detail.computed_severity] })}
           </span>
         )}
-        {detail.is_synthetic && <LabBadge labels={labels} />}
+        <OriginBadge origin={detail.origin} labels={labels} />
         <span className="ml-auto font-mono text-[10px] text-muted" data-testid="incident-version" title="expected_version">
           {format(t.version, { n: detail.version })}
         </span>

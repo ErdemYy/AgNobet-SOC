@@ -1,0 +1,396 @@
+{
+ "threshold": 3.1596,
+ "experiments": {
+  "E0_reproduce": {
+   "2018_HOIC": {
+    "evaluated": 692,
+    "candidates": 648,
+    "rate": 0.9364,
+    "maxScore": 7.932
+   },
+   "2018_LOIC_UDP": {
+    "evaluated": 409,
+    "candidates": 409,
+    "rate": 1.0,
+    "maxScore": 9.5279
+   },
+   "2017_Fri_DDoS": {
+    "evaluated": 69,
+    "candidates": 64,
+    "rate": 0.9275,
+    "maxScore": 5.7293
+   },
+   "2017_Wed_DoS": {
+    "evaluated": 72,
+    "candidates": 4,
+    "rate": 0.0556,
+    "maxScore": 3.6624
+   },
+   "2018_Benign_28": {
+    "evaluated": 1508,
+    "candidates": 0,
+    "rate": 0.0,
+    "maxScore": 2.2254
+   },
+   "wifi_30min": {
+    "evaluated": 348,
+    "candidates": 4,
+    "perHour": 8.0
+   }
+  },
+  "E1_candidate_merging": {
+   "gap0": {
+    "2018_HOIC": {
+     "episodes": 1,
+     "longest": 648
+    },
+    "2018_LOIC_UDP": {
+     "episodes": 1,
+     "longest": 409
+    },
+    "2017_Fri_DDoS": {
+     "episodes": 1,
+     "longest": 64
+    },
+    "2017_Wed_DoS": {
+     "episodes": 4,
+     "longest": 1
+    },
+    "2018_Benign_28": {
+     "episodes": 0,
+     "longest": 0
+    },
+    "wifi_30min": {
+     "episodes": 2,
+     "perHour": 4.0,
+     "lengths": [
+      3,
+      1
+     ]
+    }
+   },
+   "gap1": {
+    "2018_HOIC": {
+     "episodes": 1,
+     "longest": 648
+    },
+    "2018_LOIC_UDP": {
+     "episodes": 1,
+     "longest": 409
+    },
+    "2017_Fri_DDoS": {
+     "episodes": 1,
+     "longest": 64
+    },
+    "2017_Wed_DoS": {
+     "episodes": 3,
+     "longest": 3
+    },
+    "2018_Benign_28": {
+     "episodes": 0,
+     "longest": 0
+    },
+    "wifi_30min": {
+     "episodes": 2,
+     "perHour": 4.0,
+     "lengths": [
+      3,
+      1
+     ]
+    }
+   },
+   "gap2": {
+    "2018_HOIC": {
+     "episodes": 1,
+     "longest": 648
+    },
+    "2018_LOIC_UDP": {
+     "episodes": 1,
+     "longest": 409
+    },
+    "2017_Fri_DDoS": {
+     "episodes": 1,
+     "longest": 64
+    },
+    "2017_Wed_DoS": {
+     "episodes": 3,
+     "longest": 3
+    },
+    "2018_Benign_28": {
+     "episodes": 0,
+     "longest": 0
+    },
+    "wifi_30min": {
+     "episodes": 2,
+     "perHour": 4.0,
+     "lengths": [
+      3,
+      1
+     ]
+    }
+   }
+  },
+  "E2_min_persistence": {
+   "k2": {
+    "2018_HOIC": {
+     "raised": 647,
+     "rate": 0.935,
+     "episodes": 1,
+     "firstRaisedWindow": 45,
+     "firstCandidateWindow": 44
+    },
+    "2018_LOIC_UDP": {
+     "raised": 408,
+     "rate": 0.9976,
+     "episodes": 1,
+     "firstRaisedWindow": 1,
+     "firstCandidateWindow": 0
+    },
+    "2017_Fri_DDoS": {
+     "raised": 63,
+     "rate": 0.913,
+     "episodes": 1,
+     "firstRaisedWindow": 6,
+     "firstCandidateWindow": 5
+    },
+    "2017_Wed_DoS": {
+     "raised": 0,
+     "rate": 0.0,
+     "episodes": 0,
+     "firstRaisedWindow": null,
+     "firstCandidateWindow": 0
+    },
+    "2018_Benign_28": {
+     "raised": 0,
+     "rate": 0.0,
+     "episodes": 0,
+     "firstRaisedWindow": null,
+     "firstCandidateWindow": null
+    },
+    "wifi_30min": {
+     "raised": 2,
+     "episodes": 1,
+     "perHour": 2.0
+    }
+   },
+   "k3": {
+    "2018_HOIC": {
+     "raised": 646,
+     "rate": 0.9335,
+     "episodes": 1,
+     "firstRaisedWindow": 46,
+     "firstCandidateWindow": 44
+    },
+    "2018_LOIC_UDP": {
+     "raised": 407,
+     "rate": 0.9951,
+     "episodes": 1,
+     "firstRaisedWindow": 2,
+     "firstCandidateWindow": 0
+    },
+    "2017_Fri_DDoS": {
+     "raised": 62,
+     "rate": 0.8986,
+     "episodes": 1,
+     "firstRaisedWindow": 7,
+     "firstCandidateWindow": 5
+    },
+    "2017_Wed_DoS": {
+     "raised": 0,
+     "rate": 0.0,
+     "episodes": 0,
+     "firstRaisedWindow": null,
+     "firstCandidateWindow": 0
+    },
+    "2018_Benign_28": {
+     "raised": 0,
+     "rate": 0.0,
+     "episodes": 0,
+     "firstRaisedWindow": null,
+     "firstCandidateWindow": null
+    },
+    "wifi_30min": {
+     "raised": 1,
+     "episodes": 1,
+     "perHour": 2.0
+    }
+   },
+   "k4": {
+    "2018_HOIC": {
+     "raised": 645,
+     "rate": 0.9321,
+     "episodes": 1,
+     "firstRaisedWindow": 47,
+     "firstCandidateWindow": 44
+    },
+    "2018_LOIC_UDP": {
+     "raised": 406,
+     "rate": 0.9927,
+     "episodes": 1,
+     "firstRaisedWindow": 3,
+     "firstCandidateWindow": 0
+    },
+    "2017_Fri_DDoS": {
+     "raised": 61,
+     "rate": 0.8841,
+     "episodes": 1,
+     "firstRaisedWindow": 8,
+     "firstCandidateWindow": 5
+    },
+    "2017_Wed_DoS": {
+     "raised": 0,
+     "rate": 0.0,
+     "episodes": 0,
+     "firstRaisedWindow": null,
+     "firstCandidateWindow": 0
+    },
+    "2018_Benign_28": {
+     "raised": 0,
+     "rate": 0.0,
+     "episodes": 0,
+     "firstRaisedWindow": null,
+     "firstCandidateWindow": null
+    },
+    "wifi_30min": {
+     "raised": 0,
+     "episodes": 0,
+     "perHour": 0.0
+    }
+   }
+  },
+  "E3_data_quality_gate": {
+   "gate_on_12_window_warmup": {
+    "2018_HOIC": {
+     "evaluated": 0,
+     "candidates": 0,
+     "abstained": 692
+    },
+    "2018_LOIC_UDP": {
+     "evaluated": 0,
+     "candidates": 0,
+     "abstained": 409
+    },
+    "2017_Fri_DDoS": {
+     "evaluated": 0,
+     "candidates": 0,
+     "abstained": 69
+    },
+    "2017_Wed_DoS": {
+     "evaluated": 0,
+     "candidates": 0,
+     "abstained": 72
+    },
+    "2018_Benign_28": {
+     "evaluated": 0,
+     "candidates": 0,
+     "abstained": 1508
+    }
+   },
+   "warmup_24_established": {
+    "2018_HOIC": {
+     "evaluated": 692,
+     "candidates": 648,
+     "rate": 0.9364,
+     "maxScore": 8.0612
+    },
+    "2018_LOIC_UDP": {
+     "evaluated": 409,
+     "candidates": 409,
+     "rate": 1.0,
+     "maxScore": 9.4071
+    },
+    "2017_Fri_DDoS": {
+     "status": "not_testable",
+     "reason": "only 22 benign warm-up windows"
+    },
+    "2017_Wed_DoS": {
+     "status": "not_testable",
+     "reason": "only 22 benign warm-up windows"
+    },
+    "2018_Benign_28": {
+     "evaluated": 1508,
+     "candidates": 0,
+     "rate": 0.0,
+     "maxScore": 2.3546
+    }
+   },
+   "wifi_30min": {
+    "status": "not_testable",
+    "reason": "live baseline froze after 12 windows; every evaluated window was warmup_minimal; per-window features were not recorded"
+   }
+  },
+  "E4_adaptive_baseline": {
+   "2018_HOIC": {
+    "evaluated": 692,
+    "candidates": 648,
+    "rate": 0.9364,
+    "maxScore": 7.9334
+   },
+   "2018_LOIC_UDP": {
+    "evaluated": 409,
+    "candidates": 409,
+    "rate": 1.0,
+    "maxScore": 9.5279
+   },
+   "2017_Fri_DDoS": {
+    "evaluated": 69,
+    "candidates": 64,
+    "rate": 0.9275,
+    "maxScore": 5.723
+   },
+   "2017_Wed_DoS": {
+    "evaluated": 72,
+    "candidates": 4,
+    "rate": 0.0556,
+    "maxScore": 3.6624
+   },
+   "2018_Benign_28": {
+    "evaluated": 1508,
+    "candidates": 0,
+    "rate": 0.0,
+    "maxScore": 2.257
+   },
+   "wifi_30min": {
+    "status": "not_testable",
+    "reason": "per-window protocol shares and tuple counts were not recorded"
+   }
+  },
+  "E5_absolute_rate_floor": {
+   "floor_pps": 2642.6,
+   "2018_HOIC": {
+    "candidates": 648,
+    "candidatesAboveFloor": 0,
+    "recallLoss": 1.0,
+    "attackPpsMedian": 1737.8
+   },
+   "2018_LOIC_UDP": {
+    "candidates": 409,
+    "candidatesAboveFloor": 409,
+    "recallLoss": 0.0,
+    "attackPpsMedian": 99993.2
+   },
+   "2017_Fri_DDoS": {
+    "candidates": 64,
+    "candidatesAboveFloor": 0,
+    "recallLoss": 1.0,
+    "attackPpsMedian": 652.2
+   },
+   "2017_Wed_DoS": {
+    "candidates": 4,
+    "candidatesAboveFloor": 0,
+    "recallLoss": 1.0,
+    "attackPpsMedian": 30.0
+   },
+   "2018_Benign_28": {
+    "candidates": 0,
+    "candidatesAboveFloor": 0,
+    "recallLoss": 0,
+    "attackPpsMedian": 0.2
+   },
+   "wifi_30min": {
+    "candidatesAboveFloor": 4,
+    "note": "floor is defined by the Wi-Fi data itself; any floor that removes them is tuned on the same record"
+   }
+  }
+ }
+}

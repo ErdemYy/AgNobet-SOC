@@ -1,0 +1,3022 @@
+{
+  "kind": "virtual_lab_validation",
+  "startedAt": "2026-12-08T12:34:29.119482+00:00",
+  "resources": [
+    {
+      "at": "2026-12-08T12:34:29.121483+00:00",
+      "freeRamMiB": 3193,
+      "freeCommitMiB": 5483
+    },
+    {
+      "at": "2026-12-08T12:36:28.342333+00:00",
+      "freeRamMiB": 2636,
+      "freeCommitMiB": 4422
+    }
+  ],
+  "scenarios": {
+    "capture_validation": {
+      "isolationRechecked": true,
+      "resourcesBefore": {
+        "at": "2026-12-08T12:34:46.148265+00:00",
+        "freeRamMiB": 3675,
+        "freeCommitMiB": 6052
+      },
+      "start": {
+        "status": 200,
+        "error": null
+      },
+      "runningAt": "2026-12-08T12:34:51.135182+00:00",
+      "dumpcap": [
+        {
+          "loopbackDevice": true,
+          "physicalDevice": false,
+          "labFilter": true,
+          "nullLinkType": true
+        }
+      ],
+      "stateWhenRunning": "running",
+      "traffic": {
+        "startedAt": "2026-12-08T12:34:51.899133+00:00",
+        "target": "127.77.0.20",
+        "port": 18080,
+        "connections": 3,
+        "results": [
+          "open",
+          "open",
+          "open"
+        ],
+        "endedAt": "2026-12-08T12:34:52.902781+00:00"
+      },
+      "whileRunning": {
+        "state": "running",
+        "reason": null,
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 36,
+        "bytes": 2115,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "b5154404-6e85-42e9-b84c-919369b0004b",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 36
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 36,
+          "parsed": 36,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 4,
+          "stateBudget": 120000,
+          "ringSize": 36,
+          "ringCapacity": 2048,
+          "signals": 0,
+          "firstPacketAt": "2026-12-08T12:34:51.899851Z",
+          "lastPacketAt": "2026-12-08T12:34:53.205060Z",
+          "errors": 0
+        }
+      },
+      "packetsRecentSample": [
+        {
+          "id": 36,
+          "time": "2026-12-08T12:34:53.205060+00:00",
+          "source": "IPv4 peer · 1a166df3",
+          "destination": "IPv4 local · 22fbb9c4",
+          "sourcePort": 50592,
+          "destinationPort": 18080,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 35,
+          "time": "2026-12-08T12:34:53.205037+00:00",
+          "source": "IPv4 local · 22fbb9c4",
+          "destination": "IPv4 peer · 1a166df3",
+          "sourcePort": 18080,
+          "destinationPort": 50592,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 34,
+          "time": "2026-12-08T12:34:52.902764+00:00",
+          "source": "IPv4 local · 22fbb9c4",
+          "destination": "IPv4 peer · 1a166df3",
+          "sourcePort": 18080,
+          "destinationPort": 50592,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 33,
+          "time": "2026-12-08T12:34:52.902740+00:00",
+          "source": "IPv4 peer · 1a166df3",
+          "destination": "IPv4 local · 22fbb9c4",
+          "sourcePort": 50592,
+          "destinationPort": 18080,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 32,
+          "time": "2026-12-08T12:34:52.902723+00:00",
+          "source": "IPv4 local · 22fbb9c4",
+          "destination": "IPv4 peer · 1a166df3",
+          "sourcePort": 18080,
+          "destinationPort": 50592,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 31,
+          "time": "2026-12-08T12:34:52.902697+00:00",
+          "source": "IPv4 peer · 1a166df3",
+          "destination": "IPv4 local · 22fbb9c4",
+          "sourcePort": 50592,
+          "destinationPort": 18080,
+          "protocol": "TCP",
+          "wireBytes": 54
+        }
+      ],
+      "stop": {
+        "status": 200
+      },
+      "afterStop": {
+        "state": "stopped",
+        "reason": "user_stopped",
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 36,
+        "bytes": 2115,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "b5154404-6e85-42e9-b84c-919369b0004b",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 36
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 36,
+          "parsed": 36,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 0,
+          "stateBudget": 120000,
+          "ringSize": 36,
+          "ringCapacity": 2048,
+          "signals": 0,
+          "firstPacketAt": "2026-12-08T12:34:51.899851Z",
+          "lastPacketAt": "2026-12-08T12:34:53.205060Z",
+          "errors": 0
+        }
+      },
+      "dumpcapAfterStop": 0,
+      "resourcesAfter": {
+        "at": "2026-12-08T12:34:54.564978+00:00",
+        "freeRamMiB": 3721,
+        "freeCommitMiB": 5982
+      },
+      "alertsAfter": {
+        "items": [],
+        "total": 0
+      }
+    },
+    "positive_portscan": {
+      "isolationRechecked": true,
+      "resourcesBefore": {
+        "at": "2026-12-08T12:34:56.505564+00:00",
+        "freeRamMiB": 3794,
+        "freeCommitMiB": 5986
+      },
+      "start": {
+        "status": 200,
+        "error": null
+      },
+      "runningAt": "2026-12-08T12:35:02.659902+00:00",
+      "dumpcap": [
+        {
+          "loopbackDevice": true,
+          "physicalDevice": false,
+          "labFilter": true,
+          "nullLinkType": true
+        }
+      ],
+      "stateWhenRunning": "running",
+      "traffic": {
+        "windowBoundaryEpoch": 1796733310.0,
+        "scanStartedAt": "2026-12-08T12:35:10.300805+00:00",
+        "scanEndedAt": "2026-12-08T12:35:30.590517+00:00",
+        "probe": {
+          "target": "127.77.0.20",
+          "source": "127.77.0.10",
+          "attempted": 100,
+          "elapsedSeconds": 20.282,
+          "open": [
+            20080
+          ],
+          "maxConnectsPerSecond": 25,
+          "packetBudgetPerSecond": 100
+        },
+        "windowCloseConnection": {
+          "target": "127.77.0.20",
+          "port": 18080,
+          "connections": 1,
+          "results": [
+            "open"
+          ]
+        },
+        "alertsBeforeStop": {
+          "items": [
+            {
+              "id": "688b005e-6628-4892-9d5e-e377175a3ac5",
+              "source": "lab_live",
+              "detector": "portscan_behavior",
+              "detectorVersion": "1.0.0",
+              "gate": "live_candidate",
+              "liveVerified": false,
+              "category": "reconnaissance",
+              "attackType": "PortScan",
+              "rule": "vertical_tcp_probe",
+              "severity": "medium",
+              "confidence": 0.654,
+              "mitre": [
+                "T1046"
+              ],
+              "firstSeen": "2026-12-08T12:35:10.301382Z",
+              "lastSeen": "2026-12-08T12:35:20Z",
+              "window": {
+                "start": "2026-12-08T12:35:10Z",
+                "end": "2026-12-08T12:35:20Z",
+                "seconds": 10
+              },
+              "sourceEndpoint": "IPv4 peer · cefe5d5e",
+              "destinationEndpoint": "IPv4 local · da1d3be3",
+              "destinationPort": null,
+              "metrics": {
+                "distinctProbedPorts": 48,
+                "payloadAnsweredShare": 0.0
+              },
+              "conditions": [
+                {
+                  "metric": "distinct_probed_ports",
+                  "operator": ">=",
+                  "threshold": 20,
+                  "observed": 48,
+                  "met": true
+                },
+                {
+                  "metric": "payload_answered_share",
+                  "operator": "<=",
+                  "threshold": 0.2,
+                  "observed": 0.0,
+                  "met": true
+                }
+              ],
+              "reason": {
+                "en": "48 distinct TCP ports on one target probed within 10 s; 0% of them carried payload.",
+                "tr": "10 sn içinde tek hedefte 48 farklı TCP portu yoklandı; bunların %0 kadarında veri taşındı."
+              },
+              "dataQuality": {
+                "status": "ok",
+                "flags": [],
+                "packets": 144,
+                "incompleteTransportRatio": 0.0,
+                "timestampRegressions": 0,
+                "capacityEvents": 0,
+                "snaplenBytes": 128
+              },
+              "evidence": {
+                "captureSession": "0661b6dfe1adb5a8",
+                "validationSession": "ee1385e9-de40-48a9-bc35-c2b9a509c207",
+                "captureScope": "isolated_virtual_lab",
+                "acceptanceKind": "virtual_lab_validation",
+                "network": "npcap_loopback_127.77.0.0/24",
+                "physicalNetwork": false,
+                "packetIndexRange": [
+                  1,
+                  95
+                ],
+                "windowSha256": "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+                "samples": [
+                  {
+                    "index": 129,
+                    "time": "2026-12-08T12:35:23.447227Z",
+                    "source": "IPv4 peer · cefe5d5e",
+                    "destination": "IPv4 local · da1d3be3",
+                    "sourcePort": 51376,
+                    "destinationPort": 20065,
+                    "protocol": "TCP",
+                    "tcpFlags": 2
+                  },
+                  {
+                    "index": 131,
+                    "time": "2026-12-08T12:35:23.648589Z",
+                    "source": "IPv4 peer · cefe5d5e",
+                    "destination": "IPv4 local · da1d3be3",
+                    "sourcePort": 51377,
+                    "destinationPort": 20066,
+                    "protocol": "TCP",
+                    "tcpFlags": 2
+                  },
+                  {
+                    "index": 133,
+                    "time": "2026-12-08T12:35:23.856405Z",
+                    "source": "IPv4 peer · cefe5d5e",
+                    "destination": "IPv4 local · da1d3be3",
+                    "sourcePort": 51378,
+                    "destinationPort": 20067,
+                    "protocol": "TCP",
+                    "tcpFlags": 2
+                  },
+                  {
+                    "index": 135,
+                    "time": "2026-12-08T12:35:24.064393Z",
+                    "source": "IPv4 peer · cefe5d5e",
+                    "destination": "IPv4 local · da1d3be3",
+                    "sourcePort": 51379,
+                    "destinationPort": 20068,
+                    "protocol": "TCP",
+                    "tcpFlags": 2
+                  },
+                  {
+                    "index": 137,
+                    "time": "2026-12-08T12:35:24.271442Z",
+                    "source": "IPv4 peer · cefe5d5e",
+                    "destination": "IPv4 local · da1d3be3",
+                    "sourcePort": 51380,
+                    "destinationPort": 20069,
+                    "protocol": "TCP",
+                    "tcpFlags": 2
+                  },
+                  {
+                    "index": 139,
+                    "time": "2026-12-08T12:35:24.482419Z",
+                    "source": "IPv4 peer · cefe5d5e",
+                    "destination": "IPv4 local · da1d3be3",
+                    "sourcePort": 51381,
+                    "destinationPort": 20070,
+                    "protocol": "TCP",
+                    "tcpFlags": 2
+                  },
+                  {
+                    "index": 141,
+                    "time": "2026-12-08T12:35:24.686463Z",
+                    "source": "IPv4 peer · cefe5d5e",
+                    "destination": "IPv4 local · da1d3be3",
+                    "sourcePort": 51382,
+                    "destinationPort": 20071,
+                    "protocol": "TCP",
+                    "tcpFlags": 2
+                  },
+                  {
+                    "index": 143,
+                    "time": "2026-12-08T12:35:24.887014Z",
+                    "source": "IPv4 peer · cefe5d5e",
+                    "destination": "IPv4 local · da1d3be3",
+                    "sourcePort": 51383,
+                    "destinationPort": 20072,
+                    "protocol": "TCP",
+                    "tcpFlags": 2
+                  }
+                ]
+              },
+              "evidenceRefs": [
+                "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e"
+              ],
+              "dedupKey": "c2c1471bd8de9b1ee553e905",
+              "occurrences": 1,
+              "status": "new",
+              "version": 1,
+              "createdAt": "2026-12-08T12:35:25.327272Z",
+              "updatedAt": "2026-12-08T12:35:25.327272Z",
+              "isSynthetic": false,
+              "shadowMode": false,
+              "incidentId": "e9039a8f-197f-57c1-ad94-3d887817a634",
+              "history": [
+                {
+                  "status": "new",
+                  "at": "2026-12-08T12:35:25.327272Z",
+                  "actor": null,
+                  "actorType": "alert_engine",
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "total": 1
+        }
+      },
+      "whileRunning": {
+        "state": "running",
+        "reason": null,
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 216,
+        "bytes": 12933,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "ee1385e9-de40-48a9-bc35-c2b9a509c207",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 216
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 216,
+          "parsed": 216,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 108,
+          "stateBudget": 120000,
+          "ringSize": 216,
+          "ringCapacity": 2048,
+          "signals": 1,
+          "firstPacketAt": "2026-12-08T12:35:10.301382Z",
+          "lastPacketAt": "2026-12-08T12:35:30.591929Z",
+          "errors": 0
+        }
+      },
+      "packetsRecentSample": [
+        {
+          "id": 216,
+          "time": "2026-12-08T12:35:30.591929+00:00",
+          "source": "IPv4 peer · cefe5d5e",
+          "destination": "IPv4 local · da1d3be3",
+          "sourcePort": 53840,
+          "destinationPort": 18080,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 215,
+          "time": "2026-12-08T12:35:30.591856+00:00",
+          "source": "IPv4 local · da1d3be3",
+          "destination": "IPv4 peer · cefe5d5e",
+          "sourcePort": 18080,
+          "destinationPort": 53840,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 214,
+          "time": "2026-12-08T12:35:30.591855+00:00",
+          "source": "IPv4 local · da1d3be3",
+          "destination": "IPv4 peer · cefe5d5e",
+          "sourcePort": 18080,
+          "destinationPort": 53840,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 213,
+          "time": "2026-12-08T12:35:30.591830+00:00",
+          "source": "IPv4 peer · cefe5d5e",
+          "destination": "IPv4 local · da1d3be3",
+          "sourcePort": 53840,
+          "destinationPort": 18080,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 212,
+          "time": "2026-12-08T12:35:30.591779+00:00",
+          "source": "IPv4 peer · cefe5d5e",
+          "destination": "IPv4 local · da1d3be3",
+          "sourcePort": 53840,
+          "destinationPort": 18080,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 211,
+          "time": "2026-12-08T12:35:30.591751+00:00",
+          "source": "IPv4 local · da1d3be3",
+          "destination": "IPv4 peer · cefe5d5e",
+          "sourcePort": 18080,
+          "destinationPort": 53840,
+          "protocol": "TCP",
+          "wireBytes": 69
+        }
+      ],
+      "stop": {
+        "status": 200
+      },
+      "afterStop": {
+        "state": "stopped",
+        "reason": "user_stopped",
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 216,
+        "bytes": 12933,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "ee1385e9-de40-48a9-bc35-c2b9a509c207",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 216
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 216,
+          "parsed": 216,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 0,
+          "stateBudget": 120000,
+          "ringSize": 216,
+          "ringCapacity": 2048,
+          "signals": 2,
+          "firstPacketAt": "2026-12-08T12:35:10.301382Z",
+          "lastPacketAt": "2026-12-08T12:35:30.591929Z",
+          "errors": 0
+        }
+      },
+      "dumpcapAfterStop": 0,
+      "resourcesAfter": {
+        "at": "2026-12-08T12:35:33.783768+00:00",
+        "freeRamMiB": 3251,
+        "freeCommitMiB": 5390
+      },
+      "alertsAfter": {
+        "items": [
+          {
+            "id": "688b005e-6628-4892-9d5e-e377175a3ac5",
+            "source": "lab_live",
+            "detector": "portscan_behavior",
+            "detectorVersion": "1.0.0",
+            "gate": "live_candidate",
+            "liveVerified": false,
+            "category": "reconnaissance",
+            "attackType": "PortScan",
+            "rule": "vertical_tcp_probe",
+            "severity": "medium",
+            "confidence": 0.654,
+            "mitre": [
+              "T1046"
+            ],
+            "firstSeen": "2026-12-08T12:35:10.301382Z",
+            "lastSeen": "2026-12-08T12:35:30Z",
+            "window": {
+              "start": "2026-12-08T12:35:10Z",
+              "end": "2026-12-08T12:35:20Z",
+              "seconds": 10
+            },
+            "sourceEndpoint": "IPv4 peer · cefe5d5e",
+            "destinationEndpoint": "IPv4 local · da1d3be3",
+            "destinationPort": null,
+            "metrics": {
+              "distinctProbedPorts": 50,
+              "payloadAnsweredShare": 0.0
+            },
+            "conditions": [
+              {
+                "metric": "distinct_probed_ports",
+                "operator": ">=",
+                "threshold": 20,
+                "observed": 48,
+                "met": true
+              },
+              {
+                "metric": "payload_answered_share",
+                "operator": "<=",
+                "threshold": 0.2,
+                "observed": 0.0,
+                "met": true
+              }
+            ],
+            "reason": {
+              "en": "48 distinct TCP ports on one target probed within 10 s; 0% of them carried payload.",
+              "tr": "10 sn içinde tek hedefte 48 farklı TCP portu yoklandı; bunların %0 kadarında veri taşındı."
+            },
+            "dataQuality": {
+              "status": "ok",
+              "flags": [],
+              "packets": 144,
+              "incompleteTransportRatio": 0.0,
+              "timestampRegressions": 0,
+              "capacityEvents": 0,
+              "snaplenBytes": 128
+            },
+            "evidence": {
+              "captureSession": "0661b6dfe1adb5a8",
+              "validationSession": "ee1385e9-de40-48a9-bc35-c2b9a509c207",
+              "captureScope": "isolated_virtual_lab",
+              "acceptanceKind": "virtual_lab_validation",
+              "network": "npcap_loopback_127.77.0.0/24",
+              "physicalNetwork": false,
+              "packetIndexRange": [
+                1,
+                95
+              ],
+              "windowSha256": "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+              "samples": [
+                {
+                  "index": 129,
+                  "time": "2026-12-08T12:35:23.447227Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51376,
+                  "destinationPort": 20065,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 131,
+                  "time": "2026-12-08T12:35:23.648589Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51377,
+                  "destinationPort": 20066,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 133,
+                  "time": "2026-12-08T12:35:23.856405Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51378,
+                  "destinationPort": 20067,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 135,
+                  "time": "2026-12-08T12:35:24.064393Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51379,
+                  "destinationPort": 20068,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 137,
+                  "time": "2026-12-08T12:35:24.271442Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51380,
+                  "destinationPort": 20069,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 139,
+                  "time": "2026-12-08T12:35:24.482419Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51381,
+                  "destinationPort": 20070,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 141,
+                  "time": "2026-12-08T12:35:24.686463Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51382,
+                  "destinationPort": 20071,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 143,
+                  "time": "2026-12-08T12:35:24.887014Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51383,
+                  "destinationPort": 20072,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                }
+              ]
+            },
+            "evidenceRefs": [
+              "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+              "50b4f96d6921699a3b805864b9772f845985d552993e6920bb397b6f6834aac5"
+            ],
+            "dedupKey": "c2c1471bd8de9b1ee553e905",
+            "occurrences": 2,
+            "status": "new",
+            "version": 1,
+            "createdAt": "2026-12-08T12:35:25.327272Z",
+            "updatedAt": "2026-12-08T12:35:33.107996Z",
+            "isSynthetic": false,
+            "shadowMode": false,
+            "incidentId": "e9039a8f-197f-57c1-ad94-3d887817a634",
+            "history": [
+              {
+                "status": "new",
+                "at": "2026-12-08T12:35:25.327272Z",
+                "actor": null,
+                "actorType": "alert_engine",
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "total": 1
+      }
+    },
+    "negative_n1_single_service": {
+      "isolationRechecked": true,
+      "resourcesBefore": {
+        "at": "2026-12-08T12:35:36.081001+00:00",
+        "freeRamMiB": 2950,
+        "freeCommitMiB": 4904
+      },
+      "start": {
+        "status": 200,
+        "error": null
+      },
+      "runningAt": "2026-12-08T12:35:41.157168+00:00",
+      "dumpcap": [
+        {
+          "loopbackDevice": true,
+          "physicalDevice": false,
+          "labFilter": true,
+          "nullLinkType": true
+        }
+      ],
+      "stateWhenRunning": "running",
+      "traffic": {
+        "startedAt": "2026-12-08T12:35:41.901523+00:00",
+        "target": "127.77.0.20",
+        "port": 18080,
+        "connections": 1,
+        "results": [
+          "open"
+        ],
+        "endedAt": "2026-12-08T12:35:41.902525+00:00"
+      },
+      "whileRunning": {
+        "state": "running",
+        "reason": null,
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 12,
+        "bytes": 705,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "94115b35-a147-4435-a4c4-f117168add01",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 12
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 12,
+          "parsed": 12,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 4,
+          "stateBudget": 120000,
+          "ringSize": 12,
+          "ringCapacity": 2048,
+          "signals": 0,
+          "firstPacketAt": "2026-12-08T12:35:41.903045Z",
+          "lastPacketAt": "2026-12-08T12:35:42.216151Z",
+          "errors": 0
+        }
+      },
+      "packetsRecentSample": [
+        {
+          "id": 12,
+          "time": "2026-12-08T12:35:42.216151+00:00",
+          "source": "IPv4 peer · 83963aeb",
+          "destination": "IPv4 local · bd6df4cf",
+          "sourcePort": 51918,
+          "destinationPort": 18080,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 11,
+          "time": "2026-12-08T12:35:42.216127+00:00",
+          "source": "IPv4 local · bd6df4cf",
+          "destination": "IPv4 peer · 83963aeb",
+          "sourcePort": 18080,
+          "destinationPort": 51918,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 10,
+          "time": "2026-12-08T12:35:41.903910+00:00",
+          "source": "IPv4 local · bd6df4cf",
+          "destination": "IPv4 peer · 83963aeb",
+          "sourcePort": 18080,
+          "destinationPort": 51918,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 9,
+          "time": "2026-12-08T12:35:41.903878+00:00",
+          "source": "IPv4 peer · 83963aeb",
+          "destination": "IPv4 local · bd6df4cf",
+          "sourcePort": 51918,
+          "destinationPort": 18080,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 8,
+          "time": "2026-12-08T12:35:41.903839+00:00",
+          "source": "IPv4 local · bd6df4cf",
+          "destination": "IPv4 peer · 83963aeb",
+          "sourcePort": 18080,
+          "destinationPort": 51918,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 7,
+          "time": "2026-12-08T12:35:41.903798+00:00",
+          "source": "IPv4 peer · 83963aeb",
+          "destination": "IPv4 local · bd6df4cf",
+          "sourcePort": 51918,
+          "destinationPort": 18080,
+          "protocol": "TCP",
+          "wireBytes": 54
+        }
+      ],
+      "stop": {
+        "status": 200
+      },
+      "afterStop": {
+        "state": "stopped",
+        "reason": "user_stopped",
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 12,
+        "bytes": 705,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "94115b35-a147-4435-a4c4-f117168add01",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 12
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 12,
+          "parsed": 12,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 0,
+          "stateBudget": 120000,
+          "ringSize": 12,
+          "ringCapacity": 2048,
+          "signals": 0,
+          "firstPacketAt": "2026-12-08T12:35:41.903045Z",
+          "lastPacketAt": "2026-12-08T12:35:42.216151Z",
+          "errors": 0
+        }
+      },
+      "dumpcapAfterStop": 0,
+      "resourcesAfter": {
+        "at": "2026-12-08T12:35:43.595585+00:00",
+        "freeRamMiB": 3352,
+        "freeCommitMiB": 5176
+      },
+      "alertsAfter": {
+        "items": [
+          {
+            "id": "688b005e-6628-4892-9d5e-e377175a3ac5",
+            "source": "lab_live",
+            "detector": "portscan_behavior",
+            "detectorVersion": "1.0.0",
+            "gate": "live_candidate",
+            "liveVerified": false,
+            "category": "reconnaissance",
+            "attackType": "PortScan",
+            "rule": "vertical_tcp_probe",
+            "severity": "medium",
+            "confidence": 0.654,
+            "mitre": [
+              "T1046"
+            ],
+            "firstSeen": "2026-12-08T12:35:10.301382Z",
+            "lastSeen": "2026-12-08T12:35:30Z",
+            "window": {
+              "start": "2026-12-08T12:35:10Z",
+              "end": "2026-12-08T12:35:20Z",
+              "seconds": 10
+            },
+            "sourceEndpoint": "IPv4 peer · cefe5d5e",
+            "destinationEndpoint": "IPv4 local · da1d3be3",
+            "destinationPort": null,
+            "metrics": {
+              "distinctProbedPorts": 50,
+              "payloadAnsweredShare": 0.0
+            },
+            "conditions": [
+              {
+                "metric": "distinct_probed_ports",
+                "operator": ">=",
+                "threshold": 20,
+                "observed": 48,
+                "met": true
+              },
+              {
+                "metric": "payload_answered_share",
+                "operator": "<=",
+                "threshold": 0.2,
+                "observed": 0.0,
+                "met": true
+              }
+            ],
+            "reason": {
+              "en": "48 distinct TCP ports on one target probed within 10 s; 0% of them carried payload.",
+              "tr": "10 sn içinde tek hedefte 48 farklı TCP portu yoklandı; bunların %0 kadarında veri taşındı."
+            },
+            "dataQuality": {
+              "status": "ok",
+              "flags": [],
+              "packets": 144,
+              "incompleteTransportRatio": 0.0,
+              "timestampRegressions": 0,
+              "capacityEvents": 0,
+              "snaplenBytes": 128
+            },
+            "evidence": {
+              "captureSession": "0661b6dfe1adb5a8",
+              "validationSession": "ee1385e9-de40-48a9-bc35-c2b9a509c207",
+              "captureScope": "isolated_virtual_lab",
+              "acceptanceKind": "virtual_lab_validation",
+              "network": "npcap_loopback_127.77.0.0/24",
+              "physicalNetwork": false,
+              "packetIndexRange": [
+                1,
+                95
+              ],
+              "windowSha256": "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+              "samples": [
+                {
+                  "index": 129,
+                  "time": "2026-12-08T12:35:23.447227Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51376,
+                  "destinationPort": 20065,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 131,
+                  "time": "2026-12-08T12:35:23.648589Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51377,
+                  "destinationPort": 20066,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 133,
+                  "time": "2026-12-08T12:35:23.856405Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51378,
+                  "destinationPort": 20067,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 135,
+                  "time": "2026-12-08T12:35:24.064393Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51379,
+                  "destinationPort": 20068,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 137,
+                  "time": "2026-12-08T12:35:24.271442Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51380,
+                  "destinationPort": 20069,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 139,
+                  "time": "2026-12-08T12:35:24.482419Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51381,
+                  "destinationPort": 20070,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 141,
+                  "time": "2026-12-08T12:35:24.686463Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51382,
+                  "destinationPort": 20071,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 143,
+                  "time": "2026-12-08T12:35:24.887014Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51383,
+                  "destinationPort": 20072,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                }
+              ]
+            },
+            "evidenceRefs": [
+              "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+              "50b4f96d6921699a3b805864b9772f845985d552993e6920bb397b6f6834aac5"
+            ],
+            "dedupKey": "c2c1471bd8de9b1ee553e905",
+            "occurrences": 2,
+            "status": "new",
+            "version": 1,
+            "createdAt": "2026-12-08T12:35:25.327272Z",
+            "updatedAt": "2026-12-08T12:35:33.107996Z",
+            "isSynthetic": false,
+            "shadowMode": false,
+            "incidentId": "e9039a8f-197f-57c1-ad94-3d887817a634",
+            "history": [
+              {
+                "status": "new",
+                "at": "2026-12-08T12:35:25.327272Z",
+                "actor": null,
+                "actorType": "alert_engine",
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "total": 1
+      }
+    },
+    "negative_n2_slow_ports": {
+      "isolationRechecked": true,
+      "resourcesBefore": {
+        "at": "2026-12-08T12:35:45.700958+00:00",
+        "freeRamMiB": 3239,
+        "freeCommitMiB": 4942
+      },
+      "start": {
+        "status": 200,
+        "error": null
+      },
+      "runningAt": "2026-12-08T12:35:50.314600+00:00",
+      "dumpcap": [
+        {
+          "loopbackDevice": true,
+          "physicalDevice": false,
+          "labFilter": true,
+          "nullLinkType": true
+        }
+      ],
+      "stateWhenRunning": "running",
+      "traffic": {
+        "startedAt": "2026-12-08T12:35:51.093684+00:00",
+        "target": "127.77.0.20",
+        "ports": [
+          18022,
+          18080,
+          18443,
+          21001,
+          21002
+        ],
+        "results": {
+          "18022": "open",
+          "18080": "open",
+          "18443": "open",
+          "21001": "closed",
+          "21002": "closed"
+        },
+        "endedAt": "2026-12-08T12:36:03.515430+00:00"
+      },
+      "whileRunning": {
+        "state": "running",
+        "reason": null,
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 25,
+        "bytes": 1446,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "8a9891d5-4e76-413f-b6a4-3376e9a5f63e",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 25
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 25,
+          "parsed": 25,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 12,
+          "stateBudget": 120000,
+          "ringSize": 25,
+          "ringCapacity": 2048,
+          "signals": 0,
+          "firstPacketAt": "2026-12-08T12:35:51.094375Z",
+          "lastPacketAt": "2026-12-08T12:36:03.311112Z",
+          "errors": 0
+        }
+      },
+      "packetsRecentSample": [
+        {
+          "id": 25,
+          "time": "2026-12-08T12:36:03.311112+00:00",
+          "source": "IPv4 local · a79ae24b",
+          "destination": "IPv4 peer · 61f99062",
+          "sourcePort": 21002,
+          "destinationPort": 51983,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 24,
+          "time": "2026-12-08T12:36:03.311078+00:00",
+          "source": "IPv4 peer · 61f99062",
+          "destination": "IPv4 local · a79ae24b",
+          "sourcePort": 51983,
+          "destinationPort": 21002,
+          "protocol": "TCP",
+          "wireBytes": 66
+        },
+        {
+          "id": 23,
+          "time": "2026-12-08T12:36:00.099013+00:00",
+          "source": "IPv4 local · a79ae24b",
+          "destination": "IPv4 peer · 61f99062",
+          "sourcePort": 21001,
+          "destinationPort": 51982,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 22,
+          "time": "2026-12-08T12:36:00.098982+00:00",
+          "source": "IPv4 peer · 61f99062",
+          "destination": "IPv4 local · a79ae24b",
+          "sourcePort": 51982,
+          "destinationPort": 21001,
+          "protocol": "TCP",
+          "wireBytes": 66
+        },
+        {
+          "id": 21,
+          "time": "2026-12-08T12:35:57.098117+00:00",
+          "source": "IPv4 peer · 61f99062",
+          "destination": "IPv4 local · a79ae24b",
+          "sourcePort": 51981,
+          "destinationPort": 18443,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 20,
+          "time": "2026-12-08T12:35:57.098070+00:00",
+          "source": "IPv4 local · a79ae24b",
+          "destination": "IPv4 peer · 61f99062",
+          "sourcePort": 18443,
+          "destinationPort": 51981,
+          "protocol": "TCP",
+          "wireBytes": 54
+        }
+      ],
+      "stop": {
+        "status": 200
+      },
+      "afterStop": {
+        "state": "stopped",
+        "reason": "user_stopped",
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 25,
+        "bytes": 1446,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "8a9891d5-4e76-413f-b6a4-3376e9a5f63e",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 25
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 25,
+          "parsed": 25,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 0,
+          "stateBudget": 120000,
+          "ringSize": 25,
+          "ringCapacity": 2048,
+          "signals": 0,
+          "firstPacketAt": "2026-12-08T12:35:51.094375Z",
+          "lastPacketAt": "2026-12-08T12:36:03.311112Z",
+          "errors": 0
+        }
+      },
+      "dumpcapAfterStop": 0,
+      "resourcesAfter": {
+        "at": "2026-12-08T12:36:05.201540+00:00",
+        "freeRamMiB": 3061,
+        "freeCommitMiB": 4812
+      },
+      "alertsAfter": {
+        "items": [
+          {
+            "id": "688b005e-6628-4892-9d5e-e377175a3ac5",
+            "source": "lab_live",
+            "detector": "portscan_behavior",
+            "detectorVersion": "1.0.0",
+            "gate": "live_candidate",
+            "liveVerified": false,
+            "category": "reconnaissance",
+            "attackType": "PortScan",
+            "rule": "vertical_tcp_probe",
+            "severity": "medium",
+            "confidence": 0.654,
+            "mitre": [
+              "T1046"
+            ],
+            "firstSeen": "2026-12-08T12:35:10.301382Z",
+            "lastSeen": "2026-12-08T12:35:30Z",
+            "window": {
+              "start": "2026-12-08T12:35:10Z",
+              "end": "2026-12-08T12:35:20Z",
+              "seconds": 10
+            },
+            "sourceEndpoint": "IPv4 peer · cefe5d5e",
+            "destinationEndpoint": "IPv4 local · da1d3be3",
+            "destinationPort": null,
+            "metrics": {
+              "distinctProbedPorts": 50,
+              "payloadAnsweredShare": 0.0
+            },
+            "conditions": [
+              {
+                "metric": "distinct_probed_ports",
+                "operator": ">=",
+                "threshold": 20,
+                "observed": 48,
+                "met": true
+              },
+              {
+                "metric": "payload_answered_share",
+                "operator": "<=",
+                "threshold": 0.2,
+                "observed": 0.0,
+                "met": true
+              }
+            ],
+            "reason": {
+              "en": "48 distinct TCP ports on one target probed within 10 s; 0% of them carried payload.",
+              "tr": "10 sn içinde tek hedefte 48 farklı TCP portu yoklandı; bunların %0 kadarında veri taşındı."
+            },
+            "dataQuality": {
+              "status": "ok",
+              "flags": [],
+              "packets": 144,
+              "incompleteTransportRatio": 0.0,
+              "timestampRegressions": 0,
+              "capacityEvents": 0,
+              "snaplenBytes": 128
+            },
+            "evidence": {
+              "captureSession": "0661b6dfe1adb5a8",
+              "validationSession": "ee1385e9-de40-48a9-bc35-c2b9a509c207",
+              "captureScope": "isolated_virtual_lab",
+              "acceptanceKind": "virtual_lab_validation",
+              "network": "npcap_loopback_127.77.0.0/24",
+              "physicalNetwork": false,
+              "packetIndexRange": [
+                1,
+                95
+              ],
+              "windowSha256": "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+              "samples": [
+                {
+                  "index": 129,
+                  "time": "2026-12-08T12:35:23.447227Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51376,
+                  "destinationPort": 20065,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 131,
+                  "time": "2026-12-08T12:35:23.648589Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51377,
+                  "destinationPort": 20066,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 133,
+                  "time": "2026-12-08T12:35:23.856405Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51378,
+                  "destinationPort": 20067,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 135,
+                  "time": "2026-12-08T12:35:24.064393Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51379,
+                  "destinationPort": 20068,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 137,
+                  "time": "2026-12-08T12:35:24.271442Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51380,
+                  "destinationPort": 20069,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 139,
+                  "time": "2026-12-08T12:35:24.482419Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51381,
+                  "destinationPort": 20070,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 141,
+                  "time": "2026-12-08T12:35:24.686463Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51382,
+                  "destinationPort": 20071,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 143,
+                  "time": "2026-12-08T12:35:24.887014Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51383,
+                  "destinationPort": 20072,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                }
+              ]
+            },
+            "evidenceRefs": [
+              "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+              "50b4f96d6921699a3b805864b9772f845985d552993e6920bb397b6f6834aac5"
+            ],
+            "dedupKey": "c2c1471bd8de9b1ee553e905",
+            "occurrences": 2,
+            "status": "new",
+            "version": 1,
+            "createdAt": "2026-12-08T12:35:25.327272Z",
+            "updatedAt": "2026-12-08T12:35:33.107996Z",
+            "isSynthetic": false,
+            "shadowMode": false,
+            "incidentId": "e9039a8f-197f-57c1-ad94-3d887817a634",
+            "history": [
+              {
+                "status": "new",
+                "at": "2026-12-08T12:35:25.327272Z",
+                "actor": null,
+                "actorType": "alert_engine",
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "total": 1
+      }
+    },
+    "negative_n3_repeated_service": {
+      "isolationRechecked": true,
+      "resourcesBefore": {
+        "at": "2026-12-08T12:36:07.251738+00:00",
+        "freeRamMiB": 3035,
+        "freeCommitMiB": 4817
+      },
+      "start": {
+        "status": 200,
+        "error": null
+      },
+      "runningAt": "2026-12-08T12:36:11.558747+00:00",
+      "dumpcap": [
+        {
+          "loopbackDevice": true,
+          "physicalDevice": false,
+          "labFilter": true,
+          "nullLinkType": true
+        }
+      ],
+      "stateWhenRunning": "running",
+      "traffic": {
+        "startedAt": "2026-12-08T12:36:12.225673+00:00",
+        "target": "127.77.0.20",
+        "port": 18443,
+        "connections": 10,
+        "results": [
+          "open",
+          "open",
+          "open",
+          "open",
+          "open",
+          "open",
+          "open",
+          "open",
+          "open",
+          "open"
+        ],
+        "endedAt": "2026-12-08T12:36:25.739902+00:00"
+      },
+      "whileRunning": {
+        "state": "running",
+        "reason": null,
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 116,
+        "bytes": 6834,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "d9a55024-ecd5-465d-8a25-5f3c157a2cdd",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 116
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 116,
+          "parsed": 116,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 4,
+          "stateBudget": 120000,
+          "ringSize": 116,
+          "ringCapacity": 2048,
+          "signals": 0,
+          "firstPacketAt": "2026-12-08T12:36:12.226431Z",
+          "lastPacketAt": "2026-12-08T12:36:25.740243Z",
+          "errors": 0
+        }
+      },
+      "packetsRecentSample": [
+        {
+          "id": 116,
+          "time": "2026-12-08T12:36:25.740243+00:00",
+          "source": "IPv4 peer · e6d85279",
+          "destination": "IPv4 local · 48ae1224",
+          "sourcePort": 56621,
+          "destinationPort": 18443,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 115,
+          "time": "2026-12-08T12:36:25.740200+00:00",
+          "source": "IPv4 local · 48ae1224",
+          "destination": "IPv4 peer · e6d85279",
+          "sourcePort": 18443,
+          "destinationPort": 56621,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 114,
+          "time": "2026-12-08T12:36:25.740151+00:00",
+          "source": "IPv4 local · 48ae1224",
+          "destination": "IPv4 peer · e6d85279",
+          "sourcePort": 18443,
+          "destinationPort": 56621,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 113,
+          "time": "2026-12-08T12:36:25.740124+00:00",
+          "source": "IPv4 peer · e6d85279",
+          "destination": "IPv4 local · 48ae1224",
+          "sourcePort": 56621,
+          "destinationPort": 18443,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 112,
+          "time": "2026-12-08T12:36:25.740075+00:00",
+          "source": "IPv4 peer · e6d85279",
+          "destination": "IPv4 local · 48ae1224",
+          "sourcePort": 56621,
+          "destinationPort": 18443,
+          "protocol": "TCP",
+          "wireBytes": 54
+        },
+        {
+          "id": 111,
+          "time": "2026-12-08T12:36:25.740035+00:00",
+          "source": "IPv4 local · 48ae1224",
+          "destination": "IPv4 peer · e6d85279",
+          "sourcePort": 18443,
+          "destinationPort": 56621,
+          "protocol": "TCP",
+          "wireBytes": 69
+        }
+      ],
+      "stop": {
+        "status": 200
+      },
+      "afterStop": {
+        "state": "stopped",
+        "reason": "user_stopped",
+        "captureScope": "isolated_virtual_lab",
+        "source": "local_wifi_metadata",
+        "selected": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+        "packets": 116,
+        "bytes": 6834,
+        "limitSeconds": 90,
+        "session": {
+          "consentId": "77d757bf-a1cd-4fc4-9081-552c96598411",
+          "sessionId": "d9a55024-ecd5-465d-8a25-5f3c157a2cdd",
+          "purpose": "virtual_lab_portscan",
+          "condition": null,
+          "grantedSeconds": 90,
+          "maxPackets": 20000
+        },
+        "protocols": {
+          "TCP": 116
+        },
+        "capacityTelemetry": null,
+        "ddosShadow": null,
+        "liveIds": {
+          "source": "lab_live",
+          "packets": 116,
+          "parsed": 116,
+          "nonIp": 0,
+          "incompleteTransportHeaders": 0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "stateItems": 0,
+          "stateBudget": 120000,
+          "ringSize": 116,
+          "ringCapacity": 2048,
+          "signals": 0,
+          "firstPacketAt": "2026-12-08T12:36:12.226431Z",
+          "lastPacketAt": "2026-12-08T12:36:25.740243Z",
+          "errors": 0
+        }
+      },
+      "dumpcapAfterStop": 0,
+      "resourcesAfter": {
+        "at": "2026-12-08T12:36:27.443865+00:00",
+        "freeRamMiB": 2699,
+        "freeCommitMiB": 4542
+      },
+      "alertsAfter": {
+        "items": [
+          {
+            "id": "688b005e-6628-4892-9d5e-e377175a3ac5",
+            "source": "lab_live",
+            "detector": "portscan_behavior",
+            "detectorVersion": "1.0.0",
+            "gate": "live_candidate",
+            "liveVerified": false,
+            "category": "reconnaissance",
+            "attackType": "PortScan",
+            "rule": "vertical_tcp_probe",
+            "severity": "medium",
+            "confidence": 0.654,
+            "mitre": [
+              "T1046"
+            ],
+            "firstSeen": "2026-12-08T12:35:10.301382Z",
+            "lastSeen": "2026-12-08T12:35:30Z",
+            "window": {
+              "start": "2026-12-08T12:35:10Z",
+              "end": "2026-12-08T12:35:20Z",
+              "seconds": 10
+            },
+            "sourceEndpoint": "IPv4 peer · cefe5d5e",
+            "destinationEndpoint": "IPv4 local · da1d3be3",
+            "destinationPort": null,
+            "metrics": {
+              "distinctProbedPorts": 50,
+              "payloadAnsweredShare": 0.0
+            },
+            "conditions": [
+              {
+                "metric": "distinct_probed_ports",
+                "operator": ">=",
+                "threshold": 20,
+                "observed": 48,
+                "met": true
+              },
+              {
+                "metric": "payload_answered_share",
+                "operator": "<=",
+                "threshold": 0.2,
+                "observed": 0.0,
+                "met": true
+              }
+            ],
+            "reason": {
+              "en": "48 distinct TCP ports on one target probed within 10 s; 0% of them carried payload.",
+              "tr": "10 sn içinde tek hedefte 48 farklı TCP portu yoklandı; bunların %0 kadarında veri taşındı."
+            },
+            "dataQuality": {
+              "status": "ok",
+              "flags": [],
+              "packets": 144,
+              "incompleteTransportRatio": 0.0,
+              "timestampRegressions": 0,
+              "capacityEvents": 0,
+              "snaplenBytes": 128
+            },
+            "evidence": {
+              "captureSession": "0661b6dfe1adb5a8",
+              "validationSession": "ee1385e9-de40-48a9-bc35-c2b9a509c207",
+              "captureScope": "isolated_virtual_lab",
+              "acceptanceKind": "virtual_lab_validation",
+              "network": "npcap_loopback_127.77.0.0/24",
+              "physicalNetwork": false,
+              "packetIndexRange": [
+                1,
+                95
+              ],
+              "windowSha256": "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+              "samples": [
+                {
+                  "index": 129,
+                  "time": "2026-12-08T12:35:23.447227Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51376,
+                  "destinationPort": 20065,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 131,
+                  "time": "2026-12-08T12:35:23.648589Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51377,
+                  "destinationPort": 20066,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 133,
+                  "time": "2026-12-08T12:35:23.856405Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51378,
+                  "destinationPort": 20067,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 135,
+                  "time": "2026-12-08T12:35:24.064393Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51379,
+                  "destinationPort": 20068,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 137,
+                  "time": "2026-12-08T12:35:24.271442Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51380,
+                  "destinationPort": 20069,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 139,
+                  "time": "2026-12-08T12:35:24.482419Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51381,
+                  "destinationPort": 20070,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 141,
+                  "time": "2026-12-08T12:35:24.686463Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51382,
+                  "destinationPort": 20071,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                },
+                {
+                  "index": 143,
+                  "time": "2026-12-08T12:35:24.887014Z",
+                  "source": "IPv4 peer · cefe5d5e",
+                  "destination": "IPv4 local · da1d3be3",
+                  "sourcePort": 51383,
+                  "destinationPort": 20072,
+                  "protocol": "TCP",
+                  "tcpFlags": 2
+                }
+              ]
+            },
+            "evidenceRefs": [
+              "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+              "50b4f96d6921699a3b805864b9772f845985d552993e6920bb397b6f6834aac5"
+            ],
+            "dedupKey": "c2c1471bd8de9b1ee553e905",
+            "occurrences": 2,
+            "status": "new",
+            "version": 1,
+            "createdAt": "2026-12-08T12:35:25.327272Z",
+            "updatedAt": "2026-12-08T12:35:33.107996Z",
+            "isSynthetic": false,
+            "shadowMode": false,
+            "incidentId": "e9039a8f-197f-57c1-ad94-3d887817a634",
+            "history": [
+              {
+                "status": "new",
+                "at": "2026-12-08T12:35:25.327272Z",
+                "actor": null,
+                "actorType": "alert_engine",
+                "reason": null
+              }
+            ]
+          }
+        ],
+        "total": 1
+      }
+    }
+  },
+  "labAdapter": {
+    "id": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+    "name": "AğNöbet virtual lab",
+    "description": "Isolated virtual lab · Npcap loopback · 127.77.0.0/24 (no physical network)",
+    "ready": true
+  },
+  "physicalReadyAdapters": 1,
+  "isolation": [
+    {
+      "at": "2026-12-08T12:34:39.701629+00:00",
+      "phase": "initial",
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T12:34:46.147032+00:00",
+      "phase": "capture_validation",
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T12:34:56.502535+00:00",
+      "phase": "positive_portscan",
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T12:35:36.079000+00:00",
+      "phase": "negative_n1_single_service",
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T12:35:45.699960+00:00",
+      "phase": "negative_n2_slow_ports",
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T12:36:07.250735+00:00",
+      "phase": "negative_n3_repeated_service",
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    }
+  ],
+  "refusals": {
+    "labAdapterWithoutLabConsent": {
+      "status": 409,
+      "error": "lab_consent_required"
+    },
+    "labConsentOnPhysicalAdapter": {
+      "status": 409,
+      "error": "interface_not_allowed"
+    },
+    "physicalPurposeOnLabAdapter": {
+      "status": 409,
+      "error": "interface_not_allowed"
+    }
+  },
+  "consent": {
+    "id": "77d757bf-a1cd-4fc4-9081-552c96598411",
+    "purpose": "virtual_lab_portscan",
+    "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+    "durationMinutes": 30,
+    "condition": null,
+    "scope": "AgNobet isolated virtual PortScan lab 127.77.0.0/24 (loopback only)",
+    "noRawPcap": true,
+    "sessionSeconds": 90,
+    "maxPackets": 20000,
+    "maxSessions": 6,
+    "sessionsUsed": 0,
+    "revoked": false,
+    "createdAt": "2026-12-08T12:34:43.855245Z",
+    "createdBy": "66466aa9-66cd-437a-ac08-de72d32c0e7b",
+    "startDeadline": "2026-12-08T13:04:43.855245Z",
+    "expiresAt": "2026-12-08T13:04:43.855245Z",
+    "sessions": [],
+    "state": "active"
+  },
+  "targetAccepted": 19,
+  "ids": {
+    "gates": [
+      "research_only",
+      "shadow_ready",
+      "live_candidate",
+      "live_verified",
+      "blocked"
+    ],
+    "detectors": [
+      {
+        "id": "portscan_behavior",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "reconnaissance",
+        "attackType": "PortScan",
+        "gate": "live_candidate",
+        "liveAlert": true,
+        "mitre": [
+          "T1046"
+        ],
+        "dataNeeds": [
+          "TCP SYN / stealth-flag probes",
+          "TCP payload length from IP/TCP headers"
+        ],
+        "observability": "TCP SYN, NULL, FIN and Xmas probes are visible in 128-byte headers. UDP and ICMP scans are not covered.",
+        "falsePositiveRisk": "Network inventory and vulnerability scanners, service discovery bursts.",
+        "acceptance": {
+          "basis": "offline_replay",
+          "criteria": "100% episode recall on labelled scans, 0 alerts on labelled non-scan traffic in the evaluation corpus",
+          "report": "docs/reports/AGNOBET_REALTIME_IDS_ACCEPTANCE_TR.md",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "auth_abuse_rate",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "credential_access",
+        "attackType": "suspected_auth_abuse",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1110"
+        ],
+        "dataNeeds": [
+          "TCP connection starts to SSH/FTP/Telnet/RDP",
+          "FTP 530 replies inside the snaplen"
+        ],
+        "observability": "Connection rate is visible. SSH/RDP login outcomes are encrypted and never inferred. FTP 530 replies are counted only when visible in plaintext.",
+        "falsePositiveRisk": "Automation, monitoring probes and connection pools to the same service.",
+        "acceptance": {
+          "basis": "synthetic_lab_only",
+          "criteria": "no independent labelled brute-force capture available locally",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "beacon_periodicity",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "command_and_control",
+        "attackType": "periodic_beacon_candidate",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1071"
+        ],
+        "dataNeeds": [
+          "TCP connection start times per source, destination and port"
+        ],
+        "observability": "Periodic TCP connection starts are visible. Botnet identity and C&C content are not.",
+        "falsePositiveRisk": "Update checks, telemetry, keep-alive polling and monitoring agents are periodic by design.",
+        "acceptance": {
+          "basis": "offline_replay",
+          "criteria": "benign periodic services observed in the 2018 host captures",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "dns_anomaly",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "dns",
+        "attackType": "dns_anomaly",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1071.004",
+          "T1568.002"
+        ],
+        "dataNeeds": [
+          "Plain DNS over UDP/53 query names and response codes inside the snaplen"
+        ],
+        "observability": "Plain DNS names and NXDOMAIN codes are visible. DNS over TLS/HTTPS and truncated names are not analysed.",
+        "falsePositiveRisk": "CDN and cloud generated names, security products issuing encoded lookups.",
+        "acceptance": {
+          "basis": "synthetic_lab_only",
+          "criteria": "general anomaly only, no tunnel or DGA attribution",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "outbound_volume",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "exfiltration",
+        "attackType": "large_outbound_transfer",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1041"
+        ],
+        "dataNeeds": [
+          "IP total length per direction between an internal and an external host"
+        ],
+        "observability": "Byte volume and direction are visible. Content and intent are not.",
+        "falsePositiveRisk": "Backups, cloud sync and uploads.",
+        "acceptance": {
+          "basis": "synthetic_lab_only",
+          "criteria": "volume anomaly, not an exfiltration verdict",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "single_source_flood",
+        "kind": "deterministic_rule",
+        "version": "1.0.0",
+        "category": "availability",
+        "attackType": "single_source_dos_candidate",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1498",
+          "T1499"
+        ],
+        "dataNeeds": [
+          "Packet rate per visible source and target"
+        ],
+        "observability": "Rate floods from one visible address. NAT can merge many senders into one address; low-rate DoS (slowloris) is not visible by rate.",
+        "falsePositiveRisk": "Bulk transfers and streaming between two hosts.",
+        "acceptance": {
+          "basis": "offline_replay",
+          "criteria": "kept separate from the target-relative DDoS detector",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "ddos_relative_window",
+        "kind": "statistical_rule",
+        "version": "1.0",
+        "category": "availability",
+        "attackType": "DoS_DDoS_shadow_candidate",
+        "gate": "shadow_ready",
+        "liveAlert": false,
+        "mitre": [
+          "T1498"
+        ],
+        "dataNeeds": [
+          "5 s target windows",
+          "12 benign baseline windows per target"
+        ],
+        "observability": "Target-relative rate and protocol drift. Visible source count is uncertain behind NAT.",
+        "falsePositiveRisk": "Flash crowds and backups. Threshold 3.1596 is calibrated on CICIDS2017 only.",
+        "acceptance": {
+          "basis": "offline_replay",
+          "criteria": "independent benign and attack validation outstanding",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "cicids2017_portscan_model",
+        "kind": "research_model",
+        "version": "research-v1",
+        "category": "reconnaissance",
+        "attackType": "PortScan",
+        "gate": "research_only",
+        "liveAlert": false,
+        "mitre": [
+          "T1046"
+        ],
+        "dataNeeds": [
+          "16 strict complete-flow features"
+        ],
+        "observability": "Complete flows only.",
+        "falsePositiveRisk": "Evaluated on one lab network (55/71).",
+        "acceptance": {
+          "basis": "offline_research",
+          "criteria": "same-lab evaluation only",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "ctu13_botnet_model",
+        "kind": "research_model",
+        "version": "research-v1",
+        "category": "command_and_control",
+        "attackType": "Botnet",
+        "gate": "blocked",
+        "liveAlert": false,
+        "mitre": [
+          "T1071"
+        ],
+        "dataNeeds": [
+          "Complete flows"
+        ],
+        "observability": "Flow statistics only.",
+        "falsePositiveRisk": "Cross-network generalisation failed (CTU-13 -> 2018 AUC 0.4707, FPR 48.75%).",
+        "acceptance": {
+          "basis": "offline_research",
+          "criteria": "failed cross-network test",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "suricata_live_engine",
+        "kind": "ids_engine",
+        "version": "8.0.8",
+        "category": "signature",
+        "attackType": "signature",
+        "gate": "blocked",
+        "liveAlert": false,
+        "mitre": [],
+        "dataNeeds": [
+          "Full packets in an isolated guest"
+        ],
+        "observability": "Offline PCAP analysis only.",
+        "falsePositiveRisk": "n/a",
+        "acceptance": {
+          "basis": "blocked",
+          "criteria": "hard byte/inode quota, guest identity, isolation and RAM gates",
+          "liveVerified": false
+        }
+      },
+      {
+        "id": "zeek_live_engine",
+        "kind": "ids_engine",
+        "version": "9.0.1",
+        "category": "protocol_analysis",
+        "attackType": "protocol_logs",
+        "gate": "blocked",
+        "liveAlert": false,
+        "mitre": [],
+        "dataNeeds": [
+          "Full packets in an isolated guest"
+        ],
+        "observability": "Offline PCAP analysis only.",
+        "falsePositiveRisk": "n/a",
+        "acceptance": {
+          "basis": "blocked",
+          "criteria": "hard byte/inode quota, guest identity, isolation and RAM gates",
+          "liveVerified": false
+        }
+      }
+    ],
+    "engine": {
+      "alerts": {
+        "live": {
+          "total": 0,
+          "open": 0,
+          "byStatus": {
+            "new": 0,
+            "acknowledged": 0,
+            "false_positive": 0,
+            "closed": 0
+          },
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 0,
+            "critical": 0
+          },
+          "decisions": {
+            "alerted": 0,
+            "merged": 0,
+            "duplicate_evidence": 0,
+            "shadow": 0,
+            "abstained": 0,
+            "rate_limited": 0,
+            "suppressed_false_positive": 0,
+            "suppressed_cooldown": 0,
+            "rejected_source": 0
+          },
+          "lastAlertAt": null
+        },
+        "lab_live": {
+          "total": 1,
+          "open": 1,
+          "byStatus": {
+            "new": 1,
+            "acknowledged": 0,
+            "false_positive": 0,
+            "closed": 0
+          },
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 1,
+            "high": 0,
+            "critical": 0
+          },
+          "decisions": {
+            "alerted": 1,
+            "merged": 1,
+            "duplicate_evidence": 0,
+            "shadow": 0,
+            "abstained": 0,
+            "rate_limited": 0,
+            "suppressed_false_positive": 0,
+            "suppressed_cooldown": 0,
+            "rejected_source": 0
+          },
+          "lastAlertAt": "2026-12-08T12:35:25.327272Z"
+        },
+        "offline_replay": {
+          "total": 0,
+          "open": 0,
+          "byStatus": {
+            "new": 0,
+            "acknowledged": 0,
+            "false_positive": 0,
+            "closed": 0
+          },
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 0,
+            "critical": 0
+          },
+          "decisions": {
+            "alerted": 0,
+            "merged": 0,
+            "duplicate_evidence": 0,
+            "shadow": 0,
+            "abstained": 0,
+            "rate_limited": 0,
+            "suppressed_false_positive": 0,
+            "suppressed_cooldown": 0,
+            "rejected_source": 0
+          },
+          "lastAlertAt": null
+        }
+      },
+      "shadowObservations": [],
+      "policy": {
+        "cooldownSeconds": 300.0,
+        "rateWindowSeconds": 60.0,
+        "ratePerDetector": 10,
+        "rateGlobal": 30,
+        "maxAlerts": 500,
+        "alertSources": [
+          "live",
+          "lab_live",
+          "offline_replay"
+        ]
+      },
+      "persistErrors": 0
+    },
+    "liveCapture": {
+      "state": "stopped",
+      "pipeline": {
+        "source": "lab_live",
+        "packets": 116,
+        "parsed": 116,
+        "nonIp": 0,
+        "incompleteTransportHeaders": 0,
+        "timestampRegressions": 0,
+        "capacityEvents": 0,
+        "stateItems": 0,
+        "stateBudget": 120000,
+        "ringSize": 116,
+        "ringCapacity": 2048,
+        "signals": 0,
+        "firstPacketAt": "2026-12-08T12:36:12.226431Z",
+        "lastPacketAt": "2026-12-08T12:36:25.740243Z",
+        "errors": 0
+      }
+    },
+    "lastReplay": null,
+    "replayCases": [
+      "portscan",
+      "dos",
+      "ddos"
+    ],
+    "engines": {
+      "suricata": "blocked",
+      "zeek": "blocked"
+    }
+  },
+  "alerts": {
+    "lab_live": {
+      "items": [
+        {
+          "id": "688b005e-6628-4892-9d5e-e377175a3ac5",
+          "source": "lab_live",
+          "detector": "portscan_behavior",
+          "detectorVersion": "1.0.0",
+          "gate": "live_candidate",
+          "liveVerified": false,
+          "category": "reconnaissance",
+          "attackType": "PortScan",
+          "rule": "vertical_tcp_probe",
+          "severity": "medium",
+          "confidence": 0.654,
+          "mitre": [
+            "T1046"
+          ],
+          "firstSeen": "2026-12-08T12:35:10.301382Z",
+          "lastSeen": "2026-12-08T12:35:30Z",
+          "window": {
+            "start": "2026-12-08T12:35:10Z",
+            "end": "2026-12-08T12:35:20Z",
+            "seconds": 10
+          },
+          "sourceEndpoint": "IPv4 peer · cefe5d5e",
+          "destinationEndpoint": "IPv4 local · da1d3be3",
+          "destinationPort": null,
+          "metrics": {
+            "distinctProbedPorts": 50,
+            "payloadAnsweredShare": 0.0
+          },
+          "conditions": [
+            {
+              "metric": "distinct_probed_ports",
+              "operator": ">=",
+              "threshold": 20,
+              "observed": 48,
+              "met": true
+            },
+            {
+              "metric": "payload_answered_share",
+              "operator": "<=",
+              "threshold": 0.2,
+              "observed": 0.0,
+              "met": true
+            }
+          ],
+          "reason": {
+            "en": "48 distinct TCP ports on one target probed within 10 s; 0% of them carried payload.",
+            "tr": "10 sn içinde tek hedefte 48 farklı TCP portu yoklandı; bunların %0 kadarında veri taşındı."
+          },
+          "dataQuality": {
+            "status": "ok",
+            "flags": [],
+            "packets": 144,
+            "incompleteTransportRatio": 0.0,
+            "timestampRegressions": 0,
+            "capacityEvents": 0,
+            "snaplenBytes": 128
+          },
+          "evidence": {
+            "captureSession": "0661b6dfe1adb5a8",
+            "validationSession": "ee1385e9-de40-48a9-bc35-c2b9a509c207",
+            "captureScope": "isolated_virtual_lab",
+            "acceptanceKind": "virtual_lab_validation",
+            "network": "npcap_loopback_127.77.0.0/24",
+            "physicalNetwork": false,
+            "packetIndexRange": [
+              1,
+              95
+            ],
+            "windowSha256": "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+            "samples": [
+              {
+                "index": 129,
+                "time": "2026-12-08T12:35:23.447227Z",
+                "source": "IPv4 peer · cefe5d5e",
+                "destination": "IPv4 local · da1d3be3",
+                "sourcePort": 51376,
+                "destinationPort": 20065,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 131,
+                "time": "2026-12-08T12:35:23.648589Z",
+                "source": "IPv4 peer · cefe5d5e",
+                "destination": "IPv4 local · da1d3be3",
+                "sourcePort": 51377,
+                "destinationPort": 20066,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 133,
+                "time": "2026-12-08T12:35:23.856405Z",
+                "source": "IPv4 peer · cefe5d5e",
+                "destination": "IPv4 local · da1d3be3",
+                "sourcePort": 51378,
+                "destinationPort": 20067,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 135,
+                "time": "2026-12-08T12:35:24.064393Z",
+                "source": "IPv4 peer · cefe5d5e",
+                "destination": "IPv4 local · da1d3be3",
+                "sourcePort": 51379,
+                "destinationPort": 20068,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 137,
+                "time": "2026-12-08T12:35:24.271442Z",
+                "source": "IPv4 peer · cefe5d5e",
+                "destination": "IPv4 local · da1d3be3",
+                "sourcePort": 51380,
+                "destinationPort": 20069,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 139,
+                "time": "2026-12-08T12:35:24.482419Z",
+                "source": "IPv4 peer · cefe5d5e",
+                "destination": "IPv4 local · da1d3be3",
+                "sourcePort": 51381,
+                "destinationPort": 20070,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 141,
+                "time": "2026-12-08T12:35:24.686463Z",
+                "source": "IPv4 peer · cefe5d5e",
+                "destination": "IPv4 local · da1d3be3",
+                "sourcePort": 51382,
+                "destinationPort": 20071,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 143,
+                "time": "2026-12-08T12:35:24.887014Z",
+                "source": "IPv4 peer · cefe5d5e",
+                "destination": "IPv4 local · da1d3be3",
+                "sourcePort": 51383,
+                "destinationPort": 20072,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              }
+            ]
+          },
+          "evidenceRefs": [
+            "cca03cdd368779e681015b570ab40bc5c9fb75b368f6f21d7c4c04488895461e",
+            "50b4f96d6921699a3b805864b9772f845985d552993e6920bb397b6f6834aac5"
+          ],
+          "dedupKey": "c2c1471bd8de9b1ee553e905",
+          "occurrences": 2,
+          "status": "new",
+          "version": 1,
+          "createdAt": "2026-12-08T12:35:25.327272Z",
+          "updatedAt": "2026-12-08T12:35:33.107996Z",
+          "isSynthetic": false,
+          "shadowMode": false,
+          "incidentId": "e9039a8f-197f-57c1-ad94-3d887817a634",
+          "history": [
+            {
+              "status": "new",
+              "at": "2026-12-08T12:35:25.327272Z",
+              "actor": null,
+              "actorType": "alert_engine",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "total": 1
+    },
+    "live": {
+      "items": [],
+      "total": 0
+    },
+    "offline_replay": {
+      "items": [],
+      "total": 0
+    }
+  },
+  "incidents": [
+    {
+      "summary": {
+        "id": "e9039a8f-197f-57c1-ad94-3d887817a634",
+        "title_en": "Isolated virtual lab: TCP port scan from IPv4 peer · cefe5d5e",
+        "title_tr": "İzole sanal laboratuvar: IPv4 peer · cefe5d5e kaynağından TCP port taraması",
+        "status": "new",
+        "severity": "medium",
+        "computed_severity": "medium",
+        "severity_overridden": false,
+        "risk_score": 40,
+        "evidence_strength": 65,
+        "score_basis": "heuristic",
+        "rule_id": "live_alert_escalation",
+        "rules": [
+          "live_alert_escalation"
+        ],
+        "detectors": [
+          "portscan_behavior"
+        ],
+        "anchor_ip": "IPv4 peer · cefe5d5e",
+        "first_observed_at": "2026-12-08T12:35:10.301382Z",
+        "last_observed_at": "2026-12-08T12:35:20Z",
+        "created_at": "2026-12-08T12:35:25.327272Z",
+        "updated_at": "2026-12-08T12:35:25.327272Z",
+        "assignee": null,
+        "signal_count": 1,
+        "disposition": null,
+        "mitre_techniques": [
+          "T1046"
+        ],
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "version": 1
+      },
+      "detail": {
+        "id": "e9039a8f-197f-57c1-ad94-3d887817a634",
+        "title_en": "Isolated virtual lab: TCP port scan from IPv4 peer · cefe5d5e",
+        "title_tr": "İzole sanal laboratuvar: IPv4 peer · cefe5d5e kaynağından TCP port taraması",
+        "status": "new",
+        "severity": "medium",
+        "computed_severity": "medium",
+        "severity_overridden": false,
+        "risk_score": 40,
+        "evidence_strength": 65,
+        "score_basis": "heuristic",
+        "rule_id": "live_alert_escalation",
+        "rules": [
+          "live_alert_escalation"
+        ],
+        "detectors": [
+          "portscan_behavior"
+        ],
+        "anchor_ip": "IPv4 peer · cefe5d5e",
+        "first_observed_at": "2026-12-08T12:35:10.301382Z",
+        "last_observed_at": "2026-12-08T12:35:20Z",
+        "created_at": "2026-12-08T12:35:25.327272Z",
+        "updated_at": "2026-12-08T12:35:25.327272Z",
+        "assignee": null,
+        "signal_count": 1,
+        "disposition": null,
+        "mitre_techniques": [
+          "T1046"
+        ],
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "version": 1,
+        "summary_en": "Opened by rule live_alert_escalation from a medium lab_live alert (portscan_behavior 1.0.0).",
+        "summary_tr": "live_alert_escalation kuralıyla lab_live kaynaklı medium alarmdan açıldı (portscan_behavior 1.0.0).",
+        "rule_version": "1.0.0",
+        "config_version": "live-ids-live_candidate",
+        "score_breakdown": {
+          "model": "agnobet-live-alert-correlator-v1",
+          "components": [
+            {
+              "id": "max_signal_severity",
+              "points": 40,
+              "max": 85,
+              "inputs": {
+                "max_severity": "medium"
+              }
+            },
+            {
+              "id": "repeated_alerts",
+              "points": 0,
+              "max": 15,
+              "inputs": {
+                "alerts": 1
+              }
+            }
+          ],
+          "raw": 40,
+          "entity_factor": 1.0,
+          "anchor_internal": true,
+          "score": 40,
+          "severity": "medium",
+          "bands": {
+            "low": 20,
+            "medium": 40,
+            "high": 65,
+            "critical": 85
+          },
+          "signals": [
+            {
+              "signal_id": "3e72e98a-c849-572e-9426-90d1d0eaefc8",
+              "role": "seed",
+              "independence": 1.0,
+              "counted": true
+            }
+          ],
+          "basis": "heuristic"
+        },
+        "severity_override": null,
+        "entities": [
+          {
+            "kind": "ip",
+            "value": "IPv4 peer · cefe5d5e",
+            "role": "actor"
+          },
+          {
+            "kind": "ip",
+            "value": "IPv4 local · da1d3be3",
+            "role": "target"
+          }
+        ],
+        "signals": [
+          {
+            "id": "3e72e98a-c849-572e-9426-90d1d0eaefc8",
+            "detector": "portscan_behavior",
+            "rule": "vertical_tcp_probe",
+            "title_en": "TCP port scan (isolated virtual lab alert)",
+            "title_tr": "TCP port taraması (izole sanal laboratuvar alarm)",
+            "severity": "medium",
+            "confidence": 0.654,
+            "src_ip": "IPv4 peer · cefe5d5e",
+            "dst_ip": "IPv4 local · da1d3be3",
+            "dst_port": null,
+            "domain": null,
+            "first_observed_at": "2026-12-08T12:35:10.301382Z",
+            "last_observed_at": "2026-12-08T12:35:20Z",
+            "detected_at": "2026-12-08T12:35:25.327272Z",
+            "evidence_count": 8,
+            "mitre_techniques": [
+              "T1046"
+            ],
+            "role": "seed",
+            "rule_id": "live_alert_escalation",
+            "relation": null,
+            "partner_signal_id": null,
+            "duplicate_of": null,
+            "independence": 1.0,
+            "attached_at": "2026-12-08T12:35:25.327272Z"
+          }
+        ],
+        "duplicate_count": 0,
+        "related_incident_id": null,
+        "disposition_by": null,
+        "disposition_at": null,
+        "closure_reason": null,
+        "resolved_at": null,
+        "closed_at": null,
+        "allowed": {
+          "transitions": [
+            "triaged",
+            "investigating"
+          ],
+          "resolve_requires_disposition": true,
+          "assign": "any",
+          "disposition": true,
+          "severity": true,
+          "note": true
+        }
+      },
+      "evidence": {
+        "incident_id": "e9039a8f-197f-57c1-ad94-3d887817a634",
+        "chain": [
+          "virtual_lab_capture",
+          "packet_header",
+          "lab_live_signal",
+          "lab_live_alert",
+          "incident"
+        ],
+        "runs": [],
+        "sensors": [],
+        "signals": [
+          {
+            "id": "3e72e98a-c849-572e-9426-90d1d0eaefc8",
+            "detector": "portscan_behavior",
+            "rule": "vertical_tcp_probe",
+            "title_en": "TCP port scan (isolated virtual lab alert)",
+            "title_tr": "TCP port taraması (izole sanal laboratuvar alarm)",
+            "severity": "medium",
+            "confidence": 0.654,
+            "src_ip": "IPv4 peer · cefe5d5e",
+            "dst_ip": "IPv4 local · da1d3be3",
+            "dst_port": null,
+            "domain": null,
+            "first_observed_at": "2026-12-08T12:35:10.301382Z",
+            "last_observed_at": "2026-12-08T12:35:20Z",
+            "detected_at": "2026-12-08T12:35:25.327272Z",
+            "evidence_count": 8,
+            "mitre_techniques": [
+              "T1046"
+            ],
+            "role": "seed",
+            "rule_id": "live_alert_escalation",
+            "relation": null,
+            "partner_signal_id": null,
+            "duplicate_of": null,
+            "independence": 1.0,
+            "attached_at": "2026-12-08T12:35:25.327272Z",
+            "run_ids": [],
+            "sensor_ids": [],
+            "producer": "agnobet-live-ids",
+            "producer_version": "1.0.0",
+            "config_version": "live-ids-live_candidate",
+            "observations": [
+              {
+                "id": "c148d1f5-b0fe-5633-a2e5-c8da5ff01b03",
+                "observed_at": "2026-12-08T12:35:23.447227Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · cefe5d5e",
+                "src_port": 51376,
+                "dst_ip": "IPv4 local · da1d3be3",
+                "dst_port": 20065,
+                "app_protocol": null,
+                "run_id": "0661b6dfe1adb5a8",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 129,
+                "record_sha256": "ab4de73c5a95bfd11fcb200f9f808343858fa4f7936e892926957016535b22e1"
+              },
+              {
+                "id": "1ebb30b0-4537-5266-bf59-9b7660602f6f",
+                "observed_at": "2026-12-08T12:35:23.648589Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · cefe5d5e",
+                "src_port": 51377,
+                "dst_ip": "IPv4 local · da1d3be3",
+                "dst_port": 20066,
+                "app_protocol": null,
+                "run_id": "0661b6dfe1adb5a8",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 131,
+                "record_sha256": "7c15de450f2f8ebc06e21918d86f88a9e3e56fb83c3292f882c0141a5ede6c4d"
+              },
+              {
+                "id": "19916462-3862-5005-9e61-f6f01aef7a63",
+                "observed_at": "2026-12-08T12:35:23.856405Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · cefe5d5e",
+                "src_port": 51378,
+                "dst_ip": "IPv4 local · da1d3be3",
+                "dst_port": 20067,
+                "app_protocol": null,
+                "run_id": "0661b6dfe1adb5a8",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 133,
+                "record_sha256": "4411f692e105da1aa49786e87fbe4137e2641f0edc98d1055d44c0655c91bfd5"
+              },
+              {
+                "id": "d563c3e7-d04b-5915-94dd-145a2c73115f",
+                "observed_at": "2026-12-08T12:35:24.064393Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · cefe5d5e",
+                "src_port": 51379,
+                "dst_ip": "IPv4 local · da1d3be3",
+                "dst_port": 20068,
+                "app_protocol": null,
+                "run_id": "0661b6dfe1adb5a8",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 135,
+                "record_sha256": "f1bd960b5f9c7e797fd467b8cd4c5964f751f26aa63b96c82f922e1d335451cc"
+              },
+              {
+                "id": "0066db12-07fb-5c02-8a23-10e5f0fe524a",
+                "observed_at": "2026-12-08T12:35:24.271442Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · cefe5d5e",
+                "src_port": 51380,
+                "dst_ip": "IPv4 local · da1d3be3",
+                "dst_port": 20069,
+                "app_protocol": null,
+                "run_id": "0661b6dfe1adb5a8",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 137,
+                "record_sha256": "92d365a8d81c09bccc682da57392febd7319ecb4e1662554bb1a6b17ea8be3d3"
+              },
+              {
+                "id": "612afd9a-dea0-507d-bae1-4baf126adc45",
+                "observed_at": "2026-12-08T12:35:24.482419Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · cefe5d5e",
+                "src_port": 51381,
+                "dst_ip": "IPv4 local · da1d3be3",
+                "dst_port": 20070,
+                "app_protocol": null,
+                "run_id": "0661b6dfe1adb5a8",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 139,
+                "record_sha256": "4da98eb7149dc4824ca3a08f7cf5f3837213e16140b2317fdc4b1de70d5999dc"
+              },
+              {
+                "id": "50e3404d-45a2-5ce8-9024-0d83421a868a",
+                "observed_at": "2026-12-08T12:35:24.686463Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · cefe5d5e",
+                "src_port": 51382,
+                "dst_ip": "IPv4 local · da1d3be3",
+                "dst_port": 20071,
+                "app_protocol": null,
+                "run_id": "0661b6dfe1adb5a8",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 141,
+                "record_sha256": "526b97524f7987540315ef34ffda4441d0b8621923539fb45d8dd90668ede54b"
+              },
+              {
+                "id": "446b0f65-df37-5cf8-bc9d-aa680968f0f4",
+                "observed_at": "2026-12-08T12:35:24.887014Z",
+                "engine": "agnobet-live-ids",
+                "kind": "packet_header",
+                "engine_event_type": "vertical_tcp_probe",
+                "transport": "tcp",
+                "src_ip": "IPv4 peer · cefe5d5e",
+                "src_port": 51383,
+                "dst_ip": "IPv4 local · da1d3be3",
+                "dst_port": 20072,
+                "app_protocol": null,
+                "run_id": "0661b6dfe1adb5a8",
+                "sensor_id": "agnobet-live-ids",
+                "log_file": "virtual-lab-ring-buffer",
+                "line_number": 143,
+                "record_sha256": "24aa75a221d60844fe2d734c209923c7ba16cadaab27484844897d63b894095e"
+              }
+            ],
+            "observations_listed": 8,
+            "observations_unavailable": 0
+          }
+        ]
+      }
+    }
+  ],
+  "incidentsTotal": 9,
+  "dumpcapAtEnd": 0,
+  "finishedAt": "2026-12-08T12:36:28.342333+00:00"
+}

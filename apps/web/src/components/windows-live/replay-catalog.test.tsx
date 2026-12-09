@@ -1,0 +1,46 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { json, renderWithSession, stubFetch } from "@/test-utils";
+import { ReplayPanel } from "./replay-panel";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/model-lab" }));
+
+describe("Offline replay catalogue availability", () => {
+  it.each([["tr", /offline replay kataloğu yok/], ["en", /no offline replay catalogue/]] as const)(
+    "disables replay and says why when the installation has no catalogue (%s)", async (locale, text) => {
+      const post = vi.fn(() => json(200, {}));
+      const fetch = stubFetch({
+        "GET /api/v1/windows/replay": () => json(404, { error: "showcase_unavailable" }),
+        "POST /api/v1/windows/replay": post,
+      });
+      renderWithSession(<ReplayPanel locale={locale} />, "admin", fetch);
+      expect(await screen.findByText(text)).toBeVisible();
+      for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
+      // A missing catalogue is not reported as a generic load failure.
+      expect(screen.queryByText(/could not be loaded|yüklenemedi/)).toBeNull();
+      expect(post).not.toHaveBeenCalled();
+    });
+
+  it("keeps the generic warning for a real load failure", async () => {
+    const fetch = stubFetch({ "GET /api/v1/windows/replay": () => json(503, { error: "local_evidence_unavailable" }) });
+    renderWithSession(<ReplayPanel locale="en" />, "admin", fetch);
+    expect(await screen.findByText("Previous replay evidence could not be loaded.")).toBeVisible();
+    expect(screen.queryByText(/no offline replay catalogue/)).toBeNull();
+  });
+});
+
+describe("Offline replay resource gate", () => {
+  it("explains a memory admission refusal instead of a generic failure", async () => {
+    const fetch = stubFetch({
+      "GET /api/v1/windows/replay": () => json(200, { source: "research", cases: {}, evaluation: {
+        confusion_matrix: [[1, 0], [0, 1]], macro_f1: 1, false_positive_rate: 0, classes: { attack: { f1: 1, support: 1 } } } }),
+      "POST /api/v1/windows/replay": () => json(503, { error: "model_resource_pressure", stage: "admission" }),
+    });
+    renderWithSession(<ReplayPanel locale="tr" />, "admin", fetch);
+    const button = screen.getByRole("button", { name: "PortScan" });
+    await vi.waitFor(() => expect(button).toBeEnabled());
+    fireEvent.click(button);
+    expect(await screen.findByText(/bellek rezervi yetersiz/)).toBeVisible();
+    expect(screen.queryByText("Kayıt çalıştırılamadı.")).toBeNull();
+  });
+});

@@ -2,8 +2,8 @@
 
 Delivery semantics: **at-least-once**. A message is acknowledged (XACK) only
 after its effect is durable in PostgreSQL (or it was dead-lettered). Crashes
-between commit and XACK cause redelivery, which is harmless because inserts
-are idempotent (deterministic primary keys + ON CONFLICT DO NOTHING).
+between commit and XACK cause redelivery. Observation IDs are idempotent only
+when the durable content matches.
 
 Message fields: ``schema_version``, ``event_id``, ``run_id``, ``payload``
 (NetworkEvent JSON). No raw packet data is ever placed on the stream.
@@ -37,18 +37,66 @@ from redis.asyncio import Redis
 from redis.exceptions import ConnectionError as RedisConnectionError
 from redis.exceptions import RedisError, ResponseError
 from redis.exceptions import TimeoutError as RedisTimeoutError
-from redis.typing import StreamIdT
 from sqlalchemy.exc import DBAPIError, IntegrityError, InterfaceError, OperationalError
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from agnobet_ingest.config import IngestSettings
-from agnobet_ingest.persistence import insert_observations, mark_runs_persisted, record_failure
+from agnobet_ingest.persistence import (
+    ObservationConflict,
+    insert_observations,
+    mark_runs_persisted,
+    record_failure,
+    record_observation_conflict,
+    stream_message_key,
+)
 from agnobet_schema import NetworkEvent
 
 log = logging.getLogger("agnobet.ingest.streams")
 
 SUPPORTED_SCHEMA_VERSIONS = {"1.1"}
 PUBLISH_CHUNK = 500
+
+# Redis serializes the check, append and ACK. The PEL entry identifies an
+# outstanding delivery by source stream, group and message ID. A lost reply
+# cannot cause a second append on retry after the script completed.
+# Lua does not roll back on command errors. Check ACK permissions and the
+# group's existence before the first write. A rejected XADD aborts before ACK.
+_DEAD_LETTER = """
+local source, target = KEYS[1], KEYS[2]
+local group, id, limit = ARGV[1], ARGV[2], ARGV[3]
+if source == target then
+    return redis.error_reply('ERR DLQ must differ from the source stream')
+end
+local pending = redis.call('XPENDING', source, group, id, id, 1)
+if #pending == 0 then return 0 end
+if not redis.acl_check_cmd('XACK', source, group, id) then
+    return redis.error_reply('NOPERM DLQ handoff requires source XACK permission')
+end
+redis.call('XADD', target, 'MAXLEN', '~', limit, '*',
+    'source_stream', source, 'source_group', group, 'original_id', id,
+    unpack(ARGV, 4))
+return redis.call('XACK', source, group, id)
+"""
+
+# XCLAIM on Redis 7+ removes PEL entries when the payload has been trimmed.
+# Keep those entries pending until the failure record and DLQ handoff succeed.
+_CLAIM_PRESENT = """
+local stream = KEYS[1]
+local present, missing = {}, {}
+for i = 4, #ARGV do
+    local id = ARGV[i]
+    if #redis.call('XRANGE', stream, id, id, 'COUNT', 1) == 0 then
+        missing[#missing + 1] = id
+    else
+        present[#present + 1] = id
+    end
+end
+local claimed = {}
+if #present > 0 then
+    claimed = redis.call('XCLAIM', stream, ARGV[1], ARGV[2], ARGV[3], unpack(present))
+end
+return {claimed, missing}
+"""
 
 
 class BackpressureTimeout(Exception):
@@ -204,6 +252,7 @@ class _Decoded:
     run_id: UUID | None = None
     event_id: UUID | None = None
     deliveries: int | None = None
+    content_conflict: ObservationConflict | None = None
 
 
 def _uuid(value: str | None) -> UUID | None:
@@ -234,7 +283,12 @@ def decode_message(message_id: str, fields: dict[Any, Any]) -> _Decoded:
     except ValidationError:
         out.error_stage, out.error_code = "validate", "contract_violation"
         return out
-    if out.event.source is None or str(out.event.id) != f.get("event_id"):
+    if (
+        out.event.source is None
+        or str(out.event.id) != f.get("event_id")
+        or out.event.source.run_id != out.run_id
+        or out.event.source.schema_version != out.event.schema_version
+    ):
         out.event = None
         out.error_stage, out.error_code = "validate", "envelope_mismatch"
     return out
@@ -267,13 +321,22 @@ class StreamConsumer:
     async def _dead_letter(self, items: list[_Decoded]) -> None:
         if not items:
             return
+        pending = [
+            (
+                d,
+                stream_message_key(
+                    self.settings.stream_namespace, self.settings.stream, d.message_id
+                ),
+            )
+            for d in items
+        ]
         async with AsyncSession(self.engine) as session, session.begin():
-            for d in items:
+            for d, source_key in pending:
                 await record_failure(
                     session,
                     stage=d.error_stage or "retry",
                     error_code=d.error_code or "unknown",
-                    stream_message_id=d.message_id,
+                    stream_message_id=source_key,
                     run_id=d.run_id,
                     event_id=d.event_id,
                     record_sha256=d.event.source.record_sha256
@@ -281,31 +344,48 @@ class StreamConsumer:
                     else None,
                     delivery_count=d.deliveries,
                 )
-        pipe = self.redis.pipeline(transaction=False)
-        for d in items:
-            pipe.xadd(
-                self.settings.dead_letter_stream,
-                {
-                    "original_id": d.message_id,
-                    "stage": d.error_stage or "retry",
-                    "error_code": d.error_code or "unknown",
-                    "run_id": str(d.run_id or ""),
-                    "event_id": str(d.event_id or ""),
-                    "deliveries": str(d.deliveries or ""),
-                    "occurred_at": datetime.now(UTC).isoformat(),
-                },
-                maxlen=self.settings.dead_letter_maxlen,
-                approximate=True,
+                if d.content_conflict is not None:
+                    if d.event_id is None:
+                        raise ValueError("content conflict is missing its event ID")
+                    await record_observation_conflict(
+                        session, source_key, d.event_id, d.content_conflict
+                    )
+        moved = 0
+        for d, source_key in pending:
+            acknowledged = int(
+                await self.redis.eval(
+                    _DEAD_LETTER,
+                    2,
+                    self.settings.stream,
+                    self.settings.dead_letter_stream,
+                    self.settings.consumer_group,
+                    d.message_id,
+                    str(self.settings.dead_letter_maxlen),
+                    "source_namespace",
+                    self.settings.stream_namespace,
+                    "source_message_key",
+                    source_key,
+                    "stage",
+                    d.error_stage or "retry",
+                    "error_code",
+                    d.error_code or "unknown",
+                    "run_id",
+                    str(d.run_id or ""),
+                    "event_id",
+                    str(d.event_id or ""),
+                    "deliveries",
+                    str(d.deliveries or ""),
+                    "occurred_at",
+                    datetime.now(UTC).isoformat(),
+                )
             )
-        pipe.xack(
-            self.settings.stream, self.settings.consumer_group, *[d.message_id for d in items]
-        )
-        await pipe.execute()
-        self.stats.dead_lettered += len(items)
-        log.warning(
-            "messages dead-lettered",
-            extra={"count": len(items), "codes": sorted({d.error_code or "" for d in items})},
-        )
+            moved += acknowledged
+            self.stats.dead_lettered += acknowledged
+        if moved:
+            log.warning(
+                "messages dead-lettered",
+                extra={"count": moved, "codes": sorted({d.error_code or "" for d in items})},
+            )
 
     # ---- persistence -------------------------------------------------------
 
@@ -321,9 +401,10 @@ class StreamConsumer:
             self.stats.persisted += inserted
             self.stats.duplicates += len(events) - inserted
             return []
-        except IntegrityError:
+        except (IntegrityError, ObservationConflict):
             pass
         poison: list[_Decoded] = []
+        persisted, duplicates = 0, 0
         async with AsyncSession(self.engine) as session, session.begin():
             for d in good:
                 if d.event is None:
@@ -331,10 +412,14 @@ class StreamConsumer:
                 try:
                     async with session.begin_nested():
                         n = await insert_observations(session, [d.event])
-                    self.stats.persisted += n
-                    self.stats.duplicates += 1 - n
+                    persisted += n
+                    duplicates += 1 - n
                 except IntegrityError:
                     d.error_stage, d.error_code = "persist", "constraint_violation"
+                    poison.append(d)
+                except ObservationConflict as exc:
+                    d.error_stage, d.error_code = "persist", str(exc)
+                    d.content_conflict = exc
                     poison.append(d)
             bad_ids = {d.message_id for d in poison}
             await mark_runs_persisted(
@@ -345,6 +430,8 @@ class StreamConsumer:
                     if d.event and d.event.source and d.message_id not in bad_ids
                 },
             )
+        self.stats.persisted += persisted
+        self.stats.duplicates += duplicates
         return poison
 
     async def process(self, messages: list[Message]) -> None:
@@ -382,30 +469,26 @@ class StreamConsumer:
         return out
 
     async def _fetch(
-        self, ids: list[StreamIdT], min_idle: int, *, claim: bool
+        self, ids: list[str], min_idle: int, *, claim: bool
     ) -> tuple[list[Message], list[str]]:
         """Load pending entries. ``claim=True`` uses XCLAIM (takes ownership and
         increments the delivery counter); ``claim=False`` re-reads entries this
         consumer already owns with XRANGE, which does not count as a delivery."""
         if claim:
-            claimed, missing = _split_messages(
-                await self.redis.xclaim(
-                    self.settings.stream, self.settings.consumer_group, self.name, min_idle, ids
-                )
+            rows, missing = await self.redis.eval(
+                _CLAIM_PRESENT,
+                1,
+                self.settings.stream,
+                self.settings.consumer_group,
+                self.name,
+                str(min_idle),
+                *ids,
             )
-            # Redis >= 7 drops PEL entries of deleted/trimmed messages during
-            # XCLAIM without returning them. Detect those (absent from the reply
-            # AND from the stream) so the loss is recorded, not silent. Entries
-            # merely claimed by someone else in the meantime still exist.
-            returned = {m for m, _ in claimed} | set(missing)
-            unseen = [_s(m) for m in ids if _s(m) not in returned]
-            if unseen:
-                pipe = self.redis.pipeline(transaction=False)
-                for unseen_id in unseen:
-                    pipe.xrange(self.settings.stream, unseen_id, unseen_id)
-                found = await pipe.execute()
-                missing += [m for m, rows in zip(unseen, found, strict=True) if not rows]
-            return claimed, missing
+            claimed: list[Message] = []
+            for mid, fields in rows:
+                values = iter(fields)
+                claimed.append((_s(mid), dict(zip(values, values, strict=True))))
+            return claimed, [_s(mid) for mid in missing]
         pipe = self.redis.pipeline(transaction=False)
         for own_id in ids:
             pipe.xrange(self.settings.stream, own_id, own_id)
@@ -420,7 +503,7 @@ class StreamConsumer:
         if not pending:
             return 0
         exhausted = [(m, n) for m, n in pending if n >= self.settings.max_deliveries]
-        retry: list[StreamIdT] = [m for m, n in pending if n < self.settings.max_deliveries]
+        retry = [m for m, n in pending if n < self.settings.max_deliveries]
         if exhausted:
             dead = []
             for mid, n in exhausted:
@@ -463,7 +546,10 @@ class StreamConsumer:
             count=self.settings.batch_size,
             block=self.settings.block_ms,
         )
-        for _stream, raw in resp or []:
+        deliveries = resp or []
+        if any(_s(stream) != self.settings.stream for stream, _ in deliveries):
+            raise ResponseError("unexpected stream in consumer group read")
+        for _, raw in deliveries:
             messages, missing = _split_messages(raw)
             await self._dead_letter(
                 [_Decoded(m, error_stage="decode", error_code="entry_missing") for m in missing]

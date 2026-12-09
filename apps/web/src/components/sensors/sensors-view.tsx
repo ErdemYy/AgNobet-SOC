@@ -7,7 +7,7 @@ import { useSession } from "@/components/auth/session-provider";
 import { apiFailureCode, isForbidden, type ApiFailure } from "@/lib/api";
 import { formatDateTime, format } from "@/lib/format";
 import { errorMessage, failureDiagnostic } from "@/lib/error-messages";
-import { SENSOR_MODES, SENSOR_STATUSES, listSensors, updateSensor, type Sensor, type SensorList } from "@/lib/sensors";
+import { SENSOR_MODES, SENSOR_STATUSES, isStaleSensorUpdate, listSensors, updateSensor, type Sensor, type SensorList } from "@/lib/sensors";
 
 import { DataTable, type Column } from "../ui/data-table";
 import { Button, Chip, Dialog, Notice, SelectField, TextField } from "../ui/primitives";
@@ -73,13 +73,16 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
     const result = await updateSensor(request, sensor.id, { ...change, expected_updated_at: sensor.updated_at });
     setBusyId(null);
     if (!result.ok) {
-      setNotice({ tone: "danger", text: errorMessage(labels.errors, result.failure) });
-      if (apiFailureCode(result.failure) === "sensor_changed") refresh();
+      const code = apiFailureCode(result.failure);
+      const conflict = isStaleSensorUpdate(code);
+      setNotice({ tone: "danger", text: conflict ? labels.errors.sensor_changed : errorMessage(labels.errors, result.failure) });
+      if (conflict) refresh();
       return;
     }
     // Status is derived server-side; reload the list so it reflects the new evidence.
     replace(result.data);
     setReload((n) => n + 1);
+    setNotice({ tone: "success", text: labels.form.updated });
   }
 
   const t = labels;
@@ -271,7 +274,7 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
       )}
 
       {/* Admin-only controls: not rendered at all for analysts (the API enforces it as well). */}
-      {isAdmin&&<OperationsHealthPanel labels={t.operations}/>}
+      {isAdmin && process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE !== "1" && <OperationsHealthPanel labels={t.operations}/>}
       {isAdmin && (
         <section aria-labelledby="register-sensor" className="card-surface p-5 sm:p-7" data-testid="sensor-register">
           <h2 id="register-sensor" className="font-display text-2xl font-semibold tracking-tight text-fg">
