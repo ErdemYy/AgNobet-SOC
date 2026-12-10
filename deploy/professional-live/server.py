@@ -26,6 +26,7 @@ from showcase import catalog as showcase_catalog
 from soc_api import RESPONSES
 from soc_contract import build_soc_event, resolve_detection_conflicts
 from soc_engine import LocalSocStore, USERNAME_RE
+import capture_pipeline
 import ids_engines
 from windows_budget import MIB, HOST_RESERVE, COMMIT_RESERVE, keep_running, snapshot
 
@@ -116,6 +117,9 @@ class LabServer(ThreadingHTTPServer):
                                on_merge=self.soc.refresh_live_alert)
         self.capture.ids_sink = self.ids.ingest
         self.consents = ConsentStore(profile / "capture-consents.json")
+        # Raw-PCAP-to-disk consents are a separate store; Phase 4B exposes no route that creates or redeems one.
+        self.spool_consents = capture_pipeline.SpoolConsentStore(profile / "pcap-spool-consents.json")
+        self.profile_dir = profile
         self.validation = ValidationStore(profile / "validation")
         self.capture.session_sink = self.finish_session
         self.ids_slot = threading.Lock()
@@ -520,6 +524,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, self.server.engines_status())
             if path == IDS + "/unified":
                 return self.reply(200, self.server.soc.unified_summary())
+            if path == IDS + "/spool":
+                return self.reply(200, capture_pipeline.spool_status(self.server.profile_dir,
+                                                                     self.server.spool_consents))
             if path == IDS + "/alerts":
                 source = params.get("source", "")
                 status = params.get("status", "")

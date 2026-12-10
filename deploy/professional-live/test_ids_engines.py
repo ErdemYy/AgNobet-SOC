@@ -397,6 +397,15 @@ def test_http_engine_routes_rbac_audit_dedup_and_counters(tmp_path, monkeypatch)
         run = next(r for r in unified["runs"] if r["run_id"] == first["run_id"])
         assert run["records"] == {"total": 24, "suricata": 13, "zeek": 11} and run["shared_flows"] == 6
         assert unified["audit"]["engine_analyses"] == 2
+        assert req("GET", base + "/spool")[0] == 401
+        st, spool, _ = req("GET", base + "/spool", cookie=analyst)
+        assert st == 200 and spool["producer"]["state"] == "not_started"
+        assert spool["raw_pcap_consent"] == {"granted": False, "active": 0}
+        assert spool["privacy"]["raw_pcap_persistent"] is False and spool["live_capture"] == "requires_separate_consent"
+        assert spool["ledger"]["sealed"] == 0 and spool["ledger"]["last_chunk"] is None
+        # No route starts a spool or grants a raw-PCAP consent in this phase.
+        for path in ("/spool", "/spool/start", "/spool/consents"):
+            assert req("POST", base + path, {"x": 1}, admin, admin_csrf)[0] in (404, 405)
         sensors = req("GET", "/api/v1/sensors", cookie=analyst)[1]["items"]
         s902 = next(s for s in sensors if s["name"] == "offline-zeek-9.0.2")
         assert s902["engine_version"] == "9.0.2" and s902["observation_count"] == 11

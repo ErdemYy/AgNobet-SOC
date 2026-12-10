@@ -198,6 +198,7 @@ def analyze(pcap, runs_dir, *, origin, classification, exe=None, profile_dir=PRO
     started_at = _now()
     cmd = command(exe, pcap, out_dir, profile_dir, rules)
     job = windows_job.create(JOB_MEMORY_MIB)
+    peak = None
     t0 = time.perf_counter()
     try:
         with open(run_dir / "suricata-console.log", "wb") as console:
@@ -215,6 +216,7 @@ def analyze(pcap, runs_dir, *, origin, classification, exe=None, profile_dir=PRO
                 proc.kill()
                 proc.wait()
                 raise NativeSuricataError("suricata_timeout", f"{timeout}s") from None
+        peak = windows_job.peak_bytes(job)  # measured, not inferred: the job's own accounting
     finally:
         windows_job.API.CloseHandle(job)  # kill-on-close: nothing the engine started outlives the analysis
     duration = round(time.perf_counter() - t0, 3)
@@ -242,7 +244,8 @@ def analyze(pcap, runs_dir, *, origin, classification, exe=None, profile_dir=PRO
         "config": config | {"engine_warnings": warnings},
         "engines": {
             "suricata": {"version": identity["version"], "status": "succeeded", "exit_code": exit_code,
-                         "duration_s": duration, "log_files": {"eve.json": records}, "error_code": None,
+                         "duration_s": duration, "memory_peak_bytes": peak, "memory_limit_mib": JOB_MEMORY_MIB,
+                         "log_files": {"eve.json": records}, "error_code": None,
                          "platform": "windows-native", "binary_sha256": identity["sha256"]},
             "zeek": {"version": None, "status": "not_run"},
         },

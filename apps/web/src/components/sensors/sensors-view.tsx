@@ -15,6 +15,7 @@ import { Skeleton } from "../telemetry/shared";
 import { SensorForm } from "./sensor-form";
 import { OperationsHealthPanel } from "./sensor-operations";
 import { IdsEnginesPanel } from "./ids-engines-panel";
+import { CaptureSpoolPanel } from "./capture-spool-panel";
 import {MetricCard} from "../ui/soc";
 import { reasonText, SensorCapabilities, SensorStatusChip, type SensorLabels } from "./sensor-status";
 
@@ -195,6 +196,7 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
       <p className="max-w-3xl border-l border-line-strong pl-4 font-mono text-xs leading-relaxed text-muted">{t.evidenceNote}</p>
       {state.status==="ready"&&<div className="grid min-w-0 gap-3 sm:grid-cols-3"><MetricCard label={t.operations.inventory} value={state.list.items.length} note={t.operations.lead}/><MetricCard label={t.operations.offline} value={state.list.items.filter(s=>s.mode==="offline_pcap").length} note={t.operations.heartbeatNote}/><MetricCard label={t.operations.remote} value={state.list.items.filter(s=>s.mode==="remote").length} note={t.operations.disabled}/></div>}
       <IdsEnginesPanel labels={t.engines} never={t.never} />
+      <CaptureSpoolPanel labels={t} never={t.never} />
 
       {state.status === "loading" && (
         <div role="status" data-testid="sensors-loading" className="space-y-2">

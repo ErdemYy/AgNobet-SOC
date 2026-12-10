@@ -28,6 +28,17 @@ def create(memory, kill_on_close=True):
     return handle
 
 
+API.QueryInformationJobObject.argtypes = [w.HANDLE, c.c_int, w.LPVOID, w.DWORD, w.LPVOID]
+
+
+def peak_bytes(job):
+    """Peak committed memory of all processes in the job (JOBOBJECT_EXTENDED_LIMIT_INFORMATION.PeakJobMemoryUsed)."""
+    limits = ExtendedLimit()
+    if not API.QueryInformationJobObject(job, 9, c.byref(limits), c.sizeof(limits), None):
+        return None
+    return int(limits.job_peak)
+
+
 def assign(job, process):
     if not API.AssignProcessToJobObject(job, process):
         raise c.WinError(c.get_last_error())

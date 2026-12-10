@@ -1,0 +1,190 @@
+{
+  "pipeline_s": 4.453,
+  "finalize": {
+    "clean": true,
+    "remaining": []
+  },
+  "engines": {
+    "suricata": {
+      "version": "8.0.8",
+      "status": "succeeded",
+      "platform": "windows-native",
+      "duration_s": 0.307,
+      "memory_peak_bytes": 47341568,
+      "memory_limit_mib": 512,
+      "exit_code": 0
+    },
+    "zeek": {
+      "version": "9.0.2",
+      "status": "succeeded",
+      "platform": "wsl2-linux",
+      "duration_s": 3.16,
+      "memory_peak_bytes": 104202240,
+      "cpu_usage_usec": 522535,
+      "oom_kill": 0,
+      "pids_peak": 22,
+      "exit_code": 0
+    }
+  },
+  "ledger_events": [
+    "sealed",
+    "analysis:analysed",
+    "deleted:analysed"
+  ],
+  "analysis_status": "analysed",
+  "soc": {
+    "records": {
+      "total": 24,
+      "suricata": 13,
+      "zeek": 11
+    },
+    "shared_flows": 6,
+    "signals": 1,
+    "incidents": 1
+  },
+  "phases": {
+    "baseline": {
+      "available_mib": {
+        "min": 7566,
+        "median": 7609.0,
+        "max": 7615
+      },
+      "free_zero_mib": {
+        "min": 1284,
+        "median": 1306.0,
+        "max": 1311
+      },
+      "standby_mib": {
+        "min": 6282,
+        "median": 6303.0,
+        "max": 6303
+      },
+      "vmmem_wsl_mib": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "commit_headroom_mib": {
+        "min": 15282,
+        "median": 15306.0,
+        "max": 15309
+      },
+      "cpu_busy_pct": {
+        "min": 2.5,
+        "median": 4.4,
+        "max": 8.7
+      },
+      "samples": 24
+    },
+    "pipeline_run": {
+      "available_mib": {
+        "min": 6273,
+        "median": 6865,
+        "max": 7610
+      },
+      "free_zero_mib": {
+        "min": 4,
+        "median": 581,
+        "max": 1305
+      },
+      "standby_mib": {
+        "min": 6268,
+        "median": 6284,
+        "max": 6304
+      },
+      "vmmem_wsl_mib": {
+        "min": 0,
+        "median": 659,
+        "max": 1108
+      },
+      "commit_headroom_mib": {
+        "min": 13813,
+        "median": 14539,
+        "max": 15299
+      },
+      "cpu_busy_pct": {
+        "min": 13.6,
+        "median": 19.7,
+        "max": 22.4
+      },
+      "samples": 7
+    },
+    "after_run_vm_up": {
+      "available_mib": {
+        "min": 6313,
+        "median": 6569.0,
+        "max": 6592
+      },
+      "free_zero_mib": {
+        "min": 16,
+        "median": 27.0,
+        "max": 109
+      },
+      "standby_mib": {
+        "min": 6271,
+        "median": 6544.0,
+        "max": 6544
+      },
+      "vmmem_wsl_mib": {
+        "min": 696,
+        "median": 724.0,
+        "max": 1108
+      },
+      "commit_headroom_mib": {
+        "min": 13926,
+        "median": 14031.5,
+        "max": 14046
+      },
+      "cpu_busy_pct": {
+        "min": 3.1,
+        "median": 4.6,
+        "max": 16.9
+      },
+      "samples": 32
+    },
+    "after_terminate": {
+      "available_mib": {
+        "min": 6582,
+        "median": 7669.0,
+        "max": 7711
+      },
+      "free_zero_mib": {
+        "min": 39,
+        "median": 1311.0,
+        "max": 1345
+      },
+      "standby_mib": {
+        "min": 6339,
+        "median": 6358.0,
+        "max": 6544
+      },
+      "vmmem_wsl_mib": {
+        "min": 0,
+        "median": 0.0,
+        "max": 696
+      },
+      "commit_headroom_mib": {
+        "min": 14032,
+        "median": 15343.5,
+        "max": 15397
+      },
+      "cpu_busy_pct": {
+        "min": 2.9,
+        "median": 4.6,
+        "max": 10.3
+      },
+      "samples": 144
+    }
+  },
+  "last_5s_after_terminate": {
+    "available_mib": 7697.0,
+    "vmmem_wsl_mib": 0.0,
+    "standby_mib": 6366.0
+  },
+  "gates": {
+    "start_available_gib": 7.39,
+    "zeek_gate_gib": 5.5,
+    "host_reserve_gib": 2.0,
+    "docker_running": false
+  }
+}
