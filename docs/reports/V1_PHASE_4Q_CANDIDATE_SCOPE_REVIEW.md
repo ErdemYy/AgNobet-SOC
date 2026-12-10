@@ -10,7 +10,7 @@
 - B · `main / 899eb486c876b1bef73df699e1fc4a7079c294c5`, boş index. 4F checkpoint’i ve eski kabul kapsamı. Bu fazın başında 4P Master kapanış dosya özetleriyle fark yok.
 - C · B + **önerilecek** onaylı seçki. İncelenen 108 dosyanın tamamı C’ye girmeyecek. 92 tarihsel dosya ve 16 adet 4P Master raporu incelendi. Dosya bazında SHA, rol, bağımlılık, kanıt, çalışma gereksinimi, risk ve öneri kayıtlı. Verilen 13 başlangıç raporu bulundu.
 
-[Kimlik ve köken](V1_RELEASE_CANDIDATE_PROVENANCE_MATRIX.md) · [108 satır](V1_92_FILE_OVERLAY_DECISION_MATRIX.md) · [Makine okunur aday taslağı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4q-1dcc250b805940c6ae6042f9316fb843/final-candidate-scope-proposal.json)
+[Kimlik ve köken](V1_RELEASE_CANDIDATE_PROVENANCE_MATRIX.md) · [108 satır](V1_92_FILE_OVERLAY_DECISION_MATRIX.md) · [Makine okunur aday taslağı](%USERPROFILE%/AppData/Local/AgNobet/low-memory-lab/4q-1dcc250b805940c6ae6042f9316fb843/final-candidate-scope-proposal.json)
 
 ## Mevcut paketleyici davranışı
 
@@ -24,5 +24,5 @@ A-min önerisinde değişmiş `cli.py` ve `sequential.py` birlikte incelenecek v
 
 ## Koruma
 
-19:23:51–19:29:26 TRT penceresinde Git branch/HEAD ve boş index eşleşti. Önceden var olan 1.053 çalışma ağacı dosyasının SHA-256 özetinde fark yok. RC2 ZIP, Golden PCAP, sekiz model ve iki şifreli yedek eşleşti. Golden yalnız SHA-256 için okundu. Repo içinde yalnız beş yeni rapor oluşturuldu. Docker, PostgreSQL veya Redis runtime sorgusu yapılmadı. [Önce/sonra karşılaştırması](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4q-1dcc250b805940c6ae6042f9316fb843/comparison.json)
+19:23:51–19:29:26 TRT penceresinde Git branch/HEAD ve boş index eşleşti. Önceden var olan 1.053 çalışma ağacı dosyasının SHA-256 özetinde fark yok. RC2 ZIP, Golden PCAP, sekiz model ve iki şifreli yedek eşleşti. Golden yalnız SHA-256 için okundu. Repo içinde yalnız beş yeni rapor oluşturuldu. Docker, PostgreSQL veya Redis runtime sorgusu yapılmadı. [Önce/sonra karşılaştırması](%USERPROFILE%/AppData/Local/AgNobet/low-memory-lab/4q-1dcc250b805940c6ae6042f9316fb843/comparison.json)
 

@@ -1,5 +1,5 @@
 {
-  "zip": "C:\\Users\\Erdem\\AppData\\Local\\AgNobet\\professional-soc-live\\windows-delivery-rc-20261209\\delivery\\Agnobet-SOC-Delivery-v1.2.4-Windows.zip",
+  "zip": "%USERPROFILE%\\AppData\\Local\\AgNobet\\professional-soc-live\\windows-delivery-rc-20261209\\delivery\\Agnobet-SOC-Delivery-v1.2.4-Windows.zip",
   "zipSha256": "71c5f94634f1fe580e5300cbcab370e1da0044716486b2011367d71b4f553614",
   "zipBytes": 105936687,
   "manifestEntries": 3408,

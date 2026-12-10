@@ -26,7 +26,7 @@ Yalnız benign akışlar üzerinde eğitilen sığ bir ağaç sınıflandırıc�
 
 ## 2. Göreli (Baseline-Relative) DDoS Modeli Sonucu — `ddos_relative_window.py`
 
-Yeni oluşturulan [ddos_relative_window.py](file:///c:/Users/Erdem/Documents/AgNobet/deploy/professional-live/ddos_relative_window.py) modülü (`agnobet-target-window-relative-v1`, 11 göreli özellik: `log_pps_ratio`, `pps_over_baseline`, `pps_over_p90`, `log_tuples_ratio`, `tuples_over_baseline`, `tcp/udp/icmp_share`, `proto_l1_drift`, `monitored_destination_fraction`, `packets_per_flow`), hedef başına sınırlı bellek (`MAX_TARGETS = 32`, `MAX_BASELINE_HISTORY = 120`), minimum ısınma (`MIN_WARMUP_WINDOWS = 12`, altında **`INSUFFICIENT_BASELINE`** çekimserliği) ve saldırı kirlenmesine karşı kapı (`pps > max(10, 3 * p90)` reddedilir) uygular.
+Yeni oluşturulan [ddos_relative_window.py](file:///%USERPROFILE%/Documents/AgNobet/deploy/professional-live/ddos_relative_window.py) modülü (`agnobet-target-window-relative-v1`, 11 göreli özellik: `log_pps_ratio`, `pps_over_baseline`, `pps_over_p90`, `log_tuples_ratio`, `tuples_over_baseline`, `tcp/udp/icmp_share`, `proto_l1_drift`, `monitored_destination_fraction`, `packets_per_flow`), hedef başına sınırlı bellek (`MAX_TARGETS = 32`, `MAX_BASELINE_HISTORY = 120`), minimum ısınma (`MIN_WARMUP_WINDOWS = 12`, altında **`INSUFFICIENT_BASELINE`** çekimserliği) ve saldırı kirlenmesine karşı kapı (`pps > max(10, 3 * p90)` reddedilir) uygular.
 
 ### A. Saldırı-Eğitimli (Supervised) Göreli Modellerin Sınırı
 Denetimli LightGBM/LR modelleri eğitimde gördükleri saldırının mutlak/göreli şiddetine göre eşik seçtiğinden `LOIC-UDP → HOIC` (`D2`) ve `2018 → 2017` (`D3`) yönlerinde yüksek `AUC` (`0,9565–0,9717`) vermelerine rağmen eşik aşımında `0` recall vermiştir.
@@ -58,7 +58,7 @@ Eşik **hiçbir saldırı verisine bakılmadan**, yalnızca 2018 benign sunucu `
 ## 4. Veri Sızıntısı ve Baseline Kirlenmesi Denetimi · PASS
 
 - Tüm göreli DDoS deneylerinde `TargetBaseline` yalnızca kronolojik olarak **ilk benign ısınma pencereleriyle** (`2018`: ilk 60 pencere = 5 dk; `2017`: ilk 12 pencere = 1 dk) beslenip `frozen = True` ile dondurulmuştur; hiçbir test veya saldırı penceresi baseline'a girmemiştir.
-- Birim testleri ([test_ddos_relative_window.py](file:///c:/Users/Erdem/Documents/AgNobet/deploy/professional-live/test_ddos_relative_window.py), `4/4 PASS`): `INSUFFICIENT_BASELINE` çekimserliği, sıfır taban çizgisinde sayısal kararlılık, `50.000 pkt/s` saldırı penceresinin baseline güncellemesinden reddi (`rejected_updates == 1`) ve eksik başlıkta `None` (uydurma değer yok) davranışını doğrulamıştır.
+- Birim testleri ([test_ddos_relative_window.py](file:///%USERPROFILE%/Documents/AgNobet/deploy/professional-live/test_ddos_relative_window.py), `4/4 PASS`): `INSUFFICIENT_BASELINE` çekimserliği, sıfır taban çizgisinde sayısal kararlılık, `50.000 pkt/s` saldırı penceresinin baseline güncellemesinden reddi (`rejected_updates == 1`) ve eksik başlıkta `None` (uydurma değer yok) davranışını doğrulamıştır.
 
 ---
 

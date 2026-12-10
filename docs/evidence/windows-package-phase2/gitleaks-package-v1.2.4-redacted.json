@@ -8,7 +8,7 @@
   "EndColumn": 87,
   "Match": "soc_api.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.777521,
@@ -17,7 +17,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:23"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:23"
  },
  {
   "RuleID": "generic-api-key",
@@ -28,7 +28,7 @@
   "EndColumn": 117,
   "Match": "_array_api_info.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.7578132,
@@ -37,7 +37,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:171"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:171"
  },
  {
   "RuleID": "generic-api-key",
@@ -48,7 +48,7 @@
   "EndColumn": 118,
   "Match": "_array_api_info.pyi\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8334186,
@@ -57,7 +57,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:172"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:172"
  },
  {
   "RuleID": "generic-api-key",
@@ -68,7 +68,7 @@
   "EndColumn": 116,
   "Match": "capi_maps.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.6571026,
@@ -77,7 +77,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:385"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:385"
  },
  {
   "RuleID": "generic-api-key",
@@ -88,7 +88,7 @@
   "EndColumn": 117,
   "Match": "capi_maps.pyi\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8627474,
@@ -97,7 +97,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:386"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:386"
  },
  {
   "RuleID": "generic-api-key",
@@ -108,7 +108,7 @@
   "EndColumn": 117,
   "Match": "API_CHANGES.txt\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.7281237,
@@ -117,7 +117,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:501"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:501"
  },
  {
   "RuleID": "generic-api-key",
@@ -128,7 +128,7 @@
   "EndColumn": 130,
   "Match": "dtype_api.h\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8452137,
@@ -137,7 +137,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:712"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:712"
  },
  {
   "RuleID": "generic-api-key",
@@ -148,7 +148,7 @@
   "EndColumn": 142,
   "Match": "npy_no_deprecated_api.h\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.84481,
@@ -157,7 +157,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:723"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:723"
  },
  {
   "RuleID": "generic-api-key",
@@ -168,7 +168,7 @@
   "EndColumn": 144,
   "Match": "_public_dtype_api_table.h\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.7692475,
@@ -177,7 +177,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:730"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:730"
  },
  {
   "RuleID": "generic-api-key",
@@ -188,7 +188,7 @@
   "EndColumn": 137,
   "Match": "__multiarray_api.c\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.813853,
@@ -197,7 +197,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:731"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:731"
  },
  {
   "RuleID": "generic-api-key",
@@ -208,7 +208,7 @@
   "EndColumn": 137,
   "Match": "__multiarray_api.h\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.775304,
@@ -217,7 +217,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:732"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:732"
  },
  {
   "RuleID": "generic-api-key",
@@ -228,7 +228,7 @@
   "EndColumn": 132,
   "Match": "__ufunc_api.c\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.688853,
@@ -237,7 +237,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:733"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:733"
  },
  {
   "RuleID": "generic-api-key",
@@ -248,7 +248,7 @@
   "EndColumn": 132,
   "Match": "__ufunc_api.h\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.7157176,
@@ -257,7 +257,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:734"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:734"
  },
  {
   "RuleID": "generic-api-key",
@@ -268,7 +268,7 @@
   "EndColumn": 122,
   "Match": "_ndimage_api.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.769861,
@@ -277,7 +277,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:949"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:949"
  },
  {
   "RuleID": "generic-api-key",
@@ -288,7 +288,7 @@
   "EndColumn": 120,
   "Match": "_signal_api.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.9581656,
@@ -297,7 +297,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1075"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1075"
  },
  {
   "RuleID": "generic-api-key",
@@ -308,7 +308,7 @@
   "EndColumn": 126,
   "Match": "_tukeylambda_stats.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.9090211,
@@ -317,7 +317,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1276"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1276"
  },
  {
   "RuleID": "generic-api-key",
@@ -328,7 +328,7 @@
   "EndColumn": 136,
   "Match": "_array_api_compat_vendor.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.9038284,
@@ -337,7 +337,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1281"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1281"
  },
  {
   "RuleID": "generic-api-key",
@@ -348,7 +348,7 @@
   "EndColumn": 117,
   "Match": "_array_api.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.9057925,
@@ -357,7 +357,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1287"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1287"
  },
  {
   "RuleID": "generic-api-key",
@@ -368,7 +368,7 @@
   "EndColumn": 129,
   "Match": "_array_api_docs_tables.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.837193,
@@ -377,7 +377,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1288"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1288"
  },
  {
   "RuleID": "generic-api-key",
@@ -388,7 +388,7 @@
   "EndColumn": 123,
   "Match": "_array_api_no_0d.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.7957084,
@@ -397,7 +397,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1289"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1289"
  },
  {
   "RuleID": "generic-api-key",
@@ -408,7 +408,7 @@
   "EndColumn": 126,
   "Match": "_array_api_override.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.729498,
@@ -417,7 +417,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1290"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1290"
  },
  {
   "RuleID": "generic-api-key",
@@ -428,7 +428,7 @@
   "EndColumn": 118,
   "Match": "_public_api.py\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.9453132,
@@ -437,7 +437,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1301"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:1301"
  },
  {
   "RuleID": "generic-api-key",
@@ -448,7 +448,7 @@
   "EndColumn": 130,
   "Match": "preview-key-utils.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.9350784,
@@ -457,7 +457,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2114"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2114"
  },
  {
   "RuleID": "generic-api-key",
@@ -468,7 +468,7 @@
   "EndColumn": 123,
   "Match": "is-api-route.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8120425,
@@ -477,7 +477,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2173"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2173"
  },
  {
   "RuleID": "generic-api-key",
@@ -488,7 +488,7 @@
   "EndColumn": 132,
   "Match": "pages-api.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8844166,
@@ -497,7 +497,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2324"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2324"
  },
  {
   "RuleID": "generic-api-key",
@@ -508,7 +508,7 @@
   "EndColumn": 137,
   "Match": "pages-edge-api.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.805943,
@@ -517,7 +517,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2325"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2325"
  },
  {
   "RuleID": "generic-api-key",
@@ -528,7 +528,7 @@
   "EndColumn": 155,
   "Match": "collect-root-param-keys.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.7651122,
@@ -537,7 +537,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2368"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2368"
  },
  {
   "RuleID": "generic-api-key",
@@ -548,7 +548,7 @@
   "EndColumn": 155,
   "Match": "api.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.871672,
@@ -557,7 +557,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2470"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2470"
  },
  {
   "RuleID": "generic-api-key",
@@ -568,7 +568,7 @@
   "EndColumn": 166,
   "Match": "http-access-fallback.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.7785783,
@@ -577,7 +577,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2555"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2555"
  },
  {
   "RuleID": "generic-api-key",
@@ -588,7 +588,7 @@
   "EndColumn": 163,
   "Match": "create-router-cache-key.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.9064462,
@@ -597,7 +597,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2559"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2559"
  },
  {
   "RuleID": "generic-api-key",
@@ -608,7 +608,7 @@
   "EndColumn": 158,
   "Match": "create-segment-key.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.786892,
@@ -617,7 +617,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2560"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2560"
  },
  {
   "RuleID": "generic-api-key",
@@ -628,7 +628,7 @@
   "EndColumn": 148,
   "Match": "cache-key.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8869915,
@@ -637,7 +637,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2567"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2567"
  },
  {
   "RuleID": "generic-api-key",
@@ -648,7 +648,7 @@
   "EndColumn": 133,
   "Match": "route-cache-key.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.71956,
@@ -657,7 +657,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2935"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2935"
  },
  {
   "RuleID": "generic-api-key",
@@ -668,7 +668,7 @@
   "EndColumn": 158,
   "Match": "pages-api-route-definition.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8282232,
@@ -677,7 +677,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2991"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2991"
  },
  {
   "RuleID": "generic-api-key",
@@ -688,7 +688,7 @@
   "EndColumn": 149,
   "Match": "pages-api-route-match.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8199525,
@@ -697,7 +697,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2997"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:2997"
  },
  {
   "RuleID": "generic-api-key",
@@ -708,7 +708,7 @@
   "EndColumn": 141,
   "Match": "api-resolver.js\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.851313,
@@ -717,7 +717,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:3033"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/WINDOWS_LIVE_MANIFEST.json:generic-api-key:3033"
  },
  {
   "RuleID": "generic-api-key",
@@ -728,7 +728,7 @@
   "EndColumn": 96,
   "Match": "previewModeSigningKey\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/prerender-manifest.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/prerender-manifest.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8273191,
@@ -737,7 +737,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/prerender-manifest.json:generic-api-key:69"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/prerender-manifest.json:generic-api-key:69"
  },
  {
   "RuleID": "generic-api-key",
@@ -748,7 +748,7 @@
   "EndColumn": 99,
   "Match": "previewModeEncryptionKey\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/prerender-manifest.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/prerender-manifest.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.835883,
@@ -757,7 +757,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/prerender-manifest.json:generic-api-key:70"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/prerender-manifest.json:generic-api-key:70"
  },
  {
   "RuleID": "generic-api-key",
@@ -768,7 +768,7 @@
   "EndColumn": 94,
   "Match": "previewModeSigningKey\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/preview-props.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/preview-props.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.8273191,
@@ -777,7 +777,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/preview-props.json:generic-api-key:3"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/preview-props.json:generic-api-key:3"
  },
  {
   "RuleID": "generic-api-key",
@@ -788,7 +788,7 @@
   "EndColumn": 97,
   "Match": "previewModeEncryptionKey\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/preview-props.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/preview-props.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 3.835883,
@@ -797,7 +797,7 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/preview-props.json:generic-api-key:4"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/preview-props.json:generic-api-key:4"
  },
  {
   "RuleID": "generic-api-key",
@@ -808,7 +808,7 @@
   "EndColumn": 66,
   "Match": "encryptionKey\": \"REDACTED\"",
   "Secret": "REDACTED",
-  "File": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/server-reference-manifest.json",
+  "File": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/server-reference-manifest.json",
   "SymlinkFile": "",
   "Commit": "",
   "Entropy": 5.0160275,
@@ -817,6 +817,6 @@
   "Date": "",
   "Message": "",
   "Tags": [],
-  "Fingerprint": "C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/server-reference-manifest.json:generic-api-key:87"
+  "Fingerprint": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/extracted/app/web/apps/web/.next-phase5c-f1c0f2a00003/server/server-reference-manifest.json:generic-api-key:87"
  }
 ]

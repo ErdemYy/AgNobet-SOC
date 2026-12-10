@@ -94,11 +94,11 @@ Resmî kaynaklar doğrulandı (yeni büyük veri indirmesi **yapılmadı**; kull
 
 Yeni sürüm, mevcut başarılı gösterim (`windows-showcase-20261207`) bozulmadan ayrı klasörde üretildi. Bağımsız Bot/DoS/DDoS AI modelleri hâlâ `BLOCKED` olduğu için paket **`FINAL` olarak değil**, doğrulanmış Windows adayı (`windows-candidate-20261207-v2`) olarak etiketlenmiştir:
 
-- **Yeni Windows ZIP yolu:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-candidate-20261207-v2\delivery\Agnobet-Professional-SOC-Showcase-v1-Windows.zip`
+- **Yeni Windows ZIP yolu:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-candidate-20261207-v2\delivery\Agnobet-Professional-SOC-Showcase-v1-Windows.zip`
 - **Boyut / Dosya sayısı:** `116.320.292` bayt (`3.787` dosya, açılmış `315.691.567` bayt)
 - **SHA-256:** `a7e2b123f2d85514be92e3387ad98a886d355ab0ab72737ee3bf6ae2ca53aea5`
-- **Temiz çıkarım klasörü:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-candidate-20261207-v2\extracted`
-- **QA kanıtları:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-candidate-20261207-v2\qa\windows-acceptance.json` ve `worker-recovery.json`
+- **Temiz çıkarım klasörü:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-candidate-20261207-v2\extracted`
+- **QA kanıtları:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-candidate-20261207-v2\qa\windows-acceptance.json` ve `worker-recovery.json`
 - **Korunan referans ZIP (`windows-showcase-20261207`):** SHA-256 `2111eebc8ea921cd5bd5200dab3d1ff23de743807735c8d555f4a26ea506ca9b` (dokunulmadı).
 
 ---

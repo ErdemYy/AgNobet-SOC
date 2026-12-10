@@ -1,5 +1,5 @@
 {
-  "launcher": "C:\\Users/Erdem/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/clean-install/app\\launch.py",
+  "launcher": "%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/windows-delivery-rc-20261209/clean-install/app\\launch.py",
   "webExit": {
     "stderr": "AgNobet durduruldu / stopped: web server exited with code 3",
     "captureStop": []

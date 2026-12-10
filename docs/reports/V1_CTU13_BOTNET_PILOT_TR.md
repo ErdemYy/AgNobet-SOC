@@ -9,7 +9,7 @@ Mevcut AğNöbet modelleri, kaynak kodları, frontend dosyaları, Windows paketl
 ## 1. İndirme Boyutları, Kaynaklar ve Veri Bütünlüğü · PASS
 
 - **Resmî kaynaklar:** Stratosphere IPS CTU-13 (`https://www.stratosphereips.org/datasets-ctu13/`) ve CTU-13-Extended (`https://www.stratosphereips.org/blog/2015/7/17/new-dataset-ctu-13-extended-now-includes-pcap-files-of-normal-traffic`), doğrudan `https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-{42,49,51,54}/`.
-- **Depolama yolu (Git deposu dışı):** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\ctu13-extended-pilot-20261207\`
+- **Depolama yolu (Git deposu dışı):** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\ctu13-extended-pilot-20261207\`
 - **Toplam indirme boyutu:** **`4.503.661.712` bayt (`4,504 GB`)** — 8 GB sınırının altında.
 - **Disk bütçesi:** İndirme öncesi `109,22 GiB`, indirme sonrası **`103,84 GiB`** boş (≥ 40 GiB güvenli taban korundu). `.truncated.pcap.bz2` dosyaları diske açılmadan doğrudan `bz2` akışından okundu.
 - **Atıf:** Sebastian Garcia, Martin Grill, Jan Stiborek, Alejandro Zunino, *An empirical comparison of botnet detection methods*, Computers & Security, Vol. 45, pp. 100–123, 2014 (DOI: `10.1016/j.cose.2014.05.011`).
@@ -22,7 +22,7 @@ Mevcut AğNöbet modelleri, kaynak kodları, frontend dosyaları, Windows paketl
 | **Senaryo 13** | Botnet-54 | **Virut** | HTTP/IRC spam, dosya bulaşma | 262.668.288 | 883.604.288 | `f6b03fd8bcf2767b` |
 | **Toplam** | — | **4 ayrı aile** | — | **1.232.327.361** | **3.271.334.351** | **`4,504 GB`** |
 
-Tam manifest ve SHA-256 kayıtları: `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\ctu13-extended-pilot-20261207\download-manifest.json`
+Tam manifest ve SHA-256 kayıtları: `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\ctu13-extended-pilot-20261207\download-manifest.json`
 
 ---
 
@@ -80,7 +80,7 @@ Veri sızıntısını önlemek için her deneyde:
 ## 5. Kontrollü Offline Replay Doğrulaması · PASS
 
 Birincil araştırma modeli diske kaydedildi, yeniden yüklendi ve ayrılmış `Rbot` test akışları üzerinde offline replay paritesi doğrulandı:
-- **Artefakt:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\ctu13-extended-pilot-20261207\models\primary_train_neris_virut_val_murlo_test_rbot.model.txt`
+- **Artefakt:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\ctu13-extended-pilot-20261207\models\primary_train_neris_virut_val_murlo_test_rbot.model.txt`
 - **SHA-256:** `eaf89b53b7579f1f79c1c600ca2737502e0ca8420421f0542f9b180f7d02b22e`
 - **Platt kalibrasyon:** `a = 0,225153`, `b = -1,657692`, çalışma eşiği `0,269558`
 - **Offline replay marj farkı:** `0,0` (**`PASS`**)

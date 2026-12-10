@@ -1,6 +1,6 @@
 # AğNöbet · Etiketli PCAP hazırlığı ve hoca gösterimi
 
-Eğitimli yeni Windows adayı henüz hazır değil. Yerel ortak çıkarıcıyı kaynak depoda gösterebilir, gerçek Wi-Fi gözlemi ve önceki çevrimdışı ikili modeller için doğrulanmış Windows adayını açabilirsiniz. [Kabul raporu](reports/V1_VERIFIED_DATASET_TRAINING_AND_LIVE_AI.md) · [Doğrulanmış Windows ZIP](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/live-ai-final-20261205/Agnobet-Professional-SOC-Live-AI-Final-Windows.zip)
+Eğitimli yeni Windows adayı henüz hazır değil. Yerel ortak çıkarıcıyı kaynak depoda gösterebilir, gerçek Wi-Fi gözlemi ve önceki çevrimdışı ikili modeller için doğrulanmış Windows adayını açabilirsiniz. [Kabul raporu](reports/V1_VERIFIED_DATASET_TRAINING_AND_LIVE_AI.md) · [Doğrulanmış Windows ZIP](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/live-ai-final-20261205/Agnobet-Professional-SOC-Live-AI-Final-Windows.zip)
 
 ## Ortak çıkarıcının gösterimi
 

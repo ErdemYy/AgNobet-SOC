@@ -41,5 +41,5 @@ A-min dışındaki **B** seçeneği, mevcut çalışma ağacını değiştirmede
 
 **`RUNTIME_PILOT_ALLOWED = FALSE`, `REAL_QUOTA_ACCEPTED = FALSE`.** 4K-T kararlı RAM ve yeni bakım onayı bekliyor. 4G ayrı Windows bekliyor. Gerçek motor, tam lab ve 5C **BLOCKED**, 4N **NOT STARTED**. Yerel v1.0 ve production **NO-GO**.
 
-[Dosya matrisi](V1_92_FILE_OVERLAY_DECISION_MATRIX.md) · [İki seçenek](V1_SEQUENTIAL_FEATURE_RELEASE_OPTIONS.md) · [14 hata senaryosu](V1_POSTGRES_REDIS_FAILURE_BOUNDARY_TEST_PLAN.md) · [Aday manifest taslağı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4q-1dcc250b805940c6ae6042f9316fb843/final-candidate-scope-proposal.json) · [4P yürütme kuyruğu](V1_REMAINING_EXECUTION_QUEUE.md)
+[Dosya matrisi](V1_92_FILE_OVERLAY_DECISION_MATRIX.md) · [İki seçenek](V1_SEQUENTIAL_FEATURE_RELEASE_OPTIONS.md) · [14 hata senaryosu](V1_POSTGRES_REDIS_FAILURE_BOUNDARY_TEST_PLAN.md) · [Aday manifest taslağı](%USERPROFILE%/AppData/Local/AgNobet/low-memory-lab/4q-1dcc250b805940c6ae6042f9316fb843/final-candidate-scope-proposal.json) · [4P yürütme kuyruğu](V1_REMAINING_EXECUTION_QUEUE.md)
 

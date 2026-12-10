@@ -2,7 +2,7 @@
 
 Son güncelleme: 9 Aralık 2026 (Final Completion / Faz 1 — ayrıntı: `docs/reports/AGNOBET_FINAL_COMPLETION_PHASE1_TR.md`)  
 Önceki güncelleme: 8 Aralık 2026 (ayrıntı: `docs/reports/V1_AGNOBET_CLAUDE_FULL_COMPLETION_TR.md`; aşağıdaki bölüm 1–4 o turun kaydıdır)  
-Çalışma dizini: `C:\Users\Erdem\Documents\AgNobet`
+Çalışma dizini: `%USERPROFILE%\Documents\AgNobet`
 
 ## Güncel Durum — 9 Aralık 2026 (Faz 1)
 
@@ -97,10 +97,10 @@ Son güncelleme: 9 Aralık 2026 (Final Completion / Faz 1 — ayrıntı: `docs/r
 
 Önceki tüm ZIP'ler ve klasörler (`windows-full-soc-20261207`, `windows-showcase-20261207`, `windows-rc-20261207-ddos-shadow` vb.) değiştirilmeden yeni paket ayrı klasörde üretilmiştir. Ad, üretim IDS FINAL iddiası taşımaz (`build.py --archive-name` "final" içeren adları reddeder).
 
-- **Windows ZIP yolu:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-claude-full-soc-20261208\delivery\Agnobet-SOC-Functional-Showcase-v1.1-Windows.zip`
+- **Windows ZIP yolu:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-claude-full-soc-20261208\delivery\Agnobet-SOC-Functional-Showcase-v1.1-Windows.zip`
 - **Boyut / Envanter:** `106.050.476` bayt (`3.407` dosya + `WINDOWS_LIVE_MANIFEST.json`, açılmış `288.806.551` bayt)
 - **SHA-256:** `b4d5548a61e498adb03720451f9defeecc6fabfbafef4a29a22522bfd5cd06e5` (yanında `.sha256` dosyası)
-- **Temiz çıkarım klasörü:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-claude-full-soc-20261208\extracted` (her dosya manifest SHA-256 ile doğrulandı)
+- **Temiz çıkarım klasörü:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-claude-full-soc-20261208\extracted` (her dosya manifest SHA-256 ile doğrulandı)
 - **Test kanıtları:**
   - `pytest` (`deploy/professional-live`): **`66/66 PASS`**
   - `tsc --noEmit` PASS, ESLint PASS, Vitest **`581/581 PASS`**

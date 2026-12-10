@@ -543,7 +543,7 @@
     "incidentsBefore": 8,
     "incidentsAfter": 9
   },
-  "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:47631/model-lab\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:47631/model-lab\", waiting until \"load\"\u001b[22m\n\n    at run (C:\\Users\\Erdem\\Documents\\AgNobet\\docs\\evidence\\windows-package-phase2\\phase2_acceptance.cjs:260:22)",
+  "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:47631/model-lab\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:47631/model-lab\", waiting until \"load\"\u001b[22m\n\n    at run (%USERPROFILE%\\Documents\\AgNobet\\docs\\evidence\\windows-package-phase2\\phase2_acceptance.cjs:260:22)",
   "launcherStderr": [
     "AgNobet durduruldu / stopped: resource safety gate: Windows bellek rezervi azald�. Demo g�venli bi�imde durduruldu.\r\n"
   ]

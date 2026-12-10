@@ -1,7 +1,7 @@
 """Rebuild the five offline DDoS acceptance cases from stored address-free window rows."""
 import json, os, sys
 from pathlib import Path
-sys.path.insert(0, r"C:\Users\Erdem\Documents\AgNobet\deploy\professional-live")
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "deploy" / "professional-live"))
 ROOT = Path(os.environ["LOCALAPPDATA"]) / "AgNobet" / "professional-soc-live"
 
 def load():

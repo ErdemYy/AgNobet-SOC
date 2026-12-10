@@ -8,7 +8,7 @@ Mevcut PortScan modeli, önceki CTU-13 araştırma modelleri, profesyonel Next.j
 
 ## 1. İndirme, HTTP Range ve Veri Bütünlüğü · PASS
 
-- **Depolama (Git deposu dışı):** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\abc-botnet-ddos-20261207\`
+- **Depolama (Git deposu dışı):** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\abc-botnet-ddos-20261207\`
 - **Toplam indirilen veri:** **11 dosya**, **`3.452.336.127` bayt (`3,452 GB`)** — onaylı ~3,452 GB kapsamıyla birebir aynı.
 - **Disk bütçesi:** İndirme öncesi `104,80 GiB`, indirme sonrası **`101,19 GiB`** boş (`≥ 40 GiB` güvenli taban korundu). 53,46 GB ve 44,79 GB'lık tam ZIP arşivleri **indirilmedi**; S3'ten yalnızca ZIP64 Central Directory ofsetleriyle `HTTP 206 Partial Content` çekildi ve her üyenin ZIP **`CRC-32`** + yerel **`SHA-256`** doğrulaması geçti (`download-manifest.json`).
 - **Akış halinde işleme:** `18,28 GB` (`part 1`) ve `2,12 GB` (`part 2`) PCAP'ler diske açılmadan doğrudan `zlib` ham deflate akışından işlendi.

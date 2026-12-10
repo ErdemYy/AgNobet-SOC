@@ -149,7 +149,7 @@ Kimlik bilgileri kanıtlara yazılmadı.
 
 ## 6. Paket Yolu ve SHA-256
 
-- **ZIP:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-claude-full-soc-20261208\delivery\Agnobet-SOC-Functional-Showcase-v1.1-Windows.zip`
+- **ZIP:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-claude-full-soc-20261208\delivery\Agnobet-SOC-Functional-Showcase-v1.1-Windows.zip`
 - **SHA-256:** `b4d5548a61e498adb03720451f9defeecc6fabfbafef4a29a22522bfd5cd06e5`
 - **Boyut:** 106.050.476 bayt
 - **İçerik:** 3.407 dosya + `WINDOWS_LIVE_MANIFEST.json` (açılmış 288.806.551 bayt)

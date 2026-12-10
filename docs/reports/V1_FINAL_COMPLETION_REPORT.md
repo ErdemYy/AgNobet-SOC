@@ -8,7 +8,7 @@ Gerçek PostgreSQL ve Redis ile 11 hedefli API güvenlik testi geçti. Yerel Win
 
 Adaptif kaynak politikası ayrı Windows ve WSL ölçümlerinden aşama bütçesi çıkarır. Gerçek PostgreSQL/Redis QA’ı 6 GiB’ın altında başlatıldı. Bir önceki koşuda host paging eşiği aşıldığında QA durdu ve geçici kaynaklar temizlendi. Docker veri diskinin ext4 mount’u `noquota` raporladı. Motor çıktısı için doğrulanmış ext4/XFS hard kota bulunamadığından motor ve Golden PCAP kabulü başlatılmadı. [Adaptif kaynak kabulü](V1_ADAPTIVE_RESOURCE_ACCEPTANCE.md)
 
-QA sonunda 25 önceki container tam kimlikleriyle ve 48 önceki volume adlarıyla eşleşti. Koşu etiketli container kalmadı. 24 ağ içindeki tek kimlik farkı varsayılan Docker bridge idi. Eski AFET360 referansı hâlâ katalog dışında ve `INVENTORY_DELTA_UNRESOLVED` açık. Başlangıçtaki 1.076 dosya, Git index ve korunan 12 artefaktın SHA-256 değerleri eşleşti. [Temizlik ve karşılaştırma](C:/Users/Erdem/AppData/Local/AgNobet/v1-final-qa-81e79187dd934e8d9dcf44d97a46ab70/final-comparison.json) · [Korunan artefaktlar](C:/Users/Erdem/AppData/Local/AgNobet/v1-final-qa-81e79187dd934e8d9dcf44d97a46ab70/protected-after.json)
+QA sonunda 25 önceki container tam kimlikleriyle ve 48 önceki volume adlarıyla eşleşti. Koşu etiketli container kalmadı. 24 ağ içindeki tek kimlik farkı varsayılan Docker bridge idi. Eski AFET360 referansı hâlâ katalog dışında ve `INVENTORY_DELTA_UNRESOLVED` açık. Başlangıçtaki 1.076 dosya, Git index ve korunan 12 artefaktın SHA-256 değerleri eşleşti. [Temizlik ve karşılaştırma](%USERPROFILE%/AppData/Local/AgNobet/v1-final-qa-81e79187dd934e8d9dcf44d97a46ab70/final-comparison.json) · [Korunan artefaktlar](%USERPROFILE%/AppData/Local/AgNobet/v1-final-qa-81e79187dd934e8d9dcf44d97a46ab70/protected-after.json)
 
 | Sürüm işini durduran kabul | Neden | Aynı makinede durum |
 | --- | --- | --- |
@@ -20,4 +20,4 @@ QA sonunda 25 önceki container tam kimlikleriyle ve 48 önceki volume adlarıyl
 
 Final aday yolu ve SHA-256 oluşmadı. Sonraki kullanıcı kararı, final Windows adayının kaynak seçkisi. İki seçenek ve bekleyen paket kapıları karar belgesinde. [Sürüm kararı](V1_FINAL_RELEASE_DECISION.md)
 
-Ham kanıtlar [izole QA dizininde](C:/Users/Erdem/AppData/Local/AgNobet/v1-final-qa-81e79187dd934e8d9dcf44d97a46ab70).
+Ham kanıtlar [izole QA dizininde](%USERPROFILE%/AppData/Local/AgNobet/v1-final-qa-81e79187dd934e8d9dcf44d97a46ab70).

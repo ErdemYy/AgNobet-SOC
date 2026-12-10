@@ -23,7 +23,7 @@ Yayıncı metin zamanları dakika hassasiyetinde. Çalışma saatlerine göre 12
 | DoS GoldenEye | 10.293 / 10.293 | 6.797 satır kapasite sınırı ve 3.496 satır zaman gerilemesi olan pencerelerdeydi. |
 | Heartbleed | 11 / 11 | 10 satırda yayıncı süresi en az 60 saniye. 11 satırla örtüşen çıkarıcı akışında vektör üretilemedi. |
 
-Zaman ve 5-tuple kanıtı, saldırı kayıtlarının tamamının kayıp olduğu açıklamasını dışlıyor. Bot için gözlenen süre ve paket sayısı farkı akış sınırı uyuşmazlığına işaret ediyor. Eski CICFlowMeter ilk TCP FIN’inde akışı bitirebiliyor veya 120 saniyede bölebiliyor. AğNöbet tam kapanış gözlemi ve kendi zaman sınırlarını kullanıyor. Ölçüm, her farklı akışın hangi CICFlowMeter mekanizmasıyla bölündüğünü tek başına saptamıyor. [Çarşamba sınıf tanısı](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/day-5.json) · [Cuma sınıf tanısı](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/day-7.json) · [Akış sınırları incelemesi](https://intrusion-detection.distrinet-research.be/WTMC2021/extended_doc.html)
+Zaman ve 5-tuple kanıtı, saldırı kayıtlarının tamamının kayıp olduğu açıklamasını dışlıyor. Bot için gözlenen süre ve paket sayısı farkı akış sınırı uyuşmazlığına işaret ediyor. Eski CICFlowMeter ilk TCP FIN’inde akışı bitirebiliyor veya 120 saniyede bölebiliyor. AğNöbet tam kapanış gözlemi ve kendi zaman sınırlarını kullanıyor. Ölçüm, her farklı akışın hangi CICFlowMeter mekanizmasıyla bölündüğünü tek başına saptamıyor. [Çarşamba sınıf tanısı](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/day-5.json) · [Cuma sınıf tanısı](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/day-7.json) · [Akış sınırları incelemesi](https://intrusion-detection.distrinet-research.be/WTMC2021/extended_doc.html)
 
 ## Zaman sıralaması sonrası eşleşme
 
@@ -44,7 +44,7 @@ Payda ilgili sınıfın orijinal CSV satır sayısı. Sayılar bölümleme ve ö
 | PortScan | 158.930 | 272 (%0,171) | 112.055 (%70,506) |
 | DDoS | 128.027 | 0 | 0 |
 
-Sıralama sonrasında 128.027 DDoS ve 10.293 GoldenEye satırının tamamı kapasite sınırına ulaşan pencerelerle ilişkilendi. Aynı durum 5.025 Slowhttptest ve 230.928 Hulk satırında görüldü. Bot'ta 1.193 satır süre veya paket sayısı uyuşmazlığı verdi. PortScan'de 46.448 satır eksik transport anahtarı veya fragment nedeniyle kapanan pencerelere düştü. Bu sonuçlar etiket eşleşmesini geliştirmenin yanında canlı yakalama kapsamının ayrı ölçülmesi gerektiğini gösteriyor. [Zaman sıralı Çarşamba tanısı](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/timestamp-ordered/day-5.json) · [Zaman sıralı Cuma tanısı](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/timestamp-ordered/day-7.json)
+Sıralama sonrasında 128.027 DDoS ve 10.293 GoldenEye satırının tamamı kapasite sınırına ulaşan pencerelerle ilişkilendi. Aynı durum 5.025 Slowhttptest ve 230.928 Hulk satırında görüldü. Bot'ta 1.193 satır süre veya paket sayısı uyuşmazlığı verdi. PortScan'de 46.448 satır eksik transport anahtarı veya fragment nedeniyle kapanan pencerelere düştü. Bu sonuçlar etiket eşleşmesini geliştirmenin yanında canlı yakalama kapsamının ayrı ölçülmesi gerektiğini gösteriyor. [Zaman sıralı Çarşamba tanısı](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/timestamp-ordered/day-5.json) · [Zaman sıralı Cuma tanısı](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/timestamp-ordered/day-7.json)
 
 ## Önceki bağımsız denemenin yorumu
 
@@ -57,7 +57,7 @@ Orijinal CSV sınıflarının Çarşamba ve Cuma arasındaki saldırı kesişimi
 | Cuma → Çarşamba | Benign | 0,9976 | 1,0000 | 0,9988 | 12.559 |
 | Cuma → Çarşamba | DoS slowloris | 0 | 0 | 0 | 30 |
 
-Matrislerde satırlar gerçek, sütunlar tahmin. Sıra `[benign, saldırı]`. Birincil matris `[[9497, 1], [230, 0]]`, macro F1 **0,4940** ve FPR **%0,01053**. Ters yönün matrisi `[[12559, 0], [30, 0]]`, macro F1 **0,4994** ve FPR **%0**. Ters koşuda pozitif tahmin çıkmadığından precision için rapordaki sıfır konvansiyonu kullanıldı. Diğer saldırı türleri o testlerin eşleşmiş alt kümesinde bulunmadığı için metrikleri ölçülemedi. [Önceki makine okunur değerlendirme](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/cicids2017-20261207/training/evaluation.json)
+Matrislerde satırlar gerçek, sütunlar tahmin. Sıra `[benign, saldırı]`. Birincil matris `[[9497, 1], [230, 0]]`, macro F1 **0,4940** ve FPR **%0,01053**. Ters yönün matrisi `[[12559, 0], [30, 0]]`, macro F1 **0,4994** ve FPR **%0**. Ters koşuda pozitif tahmin çıkmadığından precision için rapordaki sıfır konvansiyonu kullanıldı. Diğer saldırı türleri o testlerin eşleşmiş alt kümesinde bulunmadığı için metrikleri ölçülemedi. [Önceki makine okunur değerlendirme](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/cicids2017-20261207/training/evaluation.json)
 
 ## Yeni değerlendirme protokolü
 
@@ -72,7 +72,7 @@ LightGBM karşılaştırmasında ağırlıksız, karekök dengeli ve tam dengeli
 | Çarşamba geliştirme, Cuma test | 51 DoS slowloris | 0 | 0 | 1.247 PortScan |
 | Cuma Bot validation, PortScan calibration, DDoS test | 51 DoS slowloris | 0 Bot | 1.477 PortScan | 0 DDoS |
 
-İki plan da geliştirme aşamasında durdu. Açık-domain adayları eğitilmedi ve bu planların test bölümleri puanlanmadı. Çarşamba ve Cuma’nın saldırı sınıfları örtüşmediği için multiclass adayına geçilmedi. [Açık-domain bölüm denetimi](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/open-domain-preflight.json)
+İki plan da geliştirme aşamasında durdu. Açık-domain adayları eğitilmedi ve bu planların test bölümleri puanlanmadı. Çarşamba ve Cuma’nın saldırı sınıfları örtüşmediği için multiclass adayına geçilmedi. [Açık-domain bölüm denetimi](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/open-domain-preflight.json)
 
 ## PortScan araştırma modeli
 
@@ -92,12 +92,12 @@ Cuma kaydının erken tarama çalışmaları, sonraki tarama çalışmaları ve 
 | Benign | 0,9580 | 1,0000 | 0,9786 | 365 |
 | PortScan | 1,0000 | 0,7746 | 0,8730 | 71 |
 
-Makro F1 **0,9258**. Matris `[[365, 0], [16, 55]]`, satırlar gerçek ve sütunlar tahmin, sıra `[benign, PortScan]`. Gözlenen FPR **%0 (0/365)**. Bu test farklı tarama çalışmaları içeriyor ve aynı Cuma kaydını, laboratuvarı ve gözlem altyapısını paylaşıyor. PortScan dışındaki saldırı türlerinin yeni modeldeki başarımı ölçülmedi. [PortScan eğitim ve test kanıtı](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/portscan-research.json) · [PortScan LightGBM araştırma modeli](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/portscan-research.model.txt)
+Makro F1 **0,9258**. Matris `[[365, 0], [16, 55]]`, satırlar gerçek ve sütunlar tahmin, sıra `[benign, PortScan]`. Gözlenen FPR **%0 (0/365)**. Bu test farklı tarama çalışmaları içeriyor ve aynı Cuma kaydını, laboratuvarı ve gözlem altyapısını paylaşıyor. PortScan dışındaki saldırı türlerinin yeni modeldeki başarımı ölçülmedi. [PortScan eğitim ve test kanıtı](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/portscan-research.json) · [PortScan LightGBM araştırma modeli](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/portscan-research.model.txt)
 
 ## Canlı kullanım ve sonraki veri kapsamı
 
 PortScan modeli araştırma artefaktı olarak kaydedildi. Canlı kullanıma alınmadı. Canlı kabul için ayrı bir yakalamada PortScan ve benign trafik desteği, gerçek Wi-Fi’deki vektör üretim oranı ve FPR gerekir. DDoS için ayrıca kapasite yüzünden kaybedilen gözlemler ölçülmeli. Tek bir akış vektörü, saldırının kaç kaynaktan geldiğini doğrulayamaz.
 
-29 Python testi ve ortak özellik paritesi geçti. Kaydedilen 120 ağaçlı model yeniden yüklendi. SHA-256, 16 alanın sırası ve kalibrasyon eşiği doğrulandı. Sekiz korunan model dosyası ve üç önceki Windows ZIP’i beklenen SHA-256 değerlerini verdi. Ortak çıkarıcı, SOC ve önceki adaylar korundu. Yeni Windows ZIP’i üretilmedi. [Eşleştirici](../../deploy/professional-live/cicids2017.py) · [Deney kodu](../../deploy/professional-live/cicids2017_generalization.py) · [Özellik paritesi](C:/Users/Erdem/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/feature-parity.json)
+29 Python testi ve ortak özellik paritesi geçti. Kaydedilen 120 ağaçlı model yeniden yüklendi. SHA-256, 16 alanın sırası ve kalibrasyon eşiği doğrulandı. Sekiz korunan model dosyası ve üç önceki Windows ZIP’i beklenen SHA-256 değerlerini verdi. Ortak çıkarıcı, SOC ve önceki adaylar korundu. Yeni Windows ZIP’i üretilmedi. [Eşleştirici](../../deploy/professional-live/cicids2017.py) · [Deney kodu](../../deploy/professional-live/cicids2017_generalization.py) · [Özellik paritesi](%USERPROFILE%/AppData/Local/AgNobet/professional-soc-live/cicids2017-generalization-20261207/feature-parity.json)
 
 Yeni veri indirilmedi. Mevcut iki PCAP üzerindeki akış sınırı tanısını ilerletmek için bir sonraki sınırlı seçenek, KU Leuven’in yeniden etiketlenmiş **333.841.436 bayt** arşividir. Kapsam, Çarşamba ve Cuma etiket üyelerinin yerel PCAP’lerle değer ve yön denetimiyle sınırlı olur. Bu indirme için ayrı kullanıcı onayı gerekir. Bağımsız genelleme kabulü için ayrıca farklı yakalamalardan PCAP ve akış kimlikli etiketler gerekir. Bu ikinci kapsamın boyutu, seçilen yayımlanmış dosyalar belirlendikten sonra onaya sunulur. [Yeniden etiketlenmiş veri yayını](https://intrusion-detection.distrinet-research.be/WTMC2021/tools_datasets.html)

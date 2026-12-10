@@ -60,7 +60,7 @@ Bu bilgisayarın C: biriminde çalışma başında 122.169.511.936 bayt boştu. 
 
 ### Paket ve QA kanıt yolları
 
-- **Windows ZIP:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-showcase-20261207\delivery\Agnobet-Professional-SOC-Showcase-v1-Windows.zip`
+- **Windows ZIP:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-showcase-20261207\delivery\Agnobet-Professional-SOC-Showcase-v1-Windows.zip`
 - **ZIP SHA-256:** `2111eebc8ea921cd5bd5200dab3d1ff23de743807735c8d555f4a26ea506ca9b`
-- **Temiz çıkarım klasörü:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-showcase-20261207\extracted-clean`
-- **Kabul testi kanıtı ve ekran görüntüleri:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-showcase-20261207\qa\windows-acceptance.json` (ve `overview.png`, `live-network.png`, `showcase-replay.png`, `model-lab.png`, `model-lab-mobile.png`, `tablet-threat-lab.png`, `orbital.png`, `orbital-globe.png`)
+- **Temiz çıkarım klasörü:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-showcase-20261207\extracted-clean`
+- **Kabul testi kanıtı ve ekran görüntüleri:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-showcase-20261207\qa\windows-acceptance.json` (ve `overview.png`, `live-network.png`, `showcase-replay.png`, `model-lab.png`, `model-lab-mobile.png`, `tablet-threat-lab.png`, `orbital.png`, `orbital-globe.png`)

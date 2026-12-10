@@ -8,7 +8,7 @@ Bu paket **`RELEASE CANDIDATE`** olarak sınıflandırılmıştır; gerçek canl
 
 ## 1. DDoS Shadow Mode Entegrasyonu Tamamlandı mı?
 
-**EVET — PASS.** `DdosShadowDetector` ([ddos_relative_window.py](file:///c:/Users/Erdem/Documents/AgNobet/deploy/professional-live/ddos_relative_window.py)) gölge modda backend çalışma zincirine entegre edildi:
+**EVET — PASS.** `DdosShadowDetector` ([ddos_relative_window.py](file:///%USERPROFILE%/Documents/AgNobet/deploy/professional-live/ddos_relative_window.py)) gölge modda backend çalışma zincirine entegre edildi:
 - **Shadow mode güvenceleri:** `shadowMode: true`, `alertsGenerated: 0`, `incidentsGenerated: 0`, `modelValidationStatus: "research_shadow_only"`. Gerçek saldırı alarmı, otomatik incident, bildirim veya ağ müdahalesi **asla üretmez**.
 - **Durumlar:** `INSUFFICIENT_BASELINE` (12 pencere ısınma altı), `NO_ATTACK_OBSERVED` (eşik altı sakin gözlem), `SHADOW_CANDIDATE_OBSERVED` (eşik üstü araştırma gölge adayı — canlı alarm yine `0`).
 - **Kaynak ayrımı:** `live` yakalama kaynağı ile `research_shadow_only` model geçerlilik durumu ayrı alanlarda taşınır.
@@ -18,15 +18,15 @@ Bu paket **`RELEASE CANDIDATE`** olarak sınıflandırılmıştır; gerçek canl
 ## 2. Gerçek Windows SOC Backend Dedektöre Bağlandı mı?
 
 **EVET — PASS.**
-- **Canlı Wi-Fi akışı ([capture.py](file:///c:/Users/Erdem/Documents/AgNobet/deploy/professional-live/capture.py)):** `Capture(flow_features=True)` her kapanan 5 saniyelik hedef penceresini (`TargetWindowStream`) doğrudan `DdosShadowDetector(source="live")` örneğine iletir ve `GET /api/v1/windows/live` yanıtında `ddosShadow` alanı altında döner (`detections: 0` korunur).
-- **Offline replay ([showcase.py](file:///c:/Users/Erdem/Documents/AgNobet/deploy/professional-live/showcase.py)):** `POST /api/v1/windows/replay` (`dos` ve `ddos` kesitleri) `DdosShadowDetector(source="offline_replay")` çalıştırıp `ddosShadow` alanını döndürür.
-- **Paketleme ([build.py](file:///c:/Users/Erdem/Documents/AgNobet/deploy/professional-live/build.py)):** `ddos_relative_window.py` ve `soc_contract.py` gömülü Windows paketine eklendi.
+- **Canlı Wi-Fi akışı ([capture.py](file:///%USERPROFILE%/Documents/AgNobet/deploy/professional-live/capture.py)):** `Capture(flow_features=True)` her kapanan 5 saniyelik hedef penceresini (`TargetWindowStream`) doğrudan `DdosShadowDetector(source="live")` örneğine iletir ve `GET /api/v1/windows/live` yanıtında `ddosShadow` alanı altında döner (`detections: 0` korunur).
+- **Offline replay ([showcase.py](file:///%USERPROFILE%/Documents/AgNobet/deploy/professional-live/showcase.py)):** `POST /api/v1/windows/replay` (`dos` ve `ddos` kesitleri) `DdosShadowDetector(source="offline_replay")` çalıştırıp `ddosShadow` alanını döndürür.
+- **Paketleme ([build.py](file:///%USERPROFILE%/Documents/AgNobet/deploy/professional-live/build.py)):** `ddos_relative_window.py` ve `soc_contract.py` gömülü Windows paketine eklendi.
 
 ---
 
 ## 3. Baseline ve Çekimserlik Doğru Çalışıyor mu?
 
-**EVET — PASS.** (`43/43` Python testi **PASS**, [test_ddos_relative_window.py](file:///c:/Users/Erdem/Documents/AgNobet/deploy/professional-live/test_ddos_relative_window.py) dahil):
+**EVET — PASS.** (`43/43` Python testi **PASS**, [test_ddos_relative_window.py](file:///%USERPROFILE%/Documents/AgNobet/deploy/professional-live/test_ddos_relative_window.py) dahil):
 - `MIN_WARMUP_WINDOWS = 12` (60 sn) tamamlanmadan tüm pencereler `abstentionReason: "INSUFFICIENT_BASELINE"` ve `score: null` üretir (paket içi 15 saniyelik `dos`/`ddos` 3-pencerelik kesitlerde de `INSUFFICIENT_BASELINE` dürüstçe gözlenmiştir).
 - `MAX_BASELINE_HISTORY = 120`, `MAX_TARGETS = 32` ile bellek sınırlıdır; ısınma sonrası `frozen = True` veya saldırı kirlenme kapısı (`pps > max(10, 3 * p90)` reddi) aktiftir.
 - Aynı `(target, start_utc)` penceresi tekrar işlendiğinde yinelenen olay üretilmez (`duplicateWindowsSkipped` sayacı artar).
@@ -51,7 +51,7 @@ Bu paket **`RELEASE CANDIDATE`** olarak sınıflandırılmıştır; gerçek canl
 
 ## 5. SOC Kanıtları Doğru Kaynak Etiketiyle Üretiliyor mu?
 
-**EVET — PASS.** [soc_contract.py](file:///c:/Users/Erdem/Documents/AgNobet/deploy/professional-live/soc_contract.py) her araştırma çıktısında şu alanları üretir: `eventId`, `timestamp`, `detectionSource` (`live` / `offline_replay` / `research` / `demo`), `detectorName`, `modelVersion`, `attackType`, `score`, `threshold`, `calibrationStatus` (`benign_q99_calibrated`), `modelReliability` (`research_shadow_only`), `shadowMode` (`true`), `abstentionReason`, `baselineReadiness`, `trafficSummary`, `evidenceRef` (`windowSha256` + `inputSha256`), `dataQuality` (`natSourceCountUncertain: true`), `maskedEndpoints` (`["target-1"]`) ve `conflictStatus`.
+**EVET — PASS.** [soc_contract.py](file:///%USERPROFILE%/Documents/AgNobet/deploy/professional-live/soc_contract.py) her araştırma çıktısında şu alanları üretir: `eventId`, `timestamp`, `detectionSource` (`live` / `offline_replay` / `research` / `demo`), `detectorName`, `modelVersion`, `attackType`, `score`, `threshold`, `calibrationStatus` (`benign_q99_calibrated`), `modelReliability` (`research_shadow_only`), `shadowMode` (`true`), `abstentionReason`, `baselineReadiness`, `trafficSummary`, `evidenceRef` (`windowSha256` + `inputSha256`), `dataQuality` (`natSourceCountUncertain: true`), `maskedEndpoints` (`["target-1"]`) ve `conflictStatus`.
 
 ---
 
@@ -69,11 +69,11 @@ Bu paket **`RELEASE CANDIDATE`** olarak sınıflandırılmıştır; gerçek canl
 Önceki paketler (`windows-showcase-20261207` ve `windows-candidate-20261207-v2`) değiştirilmeden yeni aday ayrı klasörde üretildi:
 
 - **Sürüm etiketi:** `RELEASE CANDIDATE` (canlı DDoS alarmı kapalı — `SHADOW MODE`)
-- **Windows ZIP yolu:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-rc-20261207-ddos-shadow\delivery\Agnobet-Professional-SOC-Showcase-v1-Windows.zip`
+- **Windows ZIP yolu:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-rc-20261207-ddos-shadow\delivery\Agnobet-Professional-SOC-Showcase-v1-Windows.zip`
 - **Boyut / Envanter:** `116.324.867` bayt (`3.788` dosya, açılmış `315.708.537` bayt)
 - **SHA-256:** `12a139ce97767074fd4f64627d440e87c7f10a093b13d1906449111971d7730d`
-- **Temiz çıkarım klasörü:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-rc-20261207-ddos-shadow\extracted`
-- **QA kanıtları:** `C:\Users\Erdem\AppData\Local\AgNobet\professional-soc-live\windows-rc-20261207-ddos-shadow\qa\windows-acceptance.json` ve `worker-recovery.json`
+- **Temiz çıkarım klasörü:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-rc-20261207-ddos-shadow\extracted`
+- **QA kanıtları:** `%USERPROFILE%\AppData\Local\AgNobet\professional-soc-live\windows-rc-20261207-ddos-shadow\qa\windows-acceptance.json` ve `worker-recovery.json`
 
 ---
 
