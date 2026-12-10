@@ -6,6 +6,7 @@ import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import shutil
+import sys
 import stat
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -28,6 +29,14 @@ RUNTIME_MODULES = (
     "model_worker.py", "model_runtime.py", "pcap_features.py", "showcase.py",
     "cicids2017.py", "cicids2017_fanin.py", "cicids2017_target_windows.py",
     "live_ids.py", "live_alerts.py", "live_measurement.py", "live_validation.py",
+    "ids_engines.py", "native_suricata.py", "wsl_zeek.py",
+)
+# Pinned offline engine configuration copied next to the runtime (soc_engine.SENSORS_ROOT). The engines
+# themselves are never bundled: Suricata comes from its signed MSI, Zeek from the user-approved WSL import.
+ENGINE_CONFIG_FILES = (
+    "suricata-windows/agnobet-windows-offline.yaml", "suricata-windows/classification.config",
+    "suricata-windows/reference.config", "suricata-windows/threshold.config",
+    "suricata/rules/agnobet-fixture.rules", "zeek/agnobet.zeek", "zeek-wsl/sandbox.sh", "zeek-wsl/wsl.conf",
 )
 
 
@@ -169,6 +178,14 @@ def stage(args):
                     for log_file in sub_src.iterdir():
                         if log_file.is_file() and log_file.suffix in (".json", ".log"):
                             shutil.copyfile(log_file, sub_dst / log_file.name)
+    for rel in ENGINE_CONFIG_FILES:
+        target = app / "sensors" / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / "sensors" / rel, target)
+    sys.path.insert(0, str(REPO / "apps" / "ingest" / "src"))
+    from agnobet_ingest.fixture import write_fixture  # deterministic lab fixture, SHA-256 checked at runtime
+
+    write_fixture(app / "fixtures" / "agnobet-lab-fixture.pcap")
     shutil.copyfile(SOURCE.parent / "professor-demo" / "windows_budget.py", app / "windows_budget.py")
     models = REPO / "data" / "ml" / "models"
     for name in PINS:

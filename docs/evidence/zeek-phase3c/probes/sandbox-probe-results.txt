@@ -1,0 +1,86 @@
+===== SANDBOX PROBE: iso
+id: uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+CapInh: 0000000000000000
+CapPrm: 0000000000000000
+CapEff: 0000000000000000
+CapBnd: 0000000000000000
+CapAmb: 0000000000000000
+NoNewPrivs: 1
+net devices in sandbox netns (/proc/net/dev): lo 
+net 1.1.1.1 53 ENETUNREACH Network is unreachable
+net 8.8.8.8 443 ENETUNREACH Network is unreachable
+net <wsl-nat-gateway> 53 ENETUNREACH Network is unreachable
+net 127.0.0.1 9 ENETUNREACH Network is unreachable
+dns example.com: [Errno -3] Temporary failure in name resolution
+/mnt entries: [wsl wslg ]
+host fs mounts (9p/drvfs/virtiofs/wsl): 0
+interop: clinfo.exe as 65534 exit=1 after 10s output=[<3>WSL (41 - ) ERROR: UtilAcceptVsock:281: accept4 failed 110]
+write /: touch: cannot touch '/x': Read-only file system
+write input: touch: cannot touch '/opt/agnobet/in/x': Read-only file system
+pcap readable: 3136 bytes
+visible pids: 6  hostname: <redacted-windows-hostname>
+out mount: agnobet-out /opt/agnobet/out tmpfs rw,nosuid,nodev,noexec,relatime,size=16384k,mode=700,uid=65534,gid=65534 0 0
+root mount: /dev/sdd / ext4 ro,relatime,discard,errors=remount-ro,data=ordered 0 0
+zeek_exit=0
+output_bytes=0
+memory.peak=17231872
+memory.events=low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+pids.peak=10
+wrapper exit=0
+===== SANDBOX PROBE: log
+write stopped: 16777216 bytes
+zeek_exit=0
+output_bytes=0
+memory.peak=20131840
+memory.events=low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+pids.peak=8
+wrapper exit=0
+===== SANDBOX PROBE: mem
+cat: /sys/fs/cgroup/agnobet-zeek-162/memory.max: Permission denied
+cat: /sys/fs/cgroup/agnobet-zeek-162/memory.swap.max: Permission denied
+cat: /sys/fs/cgroup/agnobet-zeek-162/cpu.max: Permission denied
+cat: /sys/fs/cgroup/agnobet-zeek-162/pids.max: Permission denied
+cgroup: /sys/fs/cgroup/agnobet-zeek-162 memory.max= swap.max= cpu.max= pids.max=
+positive control 300 MB held: 300000000
+700 MB held: 0
+Killed
+/opt/agnobet-test/probe-mem.sh: 5: cannot open /sys/fs/cgroup/agnobet-zeek-162/memory.events: Permission denied
+after 700 MB attempt: memory.events: 
+zeek_exit=0
+output_bytes=0
+memory.peak=536870912
+memory.events=low 0 high 0 max 41 oom 1 oom_kill 1 oom_group_kill 0 
+pids.peak=9
+wrapper exit=0
+===== SANDBOX PROBE: cpu
+awk: cannot open "/sys/fs/cgroup/agnobet-zeek-229/cpu.stat" (Permission denied)
+awk: cannot open "/sys/fs/cgroup/agnobet-zeek-229/cpu.stat" (Permission denied)
+awk: line 1: syntax error at or near )
+4 busy loops: cpu_usage_ms=0 wall_ms=6027 cpus_used=
+grep: /sys/fs/cgroup/agnobet-zeek-229/cpu.stat: Permission denied
+throttled: 
+zeek_exit=0
+output_bytes=0
+memory.peak=4722688
+memory.events=low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+pids.peak=13
+wrapper exit=0
+===== SANDBOX PROBE: pids
+zeek_exit=2
+/bin/sh: 22: Cannot fork
+output_bytes=
+memory.peak=16072704
+memory.events=low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+pids.peak=64
+wrapper exit=2
+===== SANDBOX PROBE: cpu
+agnobet-sandbox: enabled cgroup controller memory for child groups (VM runtime state)
+agnobet-sandbox: enabled cgroup controller cpu for child groups (VM runtime state)
+agnobet-sandbox: enabled cgroup controller pids for child groups (VM runtime state)
+4 busy loops ran for wall_ms=6004
+zeek_exit=0
+output_bytes=0
+memory.peak=6737920
+memory.events=low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+pids.peak=13
+cpu.stat=usage_usec 6105436 user_usec 6030706 system_usec 74729 nice_usec 0 nr_periods 61 nr_throttled 60 throttled_usec 17969724 nr_bursts 0 burst_usec 0 

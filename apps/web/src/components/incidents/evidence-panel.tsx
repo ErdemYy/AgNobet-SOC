@@ -126,7 +126,7 @@ function EvidenceBody({ data, labels, locale }: { data: EvidenceChain; labels: I
                 </dd>
                 <dt className="text-muted">{t.engines}</dt>
                 <dd className="font-mono text-fg">
-                  Suricata {r.suricata_version ?? "—"} · Zeek {r.zeek_version ?? "—"}
+                  Suricata {r.suricata_version ?? "—"}{r.suricata_platform ? ` (${r.suricata_platform})` : ""} · Zeek {r.zeek_version ?? "—"}{r.zeek_platform ? ` (${r.zeek_platform})` : ""}
                 </dd>
                 <dt className="text-muted">{t.analyzed}</dt>
                 <dd className="font-mono text-fg">{formatDateTime(r.analyzed_at)}</dd>
@@ -136,6 +136,22 @@ function EvidenceBody({ data, labels, locale }: { data: EvidenceChain; labels: I
             </li>
           ))}
         </ul>
+        {data.cross_engine_flows.length > 0 && (
+          <div className="mt-4" data-testid="evidence-cross-engine">
+            <h3 className="font-mono text-[10px] tracking-widest text-muted uppercase">{t.crossEngine}</h3>
+            <p className="mt-1 text-xs text-muted">{t.crossEngineNote}</p>
+            <ul className="mt-2 space-y-1 text-xs">
+              {data.cross_engine_flows.map((c) => (
+                <li key={c.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono" data-testid="evidence-cross-row">
+                  <Chip tone="muted">{c.engine} {c.engine_version ?? "—"}</Chip>
+                  <span className="break-all text-fg">{c.log_file}:{c.line_number}</span>
+                  <span className="text-muted">{formatDateTime(c.observed_at)}</span>
+                  <CopyValue value={c.record_sha256} preview={shortHash(c.record_sha256)} labels={copyLabels} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {data.sensors.length > 0 && (
           <p className="mt-3 text-xs text-muted" data-testid="evidence-sensors">
             {t.sensors}: <span className="font-mono text-fg">{data.sensors.map((s) => s.name).join(", ")}</span>

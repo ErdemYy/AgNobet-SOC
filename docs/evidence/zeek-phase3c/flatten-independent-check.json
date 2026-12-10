@@ -1,0 +1,74 @@
+{
+ "diff_ids_verified": 6,
+ "whiteouts": 0,
+ "opaque_markers": 0,
+ "model_entries": 11963,
+ "rootfs_entries": 11968,
+ "only_in_model": [
+  "."
+ ],
+ "only_in_rootfs": [],
+ "differ": [],
+ "deleted_paths_resurrected": [],
+ "whiteout_files_in_rootfs": [],
+ "setuid_files": [
+  "usr/bin/chage",
+  "usr/bin/chfn",
+  "usr/bin/chsh",
+  "usr/bin/expiry",
+  "usr/bin/gpasswd",
+  "usr/bin/mount",
+  "usr/bin/newgrp",
+  "usr/bin/passwd",
+  "usr/bin/su",
+  "usr/bin/umount",
+  "usr/sbin/unix_chkpwd"
+ ],
+ "world_writable_non_sticky": [],
+ "zeek": {
+  "mode": "0o755",
+  "sha256": "f0069e0b1a7280d417a1e45ced70665e4db72f74db8cf957f19b26ba50b25e7c"
+ },
+ "extras": {
+  "etc": [
+   "0o755",
+   0,
+   null
+  ],
+  "etc/wsl.conf": [
+   "0o644",
+   0,
+   "073ea61a125901164a8fdca07fc71b3ea365637331aded594760d0906ec88b61"
+  ],
+  "opt": [
+   "0o755",
+   0,
+   null
+  ],
+  "opt/agnobet": [
+   "0o755",
+   0,
+   null
+  ],
+  "opt/agnobet/agnobet.zeek": [
+   "0o644",
+   0,
+   "1ea7a1f5ddeea17d51ca37dd0ce59a29bef9316f31234167d8029f3e44a83d6a"
+  ],
+  "opt/agnobet/in": [
+   "0o755",
+   0,
+   null
+  ],
+  "opt/agnobet/out": [
+   "0o755",
+   0,
+   null
+  ],
+  "opt/agnobet/sandbox.sh": [
+   "0o755",
+   0,
+   "93b04c3f064653483e223c71140e884795bbdfaac0f16c56fdc486c4951cc5c6"
+  ]
+ }
+}

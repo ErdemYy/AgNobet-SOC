@@ -1,0 +1,9 @@
+﻿22:12:42 docker/vm procs=1 [vmmemWSL] pipe=False free=6,92 GiB
+22:12:47 docker/vm procs=1 [vmmemWSL] pipe=False free=6,93 GiB
+22:12:53 docker/vm procs=1 [vmmemWSL] pipe=False free=6,93 GiB
+22:12:58 docker/vm procs=1 [vmmemWSL] pipe=False free=6,93 GiB
+22:13:03 docker/vm procs=1 [vmmemWSL] pipe=False free=6,93 GiB
+22:13:08 docker/vm procs=1 [vmmemWSL] pipe=False free=6,93 GiB
+22:13:13 docker/vm procs=1 [vmmemWSL] pipe=False free=6,92 GiB
+22:13:18 docker/vm procs=1 [vmmemWSL] pipe=False free=6,93 GiB
+22:13:23 docker/vm procs=0 [] pipe=False free=7,90 GiB

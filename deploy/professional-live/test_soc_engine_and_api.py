@@ -219,7 +219,9 @@ def test_soc_engine_end_to_end_ids_to_incident_and_orbital(tmp_path):
 
     # 5. Sensors inventory + admin register/patch
     sensors = store.sensors_list(analyst)
-    assert len(sensors["items"]) == 2
+    # Suricata 8.0.8, the recorded Zeek 9.0.1 reference and the separate, versioned Zeek 9.0.2 WSL sensor.
+    assert [x["name"] for x in sensors["items"]] == ["offline-suricata-8.0.8", "offline-zeek-9.0.1",
+                                                     "offline-zeek-9.0.2"]
     suri = store.sensor_get(SENSOR_SURICATA_ID, analyst)
     assert suri["mode"] == "offline_pcap" and suri["status"] == "inactive" and suri["observation_count"] > 0
 

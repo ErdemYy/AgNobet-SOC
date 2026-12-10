@@ -17,7 +17,7 @@ import { buildGraph, COLORS, EMPTY_FILTERS, getObservations, isAlertEvidence, OR
 import type { CameraAction } from "./orbital-scene";
 
 const Scene=dynamic(()=>import("./orbital-scene"),{ssr:false});
-const EMPTY: EvidencePage={observations:[],signals:[],incidents:[],matches:[],next_cursor:null,limit:500,context_limited:false,geography:"unavailable"};
+const EMPTY: EvidencePage={observations:[],signals:[],incidents:[],matches:[],flow_links:[],next_cursor:null,limit:500,context_limited:false,geography:"unavailable"};
 type Mode="topology"|"globe"|"incident";
 
 function StaticGraph({graph,globe,label,selected,detailed,onSelect}:{graph:Graph;globe:boolean;label:string;selected:string;detailed:boolean;onSelect:(id:string)=>void}) {
@@ -145,7 +145,7 @@ export function OrbitalView({labels,locale,initial}:{labels:Dictionary;locale:st
     {result.status==="error"&&<Notice tone="danger"><span>{t.error}</span> <Button onClick={()=>setRevision(n=>n+1)}>{t.refresh}</Button></Notice>}
     {result.status==="loading"&&<p role="status">{t.loading}</p>}
     {alertOrigins.length>0&&<Notice tone="info" testId="orbital-alert-scope"><span>{alertOrigins.map(originLabel).join(" · ")}</span> — {t.liveScope}</Notice>}
-    <div className="orb-metrics"><MetricCard label={t.hosts} value={display(graph.nodes.length)} note={t.abstract}/><MetricCard label={t.edges} value={display(graph.edges.length)} note={t.connection}/><MetricCard label={t.records} value={display(page.observations.length)} note={t.sample}/></div>
+    <div className="orb-metrics"><MetricCard label={t.hosts} value={display(graph.nodes.length)} note={t.abstract}/><MetricCard label={t.edges} value={display(graph.edges.length)} note={t.connection}/><MetricCard label={t.records} value={display(page.observations.length)} note={t.sample}/><MetricCard label={t.sharedFlows} value={display(page.flow_links.length)} note={t.sharedFlowsNote} testId="orbital-shared-flows"/></div>
     <div className="orb-page-bar">
       {(graph.omitted>0||page.context_limited)?<details className="orb-limit" data-testid="orbital-limit"><summary>{t.omitted}: <strong>{graph.omitted.toLocaleString(locale)}</strong>{page.context_limited&&<span> · {t.contextLimit}</span>}</summary><p>{t.limited}</p></details>:<p className="orb-page-note">{t.sample}</p>}
       <div className="orb-pagination"><Button disabled={!cursor} onClick={()=>{setCursor("");setSelected("");}}>{t.first}</Button><Button disabled={!page.next_cursor} onClick={()=>{setCursor(page.next_cursor!);setSelected("");}}>{t.next} <span aria-hidden="true">→</span></Button></div>

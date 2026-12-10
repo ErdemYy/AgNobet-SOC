@@ -17,8 +17,10 @@ export interface Observation {
 export interface Signal {id: string; severity: Severity; title_tr: string; title_en: string; event_ids: string[]}
 export interface Case {id: string; severity: Severity; risk_score: number; title_tr: string; title_en: string; signal_ids: string[]}
 export interface Match {id: string; observation_id: string; indicator_id: string; value: string; field: string; status: string; providers: string[]}
+/** One flow (Community ID within one run) recorded by more than one engine; the records stay separate. */
+export interface FlowLink {run_id: string; community_id: string; engines: string[]; observation_ids: string[]}
 export interface EvidencePage {
-  observations: Observation[]; signals: Signal[]; incidents: Case[]; matches: Match[];
+  observations: Observation[]; signals: Signal[]; incidents: Case[]; matches: Match[]; flow_links: FlowLink[];
   next_cursor: string | null; limit: number; context_limited: boolean; geography: "unavailable";
 }
 const strings = (x: unknown): x is string[] => Array.isArray(x) && x.every(v=>typeof v === "string");
@@ -39,7 +41,10 @@ export function parseEvidencePage(v: unknown): EvidencePage | null {
   const signalIds=new Set(v.signals.map(s=>s.id));
   for(const i of v.incidents) if(!isRec(i) || !isUuid(i.id) || !oneOf(i.severity,SEVERITIES) || num(i.risk_score) === null || typeof i.title_en !== "string" || typeof i.title_tr !== "string" || !ids(i.signal_ids) || !i.signal_ids.every(id=>signalIds.has(id))) return null;
   for(const m of v.matches) if(!isRec(m) || ![m.id,m.observation_id,m.indicator_id].every(isUuid) || !eventIds.has(m.observation_id) || ![m.value,m.field].every(x=>typeof x === "string") || !oneOf(m.status,["active","withdrawn"]) || !strings(m.providers)) return null;
-  return v as unknown as EvidencePage;
+  const links = v.flow_links === undefined ? [] : v.flow_links;
+  if (!Array.isArray(links)) return null;
+  for (const l of links) if (!isRec(l) || !isUuid(l.run_id) || typeof l.community_id !== "string" || !strings(l.engines) || l.engines.length < 2 || !ids(l.observation_ids) || !l.observation_ids.every(id=>eventIds.has(id))) return null;
+  return {...(v as unknown as EvidencePage), flow_links: links as FlowLink[]};
 }
 export interface Filters {sensor_id: string; incident_id: string; protocol: string; severity: string; since: string; until: string}
 export const EMPTY_FILTERS: Filters = {sensor_id:"",incident_id:"",protocol:"",severity:"",since:"",until:""};

@@ -1,0 +1,177 @@
+﻿[
+    {
+        "name":  "afet360-eq-runtime-postgis",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-12-04T09:17:52.951474733Z",
+        "project":  null
+    },
+    {
+        "name":  "afet360-eq8d-quality-db-1",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-12-03T10:21:03.485416394Z",
+        "project":  "afet360-eq8d-quality"
+    },
+    {
+        "name":  "afet360-eq8c-quality-db-1",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-12-02T12:45:07.64675722Z",
+        "project":  "afet360-eq8c-quality"
+    },
+    {
+        "name":  "afet360-eq8a-closure-db-1",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-12-01T20:43:40.171201841Z",
+        "project":  "afet360-eq8a-closure"
+    },
+    {
+        "name":  "agnobet-phase4kt-20261201-validation-1",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-12-01T15:47:12.943061546Z",
+        "project":  "agnobet-phase4kt-20261201"
+    },
+    {
+        "name":  "agnobet-phase4kt-20261201-rollback-1",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-12-01T15:47:08.494121315Z",
+        "project":  "agnobet-phase4kt-20261201"
+    },
+    {
+        "name":  "agnobet-phase4k-20261201-validation-1",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-12-01T14:58:41.431250202Z",
+        "project":  "agnobet-phase4k-20261201"
+    },
+    {
+        "name":  "agnobet-phase4k-20261201-rollback-1",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-12-01T14:56:37.500750231Z",
+        "project":  "agnobet-phase4k-20261201"
+    },
+    {
+        "name":  "agnobet-redis-1",
+        "status":  "running",
+        "restart":  "unless-stopped",
+        "started":  "2026-12-09T19:10:15.808668043Z",
+        "project":  "agnobet"
+    },
+    {
+        "name":  "agnobet-r9b-40e3b09b97-rdb-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T14:04:32.838149255Z",
+        "project":  "agnobet-r9b-40e3b09b97-rdb"
+    },
+    {
+        "name":  "agnobet-r9b-40e3b09b97-aof-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T14:04:20.450591384Z",
+        "project":  "agnobet-r9b-40e3b09b97-aof"
+    },
+    {
+        "name":  "agnobet-r9b-40e3b09b97-preflight-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T14:04:06.712793209Z",
+        "project":  "agnobet-r9b-40e3b09b97-preflight"
+    },
+    {
+        "name":  "agnobet-r9b-cd59c15c52-exact-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:43:50.872407471Z",
+        "project":  "agnobet-r9b-cd59c15c52-exact"
+    },
+    {
+        "name":  "agnobet-r9b-7bf2ae4dbc-rdb-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:42:36.47758594Z",
+        "project":  "agnobet-r9b-7bf2ae4dbc-rdb"
+    },
+    {
+        "name":  "agnobet-r9b-7bf2ae4dbc-rollback-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:42:22.199907111Z",
+        "project":  "agnobet-r9b-7bf2ae4dbc-rollback"
+    },
+    {
+        "name":  "agnobet-r9b-7bf2ae4dbc-candidate-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:42:09.123607552Z",
+        "project":  "agnobet-r9b-7bf2ae4dbc-candidate"
+    },
+    {
+        "name":  "agnobet-r9b-7bf2ae4dbc-secure-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:41:49.477971114Z",
+        "project":  "agnobet-r9b-7bf2ae4dbc-secure"
+    },
+    {
+        "name":  "agnobet-r9b-7bf2ae4dbc-legacy-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:41:27.842380623Z",
+        "project":  "agnobet-r9b-7bf2ae4dbc-legacy"
+    },
+    {
+        "name":  "agnobet-r9b-b4e1661aee-secure-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:40:48.515058844Z",
+        "project":  "agnobet-r9b-b4e1661aee-secure"
+    },
+    {
+        "name":  "agnobet-r9b-b4e1661aee-legacy-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:40:39.983602842Z",
+        "project":  "agnobet-r9b-b4e1661aee-legacy"
+    },
+    {
+        "name":  "agnobet-r9b-d8b2a0cc9d-legacy-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:39:14.338873962Z",
+        "project":  "agnobet-r9b-d8b2a0cc9d-legacy"
+    },
+    {
+        "name":  "agnobet-r9b-d26d026882-legacy-redis-1",
+        "status":  "exited",
+        "restart":  "unless-stopped",
+        "started":  "2026-11-28T11:37:35.473869358Z",
+        "project":  "agnobet-r9b-d26d026882-legacy"
+    },
+    {
+        "name":  "agnobet-r6-cutover-check-postgres-1",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-11-28T10:35:51.453344394Z",
+        "project":  "agnobet-r6-cutover-check"
+    },
+    {
+        "name":  "agnobet-postgres-1",
+        "status":  "running",
+        "restart":  "unless-stopped",
+        "started":  "2026-12-09T19:10:15.811204689Z",
+        "project":  "agnobet"
+    },
+    {
+        "name":  "afet360-db-1",
+        "status":  "exited",
+        "restart":  "no",
+        "started":  "2026-11-25T16:11:47.445057089Z",
+        "project":  "afet360"
+    }
+]

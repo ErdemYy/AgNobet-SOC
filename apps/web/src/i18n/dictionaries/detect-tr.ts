@@ -12,6 +12,7 @@ export const detectTr = {
     title: "Tespit sinyalleri",
     lead:
       "Normalleştirilmiş Suricata ve Zeek gözlemlerinden üretilen açıklanabilir hipotezler. Bir sinyal doğrulanmış bir olay değildir; analist incelemesi için bir başlangıç noktasıdır.",
+    notTelemetry: "Sinyaller, dedektörlerin kayıtlı Suricata ve Zeek telemetrisi üzerinden ürettiği tespitlerdir. Telemetri kayıtlarının her biri tespit değildir; kayıtlar Telemetri ekranındadır.",
     notIncident: "Sinyaller olay (incident) değildir. Bu aşamada otomatik engelleme veya olay oluşturma yoktur.",
     summary: {
       label: "Sinyal özeti",

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
@@ -244,6 +246,9 @@ export function DetectionsView({ labels, locale, initialSignal = null, initialEv
       <Notice tone="info" testId="detections-not-incident" live={false}>
         {t.notIncident}
       </Notice>
+      <p className="max-w-3xl text-xs leading-relaxed text-muted" data-testid="detections-not-telemetry">
+        {t.notTelemetry} <Link href="/telemetry" className="text-primary underline">/telemetry</Link>
+      </p>
 
       {summary.status === "ready" && <SummaryCards summary={summary.data} labels={t} />}
       {summary.status === "ready" && summary.data.synthetic > 0 && (

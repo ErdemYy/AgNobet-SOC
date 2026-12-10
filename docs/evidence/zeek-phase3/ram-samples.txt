@@ -1,0 +1,6 @@
+﻿22:10:59 free=4,87 GiB vmmemWSL=2.144 MiB
+22:11:10 free=5,28 GiB vmmemWSL=1.908 MiB
+22:11:20 free=5,28 GiB vmmemWSL=1.918 MiB
+22:11:30 free=5,28 GiB vmmemWSL=1.929 MiB
+22:11:40 free=5,27 GiB vmmemWSL=1.939 MiB
+22:11:50 free=5,27 GiB vmmemWSL=1.942 MiB

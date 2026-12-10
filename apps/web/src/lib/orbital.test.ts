@@ -3,7 +3,7 @@ import {buildGraph,parseEvidencePage,query,readOrbitalFilters,validOrbitalRange,
 
 const uuid=(n:number)=>`00000000-0000-4000-8000-${n.toString(16).padStart(12,"0")}`;
 const observation=(n:number,run=uuid(9000)):Observation=>({id:uuid(n),run_id:run,sensor_id:uuid(9001),origin:"lab_simulation",is_synthetic:true,observed_at:"2026-01-01T00:00:00Z",src_ip:"10.0.0.1",dst_ip:`10.1.${Math.floor(n/250)}.${n%250+1}`,src_class:"laboratory",dst_class:"laboratory",src_port:40000,dst_port:443,transport:"tcp",protocol:"tls",engine:"zeek",kind:"flow",log_file:"conn.log",line_number:n,record_sha256:"a".repeat(64)});
-const page=(observations:Observation[]):EvidencePage=>({observations,signals:[],incidents:[],matches:[],next_cursor:null,limit:500,context_limited:false,geography:"unavailable"});
+const page=(observations:Observation[]):EvidencePage=>({observations,signals:[],incidents:[],matches:[],flow_links:[],next_cursor:null,limit:500,context_limited:false,geography:"unavailable"});
 describe("orbital evidence contract",()=>{
   it("rejects unverified geography, synthetic contradictions, dangling context and malformed evidence",()=>{
     const p=page([observation(1)]);expect(parseEvidencePage(p)).toEqual(p);

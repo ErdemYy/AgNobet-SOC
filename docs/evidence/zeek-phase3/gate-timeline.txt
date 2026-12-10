@@ -1,0 +1,8 @@
+2026-12-09 Phase 3 gate timeline (TRT, UTC+3)
+22:09:23  baseline (Docker off): free RAM 7.79 GiB, commit free 14.72 GiB, C: free 122.34 GiB, docker_data.vhdx 42164289536 bytes
+22:10:05  Docker Desktop launched once via its installed executable (normal start)
+22:10:17  engine ready after 11.5 s (server 29.9.3, context desktop-linux, npipe:////./pipe/dockerDesktopLinuxEngine); free RAM 4.90 GiB
+22:10:39  docker stats: agnobet-redis-1 11.03 MiB, agnobet-postgres-1 35.72 MiB (auto-started, unless-stopped); free RAM 4.76 GiB; vmmemWSL WS 2134 MiB
+22:10:59-22:11:50  free RAM 4.87 -> 5.28 -> 5.27 GiB (6 samples, 10 s apart); below the 5.5 GiB gate -> BLOCKED, Zeek not started, image not pulled
+22:12:15  docker desktop stop (exit 0)
+22:13:23  no Docker/VM process left, pipe gone, free RAM 7.90 GiB, docker_data.vhdx 42164289536 bytes (unchanged)

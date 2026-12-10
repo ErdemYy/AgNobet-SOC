@@ -17,7 +17,7 @@ import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
-from soc_engine import EVIDENCE_ORIGINS, REPO_ROOT
+from soc_engine import EVIDENCE_ORIGINS, SENSORS_ROOT
 
 EXPECTED_VERSION = "8.0.8"
 # suricata.exe installed from the OISF-signed Suricata-8.0.8-1-64bit.msi
@@ -29,7 +29,7 @@ EXPECTED_EXE_SHA256 = "5afc463e0e4f11634a2a1ed100d79e908506902e49f1f3633b5ce0d6b
 # separate and stays pinned to the 4M acceptance reference. Auxiliary paths in the profile are relative, so
 # the engine always runs with the profile directory as its working directory.
 PROFILE_VERSION = "agnobet-suricata-windows-offline-v1"
-PROFILE_DIR = REPO_ROOT / "sensors" / "suricata-windows"
+PROFILE_DIR = SENSORS_ROOT / "suricata-windows"
 PROFILE_FILE = "agnobet-windows-offline.yaml"
 PROFILE_PINS = {
     PROFILE_FILE: "42689462fa88a408bd1336dc6f90bfb701064c8c8150918dde3329ce5c957241",
@@ -37,7 +37,7 @@ PROFILE_PINS = {
     "reference.config": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772",
     "threshold.config": "bed55a0e5e31f01ba98edc33be445f1a6d5011baaf5f89e7112b29a8ea6585a9",
 }
-RULES_FILE = REPO_ROOT / "sensors" / "suricata" / "rules" / "agnobet-fixture.rules"
+RULES_FILE = SENSORS_ROOT / "suricata" / "rules" / "agnobet-fixture.rules"
 RULES_SHA256 = "502d69d60071ccc77e40a87be2b12beaeb6b360000e6d6aa45e0da04a8086c82"
 # Flags that would make the engine touch a live interface or the network stack. Never passed.
 LIVE_FLAGS = frozenset({"-i", "--pcap", "--windivert", "--windivert-forward", "--af-packet", "--netmap",

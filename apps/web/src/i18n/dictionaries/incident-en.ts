@@ -341,6 +341,8 @@ export const incidentEn: typeof incidentTr = {
       classification: "Class",
       classifications: { lab_fixture: "Lab recording", authorized_capture: "Authorized capture" },
       engines: "Engine versions",
+      crossEngine: "Same flow in the other engine",
+      crossEngineNote: "Records with the same Community ID from the other engine in the same run. They corroborate the flow; they are not extra alerts.",
       analyzed: "Analysed",
       persisted: "Persisted",
       sensors: "Sensors",

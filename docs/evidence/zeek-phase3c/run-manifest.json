@@ -1,0 +1,70 @@
+{
+  "run_id": "9bc33c2a-0b84-4b0f-bcec-52e9d43b8a4e",
+  "status": "published",
+  "error_code": null,
+  "classification": "lab_fixture",
+  "origin": "lab_simulation",
+  "pcap": {
+    "display_name": "agnobet-lab-fixture.pcap",
+    "sha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+    "size_bytes": 3136,
+    "format": "pcap"
+  },
+  "started_at": "2026-12-09T19:44:16.839919+00:00",
+  "analyzed_at": "2026-12-09T19:44:17.354507+00:00",
+  "ruleset": "agnobet-local-fixture-v1@sha256:502d69d60071",
+  "config": {
+    "profile": "agnobet-suricata-windows-offline-v1",
+    "profile_sha256": "42689462fa88a408bd1336dc6f90bfb701064c8c8150918dde3329ce5c957241",
+    "rules_sha256": "502d69d60071ccc77e40a87be2b12beaeb6b360000e6d6aa45e0da04a8086c82",
+    "engine_warnings": [
+      "W: suricata: setrlimit unavailable."
+    ]
+  },
+  "engines": {
+    "suricata": {
+      "version": "8.0.8",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_s": 0.501,
+      "log_files": {
+        "eve.json": 13
+      },
+      "error_code": null,
+      "platform": "windows-native",
+      "binary_sha256": "5afc463e0e4f11634a2a1ed100d79e908506902e49f1f3633b5ce0d6b42a6672"
+    },
+    "zeek": {
+      "version": "9.0.2",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_s": 5.084,
+      "log_files": {
+        "ssl.log": 1,
+        "ssh.log": 1,
+        "conn.log": 6,
+        "http.log": 1,
+        "files.log": 1,
+        "dns.log": 2,
+        "packet_filter.log": 1
+      },
+      "error_code": null,
+      "platform": "wsl2-linux",
+      "distribution": "agnobet-zeek-9.0.2",
+      "image_manifest_digest": "sha256:72ce114e08861889004732ca3f65744eb9b5b6ac69940e9633c58a496eb0f320",
+      "pins": {
+        "/opt/agnobet/sandbox.sh": "6296ed206fc448fad92068e5ffbc8adeaaf13a652c7bcd08fd9fc1b1b604279b",
+        "/etc/wsl.conf": "073ea61a125901164a8fdca07fc71b3ea365637331aded594760d0906ec88b61",
+        "/opt/agnobet/agnobet.zeek": "1ea7a1f5ddeea17d51ca37dd0ce59a29bef9316f31234167d8029f3e44a83d6a"
+      },
+      "memory_peak_bytes": 104706048,
+      "pids_peak": 22,
+      "cpu_usage_usec": 838720,
+      "oom_kill": 0,
+      "memory_limit_bytes": 536870912,
+      "free_ram_before_vm": 8419528704,
+      "free_ram_vm_up": 7470866432,
+      "free_ram_min_during_run": 7024406528
+    }
+  }
+}

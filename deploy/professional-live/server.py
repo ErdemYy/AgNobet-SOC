@@ -6,6 +6,7 @@ from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+from pathlib import Path
 import secrets
 import socket
 import tempfile
@@ -25,6 +26,7 @@ from showcase import catalog as showcase_catalog
 from soc_api import RESPONSES
 from soc_contract import build_soc_event, resolve_detection_conflicts
 from soc_engine import LocalSocStore, USERNAME_RE
+import ids_engines
 from windows_budget import MIB, HOST_RESERVE, COMMIT_RESERVE, keep_running, snapshot
 
 WEB_PORT = 47631
@@ -215,6 +217,30 @@ class LabServer(ThreadingHTTPServer):
             "engines": {"suricata": IDS_DETECTORS["suricata_live_engine"]["gate"],
                         "zeek": IDS_DETECTORS["zeek_live_engine"]["gate"]},
         }
+
+    def engines_status(self):
+        """Real readiness of both offline engines (read-only probes) and each sensor's last run."""
+        with self.soc.lock:
+            sensors = [{"sensor_id": s["id"], "name": s["name"], "kind": s["kind"],
+                        "engine_version": s.get("engine_version"), "observation_count": s["observation_count"],
+                        "last_run": s.get("last_run")}
+                       for s in self.soc.sensors_by_id.values() if s.get("mode") == "offline_pcap"]
+        return ids_engines.health() | {"sensors": sorted(sensors, key=lambda x: x["name"])}
+
+    def engines_analyze(self, case):
+        """Both engines on the verified lab fixture, published as one offline run (never a live source)."""
+        if case not in ids_engines.OFFLINE_CASES:
+            raise ModelError("invalid_input")
+        runs = self.soc.engine_runs_dir
+        runs.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=self.profile) as tmp:
+            pcap = ids_engines.fixture_pcap(Path(tmp))
+            result = ids_engines.analyze_offline(pcap, runs, origin="lab_simulation", classification="lab_fixture",
+                                                 display_name=ids_engines.FIXTURE_NAME, state_dir=self.profile)
+        loaded = self.soc.add_run(result["run_dir"])
+        return {"run_id": result["run_id"], "duplicate": result["duplicate"] or loaded["duplicate"],
+                "engines": result["engines"], "added_events": loaded["added_events"],
+                "origin": "lab_simulation", "liveCounted": False}
 
     def ids_replay(self, case):
         from hashlib import sha256
@@ -490,6 +516,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, report) if report else self.error(404, "not_found")
             if path == IDS:
                 return self.reply(200, self.server.ids_status())
+            if path == IDS + "/engines":
+                return self.reply(200, self.server.engines_status())
+            if path == IDS + "/unified":
+                return self.reply(200, self.server.soc.unified_summary())
             if path == IDS + "/alerts":
                 source = params.get("source", "")
                 status = params.get("status", "")
@@ -730,6 +760,22 @@ class Handler(BaseHTTPRequestHandler):
                                              outcome="success", target_type="alert", target_id=alert_id,
                                              details={"status": payload["status"], "source": payload["source"]})
             return self.reply(code, payload)
+        if path == IDS + "/engines/analyze":
+            if user["role"] != "admin":
+                return self.error(403, "forbidden")
+            if not isinstance(body, dict) or set(body) != {"case"} or body["case"] not in ids_engines.OFFLINE_CASES:
+                return self.error(422, "invalid_input")
+            try:
+                result = self.server.engines_analyze(body["case"])
+            except ids_engines.ns.NativeSuricataError as exc:
+                self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="ids.engines.analyze",
+                                             outcome="failure", details={"case": body["case"], "error": exc.code})
+                return self.error(409 if exc.code == "engine_busy" else 503, exc.code)
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="ids.engines.analyze",
+                                         outcome="success", target_type="run", target_id=result["run_id"],
+                                         details={"case": body["case"], "duplicate": result["duplicate"],
+                                                  "engines": result["engines"]})
+            return self.reply(200, result)
         if path == IDS + "/replay":
             if user["role"] != "admin":
                 return self.error(403, "forbidden")

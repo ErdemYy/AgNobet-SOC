@@ -8,7 +8,7 @@
 .orb-field select,.orb-field input { width:100%; min-width:0; min-height:44px; padding:10px; font-size:13px; color:var(--color-fg); }
 .orb-case-picker { flex-basis:100%; display:flex; gap:16px; align-items:end; flex-wrap:wrap; }
 .orb-case-picker p { max-width:400px; font-size:12px; color:var(--color-muted); }
-.orb-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.orb-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
 .orb-metrics .soc-metric-value { font-size:28px; }
 .orb-workspace { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:24px; align-items:start; }
 .orb-main { min-width:0; }

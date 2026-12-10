@@ -25,6 +25,8 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 
 SOURCE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SOURCE_DIR.parents[1]
+# Pinned engine configuration: next to the runtime in the Windows package, under the repository otherwise.
+SENSORS_ROOT = SOURCE_DIR / "sensors" if (SOURCE_DIR / "sensors").is_dir() else REPO_ROOT / "sensors"
 
 SEVERITY_ORDER = ("info", "low", "medium", "high", "critical")
 STATUSES = ("new", "triaged", "investigating", "resolved", "closed")
@@ -47,6 +49,10 @@ USERNAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{2,63}$")
 
 SENSOR_SURICATA_ID = str(uuid5(NAMESPACE_URL, "agnobet:sensor:offline-suricata-8.0.8"))
 SENSOR_ZEEK_ID = str(uuid5(NAMESPACE_URL, "agnobet:sensor:offline-zeek-9.0.1"))
+# Faz 3C/4A: the real Zeek 9.0.2 engine (WSL2 sandbox) is a separate, versioned sensor. The 9.0.1 sensor keeps
+# its identity for the recorded 14 Nov 2026 container runs; a record is never moved from one to the other.
+SENSOR_ZEEK_902_ID = str(uuid5(NAMESPACE_URL, "agnobet:sensor:offline-zeek-9.0.2"))
+BUILTIN_SENSOR_IDS = (SENSOR_SURICATA_ID, SENSOR_ZEEK_ID, SENSOR_ZEEK_902_ID)
 LIVE_ORIGINS = ("live", "lab_live", "offline_replay")
 # Origins a packaged offline Suricata/Zeek evidence run may carry (agnobet_ingest Classification).
 EVIDENCE_ORIGINS = ("lab_simulation", "pcap_replay")
@@ -112,9 +118,10 @@ def _atomic_write_json(path: Path, payload) -> None:
             os.unlink(tmp)
 
 
-def _discover_run_dirs(root: Path) -> list[Path]:
+def _discover_run_dirs(root: Path, extra: tuple[Path, ...] = ()) -> list[Path]:
     candidates = [
         root / "ids_runs",
+        *extra,
         REPO_ROOT / "data" / "e2e-test" / "runs" / "ed147e2d03dc43b58c31e93847e42f47",
         REPO_ROOT / "data" / "runs" / "596049a42fd34173b3c3377437254190",
     ]
@@ -155,6 +162,10 @@ def _parse_run_events(run_dir: Path):
         "8.0.8" if (engines.get("suricata") or {}).get("status", "succeeded") == "succeeded" else None)
     zeek_ver = (engines.get("zeek") or {}).get("version") or (
         "9.0.1" if (engines.get("zeek") or {}).get("status", "succeeded") == "succeeded" else None)
+    zeek_meta = engines.get("zeek") or {}
+    # Only a succeeded WSL run of the pinned 9.0.2 engine is attributed to the 9.0.2 sensor.
+    zeek_sensor = (SENSOR_ZEEK_902_ID if zeek_ver == "9.0.2" and zeek_meta.get("platform") == "wsl2-linux"
+                   else SENSOR_ZEEK_ID)
     ruleset = manifest.get("ruleset") or "agnobet-local-fixture-v1"
     analyzed_at = _iso_from_ts(manifest.get("analyzed_at"))
     started_at = _iso_from_ts(manifest.get("started_at"))
@@ -342,7 +353,7 @@ def _parse_run_events(run_dir: Path):
                         "is_synthetic": is_synthetic,
                         "producer": "agnobet-offline-ingest",
                         "producer_version": "1.0",
-                        "sensor_id": SENSOR_ZEEK_ID,
+                        "sensor_id": zeek_sensor,
                         "ingested_at": analyzed_at,
                         "persisted_at": persisted_at,
                     },
@@ -368,6 +379,10 @@ def _parse_run_events(run_dir: Path):
         "zeek_version": zeek_ver,
         "suricata_status": (engines.get("suricata") or {}).get("status", "succeeded"),
         "zeek_status": (engines.get("zeek") or {}).get("status", "succeeded"),
+        "suricata_platform": (engines.get("suricata") or {}).get("platform") or "docker-recorded",
+        "zeek_platform": zeek_meta.get("platform") or ("docker-recorded" if zeek_ver else None),
+        "zeek_error_code": zeek_meta.get("error_code"),
+        "zeek_sensor_id": zeek_sensor if zeek_ver else None,
         "ruleset": ruleset,
         "expected_events": len(events),
         "published_events": len(events),
@@ -711,6 +726,20 @@ def _run_detectors(events: list[dict]):
     return signals, detector_stats
 
 
+def _flow_links(rows: list[dict]) -> list[dict]:
+    """The same flow (Community ID within one run) seen by more than one engine. Records stay separate; this
+    only links them."""
+    groups = {}
+    for r in rows:
+        cid = r.get("community_id")
+        if cid and r.get("kind") == "flow":
+            g = groups.setdefault((r["run_id"], cid), {"run_id": r["run_id"], "community_id": cid,
+                                                      "engines": set(), "observation_ids": []})
+            g["engines"].add(r["engine"])
+            g["observation_ids"].append(r["id"])
+    return [g | {"engines": sorted(g["engines"])} for g in groups.values() if len(g["engines"]) > 1]
+
+
 def _correlate_incidents(signals: list[dict]):
     """Correlate signals by anchor IP and attack chain rules into scored incidents."""
     by_actor = defaultdict(list)
@@ -929,7 +958,9 @@ class LocalSocStore:
         self.runs = {}
         self.events = []
         self.events_by_id = {}
-        for run_dir in _discover_run_dirs(root):
+        # Runs published by the real offline engines from this Windows profile (Faz 4A).
+        self.engine_runs_dir = profile / "engine_runs"
+        for run_dir in _discover_run_dirs(root, (self.engine_runs_dir,)):
             run_item, run_events = _parse_run_events(run_dir)
             self.runs[run_item["id"]] = run_item
             self.events.extend(run_events)
@@ -949,6 +980,7 @@ class LocalSocStore:
         self.sensors_by_id = self._default_sensors()
         self.audit_entries = []
         self._load_persisted()
+        self._refresh_builtin_sensors()
 
     def _default_sensors(self):
         now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
@@ -968,7 +1000,7 @@ class LocalSocStore:
                 "analyst_visible": True,
                 "engine_version": "8.0.8",
                 "config_version": "agnobet-local-fixture-v1",
-                "description": "Verified offline Suricata 8.0.8 PCAP analysis sensor (live Docker engine BLOCKED by host/guest quota gate).",
+                "description": "Verified offline Suricata 8.0.8 PCAP analysis sensor (native Windows engine; live capture needs separate consent).",
                 "hostname": "local-windows-soc",
                 "network_scope": "10.20.0.0/16",
                 "registered_at": now,
@@ -987,12 +1019,12 @@ class LocalSocStore:
                 "kind": "zeek",
                 "mode": "offline_pcap",
                 "status": "inactive",
-                "status_reason": "offline_pcap_verified_live_engine_blocked",
+                "status_reason": "recorded_reference_engine",
                 "enabled": True,
                 "analyst_visible": True,
                 "engine_version": "9.0.1",
                 "config_version": "agnobet-zeek-v1",
-                "description": "Verified offline Zeek 9.0.1 protocol telemetry sensor (live Docker engine BLOCKED by host/guest quota gate).",
+                "description": "Recorded Zeek 9.0.1 container reference (14 Nov 2026). This engine is not installed here; its records keep this identity.",
                 "hostname": "local-windows-soc",
                 "network_scope": "10.30.0.0/16",
                 "registered_at": now,
@@ -1005,7 +1037,74 @@ class LocalSocStore:
                 "last_authenticated_heartbeat_at": None,
                 "active_window_minutes": 5,
             },
+            SENSOR_ZEEK_902_ID: {
+                "id": SENSOR_ZEEK_902_ID,
+                "name": "offline-zeek-9.0.2",
+                "kind": "zeek",
+                "mode": "offline_pcap",
+                "status": "registered",
+                "status_reason": "registered_offline_pcap",
+                "enabled": True,
+                "analyst_visible": True,
+                # Shown only from a verified, succeeded run (see _refresh_builtin_sensors).
+                "engine_version": None,
+                "config_version": "agnobet-zeek-wsl-v1",
+                "description": "Zeek 9.0.2 offline engine in the dedicated agnobet-zeek-9.0.2 WSL2 sandbox (digest-pinned official image, no network, 512 MiB).",
+                "hostname": "local-windows-soc",
+                "network_scope": "10.20.0.0/16",
+                "registered_at": now,
+                "updated_at": now,
+                "last_activity_at": None,
+                "last_traffic_at": None,
+                "observation_count": 0,
+                "capabilities": ["offline_pcap"],
+                "connection_state": "not_measured",
+                "last_authenticated_heartbeat_at": None,
+                "active_window_minutes": 5,
+            },
         }
+
+    def _refresh_builtin_sensors(self):
+        """Counters, last activity and the shown engine version come from the loaded runs, never from the
+        persisted profile (which only keeps administrator edits such as enabled/visibility)."""
+        defaults = self._default_sensors()
+        for sid in BUILTIN_SENSOR_IDS:
+            current = self.sensors_by_id.get(sid)
+            if current is None:
+                self.sensors_by_id[sid] = defaults[sid]
+                current = self.sensors_by_id[sid]
+            for key in ("name", "kind", "mode", "description", "config_version", "capabilities"):
+                current[key] = defaults[sid][key]
+            if sid == SENSOR_ZEEK_ID and current.get("enabled", True):
+                current["status"], current["status_reason"] = "inactive", "recorded_reference_engine"
+            events = [e for e in self.events if e["provenance"]["sensor_id"] == sid]
+            current["observation_count"] = len(events)
+            current["last_activity_at"] = current["last_traffic_at"] = events[0]["observed_at"] if events else None
+            engine = defaults[sid]["kind"]
+            if sid == SENSOR_SURICATA_ID:
+                mine = [r for r in self.runs.values() if r.get("suricata_version")]
+            elif sid == SENSOR_ZEEK_ID:
+                mine = [r for r in self.runs.values() if r.get("zeek_sensor_id") == SENSOR_ZEEK_ID]
+            else:  # every run that tried the WSL engine, including refused or failed attempts
+                mine = [r for r in self.runs.values() if r.get("zeek_platform") == "wsl2-linux"]
+            runs = sorted(mine, key=lambda r: r.get("analyzed_at") or "", reverse=True)
+            last = runs[0] if runs else None
+            current["last_run"] = None if last is None else {
+                "run_id": last["id"], "analyzed_at": last["analyzed_at"], "origin": last["origin"],
+                "status": last[f"{engine}_status"], "version": last[f"{engine}_version"],
+                "platform": last.get(f"{engine}_platform"),
+                "error_code": last.get("zeek_error_code") if engine == "zeek" else None}
+            if sid == SENSOR_ZEEK_902_ID:
+                verified = next((r for r in runs if r.get("zeek_sensor_id") == sid and r["zeek_status"] == "succeeded"),
+                                None)
+                current["engine_version"] = verified["zeek_version"] if verified else None
+                if current.get("enabled", True):
+                    if last and last["zeek_status"] == "failed":
+                        current["status"], current["status_reason"] = "error", "last_analysis_engine_failed"
+                    elif events:
+                        current["status"], current["status_reason"] = "inactive", "offline_pcap_verified_live_engine_blocked"
+                    else:
+                        current["status"], current["status_reason"] = "registered", "registered_offline_pcap"
 
     def _load_persisted(self):
         self.state_load_error = False
@@ -1523,6 +1622,7 @@ class LocalSocStore:
                             "dst_ip": e["dst_ip"],
                             "dst_port": e["dst_port"],
                             "app_protocol": e["app_protocol"],
+                            "community_id": e.get("community_id"),
                             "run_id": e["run_id"],
                             "sensor_id": e["provenance"]["sensor_id"],
                             "log_file": e["source"]["log_file"],
@@ -1552,6 +1652,8 @@ class LocalSocStore:
                         "origin": r["origin"],
                         "suricata_version": r["suricata_version"],
                         "zeek_version": r["zeek_version"],
+                        "suricata_platform": r.get("suricata_platform"),
+                        "zeek_platform": r.get("zeek_platform"),
                         "analyzed_at": r["analyzed_at"],
                         "persisted_at": r["persisted_at"],
                     })
@@ -1561,6 +1663,19 @@ class LocalSocStore:
                 if (s := self.sensors_by_id.get(sid))
             ]
             live_chain = inc.get("origin") in LIVE_ORIGINS
+            seen = {}
+            for sig in ev_signals:
+                for o in sig["observations"]:
+                    if o.get("community_id") and o.get("engine"):
+                        seen.setdefault((o["run_id"], o["community_id"]), set()).add(o["engine"])
+            cross = [{"id": e["id"], "engine": e["engine"], "engine_version": e["source"].get("engine_version"),
+                      "kind": e["kind"], "observed_at": e["observed_at"], "community_id": e["community_id"],
+                      "run_id": e["run_id"], "sensor_id": e["provenance"]["sensor_id"],
+                      "log_file": e["source"]["log_file"], "line_number": e["source"]["line_number"],
+                      "record_sha256": e["source"]["record_sha256"]}
+                     for e in self.events
+                     if e["kind"] == "flow" and e.get("community_id")
+                     and e["engine"] not in seen.get((e["run_id"], e["community_id"]), {e["engine"]})]
             return {
                 "incident_id": inc_id,
                 "chain": ((["virtual_lab_capture", "packet_header", "lab_live_signal", "lab_live_alert", "incident"]
@@ -1571,7 +1686,77 @@ class LocalSocStore:
                 "runs": runs_out,
                 "sensors": sensors_out,
                 "signals": ev_signals,
+                "cross_engine_flows": cross[:50],
             }
+
+    # ------------------------------------------------------------ Offline engine runs (Faz 4A)
+    def add_run(self, run_dir: Path) -> dict:
+        """Load one newly published offline run. Event ids are deterministic per run, so a run that is already
+        loaded adds nothing; existing incidents keep their case state (assignee, status, notes)."""
+        item, run_events = _parse_run_events(Path(run_dir))
+        with self.lock:
+            if item["id"] in self.runs:
+                return {"run_id": item["id"], "added_events": 0, "duplicate": True}
+            fresh = [e for e in run_events if e["id"] not in self.events_by_id]
+            self.runs[item["id"]] = item
+            self.events.extend(fresh)
+            self.events.sort(key=lambda e: (e["observed_at"], e["id"]), reverse=True)
+            self.events_by_id = {e["id"]: e for e in self.events}
+            dynamic = [self.signals_by_id[i] for i in self.dynamic_signal_ids if i in self.signals_by_id]
+            derived, self.detector_stats = _run_detectors(self.events)
+            self.signals = dynamic + derived
+            self.signals_by_id = {sg["id"]: sg for sg in self.signals}
+            added_incidents = 0
+            for inc in _correlate_incidents(derived):
+                if inc["id"] not in self.incidents_by_id:
+                    self.incidents_by_id[inc["id"]] = inc
+                    added_incidents += 1
+            self._refresh_builtin_sensors()
+            return {"run_id": item["id"], "added_events": len(fresh), "duplicate": False,
+                    "added_incidents": added_incidents}
+
+    def unified_summary(self) -> dict:
+        """Separate counters for one offline run analysed by both engines: records are not alerts, alerts are
+        not incidents. Each number is counted from the loaded store, never estimated."""
+        with self.lock:
+            runs = sorted(self.runs.values(), key=lambda r: r.get("analyzed_at") or "", reverse=True)
+            out = []
+            for r in runs:
+                evs = [e for e in self.events if e["run_id"] == r["id"]]
+                by_engine = Counter(e["engine"] for e in evs)
+                flows = {eng: {e["community_id"] for e in evs if e["engine"] == eng and e["kind"] == "flow"
+                               and e.get("community_id")} for eng in ("suricata", "zeek")}
+                sigs = [sg for sg in self.signals if r["id"] in sg.get("run_ids", [])]
+                sig_ids = {sg["id"] for sg in sigs}
+                incs = [i for i in self.incidents_by_id.values() if sig_ids & {m["id"] for m in i["signals"]}]
+                same_pcap = sum(1 for o in self.runs.values() if o.get("pcap_sha256") == r.get("pcap_sha256"))
+                out.append({
+                    "run_id": r["id"], "analyzed_at": r["analyzed_at"], "origin": r["origin"],
+                    "classification": r["classification"], "pcap_sha256": r["pcap_sha256"],
+                    "engines": {
+                        "suricata": {"version": r["suricata_version"], "status": r["suricata_status"],
+                                     "platform": r.get("suricata_platform")},
+                        "zeek": {"version": r["zeek_version"], "status": r["zeek_status"],
+                                 "platform": r.get("zeek_platform"), "error_code": r.get("zeek_error_code")}},
+                    "records": {"total": len(evs), "suricata": by_engine.get("suricata", 0),
+                                "zeek": by_engine.get("zeek", 0)},
+                    "suricata_ids_alert_records": sum(1 for e in evs if e["engine"] == "suricata"
+                                                      and e["kind"] == "ids_alert"),
+                    "shared_flows": len(flows["suricata"] & flows["zeek"]),
+                    "flows": {"suricata": len(flows["suricata"]), "zeek": len(flows["zeek"])},
+                    "duplicate_event_ids": len(evs) - len({e["id"] for e in evs}),
+                    "runs_with_same_pcap": same_pcap,
+                    "signals": {"total": len(sigs), "by_rule": dict(Counter(sg["rule"] for sg in sigs))},
+                    "incidents": len(incs),
+                    "evidence_chains_complete": sum(
+                        1 for i in incs if self.incident_evidence(i["id"])["chain"][-1] == "incident"),
+                    "live_origin_records": sum(1 for e in evs if e["origin"] in LIVE_ORIGINS),
+                })
+            return {"runs": out,
+                    "audit": {"engine_analyses": sum(1 for a in self.audit_entries
+                                                     if a.get("action") == "ids.engines.analyze")},
+                    "meaning": {"records": "telemetry_records_not_alerts", "signals": "detector_outputs",
+                                "incidents": "correlated_cases"}}
 
     # ------------------------------------------------------------ Live alerts
     def register_replay_run(self, run_id: str, *, name: str, sha256: str, analyzed_at: str):
@@ -2170,6 +2355,7 @@ class LocalSocStore:
                 "protocol": (e.get("app_protocol") or e["transport"]).lower(),
                 "engine": e["engine"],
                 "kind": e["kind"],
+                "community_id": e.get("community_id"),
                 "log_file": e["source"]["log_file"],
                 "line_number": e["source"]["line_number"],
                 "record_sha256": e["source"]["record_sha256"],
@@ -2208,6 +2394,7 @@ class LocalSocStore:
             "observations": obs_out,
             "signals": sigs_out[:256],
             "incidents": incs_out[:512],
+            "flow_links": _flow_links(obs_out),
             "matches": [],
             "next_cursor": next_cursor,
             "limit": limit,

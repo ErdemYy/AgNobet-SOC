@@ -251,8 +251,24 @@ export interface EvidenceRun {
   origin: string;
   suricata_version: string | null;
   zeek_version: string | null;
+  /** windows-native / wsl2-linux / docker-recorded; absent on older payloads. */
+  suricata_platform: string | null;
+  zeek_platform: string | null;
   analyzed_at: string | null;
   persisted_at: string | null;
+}
+
+export interface CrossEngineFlow {
+  id: string;
+  engine: string;
+  engine_version: string | null;
+  observed_at: string;
+  community_id: string;
+  run_id: string;
+  sensor_id: string;
+  log_file: string;
+  line_number: number;
+  record_sha256: string;
 }
 
 export interface EvidenceChain {
@@ -261,6 +277,7 @@ export interface EvidenceChain {
   runs: EvidenceRun[];
   sensors: { id: string; name: string; kind: string }[];
   signals: EvidenceSignal[];
+  cross_engine_flows: CrossEngineFlow[];
 }
 
 export interface NoteOut {
@@ -577,12 +594,26 @@ function parseRun(v: unknown): EvidenceRun | null {
   const zeek = nul(v.zeek_version, str);
   const analyzed = nul(v.analyzed_at, str);
   const persisted = nul(v.persisted_at, str);
-  if (text.some((t) => t === null) || [suricata, zeek, analyzed, persisted].some((x) => x === undefined)) return null;
+  const suriPlatform = v.suricata_platform === undefined ? null : nul(v.suricata_platform, str);
+  const zeekPlatform = v.zeek_platform === undefined ? null : nul(v.zeek_platform, str);
+  if (text.some((t) => t === null) || [suricata, zeek, analyzed, persisted, suriPlatform, zeekPlatform].some((x) => x === undefined)) return null;
   const [id, pcap_name, pcap_sha256, classification, origin] = text as string[];
   return {
     id: id!, pcap_name: pcap_name!, pcap_sha256: pcap_sha256!, classification: classification!, origin: origin!,
     suricata_version: suricata ?? null, zeek_version: zeek ?? null, analyzed_at: analyzed ?? null, persisted_at: persisted ?? null,
+    suricata_platform: suriPlatform ?? null, zeek_platform: zeekPlatform ?? null,
   };
+}
+
+function parseCrossFlow(v: unknown): CrossEngineFlow | null {
+  if (!isRec(v)) return null;
+  const text = ["id", "engine", "observed_at", "community_id", "run_id", "sensor_id", "log_file", "record_sha256"].map((k) => str(v[k]));
+  const version = nul(v.engine_version, str);
+  const line = typeof v.line_number === "number" && Number.isInteger(v.line_number) && v.line_number > 0 ? v.line_number : null;
+  if (text.some((t) => t === null) || version === undefined || line === null || !/^[a-f0-9]{64}$/.test(text[7]!)) return null;
+  const [id, engine, observed_at, community_id, run_id, sensor_id, log_file, record_sha256] = text as string[];
+  return { id: id!, engine: engine!, engine_version: version ?? null, observed_at: observed_at!, community_id: community_id!,
+    run_id: run_id!, sensor_id: sensor_id!, log_file: log_file!, line_number: line, record_sha256: record_sha256! };
 }
 
 export function parseEvidence(v: unknown): EvidenceChain | null {
@@ -598,8 +629,10 @@ export function parseEvidence(v: unknown): EvidenceChain | null {
     return sid !== null && name !== null && kind !== null ? { id: sid, name, kind } : null;
   });
   const signals = v.signals.map(parseEvidenceSignal);
-  if (id === null || !chain || !allOk(runs) || !allOk(sensors) || !allOk(signals)) return null;
-  return { incident_id: id, chain, runs, sensors, signals };
+  if (v.cross_engine_flows !== undefined && !Array.isArray(v.cross_engine_flows)) return null;
+  const cross = (Array.isArray(v.cross_engine_flows) ? v.cross_engine_flows : []).map(parseCrossFlow);
+  if (id === null || !chain || !allOk(runs) || !allOk(sensors) || !allOk(signals) || !allOk(cross)) return null;
+  return { incident_id: id, chain, runs, sensors, signals, cross_engine_flows: cross };
 }
 
 export function parseNote(v: unknown): NoteOut | null {

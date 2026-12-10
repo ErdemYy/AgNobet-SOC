@@ -344,6 +344,8 @@ export const incidentTr = {
       classification: "Sınıf",
       classifications: { lab_fixture: "Laboratuvar kaydı", authorized_capture: "Yetkili yakalama" },
       engines: "Motor sürümleri",
+      crossEngine: "Diğer motordaki aynı akış",
+      crossEngineNote: "Aynı koşuda, diğer motorun aynı Community ID ile ürettiği kayıtlar. Akışı doğrular; ek alarm değildir.",
       analyzed: "Analiz",
       persisted: "Kayıt",
       sensors: "Sensörler",

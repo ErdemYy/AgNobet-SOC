@@ -10,6 +10,7 @@ export const detectEn: typeof detectTr = {
     title: "Detection signals",
     lead:
       "Explainable hypotheses derived from normalized Suricata and Zeek observations. A signal is not a confirmed incident; it is a starting point for analyst review.",
+    notTelemetry: "Signals are detections that detectors derive from recorded Suricata and Zeek telemetry. Not every telemetry record is a detection; the records themselves are on the Telemetry screen.",
     notIncident: "Signals are not incidents. There is no automatic blocking or incident creation in this phase.",
     summary: {
       label: "Signal summary",

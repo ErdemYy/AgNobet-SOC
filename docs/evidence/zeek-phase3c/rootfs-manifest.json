@@ -1,0 +1,12 @@
+{
+ "rootfs": "rootfs.tar",
+ "rootfs_sha256": "f9183d25d891832c2d3dadce0b2843e6291b6cb6720c407cc1f5016efcc53871",
+ "entries": 11964,
+ "extras": {
+  "etc/wsl.conf": "073ea61a125901164a8fdca07fc71b3ea365637331aded594760d0906ec88b61",
+  "opt/agnobet/sandbox.sh": "6296ed206fc448fad92068e5ffbc8adeaaf13a652c7bcd08fd9fc1b1b604279b",
+  "opt/agnobet/agnobet.zeek": "1ea7a1f5ddeea17d51ca37dd0ce59a29bef9316f31234167d8029f3e44a83d6a"
+ },
+ "image_manifest": "sha256:72ce114e08861889004732ca3f65744eb9b5b6ac69940e9633c58a496eb0f320",
+ "image_index": "sha256:3e411089767bdcb3c5e6c07c1326d8bbad95a7a5515c7fc345ca48373ca66366"
+}

@@ -1,0 +1,101 @@
+{
+  "health": {
+    "suricata": {
+      "state": "ready",
+      "reason": null
+    },
+    "zeek": {
+      "state": "ready",
+      "reason": null
+    }
+  },
+  "run_id": "ffd0a98e-3236-43ab-a7d0-6a210d814848",
+  "pcap_sha256": null,
+  "engines": {
+    "suricata": {
+      "version": "8.0.8",
+      "status": "succeeded",
+      "platform": "windows-native",
+      "duration_s": 0.365,
+      "exit_code": 0,
+      "binary_sha256": "5afc463e0e4f11634a2a1ed100d79e908506902e49f1f3633b5ce0d6b42a6672",
+      "error_code": null
+    },
+    "zeek": {
+      "version": "9.0.2",
+      "status": "succeeded",
+      "platform": "wsl2-linux",
+      "duration_s": 1.573,
+      "cpu_usage_usec": 500456,
+      "oom_kill": 0,
+      "exit_code": 0,
+      "image_manifest_digest": "sha256:72ce114e08861889004732ca3f65744eb9b5b6ac69940e9633c58a496eb0f320",
+      "error_code": null
+    }
+  },
+  "unified": {
+    "contract": "agnobet-ids-engines-v1",
+    "duration_s": 2.474
+  },
+  "added_events": 24,
+  "second_submit_duplicate": true,
+  "summary": {
+    "run_id": "ffd0a98e-3236-43ab-a7d0-6a210d814848",
+    "analyzed_at": "2026-12-10T08:37:20.726104Z",
+    "origin": "lab_simulation",
+    "classification": "lab_fixture",
+    "pcap_sha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+    "engines": {
+      "suricata": {
+        "version": "8.0.8",
+        "status": "succeeded",
+        "platform": "windows-native"
+      },
+      "zeek": {
+        "version": "9.0.2",
+        "status": "succeeded",
+        "platform": "wsl2-linux",
+        "error_code": null
+      }
+    },
+    "records": {
+      "total": 24,
+      "suricata": 13,
+      "zeek": 11
+    },
+    "suricata_ids_alert_records": 1,
+    "shared_flows": 6,
+    "flows": {
+      "suricata": 6,
+      "zeek": 6
+    },
+    "duplicate_event_ids": 0,
+    "runs_with_same_pcap": 2,
+    "signals": {
+      "total": 1,
+      "by_rule": {
+        "suricata_sid_9000001": 1
+      }
+    },
+    "incidents": 1,
+    "evidence_chains_complete": 1,
+    "live_origin_records": 0
+  },
+  "sensors": {
+    "offline-suricata-8.0.8": {
+      "engine_version": "8.0.8",
+      "status": "inactive",
+      "observation_count": 501
+    },
+    "offline-zeek-9.0.1": {
+      "engine_version": "9.0.1",
+      "status": "inactive",
+      "observation_count": 373
+    },
+    "offline-zeek-9.0.2": {
+      "engine_version": "9.0.2",
+      "status": "inactive",
+      "observation_count": 11
+    }
+  }
+}
