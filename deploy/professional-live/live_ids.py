@@ -153,7 +153,8 @@ def entropy(text):
 
 
 def l4_payload(frame):
-    """(protocol number, transport header offset, payload bytes inside the snaplen) or None."""
+    """(protocol number, transport header offset, payload bytes inside the snaplen, TCP sequence number or None)
+    or None."""
     if len(frame) < 14:
         return None
     kind, at = int.from_bytes(frame[12:14], "big"), 14
@@ -172,9 +173,9 @@ def l4_payload(frame):
         return None
     l4 = seg[start:]
     if code == 6 and len(l4) >= 20:
-        return 6, (l4[12] >> 4) * 4, l4[(l4[12] >> 4) * 4:]
+        return 6, (l4[12] >> 4) * 4, l4[(l4[12] >> 4) * 4:], int.from_bytes(l4[4:8], "big")
     if code == 17 and len(l4) >= 8:
-        return 17, 8, l4[8:]
+        return 17, 8, l4[8:], None
     return None
 
 
@@ -504,8 +505,11 @@ class AuthAbuse(Windowed):
     MIN_ATTEMPTS = 10
     MIN_FTP_FAILURES = 5
 
+    MAX_TRACKED = 4096
+
     def new_state(self):
-        return {"attempts": Counter(), "ftp530": Counter(), "last": {}}
+        return {"attempts": Counter(), "ports": {}, "ftp530": Counter(), "ftp_seen": set(), "ftp_pending": set(),
+                "retransmissions": Counter(), "last": {}}
 
     def packet(self, index, stamp, row, payload):
         if row.protocol != "TCP" or row.tcp_flags is None:
@@ -513,12 +517,39 @@ class AuthAbuse(Windowed):
         if row.dport in AUTH_PORTS and row.tcp_flags & (TCP_SYN | TCP_ACK) == TCP_SYN:
             state = self.state(stamp, index)
             key = (row.src, row.dst, row.dport)
-            if key in state["attempts"] or self.pipe.reserve():
-                state["attempts"][key] += 1
-                state["last"][key] = index
+            ports = state["ports"].get(key)
+            if ports is None:
+                if not self.pipe.reserve():
+                    return
+                ports = state["ports"][key] = set()
+            # A connection attempt is one client source port. Repeated SYNs from the same port are TCP
+            # retransmissions (an unreachable or filtered server), not new login attempts.
+            if row.sport in ports:
+                state["retransmissions"][key] += 1
+                return
+            if len(ports) < self.MAX_TRACKED:
+                ports.add(row.sport)
+            state["attempts"][key] += 1
+            state["last"][key] = index
         elif row.sport == 21 and payload is not None and payload[2][:4] in (b"530 ", b"530-"):
             state = self.state(stamp, index)
             key = (row.dst, row.src, 21)   # client, server, service
+            conn = (row.dst, row.dport)    # client address and its control-connection port
+            # A retransmitted reply carries the same sequence number on the same connection: count it once.
+            mark = (conn, payload[3])
+            if mark in state["ftp_seen"]:
+                state["retransmissions"][key] += 1
+                return
+            if len(state["ftp_seen"]) < self.MAX_TRACKED:
+                state["ftp_seen"].add(mark)
+            text = payload[2]
+            # RFC 959 multi-line reply: "530-..." opens it and a later "530 ..." line closes it. One rejection,
+            # even when the closing line arrives in its own segment.
+            if text[:4] == b"530 " and conn in state["ftp_pending"]:
+                state["ftp_pending"].discard(conn)
+                return
+            if text[:4] == b"530-" and b"\n530 " not in text and len(state["ftp_pending"]) < self.MAX_TRACKED:
+                state["ftp_pending"].add(conn)
             state["ftp530"][key] += 1
             state["last"][key] = index
 
@@ -544,11 +575,12 @@ class AuthAbuse(Windowed):
             self.pipe.emit(detector="auth_abuse_rate", rule=rule, severity=severity, confidence=confidence,
                            start=start, end=end, window_seconds=self.seconds, src=client, dst=server, port=port,
                            metrics={"connectionAttempts": attempts, "ftp530Replies": failures, "service": service,
+                                    "retransmissionsIgnored": state["retransmissions"][key],
                                     "loginOutcomeObservable": port == 21},
                            conditions=conditions, reason=reason, quality=quality, first_index=first_index,
                            last_index=state["last"].get(key),
                            sample_filter=(lambda r: {r[2], r[3]} == {client, server} and port in (r[4], r[5])))
-        self.pipe.release(len(state["attempts"]))
+        self.pipe.release(len(state["ports"]))
 
 
 class Beacon(Windowed):
@@ -575,7 +607,11 @@ class Beacon(Windowed):
                 self.pipe.capacity_events += 1
             self.history[key] = deque(maxlen=16)
         self.history.move_to_end(key)
-        self.history[key].append((stamp, index))
+        starts = self.history[key]
+        # Same client port again = SYN retransmission of the same connection, not a new periodic start.
+        if starts and starts[-1][2] == row.sport:
+            return
+        starts.append((stamp, index, row.sport))
         self.state(stamp, index)["touched"].add(key)
 
     def close(self, state, start, end, quality, first_index):
@@ -583,7 +619,7 @@ class Beacon(Windowed):
             starts = self.history.get(key)
             if not starts or len(starts) < self.MIN_STARTS:
                 continue
-            times = [t for t, _ in starts]
+            times = [t for t, *_ in starts]
             gaps = [b - a for a, b in zip(times, times[1:])]
             mean = sum(gaps) / len(gaps)
             if mean <= 0:
@@ -597,7 +633,7 @@ class Beacon(Windowed):
                 continue
             # Report a periodic key once, then again only after a further full run of new starts.
             last = self.reported.get(key)
-            if last is not None and sum(1 for _, i in starts if i > last) < self.MIN_STARTS:
+            if last is not None and sum(1 for _, i, _ in starts if i > last) < self.MIN_STARTS:
                 continue
             self.reported[key] = starts[-1][1]
             if len(self.reported) > MAX_BEACON_KEYS:

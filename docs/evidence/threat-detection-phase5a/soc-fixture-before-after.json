@@ -1,0 +1,172 @@
+{
+ "schema": "agnobet-phase5a-soc-fixture-comparison-v1",
+ "inputs": [
+  "data/e2e-test/runs/ed147e2d03dc43b58c31e93847e42f47",
+  "data/runs/596049a42fd34173b3c3377437254190"
+ ],
+ "origin": "lab_simulation (synthetic fixture; not real-world validation)",
+ "addresses": "RFC 1918 / RFC 5737 laboratory addresses only",
+ "before": [
+  {
+   "detector": "outbound_transfer",
+   "rule": "high_volume_outbound_transfer",
+   "severity": "high",
+   "src_ip": "10.30.0.99"
+  },
+  {
+   "detector": "beaconing",
+   "rule": "periodic_http_beacon",
+   "severity": "high",
+   "src_ip": "10.30.0.55"
+  },
+  {
+   "detector": "beaconing",
+   "rule": "periodic_http_beacon",
+   "severity": "high",
+   "src_ip": "10.30.0.56",
+   "groundTruth": "negative (scenario 410, irregular gaps)"
+  },
+  {
+   "detector": "dga",
+   "rule": "dns_high_entropy_nxdomain",
+   "severity": "medium",
+   "src_ip": "10.30.0.88"
+  },
+  {
+   "detector": "dns_tunneling",
+   "rule": "dns_long_label_tunneling",
+   "severity": "high",
+   "src_ip": "10.30.0.77"
+  },
+  {
+   "detector": "ssh_bruteforce",
+   "rule": "ssh_repeated_auth_failures",
+   "severity": "high",
+   "src_ip": "10.30.0.44",
+   "note": "failed_auth 0; outcome not observable"
+  },
+  {
+   "detector": "port_scan",
+   "rule": "vertical_port_scan",
+   "severity": "medium",
+   "src_ip": "10.30.0.66"
+  },
+  {
+   "detector": "beaconing",
+   "rule": "suricata_sid_9000001",
+   "severity": "low",
+   "src_ip": "10.20.0.10",
+   "note": "signature alert filed as beaconing, T1071.001"
+  }
+ ],
+ "after": [
+  {
+   "detector": "beaconing",
+   "rule": "periodic_http_beacon",
+   "severity": "low",
+   "src_ip": "10.30.0.55",
+   "mitre": [
+    "T1071.001"
+   ],
+   "id": "ace69b84-935c-5ad5-965d-7c08545af911"
+  },
+  {
+   "detector": "dga",
+   "rule": "dns_high_entropy_nxdomain",
+   "severity": "medium",
+   "src_ip": "10.30.0.88",
+   "mitre": [
+    "T1568.002"
+   ],
+   "id": "fd5ea521-ed31-5ba8-9272-9e57c6aeaa52"
+  },
+  {
+   "detector": "dns_tunneling",
+   "rule": "dns_long_label_tunneling",
+   "severity": "high",
+   "src_ip": "10.30.0.77",
+   "mitre": [
+    "T1071.004"
+   ],
+   "id": "ee474db0-350e-5412-a034-0c40d56a27f2"
+  },
+  {
+   "detector": "ids_signature",
+   "rule": "suricata_sid_9000001",
+   "severity": "low",
+   "src_ip": "10.20.0.10",
+   "mitre": [],
+   "id": "dc968fb2-64df-55ed-92ed-4f46e0435c83"
+  },
+  {
+   "detector": "outbound_transfer",
+   "rule": "high_volume_outbound_transfer",
+   "severity": "medium",
+   "src_ip": "10.30.0.99",
+   "mitre": [
+    "T1041"
+   ],
+   "id": "5be25f85-56ee-57c5-b1a2-099d6b12b73d"
+  },
+  {
+   "detector": "port_scan",
+   "rule": "vertical_port_scan",
+   "severity": "medium",
+   "src_ip": "10.30.0.66",
+   "mitre": [
+    "T1046"
+   ],
+   "id": "92194af5-2eed-591f-a583-b96e798aff89"
+  },
+  {
+   "detector": "ssh_bruteforce",
+   "rule": "ssh_connection_burst",
+   "severity": "low",
+   "src_ip": "10.30.0.44",
+   "mitre": [],
+   "id": "0b704d10-972c-5788-84f4-2c44d4589c97"
+  }
+ ],
+ "incidentsAfter": [
+  {
+   "actor": "10.30.0.77",
+   "rule_id": "repeated_activity",
+   "severity": "high"
+  },
+  {
+   "actor": "10.30.0.66",
+   "rule_id": "repeated_activity",
+   "severity": "medium"
+  },
+  {
+   "actor": "10.30.0.88",
+   "rule_id": "repeated_activity",
+   "severity": "medium"
+  },
+  {
+   "actor": "10.30.0.99",
+   "rule_id": "repeated_activity",
+   "severity": "medium"
+  },
+  {
+   "actor": "10.30.0.44",
+   "rule_id": "repeated_activity",
+   "severity": "low"
+  },
+  {
+   "actor": "10.30.0.55",
+   "rule_id": "repeated_activity",
+   "severity": "low"
+  },
+  {
+   "actor": "10.20.0.10",
+   "rule_id": "repeated_activity",
+   "severity": "low"
+  }
+ ],
+ "counts": {
+  "signalsBefore": 8,
+  "signalsAfter": 7,
+  "incidentsAfter": 7
+ }
+}

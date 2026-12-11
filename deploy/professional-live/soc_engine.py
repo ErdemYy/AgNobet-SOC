@@ -19,6 +19,7 @@ import math
 import os
 from pathlib import Path
 import re
+import statistics
 import tempfile
 import threading
 from uuid import NAMESPACE_URL, uuid4, uuid5
@@ -101,6 +102,76 @@ def _shannon_entropy(text: str) -> float:
     counts = Counter(text)
     length = len(text)
     return -sum((c / length) * math.log2(c / length) for c in counts.values())
+
+
+# Faz 5A: offline behavioural rule parameters, aligned with the monorepo reference detectors
+# (apps/detector/src/agnobet_detector/config.py). Every value is a documented default there, not a value
+# fitted to the laboratory fixture.
+BEACON_MIN_CONNECTIONS = 8
+BEACON_MIN_MEDIAN_SECONDS = 10.0
+BEACON_JITTER_TOLERANCE = 0.2
+BEACON_MIN_REGULAR_FRACTION = 0.8
+BEACON_MAX_CV = 0.15
+SSH_WINDOW_SECONDS = 300
+SSH_MIN_FAILED_ATTEMPTS = 10
+SSH_MIN_BURST_SESSIONS = 20
+DNS_TUNNEL_MIN_QUERY_LENGTH = 45
+DNS_TUNNEL_MIN_QUERIES = 10
+DNS_TUNNEL_MIN_UNIQUE_RATIO = 0.8
+DGA_MIN_NXDOMAIN_NAMES = 10
+DGA_MIN_MEAN_ENTROPY = 3.0
+OUTBOUND_MIN_BYTES = 10 * 1024 * 1024
+OUTBOUND_MIN_UPLOAD_RATIO = 10.0
+# Site-internal space. RFC 5737/3849 documentation ranges count as external peers here, unlike ipaddress.is_private.
+INTERNAL_NETWORKS = tuple(ipaddress.ip_network(n) for n in (
+    "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "169.254.0.0/16", "fc00::/7", "fe80::/10"))
+# Signals keep the id namespace they were first published under, so persisted case state stays attached when a
+# detector label is corrected (Suricata alerts were previously filed under "beaconing").
+SIGNAL_ID_NAMESPACE = {"ids_signature": "beaconing"}
+
+
+def _is_internal(ip_str) -> bool:
+    try:
+        addr = ipaddress.ip_address(str(ip_str))
+    except ValueError:
+        return False
+    return any(addr in net for net in INTERNAL_NETWORKS if net.version == addr.version)
+
+
+def _epoch(stamp: str) -> float:
+    return datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).timestamp()
+
+
+def _periodicity(times: list[float]) -> dict:
+    """Regularity of connection start times (reference beaconing algorithm).
+
+    An interval is regular when it lies within ``BEACON_JITTER_TOLERANCE`` of the median interval. Bursts (median
+    below ``BEACON_MIN_MEDIAN_SECONDS``) are not beacons. Returns the measured values and whether all required
+    conditions hold."""
+    times = sorted(times)
+    gaps = [b - a for a, b in zip(times, times[1:])]
+    if not gaps:
+        return {"connections": len(times), "median": 0.0, "regular_fraction": 0.0, "cv": None, "met": False}
+    median = statistics.median(gaps)
+    regular = [g for g in gaps if abs(g - median) <= BEACON_JITTER_TOLERANCE * median]
+    fraction = len(regular) / len(gaps)
+    mean = statistics.fmean(regular) if regular else 0.0
+    cv = (statistics.pstdev(regular) / mean) if regular and mean > 0 else None
+    met = (len(times) >= BEACON_MIN_CONNECTIONS and median >= BEACON_MIN_MEDIAN_SECONDS
+           and fraction >= BEACON_MIN_REGULAR_FRACTION and cv is not None and cv <= BEACON_MAX_CV)
+    return {"connections": len(times), "median": round(median, 3), "regular_fraction": round(fraction, 3),
+            "cv": None if cv is None else round(cv, 4), "met": met}
+
+
+def _max_in_window(times: list[float], seconds: float) -> int:
+    """Largest number of samples inside any sliding window of ``seconds``."""
+    times = sorted(times)
+    best, lo = 0, 0
+    for hi, t in enumerate(times):
+        while t - times[lo] > seconds:
+            lo += 1
+        best = max(best, hi - lo + 1)
+    return best
 
 
 def _atomic_write_json(path: Path, payload) -> None:
@@ -402,6 +473,7 @@ def _run_detectors(events: list[dict]):
         "dns_tunneling": {"windows": 0, "emitted": 0},
         "dga": {"windows": 0, "emitted": 0},
         "outbound_transfer": {"windows": 0, "emitted": 0},
+        "ids_signature": {"windows": 0, "emitted": 0},
     }
 
     def add_signal(
@@ -434,7 +506,7 @@ def _run_detectors(events: list[dict]):
         is_synthetic = origin == "lab_simulation"
         run_ids = sorted({e["run_id"] for e in ev_sorted if e.get("run_id")})
         sensor_ids = sorted({e["provenance"]["sensor_id"] for e in ev_sorted if e["provenance"].get("sensor_id")})
-        sig_id = _det_uuid(f"signal:{detector}:{key}")
+        sig_id = _det_uuid(f"signal:{SIGNAL_ID_NAMESPACE.get(detector, detector)}:{key}")
         detector_stats[detector]["emitted"] += 1
         signals.append({
             "id": sig_id,
@@ -519,7 +591,9 @@ def _run_detectors(events: list[dict]):
                 mitre=[{"technique": "T1046", "rationale": {"en": "Sequential multi-port probing.", "tr": "Ardışık çoklu port taraması."}}],
             )
 
-    # 2. SSH Brute Force (Zeek ssh.log failed attempts >= 10)
+    # 2. SSH authentication abuse (Zeek ssh.log). SSH is encrypted: a failed login is never assumed. Zeek infers
+    #    auth_success from packet sizes; only that inference counts as a failure. Sessions whose outcome is not
+    #    observable can raise at most a low-severity connection burst, and no ATT&CK technique is asserted for it.
     ssh_by_pair = defaultdict(list)
     for e in events:
         if e["kind"] == "ssh":
@@ -528,17 +602,27 @@ def _run_detectors(events: list[dict]):
         detector_stats["ssh_bruteforce"]["windows"] += 1
         zeek_ssh = [e for e in evs if e["engine"] == "zeek"]
         failed = [e for e in zeek_ssh if e["attributes"].get("auth_success") is False]
-        if len(zeek_ssh) >= 10 or len(failed) >= 10:
+        succeeded = [e for e in zeek_ssh if e["attributes"].get("auth_success") is True]
+        failed_attempts = sum(max(1, int(e["attributes"].get("auth_attempts") or 0)) for e in failed)
+        observable = len(failed) + len(succeeded)
+        burst = _max_in_window([_epoch(e["observed_at"]) for e in zeek_ssh], SSH_WINDOW_SECONDS)
+        metrics = {"zeek_ssh_sessions": len(zeek_ssh), "failed_auth": len(failed), "failed_attempts": failed_attempts,
+                   "successful_auth": len(succeeded), "outcome_observable_sessions": observable,
+                   "max_sessions_in_window": burst, "window_seconds": SSH_WINDOW_SECONDS, "total_ssh_events": len(evs)}
+        if failed_attempts >= SSH_MIN_FAILED_ATTEMPTS:
+            excess = min(1.0, (failed_attempts - SSH_MIN_FAILED_ATTEMPTS) / (3 * SSH_MIN_FAILED_ATTEMPTS))
             add_signal(
                 key=f"{src}->{dst}",
                 detector="ssh_bruteforce",
-                rule="ssh_repeated_auth_failures",
-                title_en=f"Repeated SSH authentication attempts from {src} to {dst} ({len(evs)} events)",
-                title_tr=f"{src} kaynağından {dst} hedefine tekrarlı SSH kimlik doğrulama denemeleri ({len(evs)} olay)",
-                explanation_en=f"Observed {len(zeek_ssh)} Zeek SSH sessions ({len(failed)} failed auth) and {len(evs)} total SSH records.",
-                explanation_tr=f"{len(zeek_ssh)} Zeek SSH oturumu ({len(failed)} başarısız kimlik doğrulama) ve toplam {len(evs)} SSH kaydı gözlendi.",
-                severity="high",
-                confidence=0.91,
+                rule="ssh_failed_authentication",
+                title_en=f"Repeated failed SSH authentication from {src} to {dst} ({failed_attempts} inferred failures)",
+                title_tr=f"{src} kaynağından {dst} hedefine tekrarlı başarısız SSH kimlik doğrulaması ({failed_attempts} çıkarımsal başarısızlık)",
+                explanation_en=(f"Zeek inferred {failed_attempts} failed SSH authentication attempts in {len(failed)} sessions"
+                                + (f"; {len(succeeded)} session(s) were inferred successful, so a guess may have worked." if succeeded else ".")),
+                explanation_tr=(f"Zeek, {len(failed)} oturumda {failed_attempts} başarısız SSH kimlik doğrulama denemesi çıkardı"
+                                + (f"; {len(succeeded)} oturum başarılı görünüyor, bir tahmin tutmuş olabilir." if succeeded else ".")),
+                severity="high" if succeeded else "medium",
+                confidence=0.55 + 0.4 * excess,
                 src_ip=src,
                 dst_ip=dst,
                 dst_port=22,
@@ -546,13 +630,40 @@ def _run_detectors(events: list[dict]):
                 entity_kind="ip_pair",
                 ev_list=evs,
                 conditions=[
-                    {"id": "ssh_attempts", "metric": "zeek_ssh_sessions", "operator": ">=", "threshold": 10, "observed": len(zeek_ssh), "met": True, "required": True},
+                    {"id": "failed_attempts", "metric": "inferred_failed_attempts", "operator": ">=", "threshold": SSH_MIN_FAILED_ATTEMPTS, "observed": failed_attempts, "met": True, "required": True},
                 ],
-                metrics={"zeek_ssh_sessions": len(zeek_ssh), "failed_auth": len(failed), "total_ssh_events": len(evs)},
-                mitre=[{"technique": "T1110", "rationale": {"en": "Repeated SSH login attempts.", "tr": "Tekrarlı SSH giriş denemeleri."}}],
+                metrics=metrics,
+                mitre=[{"technique": "T1110", "rationale": {"en": "Repeated failed SSH logins inferred by Zeek.", "tr": "Zeek'in çıkardığı tekrarlı başarısız SSH girişleri."}}],
+            )
+        elif burst >= SSH_MIN_BURST_SESSIONS and observable * 2 < len(zeek_ssh):
+            add_signal(
+                key=f"{src}->{dst}",
+                detector="ssh_bruteforce",
+                rule="ssh_connection_burst",
+                title_en=f"SSH connection burst from {src} to {dst} ({burst} sessions in {SSH_WINDOW_SECONDS} s)",
+                title_tr=f"{src} kaynağından {dst} hedefine SSH bağlantı patlaması ({SSH_WINDOW_SECONDS} sn içinde {burst} oturum)",
+                explanation_en=(f"{burst} SSH sessions within {SSH_WINDOW_SECONDS} s. The login outcome was not observable for "
+                                f"{len(zeek_ssh) - observable} of {len(zeek_ssh)} sessions; this is a suspected attempt pattern, not a confirmed brute force."),
+                explanation_tr=(f"{SSH_WINDOW_SECONDS} sn içinde {burst} SSH oturumu. {len(zeek_ssh)} oturumun {len(zeek_ssh) - observable} tanesinde "
+                                "giriş sonucu gözlenemedi; bu doğrulanmış kaba kuvvet değil, şüpheli deneme örüntüsüdür."),
+                severity="low",
+                confidence=0.45,
+                src_ip=src,
+                dst_ip=dst,
+                dst_port=22,
+                domain=None,
+                entity_kind="ip_pair",
+                ev_list=evs,
+                conditions=[
+                    {"id": "burst_sessions", "metric": "max_sessions_in_window", "operator": ">=", "threshold": SSH_MIN_BURST_SESSIONS, "observed": burst, "met": True, "required": True},
+                    {"id": "outcome_unobservable", "metric": "outcome_observable_sessions", "operator": "<", "threshold": len(zeek_ssh) / 2, "observed": observable, "met": True, "required": True},
+                ],
+                metrics=metrics,
+                mitre=[],
             )
 
-    # 3. HTTP Beaconing (periodic HTTP requests to same host/dst >= 10)
+    # 3. HTTP beaconing: regular check-ins to one destination. Request count alone is not periodicity (a page load
+    #    fetches many resources from one server), so the reference interval-regularity test is required.
     http_by_pair = defaultdict(list)
     for e in events:
         if e["kind"] == "http":
@@ -560,32 +671,47 @@ def _run_detectors(events: list[dict]):
     for (src, dst), evs in sorted(http_by_pair.items()):
         detector_stats["beaconing"]["windows"] += 1
         zeek_http = [e for e in evs if e["engine"] == "zeek"]
-        if len(zeek_http) >= 10:
-            host = next((e["attributes"].get("host") for e in zeek_http if e["attributes"].get("host")), None)
-            add_signal(
-                key=f"{src}->{dst}",
-                detector="beaconing",
-                rule="periodic_http_beacon",
-                title_en=f"Periodic HTTP beaconing pattern from {src} to {dst} ({len(zeek_http)} requests)",
-                title_tr=f"{src} kaynağından {dst} hedefine periyodik HTTP işaretçi (beaconing) trafiği ({len(zeek_http)} istek)",
-                explanation_en=f"Observed {len(zeek_http)} regular HTTP requests from {src} to {dst} (host: {host or 'n/a'}).",
-                explanation_tr=f"{src} kaynağından {dst} hedefine {len(zeek_http)} düzenli HTTP isteği gözlendi (alan: {host or 'yok'}).",
-                severity="high",
-                confidence=0.86,
-                src_ip=src,
-                dst_ip=dst,
-                dst_port=80,
-                domain=str(host) if host else None,
-                entity_kind="ip_pair",
-                ev_list=evs,
-                conditions=[
-                    {"id": "beacon_count", "metric": "http_requests", "operator": ">=", "threshold": 10, "observed": len(zeek_http), "met": True, "required": True},
-                ],
-                metrics={"http_requests": len(zeek_http), "total_http_events": len(evs)},
-                mitre=[{"technique": "T1071.001", "rationale": {"en": "Periodic HTTP C2-like communication.", "tr": "Periyodik HTTP C2 benzeri iletişim."}}],
-            )
+        if len(zeek_http) < BEACON_MIN_CONNECTIONS:
+            continue
+        period = _periodicity([_epoch(e["observed_at"]) for e in zeek_http])
+        if not period["met"]:
+            continue
+        host = next((e["attributes"].get("host") for e in zeek_http if e["attributes"].get("host")), None)
+        tightness = 1.0 - period["cv"] / BEACON_MAX_CV
+        regularity = (period["regular_fraction"] - BEACON_MIN_REGULAR_FRACTION) / (1.0 - BEACON_MIN_REGULAR_FRACTION)
+        add_signal(
+            key=f"{src}->{dst}",
+            detector="beaconing",
+            rule="periodic_http_beacon",
+            title_en=f"Periodic HTTP check-ins from {src} to {dst} (every ~{period['median']:.0f} s, {len(zeek_http)} requests)",
+            title_tr=f"{src} kaynağından {dst} hedefine periyodik HTTP bağlantısı (~{period['median']:.0f} sn'de bir, {len(zeek_http)} istek)",
+            explanation_en=(f"{len(zeek_http)} HTTP requests to {dst} (host: {host or 'n/a'}) with median interval {period['median']} s, "
+                            f"{period['regular_fraction']:.0%} regular intervals, CV {period['cv']}. Periodicity alone does not identify malware: "
+                            "update checks and telemetry are periodic too."),
+            explanation_tr=(f"{dst} hedefine {len(zeek_http)} HTTP isteği (alan: {host or 'yok'}); medyan aralık {period['median']} sn, "
+                            f"düzenli aralık payı %{period['regular_fraction'] * 100:.0f}, CV {period['cv']}. Periyodiklik tek başına zararlı yazılım "
+                            "göstermez: güncelleme ve telemetri istekleri de periyodiktir."),
+            severity="low",
+            confidence=0.4 + 0.5 * (0.4 * max(0.0, tightness) + 0.3 * max(0.0, regularity)),
+            src_ip=src,
+            dst_ip=dst,
+            dst_port=zeek_http[0]["dst_port"] if zeek_http[0].get("dst_port") is not None else 80,
+            domain=str(host) if host else None,
+            entity_kind="ip_pair",
+            ev_list=evs,
+            conditions=[
+                {"id": "beacon_count", "metric": "http_requests", "operator": ">=", "threshold": BEACON_MIN_CONNECTIONS, "observed": len(zeek_http), "met": True, "required": True},
+                {"id": "median_interval", "metric": "median_interval_seconds", "operator": ">=", "threshold": BEACON_MIN_MEDIAN_SECONDS, "observed": period["median"], "met": True, "required": True},
+                {"id": "regular_fraction", "metric": "regular_fraction", "operator": ">=", "threshold": BEACON_MIN_REGULAR_FRACTION, "observed": period["regular_fraction"], "met": True, "required": True},
+                {"id": "interval_cv", "metric": "interval_cv", "operator": "<=", "threshold": BEACON_MAX_CV, "observed": period["cv"], "met": True, "required": True},
+            ],
+            metrics={"http_requests": len(zeek_http), "total_http_events": len(evs), "median_interval_seconds": period["median"],
+                     "regular_fraction": period["regular_fraction"], "interval_cv": period["cv"]},
+            mitre=[{"technique": "T1071.001", "rationale": {"en": "Regular HTTP check-ins, consistent with C2 polling.", "tr": "C2 yoklamasıyla tutarlı düzenli HTTP bağlantıları."}}],
+        )
 
-    # 4. DNS Tunneling & 5. DGA (Zeek dns.log)
+    # 4. DNS tunneling & 5. DGA (Zeek dns.log). Long names are grouped by parent domain: one tunnel writes many
+    #    unique long subdomains under one parent; unrelated long CDN names spread over many parents.
     dns_by_src = defaultdict(list)
     for e in events:
         if e["engine"] == "zeek" and e["kind"] == "dns":
@@ -593,24 +719,28 @@ def _run_detectors(events: list[dict]):
     for src, evs in sorted(dns_by_src.items()):
         detector_stats["dns_tunneling"]["windows"] += 1
         detector_stats["dga"]["windows"] += 1
-        long_queries = [e for e in evs if len(str(e["attributes"].get("query") or "")) >= 45]
+        long_by_parent = defaultdict(list)
+        for e in evs:
+            q = str(e["attributes"].get("query") or "").lower().rstrip(".")
+            if len(q) >= DNS_TUNNEL_MIN_QUERY_LENGTH and "." in q:
+                long_by_parent[".".join(q.split(".")[-2:])].append(e)
+        nx_names = {str(e["attributes"].get("query") or "").lower().rstrip(".") for e in evs
+                    if str(e["attributes"].get("rcode_name") or "").upper() == "NXDOMAIN"}
+        nx_names.discard("")
         nxdomains = [e for e in evs if str(e["attributes"].get("rcode_name") or "").upper() == "NXDOMAIN"]
-        high_ent = [
-            e for e in evs
-            if _shannon_entropy(str(e["attributes"].get("query") or "").split(".")[0]) >= 3.4
-            and len(str(e["attributes"].get("query") or "").split(".")[0]) >= 10
-        ]
-        if len(long_queries) >= 10:
-            sample_q = str(long_queries[0]["attributes"].get("query") or "")
-            parent = ".".join(sample_q.split(".")[-2:]) if "." in sample_q else sample_q
+        for parent, long_queries in sorted(long_by_parent.items()):
+            unique = {str(e["attributes"].get("query") or "").lower() for e in long_queries}
+            unique_ratio = round(len(unique) / len(long_queries), 4)
+            if len(long_queries) < DNS_TUNNEL_MIN_QUERIES or unique_ratio < DNS_TUNNEL_MIN_UNIQUE_RATIO:
+                continue
             add_signal(
                 key=f"tunnel:{src}:{parent}",
                 detector="dns_tunneling",
                 rule="dns_long_label_tunneling",
                 title_en=f"Suspected DNS tunneling from {src} toward {parent} ({len(long_queries)} long queries)",
                 title_tr=f"{src} kaynağından {parent} alanına olası DNS tünelleme ({len(long_queries)} uzun sorgu)",
-                explanation_en=f"Detected {len(long_queries)} high-length DNS queries (>=45 chars) from {src}.",
-                explanation_tr=f"{src} kaynağından 45 karakter ve üzeri {len(long_queries)} DNS sorgusu tespit edildi.",
+                explanation_en=f"{len(long_queries)} DNS queries of >= {DNS_TUNNEL_MIN_QUERY_LENGTH} characters under {parent} from {src}, {unique_ratio:.0%} of them unique.",
+                explanation_tr=f"{src} kaynağından {parent} altında {DNS_TUNNEL_MIN_QUERY_LENGTH} karakter ve üzeri {len(long_queries)} DNS sorgusu; %{unique_ratio * 100:.0f} kadarı benzersiz.",
                 severity="high",
                 confidence=0.89,
                 src_ip=src,
@@ -620,70 +750,83 @@ def _run_detectors(events: list[dict]):
                 entity_kind="domain",
                 ev_list=long_queries,
                 conditions=[
-                    {"id": "long_dns", "metric": "long_dns_queries", "operator": ">=", "threshold": 10, "observed": len(long_queries), "met": True, "required": True},
+                    {"id": "long_dns", "metric": "long_dns_queries", "operator": ">=", "threshold": DNS_TUNNEL_MIN_QUERIES, "observed": len(long_queries), "met": True, "required": True},
+                    {"id": "unique_ratio", "metric": "unique_long_query_ratio", "operator": ">=", "threshold": DNS_TUNNEL_MIN_UNIQUE_RATIO, "observed": unique_ratio, "met": True, "required": True},
                 ],
-                metrics={"long_dns_queries": len(long_queries), "total_dns_queries": len(evs)},
+                metrics={"long_dns_queries": len(long_queries), "unique_ratio": unique_ratio, "parent_domain": parent, "total_dns_queries": len(evs)},
                 mitre=[{"technique": "T1071.004", "rationale": {"en": "Encoded data over DNS subdomains.", "tr": "DNS alt alan adları üzerinden kodlanmış veri aktarımı."}}],
             )
-        if len(nxdomains) >= 10 or (len(high_ent) >= 15 and len(long_queries) < 10):
-            target_evs = nxdomains if len(nxdomains) >= 10 else high_ent
-            sample_q = str(target_evs[0]["attributes"].get("query") or "")
+        # DGA: many distinct failing names whose leftmost labels look random. A burst of NXDOMAIN for readable names
+        # (search-suffix expansion, a mistyped host) is not DGA-like and is not reported.
+        first_labels = [n.split(".")[0] for n in nx_names]
+        mean_entropy = round(sum(_shannon_entropy(lbl) for lbl in first_labels) / len(first_labels), 4) if first_labels else 0.0
+        if len(nx_names) >= DGA_MIN_NXDOMAIN_NAMES and mean_entropy >= DGA_MIN_MEAN_ENTROPY:
+            sample_q = str(nxdomains[0]["attributes"].get("query") or "")
             add_signal(
                 key=f"dga:{src}",
                 detector="dga",
                 rule="dns_high_entropy_nxdomain",
-                title_en=f"Suspected DGA domain lookups from {src} ({len(target_evs)} high-entropy/NXDOMAIN queries)",
-                title_tr=f"{src} kaynağında olası DGA alan adı sorguları ({len(target_evs)} yüksek entropili/NXDOMAIN sorgu)",
-                explanation_en=f"Observed {len(nxdomains)} NXDOMAIN and {len(high_ent)} high-entropy DNS lookups from {src}.",
-                explanation_tr=f"{src} kaynağında {len(nxdomains)} NXDOMAIN ve {len(high_ent)} yüksek entropili DNS sorgusu gözlendi.",
+                title_en=f"Suspected DGA domain lookups from {src} ({len(nx_names)} distinct high-entropy NXDOMAIN names)",
+                title_tr=f"{src} kaynağında olası DGA alan adı sorguları ({len(nx_names)} farklı yüksek entropili NXDOMAIN adı)",
+                explanation_en=f"{len(nx_names)} distinct names from {src} returned NXDOMAIN; mean leftmost-label entropy {mean_entropy}. DGA-like pattern, not a malware attribution.",
+                explanation_tr=f"{src} kaynağında {len(nx_names)} farklı ad NXDOMAIN döndü; en soldaki etiketin ortalama entropisi {mean_entropy}. DGA benzeri örüntü; zararlı yazılım atfı değildir.",
                 severity="medium",
                 confidence=0.83,
                 src_ip=src,
-                dst_ip=target_evs[0]["dst_ip"],
+                dst_ip=nxdomains[0]["dst_ip"],
                 dst_port=53,
                 domain=sample_q or None,
                 entity_kind="host",
-                ev_list=target_evs,
+                ev_list=nxdomains,
                 conditions=[
-                    {"id": "dga_queries", "metric": "nxdomain_or_high_entropy", "operator": ">=", "threshold": 10, "observed": len(target_evs), "met": True, "required": True},
+                    {"id": "dga_queries", "metric": "distinct_nxdomain_names", "operator": ">=", "threshold": DGA_MIN_NXDOMAIN_NAMES, "observed": len(nx_names), "met": True, "required": True},
+                    {"id": "label_entropy", "metric": "mean_label_entropy", "operator": ">=", "threshold": DGA_MIN_MEAN_ENTROPY, "observed": mean_entropy, "met": True, "required": True},
                 ],
-                metrics={"nxdomain_count": len(nxdomains), "high_entropy_count": len(high_ent)},
+                metrics={"nxdomain_count": len(nxdomains), "distinct_nxdomain_names": len(nx_names), "mean_label_entropy": mean_entropy},
                 mitre=[{"technique": "T1568.002", "rationale": {"en": "Algorithmically generated domain lookups.", "tr": "Algoritmik üretilmiş alan adı sorguları."}}],
             )
 
-    # 6. Outbound Data Transfer (Zeek conn.log large outbound bytes >= 1 MiB)
-    out_by_src = defaultdict(list)
+    # 6. Unusual outbound transfer (Zeek conn.log): an internal host sends a large, asymmetric volume to one external
+    #    peer. Internal-to-internal copies and large downloads are not uploads.
+    out_by_pair = defaultdict(list)
+    outbound_sources = set()
     for e in events:
-        if e["engine"] == "zeek" and e["kind"] == "flow":
-            orig_b = int(e["attributes"].get("orig_bytes") or 0)
-            if orig_b >= 50_000:
-                out_by_src[e["src_ip"]].append(e)
-    for src, evs in sorted(out_by_src.items()):
+        if e["engine"] == "zeek" and e["kind"] == "flow" and _is_internal(e["src_ip"]) and not _is_internal(e["dst_ip"]):
+            out_by_pair[(e["src_ip"], e["dst_ip"])].append(e)
+    for (src, dst), evs in sorted(out_by_pair.items()):
         detector_stats["outbound_transfer"]["windows"] += 1
         total_out = sum(int(e["attributes"].get("orig_bytes") or 0) for e in evs)
-        if total_out >= 1_000_000:
-            add_signal(
-                key=f"outbound:{src}",
-                detector="outbound_transfer",
-                rule="high_volume_outbound_transfer",
-                title_en=f"High-volume outbound transfer from {src} ({round(total_out / 1_048_576, 2)} MiB)",
-                title_tr=f"{src} kaynağından yüksek hacimli dışa veri aktarımı ({round(total_out / 1_048_576, 2)} MiB)",
-                explanation_en=f"Observed {total_out} outbound bytes across {len(evs)} flows from {src}.",
-                explanation_tr=f"{src} kaynağından {len(evs)} akışta toplam {total_out} bayt dışa veri aktarımı gözlendi.",
-                severity="high",
-                confidence=0.87,
-                src_ip=src,
-                dst_ip=evs[0]["dst_ip"],
-                dst_port=evs[0]["dst_port"],
-                domain=None,
-                entity_kind="host",
-                ev_list=evs,
-                conditions=[
-                    {"id": "outbound_bytes", "metric": "total_orig_bytes", "operator": ">=", "threshold": 1_000_000, "observed": total_out, "met": True, "required": True},
-                ],
-                metrics={"total_orig_bytes": total_out, "flow_count": len(evs)},
-                mitre=[{"technique": "T1041", "rationale": {"en": "Large outbound data volume.", "tr": "Yüksek hacimli dışa veri aktarımı."}}],
-            )
+        total_in = sum(int(e["attributes"].get("resp_bytes") or 0) for e in evs)
+        ratio = round(total_out / max(total_in, 1), 2)
+        if total_out < OUTBOUND_MIN_BYTES or ratio < OUTBOUND_MIN_UPLOAD_RATIO:
+            continue
+        heavy = [e for e in evs if int(e["attributes"].get("orig_bytes") or 0) > 0]
+        # The first signal per source keeps the per-source id used before Faz 5A; further peers get their own id.
+        out_key = f"outbound:{src}" if src not in outbound_sources else f"outbound:{src}:{dst}"
+        outbound_sources.add(src)
+        add_signal(
+            key=out_key,
+            detector="outbound_transfer",
+            rule="high_volume_outbound_transfer",
+            title_en=f"High-volume outbound transfer from {src} to {dst} ({round(total_out / 1_048_576, 2)} MiB)",
+            title_tr=f"{src} kaynağından {dst} hedefine yüksek hacimli dışa veri aktarımı ({round(total_out / 1_048_576, 2)} MiB)",
+            explanation_en=f"{total_out} bytes sent from {src} to external {dst} across {len(heavy)} flows, {ratio}x the reply volume. Volume anomaly, not an exfiltration verdict.",
+            explanation_tr=f"{src} kaynağından dış {dst} hedefine {len(heavy)} akışta {total_out} bayt gönderildi (yanıt hacminin {ratio} katı). Hacim anomalisi; veri sızdırma hükmü değildir.",
+            severity="medium",
+            confidence=0.6,
+            src_ip=src,
+            dst_ip=dst,
+            dst_port=heavy[0]["dst_port"],
+            domain=None,
+            entity_kind="host",
+            ev_list=heavy,
+            conditions=[
+                {"id": "outbound_bytes", "metric": "total_orig_bytes", "operator": ">=", "threshold": OUTBOUND_MIN_BYTES, "observed": total_out, "met": True, "required": True},
+                {"id": "upload_ratio", "metric": "orig_to_resp_ratio", "operator": ">=", "threshold": OUTBOUND_MIN_UPLOAD_RATIO, "observed": ratio, "met": True, "required": True},
+            ],
+            metrics={"total_orig_bytes": total_out, "total_resp_bytes": total_in, "upload_ratio": ratio, "flow_count": len(heavy)},
+            mitre=[{"technique": "T1041", "rationale": {"en": "Large asymmetric upload to an external host.", "tr": "Dış hosta büyük ve asimetrik yükleme."}}],
+        )
 
     # 7. Suricata IDS Signature Alerts (from eve.json event_type == "alert")
     # The same PCAP analysed twice (e.g. the recorded container run and a native Windows run) yields the same
@@ -699,15 +842,20 @@ def _run_detectors(events: list[dict]):
         alert_ev = group[0]
         sig_text = alert_ev.get("alert_signature") or "Suricata IDS Alert"
         sid = alert_ev["attributes"].get("signature_id", 0)
+        suricata_severity = int(alert_ev["attributes"].get("severity") or 3)
+        detector_stats["ids_signature"]["windows"] += 1
+        # Faz 5A: a signature match is its own detection stage. It used to be filed under "beaconing" with
+        # T1071.001 for every SID, which let any alert complete a beacon correlation chain. The signal id keeps
+        # its original namespace (SIGNAL_ID_NAMESPACE) so stored case state stays attached.
         add_signal(
             key=f"suricata-sid-{sid}-{alert_ev['id']}",
-            detector="beaconing",
+            detector="ids_signature",
             rule=f"suricata_sid_{sid}",
             title_en=f"Suricata IDS Signature [SID {sid}]: {sig_text}",
             title_tr=f"Suricata IDS İmzası [SID {sid}]: {sig_text}",
             explanation_en=f"Verified offline Suricata 8.0.8 rule match (SID {sid}, ruleset {alert_ev['source'].get('ruleset')}).",
             explanation_tr=f"Doğrulanmış çevrimdışı Suricata 8.0.8 kural eşleşmesi (SID {sid}, kural seti {alert_ev['source'].get('ruleset')}).",
-            severity="low",
+            severity={1: "high", 2: "medium"}.get(suricata_severity, "low"),
             confidence=0.95,
             src_ip=alert_ev["src_ip"],
             dst_ip=alert_ev["dst_ip"],
@@ -718,8 +866,9 @@ def _run_detectors(events: list[dict]):
             conditions=[
                 {"id": "suricata_sid", "metric": "signature_id", "operator": "==", "threshold": int(sid or 0), "observed": int(sid or 0), "met": True, "required": True},
             ],
-            metrics={"signature_id": int(sid or 0), "suricata_severity": int(alert_ev["attributes"].get("severity") or 3)},
-            mitre=[{"technique": "T1071.001", "rationale": {"en": "Matched Suricata HTTP inspection rule.", "tr": "Suricata HTTP inceleme kuralıyla eşleşti."}}],
+            metrics={"signature_id": int(sid or 0), "suricata_severity": suricata_severity},
+            # A technique is not inferred from a signature id; the rule text names what matched.
+            mitre=[],
         )
 
     signals.sort(key=lambda s: (s["window_end"], s["id"]), reverse=True)
@@ -761,6 +910,8 @@ def _correlate_incidents(signals: list[dict]):
             rules.append("dga_to_beacon")
         if "port_scan" in det_set and (det_set & {"beaconing", "dns_tunneling", "dga"}):
             rules.append("recon_to_suspicious_comm")
+        if "ids_signature" in det_set and len(det_set) > 1:
+            rules.append("signature_with_behavior")
         if not rules:
             rules.append("repeated_activity")
 
@@ -1108,6 +1259,7 @@ class LocalSocStore:
 
     def _load_persisted(self):
         self.state_load_error = False
+        self.retired_incident_patches = {}
         if self.state_path.is_file():
             try:
                 saved = json.loads(self.state_path.read_bytes())
@@ -1125,6 +1277,10 @@ class LocalSocStore:
                 for inc_id, patch in (saved.get("incidents") or {}).items():
                     if inc_id in self.incidents_by_id:
                         self.incidents_by_id[inc_id].update(patch)
+                    elif isinstance(patch, dict):
+                        # A corrected rule may stop deriving an incident. Its analyst state (notes, timeline,
+                        # disposition) is kept verbatim in the state file instead of being dropped on next save.
+                        self.retired_incident_patches[inc_id] = patch
                 for sid, sdata in (saved.get("sensors") or {}).items():
                     self.sensors_by_id[sid] = sdata
                 self.recent_changes = list(saved.get("recent_changes") or [])[:25]
@@ -1154,7 +1310,8 @@ class LocalSocStore:
             pass
 
     def _persist_state(self):
-        inc_patches = {}
+        inc_patches = {k: v for k, v in getattr(self, "retired_incident_patches", {}).items()
+                       if k not in self.incidents_by_id}
         for inc_id, inc in self.incidents_by_id.items():
             inc_patches[inc_id] = {
                 "status": inc["status"],
@@ -1383,11 +1540,12 @@ class LocalSocStore:
     def detections_catalog(self):
         meta = {
             "port_scan": ("Port Scan", "Port Taraması", "Detects vertical multi-port TCP probing.", "Dikey çoklu port TCP taramasını tespit eder.", ["zeek.conn"], ["vertical_port_scan"], ["T1046"]),
-            "ssh_bruteforce": ("SSH Brute Force", "SSH Kaba Kuvvet", "Detects repeated failed SSH authentication attempts.", "Tekrarlı başarısız SSH giriş denemelerini tespit eder.", ["zeek.ssh", "suricata.ssh"], ["ssh_repeated_auth_failures"], ["T1110"]),
-            "beaconing": ("HTTP Beaconing & IDS", "HTTP İşaretçi ve IDS", "Detects periodic HTTP C2 traffic and Suricata signature alerts.", "Periyodik HTTP C2 trafiğini ve Suricata imza bulgularını tespit eder.", ["zeek.http", "suricata.alert"], ["periodic_http_beacon", "suricata_sid_9000001"], ["T1071.001"]),
-            "dns_tunneling": ("DNS Tunneling", "DNS Tünelleme", "Detects unusually long encoded DNS queries.", "Olağandışı uzun kodlanmış DNS sorgularını tespit eder.", ["zeek.dns"], ["dns_long_label_tunneling"], ["T1071.004"]),
-            "dga": ("DGA Lookups", "DGA Alan Adı Sorguları", "Detects high-entropy or burst NXDOMAIN DNS lookups.", "Yüksek entropili veya yoğun NXDOMAIN DNS sorgularını tespit eder.", ["zeek.dns"], ["dns_high_entropy_nxdomain"], ["T1568.002"]),
-            "outbound_transfer": ("Outbound Data Transfer", "Dışa Veri Aktarımı", "Detects high-volume outbound byte transfers.", "Yüksek hacimli dışa veri aktarımlarını tespit eder.", ["zeek.conn"], ["high_volume_outbound_transfer"], ["T1041"]),
+            "ssh_bruteforce": ("SSH Brute Force", "SSH Kaba Kuvvet", "Failed SSH logins inferred by Zeek; connection bursts with unobservable outcome are reported as low-severity suspicion only.", "Zeek'in çıkardığı başarısız SSH girişleri; sonucu gözlenemeyen bağlantı patlamaları yalnız düşük önemli şüphe olarak raporlanır.", ["zeek.ssh", "suricata.ssh"], ["ssh_failed_authentication", "ssh_connection_burst"], ["T1110"]),
+            "beaconing": ("HTTP Beaconing", "HTTP İşaretçi", "Detects regular HTTP check-ins (interval regularity, not request count).", "Düzenli HTTP bağlantılarını tespit eder (istek sayısı değil, aralık düzenliliği).", ["zeek.http"], ["periodic_http_beacon"], ["T1071.001"]),
+            "dns_tunneling": ("DNS Tunneling", "DNS Tünelleme", "Detects many unique long DNS queries under one parent domain.", "Tek üst alan altında çok sayıda benzersiz uzun DNS sorgusunu tespit eder.", ["zeek.dns"], ["dns_long_label_tunneling"], ["T1071.004"]),
+            "dga": ("DGA Lookups", "DGA Alan Adı Sorguları", "Detects bursts of distinct high-entropy NXDOMAIN names.", "Farklı ve yüksek entropili NXDOMAIN adı patlamalarını tespit eder.", ["zeek.dns"], ["dns_high_entropy_nxdomain"], ["T1568.002"]),
+            "outbound_transfer": ("Outbound Data Transfer", "Dışa Veri Aktarımı", "Detects large asymmetric uploads from an internal host to one external peer.", "İç bir hosttan tek dış uca büyük ve asimetrik yüklemeleri tespit eder.", ["zeek.conn"], ["high_volume_outbound_transfer"], ["T1041"]),
+            "ids_signature": ("Suricata Signature", "Suricata İmzası", "Verified offline Suricata rule matches, kept as their own stage.", "Doğrulanmış çevrimdışı Suricata kural eşleşmeleri; ayrı bir aşama olarak tutulur.", ["suricata.alert"], ["suricata_sid_*"], []),
         }
         detectors = []
         for det_id, (n_en, n_tr, d_en, d_tr, tel, rules, techs) in meta.items():

@@ -1,0 +1,43 @@
+{
+  "schema": "agnobet-preregistration-v1",
+  "detector": "ddos_relative_window",
+  "registeredAt": "2026-12-11",
+  "purpose": "Fix the configurations to be tested BEFORE any new benign or attack data is collected, so that no parameter is chosen on the record that evaluates it.",
+  "frozenReference": {
+    "detectorFileSha256": "ed6245b9be93d73beba5ce39c446ec91a0e494dba10175d29c31bbe50235e971",
+    "threshold": 3.1596,
+    "scoreFormula": "0.50*max(0,log_pps_ratio) + 0.30*max(0,log_tuples_ratio) + 0.20*log1p(pps_over_p90) + 0.50*proto_l1_drift",
+    "offlineReproduction": {
+      "experimentsJsonSha256": "d815b722ae21480465d6566a26e54acff98bd7ac2de02259142d1d27de32e32d",
+      "rerunOn": "2026-12-11",
+      "identicalToStoredResult": true
+    }
+  },
+  "configurations": {
+    "C0_current": {"warmupWindows": 12, "freezeAfterWarmup": true, "persistenceK": 1},
+    "C1_persistence": {"warmupWindows": 12, "freezeAfterWarmup": true, "persistenceK": 2},
+    "C2_longer_warmup": {"warmupWindows": 24, "freezeAfterWarmup": true, "persistenceK": 2},
+    "C3_adaptive_baseline": {"warmupWindows": 24, "freezeAfterWarmup": false, "contaminationGate": "3 x p90 (existing TargetBaseline.update)", "persistenceK": 2}
+  },
+  "notTested": {
+    "absoluteRateFloor": "rejected in Faz 4 (E5): removes HOIC and 2017 DDoS entirely",
+    "persistenceK4": "rejected: chosen by looking at the 3-window Wi-Fi episode",
+    "sourceDiversityGate": "not separating on recorded data: 2017 Friday DDoS median visibly distinct sources = 2 (NAT), Wi-Fi windows did not record the field"
+  },
+  "dataRequired": {
+    "benign": "user-consented passive sessions, v2 ledger (per-window score, baseline summary, protocol shares, tuples, sources; no addresses)",
+    "conditions": ["web", "file_transfer", "media", "idle"],
+    "minimumSessions": 4,
+    "minimumHours": 7.4,
+    "attack": "isolated lab only (attackLabRequired), user-owned devices, no public network; or a third independent offline dataset"
+  },
+  "acceptance": {
+    "fprUpper95": "<= 1% with dependence-corrected n_eff",
+    "falseAlarmsPerHourUpper95": "<= 0.5",
+    "effectiveWindows": ">= 300",
+    "offlineRecallFloor": "C1-C3 must keep window recall within 2 percentage points of C0 on HOIC, LOIC-UDP and 2017 Friday DDoS (C0: 93.64%, 100%, 92.75%)",
+    "reportEpisodesAndWindowsSeparately": true
+  },
+  "liveAlert": false,
+  "gate": "shadow_ready"
+}
