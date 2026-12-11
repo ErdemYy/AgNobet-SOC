@@ -27,6 +27,7 @@ from soc_api import RESPONSES
 from soc_contract import build_soc_event, resolve_detection_conflicts
 from soc_engine import LocalSocStore, USERNAME_RE
 import capture_pipeline
+import capture_service
 import ids_engines
 from windows_budget import MIB, HOST_RESERVE, COMMIT_RESERVE, keep_running, snapshot
 
@@ -117,9 +118,16 @@ class LabServer(ThreadingHTTPServer):
                                on_merge=self.soc.refresh_live_alert)
         self.capture.ids_sink = self.ids.ingest
         self.consents = ConsentStore(profile / "capture-consents.json")
-        # Raw-PCAP-to-disk consents are a separate store; Phase 4B exposes no route that creates or redeems one.
+        # Raw-PCAP-to-disk consents are a separate store, redeemed only by the admin spool start (Phase 4C).
         self.spool_consents = capture_pipeline.SpoolConsentStore(profile / "pcap-spool-consents.json")
         self.profile_dir = profile
+        # One capture, its optional spool and the lab_live path. Construction recovers an unfinished session from
+        # disk and starts nothing: no dumpcap, no engine, no WSL.
+        self.spool = capture_service.SpoolService(profile, self.capture, self.consents, self.spool_consents, self.soc,
+                                                  reserve=self.reserve)
+        self.spool_stop = threading.Event()
+        self.spool_tick_error = None
+        threading.Thread(target=self.spool_loop, daemon=True).start()
         self.validation = ValidationStore(profile / "validation")
         self.capture.session_sink = self.finish_session
         self.ids_slot = threading.Lock()
@@ -132,6 +140,19 @@ class LabServer(ThreadingHTTPServer):
         except FileExistsError:
             pass
         self.replay_mask = hmac_mask(key_path.read_bytes())
+
+    def spool_loop(self):
+        while not self.spool_stop.wait(5):
+            try:
+                self.spool.tick()
+                self.spool_tick_error = None
+            except Exception as exc:  # noqa: BLE001 - reported in the spool health view, never silent
+                self.spool_tick_error = type(exc).__name__
+
+    def server_close(self):
+        self.spool_stop.set()
+        self.spool.shutdown()
+        super().server_close()
 
     @staticmethod
     def user(role):
@@ -526,7 +547,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, self.server.soc.unified_summary())
             if path == IDS + "/spool":
                 return self.reply(200, capture_pipeline.spool_status(self.server.profile_dir,
-                                                                     self.server.spool_consents))
+                                                                     self.server.spool_consents,
+                                                                     self.server.spool.pipeline))
+            if path == IDS + "/spool/health":
+                return self.reply(200, self.server.spool.health() | {"tickError": self.server.spool_tick_error})
+            if path == IDS + "/spool/consents":
+                if user["role"] != "admin":
+                    return self.error(403, "forbidden")
+                return self.reply(200, {"items": self.server.spool_consents.list()})
             if path == IDS + "/alerts":
                 source = params.get("source", "")
                 status = params.get("status", "")
@@ -755,6 +783,8 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/auth/logout":
                 del self.server.sessions[token]
                 if user["role"] == "admin":
+                    if self.server.spool.pipeline.state == "capturing":
+                        self.server.spool.stop(user, "session_ended")
                     self.server.capture.stop("session_ended")
                 self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="auth.logout", outcome="success")
                 return self.reply(204, cookie="")
@@ -855,6 +885,9 @@ class Handler(BaseHTTPRequestHandler):
         # Windows capture & shutdown (admin only)
         if path not in (MODELS + "/infer", REPLAY):
             if user["role"] != "admin":
+                if path.startswith(IDS + "/spool"):
+                    self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.spool",
+                                                 outcome="denied", details={"path": path})
                 return self.error(403, "forbidden")
             return self.capture_action(path, body, user)
         try:
@@ -877,6 +910,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def capture_action(self, path, body, user=None):
         capture = self.server.capture
+        spool = self.server.spool
+        if path.startswith(IDS + "/spool/"):
+            if path == IDS + "/spool/consents":
+                return self.reply(*spool.grant(body, user))
+            if path.startswith(IDS + "/spool/consents/") and path.endswith("/revoke") and body == {}:
+                return self.reply(*spool.revoke(unquote(path.removeprefix(IDS + "/spool/consents/")
+                                                         .removesuffix("/revoke")), user))
+            if path == IDS + "/spool/start":
+                return self.reply(*spool.start(body, user))
+            if path == IDS + "/spool/stop" and body == {}:
+                return self.reply(*spool.stop(user))
+            if path == IDS + "/spool/finalize":
+                return self.reply(*spool.finalize(body, user))
+            return self.error(404, "not_found")
         try:
             if path == LIVE + "/consents":
                 code, payload = self.server.consents.create(body, user, capture.adapters)

@@ -173,11 +173,18 @@ def _count_eve(eve):
     return count
 
 
+def _lab_live_accepted() -> bool:
+    """Isolated loopback lab chunks are analysed only while the reviewed publish switch is on (Phase 4C)."""
+    import ids_engines
+
+    return ids_engines.LAB_LIVE_PUBLISH_ENABLED is True
+
+
 def analyze(pcap, runs_dir, *, origin, classification, exe=None, profile_dir=PROFILE_DIR, rules=RULES_FILE,
             display_name=None, timeout=TIMEOUT_S):
     """Analyse ``pcap`` offline and publish a run directory under ``runs_dir``. A failed analysis raises and
     publishes no manifest, so the SOC never loads a partial run."""
-    if origin not in EVIDENCE_ORIGINS:
+    if origin not in EVIDENCE_ORIGINS and not (origin == "lab_live" and _lab_live_accepted()):
         raise ValueError(f"native Suricata analyses recorded PCAPs only; origin {origin!r} is not offline")
     pcap = Path(pcap)
     if not pcap.is_file():

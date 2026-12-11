@@ -58,6 +58,36 @@ LIVE_ORIGINS = ("live", "lab_live", "offline_replay")
 # Origins a packaged offline Suricata/Zeek evidence run may carry (agnobet_ingest Classification).
 EVIDENCE_ORIGINS = ("lab_simulation", "pcap_replay")
 SIGNAL_ORIGIN_KEYS = ("derived", "lab_simulation", "live", "lab_live", "offline_replay")
+# Phase 4C final integration: engine runs of the isolated Npcap loopback lab (origin "lab_live") reach the SOC only
+# through this second, independent switch (the first is ids_engines.LAB_LIVE_PUBLISH_ENABLED). Both stay False until
+# the person approves the live lab acceptance. Physical "live" engine runs are refused whatever the switches say.
+LAB_LIVE_RUNS_ENABLED = False
+LAB_LIVE_ENGINE_VERSIONS = {"suricata": "8.0.8", "zeek": "9.0.2"}
+LAB_LIVE_CLASSIFICATION = "isolated_lab_capture"
+
+
+def lab_live_run_problems(manifest: dict) -> list[str]:
+    """Why a lab_live engine run may not be published; empty when every check passes."""
+    problems = []
+    if not LAB_LIVE_RUNS_ENABLED:
+        problems.append("lab_live_runs_disabled")
+    if manifest.get("origin") != "lab_live":
+        problems.append("not_lab_live")
+    if manifest.get("classification") != LAB_LIVE_CLASSIFICATION:
+        problems.append("classification_mismatch")
+    gate = manifest.get("lab_live_publish") or {}
+    if (gate.get("decision") or {}).get("allowed") is not True:
+        problems.append("publish_decision_missing")
+    sha = (manifest.get("pcap") or {}).get("sha256")
+    if not (isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{64}", sha)) or gate.get("chunk_sha256") != sha:
+        problems.append("evidence_hash_mismatch")
+    engines = manifest.get("engines") or {}
+    suri, zeek = engines.get("suricata") or {}, engines.get("zeek") or {}
+    if suri.get("status") != "succeeded" or suri.get("version") != LAB_LIVE_ENGINE_VERSIONS["suricata"]:
+        problems.append("suricata_version_not_pinned")
+    if zeek.get("status") == "succeeded" and zeek.get("version") != LAB_LIVE_ENGINE_VERSIONS["zeek"]:
+        problems.append("zeek_version_not_pinned")
+    return problems
 LIVE_INCIDENT_RULE = "live_alert_escalation"
 LIVE_INCIDENT_MIN_SEVERITY = "medium"
 LIVE_EVIDENCE_SENSOR = "agnobet-live-ids"
@@ -230,11 +260,15 @@ def _discover_run_dirs(root: Path, extra: tuple[Path, ...] = ()) -> list[Path]:
     return found
 
 
-def _parse_run_events(run_dir: Path):
+def _parse_run_events(run_dir: Path, *, allow_lab_live: bool = False):
     manifest = json.loads((run_dir / "manifest.json").read_bytes())
     run_id = manifest["run_id"]
     origin = manifest.get("origin", "lab_simulation")
-    if origin not in EVIDENCE_ORIGINS:
+    if origin == "lab_live" and allow_lab_live:
+        problems = lab_live_run_problems(manifest)
+        if problems:
+            raise ValueError(f"lab_live run {run_dir.name} refused: {','.join(problems)}")
+    elif origin not in EVIDENCE_ORIGINS:
         # Packaged Suricata/Zeek evidence is offline by construction; a live label here would
         # count recorded packets as live traffic, so the bundle is refused instead.
         raise ValueError(f"evidence run {run_dir.name}: origin {origin!r} is not an offline origin")
@@ -1196,6 +1230,22 @@ class LocalSocStore:
             run_item, run_events = _parse_run_events(run_dir)
             self.runs[run_item["id"]] = run_item
             self.events.extend(run_events)
+        # Isolated loopback lab engine runs live apart from offline runs; they are read only with the switch on,
+        # and a run that fails a check is withheld (counted with its reason), never loaded half-way.
+        self.lab_live_runs_dir = profile / "lab_live_runs"
+        self.lab_live_withheld = []
+        if self.lab_live_runs_dir.is_dir():
+            for run_dir in sorted(p for p in self.lab_live_runs_dir.iterdir() if (p / "manifest.json").is_file()):
+                if not LAB_LIVE_RUNS_ENABLED:
+                    self.lab_live_withheld.append({"run": run_dir.name, "reason": "lab_live_runs_disabled"})
+                    continue
+                try:
+                    run_item, run_events = _parse_run_events(run_dir, allow_lab_live=True)
+                except (ValueError, KeyError, OSError) as exc:
+                    self.lab_live_withheld.append({"run": run_dir.name, "reason": str(exc)[:200]})
+                    continue
+                self.runs[run_item["id"]] = run_item
+                self.events.extend(run_events)
         self.events.sort(key=lambda e: (e["observed_at"], e["id"]), reverse=True)
         self.events_by_id = {e["id"]: e for e in self.events}
 
@@ -1929,11 +1979,11 @@ class LocalSocStore:
             }
 
     # ------------------------------------------------------------ Offline engine runs (Faz 4A)
-    def add_run(self, run_dir: Path) -> dict:
+    def add_run(self, run_dir: Path, *, allow_lab_live: bool = False) -> dict:
         """Load one newly published offline run. Event ids are deterministic per run, so a run that is already
         loaded adds nothing; existing incidents keep their case state (assignee, status, notes). A loaded run that
         gained a second engine in place (Zeek added to a Suricata-only run) adds only the new engine's records."""
-        item, run_events = _parse_run_events(Path(run_dir))
+        item, run_events = _parse_run_events(Path(run_dir), allow_lab_live=allow_lab_live)
         with self.lock:
             fresh = [e for e in run_events if e["id"] not in self.events_by_id]
             if item["id"] in self.runs and not fresh:

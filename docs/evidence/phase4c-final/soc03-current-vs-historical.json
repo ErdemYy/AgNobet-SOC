@@ -1,0 +1,30 @@
+{
+  "schema": "agnobet-soc03-counts-v1",
+  "recordedAt": "2026-12-11",
+  "historical": {
+    "source": "docs/evidence/claude-full-completion/windows-acceptance.json (socReal, unchanged)",
+    "telemetryEvents": 861,
+    "signals": 8,
+    "incidents": 8,
+    "detectorGeneration": "before Phase 5A"
+  },
+  "current": {
+    "source": "LocalSocStore on a fresh profile, packaged lab_simulation runs (test_phase4c_final_regression.py)",
+    "telemetryEvents": 861,
+    "signals": 8,
+    "incidents": 7,
+    "incidentSeverity": {"high": 1, "medium": 3, "low": 3},
+    "signalsByRule": {
+      "port_scan.vertical_port_scan": 1,
+      "port_scan.horizontal_port_scan": 1,
+      "ssh_bruteforce.ssh_connection_burst": 1,
+      "beaconing.periodic_http_beacon": 1,
+      "dns_tunneling.dns_long_label_tunneling": 1,
+      "dga.dns_high_entropy_nxdomain": 1,
+      "outbound_transfer.high_volume_outbound_transfer": 1,
+      "ids_signature.suricata_sid_9000001": 1
+    },
+    "detectorGeneration": "Phase 5A fixes + Phase 5B horizontal scan"
+  },
+  "note": "Same signal total, different composition: Phase 5A merged duplicate signals (8 -> 7), Phase 5B added the horizontal scan (7 -> 8). The horizontal scan joins the existing 10.30.0.66 incident, so incidents stay 7. The acceptance script checks thresholds (>= 6), so both pass; a new packaged acceptance should record 861/8/7."
+}

@@ -605,8 +605,9 @@ class CapturePipeline:
             if self.dirs is not None:
                 self._seal(producer_running=False)
 
-    def tick(self):
-        """One guard + seal + analyse + retention pass."""
+    def tick(self, analyse: bool = True):
+        """One guard + seal + analyse + retention pass. ``analyse=False`` seals and sweeps only: no engine runs
+        (the server keeps engines unarmed until an administrator starts a consented spool session)."""
         with self.lock:
             if self.dirs is None:
                 return
@@ -626,19 +627,19 @@ class CapturePipeline:
                 elif self.disk_free(self.root) < DISK_FLOOR:
                     self.stop("disk_reserve")
             self._seal(producer_running=self.state == "capturing" and self.producer.running())
-            if not self.analysis_paused:
+            if analyse and not self.analysis_paused:
                 self._process()
                 self._complete_partials()
             self._retention_sweep()
 
-    def finalize(self) -> dict:
+    def finalize(self, analyse: bool = True) -> dict:
         """Stop, drain the queue and remove transient directories. Retained/quarantined chunks stay until their
         retention expires; they are listed, never silently removed."""
         with self.lock:
             if self.dirs is None:
                 return {"clean": True, "remaining": []}
             self.stop(self.stop_reason or "finalized")
-            if not self.analysis_paused:
+            if analyse and not self.analysis_paused:
                 self._process()
                 self._complete_partials()
             self._retention_sweep()
@@ -886,7 +887,8 @@ class CapturePipeline:
 
 
 def spool_status(profile: Path, consents: SpoolConsentStore | None, pipeline: CapturePipeline | None = None) -> dict:
-    """What the SOC shows. Phase 4B has no route that starts a spool: the producer state is reported, not faked."""
+    """What the SOC shows. Only the admin spool start (capture_service, Phase 4C) attaches a spool; the producer
+    state is reported, not faked."""
     granted = [c for c in (consents.list() if consents else []) if c["state"] == "active"]
     return {
         "raw_pcap_consent": {"granted": bool(granted), "active": len(granted)},

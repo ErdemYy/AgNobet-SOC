@@ -257,6 +257,9 @@ def analyze_offline(pcap, runs_dir, *, origin, classification, display_name=None
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest["engines"]["zeek"] = zeek_record
         manifest["unified"] = {"contract": "agnobet-ids-engines-v1", "duration_s": round(time.perf_counter() - t0, 3)}
+        if origin == "lab_live":
+            # The SOC re-checks this record (soc_engine.lab_live_run_problems) before it loads the run.
+            manifest["lab_live_publish"] = {"decision": dict(lab_live_decision), "chunk_sha256": pcap_sha}
         tmp_manifest = run_dir / "manifest.json.tmp"
         tmp_manifest.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         os.replace(tmp_manifest, manifest_path)
@@ -322,7 +325,9 @@ def complete_zeek(pcap, run_dir, *, zeek=None, zeek_state=None, state_dir=None) 
 def _complete_zeek_locked(pcap: Path, run_dir: Path, zeek_fn, state_dir) -> dict:
     manifest_path = run_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("origin") not in soc_engine.EVIDENCE_ORIGINS:
+    lab_live_ok = (manifest.get("origin") == "lab_live" and LAB_LIVE_PUBLISH_ENABLED
+                   and ((manifest.get("lab_live_publish") or {}).get("decision") or {}).get("allowed") is True)
+    if manifest.get("origin") not in soc_engine.EVIDENCE_ORIGINS and not lab_live_ok:
         raise ValueError(f"origin {manifest.get('origin')!r} is not offline")
     if (manifest.get("pcap") or {}).get("sha256") != _sha256(pcap):
         raise ns.NativeSuricataError("pcap_hash_mismatch")

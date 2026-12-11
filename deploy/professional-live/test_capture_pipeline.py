@@ -634,7 +634,8 @@ def test_zeek_completion_rehashes_the_retained_chunk_and_retention_still_applies
     pl2.stop("x")
     pl2.tick()
     assert (pl2.dirs["retained"] / "chunk-000001.pcap").exists()
-    now[0] += pl2.policy.retention_s + 1
+    # Retention compares the fake clock with the real file mtime: advance from now, not from the test's start.
+    now[0] = time.time() + pl2.policy.retention_s + 1
     pl2.tick()
     assert not (pl2.dirs["retained"] / "chunk-000001.pcap").exists()
     assert pl2.ledger.entries()[-1]["reason"] == "retention_expired_retained"

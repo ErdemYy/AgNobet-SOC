@@ -1,8 +1,8 @@
 /**
  * Capture pipeline status (`/api/v1/windows/ids/spool`).
  *
- * Raw PCAP to disk needs its own consent; Phase 4B exposes no route that grants one or starts a producer, so the
- * normal state is "no consent, producer not started". Every counter comes from the metadata-only ledger. A payload
+ * Raw PCAP to disk needs its own consent. Only the admin spool start (Phase 4C, gated by the lab_live publish
+ * decision, which is closed by default) attaches a producer, so the normal state is "no consent, producer idle". Every counter comes from the metadata-only ledger. A payload
  * that claims persistent raw PCAP, packet bytes in the ledger or live publishing is rejected rather than shown.
  */
 import type { RequestFn } from "./api";
