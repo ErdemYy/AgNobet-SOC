@@ -74,6 +74,8 @@ export function SessionProvider({
         csrfToken: csrfRef.current,
         parse: init.parse,
         signal: init.signal,
+        uploadName: init.uploadName,
+        timeoutMs: init.timeoutMs,
         fetchImpl,
       });
       if (!result.ok && isUnauthorized(result.failure)) expire();

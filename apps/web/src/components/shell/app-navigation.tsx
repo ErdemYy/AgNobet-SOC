@@ -75,7 +75,7 @@ export function AppNavigation({ labels, locale, user, links, pathname, signOut, 
           {l.href === "/admin/users" && <p className="soc-nav-group">{labels.nav.administration}</p>}
           <Link href={l.href} data-testid={l.testId} aria-current={current?.href === l.href ? "page" : undefined}
             onClick={() => setOpen(false)} className="soc-nav-link">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICONS[({"/orbital": 4, "/live": 1, "/model-lab": 5, "/admin/users": 7, "/admin/audit": 8} as Record<string, number>)[l.href] ?? i]} /></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICONS[({"/orbital": 4, "/live": 1, "/model-lab": 5, "/admin/users": 7, "/admin/audit": 8, "/demo": 3} as Record<string, number>)[l.href] ?? i]} /></svg>
             <span>{l.label}</span><span className="soc-nav-active" aria-hidden />
           </Link>
         </li>)}</ul>

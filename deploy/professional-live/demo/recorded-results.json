@@ -1,0 +1,241 @@
+{
+  "incidents": [
+    {
+      "mitre": [
+        "T1071.004"
+      ],
+      "rules": [
+        "repeated_activity"
+      ],
+      "severity": "high",
+      "signals": 1
+    },
+    {
+      "mitre": [],
+      "rules": [
+        "repeated_activity"
+      ],
+      "severity": "low",
+      "signals": 1
+    },
+    {
+      "mitre": [
+        "T1071.001"
+      ],
+      "rules": [
+        "repeated_activity"
+      ],
+      "severity": "low",
+      "signals": 1
+    },
+    {
+      "mitre": [],
+      "rules": [
+        "repeated_activity"
+      ],
+      "severity": "low",
+      "signals": 1
+    },
+    {
+      "mitre": [
+        "T1046"
+      ],
+      "rules": [
+        "repeated_activity"
+      ],
+      "severity": "medium",
+      "signals": 2
+    },
+    {
+      "mitre": [
+        "T1568.002"
+      ],
+      "rules": [
+        "repeated_activity"
+      ],
+      "severity": "medium",
+      "signals": 1
+    },
+    {
+      "mitre": [
+        "T1041"
+      ],
+      "rules": [
+        "repeated_activity"
+      ],
+      "severity": "medium",
+      "signals": 1
+    }
+  ],
+  "note": "Earlier real engine analyses of the catalogued recordings. Shown as recorded, never as new.",
+  "recordedAt": "2026-12-11",
+  "runs": {
+    "detection-scenarios": {
+      "classification": "lab_fixture",
+      "engines": {
+        "suricata": {
+          "logFiles": {
+            "eve.json": 475
+          },
+          "status": "succeeded",
+          "version": "8.0.8"
+        },
+        "zeek": {
+          "logFiles": {
+            "conn.log": 232,
+            "dns.log": 81,
+            "http.log": 24,
+            "packet_filter.log": 1,
+            "ssh.log": 25,
+            "weird.log": 1
+          },
+          "status": "succeeded",
+          "version": "9.0.1"
+        }
+      },
+      "eventKinds": {
+        "dns": 243,
+        "flow": 464,
+        "http": 48,
+        "other": 32,
+        "ssh": 50
+      },
+      "events": 837,
+      "manifestSha256": "9c36f3ef839e24f9ba63df51f6811531470cc66b9e09c03c869bb605bc34fc7c",
+      "origin": "lab_simulation",
+      "pcapSha256": "30fd99cb5954f08422041f44e372a852fb66c9eda243a432e78a2060a2439ed5",
+      "runId": "ed147e2d-03dc-43b5-8c31-e93847e42f47",
+      "signals": [
+        {
+          "detectedAt": "2026-02-01T09:17:40.714001Z",
+          "detector": "beaconing",
+          "evidence": 24,
+          "mitre": [
+            "T1071.001"
+          ],
+          "rule": "periodic_http_beacon",
+          "severity": "low"
+        },
+        {
+          "detectedAt": "2026-02-01T09:06:02.002000Z",
+          "detector": "dga",
+          "evidence": 15,
+          "mitre": [
+            "T1568.002"
+          ],
+          "rule": "dns_high_entropy_nxdomain",
+          "severity": "medium"
+        },
+        {
+          "detectedAt": "2026-02-01T09:04:58.002000Z",
+          "detector": "dns_tunneling",
+          "evidence": 40,
+          "mitre": [
+            "T1071.004"
+          ],
+          "rule": "dns_long_label_tunneling",
+          "severity": "high"
+        },
+        {
+          "detectedAt": "2026-02-01T09:25:00.002000Z",
+          "detector": "outbound_transfer",
+          "evidence": 1,
+          "mitre": [
+            "T1041"
+          ],
+          "rule": "high_volume_outbound_transfer",
+          "severity": "medium"
+        },
+        {
+          "detectedAt": "2026-02-01T09:00:02.060003Z",
+          "detector": "port_scan",
+          "evidence": 30,
+          "mitre": [
+            "T1046"
+          ],
+          "rule": "horizontal_port_scan",
+          "severity": "medium"
+        },
+        {
+          "detectedAt": "2026-02-01T09:00:01.160007Z",
+          "detector": "port_scan",
+          "evidence": 40,
+          "mitre": [
+            "T1046"
+          ],
+          "rule": "vertical_port_scan",
+          "severity": "medium"
+        },
+        {
+          "detectedAt": "2026-02-01T09:03:10.014001Z",
+          "detector": "ssh_bruteforce",
+          "evidence": 50,
+          "mitre": [],
+          "rule": "ssh_connection_burst",
+          "severity": "low"
+        }
+      ]
+    },
+    "lab-fixture": {
+      "classification": "lab_fixture",
+      "engines": {
+        "suricata": {
+          "logFiles": {
+            "eve.json": 13
+          },
+          "status": "succeeded",
+          "version": "8.0.8"
+        },
+        "zeek": {
+          "logFiles": {
+            "conn.log": 6,
+            "dns.log": 2,
+            "files.log": 1,
+            "http.log": 1,
+            "packet_filter.log": 1,
+            "ssh.log": 1,
+            "ssl.log": 1
+          },
+          "status": "succeeded",
+          "version": "9.0.1"
+        }
+      },
+      "eventKinds": {
+        "dns": 6,
+        "flow": 12,
+        "http": 2,
+        "ids_alert": 1,
+        "ssh": 2,
+        "tls": 1
+      },
+      "events": 24,
+      "manifestSha256": "28cd570d99ba207487624105ce7212f3a380dedd6b2f7ec1fbf1451eea02b3f1",
+      "origin": "lab_simulation",
+      "pcapSha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+      "runId": "596049a4-2fd3-4173-b3c3-377437254190",
+      "signals": [
+        {
+          "detectedAt": "2026-01-15T10:00:00.068001Z",
+          "detector": "ids_signature",
+          "evidence": 1,
+          "mitre": [],
+          "rule": "suricata_sid_9000001",
+          "severity": "low"
+        }
+      ]
+    }
+  },
+  "schema": "agnobet-demo-recorded-v1",
+  "udpIcmpShadow": {
+    "source": "docs/evidence/threat-detection-phase5b/udp-icmp-shadow-eval.json",
+    "total": {
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 7036,
+      "tp": 409
+    }
+  }
+}

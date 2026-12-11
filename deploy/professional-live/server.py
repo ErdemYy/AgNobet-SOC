@@ -28,6 +28,7 @@ from soc_contract import build_soc_event, resolve_detection_conflicts
 from soc_engine import LocalSocStore, USERNAME_RE
 import capture_pipeline
 import capture_service
+import demo_studio
 import ids_engines
 from windows_budget import MIB, HOST_RESERVE, COMMIT_RESERVE, keep_running, snapshot
 
@@ -42,6 +43,7 @@ EVIDENCE_LIMIT = 64 * 1024
 LIVE = "/windows/live"
 MODELS = "/windows/models"
 REPLAY = "/windows/replay"
+DEMO = "/demo"
 IDS = "/windows/ids"
 IDS_REPLAY_CASES = ("portscan", "dos", "ddos")
 IDS_REPLAY_PACKETS = 50_000
@@ -125,6 +127,9 @@ class LabServer(ThreadingHTTPServer):
         # disk and starts nothing: no dumpcap, no engine, no WSL.
         self.spool = capture_service.SpoolService(profile, self.capture, self.consents, self.spool_consents, self.soc,
                                                   reserve=self.reserve)
+        # Demo Studio: a presentation view over the same SOC, engines and spool; it adds no engine of its own.
+        self.demo = demo_studio.DemoStudio(profile, self.soc, self.spool, reserve=self.reserve,
+                                           engines_health=self.engines_status, adapters=lambda: self.capture.adapters)
         self.spool_stop = threading.Event()
         self.spool_tick_error = None
         threading.Thread(target=self.spool_loop, daemon=True).start()
@@ -467,6 +472,55 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("invalid_input")
         return json.loads(self.rfile.read(length))
 
+    def demo_result(self, user, target, work):
+        try:
+            result = work()
+        except demo_studio.DemoError as exc:
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="demo.analyze",
+                                         outcome="failure", details={"target": target, "error": exc.code})
+            return self.error(exc.status, exc.code)
+        except (ValueError, OSError) as exc:
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="demo.analyze",
+                                         outcome="failure", details={"target": target, "error": type(exc).__name__})
+            return self.error(422, "analysis_failed")
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="demo.analyze",
+                                     outcome="success", target_type="run", target_id=result["run"]["runId"],
+                                     details={"target": target, "sha256": result["sha256"],
+                                              "origin": result["run"]["origin"],
+                                              "publishedToSoc": result["publishedToSoc"]})
+        return self.reply(200, result)
+
+    def demo_upload(self):
+        """PCAP/PCAPNG upload for Demo Studio: admin, CSRF, raw body with an exact length, held in memory and
+        checked by demo_studio before any byte reaches the disk."""
+        with self.server.lock:
+            _, session = self.session()
+            if session is None:
+                return self.error(401, "session_expired")
+            csrf = self.headers.get("X-CSRF-Token", "").encode()
+            if not secrets.compare_digest(csrf, session["csrf_token"].encode()):
+                return self.error(403, "csrf_failed")
+            user = session["user"]
+        if user["role"] != "admin":
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="demo.analyze",
+                                         outcome="denied", details={"path": DEMO + "/pcap"})
+            return self.error(403, "forbidden")
+        lengths = self.headers.get_all("Content-Length") or []
+        types = self.headers.get_all("Content-Type") or []
+        if (self.headers.get_all("Transfer-Encoding") or len(lengths) != 1 or not lengths[0].isdigit()
+                or len(types) != 1 or types[0].split(";")[0].strip().lower()
+                not in ("application/vnd.tcpdump.pcap", "application/octet-stream")):
+            return self.error(422, "invalid_input")
+        length = int(lengths[0])
+        if not 24 <= length <= demo_studio.MAX_UPLOAD_BYTES:
+            self.close_connection = True
+            return self.error(413, "pcap_size")
+        name = unquote(self.headers.get("X-Upload-Name", ""))
+        data = self.rfile.read(length)
+        if len(data) != length:
+            return self.error(422, "invalid_input")
+        return self.demo_result(user, "upload", lambda: self.server.demo.analyze_upload(data, name))
+
     def login(self, body):
         if not isinstance(body, dict) or set(body) != {"username", "password"}:
             return self.error(422, "invalid_input")
@@ -549,6 +603,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, capture_pipeline.spool_status(self.server.profile_dir,
                                                                      self.server.spool_consents,
                                                                      self.server.spool.pipeline))
+            if path == DEMO + "/catalog":
+                return self.reply(200, self.server.demo.catalog())
+            if path == DEMO + "/health":
+                return self.reply(200, self.server.demo.health())
+            if path == DEMO + "/recorded":
+                recorded = self.server.demo.recorded_fn()
+                return self.reply(200, recorded) if recorded else self.error(404, "recorded_results_unverified")
             if path == IDS + "/spool/health":
                 return self.reply(200, self.server.spool.health() | {"tickError": self.server.spool_tick_error})
             if path == IDS + "/spool/consents":
@@ -766,6 +827,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.headers.get_all("Origin") != [WEB_ORIGIN]:
             return self.error(403, "csrf_origin")
+        if path == DEMO + "/pcap":
+            return self.demo_upload()
         try:
             body = self.body()
         except (ValueError, OSError):
@@ -797,6 +860,15 @@ class Handler(BaseHTTPRequestHandler):
                                              outcome="success", target_type="alert", target_id=alert_id,
                                              details={"status": payload["status"], "source": payload["source"]})
             return self.reply(code, payload)
+        if path.startswith(DEMO + "/recordings/") and path.endswith("/analyze"):
+            if user["role"] != "admin":
+                self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="demo.analyze",
+                                             outcome="denied", details={"path": path})
+                return self.error(403, "forbidden")
+            if body != {}:
+                return self.error(422, "invalid_input")
+            rec_id = unquote(path.removeprefix(DEMO + "/recordings/").removesuffix("/analyze"))
+            return self.demo_result(user, rec_id, lambda: self.server.demo.analyze_recording(rec_id))
         if path == IDS + "/engines/analyze":
             if user["role"] != "admin":
                 return self.error(403, "forbidden")

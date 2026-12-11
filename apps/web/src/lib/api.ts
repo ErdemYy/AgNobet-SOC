@@ -19,7 +19,10 @@ const UNSAFE = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 export interface ApiRequestOptions<T> {
   method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
+  /** JSON-encoded, except a Blob, which is sent as-is with its own type (binary uploads such as a PCAP). */
   body?: unknown;
+  /** Display name for a Blob upload, sent percent-encoded in a header (never in the URL). */
+  uploadName?: string | undefined;
   /** Required by the API for authenticated unsafe requests; attached automatically. */
   csrfToken?: string | null | undefined;
   /** Validates the decoded JSON body (or `null` for 204). Return null to reject it as malformed. */
@@ -36,12 +39,16 @@ export function parseRetryAfter(value: string | null): number | null {
 }
 
 export async function apiRequest<T>(path: string, options: ApiRequestOptions<T>): Promise<ApiResult<T>> {
-  const { method = "GET", body, csrfToken, parse, timeoutMs = 10_000, fetchImpl = fetch } = options;
+  const { method = "GET", body, csrfToken, parse, timeoutMs = 10_000, fetchImpl = fetch, uploadName } = options;
+  const binary = typeof Blob !== "undefined" && body instanceof Blob;
   const signals = [AbortSignal.timeout(timeoutMs)];
   if (options.signal) signals.push(options.signal);
 
   const headers: Record<string, string> = { Accept: "application/json" };
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (binary) {
+    headers["Content-Type"] = (body as Blob).type || "application/octet-stream";
+    if (uploadName) headers["X-Upload-Name"] = encodeURIComponent(uploadName);
+  } else if (body !== undefined) headers["Content-Type"] = "application/json";
   if (UNSAFE.has(method) && csrfToken) headers[CSRF_HEADER] = csrfToken;
 
   let response: Response;
@@ -51,7 +58,7 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions<T>)
       cache: "no-store",
       credentials: "same-origin",
       headers,
-      body: body === undefined ? null : JSON.stringify(body),
+      body: binary ? (body as Blob) : body === undefined ? null : JSON.stringify(body),
       signal: AbortSignal.any(signals),
     });
   } catch {
@@ -89,6 +96,8 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions<T>)
 export interface ApiCall<T> {
   method?: "GET" | "POST" | "PATCH" | "DELETE";
   body?: unknown;
+  uploadName?: string;
+  timeoutMs?: number;
   parse: (value: unknown) => T | null;
   signal?: AbortSignal;
 }

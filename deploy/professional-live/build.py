@@ -30,7 +30,7 @@ RUNTIME_MODULES = (
     "cicids2017.py", "cicids2017_fanin.py", "cicids2017_target_windows.py",
     "live_ids.py", "live_alerts.py", "live_measurement.py", "live_validation.py",
     "ids_engines.py", "native_suricata.py", "wsl_zeek.py", "capture_spool.py", "capture_pipeline.py",
-    "disk_encryption.py", "capture_service.py",
+    "disk_encryption.py", "capture_service.py", "demo_studio.py",
 )
 # Pinned offline engine configuration copied next to the runtime (soc_engine.SENSORS_ROOT). The engines
 # themselves are never bundled: Suricata comes from its signed MSI, Zeek from the user-approved WSL import.
@@ -162,6 +162,9 @@ def stage(args):
     shutil.copyfile(args.node_license, node / "LICENSE.txt")
     for name in RUNTIME_MODULES:
         shutil.copyfile(SOURCE / name, app / name)
+    # Demo Studio recorded results (hash-pinned in demo_studio.RECORDED_SHA256; refused at runtime if changed).
+    (app / "demo").mkdir()
+    shutil.copyfile(SOURCE / "demo" / "recorded-results.json", app / "demo" / "recorded-results.json")
     ids_dest = app / "ids_runs"
     for run_src in (
         REPO / "data" / "e2e-test" / "runs" / "ed147e2d03dc43b58c31e93847e42f47",
