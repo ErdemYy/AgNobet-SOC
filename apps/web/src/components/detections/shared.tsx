@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/i18n/dictionaries/tr";
-import type { Severity, SignalOrigin } from "@/lib/detections";
+import { detectionKind, type Severity, type SignalOrigin } from "@/lib/detections";
 
 import { Chip } from "../ui/primitives";
 import { SeverityMarker } from "../ui/severity";
@@ -28,6 +28,18 @@ export function OriginBadge({ origin, labels }: { origin: SignalOrigin; labels: 
     <Chip tone={origin === "live" ? "primary" : "muted"} testId="signal-origin" data={origin}>
       {labels.origin[origin]}
     </Chip>
+  );
+}
+
+/** Separates IDS rule matches from behavioral hypotheses wherever a signal is listed. */
+export function KindBadge({ detector, labels }: { detector: string; labels: Labels }) {
+  const kind = detectionKind(detector);
+  return (
+    <span title={kind === "signature" ? labels.kind.signatureHint : labels.kind.behavioralHint}>
+      <Chip tone={kind === "signature" ? "primary" : "muted"} testId="signal-kind" data={kind}>
+        {labels.kind[kind]}
+      </Chip>
+    </span>
   );
 }
 

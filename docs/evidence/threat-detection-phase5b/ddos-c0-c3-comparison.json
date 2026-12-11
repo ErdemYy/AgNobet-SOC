@@ -1,0 +1,200 @@
+{
+  "preregistrationSha256": "c6eec272462c54ff6d7e082c708d6eb6743b421b55a93cf83e4ab7f4b552c646",
+  "threshold": 3.1596,
+  "status": "computational_comparison_only_not_acceptance",
+  "configs": {
+    "C0_current": {
+      "2018_HOIC": {
+        "evaluated": 692,
+        "raised": 648,
+        "rate": 0.9364,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2018_LOIC_UDP": {
+        "evaluated": 409,
+        "raised": 409,
+        "rate": 1.0,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2017_Fri_DDoS": {
+        "evaluated": 69,
+        "raised": 64,
+        "rate": 0.9275,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2017_Wed_DoS": {
+        "evaluated": 72,
+        "raised": 4,
+        "rate": 0.0556,
+        "episodes": 4,
+        "kind": "attack_window_recall"
+      },
+      "2018_Benign_28": {
+        "evaluated": 1508,
+        "raised": 0,
+        "rate": 0.0,
+        "episodes": 0,
+        "kind": "benign_window_fpr"
+      },
+      "wifi_30min": {
+        "raised": 4,
+        "episodes": 2,
+        "episodesPerHour": 4.0
+      }
+    },
+    "C1_persistence": {
+      "2018_HOIC": {
+        "evaluated": 692,
+        "raised": 647,
+        "rate": 0.935,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2018_LOIC_UDP": {
+        "evaluated": 409,
+        "raised": 408,
+        "rate": 0.9976,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2017_Fri_DDoS": {
+        "evaluated": 69,
+        "raised": 63,
+        "rate": 0.913,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2017_Wed_DoS": {
+        "evaluated": 72,
+        "raised": 0,
+        "rate": 0.0,
+        "episodes": 0,
+        "kind": "attack_window_recall"
+      },
+      "2018_Benign_28": {
+        "evaluated": 1508,
+        "raised": 0,
+        "rate": 0.0,
+        "episodes": 0,
+        "kind": "benign_window_fpr"
+      },
+      "wifi_30min": {
+        "raised": 2,
+        "episodes": 1,
+        "episodesPerHour": 2.0
+      }
+    },
+    "C2_longer_warmup": {
+      "2018_HOIC": {
+        "evaluated": 692,
+        "raised": 647,
+        "rate": 0.935,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2018_LOIC_UDP": {
+        "evaluated": 409,
+        "raised": 408,
+        "rate": 0.9976,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2017_Fri_DDoS": {
+        "status": "not_testable",
+        "reason": "only 22 benign warm-up windows, 24 needed"
+      },
+      "2017_Wed_DoS": {
+        "status": "not_testable",
+        "reason": "only 22 benign warm-up windows, 24 needed"
+      },
+      "2018_Benign_28": {
+        "evaluated": 1508,
+        "raised": 0,
+        "rate": 0.0,
+        "episodes": 0,
+        "kind": "benign_window_fpr"
+      },
+      "wifi_30min": {
+        "status": "not_testable",
+        "reason": "per-window features of the Wi-Fi session were not recorded; a different warm-up or adaptive baseline cannot be replayed"
+      }
+    },
+    "C3_adaptive_baseline": {
+      "2018_HOIC": {
+        "evaluated": 692,
+        "raised": 647,
+        "rate": 0.935,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2018_LOIC_UDP": {
+        "evaluated": 409,
+        "raised": 408,
+        "rate": 0.9976,
+        "episodes": 1,
+        "kind": "attack_window_recall"
+      },
+      "2017_Fri_DDoS": {
+        "status": "not_testable",
+        "reason": "only 22 benign warm-up windows, 24 needed"
+      },
+      "2017_Wed_DoS": {
+        "status": "not_testable",
+        "reason": "only 22 benign warm-up windows, 24 needed"
+      },
+      "2018_Benign_28": {
+        "evaluated": 1508,
+        "raised": 0,
+        "rate": 0.0,
+        "episodes": 0,
+        "kind": "benign_window_fpr"
+      },
+      "wifi_30min": {
+        "status": "not_testable",
+        "reason": "per-window features of the Wi-Fi session were not recorded; a different warm-up or adaptive baseline cannot be replayed"
+      }
+    }
+  },
+  "offlineRecallFloorCheck": {
+    "C1_persistence": {
+      "2018_HOIC": {
+        "deltaPercentagePoints": -0.14,
+        "withinFloor": true
+      },
+      "2018_LOIC_UDP": {
+        "deltaPercentagePoints": -0.24,
+        "withinFloor": true
+      },
+      "2017_Fri_DDoS": {
+        "deltaPercentagePoints": -1.45,
+        "withinFloor": true
+      }
+    },
+    "C2_longer_warmup": {
+      "2018_HOIC": {
+        "deltaPercentagePoints": -0.14,
+        "withinFloor": true
+      },
+      "2018_LOIC_UDP": {
+        "deltaPercentagePoints": -0.24,
+        "withinFloor": true
+      },
+      "2017_Fri_DDoS": "not_testable"
+    },
+    "C3_adaptive_baseline": {
+      "2018_HOIC": {
+        "deltaPercentagePoints": -0.14,
+        "withinFloor": true
+      },
+      "2018_LOIC_UDP": {
+        "deltaPercentagePoints": -0.24,
+        "withinFloor": true
+      },
+      "2017_Fri_DDoS": "not_testable"
+    }
+  },
+  "note": "Recall floor (pre-registered, 2 pp) is the only criterion computable on existing records. FPR, false alarms per hour and effective-window criteria need new consented benign sessions."
+}

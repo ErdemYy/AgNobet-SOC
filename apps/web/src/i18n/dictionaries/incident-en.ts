@@ -64,6 +64,7 @@ export const incidentEn: typeof incidentTr = {
       dns_tunneling: "DNS tunneling",
       dga: "DGA-like DNS",
       outbound_transfer: "Unusual outbound transfer",
+      ids_signature: "Suricata signature match",
     },
     rules: {
       recon_to_ssh: "Recon → SSH attempts",
@@ -72,6 +73,7 @@ export const incidentEn: typeof incidentTr = {
       dns_tunnel_to_outbound: "DNS tunneling → outbound transfer",
       dga_to_beacon: "DGA → beaconing",
       repeated_activity: "Repeated activity",
+      signature_with_behavior: "Signature match + behavior",
     },
     relations: {
       scan_target_match: "Scan and access to the same target",
@@ -267,6 +269,8 @@ export const incidentEn: typeof incidentTr = {
       confidenceHeuristic: "heuristic",
       noRelation: "—",
       evidenceCount: "{n} observations",
+      kind: { signature: "Signature", behavioral: "Behavior" },
+      sid: "SID {sid}",
     },
     entities: {
       title: "Related hosts and entities",

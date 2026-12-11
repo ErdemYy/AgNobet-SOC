@@ -124,7 +124,8 @@ def test_capture_args_bound_consented_limits():
 def test_ledger_windows_match_live_ids_detectors():
     classes = {"portscan_behavior": live_ids.PortScan, "auth_abuse_rate": live_ids.AuthAbuse,
                "beacon_periodicity": live_ids.Beacon, "dns_anomaly": live_ids.DnsAnomaly,
-               "outbound_volume": live_ids.OutboundVolume, "single_source_flood": live_ids.SingleSourceFlood}
+               "outbound_volume": live_ids.OutboundVolume, "single_source_flood": live_ids.SingleSourceFlood,
+               "udp_icmp_flood": live_ids.UdpIcmpFlood}
     assert {k: v.seconds for k, v in classes.items()} == lm.IDS_WINDOWS
     assert set(lm.IDS_WINDOWS) | {lm.DDOS} <= set(live_ids.DETECTORS)
 

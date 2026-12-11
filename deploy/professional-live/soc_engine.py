@@ -107,6 +107,11 @@ def _shannon_entropy(text: str) -> float:
 # Faz 5A: offline behavioural rule parameters, aligned with the monorepo reference detectors
 # (apps/detector/src/agnobet_detector/config.py). Every value is a documented default there, not a value
 # fitted to the laboratory fixture.
+# Horizontal scan: one source, one TCP port, many hosts, mostly unanswered. Fixed before evaluation.
+HSCAN_MIN_HOSTS = 20
+HSCAN_WINDOW_SECONDS = 300
+HSCAN_MIN_FAILED_RATIO = 0.6
+HSCAN_FAILED_STATES = ("REJ", "S0", "RSTO", "RSTOS0", "RSTR", "SH")
 BEACON_MIN_CONNECTIONS = 8
 BEACON_MIN_MEDIAN_SECONDS = 10.0
 BEACON_JITTER_TOLERANCE = 0.2
@@ -136,6 +141,14 @@ def _is_internal(ip_str) -> bool:
     except ValueError:
         return False
     return any(addr in net for net in INTERNAL_NETWORKS if net.version == addr.version)
+
+
+def _is_group_address(ip: str | None) -> bool:
+    try:
+        a = ipaddress.ip_address(ip)
+    except (TypeError, ValueError):
+        return True
+    return a.is_multicast or a.is_unspecified or str(a) == "255.255.255.255" or (a.version == 4 and str(a).endswith(".255"))
 
 
 def _epoch(stamp: str) -> float:
@@ -496,6 +509,7 @@ def _run_detectors(events: list[dict]):
         conditions,
         metrics,
         mitre,
+        mitre_note=None,
     ):
         if not ev_list:
             return
@@ -543,7 +557,7 @@ def _run_detectors(events: list[dict]):
                 "title": {"en": title_en, "tr": title_tr},
                 "explanation": {"en": explanation_en, "tr": explanation_tr},
                 "mitre": mitre,
-                "mitre_note": {
+                "mitre_note": mitre_note or {
                     "en": "Behavioral hypothesis derived from verified offline IDS telemetry.",
                     "tr": "Doğrulanmış çevrimdışı IDS telemetrisinden türetilen davranışsal hipotez.",
                 },
@@ -590,6 +604,66 @@ def _run_detectors(events: list[dict]):
                 metrics={"distinct_dst_ports": len(ports), "total_flows": len(evs), "rejected_flows": len(rej)},
                 mitre=[{"technique": "T1046", "rationale": {"en": "Sequential multi-port probing.", "tr": "Ardışık çoklu port taraması."}}],
             )
+
+    # 1b. Horizontal scan (Zeek conn.log): one source probing the same TCP port on many hosts. Separate rule from
+    #     the vertical scan above. Service discovery that is answered (completed sessions) is not a scan here.
+    by_port = defaultdict(list)
+    for e in events:
+        if (e["engine"] == "zeek" and e["kind"] == "flow" and e["dst_port"] is not None
+                and e.get("transport") == "tcp" and not _is_group_address(e["dst_ip"])):
+            by_port[(e["src_ip"], e["dst_port"])].append(e)
+    for (src, port), evs in sorted(by_port.items()):
+        if len({e["dst_ip"] for e in evs}) < HSCAN_MIN_HOSTS:
+            continue
+        detector_stats["port_scan"]["windows"] += 1
+        evs = sorted(evs, key=lambda e: e["observed_at"])
+        times = [_epoch(e["observed_at"]) for e in evs]
+        best, lo = (0, 0, 0), 0
+        for hi in range(len(evs)):
+            while times[hi] - times[lo] > HSCAN_WINDOW_SECONDS:
+                lo += 1
+            hosts = len({e["dst_ip"] for e in evs[lo:hi + 1]})
+            if hosts > best[0]:
+                best = (hosts, lo, hi)
+        hosts, lo, hi = best
+        window = evs[lo:hi + 1]
+        failed = [e for e in window if e["attributes"].get("conn_state") in HSCAN_FAILED_STATES]
+        ratio = len(failed) / len(window)
+        conditions = [
+            {"id": "distinct_hosts", "metric": "distinct_dst_hosts", "operator": ">=", "threshold": HSCAN_MIN_HOSTS,
+             "observed": hosts, "met": hosts >= HSCAN_MIN_HOSTS, "required": True},
+            {"id": "window", "metric": "window_seconds", "operator": "<=", "threshold": HSCAN_WINDOW_SECONDS,
+             "observed": round(times[hi] - times[lo], 3), "met": True, "required": True},
+            {"id": "failed_ratio", "metric": "unanswered_or_rejected_ratio", "operator": ">=", "threshold": HSCAN_MIN_FAILED_RATIO,
+             "observed": round(ratio, 4), "met": ratio >= HSCAN_MIN_FAILED_RATIO, "required": True},
+        ]
+        if not all(c["met"] for c in conditions):
+            continue
+        add_signal(
+            key=f"hscan:{src}:tcp/{port}",
+            detector="port_scan",
+            rule="horizontal_port_scan",
+            title_en=f"Horizontal TCP scan from {src} on port {port} ({hosts} hosts)",
+            title_tr=f"{src} kaynağından {port} numaralı portta yatay TCP taraması ({hosts} ana makine)",
+            explanation_en=(f"Source {src} attempted TCP/{port} on {hosts} distinct hosts within "
+                            f"{round(times[hi] - times[lo], 1)} s; {len(failed)} of {len(window)} attempts were unanswered or rejected. "
+                            "Offline Zeek evidence; not a live capture result."),
+            explanation_tr=(f"{src} kaynağı {round(times[hi] - times[lo], 1)} sn içinde {hosts} farklı ana makinede TCP/{port} denedi; "
+                            f"{len(window)} denemeden {len(failed)} tanesi yanıtsız kaldı veya reddedildi. Çevrimdışı Zeek kanıtı; canlı yakalama sonucu değildir."),
+            severity="medium",
+            confidence=0.8,
+            src_ip=src,
+            dst_ip=None,
+            dst_port=port,
+            domain=None,
+            entity_kind="ip_port",
+            ev_list=window,
+            conditions=conditions,
+            metrics={"distinct_dst_hosts": hosts, "attempts": len(window), "unanswered_or_rejected": len(failed),
+                     "window_seconds": round(times[hi] - times[lo], 3), "dst_port": port},
+            mitre=[{"technique": "T1046", "rationale": {"en": "The same service probed across many hosts.",
+                                                        "tr": "Aynı servis birçok ana makinede yoklandı."}}],
+        )
 
     # 2. SSH authentication abuse (Zeek ssh.log). SSH is encrypted: a failed login is never assumed. Zeek infers
     #    auth_success from packet sizes; only that inference counts as a failure. Sessions whose outcome is not
@@ -660,6 +734,8 @@ def _run_detectors(events: list[dict]):
                 ],
                 metrics=metrics,
                 mitre=[],
+                mitre_note={"en": "No technique is asserted: the login outcome was not observable, so brute force is not established.",
+                            "tr": "Teknik öne sürülmedi: giriş sonucu gözlenemediği için kaba kuvvet kanıtlanmış değildir."},
             )
 
     # 3. HTTP beaconing: regular check-ins to one destination. Request count alone is not periodicity (a page load
@@ -866,9 +942,14 @@ def _run_detectors(events: list[dict]):
             conditions=[
                 {"id": "suricata_sid", "metric": "signature_id", "operator": "==", "threshold": int(sid or 0), "observed": int(sid or 0), "met": True, "required": True},
             ],
-            metrics={"signature_id": int(sid or 0), "suricata_severity": suricata_severity},
+            metrics={"signature_id": int(sid or 0), "suricata_severity": suricata_severity, "signature": sig_text,
+                     "ruleset": str(alert_ev["source"].get("ruleset") or "unknown"),
+                     "alert_action": str(alert_ev["attributes"].get("action") or "unknown"),
+                     "engine_records": len(group)},
             # A technique is not inferred from a signature id; the rule text names what matched.
             mitre=[],
+            mitre_note={"en": "Signature match. No ATT&CK technique is inferred from a rule id; the rule text names what matched.",
+                        "tr": "İmza eşleşmesi. Kural kimliğinden ATT&CK tekniği çıkarılmaz; neyin eşleştiğini kural metni söyler."},
         )
 
     signals.sort(key=lambda s: (s["window_end"], s["id"]), reverse=True)
@@ -1539,7 +1620,7 @@ class LocalSocStore:
 
     def detections_catalog(self):
         meta = {
-            "port_scan": ("Port Scan", "Port Taraması", "Detects vertical multi-port TCP probing.", "Dikey çoklu port TCP taramasını tespit eder.", ["zeek.conn"], ["vertical_port_scan"], ["T1046"]),
+            "port_scan": ("Port Scan", "Port Taraması", "Detects vertical multi-port and horizontal multi-host TCP probing.", "Dikey çoklu port ve yatay çoklu ana makine TCP taramasını tespit eder.", ["zeek.conn"], ["vertical_port_scan", "horizontal_port_scan"], ["T1046"]),
             "ssh_bruteforce": ("SSH Brute Force", "SSH Kaba Kuvvet", "Failed SSH logins inferred by Zeek; connection bursts with unobservable outcome are reported as low-severity suspicion only.", "Zeek'in çıkardığı başarısız SSH girişleri; sonucu gözlenemeyen bağlantı patlamaları yalnız düşük önemli şüphe olarak raporlanır.", ["zeek.ssh", "suricata.ssh"], ["ssh_failed_authentication", "ssh_connection_burst"], ["T1110"]),
             "beaconing": ("HTTP Beaconing", "HTTP İşaretçi", "Detects regular HTTP check-ins (interval regularity, not request count).", "Düzenli HTTP bağlantılarını tespit eder (istek sayısı değil, aralık düzenliliği).", ["zeek.http"], ["periodic_http_beacon"], ["T1071.001"]),
             "dns_tunneling": ("DNS Tunneling", "DNS Tünelleme", "Detects many unique long DNS queries under one parent domain.", "Tek üst alan altında çok sayıda benzersiz uzun DNS sorgusunu tespit eder.", ["zeek.dns"], ["dns_long_label_tunneling"], ["T1071.004"]),

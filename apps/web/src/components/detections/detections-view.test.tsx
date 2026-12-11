@@ -3,7 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import { en } from "@/i18n/dictionaries/en";
 import { tr } from "@/i18n/dictionaries/tr";
-import { CATALOG_ADMIN, CATALOG_ANALYST, DETAIL, EMPTY_SUMMARY, SIGNAL_LAB, SIGNAL_REAL, SUMMARY } from "@/lib/detections.fixtures";
+import { CATALOG_ADMIN, CATALOG_ANALYST, DETAIL, DETAIL_SIGNATURE, EMPTY_SUMMARY, SIGNAL_LAB, SIGNAL_REAL, SIGNAL_SIGNATURE, SUMMARY } from "@/lib/detections.fixtures";
+import { detectionKind, signatureId } from "@/lib/detections";
 import { json, renderWithSession, stubFetch, type Route } from "@/test-utils";
 
 import { DetectionsView, looksLikeIp } from "./detections-view";
@@ -135,6 +136,52 @@ describe("DetectionsView", () => {
     await waitFor(() => expect(screen.getAllByTestId("signal-row")).toHaveLength(2));
     fireEvent.click(within(screen.getAllByTestId("signal-row")[0]!).getByTestId("signal-open"));
     expect(await screen.findByTestId("detail-mitre-none")).toHaveTextContent("Teknik yok: sonuç gözlemlenemiyor.");
+  });
+
+  it("separates a Suricata signature match from behavioral signals", async () => {
+    ui(routes({
+      "GET /api/v1/detections/signals": () => json(200, page([SIGNAL_SIGNATURE, SIGNAL_LAB])),
+      [`GET /api/v1/detections/signals/${SIGNAL_SIGNATURE.id}`]: () => json(200, DETAIL_SIGNATURE),
+    }));
+    await waitFor(() => expect(screen.getAllByTestId("signal-row")).toHaveLength(2));
+    const [sig, beh] = screen.getAllByTestId("signal-row");
+    expect(within(sig!).getByTestId("signal-kind")).toHaveAttribute("data-value", "signature");
+    expect(within(sig!).getByTestId("signal-kind")).toHaveTextContent(tr.detections.kind.signature);
+    expect(within(beh!).getByTestId("signal-kind")).toHaveAttribute("data-value", "behavioral");
+    const options = within(screen.getByTestId("filter-detector")).getAllByRole("option").map((o) => o.textContent);
+    expect(options).toContain(tr.detections.detectors.ids_signature);
+    fireEvent.click(within(sig!).getByTestId("signal-open"));
+    const dialog = await screen.findByRole("dialog");
+    await waitFor(() => expect(within(dialog).getByTestId("signal-detail-state")).toHaveAttribute("data-state", "ready"));
+    const section = within(dialog).getByTestId("detail-signature");
+    expect(within(section).getByTestId("detail-signature-sid")).toHaveTextContent("9000001");
+    expect(section).toHaveTextContent("AGNOBET FIXTURE canary URI");
+    expect(section).toHaveTextContent("agnobet-local-fixture-v1");
+    expect(within(dialog).getByTestId("detail-signature-note")).toHaveTextContent(tr.detections.detail.signatureNote);
+    // No technique is invented for a rule id; the note explains why.
+    expect(within(dialog).getByTestId("detail-mitre-none")).toHaveTextContent("Kural kimliğinden ATT&CK tekniği çıkarılmaz");
+    expect(within(dialog).getByTestId("detail-evidence-row")).toHaveTextContent("eve.json:3");
+  });
+
+  it("shows no signature section for a behavioral signal", async () => {
+    ui(routes());
+    await waitFor(() => expect(screen.getAllByTestId("signal-row")).toHaveLength(2));
+    fireEvent.click(within(screen.getAllByTestId("signal-row")[0]!).getByTestId("signal-open"));
+    const dialog = await screen.findByRole("dialog");
+    await waitFor(() => expect(within(dialog).getByTestId("signal-detail-state")).toHaveAttribute("data-state", "ready"));
+    expect(within(dialog).queryByTestId("detail-signature")).toBeNull();
+    expect(within(dialog).getByTestId("signal-kind")).toHaveAttribute("data-value", "behavioral");
+  });
+
+  it("classifies detectors and parses only well-formed Suricata rule ids", () => {
+    expect(detectionKind("ids_signature")).toBe("signature");
+    expect(detectionKind("beaconing")).toBe("behavioral");
+    expect(signatureId("suricata_sid_2027865")).toBe(2027865);
+    expect(signatureId("periodic_http_beacon")).toBeNull();
+    expect(signatureId("suricata_sid_12x")).toBeNull();
+    expect(en.detections.detectors.ids_signature).toBe("Suricata signature match");
+    expect(en.incidents.detectors.ids_signature).toBe("Suricata signature match");
+    expect(tr.incidents.rules.signature_with_behavior).toBe("İmza eşleşmesi + davranış");
   });
 
   it("renders English text for the English locale", async () => {

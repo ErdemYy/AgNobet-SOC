@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { format, formatDateTime } from "@/lib/format";
+import { detectionKind, signatureId } from "@/lib/detections";
 import { ENTITY_ROLES, mitreUrl, titleOf, type EntityRole, type IncidentDetail, type MemberSignal } from "@/lib/incidents";
 
 import { DataTable, type Column } from "../ui/data-table";
@@ -25,6 +26,14 @@ export function SignalsSection({ detail, labels, locale }: { detail: IncidentDet
           </Link>
           <span className="mt-0.5 block font-mono text-[11px] text-muted [overflow-wrap:anywhere]">
             {s.detector}.{s.rule} · {format(t.evidenceCount, { n: s.evidence_count })}
+          </span>
+          <span className="mt-1 flex flex-wrap items-center justify-end gap-1.5 md:justify-start">
+            <Chip tone={detectionKind(s.detector) === "signature" ? "primary" : "muted"} testId="incident-signal-kind" data={detectionKind(s.detector)}>
+              {t.kind[detectionKind(s.detector)]}
+            </Chip>
+            {signatureId(s.rule) !== null && (
+              <span className="font-mono text-[11px] text-fg" data-testid="incident-signal-sid">{format(t.sid, { sid: signatureId(s.rule)! })}</span>
+            )}
           </span>
         </span>
       ),

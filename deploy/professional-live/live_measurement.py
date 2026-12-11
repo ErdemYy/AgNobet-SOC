@@ -45,7 +45,7 @@ MAX_REPORTS = 500
 
 # Window length of each live IDS detector (seconds). Kept in step with live_ids by a test.
 IDS_WINDOWS = {"portscan_behavior": 10, "auth_abuse_rate": 60, "beacon_periodicity": 60, "dns_anomaly": 60,
-               "outbound_volume": 60, "single_source_flood": 10}
+               "outbound_volume": 60, "single_source_flood": 10, "udp_icmp_flood": 10}
 DDOS = "ddos_relative_window"
 DDOS_WINDOW = 5
 

@@ -132,6 +132,18 @@ describe("IncidentDetailView: case content", () => {
     expect(sigs[0]).toHaveTextContent("sayıldı");
   });
 
+  it("marks signature matches with their Suricata SID and keeps behavior signals separate", async () => {
+    const sig = { ...DETAIL.signals[1]!, id: "77777777-7777-5777-8777-777777777777", detector: "ids_signature",
+      rule: "suricata_sid_9000001", mitre_techniques: [], rule_id: "signature_with_behavior", relation: null };
+    ui(routes({ [`GET ${BASE}`]: () => json(200, detail({ signals: [DETAIL.signals[0], sig] })) }));
+    const rows = await screen.findAllByTestId("incident-signal-row");
+    expect(within(rows[0]!).getByTestId("incident-signal-kind")).toHaveAttribute("data-value", "behavioral");
+    expect(within(rows[0]!).queryByTestId("incident-signal-sid")).toBeNull();
+    expect(within(rows[1]!).getByTestId("incident-signal-kind")).toHaveTextContent("İmza");
+    expect(within(rows[1]!).getByTestId("incident-signal-sid")).toHaveTextContent("SID 9000001");
+    expect(rows[1]).toHaveTextContent("İmza eşleşmesi + davranış");
+  });
+
   it("lists associated signals with role, relation and independence", async () => {
     ui(routes());
     const rows = await screen.findAllByTestId("incident-signal-row");

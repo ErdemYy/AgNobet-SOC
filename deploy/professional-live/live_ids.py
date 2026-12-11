@@ -90,6 +90,16 @@ DETECTORS = {
         "falsePositiveRisk": "Bulk transfers and streaming between two hosts.",
         "acceptance": {"basis": "offline_replay", "criteria": "kept separate from the target-relative DDoS detector", "liveVerified": False},
     },
+    "udp_icmp_flood": {
+        "kind": "deterministic_rule", "version": "0.1.0", "category": "availability", "attackType": "udp_icmp_flood_candidate",
+        "gate": "shadow_ready", "liveAlert": False, "mitre": ["T1498.001"],
+        "dataNeeds": ["Both directions of UDP/ICMP traffic for the target", "30 s of conversation history before judging"],
+        "observability": "Unanswered UDP or ICMP volume per target, independent of TCP SYN. Conversations the target opened "
+                         "itself (QUIC downloads, streams it requested) are excluded. Low-rate floods below the rate floor are not visible.",
+        "falsePositiveRisk": "One-way unicast media pushed at high rate to a host that did not open the conversation.",
+        "acceptance": {"basis": "offline_replay", "criteria": "shadow only; reply-ratio condition has no labelled bidirectional attack data yet",
+                       "liveVerified": False},
+    },
     "ddos_relative_window": {
         "kind": "statistical_rule", "version": "1.0", "category": "availability", "attackType": "DoS_DDoS_shadow_candidate",
         "gate": "shadow_ready", "liveAlert": False, "mitre": ["T1498"],
@@ -244,7 +254,7 @@ class LiveIdsPipeline:
         self.ring = deque(maxlen=RING_SIZE)
         self.established = OrderedDict()
         self.detectors = [PortScan(self), AuthAbuse(self), Beacon(self), DnsAnomaly(self),
-                          OutboundVolume(self), SingleSourceFlood(self)]
+                          OutboundVolume(self), SingleSourceFlood(self), UdpIcmpFlood(self)]
 
     # ---------------------------------------------------------------- bookkeeping
     def counters(self):
@@ -825,6 +835,136 @@ class SingleSourceFlood(Windowed):
                 quality=quality, first_index=first_index, last_index=state["last"].get((src, dst)),
                 sample_filter=(lambda r: r[2] == src and r[3] == dst))
         self.pipe.release(len(state["packets"]))
+
+
+class UdpIcmpFlood(Windowed):
+    """Shadow: UDP/ICMP volume towards one target that the target did not ask for and does not answer.
+
+    Separate from SingleSourceFlood, which needs TCP SYN. Conditions were fixed before evaluation and are
+    not fitted to any dataset: MIN_UDP_PPS sits above a single 4K unicast stream (~2,200 pps of full frames).
+    """
+
+    seconds = 10
+    MIN_UDP_PPS = 5000
+    MIN_ICMP_PPS = 1000
+    MAX_REPLY_RATIO = 0.02          # UDP target->peer / peer->target; ICMP unreachable is not a reply
+    MIN_PROTOCOL_SHARE = 0.8        # flood protocol share of all packets towards the target
+    SUPPORT_TUPLES = 20             # supporting only: spread of source tuples
+    HISTORY_SECONDS = 30            # conversation initiators are unknown before this
+    MAX_CONVERSATIONS = 50_000
+
+    def __init__(self, pipe):
+        super().__init__(pipe)
+        self.initiator = OrderedDict()   # (lower endpoint, higher endpoint) -> initiating endpoint
+        self.table_full = False
+        self.abstentions = []            # (window start, rule, reasons): candidates not judged on incomplete data
+
+    def new_state(self):
+        return {"inbound": {}, "last": {}}
+
+    def _initiator(self, row):
+        a, b = (row.src, row.sport), (row.dst, row.dport)
+        key = (a, b) if (int(row.src), row.sport or 0) <= (int(row.dst), row.dport or 0) else (b, a)
+        if key in self.initiator:
+            self.initiator.move_to_end(key)
+            return self.initiator[key]
+        if len(self.initiator) >= self.MAX_CONVERSATIONS:
+            self.initiator.popitem(last=False)
+            self.table_full = True
+        self.initiator[key] = a
+        return a
+
+    def _target(self, state, dst):
+        item = state["inbound"].get(dst)
+        if item is None:
+            if not self.pipe.reserve():
+                return None
+            item = state["inbound"][dst] = {"udp": 0, "icmp": 0, "other": 0, "udp_self_opened": 0, "udp_reply": 0,
+                                            "icmp_from_target": 0, "peers": Counter(), "tuples": set(),
+                                            "incomplete": 0}
+        return item
+
+    def packet(self, index, stamp, row, payload):
+        state = self.state(stamp, index)
+        proto = row.protocol
+        opener = self._initiator(row) if proto == "UDP" and row.sport is not None else None
+        # Towards the target.
+        if not (row.dst.is_multicast or row.dst == ipaddress.ip_address("255.255.255.255") or row.dst.is_unspecified):
+            item = self._target(state, row.dst)
+            if item is not None:
+                if proto == "UDP":
+                    if opener == (row.dst, row.dport):
+                        item["udp_self_opened"] += 1      # the target asked for this traffic (QUIC, streams, DNS answers)
+                    else:
+                        item["udp"] += 1
+                        if row.src in item["peers"] or len(item["peers"]) < 4096:
+                            item["peers"][row.src] += 1
+                        if len(item["tuples"]) < 4096:
+                            item["tuples"].add((row.src, row.sport, row.dport))
+                    if not row.transport_complete:
+                        item["incomplete"] += 1
+                elif proto in ("ICMP", "ICMPv6"):
+                    item["icmp"] += 1
+                    if row.src in item["peers"] or len(item["peers"]) < 4096:
+                        item["peers"][row.src] += 1
+                else:
+                    item["other"] += 1
+                state["last"][row.dst] = index
+        # From the target back to a peer.
+        back = state["inbound"].get(row.src)
+        if back is not None and row.dst in back["peers"]:
+            if proto == "UDP":
+                back["udp_reply"] += 1
+            elif proto in ("ICMP", "ICMPv6"):
+                back["icmp_from_target"] += 1
+
+    def close(self, state, start, end, quality, first_index):
+        warm = self.pipe.first_stamp is not None and start >= self.pipe.first_stamp + self.HISTORY_SECONDS
+        flags = list(quality["flags"])
+        if not warm:
+            flags.append("conversation_history_warmup")
+        if self.table_full:
+            flags.append("conversation_table_full")
+        for dst, it in state["inbound"].items():
+            total = it["udp"] + it["udp_self_opened"] + it["icmp"] + it["other"]
+            for rule, count, floor in (("unanswered_udp_rate", it["udp"], self.MIN_UDP_PPS),
+                                       ("icmp_rate", it["icmp"], self.MIN_ICMP_PPS)):
+                if count < floor * self.seconds:
+                    continue
+                share = count / total if total else 0.0
+                conditions = [condition("packets_per_second", ">=", floor, round(count / self.seconds, 1)),
+                              condition("protocol_share", ">=", self.MIN_PROTOCOL_SHARE, round(share, 4))]
+                if rule == "unanswered_udp_rate":
+                    ratio = it["udp_reply"] / count
+                    conditions.append(condition("reply_ratio", "<=", self.MAX_REPLY_RATIO, round(ratio, 4)))
+                    tuples = condition("distinct_source_tuples", ">=", self.SUPPORT_TUPLES, len(it["tuples"]))
+                    tuples["required"] = False
+                    conditions.append(tuples)
+                if not all(c["met"] for c in conditions if c.get("required", True)):
+                    continue
+                reasons = flags + (["incomplete_udp_headers"] if it["incomplete"] > INCOMPLETE_LIMIT * count else [])
+                if reasons:
+                    # Abstain: a flood claim needs complete observation of both directions.
+                    if len(self.abstentions) < 1000:
+                        self.abstentions.append((start, rule, reasons))
+                    continue
+                self.pipe.emit(
+                    detector="udp_icmp_flood", rule=rule, severity="medium", confidence=0.35,
+                    start=start, end=end, window_seconds=self.seconds, src=it["peers"].most_common(1)[0][0],
+                    dst=dst, port=None,
+                    metrics={"packets": count, "packetsPerSecond": round(count / self.seconds, 1),
+                             "visibleSources": len(it["peers"]), "sourceTuples": len(it["tuples"]),
+                             "topSourceShare": round(it["peers"].most_common(1)[0][1] / max(sum(it["peers"].values()), 1), 4),
+                             "targetOpenedPackets": it["udp_self_opened"], "udpReplies": it["udp_reply"],
+                             "icmpFromTarget": it["icmp_from_target"], "natSourceCountUncertain": True, "shadowOnly": True},
+                    conditions=conditions,
+                    reason={"en": f"{count} {'UDP' if rule == 'unanswered_udp_rate' else 'ICMP'} packets towards one target within "
+                                  f"{self.seconds} s from {len(it['peers'])} visible address(es), not requested by the target. Shadow hypothesis only.",
+                            "tr": f"{self.seconds} sn içinde {len(it['peers'])} görünen adresten bir hedefe, hedefin istemediği "
+                                  f"{count} {'UDP' if rule == 'unanswered_udp_rate' else 'ICMP'} paketi. Yalnız gölge hipotez."},
+                    quality=quality, first_index=first_index, last_index=state["last"].get(dst),
+                    sample_filter=(lambda r, d=dst: r[3] == d))
+        self.pipe.release(len(state["inbound"]))
 
 
 def hmac_mask(key):

@@ -1,0 +1,151 @@
+{
+  "inputs": {
+    "sc06-menti.jsonl": "87fdae149efd11fb948aebf29b1a2511ab4165c9cd85ba6a2812e24dfafec846",
+    "sc12-nsis.jsonl": "145ca3c368ffcb7f2632cd50f58d3688dfcdbad6f4de3d7f4701b0f76aecae0b"
+  },
+  "counts": {
+    "sc06": {
+      "Botnet": 4616,
+      "Normal": 6602
+    },
+    "sc12": {
+      "Botnet": 1572,
+      "Normal": 6772
+    }
+  },
+  "features": {
+    "transport": {
+      "labelAuc_sc06": 0.1614,
+      "labelAuc_sc12": 0.5784,
+      "benignDomainAuc_sc06_vs_sc12": 0.5095,
+      "sameDirection": false,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "destination_port_class": {
+      "labelAuc_sc06": 0.5197,
+      "labelAuc_sc12": 0.9043,
+      "benignDomainAuc_sc06_vs_sc12": 0.5014,
+      "sameDirection": true,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "duration_us": {
+      "labelAuc_sc06": 0.5715,
+      "labelAuc_sc12": 0.759,
+      "benignDomainAuc_sc06_vs_sc12": 0.4795,
+      "sameDirection": true,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "forward_packets": {
+      "labelAuc_sc06": 0.5612,
+      "labelAuc_sc12": 0.6333,
+      "benignDomainAuc_sc06_vs_sc12": 0.4873,
+      "sameDirection": true,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "reverse_packets": {
+      "labelAuc_sc06": 0.0414,
+      "labelAuc_sc12": 0.3708,
+      "benignDomainAuc_sc06_vs_sc12": 0.4829,
+      "sameDirection": true,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "forward_ip_bytes": {
+      "labelAuc_sc06": 0.4267,
+      "labelAuc_sc12": 0.7791,
+      "benignDomainAuc_sc06_vs_sc12": 0.4705,
+      "sameDirection": false,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "reverse_ip_bytes": {
+      "labelAuc_sc06": 0.041,
+      "labelAuc_sc12": 0.4065,
+      "benignDomainAuc_sc06_vs_sc12": 0.5169,
+      "sameDirection": true,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "min_ip_packet_bytes": {
+      "labelAuc_sc06": 0.0178,
+      "labelAuc_sc12": 0.8095,
+      "benignDomainAuc_sc06_vs_sc12": 0.4993,
+      "sameDirection": false,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "max_ip_packet_bytes": {
+      "labelAuc_sc06": 0.04,
+      "labelAuc_sc12": 0.5065,
+      "benignDomainAuc_sc06_vs_sc12": 0.5096,
+      "sameDirection": false,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "mean_ip_packet_bytes": {
+      "labelAuc_sc06": 0.0417,
+      "labelAuc_sc12": 0.599,
+      "benignDomainAuc_sc06_vs_sc12": 0.4949,
+      "sameDirection": false,
+      "shiftRobustCandidate": false,
+      "missingValues": 0
+    },
+    "packets_per_second": {
+      "labelAuc_sc06": 0.0507,
+      "labelAuc_sc12": 0.1039,
+      "benignDomainAuc_sc06_vs_sc12": 0.521,
+      "sameDirection": true,
+      "shiftRobustCandidate": true,
+      "missingValues": 1962
+    },
+    "ip_bytes_per_second": {
+      "labelAuc_sc06": 0.0381,
+      "labelAuc_sc12": 0.1408,
+      "benignDomainAuc_sc06_vs_sc12": 0.5293,
+      "sameDirection": true,
+      "shiftRobustCandidate": true,
+      "missingValues": 1962
+    },
+    "syn_packets": {
+      "labelAuc_sc06": 0.3909,
+      "labelAuc_sc12": 0.5068,
+      "benignDomainAuc_sc06_vs_sc12": 0.4863,
+      "sameDirection": false,
+      "shiftRobustCandidate": false,
+      "missingValues": 10329
+    },
+    "fin_packets": {
+      "labelAuc_sc06": 0.0257,
+      "labelAuc_sc12": 0.3209,
+      "benignDomainAuc_sc06_vs_sc12": 0.4933,
+      "sameDirection": true,
+      "shiftRobustCandidate": false,
+      "missingValues": 10329
+    },
+    "rst_packets": {
+      "labelAuc_sc06": 0.4679,
+      "labelAuc_sc12": 0.6852,
+      "benignDomainAuc_sc06_vs_sc12": 0.5023,
+      "sameDirection": false,
+      "shiftRobustCandidate": false,
+      "missingValues": 10329
+    },
+    "ack_packets": {
+      "labelAuc_sc06": 0.032,
+      "labelAuc_sc12": 0.6789,
+      "benignDomainAuc_sc06_vs_sc12": 0.4465,
+      "sameDirection": false,
+      "shiftRobustCandidate": false,
+      "missingValues": 10329
+    }
+  },
+  "shiftRobustCandidates": [
+    "packets_per_second",
+    "ip_bytes_per_second"
+  ],
+  "note": "Two CTU-13 scenarios from one 2011 network only. A feature passing this screen is a candidate for a future pre-registered experiment, not evidence that a model would transfer to a home network."
+}

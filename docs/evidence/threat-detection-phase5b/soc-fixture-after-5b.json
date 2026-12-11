@@ -1,0 +1,40 @@
+{
+  "signals": 8,
+  "incidents": 7,
+  "incidentSeverity": {
+    "high": 1,
+    "medium": 3,
+    "low": 3
+  },
+  "signalsByRule": {
+    "outbound_transfer.high_volume_outbound_transfer": 1,
+    "beaconing.periodic_http_beacon": 1,
+    "dga.dns_high_entropy_nxdomain": 1,
+    "dns_tunneling.dns_long_label_tunneling": 1,
+    "ssh_bruteforce.ssh_connection_burst": 1,
+    "port_scan.horizontal_port_scan": 1,
+    "port_scan.vertical_port_scan": 1,
+    "ids_signature.suricata_sid_9000001": 1
+  },
+  "scanActorIncident": [
+    {
+      "rules": [
+        "repeated_activity"
+      ],
+      "risk_score": 52,
+      "signal_count": 2
+    }
+  ],
+  "signatureIncident": [
+    {
+      "rules": [
+        "repeated_activity"
+      ],
+      "detectors": [
+        "ids_signature"
+      ]
+    }
+  ],
+  "danglingSignalRefs": 0,
+  "uniqueIncidentIds": true
+}

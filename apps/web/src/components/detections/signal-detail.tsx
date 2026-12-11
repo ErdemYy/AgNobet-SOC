@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useSession } from "@/components/auth/session-provider";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 import type { ApiFailure } from "@/lib/api";
-import { getSignal, pick, titleOf, type SignalDetail } from "@/lib/detections";
+import { detectionKind, getSignal, pick, signatureId, titleOf, type SignalDetail } from "@/lib/detections";
 import { EMPTY_FILTERS as INCIDENT_FILTERS, listIncidents, titleOf as incidentTitle } from "@/lib/incidents";
 import { useResource } from "../ui/use-resource";
 import { errorMessage } from "@/lib/error-messages";
@@ -14,7 +14,7 @@ import { format, formatDateTime } from "@/lib/format";
 
 import { Dialog, Notice } from "../ui/primitives";
 import { Skeleton } from "../telemetry/shared";
-import { OriginBadge, SeverityChip } from "./shared";
+import { KindBadge, OriginBadge, SeverityChip } from "./shared";
 
 export type DetectionLabels = Dictionary["detections"];
 
@@ -89,11 +89,26 @@ export function SignalDetailDialog({
               <span className="font-mono text-xs text-muted" data-testid="detail-confidence">
                 {s.confidence.toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2})} · {labels.confidenceHeuristic}
               </span>
+              <KindBadge detector={s.detector} labels={labels} />
               <OriginBadge origin={s.origin} labels={labels} />
             </div>
             {s.is_synthetic && <Notice tone="warning">{labels.labNote}</Notice>}
             {s.origin !== "derived" && s.origin !== "lab_simulation" && (
               <Notice tone={s.origin === "live" ? "info" : "warning"} testId="detail-origin-note">{labels.originNote[s.origin]}</Notice>
+            )}
+
+            {detectionKind(s.detector) === "signature" && (
+              <Section title={t.signature} testId="detail-signature">
+                <dl className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-4 gap-y-1 font-mono text-xs">
+                  <Pair k={t.signatureSid} v={<span data-testid="detail-signature-sid">{signatureId(s.rule) ?? "—"}</span>} />
+                  <Pair k={t.signatureText} v={typeof s.context.metrics.signature === "string" ? s.context.metrics.signature : "—"} />
+                  <Pair k={t.signatureSeverity} v={typeof s.context.metrics.suricata_severity === "number" ? numeric(s.context.metrics.suricata_severity) : "—"} />
+                  <Pair k={t.signatureRuleset} v={typeof s.context.metrics.ruleset === "string" ? s.context.metrics.ruleset : "—"} />
+                  <Pair k={t.signatureAction} v={typeof s.context.metrics.alert_action === "string" ? s.context.metrics.alert_action : "—"} />
+                  <Pair k={t.signatureRecords} v={format(t.evidenceCount, { shown: s.evidence.length, total: s.evidence_count })} />
+                </dl>
+                <p className="mt-2 text-xs text-muted" data-testid="detail-signature-note">{t.signatureNote}</p>
+              </Section>
             )}
 
             <Section title={t.explanation} testId="detail-explanation">

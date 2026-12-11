@@ -1,0 +1,100 @@
+{
+  "detector": "udp_icmp_flood",
+  "version": "0.1.0",
+  "constants": {
+    "MIN_UDP_PPS": 5000,
+    "MIN_ICMP_PPS": 1000,
+    "MIN_PROTOCOL_SHARE": 0.8,
+    "MAX_REPLY_RATIO": 0.02,
+    "HISTORY_SECONDS": 30
+  },
+  "cse_cic_ids2018_windows": {
+    "file": "paket_c_windows.json",
+    "sha256": "46b5918aad58c2a5b611a63462a4d4216b5255dcef744426296ae4aa42c19334",
+    "windowSeconds": 5,
+    "conditionsEvaluated": [
+      "packets_per_second",
+      "protocol_share"
+    ],
+    "conditionsNotEvaluable": [
+      "reply_ratio",
+      "target_opened_exclusion",
+      "conversation_history"
+    ],
+    "parts": {
+      "ben10": {
+        "Benign": {
+          "windows": 4776,
+          "fired": 0,
+          "degraded": 0
+        }
+      },
+      "p2": {
+        "Benign": {
+          "windows": 999,
+          "fired": 0,
+          "degraded": 0
+        },
+        "Embargo": {
+          "excluded": 32
+        },
+        "DDoS-HOIC": {
+          "windows": 692,
+          "fired": 0,
+          "degraded": 0
+        }
+      },
+      "p1": {
+        "Benign": {
+          "windows": 569,
+          "fired": 0,
+          "degraded": 0
+        },
+        "Embargo": {
+          "excluded": 21
+        },
+        "DDoS-LOIC-UDP": {
+          "windows": 409,
+          "fired": 409,
+          "degraded": 0
+        }
+      }
+    },
+    "total": {
+      "tp": 409,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7036,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    "note": "DDoS-HOIC (HTTP over TCP) counts as a negative here: it is outside this detector's scope and belongs to the TCP paths. No labelled ICMP flood exists in these records, so ICMP recall is not measured."
+  },
+  "cicids2017_replays": {
+    "portscan": {
+      "sha256": "6c529ee4a0e8994ae81399dfb512fc0cab955f12fd5fae77e7c4201cf26c3e84",
+      "packets": 2028,
+      "seconds": 1.3,
+      "udpIcmpSignals": 0,
+      "abstentions": 0,
+      "historyAvailable": false
+    },
+    "dos": {
+      "sha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4",
+      "packets": 335,
+      "seconds": 14.8,
+      "udpIcmpSignals": 0,
+      "abstentions": 0,
+      "historyAvailable": false
+    },
+    "ddos": {
+      "sha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974",
+      "packets": 17033,
+      "seconds": 14.6,
+      "udpIcmpSignals": 0,
+      "abstentions": 0,
+      "historyAvailable": false
+    }
+  }
+}

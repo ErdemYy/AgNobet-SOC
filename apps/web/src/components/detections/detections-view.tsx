@@ -30,7 +30,7 @@ import { DataTable, type Column } from "../ui/data-table";
 import { Button, Chip, Notice, SelectField, TextField } from "../ui/primitives";
 import { Skeleton } from "../telemetry/shared";
 import { DetectorCatalogView } from "./detector-catalog";
-import { detectorName, OriginBadge, SeverityChip } from "./shared";
+import { detectorName, KindBadge, OriginBadge, SeverityChip } from "./shared";
 import { SignalDetailDialog, type DetectionLabels } from "./signal-detail";
 
 type Load<T> = { status: "loading" } | { status: "ready"; data: T } | { status: "error"; failure: ApiFailure };
@@ -184,6 +184,7 @@ export function DetectionsView({ labels, locale, initialSignal = null, initialEv
             <span className="font-mono text-[11px] text-muted [overflow-wrap:anywhere]">
               {s.detector}.{s.rule}
             </span>
+            <KindBadge detector={s.detector} labels={t} />
             <OriginBadge origin={s.origin} labels={t} />
           </span>
         </span>

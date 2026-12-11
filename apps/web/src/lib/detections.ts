@@ -9,7 +9,20 @@
 import type { RequestFn } from "./api";
 import { bool, isRec, num, oneOf, str, type Rec } from "./validate";
 
-export const DETECTOR_IDS = ["port_scan", "ssh_bruteforce", "beaconing", "dns_tunneling", "dga", "outbound_transfer"] as const;
+export const DETECTOR_IDS = ["port_scan", "ssh_bruteforce", "beaconing", "dns_tunneling", "dga", "outbound_transfer", "ids_signature"] as const;
+/** Detectors whose signals are rule (signature) matches from an IDS engine, not behavioural hypotheses. */
+export const SIGNATURE_DETECTORS: readonly string[] = ["ids_signature"];
+export type DetectionKind = "signature" | "behavioral";
+
+export function detectionKind(detector: string): DetectionKind {
+  return SIGNATURE_DETECTORS.includes(detector) ? "signature" : "behavioral";
+}
+
+/** Suricata signature id from a signal rule (`suricata_sid_<n>`); null for any other rule. */
+export function signatureId(rule: string): number | null {
+  const m = /^suricata_sid_(\d{1,10})$/.exec(rule);
+  return m ? Number(m[1]) : null;
+}
 export const SEVERITIES = ["info", "low", "medium", "high", "critical"] as const;
 export const SIGNAL_ORIGINS = ["derived", "lab_simulation", "live", "lab_live", "offline_replay"] as const;
 /** Origins added by the live IDS; older APIs omit their counters, which then read as zero. */

@@ -158,3 +158,41 @@ export const CATALOG_ANALYST = {
   ...CATALOG_ADMIN,
   detectors: CATALOG_ADMIN.detectors.map((d) => ({ ...d, config: null })),
 };
+
+/** A Suricata rule match from the Windows offline engine (Faz 5A `ids_signature`). */
+export const SIGNAL_SIGNATURE = {
+  ...SIGNAL_LAB,
+  id: "66666666-6666-5666-8666-666666666666",
+  detector: "ids_signature",
+  rule: "suricata_sid_9000001",
+  title_en: "Suricata IDS Signature [SID 9000001]: AGNOBET FIXTURE canary URI (harmless local test rule)",
+  title_tr: "Suricata IDS İmzası [SID 9000001]: AGNOBET FIXTURE canary URI (harmless local test rule)",
+  severity: "low",
+  confidence: 0.95,
+  src_ip: "10.20.0.10",
+  dst_ip: "10.20.0.80",
+  dst_port: 80,
+  entity_kind: "ip_pair",
+  evidence_count: 1,
+  mitre_techniques: [],
+};
+
+export const DETAIL_SIGNATURE = {
+  ...DETAIL,
+  ...SIGNAL_SIGNATURE,
+  context: {
+    ...CONTEXT,
+    rule: "suricata_sid_9000001",
+    conditions: [{ id: "suricata_sid", metric: "signature_id", operator: "==", threshold: 9000001, observed: 9000001, met: true, required: true }],
+    metrics: { signature_id: 9000001, suricata_severity: 3, signature: "AGNOBET FIXTURE canary URI (harmless local test rule)",
+      ruleset: "agnobet-local-fixture-v1", alert_action: "allowed", engine_records: 1 },
+    title: { en: SIGNAL_SIGNATURE.title_en, tr: SIGNAL_SIGNATURE.title_tr },
+    explanation: { en: "Verified offline Suricata 8.0.8 rule match (SID 9000001).", tr: "Doğrulanmış çevrimdışı Suricata 8.0.8 kural eşleşmesi (SID 9000001)." },
+    mitre: [],
+    mitre_note: { en: "Signature match. No ATT&CK technique is inferred from a rule id; the rule text names what matched.",
+      tr: "İmza eşleşmesi. Kural kimliğinden ATT&CK tekniği çıkarılmaz; neyin eşleştiğini kural metni söyler." },
+  },
+  evidence: [{ ...EVIDENCE, engine: "suricata", kind: "ids_alert", engine_event_type: "alert", log_file: "eve.json", line_number: 3,
+    src_ip: "10.20.0.10", dst_ip: "10.20.0.80", dst_port: 80 }],
+  evidence_listed: 1,
+};

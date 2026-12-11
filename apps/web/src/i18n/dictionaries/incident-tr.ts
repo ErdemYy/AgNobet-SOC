@@ -67,6 +67,7 @@ export const incidentTr = {
       dns_tunneling: "DNS tünelleme",
       dga: "DGA benzeri DNS",
       outbound_transfer: "Olağandışı dışa aktarım",
+      ids_signature: "Suricata imza eşleşmesi",
     },
     rules: {
       recon_to_ssh: "Keşif → SSH denemesi",
@@ -75,6 +76,7 @@ export const incidentTr = {
       dns_tunnel_to_outbound: "DNS tünelleme → dışa aktarım",
       dga_to_beacon: "DGA → beacon",
       repeated_activity: "Tekrarlanan etkinlik",
+      signature_with_behavior: "İmza eşleşmesi + davranış",
     },
     relations: {
       scan_target_match: "Aynı hedefe tarama ve erişim",
@@ -270,6 +272,8 @@ export const incidentTr = {
       confidenceHeuristic: "sezgisel",
       noRelation: "—",
       evidenceCount: "{n} gözlem",
+      kind: { signature: "İmza", behavioral: "Davranış" },
+      sid: "SID {sid}",
     },
     entities: {
       title: "İlgili cihazlar ve varlıklar",

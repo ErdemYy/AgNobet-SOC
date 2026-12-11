@@ -81,7 +81,7 @@ RuleName = Literal[
     "repeated_activity",
 ]
 DetectorName = Literal[
-    "port_scan", "ssh_bruteforce", "beaconing", "dns_tunneling", "dga", "outbound_transfer"
+    "port_scan", "ssh_bruteforce", "beaconing", "dns_tunneling", "dga", "outbound_transfer", "ids_signature"
 ]
 
 _CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u2028\u2029\u202a-\u202e\u2066-\u2069]")

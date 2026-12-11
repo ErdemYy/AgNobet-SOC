@@ -42,6 +42,13 @@ export const detectTr = {
       dns_tunneling: "DNS tünelleme",
       dga: "DGA benzeri DNS",
       outbound_transfer: "Olağandışı dışa aktarım",
+      ids_signature: "Suricata imza eşleşmesi",
+    },
+    kind: {
+      signature: "İmza",
+      behavioral: "Davranış",
+      signatureHint: "IDS motorunun bilinen bir kuralla eşleşmesi. Davranış örüntüsü değildir.",
+      behavioralHint: "Gözlenen trafik örüntüsünden türetilen hipotez.",
     },
     filters: {
       label: "Sinyal filtreleri",
@@ -130,10 +137,19 @@ export const detectTr = {
       evidenceFile: "Kayıt",
       heuristicNote:
         "Güven değeri belgelenmiş kurallara dayanan sezgisel bir puandır; istatistiksel bir olasılık değildir.",
+      signature: "İmza eşleşmesi",
+      signatureSid: "Suricata SID",
+      signatureText: "Kural metni",
+      signatureSeverity: "Suricata önem düzeyi",
+      signatureRuleset: "Kural seti",
+      signatureAction: "Motor eylemi",
+      signatureRecords: "Motor kayıtları",
+      signatureNote:
+        "Bu sinyal, doğrulanmış çevrimdışı Suricata çalışmasında bir kuralın eşleşmesidir. Davranış tespiti değildir ve kural kimliğinden ATT&CK tekniği çıkarılmaz. Kanıt olarak eşleşmenin motor kaydı aşağıdadır.",
     },
     catalog: {
       title: "Dedektör kataloğu",
-      lead: "Altı davranışsal dedektör, gereken telemetri ve çalışan yapılandırma.",
+      lead: "Altı davranışsal dedektör, doğrulanmış Suricata imza eşleşmeleri, gereken telemetri ve çalışan yapılandırma.",
       telemetry: "Telemetri",
       techniques: "Olası teknikler",
       rules: "Kurallar",
