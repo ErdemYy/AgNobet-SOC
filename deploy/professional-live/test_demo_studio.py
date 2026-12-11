@@ -157,6 +157,16 @@ def test_recorded_results_are_pinned_and_labelled(tmp_path):
     assert ds.recorded_results(copy) is None                     # an edited file is not shown
 
 
+def test_recorded_incidents_carry_soc_titles_and_detectors():
+    """Every frozen incident names what happened (SOC title, TR/EN) instead of only the correlation rule."""
+    incidents = ds.recorded_results()["incidents"]
+    assert len(incidents) == 7
+    for inc in incidents:
+        assert inc["titleTr"] and inc["titleEn"] and inc["detectors"]
+    assert {d for inc in incidents for d in inc["detectors"]} >= {"port_scan", "dns_tunneling", "dga", "ssh_bruteforce"}
+    assert next(i for i in incidents if "port_scan" in i["detectors"])["mitre"] == ["T1046"]
+
+
 # ------------------------------------------------------------------ scenario status
 
 
@@ -164,7 +174,7 @@ def test_scenario_status_comes_from_evidence_not_from_the_list(tmp_path):
     by = {s["id"]: s for s in studio(tmp_path).catalog()["scenarios"]}
     assert len(by) == 10
     for sid in ("01", "02", "03", "04"):                          # SOC evidence, recording not on this machine
-        assert by[sid]["status"] == "limited" and "recording_recording_missing" in by[sid]["reasons"]
+        assert by[sid]["status"] == "limited" and "recording_missing" in by[sid]["reasons"]
         assert by[sid]["verified"]["signals"] >= 1 and by[sid]["verified"]["origin"] == ["lab_simulation"]
     assert by["01"]["mitre"] == ["T1046"] and by["04"]["mitre"] == []    # MITRE only where the signal has it
     assert by["06"]["status"] == "limited" and "live_detector_shadow_only" in by["06"]["reasons"]

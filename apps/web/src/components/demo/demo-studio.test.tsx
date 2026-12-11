@@ -15,7 +15,7 @@ const catalog = (over: Record<string, unknown> = {}) => ({
   internetRequired: false, maxUploadBytes: 64 * 1024 * 1024,
   scenarios: [
     scenario("01", "portscan", "signals", "ready", { mitre: ["T1046"], recording: "lab-fixture", verified: { signals: 1, severity: ["medium"], origin: ["lab_simulation"] } }),
-    scenario("04", "ssh", "signals", "limited", { reasons: ["recording_recording_missing"], verified: { signals: 1 } }),
+    scenario("04", "ssh", "signals", "limited", { reasons: ["recording_missing", "signal_missing:ssh_bruteforce.ssh_connection_burst"], verified: { signals: 1 } }),
     scenario("08", "normal", "normal", "ready", { verified: { events: 24, behaviouralSignals: 0, signatureCanary: 1 } }),
     scenario("10", "live_portscan", "live", "blocked", { reasons: ["bitlocker_protection_on"], source: "lab_live" }),
   ],
@@ -23,7 +23,7 @@ const catalog = (over: Record<string, unknown> = {}) => ({
     classification: "lab_fixture", synthetic: true, source: "agnobet_ingest.fixture", license: "project_own", engines: ["suricata", "zeek"],
     available: true, integrity: "verified", inSoc: true },
   { id: "cicids2017-portscan", file: "portscan.pcap", sha256: "6c529ee4a0e8994ae81399dfb512fc0cab955f12fd5fae77e7c4201cf26c3e84", size: 146412,
-    packets: 2028, origin: "pcap_replay", classification: "public_dataset", synthetic: false, source: "CIC-IDS2017", license: "UNB CIC: citation",
+    packets: 2028, origin: "pcap_replay", classification: "public_dataset", synthetic: false, source: "CIC-IDS2017", license: "UNB CIC: redistribution permitted with citation",
     engines: ["live_ids_replay"], available: false, integrity: "recording_missing", inSoc: false }],
   ...over,
 });
@@ -33,7 +33,9 @@ const health = (startEnabled = false, analysisAvailable = true) => ({
   liveLab: { conditions: conditions(startEnabled), startEnabled, requiresAdmin: true, requiresExplicitConsent: true, armed: false, pipelineState: "idle" },
   fallbackAvailable: true, analysisAvailable,
 });
-const recorded = { label: "recorded", integrity: "verified", recordedAt: "2026-12-11", incidents: [{ severity: "high", rules: ["dns_tunneling"], signals: 1, mitre: ["T1071.004"] }],
+const recorded = { label: "recorded", integrity: "verified", recordedAt: "2026-12-11", incidents: [{ severity: "high", rules: ["repeated_activity"], signals: 1, mitre: ["T1071.004"], detectors: ["dns_tunneling"],
+    titleTr: "10.30.0.77 kaynağından olası DNS tünelleme", titleEn: "Possible DNS tunnelling from 10.30.0.77" },
+    { severity: "low", rules: ["repeated_activity"], signals: 1, mitre: [] }],
   udpIcmpShadow: { total: { tp: 409, fp: 0, tn: 7036, fn: 0 } },
   runs: {
     "lab-fixture": { runId: "r1", events: 24, pcapSha256: SHA, eventKinds: { flow: 12 }, engines: {}, manifestSha256: SHA,
@@ -66,7 +68,12 @@ describe("Demo Studio scenario library", () => {
     expect(screen.getByTestId("scenario-mitre")).toHaveTextContent("T1046");
     fireEvent.click(screen.getByTestId("scenario-04"));
     expect(screen.getByTestId("scenario-mitre")).toHaveTextContent(t.fields.noMitre);
-    expect(screen.getByTestId("scenario-reasons")).toHaveTextContent("recording_recording_missing");
+    const reasons = screen.getByTestId("scenario-reasons");
+    expect(reasons).toHaveTextContent(t.reasons.recording_missing!);
+    expect(reasons).toHaveTextContent(`${t.reasons.signal_missing} ssh_bruteforce.ssh_connection_burst`);
+    expect(reasons).not.toHaveTextContent("recording_missing");
+    fireEvent.click(screen.getByTestId("scenario-10"));
+    expect(screen.getByTestId("scenario-reasons")).toHaveTextContent(`${t.live.notOk}: ${t.live.condition.bitlocker_protection_on}`);
   });
 
   it("refuses a catalogue that claims a live offline source", async () => {
@@ -81,6 +88,15 @@ describe("Demo Studio scenario library", () => {
     expect(await screen.findByTestId("scenario-analyse")).toBeDisabled();
     fireEvent.click(screen.getByTestId("demo-tab-pcap"));
     expect(screen.getByTestId("pcap-input")).toBeDisabled();
+    expect(screen.getByTestId("pcap-input").className).toContain("disabled:opacity-50");
+  });
+
+  it.each(["tr", "en"] as const)("shows licences in the interface language (%s)", async locale => {
+    const t = demoStudioLabels[locale];
+    renderWithSession(<DemoStudio locale={locale} />, "analyst", routes());
+    fireEvent.click(await screen.findByTestId("demo-tab-pcap"));
+    expect(screen.getByTestId("recording-lab-fixture")).toHaveTextContent(`${t.licenseOwn} (agnobet_ingest.fixture)`);
+    expect(screen.getByTestId("recording-cicids2017-portscan")).toHaveTextContent(t.licenseCic);
   });
 
   it("moves between sections with the keyboard", async () => {
@@ -224,5 +240,17 @@ describe("Demo Studio presentation mode", () => {
     fireEvent.click(screen.getByTestId("presentation-open-scenario"));
     expect(screen.queryByTestId("presentation")).toBeNull();
     expect(screen.getByTestId("scenario-08")).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("Demo Studio SOC review", () => {
+  it.each(["tr", "en"] as const)("names recorded incidents by their SOC title, not the correlation rule (%s)", async locale => {
+    const t = demoStudioLabels[locale];
+    renderWithSession(<DemoStudio locale={locale} />, "analyst", routes());
+    fireEvent.click(await screen.findByTestId("demo-tab-soc"));
+    const titles = await screen.findAllByTestId("recorded-incident-title");
+    expect(titles[0]).toHaveTextContent(locale === "tr" ? "10.30.0.77 kaynağından olası DNS tünelleme" : "Possible DNS tunnelling from 10.30.0.77");
+    expect(titles[1]).toHaveTextContent("repeated_activity");   // an older recorded file without titles still shows something
+    expect(screen.getByText(t.severity.high!)).toBeVisible();
   });
 });

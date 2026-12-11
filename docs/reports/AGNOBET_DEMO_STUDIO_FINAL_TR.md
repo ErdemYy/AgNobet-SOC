@@ -135,7 +135,7 @@ Bu çalışma sırasında hiçbiri yapılmadı:
 | CIC-IDS2017 portscan / dos / ddos | Kamu veri seti kesiti (atıflı yeniden dağıtım) | manifestte | 146 KB / 27 KB / 1,2 MB | Yalnız canlı IDS replay kanıtı; Suricata/Zeek çevrimdışı senaryosu olarak sunulmaz |
 | UDP/ICMP Shadow değerlendirmesi | Pencere kanıtı (PCAP yok) | `udp-icmp-shadow-eval.json` | — | TP 409, FP 0, TN 7036, FN 0 |
 
-Kayıtlı sonuç dosyası `deploy/professional-live/demo/recorded-results.json` bu iki gerçek motor koşusundan üretildi. SHA-256 değeri `136583e8…982b0` olarak kodda sabitlenmiştir.
+Kayıtlı sonuç dosyası `deploy/professional-live/demo/recorded-results.json` bu iki gerçek motor koşusundan üretildi. SHA-256 değeri `a3b03083…76727` olarak kodda sabitlenmiştir. Dosya, olay kayıtlarının SOC başlıklarını ve dedektörlerini de içerir.
 
 ## 4. Senaryo durumları
 

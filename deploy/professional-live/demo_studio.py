@@ -40,7 +40,7 @@ import soc_engine
 MAX_UPLOAD_BYTES = 64 * 1024 * 1024
 ENGINE_MEMORY_MIB = 512
 RECORDED_FILE = Path(__file__).resolve().parent / "demo" / "recorded-results.json"
-RECORDED_SHA256 = "136583e855478e4a82a5ed5dc143a2bf0b391da5cb36282477578e9cc67982b0"
+RECORDED_SHA256 = "a3b030832fb4f8173deb37cad2c0f7c7123ff1fb3a929f653a6c1d00eea76727"
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._()\-]{0,94}\.(pcap|pcapng|cap)$")
 PCAP_MAGIC = {b"\xd4\xc3\xb2\xa1": "<", b"\xa1\xb2\xc3\xd4": ">", b"\x4d\x3c\xb2\xa1": "<", b"\xa1\xb2\x3c\x4d": ">"}
 LINKTYPES = {0: "null", 1: "ethernet", 101: "raw", 113: "linux_sll", 228: "ipv4", 229: "ipv6", 276: "linux_sll2"}
@@ -250,8 +250,9 @@ def build_recorded(soc, out: Path = RECORDED_FILE) -> str:
              for s in soc.signals if run["id"] in s["run_ids"]), key=lambda s: (s["detector"], s["rule"]))
         runs[rec["id"]] = summary
     incidents = sorted(({"severity": i["severity"], "rules": sorted(i["rules"]), "signals": i["signal_count"],
-                         "mitre": i.get("mitre_techniques") or []} for i in soc.incidents_by_id.values()),
-                       key=lambda i: (i["severity"], i["rules"]))
+                         "mitre": i.get("mitre_techniques") or [], "detectors": sorted(i.get("detectors") or []),
+                         "titleEn": i["title_en"], "titleTr": i["title_tr"]} for i in soc.incidents_by_id.values()),
+                       key=lambda i: (i["severity"], i["detectors"], i["titleEn"]))
     udp = json.loads((REPO / "docs/evidence/threat-detection-phase5b/udp-icmp-shadow-eval.json").read_bytes())
     data = {"schema": "agnobet-demo-recorded-v1", "recordedAt": time.strftime("%Y-%m-%d", time.gmtime()),
             "note": "Earlier real engine analyses of the catalogued recordings. Shown as recorded, never as new.",
@@ -341,7 +342,7 @@ class DemoStudio:
                 status = "ready" if live["startEnabled"] else "blocked"
                 reasons = [c["id"] for c in live["conditions"] if not c["ok"]]
             if rec is not None and not rec["available"] and status == "ready":
-                status, reasons = "limited", [*reasons, f"recording_{rec['integrity']}"]
+                status, reasons = "limited", [*reasons, rec["integrity"]]  # already "recording_<state>"
             mitre = sorted({t for s in signals for t in (s.get("mitre_techniques") or [])})
             out.append({"id": sc["id"], "key": sc["key"], "kind": sc["kind"], "category": sc["category"],
                         "engine": sc["engine"], "rules": sc["rules"], "recording": sc["recording"],

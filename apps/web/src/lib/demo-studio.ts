@@ -22,7 +22,7 @@ export type RunSummary = { runId: string; origin: string; classification: string
   eventKinds: Record<string, number>; engines: Record<string, { version: string | null; status: string | null; logFiles: Record<string, number> }> };
 export type RecordedSignal = { detector: string; rule: string; severity: string; mitre: string[]; detectedAt: string; evidence: number };
 export type Recorded = { label: "recorded"; integrity: "verified"; recordedAt: string; runs: Record<string, RunSummary & { signals: RecordedSignal[]; manifestSha256: string }>;
-  incidents: { severity: string; rules: string[]; signals: number; mitre: string[] }[]; udpIcmpShadow: { total: Record<string, number> } };
+  incidents: { severity: string; rules: string[]; signals: number; mitre: string[]; detectors?: string[]; titleTr?: string; titleEn?: string }[]; udpIcmpShadow: { total: Record<string, number> } };
 export type AnalysisResult = { run: RunSummary; duplicate: boolean; sha256: string; displayName: string; recording: string | null;
   publishedToSoc: boolean; socReason: string | null; addedEvents: number; elapsedMs: number; liveCounted: false; label: "analysed_now";
   signals: { id: string; detector: string; rule: string; severity: string; mitre: string[] }[];

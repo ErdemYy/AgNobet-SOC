@@ -157,7 +157,7 @@ function Library({ t, catalog, scenario, onSelect, isAdmin, busy, onAnalyse }: {
         <Field label={t.fields.expected} value={text?.expected} wide />
         <Field label={t.fields.verified} value={<Verified t={t} scenario={scenario} />} wide testId="scenario-verified" />
         <Field label={t.fields.falsePositive} value={text?.falsePositive} wide />
-        {scenario.reasons.length > 0 && <Field label={t.fields.reasons} value={<code className="text-xs">{scenario.reasons.join(" · ")}</code>} wide testId="scenario-reasons" />}
+        {scenario.reasons.length > 0 && <Field label={t.fields.reasons} value={<ul className="space-y-1">{scenario.reasons.map(code => <li key={code}>{reasonText(t, code)}</li>)}</ul>} wide testId="scenario-reasons" />}
       </dl>
       <div className="flex flex-wrap gap-2">
         {rec && rec.engines.includes("suricata") && <Button variant="primary" disabled={!canAnalyse} loading={busy}
@@ -199,7 +199,7 @@ function PcapCentre({ t, locale, catalog, isAdmin, busy, result, error, onFile, 
     <div className="space-y-2">
       <label htmlFor="demo-pcap-file" className="soc-metric-label block">{t.pcap.choose}</label>
       <input id="demo-pcap-file" ref={input} type="file" accept=".pcap,.pcapng,.cap" disabled={!isAdmin || busy}
-        data-testid="pcap-input" aria-describedby="demo-pcap-hint" className="block text-sm file:mr-3 file:rounded-md file:border file:border-line-strong file:bg-transparent file:px-3 file:py-1.5 file:text-fg"
+        data-testid="pcap-input" aria-describedby="demo-pcap-hint" className="block text-sm file:mr-3 file:rounded-md file:border file:border-line-strong file:bg-transparent file:px-3 file:py-1.5 file:text-fg disabled:cursor-not-allowed disabled:opacity-50 disabled:file:cursor-not-allowed"
         onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
       <p id="demo-pcap-hint" className="text-xs text-muted">{t.pcap.hint} {t.pcap.neverLive}</p>
       {!isAdmin && <p className="text-xs text-muted">{t.pcap.adminOnly}</p>}
@@ -215,13 +215,27 @@ function PcapCentre({ t, locale, catalog, isAdmin, busy, result, error, onFile, 
   </div>;
 }
 
+/** Human text for a status reason code; unknown codes fall back to a readable form, never hidden. */
+export function reasonText(t: DemoLabels, code: string): string {
+  if (code.startsWith("signal_missing:")) return `${t.reasons.signal_missing} ${code.slice("signal_missing:".length)}`;
+  if (t.reasons[code]) return t.reasons[code];
+  if (t.live.condition[code]) return `${t.live.notOk}: ${t.live.condition[code]}`;
+  return code.replaceAll("_", " ");
+}
+
+function licenseText(t: DemoLabels, r: Recording): string {
+  if (r.license === "project_own") return `${t.licenseOwn} (${r.source.split(" (")[0]})`;
+  if (r.license.startsWith("UNB CIC")) return t.licenseCic;
+  return r.license;
+}
+
 function RecordingRow({ t, locale, r, disabled, onAnalyse }: { t: DemoLabels; locale: Locale; r: Recording; disabled: boolean; onAnalyse: (id: string) => void }) {
   const offline = r.engines.includes("suricata");
   return <li className="soc-system-row flex-wrap" data-testid={`recording-${r.id}`}>
     <div className="min-w-0 space-y-1">
       <p className="text-sm">{r.file} <Chip tone="muted">{r.synthetic ? t.pcap.synthetic : t.pcap.publicDataset}</Chip></p>
       <p className="font-mono text-[11px] text-muted">{t.pcap.sha}: {shortSha(r.sha256)} · {formatBytes(r.size, locale)} · {r.packets} {t.pcap.packets}</p>
-      <p className="text-[11px] text-muted">{t.pcap.license}: {r.license === "project_own" ? r.source : r.license}</p>
+      <p className="text-[11px] text-muted">{t.pcap.license}: {licenseText(t, r)}</p>
     </div>
     <div className="flex items-center gap-2">
       <Chip tone={r.available ? "success" : "muted"}>{r.available ? t.pcap.available : t.pcap.missing}</Chip>
@@ -338,8 +352,9 @@ function SocDemo({ t, recorded }: { t: DemoLabels; recorded: Recorded | null }) 
     </ol>
     <div className="flex flex-wrap gap-2">{links.map(([href, label]) => <Link key={href} href={href} className="rounded-md border border-line-strong px-3 py-1.5 font-mono text-xs uppercase hover:border-primary">{label}</Link>)}</div>
     {recorded && <ul className="grid gap-2 sm:grid-cols-2">{recorded.incidents.map((inc, i) => <li key={i} className="rounded-lg border border-line p-3 text-xs">
-      <Chip tone={inc.severity === "high" ? "danger" : inc.severity === "medium" ? "warning" : "muted"}>{inc.severity}</Chip>
-      <span className="ml-2">{inc.rules.join(", ")}</span>{inc.mitre.length > 0 && <span className="ml-2 text-muted">{inc.mitre.join(", ")}</span>}
+      <p className="flex flex-wrap items-center gap-2"><Chip tone={inc.severity === "high" ? "danger" : inc.severity === "medium" ? "warning" : "muted"}>{t.severity[inc.severity] ?? inc.severity}</Chip>
+        {inc.mitre.length > 0 && <span className="font-mono text-muted">{inc.mitre.join(", ")}</span>}</p>
+      <p className="mt-2 text-sm" data-testid="recorded-incident-title">{(t.lang === "tr" ? inc.titleTr : inc.titleEn) ?? inc.rules.join(", ")}</p>
     </li>)}</ul>}
     <p className="text-xs text-muted">{t.soc.profileNote}</p>
   </div>;

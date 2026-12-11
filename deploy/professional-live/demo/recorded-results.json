@@ -1,6 +1,9 @@
 {
   "incidents": [
     {
+      "detectors": [
+        "dns_tunneling"
+      ],
       "mitre": [
         "T1071.004"
       ],
@@ -8,17 +11,14 @@
         "repeated_activity"
       ],
       "severity": "high",
-      "signals": 1
+      "signals": 1,
+      "titleEn": "Suspected DNS tunneling from 10.30.0.77 toward tunnel-lab.test (40 long queries)",
+      "titleTr": "10.30.0.77 kaynağından tunnel-lab.test alanına olası DNS tünelleme (40 uzun sorgu)"
     },
     {
-      "mitre": [],
-      "rules": [
-        "repeated_activity"
+      "detectors": [
+        "beaconing"
       ],
-      "severity": "low",
-      "signals": 1
-    },
-    {
       "mitre": [
         "T1071.001"
       ],
@@ -26,27 +26,40 @@
         "repeated_activity"
       ],
       "severity": "low",
-      "signals": 1
+      "signals": 1,
+      "titleEn": "Periodic HTTP check-ins from 10.30.0.55 to 203.0.113.10 (every ~61 s, 12 requests)",
+      "titleTr": "10.30.0.55 kaynağından 203.0.113.10 hedefine periyodik HTTP bağlantısı (~61 sn'de bir, 12 istek)"
     },
     {
+      "detectors": [
+        "ids_signature"
+      ],
       "mitre": [],
       "rules": [
         "repeated_activity"
       ],
       "severity": "low",
-      "signals": 1
+      "signals": 1,
+      "titleEn": "Suricata IDS Signature [SID 9000001]: AGNOBET FIXTURE canary URI (harmless local test rule)",
+      "titleTr": "Suricata IDS İmzası [SID 9000001]: AGNOBET FIXTURE canary URI (harmless local test rule)"
     },
     {
-      "mitre": [
-        "T1046"
+      "detectors": [
+        "ssh_bruteforce"
       ],
+      "mitre": [],
       "rules": [
         "repeated_activity"
       ],
-      "severity": "medium",
-      "signals": 2
+      "severity": "low",
+      "signals": 1,
+      "titleEn": "SSH connection burst from 10.30.0.44 to 10.30.0.22 (25 sessions in 300 s)",
+      "titleTr": "10.30.0.44 kaynağından 10.30.0.22 hedefine SSH bağlantı patlaması (300 sn içinde 25 oturum)"
     },
     {
+      "detectors": [
+        "dga"
+      ],
       "mitre": [
         "T1568.002"
       ],
@@ -54,9 +67,14 @@
         "repeated_activity"
       ],
       "severity": "medium",
-      "signals": 1
+      "signals": 1,
+      "titleEn": "Suspected DGA domain lookups from 10.30.0.88 (15 distinct high-entropy NXDOMAIN names)",
+      "titleTr": "10.30.0.88 kaynağında olası DGA alan adı sorguları (15 farklı yüksek entropili NXDOMAIN adı)"
     },
     {
+      "detectors": [
+        "outbound_transfer"
+      ],
       "mitre": [
         "T1041"
       ],
@@ -64,7 +82,24 @@
         "repeated_activity"
       ],
       "severity": "medium",
-      "signals": 1
+      "signals": 1,
+      "titleEn": "High-volume outbound transfer from 10.30.0.99 to 198.51.100.25 (12.0 MiB)",
+      "titleTr": "10.30.0.99 kaynağından 198.51.100.25 hedefine yüksek hacimli dışa veri aktarımı (12.0 MiB)"
+    },
+    {
+      "detectors": [
+        "port_scan"
+      ],
+      "mitre": [
+        "T1046"
+      ],
+      "rules": [
+        "repeated_activity"
+      ],
+      "severity": "medium",
+      "signals": 2,
+      "titleEn": "Vertical TCP port scan from 10.30.0.66 against 10.30.0.80 (40 ports)",
+      "titleTr": "10.30.0.66 kaynağından 10.30.0.80 hedefine dikey TCP port taraması (40 port)"
     }
   ],
   "note": "Earlier real engine analyses of the catalogued recordings. Shown as recorded, never as new.",
