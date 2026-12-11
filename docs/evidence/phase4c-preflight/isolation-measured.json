@@ -1,0 +1,20 @@
+﻿{
+    "lab_addresses":  [
+
+                      ],
+    "lab_routes":  [
+                       {
+                           "DestinationPrefix":  "127.255.255.255/32",
+                           "InterfaceAlias":  "Loopback Pseudo-Interface 1"
+                       },
+                       {
+                           "DestinationPrefix":  "127.0.0.1/32",
+                           "InterfaceAlias":  "Loopback Pseudo-Interface 1"
+                       },
+                       {
+                           "DestinationPrefix":  "127.0.0.0/8",
+                           "InterfaceAlias":  "Loopback Pseudo-Interface 1"
+                       }
+                   ],
+    "forwarding_interfaces":  0
+}

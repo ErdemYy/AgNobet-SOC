@@ -1,0 +1,11 @@
+{
+  "schema": "agnobet-lab-isolation-attestation-v1",
+  "accepted_at": 1797001611,
+  "expires_at": 1797088011,
+  "routes_loopback_only": true,
+  "lab_addresses_on_adapters": 0,
+  "forwarding_interfaces": 0,
+  "basis": "read-only Get-NetIPAddress/Get-NetRoute/Get-NetIPInterface, preflight-result.json",
+  "is_capture_permission": false,
+  "note": "Preflight record only; not copied into the runtime profile. Re-measure within 24 h of acceptance."
+}
