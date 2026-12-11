@@ -164,9 +164,46 @@ def find_duplicate(runs_dir: Path, pcap_sha: str, suricata_version: str, zeek_wa
 # ------------------------------------------------------------------ unified offline analysis
 
 
+# ------------------------------------------------------------------ lab_live publishing (prepared, not active)
+
+# Phase 4C: the mechanism exists so the acceptance step is a reviewed one-line change, not new code. While
+# this is False every lab_live engine run is refused, whatever the other conditions say. Turning it on needs
+# the person's explicit approval; physical "live" engine runs stay refused either way.
+LAB_LIVE_PUBLISH_ENABLED = False
+LAB_ISOLATION_FACTS = ("routes_loopback_only", "lab_addresses_on_adapters", "forwarding_interfaces")
+
+
+def lab_live_publish_decision(*, session: dict | None, encryption: dict | None, isolation: dict | None,
+                              source_tests: dict | None, enabled: bool | None = None) -> dict:
+    """Whether one lab_live engine run may be published. Every condition is checked and reported."""
+    reasons = []
+    if not (LAB_LIVE_PUBLISH_ENABLED if enabled is None else enabled):
+        reasons.append("lab_live_publish_disabled")
+    s = session or {}
+    if s.get("origin") != "lab_live" or s.get("adapterKind") != "lab" or s.get("interface") != LAB_ADAPTER_ID:
+        reasons.append("not_an_isolated_lab_session")
+    if (encryption or {}).get("state") != "PASS":
+        reasons.append("disk_encryption_not_verified")
+    iso = isolation or {}
+    if not (iso.get("routes_loopback_only") is True and iso.get("lab_addresses_on_adapters") == 0
+            and iso.get("forwarding_interfaces") == 0):
+        reasons.append("lab_isolation_not_verified")
+    t = source_tests or {}
+    if not (t.get("source_separation") == "PASS" and t.get("permissions") == "PASS"):
+        reasons.append("source_and_permission_tests_not_passed")
+    return {"allowed": not reasons, "reasons": reasons}
+
+
+LAB_ADAPTER_ID = "AGNOBET-VIRTUAL-LAB-LOOPBACK"  # capture.LAB_ADAPTER_ID (capture imports Windows tooling)
+
+
 def analyze_offline(pcap, runs_dir, *, origin, classification, display_name=None, require_zeek=False,
-                    suricata=ns.analyze, zeek=None, zeek_state=None, state_dir=None) -> dict:
-    if origin not in soc_engine.EVIDENCE_ORIGINS:
+                    suricata=ns.analyze, zeek=None, zeek_state=None, state_dir=None, lab_live_decision=None) -> dict:
+    if origin == "lab_live":
+        if not (lab_live_decision or {}).get("allowed") or not LAB_LIVE_PUBLISH_ENABLED:
+            raise ValueError("origin 'lab_live' is not offline and not accepted: "
+                             + ",".join((lab_live_decision or {}).get("reasons") or ["lab_live_publish_disabled"]))
+    elif origin not in soc_engine.EVIDENCE_ORIGINS:
         raise ValueError(f"offline engines analyse recorded PCAPs only; origin {origin!r} is not offline")
     if not _lock.acquire(blocking=False):
         raise ns.NativeSuricataError("engine_busy")
@@ -184,6 +221,18 @@ def analyze_offline(pcap, runs_dir, *, origin, classification, display_name=None
         if dup is not None:
             return {"run_dir": dup, "run_id": json.loads((dup / "manifest.json").read_bytes())["run_id"],
                     "duplicate": True, "engines": {}}
+        if zeek_wanted:
+            # A Suricata-only run of the same bytes gets Zeek added in place: a second Suricata run would
+            # publish every Suricata record twice.
+            earlier = find_suricata_only(runs_dir, pcap_sha, ns.EXPECTED_VERSION)
+            if earlier is not None:
+                try:
+                    return _complete_zeek_locked(pcap, earlier, zeek_fn, state_dir)
+                except Exception:
+                    if require_zeek:
+                        raise
+                    m = json.loads((earlier / "manifest.json").read_bytes())
+                    return {"run_dir": earlier, "run_id": m["run_id"], "duplicate": True, "engines": _summary(m)}
         t0 = time.perf_counter()
         with tempfile.TemporaryDirectory(dir=runs_dir.parent) as tmp:
             staged = Path(tmp) / "zeek"
@@ -211,8 +260,104 @@ def analyze_offline(pcap, runs_dir, *, origin, classification, display_name=None
         tmp_manifest = run_dir / "manifest.json.tmp"
         tmp_manifest.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         os.replace(tmp_manifest, manifest_path)
-        return {"run_dir": run_dir, "run_id": manifest["run_id"], "duplicate": False,
-                "engines": {k: {"status": v.get("status"), "version": v.get("version"),
-                                "error_code": v.get("error_code")} for k, v in manifest["engines"].items()}}
+        return {"run_dir": run_dir, "run_id": manifest["run_id"], "duplicate": False, "engines": _summary(manifest)}
     finally:
         _lock.release()
+
+
+def _summary(manifest: dict) -> dict:
+    return {k: {"status": v.get("status"), "version": v.get("version"), "error_code": v.get("error_code")}
+            for k, v in (manifest.get("engines") or {}).items()}
+
+
+def find_suricata_only(runs_dir: Path, pcap_sha: str, suricata_version: str) -> Path | None:
+    """A published run of these bytes where Suricata succeeded and Zeek did not."""
+    runs_dir = Path(runs_dir)
+    if not runs_dir.is_dir():
+        return None
+    for sub in sorted(runs_dir.iterdir()):
+        try:
+            m = json.loads((sub / "manifest.json").read_bytes())
+        except (OSError, ValueError):
+            continue
+        eng = m.get("engines") or {}
+        if ((m.get("pcap") or {}).get("sha256") == pcap_sha
+                and (eng.get("suricata") or {}).get("version") == suricata_version
+                and (eng.get("suricata") or {}).get("status") == "succeeded"
+                and (eng.get("zeek") or {}).get("status") != "succeeded"):
+            return sub
+    return None
+
+
+def run_dir_for(runs_dir: Path, run_id: str) -> Path | None:
+    runs_dir = Path(runs_dir)
+    for sub in sorted(runs_dir.iterdir()) if runs_dir.is_dir() else ():
+        try:
+            if json.loads((sub / "manifest.json").read_bytes()).get("run_id") == run_id:
+                return sub
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def complete_zeek(pcap, run_dir, *, zeek=None, zeek_state=None, state_dir=None) -> dict:
+    """Add Zeek to a published Suricata-only run of the same bytes, in place (same run id).
+
+    Suricata is not run again, so its records are never published twice and its result is never lost: a Zeek
+    failure leaves the run exactly as it was, apart from the recorded attempt. The PCAP must hash to the
+    run's recorded SHA-256 and the run's origin must be offline evidence.
+    """
+    zh = zeek_state if zeek_state is not None else zeek_health()
+    zeek_fn = zeek if zeek is not None else (wz.run_zeek if wz else None)
+    if zh["state"] != "ready" or zeek_fn is None:
+        raise ns.NativeSuricataError(zh.get("reason") or "zeek_unavailable")
+    if not _lock.acquire(blocking=False):
+        raise ns.NativeSuricataError("engine_busy")
+    try:
+        return _complete_zeek_locked(Path(pcap), Path(run_dir), zeek_fn, state_dir)
+    finally:
+        _lock.release()
+
+
+def _complete_zeek_locked(pcap: Path, run_dir: Path, zeek_fn, state_dir) -> dict:
+    manifest_path = run_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("origin") not in soc_engine.EVIDENCE_ORIGINS:
+        raise ValueError(f"origin {manifest.get('origin')!r} is not offline")
+    if (manifest.get("pcap") or {}).get("sha256") != _sha256(pcap):
+        raise ns.NativeSuricataError("pcap_hash_mismatch")
+    engines = manifest.get("engines") or {}
+    if (engines.get("suricata") or {}).get("status") != "succeeded":
+        raise ns.NativeSuricataError("suricata_result_missing")
+    if (engines.get("zeek") or {}).get("status") == "succeeded":
+        return {"run_dir": run_dir, "run_id": manifest["run_id"], "duplicate": True, "engines": _summary(manifest)}
+    if (run_dir / "zeek").exists():
+        raise ns.NativeSuricataError("zeek_output_exists")
+    previous = engines.get("zeek") or {}
+    attempt = int(previous.get("completion_attempts") or 0) + 1
+    t0 = time.perf_counter()
+    with tempfile.TemporaryDirectory(dir=run_dir.parent.parent) as tmp:
+        staged = Path(tmp) / "zeek"
+        try:
+            record = zeek_fn(pcap, staged, Path(state_dir or run_dir.parent.parent))
+        except Exception as exc:
+            record = {"version": None, "status": "failed", "error_code": getattr(exc, "code", type(exc).__name__),
+                      "platform": "wsl2-linux"}
+            _write_manifest(manifest_path, manifest, record | {"completion_attempts": attempt})
+            raise
+        if record.get("status") != "succeeded":
+            _write_manifest(manifest_path, manifest, record | {"completion_attempts": attempt})
+            raise ns.NativeSuricataError(record.get("error_code") or "zeek_failed")
+        shutil.move(str(staged), str(run_dir / "zeek"))
+    manifest.setdefault("unified", {})["zeek_completion"] = {
+        "attempt": attempt, "duration_s": round(time.perf_counter() - t0, 3), "suricata_rerun": False}
+    _write_manifest(manifest_path, manifest, record | {"completion_attempts": attempt})
+    return {"run_dir": run_dir, "run_id": manifest["run_id"], "duplicate": False, "completed": "zeek",
+            "engines": _summary(manifest)}
+
+
+def _write_manifest(path: Path, manifest: dict, zeek_record: dict) -> None:
+    manifest["engines"]["zeek"] = zeek_record
+    tmp = path.with_name("manifest.json.tmp")
+    tmp.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    os.replace(tmp, path)

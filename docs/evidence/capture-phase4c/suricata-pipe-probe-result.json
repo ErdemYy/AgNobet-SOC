@@ -1,0 +1,14 @@
+{
+  "question": "Can the pinned Suricata 8.0.8 read a PCAP without a file on disk (Windows named pipe as -r path)?",
+  "input": "verified lab fixture (sha256 4ee8ebdd...f88c), held in memory",
+  "network_interface_opened": false,
+  "wsl_started": false,
+  "suricata_help": "-r <path> only; no documented stdin mode",
+  "result": {
+    "pipe_opened_by_suricata": false,
+    "suricata_log": "pcap: \\.\pipe\<probe>: Invalid argument; Failed to init pcap file; reader thread failed to initialize",
+    "eve_records": 0,
+    "process": "did not exit after the reader failure; killed by the 60 s probe timeout; 0 Suricata processes afterwards"
+  },
+  "conclusion": "memory-only Suricata input via named pipe: NOT POSSIBLE with the pinned binary. Zeek input is already memory-only (stdin base64 -> 8 MiB tmpfs in the sandbox)."
+}

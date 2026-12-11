@@ -1,0 +1,21 @@
+{
+ "source": "user_supplied_elevated_manage_bde",
+ "volume": "C:",
+ "input_sha256": "b9ae0a1782a4654893201024fb4b710a8edbd0575041ca20e4d89e79b1b2fd60",
+ "accepted_at": 1796896262.438664,
+ "expires_at": 1796982662.438664,
+ "fields": {
+  "volume": "C:",
+  "protection_status": "Protection Off",
+  "conversion_status": "Used Space Only Encrypted",
+  "percentage_encrypted": "100,0%",
+  "encryption_method": "XTS-AES 128",
+  "lock_status": "Unlocked",
+  "key_protector_types": []
+ },
+ "state": "BLOCKED",
+ "reasons": [
+  "no_key_protectors_clear_key",
+  "protection_not_on"
+ ]
+}

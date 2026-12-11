@@ -10,3 +10,4 @@ from pathlib import Path
 _BUDGET_DIR = Path(__file__).resolve().parent.parent / "professor-demo"
 if (_BUDGET_DIR / "windows_budget.py").is_file() and str(_BUDGET_DIR) not in sys.path:
     sys.path.append(str(_BUDGET_DIR))
+

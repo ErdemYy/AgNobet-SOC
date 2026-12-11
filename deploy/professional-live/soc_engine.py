@@ -1692,12 +1692,13 @@ class LocalSocStore:
     # ------------------------------------------------------------ Offline engine runs (Faz 4A)
     def add_run(self, run_dir: Path) -> dict:
         """Load one newly published offline run. Event ids are deterministic per run, so a run that is already
-        loaded adds nothing; existing incidents keep their case state (assignee, status, notes)."""
+        loaded adds nothing; existing incidents keep their case state (assignee, status, notes). A loaded run that
+        gained a second engine in place (Zeek added to a Suricata-only run) adds only the new engine's records."""
         item, run_events = _parse_run_events(Path(run_dir))
         with self.lock:
-            if item["id"] in self.runs:
-                return {"run_id": item["id"], "added_events": 0, "duplicate": True}
             fresh = [e for e in run_events if e["id"] not in self.events_by_id]
+            if item["id"] in self.runs and not fresh:
+                return {"run_id": item["id"], "added_events": 0, "duplicate": True}
             self.runs[item["id"]] = item
             self.events.extend(fresh)
             self.events.sort(key=lambda e: (e["observed_at"], e["id"]), reverse=True)

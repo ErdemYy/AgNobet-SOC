@@ -92,7 +92,11 @@ def pipeline(tmp_path, *, analyze=None, sink=None, budget=None, disk_free=None, 
     return cp.CapturePipeline(tmp_path / "profile" / "pcap-spool", tmp_path / "profile" / "engine_runs",
                               tmp_path / "profile" / "pcap-spool-ledger.jsonl", analyze=analyze, sink=sink,
                               budget=budget, disk_free=disk_free or (lambda p: 100 * 1024**3), clock=clock,
-                              audit=audit, origin="lab_simulation", classification="lab_fixture")
+                              audit=audit, origin="lab_simulation", classification="lab_fixture",
+                              encryption_gate=ENCRYPTED, own_producer=True)
+
+
+ENCRYPTED = lambda root: {"state": "PASS", "reasons": [], "volume": "C:"}  # noqa: E731 - verified-volume stand-in
 
 
 def started(tmp_path, **kw):
@@ -366,7 +370,8 @@ def test_live_origin_stays_refused_and_chunk_is_retained_not_deleted(tmp_path):
     pl = cp.CapturePipeline(tmp_path / "spool", tmp_path / "runs", tmp_path / "ledger.jsonl",
                             analyze=functools.partial(ie.analyze_offline, suricata=recorded_suricata,
                                                       zeek=recorded_zeek, zeek_state=READY, state_dir=tmp_path),
-                            disk_free=lambda p: 100 * 1024**3)
+                            disk_free=lambda p: 100 * 1024**3, encryption_gate=ENCRYPTED,
+                            own_producer=True)
     pl.start(c, ADAPTER, popen=FakePopen(), args_builder=lambda *a: ["dumpcap"])
     assert pl.origin == "lab_live"
     ring(pl.dirs["incoming"], 1, fixture_bytes(tmp_path))
@@ -490,3 +495,171 @@ def test_clean_restart_recovers_sealed_queue_and_status_counts(tmp_path):
 def test_ledger_refuses_unknown_fields():
     with pytest.raises(ValueError):
         cp.Ledger(Path(os.environ.get("TEMP", ".")) / f"l-{os.getpid()}.jsonl").append({"event": "x", "payload": "aa"})
+
+
+# ------------------------------------------------------------------ Phase 4C: Zeek-only completion of partial chunks
+
+
+def counting(fn, calls):
+    def wrapped(*a, **k):
+        calls.append(1)
+        return fn(*a, **k)
+    return wrapped
+
+
+def broken_zeek(*a, **k):
+    raise RuntimeError("zeek down")
+
+
+def partial_pipeline(tmp_path, store, *, complete=None, zeek_ready=lambda: True, suricata_calls=None, audit=None):
+    """A pipeline whose first pass publishes Suricata only (Zeek fails), with Zeek completion wired."""
+    suri = counting(recorded_suricata, suricata_calls if suricata_calls is not None else [])
+    analyze = functools.partial(ie.analyze_offline, suricata=suri, zeek=broken_zeek, zeek_state=READY,
+                                state_dir=tmp_path)
+    pl, _ = started(tmp_path, sink=store.add_run, analyze=analyze, audit=audit)
+    pl.complete, pl.zeek_ready = complete, zeek_ready
+    return pl
+
+
+def soc_counts(store):
+    """Counters for the runs this profile's engines published (the store also loads packaged baseline runs)."""
+    mine = {json.loads((d / "manifest.json").read_text())["run_id"]
+            for d in (store.engine_runs_dir.iterdir() if store.engine_runs_dir.is_dir() else ())}
+    runs = [r for r in store.unified_summary()["runs"] if r["run_id"] in mine]
+    return {"runs": len(runs), "records": [r["records"] for r in runs],
+            "signals": sum(r["signals"]["total"] for r in runs), "incidents": len(store.incidents_by_id),
+            "duplicate_event_ids": sum(r["duplicate_event_ids"] for r in runs)}
+
+
+def test_zeek_completion_adds_zeek_to_the_same_run_without_rerunning_suricata(tmp_path):
+    # Reference: the same chunk analysed by both engines in one pass.
+    ref_store = LocalSocStore(sub(tmp_path, "ref") / "profile", tmp_path / "ref" / "root", _make_users())
+    ref, _ = started(tmp_path / "ref", sink=ref_store.add_run)
+    ring(ref.dirs["incoming"], 1, fixture_bytes(tmp_path))
+    ref.stop("x")
+    ref.tick()
+    reference = soc_counts(ref_store)
+
+    store = LocalSocStore(tmp_path / "profile", tmp_path / "root", _make_users())
+    suri_calls, zeek_calls = [], []
+    complete = functools.partial(ie.complete_zeek, zeek=counting(recorded_zeek, zeek_calls), zeek_state=READY,
+                                 state_dir=tmp_path)
+    pl = partial_pipeline(tmp_path, store, complete=None, suricata_calls=suri_calls)
+    ring(pl.dirs["incoming"], 1, fixture_bytes(tmp_path))
+    pl.stop("x")
+    pl.tick()
+    first = next(e for e in pl.ledger.entries() if e["event"] == "analysis")
+    assert first["status"] == "partial"
+    assert soc_counts(store)["records"] == [{"total": 13, "suricata": 13, "zeek": 0}]  # Suricata result is kept
+
+    pl.complete = complete
+    pl.tick()
+    done = [e for e in pl.ledger.entries() if e["event"] == "analysis" and e.get("engine") == "zeek"]
+    assert len(done) == 1 and done[0]["status"] == "analysed" and done[0]["run_id"] == first["run_id"]
+    assert done[0]["engines"]["suricata"]["status"] == "succeeded"
+    assert done[0]["engines"]["zeek"]["status"] == "succeeded"
+    assert len(suri_calls) == 1 and len(zeek_calls) == 1  # Suricata never ran again
+    after = soc_counts(store)
+    assert after == reference  # same records, signals and incidents as one two-engine pass; nothing doubled
+    assert after["records"] == [{"total": 24, "suricata": 13, "zeek": 11}] and after["duplicate_event_ids"] == 0
+    manifest = json.loads((ie.run_dir_for(pl.runs_dir, first["run_id"]) / "manifest.json").read_text())
+    assert manifest["unified"]["zeek_completion"]["suricata_rerun"] is False
+    assert any(e["event"] == "deleted" and e["reason"] == "analysed" and e["seq"] == 1 for e in pl.ledger.entries())
+
+    pl.tick()  # nothing left to complete; no second Zeek pass
+    assert len(zeek_calls) == 1
+    summary = cp.ledger_summary(tmp_path / "profile" / "pcap-spool-ledger.jsonl")
+    assert summary["partial"] == 0 and summary["zeek_completed"] == 1 and summary["analysed"] == 0
+    assert pl.finalize() == {"clean": True, "remaining": []}
+    reloaded = LocalSocStore(tmp_path / "profile", tmp_path / "root", _make_users())
+    assert soc_counts(reloaded) == reference  # a restart reads the completed run once
+
+
+def test_zeek_completion_failures_are_bounded_and_never_lose_the_suricata_result(tmp_path):
+    store = LocalSocStore(tmp_path / "profile", tmp_path / "root", _make_users())
+    audit, zeek_calls = [], []
+    complete = functools.partial(ie.complete_zeek, zeek=counting(broken_zeek, zeek_calls), zeek_state=READY,
+                                 state_dir=tmp_path)
+    ready = [False]
+    pl = partial_pipeline(tmp_path, store, complete=complete, zeek_ready=lambda: ready[0],
+                          audit=lambda a, d: audit.append(a))
+    ring(pl.dirs["incoming"], 1, fixture_bytes(tmp_path))
+    pl.stop("x")
+    pl.tick()
+    pl.tick()
+    assert zeek_calls == []  # Zeek not ready (memory gate, Docker): no attempt is spent
+    ready[0] = True
+    for _ in range(cp.MAX_ATTEMPTS + 2):
+        pl.tick()
+    assert len(zeek_calls) == cp.MAX_ATTEMPTS
+    fails = [e for e in pl.ledger.entries() if e["event"] == "analysis_attempt_failed" and e.get("engine") == "zeek"]
+    assert [f["attempt"] for f in fails] == [1, 2, 3] and {f["error_code"] for f in fails} == {"RuntimeError"}
+    assert "capture.spool_zeek_retry_exhausted" in audit
+    assert soc_counts(store)["records"] == [{"total": 13, "suricata": 13, "zeek": 0}]
+    run_id = next(e for e in pl.ledger.entries() if e["event"] == "analysis")["run_id"]
+    manifest = json.loads((ie.run_dir_for(pl.runs_dir, run_id) / "manifest.json").read_text())
+    assert manifest["engines"]["suricata"]["status"] == "succeeded"
+    assert manifest["engines"]["zeek"]["status"] == "failed" and manifest["engines"]["zeek"]["completion_attempts"] == 3
+    assert not (ie.run_dir_for(pl.runs_dir, run_id) / "zeek").exists()
+    assert (pl.dirs["retained"] / "chunk-000001.pcap").exists()  # kept until retention, never silently removed
+    assert cp.ledger_summary(tmp_path / "profile" / "pcap-spool-ledger.jsonl")["partial"] == 1
+
+
+def test_zeek_completion_rehashes_the_retained_chunk_and_retention_still_applies(tmp_path):
+    now = [time.time()]
+    store = LocalSocStore(tmp_path / "profile", tmp_path / "root", _make_users())
+    zeek_calls = []
+    complete = functools.partial(ie.complete_zeek, zeek=counting(recorded_zeek, zeek_calls), zeek_state=READY,
+                                 state_dir=tmp_path)
+    suri = functools.partial(ie.analyze_offline, suricata=recorded_suricata, zeek=broken_zeek, zeek_state=READY,
+                             state_dir=tmp_path)
+    pl, _ = started(tmp_path, sink=store.add_run, analyze=suri, clock=lambda: now[0])
+    ring(pl.dirs["incoming"], 1, fixture_bytes(tmp_path))
+    ring(pl.dirs["incoming"], 2, fixture_bytes(tmp_path)[:24] + records(fixture_bytes(tmp_path))[1][0])
+    pl.stop("x")
+    pl.tick()
+    kept = pl.dirs["retained"] / "chunk-000001.pcap"
+    os.chmod(kept, 0o600)
+    kept.write_bytes(kept.read_bytes()[:-1] + b"\x00")  # changed after the Suricata pass
+    pl.complete, pl.zeek_ready = complete, (lambda: True)
+    pl.tick()
+    assert zeek_calls == [1]  # only the untouched chunk 2 was completed
+    q = [e for e in pl.ledger.entries() if e["event"] == "quarantined"]
+    assert q and q[-1]["reason"] == "integrity_mismatch" and q[-1]["seq"] == 1
+
+    # A partial chunk that is never completed is still removed when its retention expires.
+    pl2 = partial_pipeline(sub(tmp_path, "b"), store, complete=complete, zeek_ready=lambda: False)
+    pl2.clock = lambda: now[0]
+    ring(pl2.dirs["incoming"], 1, fixture_bytes(tmp_path))
+    pl2.stop("x")
+    pl2.tick()
+    assert (pl2.dirs["retained"] / "chunk-000001.pcap").exists()
+    now[0] += pl2.policy.retention_s + 1
+    pl2.tick()
+    assert not (pl2.dirs["retained"] / "chunk-000001.pcap").exists()
+    assert pl2.ledger.entries()[-1]["reason"] == "retention_expired_retained"
+
+
+def test_zeek_completion_is_off_unless_wired(tmp_path):
+    store = LocalSocStore(tmp_path / "profile", tmp_path / "root", _make_users())
+    pl = partial_pipeline(tmp_path, store)  # complete=None: the default never reaches an engine
+    ring(pl.dirs["incoming"], 1, fixture_bytes(tmp_path))
+    pl.stop("x")
+    pl.tick()
+    pl.tick()
+    assert not any(e.get("engine") == "zeek" for e in pl.ledger.entries())
+    assert cp.CapturePipeline(tmp_path / "x", tmp_path / "y", tmp_path / "z.jsonl").complete is None
+
+
+def test_raw_spool_is_lab_loopback_only_until_live_acceptance(tmp_path):
+    wifi = {"id": "wifi-1", "lab": False, "ready": True, "device": r"\Device\NPF_{x}", "addresses": frozenset()}
+    store = cp.SpoolConsentStore(tmp_path / "c.json")
+    status, created = store.create(BODY | {"interface": "wifi-1"}, ADMIN, [ADAPTER, wifi])
+    assert status == 201  # a consent can be recorded, but the pipeline still refuses to capture from it
+    c = store.redeem(created["token"], "wifi-1")
+    fake = FakePopen()
+    with pytest.raises(cp.PipelineError, match="physical_capture_not_accepted"):
+        pipeline(tmp_path).start(c, wifi, popen=fake, args_builder=lambda *a: ["dumpcap"])
+    with pytest.raises(cp.PipelineError, match="physical_capture_not_accepted"):  # a forged "lab" flag alone fails
+        pipeline(tmp_path).start(c, wifi | {"lab": True}, popen=fake, args_builder=lambda *a: ["dumpcap"])
+    assert fake.calls == [] and not (tmp_path / "profile" / "pcap-spool" / c["sessionId"]).exists()

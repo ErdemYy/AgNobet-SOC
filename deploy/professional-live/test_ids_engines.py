@@ -310,8 +310,7 @@ def test_recorded_zeek_failure_marks_the_902_sensor_without_inventing_a_version(
 
 # ------------------------------------------------------------------ real engines (explicit opt-in)
 
-real = pytest.mark.skipif(os.environ.get("AGNOBET_REAL_ENGINES") != "1",
-                          reason="set AGNOBET_REAL_ENGINES=1 to run the installed Suricata and WSL Zeek engines")
+real = pytest.mark.real_engine  # runs only via run_real_engine_tests.py (scoped consent + isolation gates)
 
 
 @real
@@ -414,3 +413,47 @@ def test_http_engine_routes_rbac_audit_dedup_and_counters(tmp_path, monkeypatch)
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+# ------------------------------------------------------------------ Phase 4C: Zeek completion in place
+
+
+def test_analyze_offline_completes_a_suricata_only_run_instead_of_publishing_suricata_twice(tmp_path):
+    pcap = _pcap(tmp_path)
+    runs = tmp_path / "runs"
+    calls = []
+
+    def suri(*a, **k):
+        calls.append(1)
+        return recorded_suricata(*a, **k)
+
+    blocked = {"state": "blocked", "reason": "docker_desktop_running"}
+    first = ie.analyze_offline(pcap, runs, origin="lab_simulation", classification="lab_fixture",
+                               suricata=suri, zeek=recorded_zeek, zeek_state=blocked, state_dir=tmp_path)
+    assert first["engines"]["zeek"]["status"] == "not_run"
+    second = ie.analyze_offline(pcap, runs, origin="lab_simulation", classification="lab_fixture",
+                                suricata=suri, zeek=recorded_zeek, zeek_state=READY, state_dir=tmp_path)
+    assert second["completed"] == "zeek" and second["run_id"] == first["run_id"] and not second["duplicate"]
+    assert len(calls) == 1 and len(list(runs.iterdir())) == 1
+    third = ie.analyze_offline(pcap, runs, origin="lab_simulation", classification="lab_fixture",
+                               suricata=suri, zeek=recorded_zeek, zeek_state=READY, state_dir=tmp_path)
+    assert third["duplicate"] and len(calls) == 1
+
+
+def test_complete_zeek_refuses_other_bytes_live_origins_and_unready_zeek(tmp_path):
+    pcap = _pcap(tmp_path)
+    runs = tmp_path / "runs"
+    blocked = {"state": "blocked", "reason": "docker_desktop_running"}
+    res = ie.analyze_offline(pcap, runs, origin="lab_simulation", classification="lab_fixture",
+                             suricata=recorded_suricata, zeek=recorded_zeek, zeek_state=blocked, state_dir=tmp_path)
+    run_dir = Path(res["run_dir"])
+    with pytest.raises(ie.ns.NativeSuricataError, match="docker_desktop_running"):
+        ie.complete_zeek(pcap, run_dir, zeek=_no_engine, zeek_state=blocked)
+    other = tmp_path / "other.pcap"
+    other.write_bytes(pcap.read_bytes()[:-1] + b"\x01")
+    with pytest.raises(ie.ns.NativeSuricataError, match="pcap_hash_mismatch"):
+        ie.complete_zeek(other, run_dir, zeek=_no_engine, zeek_state=READY)
+    m = json.loads((run_dir / "manifest.json").read_text())
+    (run_dir / "manifest.json").write_text(json.dumps(m | {"origin": "lab_live"}))
+    with pytest.raises(ValueError, match="not offline"):
+        ie.complete_zeek(pcap, run_dir, zeek=_no_engine, zeek_state=READY)

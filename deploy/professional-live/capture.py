@@ -39,6 +39,7 @@ LAB_PURPOSE = "virtual_lab_portscan"
 LAB_SOURCE = "lab_live"
 LAB_EVIDENCE = {"captureScope": "isolated_virtual_lab", "acceptanceKind": "virtual_lab_validation",
                 "network": "npcap_loopback_127.77.0.0/24", "physicalNetwork": False}
+SPOOL_MAX_SNAPLEN = 1600          # capture_pipeline.MAX_SNAPLEN
 NULL_HEADER = 4                   # DLT_NULL: 4-byte address family, host byte order
 NULL_FAMILIES = {2: 0x0800, 23: 0x86dd, 24: 0x86dd, 28: 0x86dd, 30: 0x86dd}
 OPTIONS = {"creationflags": subprocess.CREATE_NO_WINDOW, "stdin": subprocess.DEVNULL, "shell": False}
@@ -122,7 +123,7 @@ def lab_adapter(tshark, dumpcap):
             "addresses": frozenset({LAB_TARGET}), "ready": ready}
 
 
-def capture_args(adapter, seconds=MAX_SECONDS, packets=MAX_PACKETS):
+def capture_args(adapter, seconds=MAX_SECONDS, packets=MAX_PACKETS, spool_snaplen=None):
     if not (1 <= seconds <= MAX_CONSENTED_SECONDS and 1 <= packets <= MAX_CONSENTED_PACKETS):
         raise CaptureError("capture_limit_invalid")
     if adapter.get("lab"):
@@ -130,10 +131,19 @@ def capture_args(adapter, seconds=MAX_SECONDS, packets=MAX_PACKETS):
             raise CaptureError("interface_not_allowed")
         # Lab: IPv4 only, the lab target on one side and both endpoints inside the lab subnet. The
         # 4-byte NULL header plus 124 bytes equals the 128-byte Ethernet snaplen used everywhere else.
+        # With a consented raw spool attached, the one capture keeps the spool's snaplen; the detector
+        # still sees records cut back to the metadata snaplen (FanoutReader).
+        snaplen = SNAPLEN - 14 + NULL_HEADER
+        if spool_snaplen is not None:
+            if not snaplen <= int(spool_snaplen) <= SPOOL_MAX_SNAPLEN:
+                raise CaptureError("spool_snaplen_invalid")
+            snaplen = int(spool_snaplen)
         return [str(WIRESHARK / "dumpcap.exe"), "-i", LAB_DEVICE, "-p", "-y", "NULL",
-                "-B", "2", "-s", str(SNAPLEN - 14 + NULL_HEADER),
+                "-B", "2", "-s", str(snaplen),
                 "-f", f"ip and host {LAB_TARGET} and src net {LAB_NETWORK} and dst net {LAB_NETWORK}",
                 "-a", f"duration:{int(seconds)}", "-c", str(int(packets)), "-q", "-P", "-w", "-"]
+    if spool_snaplen is not None:
+        raise CaptureError("spool_not_allowed")  # raw spool is lab-only until live acceptance
     hosts = " or ".join(f"host {ip}" for ip in sorted(map(str, adapter["addresses"])))
     # "-w -": records stream to stdout and are parsed in memory; no capture file is written.
     return [str(WIRESHARK / "dumpcap.exe"), "-i", adapter["device"], "-p", "-y", "EN10MB",
@@ -179,6 +189,84 @@ def packet_records(stream, snaplen_limit=SNAPLEN, *, allow_null=False):
             frame = bytes(12) + kind.to_bytes(2, "big") + frame[NULL_HEADER:]
             wire += 14 - NULL_HEADER
         yield sec + fraction / resolution, wire, frame
+
+
+class FanoutReader:
+    """One dumpcap stream, two consumers, every packet read once.
+
+    ``read()`` yields the stream the metadata detector has always seen: the pcap snaplen field and every
+    record cut back to ``meta_snaplen`` (wire length unchanged), so PortScan behaves exactly as with its own
+    dumpcap at that snaplen. The untouched header and whole raw records go to ``tap`` (the raw-PCAP spool
+    writer). A tap failure detaches the tap and is reported once; the detector stream never stops for it.
+    Packets are counted by the capture only; the tap counts what it stored.
+    """
+
+    def __init__(self, raw, meta_snaplen: int, tap, on_tap_error=None):
+        self.raw, self.limit, self.tap, self.on_tap_error = raw, int(meta_snaplen), tap, on_tap_error
+        self.buf, self.order, self.started, self.done = bytearray(), None, False, False
+
+    def _tap(self, method, data):
+        if self.tap is None:
+            return
+        try:
+            getattr(self.tap, method)(data)
+            if not self.tap.running():
+                self.tap = None  # quota reached or the writer failed: capture continues without it
+        except Exception as exc:  # noqa: BLE001 - a spool fault never stops live detection
+            self.tap = None
+            if self.on_tap_error is not None:
+                self.on_tap_error(type(exc).__name__)
+
+    def _pass_rest(self):
+        rest = self.raw.read()
+        if rest:
+            self.buf += rest  # malformed stream: hand it on unchanged so packet_records rejects it as before
+        self.done = True
+
+    def _fill(self):
+        if not self.started:
+            self.started = True
+            header = self.raw.read(24)
+            magic = {bytes.fromhex("d4c3b2a1"): "<", bytes.fromhex("a1b2c3d4"): ">",
+                     bytes.fromhex("4d3cb2a1"): "<", bytes.fromhex("a1b23c4d"): ">"}
+            if len(header) != 24 or header[:4] not in magic:
+                self.buf += header
+                self._pass_rest()
+                return
+            self.order = magic[header[:4]]
+            self._tap("header", header)
+            snap = struct.unpack(self.order + "I", header[16:20])[0]
+            self.buf += header[:16] + struct.pack(self.order + "I", min(snap, self.limit)) + header[20:]
+            return
+        head = self.raw.read(16)
+        if not head:
+            self.done = True
+            return
+        if len(head) != 16:
+            self.buf += head
+            self._pass_rest()
+            return
+        sec, frac, incl, wire = struct.unpack(self.order + "IIII", head)
+        data = self.raw.read(incl)
+        if len(data) != incl:
+            self.buf += head + data
+            self._pass_rest()
+            return
+        self._tap("record", head + data)
+        cut = min(incl, self.limit)
+        self.buf += struct.pack(self.order + "IIII", sec, frac, cut, wire) + data[:cut]
+
+    def read(self, n=-1):
+        while not self.done and (n < 0 or len(self.buf) < n):
+            self._fill()
+        if n < 0:
+            n = len(self.buf)
+        out = bytes(self.buf[:n])
+        del self.buf[:n]
+        return out
+
+    def close(self):
+        self.raw.close()
 
 
 class PacketHeaders(NamedTuple):
@@ -362,8 +450,11 @@ class Capture:
             except (OSError, ValueError, subprocess.SubprocessError):
                 self.adapters, self.dependency = [], "discovery_failed"
 
-    def start(self, interface, consent=None):
-        """Start a bounded capture. With a redeemed consent, its granted limits and purpose apply."""
+    def start(self, interface, consent=None, spool=None):
+        """Start a bounded capture. With a redeemed consent, its granted limits and purpose apply.
+
+        ``spool`` is the raw-PCAP consumer returned by ``CapturePipeline.attach`` (its own raw_pcap_spool
+        consent and gates were checked there). It rides on this one dumpcap; without it nothing is written."""
         with self.lock:
             if self.proc is not None:
                 raise CaptureError("capture_busy")
@@ -377,7 +468,11 @@ class Capture:
             lab_consent = consent is not None and consent.get("purpose") == LAB_PURPOSE
             if bool(adapter.get("lab")) != lab_consent:
                 raise CaptureError("lab_consent_required" if adapter.get("lab") else "interface_not_allowed")
+            if spool is not None and (not adapter.get("lab") or getattr(spool, "interface", None) != adapter["id"]
+                                      or not spool.running()):
+                raise CaptureError("spool_not_allowed")  # lab-only, bound to this adapter, attached and ready
             self.reset()
+            self.spool, self.spool_error = spool, None
             self.lab = bool(adapter.get("lab"))
             if self.flow_features:
                 from ddos_relative_window import DdosShadowDetector
@@ -398,13 +493,15 @@ class Capture:
             self.selected = adapter["id"]
             self.started = time.monotonic()
             try:
-                self.proc = subprocess.Popen(capture_args(adapter, self.limit_seconds, self.limit_packets), stdout=subprocess.PIPE,
-                                             stderr=subprocess.DEVNULL, **OPTIONS)
+                args = capture_args(adapter, self.limit_seconds, self.limit_packets,
+                                    spool_snaplen=spool.snaplen if spool is not None else None)
+                self.proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, **OPTIONS)
             except OSError as exc:
                 self.state, self.reason = "failed", "capture_start_failed"
                 raise CaptureError(self.reason) from exc
             self.state = "starting"
-            self.worker = threading.Thread(target=self.consume, args=(self.proc, adapter["addresses"]), daemon=True)
+            self.worker = threading.Thread(target=self.consume, args=(self.proc, adapter["addresses"], spool),
+                                           daemon=True)
             self.worker.start()
 
     def capture_source(self):
@@ -479,7 +576,7 @@ class Capture:
                     self.flows.popitem(last=False)
                     self.flow_table_evicted += 1
 
-    def consume(self, proc, addresses):
+    def consume(self, proc, addresses, spool=None):
         from cicids2017_target_windows import TargetWindowStream
         from pcap_features import FlowExtractor
 
@@ -514,7 +611,15 @@ class Capture:
         timer = threading.Timer(self.limit_seconds + 5, self.stop, args=("watchdog_timeout", proc))
         timer.start()
         try:
-            for record in packet_records(proc.stdout, allow_null=self.lab):
+            stream = proc.stdout
+            if spool is not None:
+                def tap_failed(code):
+                    with self.lock:
+                        self.spool_error = code
+
+                stream = FanoutReader(proc.stdout, SNAPLEN - 14 + NULL_HEADER if self.lab else SNAPLEN, spool,
+                                      on_tap_error=tap_failed)
+            for record in packet_records(stream, allow_null=self.lab):
                 if record is None:
                     with self.lock:
                         if self.state == "starting":
@@ -531,6 +636,12 @@ class Capture:
                 proc.kill()
             proc.wait()
             proc.stdout.close()
+            if spool is not None:
+                try:
+                    spool.stop()  # closes the newest chunk so the pipeline can seal it
+                except OSError as exc:
+                    with self.lock:
+                        self.spool_error = self.spool_error or type(exc).__name__
             if self.ids is not None:
                 try:
                     self.ids.finish()
@@ -602,6 +713,8 @@ class Capture:
                 "engine": "not_started_quota_unverified", "detections": 0,
                 "dependency": self.dependency, "state": self.state, "reason": self.reason,
                 "selected": self.selected, "limitSeconds": self.limit_seconds, "packets": self.packets,
+                "rawSpool": None if getattr(self, "spool", None) is None else
+                            self.spool.public() | {"tapError": self.spool_error},
                 "session": {k: v for k, v in self.session.items() if not k.startswith("_")} if self.session else None,
                 "measurement": {"ledgerRows": self.ledger.rows, "truncated": self.ledger.truncated,
                                 "ddosWarmupWindows": self.ledger.ddos_warmup} if self.ledger is not None else None,

@@ -13,6 +13,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import shutil
 import tarfile
 
@@ -238,9 +239,13 @@ def test_adapter_parses_cgroup_diagnostics():
 
 # ------------------------------------------------------------------ recorded logs through the publish path
 
-real_suricata = pytest.mark.skipif(
+_suricata_installed = pytest.mark.skipif(
     ns.locate() is None or ns._sha256(ns.locate()) != ns.EXPECTED_EXE_SHA256,
     reason="pinned native Windows Suricata 8.0.8 is not installed")
+
+
+def real_suricata(fn):
+    return pytest.mark.real_engine(_suricata_installed(fn))
 
 
 def _recorded_zeek(pcap, dest, state):
@@ -301,8 +306,13 @@ def test_recorded_failed_zeek_publishes_nothing(tmp_path, monkeypatch):
 
 # ------------------------------------------------------------------ real engine (needs the imported distribution)
 
-real_engine = pytest.mark.skipif(wz.installed() is None,
-                                 reason=f"WSL distribution {wz.DISTRO} is not imported; real-engine tests are skipped")
+_distro = pytest.mark.skipif(wz.installed() is None,
+                             reason=f"WSL distribution {wz.DISTRO} is not imported; real-engine tests are skipped")
+
+
+def real_engine(fn):
+    """Starts WSL: runs only via run_real_engine_tests.py (root conftest guard)."""
+    return pytest.mark.real_engine(_distro(fn))
 
 
 @real_engine

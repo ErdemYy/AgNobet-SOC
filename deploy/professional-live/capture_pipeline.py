@@ -44,6 +44,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
+import disk_encryption as de
 import ids_engines as ie
 
 PURPOSE = "raw_pcap_spool"
@@ -313,12 +314,98 @@ class Producer:
             self.proc.wait(timeout)
 
 
+class ChunkWriter:
+    """The spool consumer of the single consented capture (``capture.Capture`` owns the only dumpcap).
+
+    It receives the raw pcap global header once and then whole raw records, and writes them as ring files
+    ``agnobet_NNNNN_<utc>.pcap`` into ``incoming``. A file is closed before the next one opens, so only the
+    newest file is ever open (the pipeline never seals it while the writer runs). Whole records only: no torn
+    tail. It stops on its own at the byte quota and on any write error; neither stops the capture itself.
+    It counts records it stored, never packets: packet counters belong to the capture.
+    """
+
+    def __init__(self, incoming: Path, policy: SpoolPolicy, interface: str, *, clock=time.time, on_error=None):
+        self.incoming, self.policy, self.interface, self.clock = Path(incoming), policy, interface, clock
+        self.snaplen, self.on_error = policy.snaplen, on_error
+        self.state, self.error, self.records, self.total, self.index = "waiting", None, 0, 0, 0
+        self.fh = self.hdr = self.opened_at = None
+        self.size = 0
+        self.lock = threading.Lock()
+
+    def running(self) -> bool:
+        return self.state in ("waiting", "writing")
+
+    def header(self, raw: bytes) -> None:
+        with self.lock:
+            if len(raw) != 24 or raw[:4] not in PCAP_MAGIC:
+                self._fail("pcap_header")
+                return
+            self.hdr, self.state = bytes(raw), "writing"
+
+    def record(self, raw: bytes) -> None:
+        with self.lock:
+            if self.state != "writing":
+                return
+            try:
+                if self.total + len(raw) + 24 > self.policy.quota_bytes:
+                    self._close()
+                    self.state = "quota_exhausted"
+                    return
+                now = self.clock()
+                if (self.fh is None or self.size + len(raw) > self.policy.chunk_max_bytes
+                        or now - self.opened_at >= self.policy.chunk_seconds):
+                    self._rotate(now)
+                self.fh.write(raw)
+                self.size += len(raw)
+                self.total += len(raw)
+                self.records += 1
+            except OSError as exc:
+                self._fail(type(exc).__name__)
+
+    def _rotate(self, now: float) -> None:
+        self._close()
+        self.index += 1
+        stamp = time.strftime("%Y%m%d%H%M%S", time.gmtime(now))
+        path = self.incoming / f"agnobet_{self.index:05d}_{stamp}.pcap"
+        self.fh = path.open("xb")  # never reuse or follow an existing name
+        self.fh.write(self.hdr)
+        self.size, self.opened_at = 24, now
+        self.total += 24
+
+    def _close(self) -> None:
+        if self.fh is not None:
+            fh, self.fh = self.fh, None
+            fh.close()
+
+    def _fail(self, code: str) -> None:
+        try:
+            self._close()
+        except OSError:
+            pass
+        self.state, self.error = "failed", code
+        if self.on_error is not None:
+            self.on_error(code)
+
+    def stop(self, timeout: float = 0) -> None:
+        with self.lock:
+            try:
+                self._close()
+            except OSError as exc:
+                self.state, self.error = "failed", type(exc).__name__
+            if self.state in ("waiting", "writing"):
+                self.state = "stopped"
+
+    def public(self) -> dict:
+        return {"state": self.state, "error": self.error, "records": self.records, "bytes": self.total,
+                "files": self.index}
+
+
 # ------------------------------------------------------------------ ledger (metadata only, never packet bytes)
 
 
 class Ledger:
     FIELDS = {"event", "seq", "sha256", "bytes", "packets", "status", "run_id", "engines", "error_code", "reason",
-              "attempt", "truncated_tail_bytes", "at", "session_id", "duplicate_of"}
+              "attempt", "truncated_tail_bytes", "at", "session_id", "duplicate_of", "engine"}
 
     def __init__(self, path: Path):
         self.path, self.lock = Path(path), threading.Lock()
@@ -361,10 +448,16 @@ def ledger_summary(path: Path) -> dict:
     last = next((e for e in reversed(entries) if e["event"] == "analysis"), None)
     count = lambda ev, st=None: sum(1 for e in entries if e["event"] == ev and (st is None or e.get("status") == st))  # noqa: E731
     sealed = count("sealed")
+    completed = {(e.get("session_id"), e.get("seq")) for e in entries
+                 if e["event"] == "analysis" and e.get("engine") == "zeek" and e.get("status") == "analysed"}
+    partial_open = sum(1 for e in entries if e["event"] == "analysis" and e.get("status") == "partial"
+                       and (e.get("session_id"), e.get("seq")) not in completed)
     settled = {(e.get("session_id"), e["seq"]) for e in entries
                if e["event"] in ("analysis", "quarantined") and e.get("seq") is not None}
     return {
-        "sealed": sealed, "analysed": count("analysis", "analysed"), "partial": count("analysis", "partial"),
+        "sealed": sealed, "analysed": sum(1 for e in entries if e["event"] == "analysis"
+                                          and e.get("status") == "analysed" and e.get("engine") is None),
+        "partial": partial_open, "zeek_completed": len(completed),
         "duplicates": count("analysis", "duplicate"), "failed": count("analysis", "failed"),
         "attempt_failures": count("analysis_attempt_failed"), "quarantined": count("quarantined"),
         "deleted": count("deleted"), "pending": max(0, sealed - len(settled)),
@@ -379,19 +472,58 @@ def ledger_summary(path: Path) -> dict:
 class CapturePipeline:
     def __init__(self, root: Path, runs_dir: Path, ledger_path: Path, *, analyze=ie.analyze_offline, sink=None,
                  budget=None, disk_free=None, clock=time.time, audit=None, origin: str | None = None,
-                 classification: str = "authorized_capture"):
+                 classification: str = "authorized_capture", complete=None, zeek_ready=None,
+                 lab_only: bool = True, encryption_gate=None, own_producer: bool = False):
         self.root, self.runs_dir = Path(root), Path(runs_dir)
         self.ledger = Ledger(ledger_path)
         self.analyze, self.sink, self.budget, self.clock = analyze, sink, budget, clock
         self.audit = audit or (lambda action, details: None)
         self.disk_free = disk_free or (lambda p: shutil.disk_usage(p).free)
         self.origin_override, self.classification = origin, classification
+        # Zeek completion of partial chunks is off unless the caller wires it (it may start WSL).
+        self.complete, self.lab_only = complete, lab_only
+        # Single capture: by default the pipeline only attaches to the consented capture (attach); its own
+        # dumpcap (start) exists for isolated tests and stays refused otherwise.
+        self.own_producer = own_producer
+        # Raw PCAP reaches the disk only on a verified encrypted volume (disk_encryption.py); no bypass.
+        self.encryption_gate = encryption_gate or (lambda root: de.raw_pcap_gate(
+            root, Path(root).parent / de.ATTESTATION_FILE))
+        self.zeek_ready = zeek_ready or (lambda: False)
         self.state, self.stop_reason, self.analysis_paused = "idle", None, False
         self.session_id = self.dirs = self.policy = self.producer = self.origin = None
         self.next_seq, self.attempts, self.lock = 1, {}, threading.RLock()
 
     # -------------------------------------------------- lifecycle
     def start(self, consent: dict | None, adapter: dict, *, popen=subprocess.Popen, args_builder=producer_args):
+        """Standalone producer (own dumpcap). Refused unless own_producer=True: use attach() instead."""
+        with self.lock:
+            if not self.own_producer:
+                raise PipelineError("single_capture_required")
+            policy = self._open_session(consent, adapter)
+            self.producer = Producer(args_builder(adapter, self.dirs["incoming"], policy), popen)
+            self.producer.start()
+            self._started(consent, policy)
+
+    def attach(self, consent: dict | None, adapter: dict) -> ChunkWriter:
+        """Spool consumer for the single consented capture. Returns the writer ``Capture.start(spool=...)``
+        feeds; every gate (raw consent, lab only, encryption, budget, disk) is checked here first."""
+        with self.lock:
+            policy = self._open_session(consent, adapter)
+
+            def failed(code, _sid=self.session_id):
+                self.audit("capture.spool_writer_failed", {"sessionId": _sid, "error": code})
+
+            self.producer = ChunkWriter(self.dirs["incoming"], policy, adapter["id"], clock=self.clock,
+                                        on_error=failed)
+            self._started(consent, policy)
+            return self.producer
+
+    def _started(self, consent, policy):
+        self.state, self.stop_reason, self.analysis_paused = "capturing", None, False
+        self.audit("capture.spool_start", {"sessionId": self.session_id, "consentId": consent["id"],
+                                           **policy.public()})
+
+    def _open_session(self, consent: dict | None, adapter: dict) -> SpoolPolicy:
         with self.lock:
             if self.state in ("capturing", "stopping"):
                 raise PipelineError("capture_busy")
@@ -399,8 +531,16 @@ class CapturePipeline:
                 raise PipelineError("raw_pcap_consent_required")
             if consent.get("interface") != adapter.get("id"):
                 raise PipelineError("consent_interface_mismatch")
+            if self.lab_only and not (adapter.get("lab") and consent.get("adapterKind") == "lab"):
+                # Until live acceptance, raw PCAP is spooled only from the isolated Npcap loopback lab.
+                raise PipelineError("physical_capture_not_accepted")
             policy = SpoolPolicy.from_consent(consent)
             self._check_budget()
+            enc = self.encryption_gate(self.root)
+            if enc.get("state") != "PASS":
+                self.audit("capture.spool_encryption_blocked",
+                           {"reasons": enc.get("reasons"), "volume": enc.get("volume")})
+                raise PipelineError("disk_encryption_not_verified", ",".join(enc.get("reasons") or ["unknown"]))
             self.root.mkdir(parents=True, exist_ok=True)
             if is_reparse(self.root):
                 raise PipelineError("unsafe_path", "spool root")
@@ -416,11 +556,7 @@ class CapturePipeline:
             _atomic_json(session / "session.json", {"session_id": self.session_id, "consent_id": consent["id"],
                                                      "origin": self.origin, "policy": policy.public(),
                                                      "seconds": policy.seconds})
-            self.producer = Producer(args_builder(adapter, self.dirs["incoming"], policy), popen)
-            self.producer.start()
-            self.state, self.stop_reason, self.analysis_paused = "capturing", None, False
-            self.audit("capture.spool_start", {"sessionId": self.session_id, "consentId": consent["id"],
-                                               **policy.public()})
+            return policy
 
     def recover(self) -> list[str]:
         """After a restart: adopt one unfinished session (no producer is restarted). Files left in ``incoming``
@@ -492,6 +628,7 @@ class CapturePipeline:
             self._seal(producer_running=self.state == "capturing" and self.producer.running())
             if not self.analysis_paused:
                 self._process()
+                self._complete_partials()
             self._retention_sweep()
 
     def finalize(self) -> dict:
@@ -503,6 +640,7 @@ class CapturePipeline:
             self.stop(self.stop_reason or "finalized")
             if not self.analysis_paused:
                 self._process()
+                self._complete_partials()
             self._retention_sweep()
             for name in ("incoming", "sealed", "work"):
                 d = self.dirs[name]
@@ -640,8 +778,65 @@ class CapturePipeline:
                 self.sink(run_dir)
             if status == "partial":  # Suricata published; the raw chunk is kept (bounded) for a later Zeek pass
                 os.replace(work, self.dirs["retained"] / work.name)
+                failed = {k: v for k, v in engines.items() if v.get("status") != "succeeded"}
+                self.audit("capture.spool_engine_partial", {
+                    "sessionId": self.session_id, "seq": seq,
+                    "failed": {k: {"status": v.get("status"), "error": v.get("error_code")}
+                               for k, v in failed.items()}})
             else:
                 self._delete(work, seq, sha, "analysed" if status == "analysed" else "duplicate")
+
+    def _complete_partials(self):
+        """Add Zeek to the Suricata-only run of each retained partial chunk. Suricata never runs again, a
+        Zeek attempt is made only while Zeek is ready, at most MAX_ATTEMPTS times per chunk, and a chunk that
+        is not completed stays retained until its retention expires."""
+        if self.complete is None:
+            return
+        d = self.dirs["retained"]
+        chunks = sorted(p for p in d.iterdir() if CHUNK_RE.match(p.name)) if d.exists() else []
+        if not chunks:
+            return
+        entries = self.ledger.entries()
+        last = {}
+        for e in entries:
+            if e["event"] == "analysis" and e.get("session_id") == self.session_id:
+                last[e["seq"]] = e
+        for path in chunks:
+            seq = int(CHUNK_RE.match(path.name).group(1))
+            entry = last.get(seq)
+            if entry is None or entry.get("status") != "partial" or not regular_file(path):
+                continue  # failed or unknown chunks are not retried here; retention handles them
+            sha = entry["sha256"]
+            tries = sum(1 for e in entries if e["event"] == "analysis_attempt_failed" and e.get("engine") == "zeek"
+                        and e.get("sha256") == sha and e.get("session_id") == self.session_id)
+            if tries >= MAX_ATTEMPTS or not self.zeek_ready():
+                continue
+            if path.stat().st_size != entry["bytes"] or _sha256(path) != sha:
+                self._quarantine(path, "integrity_mismatch", seq, sha)
+                continue
+            run_dir = ie.run_dir_for(self.runs_dir, entry["run_id"])
+            if run_dir is None:
+                continue
+            base = {"event": "analysis", "seq": seq, "sha256": sha, "bytes": entry["bytes"],
+                    "session_id": self.session_id, "engine": "zeek"}
+            try:
+                res = self.complete(path, run_dir)
+            except Exception as exc:  # noqa: BLE001 - the Suricata result stays published; the chunk stays retained
+                code = getattr(exc, "code", None) or type(exc).__name__
+                self.ledger.append({"event": "analysis_attempt_failed", "seq": seq, "sha256": sha, "engine": "zeek",
+                                    "attempt": tries + 1, "error_code": code, "session_id": self.session_id,
+                                    "at": _now(self.clock)})
+                self.audit("capture.spool_zeek_retry_failed", {"sessionId": self.session_id, "seq": seq,
+                                                               "attempt": tries + 1, "error": code})
+                if tries + 1 >= MAX_ATTEMPTS:
+                    self.audit("capture.spool_zeek_retry_exhausted",
+                               {"sessionId": self.session_id, "seq": seq, "error": code})
+                continue
+            self.ledger.append(base | {"status": "analysed", "run_id": res["run_id"], "engines": res.get("engines"),
+                                       "at": _now(self.clock)})
+            if self.sink is not None and not res.get("duplicate"):
+                self.sink(Path(res["run_dir"]))
+            self._delete(path, seq, sha, "analysed")
 
     def _failed(self, work: Path, seq: int, sha: str, entry: dict, exc: Exception):
         code = getattr(exc, "code", None) or ("live_origin_not_accepted" if isinstance(exc, ValueError)

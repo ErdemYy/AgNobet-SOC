@@ -1,0 +1,40 @@
+{
+  "phase": "4C readiness",
+  "checked_at": "2026-12-10T12:25+03:00",
+  "mode": "read-only; no capture, no scan, no WSL start, no Docker start",
+  "loopback_isolation": {
+    "127.77.0.10": {"interface": "Loopback Pseudo-Interface 1", "prefix": "127.0.0.0/8", "next_hop": "0.0.0.0"},
+    "127.77.0.20": {"interface": "Loopback Pseudo-Interface 1", "prefix": "127.0.0.0/8", "next_hop": "0.0.0.0"},
+    "lab_addresses_on_adapters": 0,
+    "ip_forwarding_enabled_interfaces": 0,
+    "listeners_127_77_or_47631_47632": 0,
+    "connections_to_127_77": 0,
+    "result": "PASS"
+  },
+  "physical_adapters": [
+    {"vendor": "Realtek", "media": "Native 802.11", "status": "Up", "use_in_phase_4c": "never"},
+    {"vendor": "Realtek", "media": "802.3", "status": "Disconnected", "use_in_phase_4c": "never"}
+  ],
+  "npcap": {"service": "Running", "start_type": "System", "dumpcap": "5.0.0", "npf_loopback_listed": true, "result": "PASS"},
+  "processes": {"dumpcap_or_tshark": 0, "docker_desktop": 0, "suricata_after_probe": 0, "wsl_running_distributions": 0},
+  "disk_encryption": {
+    "os": "Windows 11 Home Single Language",
+    "elevated_session": false,
+    "manage_bde_status": "access_denied_without_admin",
+    "wmi_win32_encryptablevolume": "access_denied_without_admin",
+    "shell_property_System.Volume.BitLockerProtection_C": 7,
+    "interpretation": "not the documented 'on' value (1); cannot be confirmed without an elevated check",
+    "result": "NOT VERIFIED -> raw PCAP to disk BLOCKED"
+  },
+  "resources": {"free_ram_mib": 7450, "total_ram_mib": 15611, "free_commit_mib": 15096, "c_free_gib": 119.8,
+                "gates_unchanged": {"host_reserve_gib": 2, "commit_reserve_gib": 1, "zeek_vm_gate_gib": 5.5,
+                                    "spool_disk_floor": "quota + 2 GiB"}},
+  "engines": {"suricata": {"state": "ready", "version": "8.0.8", "binary_verified": true, "profile_verified": true,
+                           "limits": "Job Object 512 MiB, 120 s"},
+              "zeek": {"state": "ready", "version": "9.0.2", "installed": true,
+                       "limits": "cgroup 512 MiB, 1 CPU, 64 tasks, 16 MiB log tmpfs, empty network namespace",
+                       "health_started_wsl": false}},
+  "spool_location": {"profile": "%LOCALAPPDATA%\AgNobet\ProfessionalLive", "pcap_spool_exists": false,
+                     "acl": ["NT AUTHORITY\SYSTEM FullControl (inherited)", "<current-user> FullControl (inherited)"],
+                     "other_principals": 0, "volume": "C:", "result": "PASS (user-only); encryption NOT VERIFIED"}
+}

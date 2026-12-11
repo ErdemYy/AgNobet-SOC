@@ -207,9 +207,14 @@ def test_recorded_same_pcap_analysed_twice_is_one_alert_signal(tmp_path):
 # ------------------------------------------------------------------ real native engine (skipped if absent)
 
 EXE = ns.locate()
-real_engine = pytest.mark.skipif(
+_installed = pytest.mark.skipif(
     EXE is None or ns._sha256(EXE) != ns.EXPECTED_EXE_SHA256,
     reason="pinned native Windows Suricata 8.0.8 is not installed; real-engine tests are skipped, not faked")
+
+
+def real_engine(fn):
+    """Starts the installed binary: runs only via run_real_engine_tests.py (root conftest guard)."""
+    return pytest.mark.real_engine(_installed(fn))
 
 
 @pytest.fixture(scope="module")
