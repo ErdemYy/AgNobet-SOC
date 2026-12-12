@@ -60,3 +60,6 @@ Thumbs.db
 # Derived CICIDS2017 excerpts stay local; integrity is pinned in code, not in git.
 /deploy/professional-live/showcase/
 /deploy/professional-live/cicids2017-evaluation.json
+
+# Phase 4C attempt 1 raw result (contains a local user path; redacted copy is committed)
+/docs/evidence/phase4c-live-acceptance/attempt1-results.json

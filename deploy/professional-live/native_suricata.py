@@ -6,10 +6,12 @@ container runs, so ``soc_engine._parse_run_events`` reads it unchanged. Its orig
 (``EVIDENCE_ORIGINS``); the manifest records that a native Windows engine produced it.
 """
 
+import contextlib
 import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -102,6 +104,27 @@ def verify(exe):
     if match.group(1) != EXPECTED_VERSION:
         raise NativeSuricataError("suricata_version_mismatch", match.group(1))
     return {"path": str(exe), "sha256": sha, "version": match.group(1)}
+
+
+@contextlib.contextmanager
+def inherited_staging_dir(parent):
+    """A scratch directory inside ``parent`` that inherits ``parent``'s ACL.
+
+    ``tempfile.mkdtemp`` creates its directory with mode 0o700. Since the CVE-2024-4030 fix (Python 3.12.4+,
+    3.13) that mode makes Windows apply a protected DACL granting only SYSTEM, Administrators and the owner. In an
+    elevated session the owner is BUILTIN\\Administrators, so engine output staged there and moved into a run
+    directory stayed unreadable for the same person's normal (non-elevated) session. Engine output is staged here
+    instead: the directory lives in the private profile and gets exactly the profile's inherited permissions, no
+    more (never Everyone) and no less. It is removed on exit.
+    """
+    parent = Path(parent)
+    parent.mkdir(parents=True, exist_ok=True)
+    path = parent / f".staging-{uuid.uuid4().hex}"
+    path.mkdir()
+    try:
+        yield str(path)
+    finally:
+        shutil.rmtree(path, ignore_errors=True)
 
 
 def verify_profile(profile_dir=PROFILE_DIR, rules=RULES_FILE):

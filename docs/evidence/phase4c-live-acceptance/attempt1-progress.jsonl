@@ -1,0 +1,17 @@
+{"at": "2026-12-12T09:32:00.875418+00:00", "step": "gate:elevated_session", "state": "PASS"}
+{"at": "2026-12-12T09:32:01.282590+00:00", "step": "gate:npcap_admin_only", "state": "PASS", "registry": {"AdminOnly": 1, "LoopbackSupport": 1, "WinPcapCompatible": 0}, "service": "Running"}
+{"at": "2026-12-12T09:32:01.820251+00:00", "step": "gate:no_other_capture_running", "state": "PASS", "dumpcapProcesses": 0}
+{"at": "2026-12-12T09:32:02.121741+00:00", "step": "gate:docker_not_running", "state": "PASS"}
+{"at": "2026-12-12T09:32:02.263601+00:00", "step": "gate:bitlocker_elevated_probe", "state": "PASS", "reasons": []}
+{"at": "2026-12-12T09:32:02.359011+00:00", "step": "gate:bitlocker_accept_record", "state": "PASS", "reasons": [], "expiresAt": "2026-12-13T09:32:02.356606+00:00", "protectorTypes": ["numerical password", "tpm"]}
+{"at": "2026-12-12T09:32:04.934896+00:00", "step": "gate:lab_isolation_measured", "state": "PASS", "facts": {"routes_loopback_only": true, "lab_addresses_on_adapters": 0, "forwarding_interfaces": 0}}
+{"at": "2026-12-12T09:32:04.934896+00:00", "step": "isolation_attestation_written", "file": "lab-isolation-attestation.json"}
+{"at": "2026-12-12T09:32:04.934896+00:00", "step": "gate:memory_preflight", "state": "PASS", "availableMiB": 7709, "commitFreeMiB": 13783}
+{"at": "2026-12-12T09:32:04.934896+00:00", "step": "gate:disk_free_C", "state": "PASS", "freeGiB": 81.9}
+{"at": "2026-12-12T09:32:05.322074+00:00", "step": "gate:suricata_ready", "state": "PASS"}
+{"at": "2026-12-12T09:32:05.322074+00:00", "step": "gate:zeek_ready", "state": "PASS", "reason": null}
+{"at": "2026-12-12T09:32:05.322074+00:00", "step": "gate:switches_off_at_start", "state": "PASS"}
+{"at": "2026-12-12T09:32:11.439436+00:00", "step": "gate:lab_adapter_ready_elevated", "state": "PASS"}
+{"at": "2026-12-12T09:32:11.453449+00:00", "step": "gate:lab_capture_consent_created", "state": "PASS", "status": 201}
+{"at": "2026-12-12T09:32:17.255390+00:00", "step": "permission_checks", "passed": true, "checks": 7}
+{"at": "2026-12-12T09:32:27.448757+00:00", "step": "cleanup", "wslDistributionTerminated": true, "pcapRemaining": [], "dumpcapProcesses": 0, "switchesOff": true, "removed": 0}

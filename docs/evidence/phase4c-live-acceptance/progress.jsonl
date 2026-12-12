@@ -1,0 +1,30 @@
+{"at": "2026-12-12T09:33:50.988583+00:00", "step": "gate:elevated_session", "state": "PASS"}
+{"at": "2026-12-12T09:33:51.347988+00:00", "step": "gate:npcap_admin_only", "state": "PASS", "registry": {"AdminOnly": 1, "LoopbackSupport": 1, "WinPcapCompatible": 0}, "service": "Running"}
+{"at": "2026-12-12T09:33:51.774871+00:00", "step": "gate:no_other_capture_running", "state": "PASS", "dumpcapProcesses": 0}
+{"at": "2026-12-12T09:33:52.053401+00:00", "step": "gate:docker_not_running", "state": "PASS"}
+{"at": "2026-12-12T09:33:52.171793+00:00", "step": "gate:bitlocker_elevated_probe", "state": "PASS", "reasons": []}
+{"at": "2026-12-12T09:33:52.284461+00:00", "step": "gate:bitlocker_accept_record", "state": "PASS", "reasons": [], "expiresAt": "2026-12-13T09:33:52.282353+00:00", "protectorTypes": ["numerical password", "tpm"]}
+{"at": "2026-12-12T09:33:54.783183+00:00", "step": "gate:lab_isolation_measured", "state": "PASS", "facts": {"routes_loopback_only": true, "lab_addresses_on_adapters": 0, "forwarding_interfaces": 0}}
+{"at": "2026-12-12T09:33:54.790390+00:00", "step": "isolation_attestation_written", "file": "lab-isolation-attestation.json"}
+{"at": "2026-12-12T09:33:54.790390+00:00", "step": "gate:memory_preflight", "state": "PASS", "availableMiB": 7891, "commitFreeMiB": 14846}
+{"at": "2026-12-12T09:33:54.790390+00:00", "step": "gate:disk_free_C", "state": "PASS", "freeGiB": 81.9}
+{"at": "2026-12-12T09:33:55.144829+00:00", "step": "gate:suricata_ready", "state": "PASS"}
+{"at": "2026-12-12T09:33:55.144829+00:00", "step": "gate:zeek_ready", "state": "PASS", "reason": null}
+{"at": "2026-12-12T09:33:55.146057+00:00", "step": "gate:switches_off_at_start", "state": "PASS"}
+{"at": "2026-12-12T09:33:58.462733+00:00", "step": "gate:lab_adapter_ready_elevated", "state": "PASS"}
+{"at": "2026-12-12T09:33:58.494316+00:00", "step": "gate:lab_capture_consent_created", "state": "PASS", "status": 201}
+{"at": "2026-12-12T09:34:02.085165+00:00", "step": "permission_checks", "passed": true, "checks": 7}
+{"at": "2026-12-12T09:34:15.182396+00:00", "step": "gate:source_separation_real", "state": "PASS"}
+{"at": "2026-12-12T09:34:15.182396+00:00", "step": "gate:permissions_real", "state": "PASS"}
+{"at": "2026-12-12T09:34:15.182396+00:00", "step": "source_tests_attestation_written", "file": "lab-source-tests-attestation.json"}
+{"at": "2026-12-12T09:34:15.182396+00:00", "step": "switches_on_in_process"}
+{"at": "2026-12-12T09:34:16.846307+00:00", "step": "gate:isolation_before_session_b", "state": "PASS"}
+{"at": "2026-12-12T09:34:16.870957+00:00", "step": "gate:publish_decision_status_view", "state": "PASS", "reasons": []}
+{"at": "2026-12-12T09:34:16.900754+00:00", "step": "gate:spool_consent_created", "state": "PASS", "status": 201, "error": null}
+{"at": "2026-12-12T09:34:20.364799+00:00", "step": "gate:spool_start", "state": "PASS", "status": 200, "error": null, "reasons": null}
+{"at": "2026-12-12T09:34:21.102117+00:00", "step": "gate:session_b_single_loopback_dumpcap", "state": "PASS"}
+{"at": "2026-12-12T09:34:47.734250+00:00", "step": "spool_stop", "status": 200, "captureSeconds": 27.4}
+{"at": "2026-12-12T09:34:47.734250+00:00", "step": "gate:capture_within_5_minutes", "state": "PASS"}
+{"at": "2026-12-12T09:34:55.298629+00:00", "step": "gate:spool_drained_and_finalized", "state": "PASS", "tickError": null}
+{"at": "2026-12-12T09:34:55.422365+00:00", "step": "chain_verified", "runs": 1, "evidenceHashesMatchLedger": true, "suricataPinned": true, "zeekSucceeded": true, "engineOutputLabOnly": true, "signals": 2, "incidents": 2}
+{"at": "2026-12-12T09:34:55.898358+00:00", "step": "cleanup", "wslDistributionTerminated": true, "pcapRemaining": [], "dumpcapProcesses": 0, "switchesOff": true, "removed": 0}

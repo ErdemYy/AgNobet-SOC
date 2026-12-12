@@ -23,7 +23,6 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -234,7 +233,7 @@ def analyze_offline(pcap, runs_dir, *, origin, classification, display_name=None
                     m = json.loads((earlier / "manifest.json").read_bytes())
                     return {"run_dir": earlier, "run_id": m["run_id"], "duplicate": True, "engines": _summary(m)}
         t0 = time.perf_counter()
-        with tempfile.TemporaryDirectory(dir=runs_dir.parent) as tmp:
+        with ns.inherited_staging_dir(runs_dir.parent) as tmp:
             staged = Path(tmp) / "zeek"
             if zeek_wanted:
                 try:
@@ -341,7 +340,7 @@ def _complete_zeek_locked(pcap: Path, run_dir: Path, zeek_fn, state_dir) -> dict
     previous = engines.get("zeek") or {}
     attempt = int(previous.get("completion_attempts") or 0) + 1
     t0 = time.perf_counter()
-    with tempfile.TemporaryDirectory(dir=run_dir.parent.parent) as tmp:
+    with ns.inherited_staging_dir(run_dir.parent.parent) as tmp:
         staged = Path(tmp) / "zeek"
         try:
             record = zeek_fn(pcap, staged, Path(state_dir or run_dir.parent.parent))

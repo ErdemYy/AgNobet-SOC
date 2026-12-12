@@ -1,0 +1,3749 @@
+{
+  "kind": "phase4c_live_lab_acceptance",
+  "startedAt": "2026-12-12T09:33:50.988583+00:00",
+  "steps": [
+    {
+      "at": "2026-12-12T09:33:50.988583+00:00",
+      "step": "gate:elevated_session",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:33:51.347988+00:00",
+      "step": "gate:npcap_admin_only",
+      "state": "PASS",
+      "registry": {
+        "AdminOnly": 1,
+        "LoopbackSupport": 1,
+        "WinPcapCompatible": 0
+      },
+      "service": "Running"
+    },
+    {
+      "at": "2026-12-12T09:33:51.774871+00:00",
+      "step": "gate:no_other_capture_running",
+      "state": "PASS",
+      "dumpcapProcesses": 0
+    },
+    {
+      "at": "2026-12-12T09:33:52.053401+00:00",
+      "step": "gate:docker_not_running",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:33:52.171793+00:00",
+      "step": "gate:bitlocker_elevated_probe",
+      "state": "PASS",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-12T09:33:52.284461+00:00",
+      "step": "gate:bitlocker_accept_record",
+      "state": "PASS",
+      "reasons": [],
+      "expiresAt": "2026-12-13T09:33:52.282353+00:00",
+      "protectorTypes": [
+        "numerical password",
+        "tpm"
+      ]
+    },
+    {
+      "at": "2026-12-12T09:33:54.783183+00:00",
+      "step": "gate:lab_isolation_measured",
+      "state": "PASS",
+      "facts": {
+        "routes_loopback_only": true,
+        "lab_addresses_on_adapters": 0,
+        "forwarding_interfaces": 0
+      }
+    },
+    {
+      "at": "2026-12-12T09:33:54.790390+00:00",
+      "step": "isolation_attestation_written",
+      "file": "lab-isolation-attestation.json"
+    },
+    {
+      "at": "2026-12-12T09:33:54.790390+00:00",
+      "step": "gate:memory_preflight",
+      "state": "PASS",
+      "availableMiB": 7891,
+      "commitFreeMiB": 14846
+    },
+    {
+      "at": "2026-12-12T09:33:54.790390+00:00",
+      "step": "gate:disk_free_C",
+      "state": "PASS",
+      "freeGiB": 81.9
+    },
+    {
+      "at": "2026-12-12T09:33:55.144829+00:00",
+      "step": "gate:suricata_ready",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:33:55.144829+00:00",
+      "step": "gate:zeek_ready",
+      "state": "PASS",
+      "reason": null
+    },
+    {
+      "at": "2026-12-12T09:33:55.146057+00:00",
+      "step": "gate:switches_off_at_start",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:33:58.462733+00:00",
+      "step": "gate:lab_adapter_ready_elevated",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:33:58.494316+00:00",
+      "step": "gate:lab_capture_consent_created",
+      "state": "PASS",
+      "status": 201
+    },
+    {
+      "at": "2026-12-12T09:34:02.085165+00:00",
+      "step": "permission_checks",
+      "passed": true,
+      "checks": 7
+    },
+    {
+      "at": "2026-12-12T09:34:15.182396+00:00",
+      "step": "gate:source_separation_real",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:34:15.182396+00:00",
+      "step": "gate:permissions_real",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:34:15.182396+00:00",
+      "step": "source_tests_attestation_written",
+      "file": "lab-source-tests-attestation.json"
+    },
+    {
+      "at": "2026-12-12T09:34:15.182396+00:00",
+      "step": "switches_on_in_process"
+    },
+    {
+      "at": "2026-12-12T09:34:16.846307+00:00",
+      "step": "gate:isolation_before_session_b",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:34:16.870957+00:00",
+      "step": "gate:publish_decision_status_view",
+      "state": "PASS",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-12T09:34:16.900754+00:00",
+      "step": "gate:spool_consent_created",
+      "state": "PASS",
+      "status": 201,
+      "error": null
+    },
+    {
+      "at": "2026-12-12T09:34:20.364799+00:00",
+      "step": "gate:spool_start",
+      "state": "PASS",
+      "status": 200,
+      "error": null,
+      "reasons": null
+    },
+    {
+      "at": "2026-12-12T09:34:21.102117+00:00",
+      "step": "gate:session_b_single_loopback_dumpcap",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:34:47.734250+00:00",
+      "step": "spool_stop",
+      "status": 200,
+      "captureSeconds": 27.4
+    },
+    {
+      "at": "2026-12-12T09:34:47.734250+00:00",
+      "step": "gate:capture_within_5_minutes",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:34:55.298629+00:00",
+      "step": "gate:spool_drained_and_finalized",
+      "state": "PASS",
+      "tickError": null
+    },
+    {
+      "at": "2026-12-12T09:34:55.422365+00:00",
+      "step": "chain_verified",
+      "runs": 1,
+      "evidenceHashesMatchLedger": true,
+      "suricataPinned": true,
+      "zeekSucceeded": true,
+      "engineOutputLabOnly": true,
+      "signals": 2,
+      "incidents": 2
+    },
+    {
+      "at": "2026-12-12T09:34:55.898358+00:00",
+      "step": "cleanup",
+      "wslDistributionTerminated": true,
+      "pcapRemaining": [],
+      "dumpcapProcesses": 0,
+      "switchesOff": true,
+      "removed": 0
+    }
+  ],
+  "gates": {
+    "elevated_session": {
+      "state": "PASS"
+    },
+    "npcap_admin_only": {
+      "state": "PASS",
+      "registry": {
+        "AdminOnly": 1,
+        "LoopbackSupport": 1,
+        "WinPcapCompatible": 0
+      },
+      "service": "Running"
+    },
+    "no_other_capture_running": {
+      "state": "PASS",
+      "dumpcapProcesses": 0
+    },
+    "docker_not_running": {
+      "state": "PASS"
+    },
+    "bitlocker_elevated_probe": {
+      "state": "PASS",
+      "reasons": []
+    },
+    "bitlocker_accept_record": {
+      "state": "PASS",
+      "reasons": [],
+      "expiresAt": "2026-12-13T09:33:52.282353+00:00",
+      "protectorTypes": [
+        "numerical password",
+        "tpm"
+      ]
+    },
+    "lab_isolation_measured": {
+      "state": "PASS",
+      "facts": {
+        "routes_loopback_only": true,
+        "lab_addresses_on_adapters": 0,
+        "forwarding_interfaces": 0
+      }
+    },
+    "memory_preflight": {
+      "state": "PASS",
+      "at": "2026-12-12T09:33:54.790390+00:00",
+      "availableMiB": 7891,
+      "commitFreeMiB": 14846
+    },
+    "disk_free_C": {
+      "state": "PASS",
+      "freeGiB": 81.9
+    },
+    "suricata_ready": {
+      "state": "PASS"
+    },
+    "zeek_ready": {
+      "state": "PASS",
+      "reason": null
+    },
+    "switches_off_at_start": {
+      "state": "PASS"
+    },
+    "lab_adapter_ready_elevated": {
+      "state": "PASS"
+    },
+    "lab_capture_consent_created": {
+      "state": "PASS",
+      "status": 201
+    },
+    "source_separation_real": {
+      "state": "PASS"
+    },
+    "permissions_real": {
+      "state": "PASS"
+    },
+    "isolation_before_session_b": {
+      "state": "PASS"
+    },
+    "publish_decision_status_view": {
+      "state": "PASS",
+      "reasons": []
+    },
+    "spool_consent_created": {
+      "state": "PASS",
+      "status": 201,
+      "error": null
+    },
+    "spool_start": {
+      "state": "PASS",
+      "status": 200,
+      "error": null,
+      "reasons": null
+    },
+    "session_b_single_loopback_dumpcap": {
+      "state": "PASS"
+    },
+    "capture_within_5_minutes": {
+      "state": "PASS"
+    },
+    "spool_drained_and_finalized": {
+      "state": "PASS",
+      "tickError": null
+    }
+  },
+  "limits": {
+    "scanPorts": 100,
+    "scanAttemptsPerSecond": 20,
+    "spool": {
+      "quotaMiB": 256,
+      "snaplen": 512,
+      "retentionHours": 1,
+      "durationMinutes": 5
+    },
+    "labSessionMaxSeconds": 90,
+    "captureDevice": "\\Device\\NPF_Loopback",
+    "labNetwork": "127.77.0.0/24"
+  },
+  "profile": "C:\\Users\\<user>\\AppData\\Local\\AgNobet\\Phase4C-LiveAcceptance-20261212T093350Z",
+  "isolation": [
+    {
+      "at": "2026-12-12T09:33:54.783183+00:00",
+      "phase": "preflight",
+      "routeProof": {
+        "passed": true,
+        "routes": {
+          "127.77.0.10": {
+            "nextHop": "0.0.0.0",
+            "prefix": "127.0.0.0/8",
+            "alias": "Loopback Pseudo-Interface 1",
+            "labAddressesOnAdapters": 0,
+            "forwarding": "Disabled",
+            "index": 1,
+            "isolated": true
+          },
+          "127.77.0.20": {
+            "nextHop": "0.0.0.0",
+            "prefix": "127.0.0.0/8",
+            "alias": "Loopback Pseudo-Interface 1",
+            "labAddressesOnAdapters": 0,
+            "forwarding": "Disabled",
+            "index": 1,
+            "isolated": true
+          }
+        }
+      },
+      "facts": {
+        "routes_loopback_only": true,
+        "lab_addresses_on_adapters": 0,
+        "forwarding_interfaces": 0
+      }
+    },
+    {
+      "at": "2026-12-12T09:34:16.846307+00:00",
+      "phase": "before_session_b",
+      "routeProof": {
+        "passed": true,
+        "routes": {
+          "127.77.0.10": {
+            "nextHop": "0.0.0.0",
+            "prefix": "127.0.0.0/8",
+            "alias": "Loopback Pseudo-Interface 1",
+            "labAddressesOnAdapters": 0,
+            "forwarding": "Disabled",
+            "index": 1,
+            "isolated": true
+          },
+          "127.77.0.20": {
+            "nextHop": "0.0.0.0",
+            "prefix": "127.0.0.0/8",
+            "alias": "Loopback Pseudo-Interface 1",
+            "labAddressesOnAdapters": 0,
+            "forwarding": "Disabled",
+            "index": 1,
+            "isolated": true
+          }
+        }
+      }
+    }
+  ],
+  "memory": [
+    {
+      "at": "2026-12-12T09:33:54.790390+00:00",
+      "availableMiB": 7891,
+      "commitFreeMiB": 14846,
+      "phase": "preflight",
+      "wslVm": "down"
+    },
+    {
+      "at": "2026-12-12T09:34:16.900754+00:00",
+      "availableMiB": 7877,
+      "commitFreeMiB": 14836,
+      "phase": "before_session_b",
+      "wslVm": "down"
+    },
+    {
+      "at": "2026-12-12T09:34:47.759230+00:00",
+      "availableMiB": 7898,
+      "commitFreeMiB": 14853,
+      "pipeline": "stopped",
+      "queue": {
+        "incoming": 0,
+        "sealed": 1,
+        "work": 0,
+        "retained": 0,
+        "quarantine": 0
+      },
+      "phase": "drain"
+    },
+    {
+      "at": "2026-12-12T09:34:55.298629+00:00",
+      "availableMiB": 6583,
+      "commitFreeMiB": 13457,
+      "pipeline": "finalized",
+      "queue": {
+        "incoming": 0,
+        "sealed": 0,
+        "work": 0,
+        "retained": 0,
+        "quarantine": 0
+      },
+      "phase": "drain"
+    },
+    {
+      "at": "2026-12-12T09:34:55.916841+00:00",
+      "availableMiB": 6607,
+      "commitFreeMiB": 13489,
+      "phase": "end"
+    }
+  ],
+  "enginesBefore": {
+    "suricata": {
+      "state": "ready",
+      "reason": null,
+      "expected_version": "8.0.8",
+      "binary_verified": true,
+      "profile_verified": true
+    },
+    "zeek": {
+      "state": "ready",
+      "reason": null,
+      "expected_version": "9.0.2",
+      "installed": true,
+      "image_manifest_digest": "sha256:72ce114e08861889004732ca3f65744eb9b5b6ac69940e9633c58a496eb0f320"
+    }
+  },
+  "labAdapter": {
+    "id": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+    "name": "AğNöbet virtual lab",
+    "description": "Isolated virtual lab · Npcap loopback · 127.77.0.0/24 (no physical network)",
+    "ready": true
+  },
+  "physicalReadyAdapters": 1,
+  "labConsent": {
+    "id": "508ee4f4-0ada-4d88-ad7b-c9211e35c8d4",
+    "purpose": "virtual_lab_portscan",
+    "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+    "durationMinutes": 20,
+    "condition": null,
+    "scope": "AgNobet Phase 4C live lab acceptance 127.77.0.0/24 (loopback only)",
+    "noRawPcap": true,
+    "sessionSeconds": 90,
+    "maxPackets": 20000,
+    "maxSessions": 6,
+    "sessionsUsed": 0,
+    "revoked": false,
+    "createdAt": "2026-12-12T09:33:58.494317Z",
+    "createdBy": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+    "startDeadline": "2026-12-12T09:53:58.494317Z",
+    "expiresAt": "2026-12-12T09:53:58.494317Z",
+    "sessions": [],
+    "state": "active"
+  },
+  "permissionChecks": {
+    "analystSpoolStartForbidden": {
+      "status": 403,
+      "error": "forbidden",
+      "expected": [
+        403,
+        null
+      ]
+    },
+    "analystSpoolConsentForbidden": {
+      "status": 403,
+      "error": "forbidden",
+      "expected": [
+        403,
+        null
+      ]
+    },
+    "labAdapterWithoutLabConsent": {
+      "status": 409,
+      "error": "lab_consent_required",
+      "expected": [
+        409,
+        null
+      ]
+    },
+    "physicalPurposeOnLabAdapter": {
+      "status": 409,
+      "error": "interface_not_allowed",
+      "expected": [
+        409,
+        null
+      ]
+    },
+    "spoolStartWhileSwitchesOff": {
+      "status": 409,
+      "error": "lab_live_publish_blocked",
+      "expected": [
+        409,
+        "lab_live_publish_blocked"
+      ]
+    },
+    "labConsentOnPhysicalAdapter": {
+      "status": 409,
+      "error": "interface_not_allowed",
+      "expected": [
+        409,
+        null
+      ]
+    },
+    "spoolStartOnPhysicalAdapter": {
+      "status": 409,
+      "error": "physical_capture_not_accepted",
+      "expected": [
+        409,
+        "physical_capture_not_accepted"
+      ]
+    }
+  },
+  "npcapNonAdminDenial": {
+    "source": "user_supplied_terminal_2026-12-12",
+    "result": "non-elevated dumpcap -i \\Device\\NPF_Loopback -L: admin-only helper denied",
+    "registryAdminOnly": 1
+  },
+  "sourceSeparation": {
+    "start": {
+      "status": 200,
+      "error": null
+    },
+    "state": "running",
+    "dumpcap": [
+      {
+        "loopbackDevice": true,
+        "physicalDevice": false,
+        "labFilter": true,
+        "nullLinkType": true,
+        "snaplen": "118"
+      }
+    ],
+    "controlConnections": 25,
+    "labConnections": {
+      "target": "127.77.0.20",
+      "port": 18080,
+      "connections": 3,
+      "results": [
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    "packets": {
+      "baseline": 0,
+      "afterControl": 0,
+      "afterLab": 31
+    },
+    "targetAccepted": 3,
+    "stop": 200,
+    "afterStop": "stopped",
+    "dumpcapAfterStop": 0
+  },
+  "switches": [
+    {
+      "at": "2026-12-12T09:34:15.182396+00:00",
+      "engine": true,
+      "soc": true,
+      "scope": "this process only"
+    },
+    {
+      "at": "2026-12-12T09:34:55.423776+00:00",
+      "engine": false,
+      "soc": false
+    }
+  ],
+  "spoolHealthBefore": {
+    "armed": false,
+    "autoStart": false,
+    "session": null,
+    "recoveredUnarmed": [],
+    "pipeline": {
+      "state": "idle",
+      "stop_reason": null,
+      "analysis_paused": false,
+      "session_id": null,
+      "policy": null,
+      "queue": {},
+      "bytes_on_disk": 0,
+      "origin": null
+    },
+    "capture": {
+      "state": "stopped",
+      "rawSpool": null,
+      "captureScope": "isolated_virtual_lab"
+    },
+    "ledger": {
+      "sealed": 0,
+      "analysed": 0,
+      "partial": 0,
+      "zeek_completed": 0,
+      "duplicates": 0,
+      "failed": 0,
+      "attempt_failures": 0,
+      "quarantined": 0,
+      "deleted": 0,
+      "pending": 0,
+      "last_chunk": null
+    },
+    "encryption": {
+      "state": "PASS",
+      "reasons": [],
+      "volume": "C:",
+      "basis": "attestation"
+    },
+    "publish": {
+      "decision": {
+        "allowed": true,
+        "reasons": []
+      },
+      "engineSwitch": true,
+      "socSwitch": true,
+      "withheldRuns": 0,
+      "physicalLive": "refused"
+    },
+    "tickError": null
+  },
+  "spoolConsent": {
+    "id": "8ffe61e1-53b6-4197-af14-2942b76be0c9",
+    "sessionId": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+    "purpose": "raw_pcap_spool",
+    "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+    "adapterKind": "lab",
+    "scope": "AgNobet Phase 4C live lab acceptance, Npcap loopback 127.77.0.0/24 only",
+    "rawPcapToDisk": true,
+    "durationMinutes": 5,
+    "quotaMiB": 256,
+    "retentionHours": 1,
+    "snaplen": 512,
+    "sessionsUsed": 0,
+    "revoked": false,
+    "createdAt": "2026-12-12T09:34:16.894125Z",
+    "createdBy": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+    "expiresAt": "2026-12-12T09:39:16.894125+00:00",
+    "state": "active"
+  },
+  "spoolStart": {
+    "session": {
+      "sessionId": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+      "spoolConsentId": "8ffe61e1-53b6-4197-af14-2942b76be0c9",
+      "labConsentId": "508ee4f4-0ada-4d88-ad7b-c9211e35c8d4",
+      "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+      "origin": "lab_live",
+      "startedBy": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+      "requestId": "b18afec7-aa35-404f-8fd2-12c1ffa907dd"
+    },
+    "capture": {
+      "state": "starting",
+      "rawSpool": {
+        "state": "waiting",
+        "error": null,
+        "records": 0,
+        "bytes": 0,
+        "files": 0,
+        "tapError": null
+      },
+      "captureScope": "isolated_virtual_lab"
+    }
+  },
+  "sessionBDumpcap": [
+    {
+      "loopbackDevice": true,
+      "physicalDevice": false,
+      "labFilter": true,
+      "nullLinkType": true,
+      "snaplen": "512"
+    }
+  ],
+  "traffic": {
+    "guardCalibrated": true,
+    "portscan": {
+      "target": "127.77.0.20",
+      "source": "127.77.0.10",
+      "attempted": 100,
+      "elapsedSeconds": 6.328,
+      "open": [
+        18080
+      ],
+      "notAttempted": 0,
+      "stopped": null,
+      "rateGuard": {
+        "limitPacketsPerWindow": 95,
+        "windowSeconds": 1.0,
+        "peakPacketsPerWindow": 34,
+        "calibrated": true,
+        "calibrationLatencySeconds": 0.235,
+        "stopReason": null,
+        "checks": 1467
+      },
+      "maxConnectsPerSecond": 20,
+      "maxInFlightObserved": 4,
+      "packetBudgetPerSecond": 80,
+      "seconds": 6.33,
+      "windowBoundaryEpoch": 1797068070.0
+    },
+    "guard": {
+      "reason": null
+    },
+    "windowCloseConnection": {
+      "target": "127.77.0.20",
+      "port": 18080,
+      "connections": 1,
+      "results": [
+        "open"
+      ]
+    },
+    "targetAccepted": 3
+  },
+  "captureWhileRunning": {
+    "state": "running",
+    "captureScope": "isolated_virtual_lab",
+    "packets": 227,
+    "bytes": 13584,
+    "limitSeconds": 90,
+    "rawSpool": {
+      "state": "writing",
+      "error": null,
+      "records": 227,
+      "bytes": 14970,
+      "files": 1,
+      "tapError": null
+    }
+  },
+  "liveAlertsBeforeStop": {
+    "items": [
+      {
+        "id": "81e8366c-e7e4-4cbc-92a0-f7d0f25d4a26",
+        "source": "lab_live",
+        "detector": "portscan_behavior",
+        "detectorVersion": "1.0.0",
+        "gate": "live_candidate",
+        "liveVerified": false,
+        "category": "reconnaissance",
+        "attackType": "PortScan",
+        "rule": "vertical_tcp_probe",
+        "severity": "high",
+        "confidence": 0.748,
+        "mitre": [
+          "T1046"
+        ],
+        "firstSeen": "2026-12-12T09:34:30.302149Z",
+        "lastSeen": "2026-12-12T09:34:40Z",
+        "window": {
+          "start": "2026-12-12T09:34:30Z",
+          "end": "2026-12-12T09:34:40Z",
+          "seconds": 10
+        },
+        "sourceEndpoint": "IPv4 peer · a3df258f",
+        "destinationEndpoint": "IPv4 local · eeb62a79",
+        "destinationPort": null,
+        "metrics": {
+          "distinctProbedPorts": 100,
+          "payloadAnsweredShare": 0.01
+        },
+        "conditions": [
+          {
+            "metric": "distinct_probed_ports",
+            "operator": ">=",
+            "threshold": 20,
+            "observed": 100,
+            "met": true
+          },
+          {
+            "metric": "payload_answered_share",
+            "operator": "<=",
+            "threshold": 0.2,
+            "observed": 0.01,
+            "met": true
+          }
+        ],
+        "reason": {
+          "en": "100 distinct TCP ports on one target probed within 10 s; 1% of them carried payload.",
+          "tr": "10 sn içinde tek hedefte 100 farklı TCP portu yoklandı; bunların %1 kadarında veri taşındı."
+        },
+        "dataQuality": {
+          "status": "ok",
+          "flags": [],
+          "packets": 205,
+          "incompleteTransportRatio": 0.0,
+          "timestampRegressions": 0,
+          "capacityEvents": 0,
+          "snaplenBytes": 128
+        },
+        "evidence": {
+          "captureSession": "fbb5e251e2bbe1c5",
+          "validationSession": "03a284e3-0585-4f3d-a93a-fced89fc0965",
+          "captureScope": "isolated_virtual_lab",
+          "acceptanceKind": "virtual_lab_validation",
+          "network": "npcap_loopback_127.77.0.0/24",
+          "physicalNetwork": false,
+          "packetIndexRange": [
+            13,
+            211
+          ],
+          "windowSha256": "4d91225fd2cb490a88ee5a7d46426647226d3092b666a664a8188c13a665592e",
+          "samples": [
+            {
+              "index": 197,
+              "time": "2026-12-12T09:34:36.038420Z",
+              "source": "IPv4 peer · a3df258f",
+              "destination": "IPv4 local · eeb62a79",
+              "sourcePort": 56028,
+              "destinationPort": 22093,
+              "protocol": "TCP",
+              "tcpFlags": 2
+            },
+            {
+              "index": 199,
+              "time": "2026-12-12T09:34:36.103545Z",
+              "source": "IPv4 peer · a3df258f",
+              "destination": "IPv4 local · eeb62a79",
+              "sourcePort": 56029,
+              "destinationPort": 22094,
+              "protocol": "TCP",
+              "tcpFlags": 2
+            },
+            {
+              "index": 201,
+              "time": "2026-12-12T09:34:36.167292Z",
+              "source": "IPv4 peer · a3df258f",
+              "destination": "IPv4 local · eeb62a79",
+              "sourcePort": 56030,
+              "destinationPort": 22095,
+              "protocol": "TCP",
+              "tcpFlags": 2
+            },
+            {
+              "index": 203,
+              "time": "2026-12-12T09:34:36.229468Z",
+              "source": "IPv4 peer · a3df258f",
+              "destination": "IPv4 local · eeb62a79",
+              "sourcePort": 56031,
+              "destinationPort": 22096,
+              "protocol": "TCP",
+              "tcpFlags": 2
+            },
+            {
+              "index": 205,
+              "time": "2026-12-12T09:34:36.289169Z",
+              "source": "IPv4 peer · a3df258f",
+              "destination": "IPv4 local · eeb62a79",
+              "sourcePort": 56032,
+              "destinationPort": 22097,
+              "protocol": "TCP",
+              "tcpFlags": 2
+            },
+            {
+              "index": 207,
+              "time": "2026-12-12T09:34:36.353942Z",
+              "source": "IPv4 peer · a3df258f",
+              "destination": "IPv4 local · eeb62a79",
+              "sourcePort": 56033,
+              "destinationPort": 22098,
+              "protocol": "TCP",
+              "tcpFlags": 2
+            },
+            {
+              "index": 209,
+              "time": "2026-12-12T09:34:36.414802Z",
+              "source": "IPv4 peer · a3df258f",
+              "destination": "IPv4 local · eeb62a79",
+              "sourcePort": 56034,
+              "destinationPort": 22099,
+              "protocol": "TCP",
+              "tcpFlags": 2
+            },
+            {
+              "index": 211,
+              "time": "2026-12-12T09:34:36.478179Z",
+              "source": "IPv4 peer · a3df258f",
+              "destination": "IPv4 local · eeb62a79",
+              "sourcePort": 56035,
+              "destinationPort": 18080,
+              "protocol": "TCP",
+              "tcpFlags": 2
+            }
+          ]
+        },
+        "evidenceRefs": [
+          "4d91225fd2cb490a88ee5a7d46426647226d3092b666a664a8188c13a665592e"
+        ],
+        "dedupKey": "93d06afd1f42444bbab4caa3",
+        "occurrences": 1,
+        "status": "new",
+        "version": 1,
+        "createdAt": "2026-12-12T09:34:45.686328Z",
+        "updatedAt": "2026-12-12T09:34:45.686328Z",
+        "isSynthetic": false,
+        "shadowMode": false,
+        "incidentId": "b6cebb00-073b-5ba1-804d-4af18851908c",
+        "history": [
+          {
+            "status": "new",
+            "at": "2026-12-12T09:34:45.686328Z",
+            "actor": null,
+            "actorType": "alert_engine",
+            "reason": null
+          }
+        ]
+      }
+    ],
+    "total": 1
+  },
+  "captureSeconds": 27.4,
+  "spoolHealthAfter": {
+    "armed": false,
+    "autoStart": false,
+    "session": {
+      "sessionId": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+      "spoolConsentId": "8ffe61e1-53b6-4197-af14-2942b76be0c9",
+      "labConsentId": "508ee4f4-0ada-4d88-ad7b-c9211e35c8d4",
+      "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+      "origin": "lab_live",
+      "startedBy": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+      "requestId": "b18afec7-aa35-404f-8fd2-12c1ffa907dd"
+    },
+    "recoveredUnarmed": [],
+    "pipeline": {
+      "state": "finalized",
+      "stop_reason": "admin_stopped",
+      "analysis_paused": false,
+      "session_id": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+      "policy": {
+        "quota_bytes": 268435456,
+        "retention_s": 3600,
+        "snaplen": 512,
+        "chunk_seconds": 60,
+        "chunk_max_bytes": 16777216,
+        "max_files": 16
+      },
+      "queue": {
+        "incoming": 0,
+        "sealed": 0,
+        "work": 0,
+        "retained": 0,
+        "quarantine": 0
+      },
+      "bytes_on_disk": 0,
+      "origin": "lab_live"
+    },
+    "capture": {
+      "state": "stopped",
+      "rawSpool": {
+        "state": "stopped",
+        "error": null,
+        "records": 227,
+        "bytes": 14970,
+        "files": 1,
+        "tapError": null
+      },
+      "captureScope": "isolated_virtual_lab"
+    },
+    "ledger": {
+      "sealed": 1,
+      "analysed": 1,
+      "partial": 0,
+      "zeek_completed": 0,
+      "duplicates": 0,
+      "failed": 0,
+      "attempt_failures": 0,
+      "quarantined": 0,
+      "deleted": 1,
+      "pending": 0,
+      "last_chunk": {
+        "seq": 1,
+        "sha256": "5d9aaa07ae32bfd1b7be0a35584812e81e6d17326e28a0f7e4a6ab662d658223",
+        "status": "analysed",
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "engines": {
+          "suricata": {
+            "error_code": null,
+            "status": "succeeded",
+            "version": "8.0.8"
+          },
+          "zeek": {
+            "error_code": null,
+            "status": "succeeded",
+            "version": "9.0.2"
+          }
+        },
+        "error_code": null,
+        "at": "2026-12-12T09:34:55.229301Z"
+      }
+    },
+    "encryption": {
+      "state": "PASS",
+      "reasons": [],
+      "volume": "C:",
+      "basis": "attestation"
+    },
+    "publish": {
+      "decision": {
+        "allowed": true,
+        "reasons": []
+      },
+      "engineSwitch": true,
+      "socSwitch": true,
+      "withheldRuns": 0,
+      "physicalLive": "refused"
+    },
+    "tickError": null
+  },
+  "minAvailableMiBDuringDrain": 6583,
+  "runs": [
+    {
+      "runId": "48dd9702-22bb-4639-aca0-92803d485464",
+      "origin": "lab_live",
+      "classification": "isolated_lab_capture",
+      "pcapSha256": "5d9aaa07ae32bfd1b7be0a35584812e81e6d17326e28a0f7e4a6ab662d658223",
+      "pcapBytes": 14970,
+      "status": "published",
+      "ruleset": "agnobet-local-fixture-v1@sha256:502d69d60071",
+      "labLivePublish": {
+        "chunkSha256": "5d9aaa07ae32bfd1b7be0a35584812e81e6d17326e28a0f7e4a6ab662d658223",
+        "decisionAllowed": true
+      },
+      "engines": {
+        "suricata": {
+          "version": "8.0.8",
+          "status": "succeeded",
+          "exit_code": 0,
+          "duration_s": 0.357,
+          "error_code": null,
+          "image_manifest_digest": null,
+          "memory_peak_bytes": 47230976,
+          "free_ram_before_vm": null,
+          "free_ram_vm_up": null,
+          "free_ram_min_during_run": null,
+          "log_files": {
+            "eve.json": 106
+          },
+          "binary_sha256": "5afc463e0e4f11634a2a1ed100d79e908506902e49f1f3633b5ce0d6b42a6672",
+          "platform": "windows-native"
+        },
+        "zeek": {
+          "version": "9.0.2",
+          "status": "succeeded",
+          "exit_code": 0,
+          "duration_s": 3.501,
+          "error_code": null,
+          "image_manifest_digest": "sha256:72ce114e08861889004732ca3f65744eb9b5b6ac69940e9633c58a496eb0f320",
+          "memory_peak_bytes": 103948288,
+          "free_ram_before_vm": 8281858048,
+          "free_ram_vm_up": 7327907840,
+          "free_ram_min_during_run": 6918385664,
+          "log_files": {
+            "conn.log": 102,
+            "http.log": 2,
+            "analyzer.log": 2,
+            "packet_filter.log": 1
+          },
+          "binary_sha256": null,
+          "platform": "wsl2-linux"
+        }
+      },
+      "ipAddressesInEngineOutput": [
+        "127.77.0.10",
+        "127.77.0.20"
+      ],
+      "nonLabAddresses": 0,
+      "files": {
+        "manifest.json": {
+          "bytes": 2685,
+          "sha256": "6e7b1ef49b8b77fb7210b8f46f2825081c944e287b9a299a96ac2254aa37860e"
+        },
+        "suricata/eve.json": {
+          "bytes": 65892,
+          "sha256": "7409c049d85cdb7604ebd2cf0f9cfcf40a165a67976747847b4550a517712e19"
+        },
+        "suricata/suricata.log": {
+          "bytes": 2142,
+          "sha256": "7080b079e5dba3bb991437a9478352247bac057eff33f389480126ec09524a0f"
+        },
+        "suricata-console.log": {
+          "bytes": 384,
+          "sha256": "8291c148a2244b32ba97f148527fd1a98f4e81652f687c08cc4409d9caa88d18"
+        },
+        "zeek/analyzer.log": {
+          "bytes": 488,
+          "sha256": "17739a216a7ebd342e521fdb8d7603b68eec089852cd5c5720afd4d2a1f1e26f"
+        },
+        "zeek/conn.log": {
+          "bytes": 44036,
+          "sha256": "1d42564c152be505bf2996d6e08a5231c044d71dbc4f2c898401e3acd9534afd"
+        },
+        "zeek/engine-console.txt": {
+          "bytes": 542,
+          "sha256": "23af016a212f67f450a2ec9d8af06fd66e1ce1f2a09df82eedd09cbb03968e49"
+        },
+        "zeek/http.log": {
+          "bytes": 467,
+          "sha256": "d1fe4ea1587b6c82bb8ae0db83c883cae578cdc8b2a07d7788e8ba08e081a6b5"
+        },
+        "zeek/packet_filter.log": {
+          "bytes": 88,
+          "sha256": "2d50b159b32e8354a1e196d55e5de7ee6ad3f7a09cad79f639812662a2e00242"
+        }
+      },
+      "manifestKeys": [
+        "analyzed_at",
+        "classification",
+        "config",
+        "engines",
+        "error_code",
+        "lab_live_publish",
+        "origin",
+        "pcap",
+        "ruleset",
+        "run_id",
+        "started_at",
+        "status",
+        "unified"
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "at": "2026-12-12T09:34:47.702631Z",
+      "bytes": 14970,
+      "event": "sealed",
+      "packets": 227,
+      "seq": 1,
+      "session_id": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+      "sha256": "5d9aaa07ae32bfd1b7be0a35584812e81e6d17326e28a0f7e4a6ab662d658223",
+      "truncated_tail_bytes": 0
+    },
+    {
+      "at": "2026-12-12T09:34:55.229301Z",
+      "bytes": 14970,
+      "engines": {
+        "suricata": {
+          "error_code": null,
+          "status": "succeeded",
+          "version": "8.0.8"
+        },
+        "zeek": {
+          "error_code": null,
+          "status": "succeeded",
+          "version": "9.0.2"
+        }
+      },
+      "event": "analysis",
+      "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+      "seq": 1,
+      "session_id": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+      "sha256": "5d9aaa07ae32bfd1b7be0a35584812e81e6d17326e28a0f7e4a6ab662d658223",
+      "status": "analysed"
+    },
+    {
+      "at": "2026-12-12T09:34:55.267589Z",
+      "event": "deleted",
+      "reason": "analysed",
+      "seq": 1,
+      "session_id": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+      "sha256": "5d9aaa07ae32bfd1b7be0a35584812e81e6d17326e28a0f7e4a6ab662d658223"
+    }
+  ],
+  "chain": {
+    "runs": 1,
+    "evidenceHashesMatchLedger": true,
+    "suricataPinned": true,
+    "zeekSucceeded": true,
+    "engineOutputLabOnly": true
+  },
+  "soc": {
+    "signals": [
+      {
+        "id": "4f3f60d5-cb0e-5a59-bd23-9dce13877046",
+        "detector": "portscan_behavior",
+        "detector_version": "1.0.0",
+        "rule": "vertical_tcp_probe",
+        "title_en": "TCP port scan (isolated virtual lab alert)",
+        "title_tr": "TCP port taraması (izole sanal laboratuvar alarm)",
+        "severity": "high",
+        "confidence": 0.748,
+        "src_ip": "IPv4 peer · a3df258f",
+        "dst_ip": "IPv4 local · eeb62a79",
+        "dst_port": null,
+        "domain": null,
+        "entity_kind": "ip",
+        "window_start": "2026-12-12T09:34:30.302149Z",
+        "window_end": "2026-12-12T09:34:40Z",
+        "detected_at": "2026-12-12T09:34:45.686328Z",
+        "evidence_count": 8,
+        "mitre_techniques": [
+          "T1046"
+        ],
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "review_status": "unreviewed"
+      },
+      {
+        "id": "a81d2f0e-c66a-5764-93de-1997281b3015",
+        "detector": "port_scan",
+        "detector_version": "1.0.0",
+        "rule": "vertical_port_scan",
+        "title_en": "Vertical TCP port scan from 127.77.0.10 against 127.77.0.20 (100 ports)",
+        "title_tr": "127.77.0.10 kaynağından 127.77.0.20 hedefine dikey TCP port taraması (100 port)",
+        "severity": "medium",
+        "confidence": 0.88,
+        "src_ip": "127.77.0.10",
+        "dst_ip": "127.77.0.20",
+        "dst_port": null,
+        "domain": null,
+        "entity_kind": "ip_pair",
+        "window_start": "2026-12-12T09:34:21.105603Z",
+        "window_end": "2026-12-12T09:34:45.502739Z",
+        "detected_at": "2026-12-12T09:34:45.502739Z",
+        "evidence_count": 102,
+        "mitre_techniques": [
+          "T1046"
+        ],
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "review_status": "unreviewed"
+      }
+    ],
+    "incidents": [
+      {
+        "id": "fcfa070e-2279-5448-bb32-beb907c5669a",
+        "title_en": "Vertical TCP port scan from 127.77.0.10 against 127.77.0.20 (100 ports)",
+        "title_tr": "127.77.0.10 kaynağından 127.77.0.20 hedefine dikey TCP port taraması (100 port)",
+        "status": "new",
+        "severity": "medium",
+        "computed_severity": "medium",
+        "severity_overridden": false,
+        "risk_score": 53,
+        "evidence_strength": 88,
+        "score_basis": "heuristic",
+        "rule_id": "repeated_activity",
+        "rules": [
+          "repeated_activity"
+        ],
+        "detectors": [
+          "port_scan"
+        ],
+        "anchor_ip": "127.77.0.10",
+        "first_observed_at": "2026-12-12T09:34:21.105603Z",
+        "last_observed_at": "2026-12-12T09:34:45.502739Z",
+        "created_at": "2026-12-12T09:34:45.502739Z",
+        "updated_at": "2026-12-12T09:34:45.502739Z",
+        "assignee": null,
+        "signal_count": 1,
+        "disposition": null,
+        "mitre_techniques": [
+          "T1046"
+        ],
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "version": 1,
+        "_evidence": {
+          "incident_id": "fcfa070e-2279-5448-bb32-beb907c5669a",
+          "chain": [
+            "virtual_lab_capture",
+            "packet_header",
+            "lab_live_signal",
+            "lab_live_alert",
+            "incident"
+          ],
+          "runs": [
+            {
+              "id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "pcap_name": "chunk-000001.pcap",
+              "pcap_sha256": "5d9aaa07ae32bfd1b7be0a35584812e81e6d17326e28a0f7e4a6ab662d658223",
+              "classification": "isolated_lab_capture",
+              "origin": "lab_live",
+              "suricata_version": "8.0.8",
+              "zeek_version": "9.0.2",
+              "suricata_platform": "windows-native",
+              "zeek_platform": "wsl2-linux",
+              "analyzed_at": "2026-12-12T09:34:55.208458Z",
+              "persisted_at": "2026-12-12T09:34:55.208458Z"
+            }
+          ],
+          "sensors": [
+            {
+              "id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+              "name": "offline-zeek-9.0.2",
+              "kind": "zeek"
+            }
+          ],
+          "signals": [
+            {
+              "id": "a81d2f0e-c66a-5764-93de-1997281b3015",
+              "detector": "port_scan",
+              "rule": "vertical_port_scan",
+              "title_en": "Vertical TCP port scan from 127.77.0.10 against 127.77.0.20 (100 ports)",
+              "title_tr": "127.77.0.10 kaynağından 127.77.0.20 hedefine dikey TCP port taraması (100 port)",
+              "severity": "medium",
+              "confidence": 0.88,
+              "src_ip": "127.77.0.10",
+              "dst_ip": "127.77.0.20",
+              "dst_port": null,
+              "domain": null,
+              "first_observed_at": "2026-12-12T09:34:21.105603Z",
+              "last_observed_at": "2026-12-12T09:34:45.502739Z",
+              "detected_at": "2026-12-12T09:34:45.502739Z",
+              "evidence_count": 102,
+              "mitre_techniques": [
+                "T1046"
+              ],
+              "role": "seed",
+              "rule_id": "repeated_activity",
+              "relation": null,
+              "partner_signal_id": null,
+              "duplicate_of": null,
+              "independence": 1.0,
+              "attached_at": "2026-12-12T09:34:45.502739Z",
+              "run_ids": [
+                "48dd9702-22bb-4639-aca0-92803d485464"
+              ],
+              "sensor_ids": [
+                "144d079b-0806-50b9-980d-e1b9e8fd9e31"
+              ],
+              "producer": "agnobet-local-detector",
+              "producer_version": "1.0.0",
+              "config_version": "local-soc-v1",
+              "observations": [
+                {
+                  "id": "f4edaa3e-0454-5ea0-8d94-011d996774c5",
+                  "observed_at": "2026-12-12T09:34:21.105603Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55935,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 18080,
+                  "app_protocol": null,
+                  "community_id": "1:tHiCaCzPdONT+BZzw7Q4XqPX97E=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 1,
+                  "record_sha256": "d1b6c1a9b5b4f6eea9b960186a51507f3688dd27c7a7698b1eef2bdcdbca5c07"
+                },
+                {
+                  "id": "eced57cd-2298-5002-9736-3f9f340f4356",
+                  "observed_at": "2026-12-12T09:34:30.302148Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55936,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22001,
+                  "app_protocol": null,
+                  "community_id": "1:Ib7K0yL6OGTzMq2dGukh5Al8OP0=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 2,
+                  "record_sha256": "a3a42a978e5a9df82849009b1abf80f416d126e2832a01182bcc9365cfb4d0f2"
+                },
+                {
+                  "id": "f36cb31c-54b0-5a30-b893-6cb050323526",
+                  "observed_at": "2026-12-12T09:34:30.353481Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55937,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22002,
+                  "app_protocol": null,
+                  "community_id": "1:NRV3YjLlreIlgk6NYim/LEJWagU=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 3,
+                  "record_sha256": "83ff80dcbf5c0fe0e94766aebfe5e2a0bd7b7acbb8fb2921e2a974df54d1955e"
+                },
+                {
+                  "id": "e0b0320d-0c2b-5bd2-b876-89019c263384",
+                  "observed_at": "2026-12-12T09:34:30.413448Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55938,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22003,
+                  "app_protocol": null,
+                  "community_id": "1:e0p3XndSspwwU1KMZUPZZ9jed3w=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 4,
+                  "record_sha256": "f26ee246fe0146c1a236d6ef7b8bee21633829bfe29e32cfa75b9c851563e5cc"
+                },
+                {
+                  "id": "ce5a3b3d-f654-5b6e-8688-7db0f479c5b6",
+                  "observed_at": "2026-12-12T09:34:30.478329Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55939,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22004,
+                  "app_protocol": null,
+                  "community_id": "1:0p1dGEL+9quVESS4LlbQBMTMnwE=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 5,
+                  "record_sha256": "eae7a7831eccebf555728a9fed42a8084c757bd27bdad4e601ab816d6d400fea"
+                },
+                {
+                  "id": "b5ae4c5a-e919-52f8-8945-8033b707501e",
+                  "observed_at": "2026-12-12T09:34:30.541045Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55940,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22005,
+                  "app_protocol": null,
+                  "community_id": "1:STrYYrinhNbvRwTJNVMm/nnCHX8=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 6,
+                  "record_sha256": "011784c9ca92e03ffeb9f7003a6388aeaeb1e544b10c1b846e017c4b3be33150"
+                },
+                {
+                  "id": "da1f1f85-fc12-56e5-b83b-dd4cc219db3f",
+                  "observed_at": "2026-12-12T09:34:30.600975Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55941,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22006,
+                  "app_protocol": null,
+                  "community_id": "1:Fv1RzBFQsSSAOHakEoH/Ezqk9GU=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 7,
+                  "record_sha256": "f99472b093da3c9de5a986f82ce5bc3a6237c54045a0544f06de312d462d8744"
+                },
+                {
+                  "id": "85463ca6-7187-5f09-9e8c-b746ea6048b7",
+                  "observed_at": "2026-12-12T09:34:30.663796Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55942,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22007,
+                  "app_protocol": null,
+                  "community_id": "1:jQHPiMKKrgAXcJcz+XkmlQSgk8Q=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 8,
+                  "record_sha256": "3a7e6938d04d23e7a406504500c0a1c7503bee35382bcb841c8018f4f5ec85e9"
+                },
+                {
+                  "id": "add051d0-c541-5b04-afab-801d201d0ddc",
+                  "observed_at": "2026-12-12T09:34:30.728295Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55943,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22008,
+                  "app_protocol": null,
+                  "community_id": "1:yxvtdXK6kHNR1C7eRETblUMt/hE=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 9,
+                  "record_sha256": "737c3d2c488142cb7fe9aa1bdfa02492e16e41ff0d8ec51b5b36720e8648562a"
+                },
+                {
+                  "id": "67b690be-8a61-5af3-9735-c222e01110d9",
+                  "observed_at": "2026-12-12T09:34:30.788633Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55944,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22009,
+                  "app_protocol": null,
+                  "community_id": "1:rn47A3qicCYoNJUidN6QbTqfEX4=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 10,
+                  "record_sha256": "4a9a6ee95bd1890bbe6236306566c83d1c8463e7af4d17cd10c80db41ce72d16"
+                },
+                {
+                  "id": "da88e99a-0e3f-5a64-89fa-2ecf97a36fb3",
+                  "observed_at": "2026-12-12T09:34:30.851035Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55945,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22010,
+                  "app_protocol": null,
+                  "community_id": "1:S3STcf5IqY8sd4CXK03f500RBzI=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 11,
+                  "record_sha256": "81c5719c9b054c1a9790bf059b09533b329fc7905544c54a3d29ccf817e7c1ab"
+                },
+                {
+                  "id": "4b00b6cd-125f-5060-8e7c-7bbbdb0a7fc2",
+                  "observed_at": "2026-12-12T09:34:30.913734Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55946,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22011,
+                  "app_protocol": null,
+                  "community_id": "1:ZJmSnV+qnh/DAapV+35GICcHXMo=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 12,
+                  "record_sha256": "a1a58c655665586035ea67424931d67151740d75b6e4a3f8792684fb24187d37"
+                },
+                {
+                  "id": "8ef6e489-ac07-5a15-a663-9fd08f3970ce",
+                  "observed_at": "2026-12-12T09:34:30.977799Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55947,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22012,
+                  "app_protocol": null,
+                  "community_id": "1:1A/imlpH7w3G74+4Qvv6v1iMhU4=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 13,
+                  "record_sha256": "998c6a0b6f2aa40bd5d36d55baea1d92b2689b11f0c9699f2b8778907755f4ae"
+                },
+                {
+                  "id": "3be2852a-cd63-5154-b57a-10d732e9cadc",
+                  "observed_at": "2026-12-12T09:34:31.039078Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55948,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22013,
+                  "app_protocol": null,
+                  "community_id": "1:Hmu/n3HFLyhCRuLdaKOtmd4oZEg=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 14,
+                  "record_sha256": "21b8743ca8c3c132fbd8fa11bf668407c13724b90bdea78b994e11cec7e1aa2d"
+                },
+                {
+                  "id": "51a885f5-dd68-5ab4-9ea1-b294773dc21c",
+                  "observed_at": "2026-12-12T09:34:31.103340Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55949,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22014,
+                  "app_protocol": null,
+                  "community_id": "1:IT2/oSfFJ0yEe/ddeKYkA00trqo=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 15,
+                  "record_sha256": "f62f94fb1edd6ed8cda14a2127e841eb03d3967bd3c7aba2bed0524cfb1074e1"
+                },
+                {
+                  "id": "e164a28f-a2f6-5fb6-ad88-f72e0cd2d989",
+                  "observed_at": "2026-12-12T09:34:31.166414Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55950,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22015,
+                  "app_protocol": null,
+                  "community_id": "1:jJu6I7zYciEc+CbUV6V0+ph7u4M=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 16,
+                  "record_sha256": "a62cb02851011d97d43e178afdcbdbe97bdf4d52023834463980bbf167dc81f4"
+                },
+                {
+                  "id": "bd61b951-1300-5410-96f6-e58c112e7846",
+                  "observed_at": "2026-12-12T09:34:31.229365Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55951,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22016,
+                  "app_protocol": null,
+                  "community_id": "1:i6Wf8baD2OAme2u3aT8n+AIQbBk=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 17,
+                  "record_sha256": "fe704359365091f0c21820b2ab297447a535a27c84a022fc8cc3489b8bbe13be"
+                },
+                {
+                  "id": "1f355fa6-1b49-530e-ae73-b22baa9559a4",
+                  "observed_at": "2026-12-12T09:34:31.291434Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55952,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22017,
+                  "app_protocol": null,
+                  "community_id": "1:b7SfIfpnj+EtR5bfkJYBzPYQwZs=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 18,
+                  "record_sha256": "26a35b8e3acc078146ee933db6194db574d457f3590a99b850eb09d84c8141a9"
+                },
+                {
+                  "id": "d472a62f-27fd-5114-97ab-b5b0b39682cf",
+                  "observed_at": "2026-12-12T09:34:31.353923Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55953,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22018,
+                  "app_protocol": null,
+                  "community_id": "1:lBkHuqvBybkKI4k2l8Ufg6ssUeU=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 19,
+                  "record_sha256": "8664ebd4439e65065acfcdae73c7d00131217189a57db1de4027258332f4db32"
+                },
+                {
+                  "id": "4c159abd-49fc-5c30-8de3-df755760ee12",
+                  "observed_at": "2026-12-12T09:34:31.414205Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55954,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22019,
+                  "app_protocol": null,
+                  "community_id": "1:7SEf1HPKbbXSV5HemHjEv8FsxN0=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 20,
+                  "record_sha256": "5ac6cf9f780bf4b2a17971cce8a1369d471d719dad9eaccacb47b7c681300f67"
+                },
+                {
+                  "id": "02f97fb4-a42e-58a3-8f0f-56187b45be87",
+                  "observed_at": "2026-12-12T09:34:31.476007Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55955,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22020,
+                  "app_protocol": null,
+                  "community_id": "1:RO/0HMVYw1p9kg8sk8pR/ZTGn3s=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 21,
+                  "record_sha256": "ffb909f180c7e3e98d5604ca58c8b746c5765a61fd0d7367d49eb6fe43a80e94"
+                },
+                {
+                  "id": "a826586b-fd17-5b23-a93a-57216a0796bf",
+                  "observed_at": "2026-12-12T09:34:31.541464Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55956,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22021,
+                  "app_protocol": null,
+                  "community_id": "1:00TBTZtR5zoHub1ri2En4kRiXsY=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 22,
+                  "record_sha256": "6b38dc2da28b30348961df9cf1eee140f07a11943a7661774e34d465345239ff"
+                },
+                {
+                  "id": "c63d3997-4692-54d6-b9af-594dce0b73bf",
+                  "observed_at": "2026-12-12T09:34:31.601461Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55957,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22022,
+                  "app_protocol": null,
+                  "community_id": "1:XN7CmSlElG2i+1SRdQPuStpFYZ8=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 23,
+                  "record_sha256": "1d70f0c955aa256290fc5c01005fbbc4ffe59851c4c466e1cc3c830b2b29bff6"
+                },
+                {
+                  "id": "bd9047d1-9b00-537b-a277-8d0ac1a46d69",
+                  "observed_at": "2026-12-12T09:34:31.666792Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55958,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22023,
+                  "app_protocol": null,
+                  "community_id": "1:/3o2C6V+n/9vL5v0W5+3ZJldzHg=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 24,
+                  "record_sha256": "6bf70d528e579d63a538a4ef986aa0890de7f29cc39e90349d96278a4779f62c"
+                },
+                {
+                  "id": "8de28c4e-cbe2-50d4-b46d-0ef6ada81e9c",
+                  "observed_at": "2026-12-12T09:34:31.727174Z",
+                  "engine": "zeek",
+                  "kind": "flow",
+                  "engine_event_type": "conn",
+                  "transport": "tcp",
+                  "src_ip": "127.77.0.10",
+                  "src_port": 55959,
+                  "dst_ip": "127.77.0.20",
+                  "dst_port": 22024,
+                  "app_protocol": null,
+                  "community_id": "1:ktIkgbOSkjmmEJQoNeb18xxoyqI=",
+                  "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+                  "sensor_id": "144d079b-0806-50b9-980d-e1b9e8fd9e31",
+                  "log_file": "zeek/conn.log",
+                  "line_number": 25,
+                  "record_sha256": "66c8940c65330b021a8d734c752df842eea4a19da1e333161751608fdba7c68d"
+                }
+              ],
+              "observations_listed": 25,
+              "observations_unavailable": 77
+            }
+          ],
+          "cross_engine_flows": [
+            {
+              "id": "fde1a507-9653-5d1b-8aad-0617956480fb",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:yxvtdXK6kHNR1C7eRETblUMt/hE=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 103,
+              "record_sha256": "6c937545387051986ea000d3d4741108e69a90ea7642989260436da45e43a28a"
+            },
+            {
+              "id": "da044562-58cc-5545-938f-f51945cb6c17",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:rn47A3qicCYoNJUidN6QbTqfEX4=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 61,
+              "record_sha256": "be4bdefbb7e09c1b24efae4656ca245963927a5b2bbdecd4d82d00eb3185c371"
+            },
+            {
+              "id": "d0fdd47e-95b6-574c-bc42-175c3ff8d509",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:i6Wf8baD2OAme2u3aT8n+AIQbBk=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 97,
+              "record_sha256": "001bc126ee1febfeab02186d8062efedb654f38d3f3f9ce422d9562bf5428e5b"
+            },
+            {
+              "id": "cc01ba8d-e762-5b0f-97e1-9736acd0e4b8",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:Ib7K0yL6OGTzMq2dGukh5Al8OP0=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 90,
+              "record_sha256": "1fc7ae4c086992ca095a0d63ce15594f9143cc4184d70592843c44171105ada9"
+            },
+            {
+              "id": "ca79cba9-1468-5abf-8b72-891842c43e50",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:00TBTZtR5zoHub1ri2En4kRiXsY=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 23,
+              "record_sha256": "bfb12241531825ff7996c6348a5a3167416843db3f63445db81de33f69d38a8c"
+            },
+            {
+              "id": "bc23e4bf-7f4d-539f-8292-8fb4fdfc2247",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:jJu6I7zYciEc+CbUV6V0+ph7u4M=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 40,
+              "record_sha256": "e2e0a54c3c025a728148ee3993915d155d0b3ba4f9cdfb1a59b2148e4fe4cf67"
+            },
+            {
+              "id": "ba131809-4c79-562f-9fde-92bbaaed42d4",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:lBkHuqvBybkKI4k2l8Ufg6ssUeU=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 74,
+              "record_sha256": "2548bde28cd5bdfd521d0127458481f20cf4036bd5362a1b60cf99ee28cf5f75"
+            },
+            {
+              "id": "b67507d2-3624-5d05-97bf-d8bcee01a3c0",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:ktIkgbOSkjmmEJQoNeb18xxoyqI=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 98,
+              "record_sha256": "1e77defd68d35c2fcab417d8dc455c8768fbce0fec98eee20d945dfed1227678"
+            },
+            {
+              "id": "b5b46f20-4415-5edf-b6a1-a5f8c99dea41",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:IT2/oSfFJ0yEe/ddeKYkA00trqo=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 9,
+              "record_sha256": "62e0d16516261456ea9fbbb6db835312896254be97af4bfd63380291835294fa"
+            },
+            {
+              "id": "b3cf8814-d908-507c-a245-4dfa72243cad",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:Fv1RzBFQsSSAOHakEoH/Ezqk9GU=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 21,
+              "record_sha256": "079989726b306da5d42d3fc4b7b724ee8e60cdfe5aa2d1d76f5f533e01087d18"
+            },
+            {
+              "id": "9fe205a0-61b6-5a28-af4c-c589f50d44e1",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:Hmu/n3HFLyhCRuLdaKOtmd4oZEg=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 14,
+              "record_sha256": "c0572f0463efcf90c335803d1ee01e32e2a3114aca53777764474e4b765b5292"
+            },
+            {
+              "id": "92a0fea7-9975-5b6b-a556-557ee5dd2ba3",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:e0p3XndSspwwU1KMZUPZZ9jed3w=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 43,
+              "record_sha256": "9520e64617f250d1280b765ed55aa788fbdee831e3feecdaaa184eed8266f7b3"
+            },
+            {
+              "id": "8702ffc4-5bbc-59a9-97d4-a520855caed9",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:STrYYrinhNbvRwTJNVMm/nnCHX8=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 11,
+              "record_sha256": "9b37d9a10b7da65ad5cd69f46b05f67890559edab80a8e62e58fc7fd991fd962"
+            },
+            {
+              "id": "6bda1893-51ec-544b-ab94-0c37b157e931",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:RO/0HMVYw1p9kg8sk8pR/ZTGn3s=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 54,
+              "record_sha256": "88915a5de6a64b7eaa9ebe76954f65a259c5bad8f6e36fa0325cca74f42b2f79"
+            },
+            {
+              "id": "6725f69f-84ce-5f44-8517-1a4c65707ffb",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:S3STcf5IqY8sd4CXK03f500RBzI=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 78,
+              "record_sha256": "6aa05df0057646307790b69b95adcafb660fab44364a2bbaac4cc2aee866fe3d"
+            },
+            {
+              "id": "4055d4b1-90e5-5bf0-bd5f-9e07c3165296",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:0p1dGEL+9quVESS4LlbQBMTMnwE=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 46,
+              "record_sha256": "9a2fb6317f7192722f2bbd55f774868801402945344ce2cdfc0eb991fe4b3474"
+            },
+            {
+              "id": "3fbde94a-4467-5599-9bce-0abdf62994ae",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:b7SfIfpnj+EtR5bfkJYBzPYQwZs=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 102,
+              "record_sha256": "88b49b8408a7b0b6919b89ac7d7f0e6864bde10b9d492d4062ea12f0ad3427ff"
+            },
+            {
+              "id": "3ed86bd8-4cb3-5bf5-bd15-b0e801043ce4",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:tHiCaCzPdONT+BZzw7Q4XqPX97E=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 55,
+              "record_sha256": "80175f6719087e7f97818bfc278c223c6a83cefd8d064c13f83c263d2c6f5f84"
+            },
+            {
+              "id": "35b2526b-7ea3-579c-a02c-ac50c0d9ae29",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:NRV3YjLlreIlgk6NYim/LEJWagU=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 64,
+              "record_sha256": "9b6b1bef3a98bf4bd60d0e73d49c974b021efd906b59911249a8d7126a2f1ca3"
+            },
+            {
+              "id": "1c36b849-9fb1-5b1a-b386-cdd1846cbe2d",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:7SEf1HPKbbXSV5HemHjEv8FsxN0=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 91,
+              "record_sha256": "41a4bea6b4bea8ba07a6b5028d42ac9d22e239831535e73b0d72feb53b26c778"
+            },
+            {
+              "id": "1336c56e-b155-5091-af63-4833f5d565ca",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:jQHPiMKKrgAXcJcz+XkmlQSgk8Q=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 33,
+              "record_sha256": "19f5e9cf344cfd57b05e3877843582221d3ffd654e1adb48bb2db6cae9922709"
+            },
+            {
+              "id": "12e289f4-c50c-59a3-b9a4-14e66993baa0",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:1A/imlpH7w3G74+4Qvv6v1iMhU4=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 106,
+              "record_sha256": "d6a57672c5381e1ce18244beb83d3289e73c949bef74fac3cbc43387b0b25a6c"
+            },
+            {
+              "id": "09834fca-d1fe-5207-9cf1-86d94f78fc8c",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:ZJmSnV+qnh/DAapV+35GICcHXMo=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 77,
+              "record_sha256": "83d42ed831c0cc40eea5065f3817c58f3f5540cf32a4c1a82495b89399a872ce"
+            },
+            {
+              "id": "060b5e5f-4c84-5222-942e-980880fc60fd",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:/3o2C6V+n/9vL5v0W5+3ZJldzHg=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 10,
+              "record_sha256": "bd8fad6f5fc249d251e0f383c9579aaace5a45fbdc0accc36f3cc28f194a632f"
+            },
+            {
+              "id": "015ba663-badd-5893-bb1a-cf07a4578bca",
+              "engine": "suricata",
+              "engine_version": "8.0.8",
+              "kind": "flow",
+              "observed_at": "2026-12-12T09:34:45.524162Z",
+              "community_id": "1:XN7CmSlElG2i+1SRdQPuStpFYZ8=",
+              "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+              "sensor_id": "9b158e33-5a3d-5ebe-92a2-ea4e890a5bd9",
+              "log_file": "suricata/eve.json",
+              "line_number": 31,
+              "record_sha256": "c196b1a255c4a531dcf6faa26e00a77b8d4ae34a820f5bdeb63c52a8930c287f"
+            }
+          ]
+        }
+      },
+      {
+        "id": "b6cebb00-073b-5ba1-804d-4af18851908c",
+        "title_en": "Isolated virtual lab: TCP port scan from IPv4 peer · a3df258f",
+        "title_tr": "İzole sanal laboratuvar: IPv4 peer · a3df258f kaynağından TCP port taraması",
+        "status": "new",
+        "severity": "high",
+        "computed_severity": "high",
+        "severity_overridden": false,
+        "risk_score": 65,
+        "evidence_strength": 75,
+        "score_basis": "heuristic",
+        "rule_id": "live_alert_escalation",
+        "rules": [
+          "live_alert_escalation"
+        ],
+        "detectors": [
+          "portscan_behavior"
+        ],
+        "anchor_ip": "IPv4 peer · a3df258f",
+        "first_observed_at": "2026-12-12T09:34:30.302149Z",
+        "last_observed_at": "2026-12-12T09:34:40Z",
+        "created_at": "2026-12-12T09:34:45.686328Z",
+        "updated_at": "2026-12-12T09:34:45.686328Z",
+        "assignee": null,
+        "signal_count": 1,
+        "disposition": null,
+        "mitre_techniques": [
+          "T1046"
+        ],
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "version": 1,
+        "_evidence": {
+          "incident_id": "b6cebb00-073b-5ba1-804d-4af18851908c",
+          "chain": [
+            "virtual_lab_capture",
+            "packet_header",
+            "lab_live_signal",
+            "lab_live_alert",
+            "incident"
+          ],
+          "runs": [],
+          "sensors": [],
+          "signals": [
+            {
+              "id": "4f3f60d5-cb0e-5a59-bd23-9dce13877046",
+              "detector": "portscan_behavior",
+              "rule": "vertical_tcp_probe",
+              "title_en": "TCP port scan (isolated virtual lab alert)",
+              "title_tr": "TCP port taraması (izole sanal laboratuvar alarm)",
+              "severity": "high",
+              "confidence": 0.748,
+              "src_ip": "IPv4 peer · a3df258f",
+              "dst_ip": "IPv4 local · eeb62a79",
+              "dst_port": null,
+              "domain": null,
+              "first_observed_at": "2026-12-12T09:34:30.302149Z",
+              "last_observed_at": "2026-12-12T09:34:40Z",
+              "detected_at": "2026-12-12T09:34:45.686328Z",
+              "evidence_count": 8,
+              "mitre_techniques": [
+                "T1046"
+              ],
+              "role": "seed",
+              "rule_id": "live_alert_escalation",
+              "relation": null,
+              "partner_signal_id": null,
+              "duplicate_of": null,
+              "independence": 1.0,
+              "attached_at": "2026-12-12T09:34:45.686328Z",
+              "run_ids": [],
+              "sensor_ids": [],
+              "producer": "agnobet-live-ids",
+              "producer_version": "1.0.0",
+              "config_version": "live-ids-live_candidate",
+              "observations": [
+                {
+                  "id": "4b8f8cd9-39c5-54c5-9b73-e217248cc473",
+                  "observed_at": "2026-12-12T09:34:36.038420Z",
+                  "engine": "agnobet-live-ids",
+                  "kind": "packet_header",
+                  "engine_event_type": "vertical_tcp_probe",
+                  "transport": "tcp",
+                  "src_ip": "IPv4 peer · a3df258f",
+                  "src_port": 56028,
+                  "dst_ip": "IPv4 local · eeb62a79",
+                  "dst_port": 22093,
+                  "app_protocol": null,
+                  "run_id": "fbb5e251e2bbe1c5",
+                  "sensor_id": "agnobet-live-ids",
+                  "log_file": "virtual-lab-ring-buffer",
+                  "line_number": 197,
+                  "record_sha256": "c0264c1a95cd41e9425ece53150d6ab726b8a81a5c6f3efc4095667897ab7416"
+                },
+                {
+                  "id": "a19bfdc8-eb0e-5427-948c-ef7a387cddc8",
+                  "observed_at": "2026-12-12T09:34:36.103545Z",
+                  "engine": "agnobet-live-ids",
+                  "kind": "packet_header",
+                  "engine_event_type": "vertical_tcp_probe",
+                  "transport": "tcp",
+                  "src_ip": "IPv4 peer · a3df258f",
+                  "src_port": 56029,
+                  "dst_ip": "IPv4 local · eeb62a79",
+                  "dst_port": 22094,
+                  "app_protocol": null,
+                  "run_id": "fbb5e251e2bbe1c5",
+                  "sensor_id": "agnobet-live-ids",
+                  "log_file": "virtual-lab-ring-buffer",
+                  "line_number": 199,
+                  "record_sha256": "5f441297d68b4619311b8d8c21bbde97eb0d071691aa751f4e02bbb2edddfbe7"
+                },
+                {
+                  "id": "2d35c75b-98fe-5df5-9b2f-057bf1b3f6bb",
+                  "observed_at": "2026-12-12T09:34:36.167292Z",
+                  "engine": "agnobet-live-ids",
+                  "kind": "packet_header",
+                  "engine_event_type": "vertical_tcp_probe",
+                  "transport": "tcp",
+                  "src_ip": "IPv4 peer · a3df258f",
+                  "src_port": 56030,
+                  "dst_ip": "IPv4 local · eeb62a79",
+                  "dst_port": 22095,
+                  "app_protocol": null,
+                  "run_id": "fbb5e251e2bbe1c5",
+                  "sensor_id": "agnobet-live-ids",
+                  "log_file": "virtual-lab-ring-buffer",
+                  "line_number": 201,
+                  "record_sha256": "82c35e9c9e7578cd2c235073eb37b090e8c3a3953bec8e1cf3e3260cc95965c0"
+                },
+                {
+                  "id": "7422b188-ccb1-5f88-858d-4325db83d1b5",
+                  "observed_at": "2026-12-12T09:34:36.229468Z",
+                  "engine": "agnobet-live-ids",
+                  "kind": "packet_header",
+                  "engine_event_type": "vertical_tcp_probe",
+                  "transport": "tcp",
+                  "src_ip": "IPv4 peer · a3df258f",
+                  "src_port": 56031,
+                  "dst_ip": "IPv4 local · eeb62a79",
+                  "dst_port": 22096,
+                  "app_protocol": null,
+                  "run_id": "fbb5e251e2bbe1c5",
+                  "sensor_id": "agnobet-live-ids",
+                  "log_file": "virtual-lab-ring-buffer",
+                  "line_number": 203,
+                  "record_sha256": "4f3be9534af1de2bd69c4cc4dc6c073c49347e17d06450ece745c13225c904c0"
+                },
+                {
+                  "id": "9944edf3-f051-5e0f-b599-16baed43d0a1",
+                  "observed_at": "2026-12-12T09:34:36.289169Z",
+                  "engine": "agnobet-live-ids",
+                  "kind": "packet_header",
+                  "engine_event_type": "vertical_tcp_probe",
+                  "transport": "tcp",
+                  "src_ip": "IPv4 peer · a3df258f",
+                  "src_port": 56032,
+                  "dst_ip": "IPv4 local · eeb62a79",
+                  "dst_port": 22097,
+                  "app_protocol": null,
+                  "run_id": "fbb5e251e2bbe1c5",
+                  "sensor_id": "agnobet-live-ids",
+                  "log_file": "virtual-lab-ring-buffer",
+                  "line_number": 205,
+                  "record_sha256": "547fa1a401e188dae33c6bdcafc7604a1251e32a96ab91fc5d65125696df25e1"
+                },
+                {
+                  "id": "4bf09ffe-df82-513a-b638-5eb27b31bb02",
+                  "observed_at": "2026-12-12T09:34:36.353942Z",
+                  "engine": "agnobet-live-ids",
+                  "kind": "packet_header",
+                  "engine_event_type": "vertical_tcp_probe",
+                  "transport": "tcp",
+                  "src_ip": "IPv4 peer · a3df258f",
+                  "src_port": 56033,
+                  "dst_ip": "IPv4 local · eeb62a79",
+                  "dst_port": 22098,
+                  "app_protocol": null,
+                  "run_id": "fbb5e251e2bbe1c5",
+                  "sensor_id": "agnobet-live-ids",
+                  "log_file": "virtual-lab-ring-buffer",
+                  "line_number": 207,
+                  "record_sha256": "61f0c5a3f2dffcb53c817c5c619c4d5bec6bf5bb80d54cb2d149e127d62eaf17"
+                },
+                {
+                  "id": "0ca55f21-d6a9-59ae-a78a-ce1edb7bb62e",
+                  "observed_at": "2026-12-12T09:34:36.414802Z",
+                  "engine": "agnobet-live-ids",
+                  "kind": "packet_header",
+                  "engine_event_type": "vertical_tcp_probe",
+                  "transport": "tcp",
+                  "src_ip": "IPv4 peer · a3df258f",
+                  "src_port": 56034,
+                  "dst_ip": "IPv4 local · eeb62a79",
+                  "dst_port": 22099,
+                  "app_protocol": null,
+                  "run_id": "fbb5e251e2bbe1c5",
+                  "sensor_id": "agnobet-live-ids",
+                  "log_file": "virtual-lab-ring-buffer",
+                  "line_number": 209,
+                  "record_sha256": "b4d646aa0f26dd068f14bd2dd3f69ce2d70af86b7d8197b7069d6e33e6b4c215"
+                },
+                {
+                  "id": "96297d6a-d32d-5bec-a9ed-7a04d03c6920",
+                  "observed_at": "2026-12-12T09:34:36.478179Z",
+                  "engine": "agnobet-live-ids",
+                  "kind": "packet_header",
+                  "engine_event_type": "vertical_tcp_probe",
+                  "transport": "tcp",
+                  "src_ip": "IPv4 peer · a3df258f",
+                  "src_port": 56035,
+                  "dst_ip": "IPv4 local · eeb62a79",
+                  "dst_port": 18080,
+                  "app_protocol": null,
+                  "run_id": "fbb5e251e2bbe1c5",
+                  "sensor_id": "agnobet-live-ids",
+                  "log_file": "virtual-lab-ring-buffer",
+                  "line_number": 211,
+                  "record_sha256": "9e6859864401acebf1c930cc35d69e01ed080c0ba5e343c5c9cad42e8fa8b562"
+                }
+              ],
+              "observations_listed": 8,
+              "observations_unavailable": 0
+            }
+          ],
+          "cross_engine_flows": []
+        }
+      }
+    ],
+    "telemetryEvents": [
+      {
+        "id": "fde1a507-9653-5d1b-8aad-0617956480fb",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55943,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22008,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "fca5e57e-2cb3-5cb2-b087-e0b1f67cbc05",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56016,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22081,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "fb63b83b-9c7a-5a3b-aa74-c3a03176ea36",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56019,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22084,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "f4dd4c6d-e005-54da-95dc-a6d3e8bca8c7",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55977,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22042,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "edede176-7a0c-5351-9bf7-2a34114f5a3b",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55962,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22027,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "e6b2ce50-8d8e-588c-96f6-994d966b6435",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56022,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22087,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "e55bba7d-b0ce-5884-834b-c6cd02ecaec7",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55985,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22050,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "e4d8b24d-bcad-54e6-996f-0248114ec5a4",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56002,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22067,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "e1b4a265-adce-558c-b182-d97fc05603d3",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55991,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22056,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "de141d9f-e5da-5ed3-b40d-320a68af31ae",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55974,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22039,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "dcfefa82-104d-5d8e-ad85-f64a794bdc0d",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55965,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22030,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "da044562-58cc-5545-938f-f51945cb6c17",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55944,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22009,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "d6d26d65-a42d-5fd1-b016-d88959f59c83",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55995,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22060,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "d5b685da-4ca4-5b31-86fd-9bff72e6f416",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55992,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22057,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "d0fdd47e-95b6-574c-bc42-175c3ff8d509",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55951,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22016,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "cc01ba8d-e762-5b0f-97e1-9736acd0e4b8",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55936,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22001,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "ca9c8224-70f0-520f-ab86-2216df762514",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56010,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22075,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "ca79cba9-1468-5abf-8b72-891842c43e50",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55956,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22021,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "c70d3311-a04f-5daf-a9d9-ece15eda4ea6",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55993,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22058,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "c6450fb2-3357-55b1-8cad-bbc35fce15b2",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56026,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22091,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "c5661a22-7ab9-5b59-ad30-e684f55816b2",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56023,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22088,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "c3c2b838-d7f1-51ec-bdc7-14c8570df10d",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55976,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22041,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "c39099cf-dc6a-523f-ac00-f102e565ec5e",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55968,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22033,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "c1177587-dc7a-59c4-be54-e649f9752d72",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56004,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22069,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "bf04f201-f70a-5b15-bc7f-ae579b8dca46",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55998,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22063,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "bc23e4bf-7f4d-539f-8292-8fb4fdfc2247",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55950,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22015,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "ba131809-4c79-562f-9fde-92bbaaed42d4",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55953,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22018,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "ba02156a-d85c-5e44-b5f1-e7e01d5ae2d3",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56017,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22082,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "b88a4fe0-514f-59db-b163-7c2a661b2db5",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56024,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22089,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "b67507d2-3624-5d05-97bf-d8bcee01a3c0",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55959,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22024,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "b5b46f20-4415-5edf-b6a1-a5f8c99dea41",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55949,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22014,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "b4e90413-0b38-54ce-b494-cc8e2abf7e56",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56035,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 18080,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "b3cf8814-d908-507c-a245-4dfa72243cad",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55941,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22006,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "b29e070c-dd15-56dd-ac23-0856d85f73ba",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55978,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22043,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "b1e46e27-479f-58d4-9ce7-fdaea41382c2",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55966,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22031,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "b180be72-d1c1-5ec9-a44c-7d9ac3ca1245",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55990,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22055,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "b08f5827-12e8-5ac9-8f9b-d122d498c9fc",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56025,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22090,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "ae960d6c-0a51-5d35-bf2a-f5719e8957a4",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56034,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22099,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "9fe205a0-61b6-5a28-af4c-c589f50d44e1",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55948,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22013,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "9f3acf45-fc16-5a1b-a093-013c4e7c5676",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55988,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22053,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "9da67e3d-348b-547f-ad2d-f86a52d2d55e",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56000,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22065,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "9a1e8920-cd5b-5c0c-aeed-971b61e3403b",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56027,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22092,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "94096c92-e599-54ea-944e-e2a3d1ead82d",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56018,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22083,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "92a0fea7-9975-5b6b-a556-557ee5dd2ba3",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55938,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22003,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "929bd59d-38a9-5e3a-ae89-df4cedab6c26",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56003,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22068,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "927d384d-ce83-5b0e-bfc3-0a1b86c8005d",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": "http",
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56037,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 18080,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "916ffb8e-4452-53c2-8f03-357116b29329",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55980,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22045,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "8f26337f-6036-55b1-b8fa-c9a7c0827e02",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56011,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22076,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "8c921c8c-8960-596a-9721-68d593b9ddd1",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 55999,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22064,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      },
+      {
+        "id": "8ae4b638-c410-5c38-9b3d-7804f3e7c0a9",
+        "observed_at": "2026-12-12T09:34:45.524162Z",
+        "engine": "suricata",
+        "kind": "flow",
+        "engine_event_type": "flow",
+        "app_protocol": null,
+        "transport": "tcp",
+        "src_ip": "127.77.0.10",
+        "src_port": 56006,
+        "dst_ip": "127.77.0.20",
+        "dst_port": 22071,
+        "run_id": "48dd9702-22bb-4639-aca0-92803d485464",
+        "origin": "lab_live",
+        "is_synthetic": false,
+        "alert_signature": null,
+        "alert_category": null
+      }
+    ],
+    "liveAlerts": {
+      "items": [
+        {
+          "id": "81e8366c-e7e4-4cbc-92a0-f7d0f25d4a26",
+          "source": "lab_live",
+          "detector": "portscan_behavior",
+          "detectorVersion": "1.0.0",
+          "gate": "live_candidate",
+          "liveVerified": false,
+          "category": "reconnaissance",
+          "attackType": "PortScan",
+          "rule": "vertical_tcp_probe",
+          "severity": "high",
+          "confidence": 0.748,
+          "mitre": [
+            "T1046"
+          ],
+          "firstSeen": "2026-12-12T09:34:30.302149Z",
+          "lastSeen": "2026-12-12T09:34:40Z",
+          "window": {
+            "start": "2026-12-12T09:34:30Z",
+            "end": "2026-12-12T09:34:40Z",
+            "seconds": 10
+          },
+          "sourceEndpoint": "IPv4 peer · a3df258f",
+          "destinationEndpoint": "IPv4 local · eeb62a79",
+          "destinationPort": null,
+          "metrics": {
+            "distinctProbedPorts": 100,
+            "payloadAnsweredShare": 0.01
+          },
+          "conditions": [
+            {
+              "metric": "distinct_probed_ports",
+              "operator": ">=",
+              "threshold": 20,
+              "observed": 100,
+              "met": true
+            },
+            {
+              "metric": "payload_answered_share",
+              "operator": "<=",
+              "threshold": 0.2,
+              "observed": 0.01,
+              "met": true
+            }
+          ],
+          "reason": {
+            "en": "100 distinct TCP ports on one target probed within 10 s; 1% of them carried payload.",
+            "tr": "10 sn içinde tek hedefte 100 farklı TCP portu yoklandı; bunların %1 kadarında veri taşındı."
+          },
+          "dataQuality": {
+            "status": "ok",
+            "flags": [],
+            "packets": 205,
+            "incompleteTransportRatio": 0.0,
+            "timestampRegressions": 0,
+            "capacityEvents": 0,
+            "snaplenBytes": 128
+          },
+          "evidence": {
+            "captureSession": "fbb5e251e2bbe1c5",
+            "validationSession": "03a284e3-0585-4f3d-a93a-fced89fc0965",
+            "captureScope": "isolated_virtual_lab",
+            "acceptanceKind": "virtual_lab_validation",
+            "network": "npcap_loopback_127.77.0.0/24",
+            "physicalNetwork": false,
+            "packetIndexRange": [
+              13,
+              211
+            ],
+            "windowSha256": "4d91225fd2cb490a88ee5a7d46426647226d3092b666a664a8188c13a665592e",
+            "samples": [
+              {
+                "index": 197,
+                "time": "2026-12-12T09:34:36.038420Z",
+                "source": "IPv4 peer · a3df258f",
+                "destination": "IPv4 local · eeb62a79",
+                "sourcePort": 56028,
+                "destinationPort": 22093,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 199,
+                "time": "2026-12-12T09:34:36.103545Z",
+                "source": "IPv4 peer · a3df258f",
+                "destination": "IPv4 local · eeb62a79",
+                "sourcePort": 56029,
+                "destinationPort": 22094,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 201,
+                "time": "2026-12-12T09:34:36.167292Z",
+                "source": "IPv4 peer · a3df258f",
+                "destination": "IPv4 local · eeb62a79",
+                "sourcePort": 56030,
+                "destinationPort": 22095,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 203,
+                "time": "2026-12-12T09:34:36.229468Z",
+                "source": "IPv4 peer · a3df258f",
+                "destination": "IPv4 local · eeb62a79",
+                "sourcePort": 56031,
+                "destinationPort": 22096,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 205,
+                "time": "2026-12-12T09:34:36.289169Z",
+                "source": "IPv4 peer · a3df258f",
+                "destination": "IPv4 local · eeb62a79",
+                "sourcePort": 56032,
+                "destinationPort": 22097,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 207,
+                "time": "2026-12-12T09:34:36.353942Z",
+                "source": "IPv4 peer · a3df258f",
+                "destination": "IPv4 local · eeb62a79",
+                "sourcePort": 56033,
+                "destinationPort": 22098,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 209,
+                "time": "2026-12-12T09:34:36.414802Z",
+                "source": "IPv4 peer · a3df258f",
+                "destination": "IPv4 local · eeb62a79",
+                "sourcePort": 56034,
+                "destinationPort": 22099,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              },
+              {
+                "index": 211,
+                "time": "2026-12-12T09:34:36.478179Z",
+                "source": "IPv4 peer · a3df258f",
+                "destination": "IPv4 local · eeb62a79",
+                "sourcePort": 56035,
+                "destinationPort": 18080,
+                "protocol": "TCP",
+                "tcpFlags": 2
+              }
+            ]
+          },
+          "evidenceRefs": [
+            "4d91225fd2cb490a88ee5a7d46426647226d3092b666a664a8188c13a665592e"
+          ],
+          "dedupKey": "93d06afd1f42444bbab4caa3",
+          "occurrences": 1,
+          "status": "new",
+          "version": 1,
+          "createdAt": "2026-12-12T09:34:45.686328Z",
+          "updatedAt": "2026-12-12T09:34:45.686328Z",
+          "isSynthetic": false,
+          "shadowMode": false,
+          "incidentId": "b6cebb00-073b-5ba1-804d-4af18851908c",
+          "history": [
+            {
+              "status": "new",
+              "at": "2026-12-12T09:34:45.686328Z",
+              "actor": null,
+              "actorType": "alert_engine",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "total": 1
+    },
+    "audit": [
+      {
+        "id": "8af046db-217a-4206-aad9-4727b9cf3e7c",
+        "occurred_at": "2026-12-12T09:34:55.286863Z",
+        "actor_type": "system",
+        "actor_id": "None",
+        "action": "capture.spool_finalize",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "4c40a287-521a-441a-9de3-d20639dcd044",
+        "details": {
+          "sessionId": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+          "clean": true,
+          "remaining": []
+        }
+      },
+      {
+        "id": "b8e3da7b-e39f-4abd-8f28-1d541a1cd0ca",
+        "occurred_at": "2026-12-12T09:34:55.259669Z",
+        "actor_type": "system",
+        "actor_id": "None",
+        "action": "capture.spool_published",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "a090f58e-7467-407a-a12c-a9d70deab34f",
+        "details": {
+          "runId": "48dd9702-22bb-4639-aca0-92803d485464",
+          "addedEvents": 210,
+          "addedIncidents": 1,
+          "duplicate": false
+        }
+      },
+      {
+        "id": "08f6d55c-8d58-4218-9eca-ba25d9633181",
+        "occurred_at": "2026-12-12T09:34:47.718267Z",
+        "actor_type": "admin",
+        "actor_id": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+        "action": "capture.spool_stop_request",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "2aabd5a6-2f9a-452a-bd05-4a8a5fa6b63a",
+        "details": {
+          "reason": "admin_stopped"
+        }
+      },
+      {
+        "id": "10bccd49-9311-40fb-9cec-20b78c898478",
+        "occurred_at": "2026-12-12T09:34:47.697197Z",
+        "actor_type": "system",
+        "actor_id": "None",
+        "action": "capture.spool_stop",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "972f01c9-508c-4e2a-827f-1daf64e4cbab",
+        "details": {
+          "sessionId": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+          "reason": "admin_stopped"
+        }
+      },
+      {
+        "id": "4eddf3b8-cf88-4bc9-828d-a45ad23e550c",
+        "occurred_at": "2026-12-12T09:34:47.695406Z",
+        "actor_type": "system",
+        "actor_id": "None",
+        "action": "capture.session_end",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "57a6697b-e618-4b07-b896-cd47db5181d3",
+        "details": {
+          "consentId": "508ee4f4-0ada-4d88-ad7b-c9211e35c8d4",
+          "purpose": "virtual_lab_portscan",
+          "reason": "admin_stopped",
+          "packets": 227
+        }
+      },
+      {
+        "id": "caf06bb9-9bb1-4523-8662-800e44bf1c4e",
+        "occurred_at": "2026-12-12T09:34:20.351641Z",
+        "actor_type": "admin",
+        "actor_id": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+        "action": "capture.spool_start",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "b6742e77-7eb7-48de-9df3-88def5353166",
+        "details": {
+          "sessionId": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+          "spoolConsentId": "8ffe61e1-53b6-4197-af14-2942b76be0c9",
+          "labConsentId": "508ee4f4-0ada-4d88-ad7b-c9211e35c8d4",
+          "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+          "decision": {
+            "allowed": true,
+            "reasons": []
+          }
+        }
+      },
+      {
+        "id": "64e0a8a9-b320-4a4b-acd3-9e93381797a4",
+        "occurred_at": "2026-12-12T09:34:17.122797Z",
+        "actor_type": "system",
+        "actor_id": "None",
+        "action": "capture.spool_start",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "fdef2ee7-ec3b-4967-98f5-1b453b818610",
+        "details": {
+          "sessionId": "aac6047b-ee97-47a4-9986-71f07a99c9d8",
+          "consentId": "8ffe61e1-53b6-4197-af14-2942b76be0c9",
+          "quota_bytes": 268435456,
+          "retention_s": 3600,
+          "snaplen": 512,
+          "chunk_seconds": 60,
+          "chunk_max_bytes": 16777216,
+          "max_files": 16
+        }
+      },
+      {
+        "id": "dd533288-a9fe-4271-b3cf-c642e9af7b19",
+        "occurred_at": "2026-12-12T09:34:16.897478Z",
+        "actor_type": "admin",
+        "actor_id": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+        "action": "capture.spool_consent",
+        "target_type": "spool_consent",
+        "target_id": "8ffe61e1-53b6-4197-af14-2942b76be0c9",
+        "outcome": "success",
+        "request_id": "1bedbb2c-fac1-4f57-8887-9ceb15e42108",
+        "details": {
+          "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+          "adapterKind": "lab",
+          "durationMinutes": 5,
+          "quotaMiB": 256,
+          "retentionHours": 1,
+          "snaplen": 512,
+          "expiresAt": "2026-12-12T09:39:16.894125+00:00"
+        }
+      },
+      {
+        "id": "e37e16cd-e510-4240-9a2b-735221908168",
+        "occurred_at": "2026-12-12T09:34:14.681522Z",
+        "actor_type": "admin",
+        "actor_id": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+        "action": "capture.stop",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "cfcc859f-de43-421c-b1e0-759f3bd5cc98",
+        "details": {}
+      },
+      {
+        "id": "46d9d0be-8a75-4062-b6e3-d0c0a8c242d1",
+        "occurred_at": "2026-12-12T09:34:14.678502Z",
+        "actor_type": "system",
+        "actor_id": "None",
+        "action": "capture.session_end",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "37c36751-732f-491f-ab2f-04ef9dc86847",
+        "details": {
+          "consentId": "508ee4f4-0ada-4d88-ad7b-c9211e35c8d4",
+          "purpose": "virtual_lab_portscan",
+          "reason": "user_stopped",
+          "packets": 31
+        }
+      },
+      {
+        "id": "7fc5bca2-c99b-40b1-a4d5-ef6022e47bcd",
+        "occurred_at": "2026-12-12T09:34:05.323124Z",
+        "actor_type": "admin",
+        "actor_id": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+        "action": "capture.start",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "success",
+        "request_id": "6cac5870-7042-4acd-b243-fed223919c70",
+        "details": {
+          "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+          "consentId": "508ee4f4-0ada-4d88-ad7b-c9211e35c8d4",
+          "purpose": "virtual_lab_portscan",
+          "grantedSeconds": 90
+        }
+      },
+      {
+        "id": "792bb990-2756-4ef0-b409-df5ab192fa75",
+        "occurred_at": "2026-12-12T09:34:01.685183Z",
+        "actor_type": "admin",
+        "actor_id": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+        "action": "capture.spool_start",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "denied",
+        "request_id": "c9a20b59-1471-450f-a3c1-b976431eef54",
+        "details": {
+          "error": "physical_capture_not_accepted"
+        }
+      },
+      {
+        "id": "279d4640-29b3-4764-b6ce-98410cc964f4",
+        "occurred_at": "2026-12-12T09:34:01.655010Z",
+        "actor_type": "admin",
+        "actor_id": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+        "action": "capture.spool_start",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "denied",
+        "request_id": "557fe116-9c7c-4d24-9f11-1b01eb036cc7",
+        "details": {
+          "error": "lab_live_publish_blocked",
+          "reasons": [
+            "lab_live_publish_disabled",
+            "source_and_permission_tests_not_passed",
+            "lab_live_runs_disabled"
+          ]
+        }
+      },
+      {
+        "id": "91840b69-3673-49b6-9dd5-5cf95c0e17f8",
+        "occurred_at": "2026-12-12T09:33:58.506236Z",
+        "actor_type": "analyst",
+        "actor_id": "5eb28a3f-5dcf-4a1c-a7fb-e523ebb45709",
+        "action": "capture.spool",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "denied",
+        "request_id": "df866b56-7442-47b6-86aa-f85d3ada496b",
+        "details": {
+          "path": "/windows/ids/spool/consents"
+        }
+      },
+      {
+        "id": "74c2c51b-c8c7-4123-9b22-8ee49517c48b",
+        "occurred_at": "2026-12-12T09:33:58.506236Z",
+        "actor_type": "analyst",
+        "actor_id": "5eb28a3f-5dcf-4a1c-a7fb-e523ebb45709",
+        "action": "capture.spool",
+        "target_type": null,
+        "target_id": null,
+        "outcome": "denied",
+        "request_id": "b3d23661-6030-47ce-8151-00745eaaee2d",
+        "details": {
+          "path": "/windows/ids/spool/start"
+        }
+      },
+      {
+        "id": "4db06c42-9211-4158-b2ff-be498e0028e2",
+        "occurred_at": "2026-12-12T09:33:58.494316Z",
+        "actor_type": "admin",
+        "actor_id": "cc413db8-4f8b-4ee8-afcd-413b3efdd463",
+        "action": "capture.consent",
+        "target_type": "consent",
+        "target_id": "508ee4f4-0ada-4d88-ad7b-c9211e35c8d4",
+        "outcome": "success",
+        "request_id": "210735bf-90df-4108-bbf8-d8e0094bbbd8",
+        "details": {
+          "purpose": "virtual_lab_portscan",
+          "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+          "durationMinutes": 20,
+          "condition": null,
+          "maxSessions": 6,
+          "expiresAt": "2026-12-12T09:53:58.494317Z"
+        }
+      }
+    ]
+  },
+  "cleanup": {
+    "wslDistributionTerminated": true,
+    "pcapRemovedAtCleanup": [],
+    "pcapRemaining": [],
+    "dumpcapProcesses": 0,
+    "switchesOff": true
+  },
+  "spoolHealthFinal": {
+    "publish": {
+      "decision": {
+        "allowed": false,
+        "reasons": [
+          "lab_live_publish_disabled",
+          "lab_live_runs_disabled"
+        ]
+      },
+      "engineSwitch": false,
+      "socSwitch": false,
+      "withheldRuns": 0,
+      "physicalLive": "refused"
+    },
+    "armed": false,
+    "pipeline": "finalized"
+  },
+  "serverStopped": true,
+  "finishedAt": "2026-12-12T09:34:56.408772+00:00"
+}

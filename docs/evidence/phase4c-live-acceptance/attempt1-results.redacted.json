@@ -1,0 +1,394 @@
+{
+  "kind": "phase4c_live_lab_acceptance",
+  "startedAt": "2026-12-12T09:32:00.869838+00:00",
+  "steps": [
+    {
+      "at": "2026-12-12T09:32:00.875418+00:00",
+      "step": "gate:elevated_session",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:32:01.282590+00:00",
+      "step": "gate:npcap_admin_only",
+      "state": "PASS",
+      "registry": {
+        "AdminOnly": 1,
+        "LoopbackSupport": 1,
+        "WinPcapCompatible": 0
+      },
+      "service": "Running"
+    },
+    {
+      "at": "2026-12-12T09:32:01.820251+00:00",
+      "step": "gate:no_other_capture_running",
+      "state": "PASS",
+      "dumpcapProcesses": 0
+    },
+    {
+      "at": "2026-12-12T09:32:02.121741+00:00",
+      "step": "gate:docker_not_running",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:32:02.263601+00:00",
+      "step": "gate:bitlocker_elevated_probe",
+      "state": "PASS",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-12T09:32:02.359011+00:00",
+      "step": "gate:bitlocker_accept_record",
+      "state": "PASS",
+      "reasons": [],
+      "expiresAt": "2026-12-13T09:32:02.356606+00:00",
+      "protectorTypes": [
+        "numerical password",
+        "tpm"
+      ]
+    },
+    {
+      "at": "2026-12-12T09:32:04.934896+00:00",
+      "step": "gate:lab_isolation_measured",
+      "state": "PASS",
+      "facts": {
+        "routes_loopback_only": true,
+        "lab_addresses_on_adapters": 0,
+        "forwarding_interfaces": 0
+      }
+    },
+    {
+      "at": "2026-12-12T09:32:04.934896+00:00",
+      "step": "isolation_attestation_written",
+      "file": "lab-isolation-attestation.json"
+    },
+    {
+      "at": "2026-12-12T09:32:04.934896+00:00",
+      "step": "gate:memory_preflight",
+      "state": "PASS",
+      "availableMiB": 7709,
+      "commitFreeMiB": 13783
+    },
+    {
+      "at": "2026-12-12T09:32:04.934896+00:00",
+      "step": "gate:disk_free_C",
+      "state": "PASS",
+      "freeGiB": 81.9
+    },
+    {
+      "at": "2026-12-12T09:32:05.322074+00:00",
+      "step": "gate:suricata_ready",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:32:05.322074+00:00",
+      "step": "gate:zeek_ready",
+      "state": "PASS",
+      "reason": null
+    },
+    {
+      "at": "2026-12-12T09:32:05.322074+00:00",
+      "step": "gate:switches_off_at_start",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:32:11.439436+00:00",
+      "step": "gate:lab_adapter_ready_elevated",
+      "state": "PASS"
+    },
+    {
+      "at": "2026-12-12T09:32:11.453449+00:00",
+      "step": "gate:lab_capture_consent_created",
+      "state": "PASS",
+      "status": 201
+    },
+    {
+      "at": "2026-12-12T09:32:17.255390+00:00",
+      "step": "permission_checks",
+      "passed": true,
+      "checks": 7
+    },
+    {
+      "at": "2026-12-12T09:32:27.448757+00:00",
+      "step": "cleanup",
+      "wslDistributionTerminated": true,
+      "pcapRemaining": [],
+      "dumpcapProcesses": 0,
+      "switchesOff": true,
+      "removed": 0
+    }
+  ],
+  "gates": {
+    "elevated_session": {
+      "state": "PASS"
+    },
+    "npcap_admin_only": {
+      "state": "PASS",
+      "registry": {
+        "AdminOnly": 1,
+        "LoopbackSupport": 1,
+        "WinPcapCompatible": 0
+      },
+      "service": "Running"
+    },
+    "no_other_capture_running": {
+      "state": "PASS",
+      "dumpcapProcesses": 0
+    },
+    "docker_not_running": {
+      "state": "PASS"
+    },
+    "bitlocker_elevated_probe": {
+      "state": "PASS",
+      "reasons": []
+    },
+    "bitlocker_accept_record": {
+      "state": "PASS",
+      "reasons": [],
+      "expiresAt": "2026-12-13T09:32:02.356606+00:00",
+      "protectorTypes": [
+        "numerical password",
+        "tpm"
+      ]
+    },
+    "lab_isolation_measured": {
+      "state": "PASS",
+      "facts": {
+        "routes_loopback_only": true,
+        "lab_addresses_on_adapters": 0,
+        "forwarding_interfaces": 0
+      }
+    },
+    "memory_preflight": {
+      "state": "PASS",
+      "at": "2026-12-12T09:32:04.934896+00:00",
+      "availableMiB": 7709,
+      "commitFreeMiB": 13783
+    },
+    "disk_free_C": {
+      "state": "PASS",
+      "freeGiB": 81.9
+    },
+    "suricata_ready": {
+      "state": "PASS"
+    },
+    "zeek_ready": {
+      "state": "PASS",
+      "reason": null
+    },
+    "switches_off_at_start": {
+      "state": "PASS"
+    },
+    "lab_adapter_ready_elevated": {
+      "state": "PASS"
+    },
+    "lab_capture_consent_created": {
+      "state": "PASS",
+      "status": 201
+    }
+  },
+  "limits": {
+    "scanPorts": 100,
+    "scanAttemptsPerSecond": 20,
+    "spool": {
+      "quotaMiB": 256,
+      "snaplen": 512,
+      "retentionHours": 1,
+      "durationMinutes": 5
+    },
+    "labSessionMaxSeconds": 90,
+    "captureDevice": "\\Device\\NPF_Loopback",
+    "labNetwork": "127.77.0.0/24"
+  },
+  "profile": "C:\\Users\\<user>\\AppData\\Local\\AgNobet\\Phase4C-LiveAcceptance-20261212T093200Z",
+  "isolation": [
+    {
+      "at": "2026-12-12T09:32:04.934896+00:00",
+      "phase": "preflight",
+      "routeProof": {
+        "passed": true,
+        "routes": {
+          "127.77.0.10": {
+            "nextHop": "0.0.0.0",
+            "prefix": "127.0.0.0/8",
+            "alias": "Loopback Pseudo-Interface 1",
+            "labAddressesOnAdapters": 0,
+            "forwarding": "Disabled",
+            "index": 1,
+            "isolated": true
+          },
+          "127.77.0.20": {
+            "nextHop": "0.0.0.0",
+            "prefix": "127.0.0.0/8",
+            "alias": "Loopback Pseudo-Interface 1",
+            "labAddressesOnAdapters": 0,
+            "forwarding": "Disabled",
+            "index": 1,
+            "isolated": true
+          }
+        }
+      },
+      "facts": {
+        "routes_loopback_only": true,
+        "lab_addresses_on_adapters": 0,
+        "forwarding_interfaces": 0
+      }
+    }
+  ],
+  "memory": [
+    {
+      "at": "2026-12-12T09:32:04.934896+00:00",
+      "availableMiB": 7709,
+      "commitFreeMiB": 13783,
+      "phase": "preflight",
+      "wslVm": "down"
+    },
+    {
+      "at": "2026-12-12T09:32:27.460607+00:00",
+      "availableMiB": 7901,
+      "commitFreeMiB": 14839,
+      "phase": "end"
+    }
+  ],
+  "enginesBefore": {
+    "suricata": {
+      "state": "ready",
+      "reason": null,
+      "expected_version": "8.0.8",
+      "binary_verified": true,
+      "profile_verified": true
+    },
+    "zeek": {
+      "state": "ready",
+      "reason": null,
+      "expected_version": "9.0.2",
+      "installed": true,
+      "image_manifest_digest": "sha256:72ce114e08861889004732ca3f65744eb9b5b6ac69940e9633c58a496eb0f320"
+    }
+  },
+  "labAdapter": {
+    "id": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+    "name": "AğNöbet virtual lab",
+    "description": "Isolated virtual lab · Npcap loopback · 127.77.0.0/24 (no physical network)",
+    "ready": true
+  },
+  "physicalReadyAdapters": 1,
+  "labConsent": {
+    "id": "e3c9e318-c5b0-4053-bdce-3430bdd9f5f6",
+    "purpose": "virtual_lab_portscan",
+    "interface": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+    "durationMinutes": 20,
+    "condition": null,
+    "scope": "AgNobet Phase 4C live lab acceptance 127.77.0.0/24 (loopback only)",
+    "noRawPcap": true,
+    "sessionSeconds": 90,
+    "maxPackets": 20000,
+    "maxSessions": 6,
+    "sessionsUsed": 0,
+    "revoked": false,
+    "createdAt": "2026-12-12T09:32:11.442750Z",
+    "createdBy": "07a87e5f-c4c9-40ff-a546-ff5568df55d5",
+    "startDeadline": "2026-12-12T09:52:11.442750Z",
+    "expiresAt": "2026-12-12T09:52:11.442750Z",
+    "sessions": [],
+    "state": "active"
+  },
+  "permissionChecks": {
+    "analystSpoolStartForbidden": {
+      "status": 403,
+      "error": "forbidden",
+      "expected": [
+        403,
+        null
+      ]
+    },
+    "analystSpoolConsentForbidden": {
+      "status": 403,
+      "error": "forbidden",
+      "expected": [
+        403,
+        null
+      ]
+    },
+    "labAdapterWithoutLabConsent": {
+      "status": 409,
+      "error": "lab_consent_required",
+      "expected": [
+        409,
+        null
+      ]
+    },
+    "physicalPurposeOnLabAdapter": {
+      "status": 409,
+      "error": "interface_not_allowed",
+      "expected": [
+        409,
+        null
+      ]
+    },
+    "spoolStartWhileSwitchesOff": {
+      "status": 409,
+      "error": "lab_live_publish_blocked",
+      "expected": [
+        409,
+        "lab_live_publish_blocked"
+      ]
+    },
+    "labConsentOnPhysicalAdapter": {
+      "status": 409,
+      "error": "interface_not_allowed",
+      "expected": [
+        409,
+        null
+      ]
+    },
+    "spoolStartOnPhysicalAdapter": {
+      "status": 409,
+      "error": "physical_capture_not_accepted",
+      "expected": [
+        409,
+        "physical_capture_not_accepted"
+      ]
+    }
+  },
+  "npcapNonAdminDenial": {
+    "source": "user_supplied_terminal_2026-12-12",
+    "result": "non-elevated dumpcap -i \\Device\\NPF_Loopback -L: admin-only helper denied",
+    "registryAdminOnly": 1
+  },
+  "error": "LabSafetyError: rate_limit",
+  "traceback": "Traceback (most recent call last):\n  File \"<repo>\\docs\\evidence\\phase4c-live-acceptance\\run_phase4c_acceptance.py\", line 590, in main\n    session_a(server, admin, analyst, profile, lab_token, physical)\n  File \"<repo>\\docs\\evidence\\phase4c-live-acceptance\\run_phase4c_acceptance.py\", line 318, in session_a\n    sep[\"labConnections\"] = vl.service_connections(TARGET, 18080, 3, spacing=0.3)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>\\deploy\\professional-live\\virtual_lab.py\", line 370, in service_connections\n    raise LabSafetyError(\"rate_limit\")\nvirtual_lab.LabSafetyError: rate_limit\n",
+  "switches": [
+    {
+      "at": "2026-12-12T09:32:26.917266+00:00",
+      "engine": false,
+      "soc": false
+    }
+  ],
+  "cleanup": {
+    "wslDistributionTerminated": true,
+    "pcapRemovedAtCleanup": [],
+    "pcapRemaining": [],
+    "dumpcapProcesses": 0,
+    "switchesOff": true
+  },
+  "spoolHealthFinal": {
+    "publish": {
+      "decision": {
+        "allowed": false,
+        "reasons": [
+          "lab_live_publish_disabled",
+          "source_and_permission_tests_not_passed",
+          "lab_live_runs_disabled"
+        ]
+      },
+      "engineSwitch": false,
+      "socSwitch": false,
+      "withheldRuns": 0,
+      "physicalLive": "refused"
+    },
+    "armed": false,
+    "pipeline": "idle"
+  },
+  "serverStopped": true,
+  "finishedAt": "2026-12-12T09:32:27.952192+00:00"
+}

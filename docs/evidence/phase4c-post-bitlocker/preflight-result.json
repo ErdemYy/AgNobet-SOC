@@ -1,0 +1,35 @@
+{
+  "schema": "agnobet-phase4c-preflight-v1",
+  "measured_at": "2026-12-12T09:04:34Z",
+  "switches": {
+    "LAB_LIVE_PUBLISH_ENABLED": false,
+    "LAB_LIVE_RUNS_ENABLED": false
+  },
+  "isolation_facts": {
+    "routes_loopback_only": true,
+    "lab_addresses_on_adapters": 0,
+    "forwarding_interfaces": 0
+  },
+  "isolation_ok": true,
+  "suricata": {
+    "state": "ready",
+    "reason": null,
+    "expected_version": "8.0.8",
+    "binary_verified": true,
+    "profile_verified": true
+  },
+  "suricata_expected_sha256": "5afc463e0e4f11634a2a1ed100d79e908506902e49f1f3633b5ce0d6b42a6672",
+  "zeek": {
+    "expected_version": "9.0.2",
+    "image_manifest_digest": "sha256:72ce114e08861889004732ca3f65744eb9b5b6ac69940e9633c58a496eb0f320",
+    "pins_present": {
+      "/opt/agnobet/sandbox.sh": true,
+      "/etc/wsl.conf": true,
+      "/opt/agnobet/agnobet.zeek": true
+    }
+  },
+  "zeek_gate_bytes": 5905580032,
+  "host_reserve_bytes": 2147483648,
+  "attestation_ttl_s": 86400,
+  "refused_process_starts": []
+}

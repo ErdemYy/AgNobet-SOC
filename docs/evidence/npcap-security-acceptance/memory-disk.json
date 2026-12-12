@@ -1,0 +1,1 @@
+{"ram_available_GiB": 7.83, "commit_free_GiB": 13.68, "c_free_GiB": 81.9, "zeek_gate_GiB": 5.5, "zeek_gate_met_vm_down": true, "host_reserve_GiB": 2.0, "spool_start_reserve_MiB": 608, "spool_reserve_met": true, "wsl_vm_running": false}

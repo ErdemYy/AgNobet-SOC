@@ -255,7 +255,9 @@ def analyze(pcap, runs_dir, *, origin, classification, display_name=None, zeek=r
     if origin not in EVIDENCE_ORIGINS:
         raise ValueError(f"WSL Zeek analyses recorded PCAPs only; origin {origin!r} is not offline")
     runs_dir = Path(runs_dir)
-    with tempfile.TemporaryDirectory(dir=runs_dir.parent if runs_dir.parent.exists() else None) as tmp:
+    staging = (ns.inherited_staging_dir(runs_dir.parent) if runs_dir.parent.exists()
+               else tempfile.TemporaryDirectory())
+    with staging as tmp:
         staged = Path(tmp) / "zeek"
         engine = zeek(Path(pcap), staged, runs_dir.parent if runs_dir.parent.exists() else Path(tmp))
         run_dir = suricata(pcap, runs_dir, origin=origin, classification=classification, display_name=display_name)

@@ -28,7 +28,7 @@ from pathlib import Path
 import real_engine_consent as rec
 
 HERE = Path(__file__).resolve().parent
-TEST_FILES = ("test_native_suricata.py", "test_wsl_zeek.py", "test_ids_engines.py")
+TEST_FILES = ("test_native_suricata.py", "test_wsl_zeek.py", "test_ids_engines.py", "test_suricata_scan_candidate.py")
 
 
 def main(argv=None, *, run=subprocess.run, authorization=rec.authorization, terminate_zeek=None) -> int:

@@ -1,0 +1,62 @@
+{
+  "schema": "agnobet-npcap-security-acceptance-v1",
+  "recorded_at": 1797067326,
+  "npcap": {
+    "version": "1.89",
+    "driver_signature": "Valid",
+    "installer": "C:\\Program Files\\Wireshark\\npcap-1.89.exe (signed, Nmap Software LLC)",
+    "install_command_line": "/admin_only=yes /winpcap_mode=no",
+    "service_state": "Running",
+    "start_mode": "System"
+  },
+  "registry_readonly_verified_by_agent": {
+    "Services\\npcap\\Parameters": {
+      "AdminOnly": 1,
+      "LoopbackSupport": 1,
+      "WinPcapCompatible": 0,
+      "Dot11Support": 0
+    },
+    "SOFTWARE\\WOW6432Node\\Npcap": {
+      "AdminOnly": 1,
+      "WinPcapCompatible": 0
+    }
+  },
+  "checks": [
+    {
+      "id": "admin_only_configured",
+      "state": "PASS",
+      "basis": "agent read-only registry + install.log; user terminal"
+    },
+    {
+      "id": "loopback_support",
+      "state": "PASS",
+      "basis": "agent read-only registry; user terminal"
+    },
+    {
+      "id": "winpcap_compat_off",
+      "state": "PASS",
+      "basis": "agent read-only registry; user terminal"
+    },
+    {
+      "id": "service_running",
+      "state": "PASS",
+      "basis": "agent Win32_SystemDriver; user terminal"
+    },
+    {
+      "id": "admin_loopback_open",
+      "state": "PASS",
+      "basis": "user_supplied_terminal: elevated dumpcap -i \\Device\\NPF_Loopback -L -> NULL (BSD loopback)"
+    },
+    {
+      "id": "non_admin_loopback_denied",
+      "state": "PASS",
+      "basis": "user_supplied_terminal: non-elevated dumpcap -i \\Device\\NPF_Loopback -L -> admin-only helper permission denied"
+    }
+  ],
+  "not_verified_by_agent": [
+    "admin_loopback_open and non_admin_loopback_denied were not re-run by the agent (would open the adapter / raise UAC); recorded from the user's real terminal output"
+  ],
+  "packets_captured": 0,
+  "is_capture_permission": false,
+  "note": "Security configuration acceptance only. Not a capture, raw PCAP, lab traffic or engine permission."
+}
