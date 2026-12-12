@@ -1,0 +1,79 @@
+{
+ "mode": "Win32_ProcessStartTrace",
+ "start": "2026-12-12T16:14:03.0479851Z",
+ "stop": "2026-12-12T16:17:11.1961376Z",
+ "processStarts": 156,
+ "watched": [
+  {
+   "type": "proc",
+   "cmd": "\"C:\\Program Files\\Wireshark\\tshark.exe\" -D",
+   "ppid": 24116,
+   "time": "2026-12-12T16:16:16.9417512Z",
+   "name": "tshark.exe",
+   "pid": 13372
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 13372,
+   "time": "2026-12-12T16:16:19.9610411Z",
+   "name": "dumpcap.exe",
+   "pid": 6412
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 24116,
+   "time": "2026-12-12T16:16:19.9610411Z",
+   "name": "dumpcap.exe",
+   "pid": 11748
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 24116,
+   "time": "2026-12-12T16:16:20.9606253Z",
+   "name": "tshark.exe",
+   "pid": 7908
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 7908,
+   "time": "2026-12-12T16:16:20.9619041Z",
+   "name": "dumpcap.exe",
+   "pid": 31080
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 24116,
+   "time": "2026-12-12T16:16:21.9677973Z",
+   "name": "dumpcap.exe",
+   "pid": 27332
+  }
+ ],
+ "countsByName": {
+  "MicrosoftEdgeUpdate.exe": 1,
+  "NgcIso.exe": 1,
+  "RuntimeBroker.exe": 1,
+  "SearchFilterHost.exe": 1,
+  "WmiPrvSE.exe": 2,
+  "backgroundTaskHost.exe": 1,
+  "brave.exe": 1,
+  "chrome.exe": 11,
+  "cmd.exe": 1,
+  "conhost.exe": 54,
+  "dumpcap.exe": 4,
+  "etwdump.exe": 4,
+  "git.exe": 20,
+  "node.exe": 2,
+  "powershell.exe": 5,
+  "python.exe": 2,
+  "svchost.exe": 4,
+  "taskkill.exe": 1,
+  "tasklist.exe": 37,
+  "tshark.exe": 2,
+  "whoami.exe": 1
+ }
+}

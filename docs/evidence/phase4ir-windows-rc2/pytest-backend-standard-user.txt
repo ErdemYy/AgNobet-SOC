@@ -1,0 +1,27 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+................................s....................................... [ 35%]
+....................................................ssssssssss.......... [ 46%]
+...............................................s........................ [ 58%]
+........................................................................ [ 70%]
+........................................................................ [ 81%]
+......................ssss.............................................. [ 93%]
+....................................s.s                                  [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] test_ids_engines.py:316: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:244: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:258: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:264: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:271: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:283: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:298: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:318: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:337: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:355: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:383: real engine refused: real_engines_not_requested
+SKIPPED [1] test_package_policy.py:149: symlink creation needs Developer Mode or elevation
+SKIPPED [3] test_suricata_scan_candidate.py:165: real engine refused: real_engines_not_requested
+SKIPPED [1] test_suricata_scan_candidate.py:185: real engine refused: real_engines_not_requested
+SKIPPED [1] test_wsl_zeek.py:262: real engine refused: real_engines_not_requested
+SKIPPED [1] test_wsl_zeek.py:318: real engine refused: real_engines_not_requested
+597 passed, 18 skipped in 53.90s

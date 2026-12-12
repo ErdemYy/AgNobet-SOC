@@ -1,0 +1,76 @@
+{
+ "mode": "Win32_ProcessStartTrace",
+ "start": "2026-12-12T16:18:03.7373955Z",
+ "stop": "2026-12-12T16:20:18.5914351Z",
+ "processStarts": 142,
+ "watched": [
+  {
+   "type": "proc",
+   "cmd": "\"C:\\Program Files\\Wireshark\\tshark.exe\" -D",
+   "ppid": 22952,
+   "time": "2026-12-12T16:20:13.5701770Z",
+   "name": "tshark.exe",
+   "pid": 28100
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 28100,
+   "time": "2026-12-12T16:20:15.5796523Z",
+   "name": "dumpcap.exe",
+   "pid": 5660
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 22952,
+   "time": "2026-12-12T16:20:15.5796523Z",
+   "name": "dumpcap.exe",
+   "pid": 13876
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 22952,
+   "time": "2026-12-12T16:20:15.5796523Z",
+   "name": "tshark.exe",
+   "pid": 30388
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 30388,
+   "time": "2026-12-12T16:20:16.5797656Z",
+   "name": "dumpcap.exe",
+   "pid": 24328
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 22952,
+   "time": "2026-12-12T16:20:16.5797656Z",
+   "name": "dumpcap.exe",
+   "pid": 25320
+  }
+ ],
+ "countsByName": {
+  "RuntimeBroker.exe": 1,
+  "WhatsApp.Root.exe": 1,
+  "WmiPrvSE.exe": 1,
+  "brave.exe": 1,
+  "chrome.exe": 11,
+  "cmd.exe": 1,
+  "conhost.exe": 55,
+  "dumpcap.exe": 4,
+  "etwdump.exe": 4,
+  "git.exe": 8,
+  "node.exe": 2,
+  "powershell.exe": 5,
+  "python.exe": 2,
+  "svchost.exe": 4,
+  "taskkill.exe": 2,
+  "tasklist.exe": 37,
+  "tshark.exe": 2,
+  "whoami.exe": 1
+ }
+}

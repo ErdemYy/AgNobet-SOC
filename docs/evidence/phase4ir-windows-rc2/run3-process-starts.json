@@ -1,0 +1,77 @@
+{
+ "mode": "Win32_ProcessStartTrace",
+ "start": "2026-12-12T16:20:50.0022851Z",
+ "stop": "2026-12-12T16:22:46.0176798Z",
+ "processStarts": 181,
+ "watched": [
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 27864,
+   "time": "2026-12-12T16:22:33.8172733Z",
+   "name": "tshark.exe",
+   "pid": 20420
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 20420,
+   "time": "2026-12-12T16:22:33.8178870Z",
+   "name": "dumpcap.exe",
+   "pid": 20328
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 27864,
+   "time": "2026-12-12T16:22:33.8178870Z",
+   "name": "dumpcap.exe",
+   "pid": 30196
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 27864,
+   "time": "2026-12-12T16:22:33.8178870Z",
+   "name": "tshark.exe",
+   "pid": 11020
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 11020,
+   "time": "2026-12-12T16:22:34.8284005Z",
+   "name": "dumpcap.exe",
+   "pid": 21348
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 27864,
+   "time": "2026-12-12T16:22:35.8429544Z",
+   "name": "dumpcap.exe",
+   "pid": 28912
+  }
+ ],
+ "countsByName": {
+  "Taskmgr.exe": 2,
+  "WmiPrvSE.exe": 1,
+  "backgroundTaskHost.exe": 1,
+  "chrome.exe": 11,
+  "cmd.exe": 1,
+  "conhost.exe": 61,
+  "consent.exe": 1,
+  "dumpcap.exe": 4,
+  "etwdump.exe": 4,
+  "git.exe": 33,
+  "node.exe": 2,
+  "powershell.exe": 9,
+  "python.exe": 2,
+  "smartscreen.exe": 1,
+  "svchost.exe": 2,
+  "tasklist.exe": 37,
+  "tshark.exe": 2,
+  "updater.exe": 6,
+  "whoami.exe": 1
+ }
+}

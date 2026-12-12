@@ -31,6 +31,8 @@ POLICY_VERSION = "agnobet-package-policy-v1"
 # Pinned recordings that may ship as PCAP, each only at its own path.
 ALLOWED_PCAPS = {
     "app/fixtures/agnobet-lab-fixture.pcap": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+    # Phase 4I-R (B3): the project's own synthetic detection scenarios (agnobet_detector.scenario.write_scenarios).
+    "app/fixtures/agnobet-detection-scenarios.pcap": "30fd99cb5954f08422041f44e372a852fb66c9eda243a432e78a2060a2439ed5",
     "app/showcase/portscan.pcap": "6c529ee4a0e8994ae81399dfb512fc0cab955f12fd5fae77e7c4201cf26c3e84",
     "app/showcase/dos.pcap": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4",
     "app/showcase/ddos.pcap": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974",

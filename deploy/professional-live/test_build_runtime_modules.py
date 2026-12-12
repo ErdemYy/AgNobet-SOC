@@ -64,3 +64,78 @@ def test_web_build_must_proxy_to_the_local_windows_api(tmp_path):
     # The Docker default (127.0.0.1:8000) builds fine but yields HTTP 500 on every packaged API call.
     with pytest.raises(ValueError, match="AGNOBET_API_INTERNAL_URL"):
         check_web_api_origin(_manifest(tmp_path, "http://127.0.0.1:8000"))
+
+
+# Phase 4I: Next standalone output carries the build machine's absolute project paths.
+BUILD_ROOT = Path("D:/builder/src/agnobet")  # synthetic; never the real machine path
+
+
+def _standalone(tmp_path, root=BUILD_ROOT, app_dir=None, extra=None, crlf=False):
+    project = tmp_path / "apps" / "web"
+    dist = project / ".next-phase5c-0123456789ab"
+    dist.mkdir(parents=True)
+    config = {"distDir": "./.next-phase5c-0123456789ab", "outputFileTracingRoot": str(root),
+              "turbopack": {"root": str(root)}, "repoRoot": str(root), "env": {}}
+    config.update(extra or {})
+    nl = "\r\n" if crlf else "\n"
+    server_js = nl.join(["const path = require('path')", "const dir = path.join(__dirname)", "process.chdir(__dirname)",
+                         "const nextConfig = " + json.dumps(config, separators=(",", ":")), "startServer({ dir })", ""])
+    (project / "server.js").write_bytes(server_js.encode("utf-8"))
+    rsf = {"version": 1, "config": json.loads(json.dumps(config)),
+           "appDir": str(app_dir or Path(root) / "apps" / "web"), "files": ["server.js"]}
+    (dist / "required-server-files.json").write_bytes(json.dumps(rsf, indent=2).encode("utf-8"))
+    return project, dist.name
+
+
+def test_standalone_build_root_is_relocated_to_the_bundle_layout(tmp_path):
+    from build import relocate_standalone_paths
+
+    project, dist = _standalone(tmp_path)
+    relocate_standalone_paths(project, dist, BUILD_ROOT)
+    server_js = (project / "server.js").read_text(encoding="utf-8")
+    rsf = json.loads((project / dist / "required-server-files.json").read_text(encoding="utf-8"))
+    assert "builder" not in server_js and "builder" not in json.dumps(rsf)
+    embedded = json.loads(server_js.split("const nextConfig = ", 1)[1].splitlines()[0])
+    for cfg in (embedded, rsf["config"]):
+        assert cfg["outputFileTracingRoot"] == cfg["turbopack"]["root"] == cfg["repoRoot"] == "../.."
+        assert cfg["distDir"] == "./.next-phase5c-0123456789ab"
+    assert rsf["appDir"] == "."
+    # The layout is preserved: the project resolves to apps/web relative to the tracing root.
+    # Deterministic: a second, independent run gives identical bytes.
+    first = (project / "server.js").read_bytes()
+    other, dist2 = _standalone(tmp_path / "again")
+    relocate_standalone_paths(other, dist2, BUILD_ROOT)
+    assert (other / "server.js").read_bytes() == first
+
+
+def test_standalone_relocation_keeps_crlf_line_endings(tmp_path):
+    from build import relocate_standalone_paths
+
+    project, dist = _standalone(tmp_path, crlf=True)
+    relocate_standalone_paths(project, dist, BUILD_ROOT)
+    data = (project / "server.js").read_bytes()
+    assert data.count(b"\r\n") == 5 and b"builder" not in data
+
+
+@pytest.mark.parametrize("case", ["other_root", "app_dir", "stray_path", "missing_field"])
+def test_standalone_relocation_fails_closed_on_unexpected_paths(tmp_path, case):
+    from build import relocate_standalone_paths
+
+    if case == "other_root":
+        project, dist = _standalone(tmp_path, root=Path("E:/elsewhere/agnobet"))
+        match = "not the build root"
+    elif case == "app_dir":
+        project, dist = _standalone(tmp_path, app_dir=Path("E:/elsewhere/web"))
+        match = "appDir"
+    elif case == "stray_path":
+        project, dist = _standalone(tmp_path, extra={"cacheHandler": str(BUILD_ROOT / "cache.js")})
+        match = "still carries the build root"
+    else:
+        project, dist = _standalone(tmp_path)
+        text = (project / "server.js").read_text(encoding="utf-8").replace('"repoRoot"', '"repoRootX"')
+        (project / "server.js").write_text(text, encoding="utf-8")
+        match = "lacks repoRoot"
+    before = (project / "server.js").read_bytes()
+    with pytest.raises(ValueError, match=match):
+        relocate_standalone_paths(project, dist, BUILD_ROOT)
+    assert (project / "server.js").read_bytes() == before  # nothing written on refusal

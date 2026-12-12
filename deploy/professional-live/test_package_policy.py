@@ -117,6 +117,12 @@ def test_real_pins_match_the_recording_catalogue():
 
     by_file = {r["file"]: r["sha256"] for r in ds.RECORDINGS}
     assert pp.ALLOWED_PCAPS["app/fixtures/agnobet-lab-fixture.pcap"] == by_file["agnobet-lab-fixture.pcap"]
+    assert pp.ALLOWED_PCAPS["app/fixtures/agnobet-detection-scenarios.pcap"] == \
+        by_file["agnobet-detection-scenarios.pcap"]
+    # Exact paths only: every allowlisted PCAP is a catalogue recording at its packaged location.
+    assert len(pp.ALLOWED_PCAPS) == 5 and not any("*" in k or "?" in k for k in pp.ALLOWED_PCAPS)
+    packaged = {f"app/{p}" for r in ds.RECORDINGS for p in r["paths"] if not p.startswith("@repo")}
+    assert set(pp.ALLOWED_PCAPS) <= packaged | {f"app/showcase/{n}.pcap" for n in ("portscan", "dos", "ddos")}
     for name in ("portscan", "dos", "ddos"):
         assert pp.ALLOWED_PCAPS[f"app/showcase/{name}.pcap"] == by_file[f"{name}.pcap"]
 
@@ -260,3 +266,16 @@ def test_archive_audits_before_any_manifest_or_archive_exists(tmp_path, monkeypa
     with pytest.raises(pp.PackagePolicyError):
         build.archive(stage, out, tmp_path / "extracted")
     assert not out.exists() and not (tmp_path / "extracted").exists()
+
+
+def test_detection_scenarios_pin_is_exact_and_narrow(tmp_path):
+    """Phase 4I-R (B3): only the pinned bytes at the exact path ship; a look-alike or a sibling PCAP is refused."""
+    clean_stage(tmp_path)
+    write(tmp_path, "app/fixtures/agnobet-detection-scenarios.pcap", PCAP_MAGIC + b"tampered")
+    write(tmp_path, "app/fixtures/agnobet-detection-scenarios-2.pcap", PCAP_MAGIC)
+    write(tmp_path, "app/showcase/agnobet-detection-scenarios.pcap", PCAP_MAGIC)
+    with pytest.raises(pp.PackagePolicyError) as exc:
+        audit(tmp_path)
+    assert codes(exc) == {("pcap_pin_mismatch", "app/fixtures/agnobet-detection-scenarios.pcap"),
+                          ("pcap_not_allowlisted", "app/fixtures/agnobet-detection-scenarios-2.pcap"),
+                          ("pcap_not_allowlisted", "app/showcase/agnobet-detection-scenarios.pcap")}

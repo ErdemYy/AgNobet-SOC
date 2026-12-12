@@ -21,6 +21,7 @@ NAME = "Agnobet-Professional-SOC-Live-AI-Final-Windows.zip"
 CICIDS_NAME = "Agnobet-Professional-SOC-CICIDS2017-Validation-Windows.zip"
 SHOWCASE_NAME = "Agnobet-Professional-SOC-Showcase-v1-Windows.zip"
 MANIFEST = "WINDOWS_LIVE_MANIFEST.json"
+SCENARIOS_PCAP = "agnobet-detection-scenarios.pcap"
 # Every local module the packaged launcher/server imports (directly or transitively).
 # `windows_budget.py` is copied separately from deploy/professor-demo. `virtual_lab.py` is an
 # active loopback probe tool used only by supervised lab drivers and is deliberately NOT packaged.
@@ -74,6 +75,61 @@ def copy_web(source, web):
     sharp_semver, = store.glob("semver@7.*")
     copy_tree(sharp_semver / "node_modules" / "semver", modules / "sharp" / "node_modules" / "semver")
     shutil.copyfile(REPO / "apps" / "web" / "node_modules" / "next" / "license.md", modules / "next" / "license.md")
+    relocate_standalone_paths(web / "apps" / "web", source.name, REPO)
+
+
+# Next writes the build machine's absolute project paths into the standalone config (server.js and
+# required-server-files.json). The bundle keeps the same layout (tracing root `app/web`, project
+# `app/web/apps/web`) and server.js chdirs to the project directory, so each known field is mapped onto its
+# bundle-relative equivalent. Anything unexpected is refused; package_policy.audit() still scans every file.
+_ROOT_FIELDS = (("outputFileTracingRoot",), ("turbopack", "root"), ("repoRoot",))
+_NEXT_CONFIG_LINE = re.compile(r"^const nextConfig = (\{.*\})\r?$", re.M)
+
+
+def _relocate_config(config, build_root):
+    for keys in _ROOT_FIELDS:
+        node = config
+        for key in keys[:-1]:
+            node = node.get(key) if isinstance(node, dict) else None
+        if not isinstance(node, dict) or keys[-1] not in node:
+            raise ValueError(f"Next standalone config lacks {'.'.join(keys)}")
+        value = node[keys[-1]]
+        if not isinstance(value, str) or Path(value) != build_root:
+            raise ValueError(f"Next standalone {'.'.join(keys)} is not the build root")
+        node[keys[-1]] = "../.."
+
+
+def relocate_standalone_paths(project, dist_name, build_root):
+    """Replace the build root in the standalone config with bundle-relative paths, deterministically."""
+    build_root = Path(build_root)
+    server = project / "server.js"
+    text = server.read_bytes().decode("utf-8")  # keep the original line endings
+    matches = _NEXT_CONFIG_LINE.findall(text)
+    if len(matches) != 1:
+        raise ValueError("Next standalone server.js must embed exactly one nextConfig")
+    config = json.loads(matches[0])
+    if json.dumps(config, separators=(",", ":"), ensure_ascii=False) != matches[0]:
+        raise ValueError("Next standalone server.js config is not canonical JSON")
+    _relocate_config(config, build_root)
+    relocated = json.dumps(config, separators=(",", ":"), ensure_ascii=False)
+    text = text.replace(matches[0], relocated, 1)
+    required = project / dist_name / "required-server-files.json"
+    raw = required.read_bytes().decode("utf-8")
+    files = json.loads(raw)
+    if json.dumps(files, indent=2, ensure_ascii=False) != raw:
+        raise ValueError("Next required-server-files.json is not canonical JSON")
+    _relocate_config(files["config"], build_root)
+    if Path(files.get("appDir", "")) != build_root / "apps" / "web":
+        raise ValueError("Next required-server-files.json appDir is not the build project")
+    files["appDir"] = "."
+    raw = json.dumps(files, indent=2, ensure_ascii=False)
+    for name, content in (("server.js", text), ("required-server-files.json", raw)):
+        folded = content.casefold()
+        if any(form.casefold() in folded for form in
+               (str(build_root), build_root.as_posix(), str(build_root).replace("\\", "\\\\"))):
+            raise ValueError(f"Next standalone {name} still carries the build root")
+    server.write_bytes(text.encode("utf-8"))
+    required.write_bytes(raw.encode("utf-8"))
 
 
 # Next.js bakes `/api` and `/health` rewrites into routes-manifest.json at build time. The packaged
@@ -185,6 +241,11 @@ def stage(args):
     from agnobet_ingest.fixture import write_fixture  # deterministic lab fixture, SHA-256 checked at runtime
 
     write_fixture(app / "fixtures" / "agnobet-lab-fixture.pcap")
+    # Demo Studio's second synthetic recording (Phase 4I-R, B3): copied only if it is byte-for-byte the pinned file.
+    scenarios = REPO / "data" / "e2e-test" / "fixtures" / SCENARIOS_PCAP
+    if digest(scenarios) != package_policy.ALLOWED_PCAPS["app/fixtures/" + SCENARIOS_PCAP]:
+        raise ValueError("Detection scenarios PCAP does not match its pin")
+    shutil.copyfile(scenarios, app / "fixtures" / SCENARIOS_PCAP)
     shutil.copyfile(SOURCE.parent / "professor-demo" / "windows_budget.py", app / "windows_budget.py")
     models = REPO / "data" / "ml" / "models"
     for name in PINS:

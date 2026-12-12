@@ -1,0 +1,72 @@
+{
+  "zip": "<home>\\AgNobet-Phase4IR-20261212\\build\\delivery\\Agnobet-SOC-Delivery-v1.3.0-rc2-Windows.zip",
+  "zipSha256": "6ab14b30b8093fed655bf31d6687115792a231d7d91d7eb635b2e328ca85bae7",
+  "zipBytes": 106980100,
+  "manifestEntries": 3449,
+  "filesOnDisk": 3450,
+  "hashMismatches": [],
+  "unlistedFiles": [],
+  "apiRewrites": [
+    "http://127.0.0.1:47632/api/:path*",
+    "http://127.0.0.1:47632/health/:path*"
+  ],
+  "fontLicenses": [
+    "JetBrainsMono-OFL.txt",
+    "Outfit-OFL.txt",
+    "Poppins-OFL.txt",
+    "fonts-manifest.json"
+  ],
+  "pythonModules": [
+    "capture.py",
+    "capture_pipeline.py",
+    "capture_service.py",
+    "capture_spool.py",
+    "cicids2017.py",
+    "cicids2017_fanin.py",
+    "cicids2017_target_windows.py",
+    "ddos_relative_window.py",
+    "demo_studio.py",
+    "disk_encryption.py",
+    "ids_engines.py",
+    "launch.py",
+    "live_alerts.py",
+    "live_ids.py",
+    "live_measurement.py",
+    "live_validation.py",
+    "model_lab.py",
+    "model_runtime.py",
+    "model_worker.py",
+    "native_suricata.py",
+    "npcap_preflight.py",
+    "pcap_features.py",
+    "secure_profile.py",
+    "server.py",
+    "showcase.py",
+    "soc_api.py",
+    "soc_contract.py",
+    "soc_engine.py",
+    "windows_budget.py",
+    "windows_job.py",
+    "wsl_zeek.py"
+  ],
+  "sourceMismatch": [],
+  "forbiddenFiles": [],
+  "appTestFiles": [],
+  "thirdPartyConftest": [
+    "app/python/packages/numpy/conftest.py",
+    "app/python/packages/scipy/conftest.py"
+  ],
+  "embeddedImport": {
+    "python": "3.12.10",
+    "modulesLoaded": 539,
+    "modulesOutsideInstall": [],
+    "sysPathOutside": [],
+    "hostReserveMiB": 2048,
+    "commitReserveMiB": 1024,
+    "workerMemoryMiB": 256,
+    "liveAlertDetectors": [
+      "portscan_behavior"
+    ],
+    "corruptPreservation": true
+  }
+}

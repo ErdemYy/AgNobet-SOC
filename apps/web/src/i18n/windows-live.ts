@@ -95,7 +95,7 @@ export const windowsLiveLabels = {
 
 const states = {
   tr: {
-    checking: "Denetleniyor", ready: "Sürücü ve bağdaştırıcı hazır", idle: "Başlatılmadı", starting: "Başlatılıyor",
+    checking: "Denetleniyor", not_scanned: "Henüz taranmadı · Yenile ile tarayın", ready: "Sürücü ve bağdaştırıcı hazır", idle: "Başlatılmadı", starting: "Başlatılıyor",
     running: "Yakalıyor", stopping: "Durduruluyor", stopped: "Durduruldu", failed: "Başarısız",
     wifi_unavailable: "Yakala­maya hazır Wi-Fi bulunamadı", wireshark_missing: "TShark veya Dumpcap eksik",
     npcap_not_running: "Npcap çalışmıyor", discovery_failed: "Bağdaştırıcı doğrulanamadı",
@@ -121,7 +121,7 @@ const states = {
     unsupported_ipv6_fragment: "IPv6 parçası görüldü. Özellik çıkarımı durduruldu.",
   },
   en: {
-    checking: "Checking", ready: "Driver and adapter ready", idle: "Idle", starting: "Starting",
+    checking: "Checking", not_scanned: "Not scanned yet · use Refresh to scan", ready: "Driver and adapter ready", idle: "Idle", starting: "Starting",
     running: "Capturing", stopping: "Stopping", stopped: "Stopped", failed: "Failed",
     wifi_unavailable: "No capture-ready Wi-Fi adapter found", wireshark_missing: "TShark or Dumpcap is missing",
     npcap_not_running: "Npcap is stopped", discovery_failed: "Adapter verification failed",

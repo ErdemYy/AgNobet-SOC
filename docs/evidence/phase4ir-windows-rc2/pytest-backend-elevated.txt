@@ -1,0 +1,25 @@
+
+    def test_real_windows_refuses_a_foreign_owner_too(tmp_path):
+        """Second line of defence: the OS itself will not create a directory owned by an unrelated SID."""
+>       with pytest.raises(sp.ProfileSecurityError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ProfileSecurityError
+
+test_secure_profile.py:201: Failed
+=========================== short test summary info ===========================
+SKIPPED [1] test_ids_engines.py:316: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:244: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:258: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:264: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:271: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:283: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:298: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:318: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:337: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:355: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:383: real engine refused: real_engines_not_requested
+SKIPPED [3] test_suricata_scan_candidate.py:165: real engine refused: real_engines_not_requested
+SKIPPED [1] test_suricata_scan_candidate.py:185: real engine refused: real_engines_not_requested
+SKIPPED [1] test_wsl_zeek.py:262: real engine refused: real_engines_not_requested
+SKIPPED [1] test_wsl_zeek.py:318: real engine refused: real_engines_not_requested
+1 failed, 597 passed, 17 skipped in 93.39s (0:01:33)

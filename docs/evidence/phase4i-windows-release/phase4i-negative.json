@@ -1,0 +1,120 @@
+{
+ "N1-forbidden-files-stop-build": {
+  "status": "PASS",
+  "refused": true,
+  "zipCreated": false,
+  "extractedCreated": false,
+  "violations": [
+   "build_user_path:app/notes/path.txt",
+   "denied_directory:app/pcap-spool",
+   "denied_directory:app/sensors/suricata/rules/candidates",
+   "denied_file:app/soc-state.json",
+   "denied_file_type:app/notes/extra.pem",
+   "engine_config_unlisted:app/sensors/suricata/rules/candidates/agnobet-scan-candidate.rules",
+   "pcap_not_allowlisted:app/notes/capture.bin",
+   "secret_github_token:app/notes/leak.txt",
+   "user_profile_path:app/notes/path.txt"
+  ]
+ },
+ "N2-wrong-suricata-pin-fails-closed": {
+  "status": "PASS",
+  "baseline": "verified",
+  "variants": {
+   "edited_rule": {
+    "verify_profile": "suricata_config_unverified",
+    "health": "suricata_config_unverified"
+   },
+   "crlf": {
+    "verify_profile": "suricata_config_not_canonical",
+    "health": "suricata_config_not_canonical"
+   },
+   "bom": {
+    "verify_profile": "suricata_config_not_canonical",
+    "health": "suricata_config_not_canonical"
+   },
+   "lone_cr": {
+    "verify_profile": "suricata_config_not_canonical",
+    "health": "suricata_config_not_canonical"
+   },
+   "edited_profile_yaml": {
+    "verify_profile": "suricata_config_unverified"
+   }
+  },
+  "buildGateClean": [],
+  "buildGateEdited": [
+   {
+    "code": "engine_config_pin_mismatch",
+    "path": "suricata/rules/agnobet-fixture.rules"
+   }
+  ]
+ },
+ "N3-npcap-misconfiguration-mock": {
+  "status": "PASS",
+  "cases": {
+   "good": {
+    "state": "PASS",
+    "reasons": []
+   },
+   "not_installed": {
+    "state": "BLOCKED",
+    "reasons": [
+     "npcap_not_installed"
+    ]
+   },
+   "old_version": {
+    "state": "BLOCKED",
+    "reasons": [
+     "npcap_version_unexpected"
+    ]
+   },
+   "admin_only_off": {
+    "state": "BLOCKED",
+    "reasons": [
+     "npcap_admin_only_disabled"
+    ]
+   },
+   "loopback_off": {
+    "state": "BLOCKED",
+    "reasons": [
+     "npcap_loopback_disabled"
+    ]
+   },
+   "winpcap_compat_on": {
+    "state": "BLOCKED",
+    "reasons": [
+     "npcap_winpcap_compatible_enabled"
+    ]
+   },
+   "views_disagree": {
+    "state": "BLOCKED",
+    "reasons": [
+     "npcap_registry_views_disagree"
+    ]
+   },
+   "service_stopped": {
+    "state": "BLOCKED",
+    "reasons": [
+     "npcap_service_not_running"
+    ]
+   },
+   "unreadable": {
+    "state": "BLOCKED",
+    "reasons": [
+     "npcap_state_unknown"
+    ]
+   }
+  }
+ },
+ "N4-lab-switches-default-off": {
+  "status": "PASS",
+  "LAB_LIVE_PUBLISH_ENABLED": false,
+  "LAB_LIVE_RUNS_ENABLED": false
+ },
+ "N5-physical-capture-refused-in-package": {
+  "status": "PASS",
+  "labOnlyDefault": true,
+  "physicalAdapterResult": "physical_capture_not_accepted",
+  "note": "Behaviour covered by test_capture_pipeline/test_capture_service/test_npcap_preflight (pytest)."
+ },
+ "failures": []
+}

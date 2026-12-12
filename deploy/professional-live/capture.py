@@ -377,7 +377,7 @@ class Capture:
         self.proc = None
         self.worker = None
         self.adapters = []
-        self.dependency = "checking"
+        self.dependency = "not_scanned"  # adapters are discovered only on an explicit refresh (Phase 4I-R)
         self.flow_features = flow_features
         self.ids_sink = None       # set by the server: accepts live IDS signals
         self.session_sink = None   # set by the server: called once when a consented session ends

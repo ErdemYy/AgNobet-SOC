@@ -103,7 +103,7 @@ export function LiveNetwork({ locale }: {locale: Locale}) {
       <div className="soc-panel-heading"><h2 data-testid="capture-title">{data?.captureSource === "lab_live" ? (locale === "tr" ? "SANAL LAB" : "VIRTUAL LAB") : "LIVE"} · {t.status}</h2><span className="font-mono text-sm" data-testid="capture-state" data-state={data?.state}>
         {data ? windowsState(locale, data.state) : labels.loading}
       </span></div>
-      <p className="text-sm text-muted">{t.dependency} · {windowsState(locale, data?.dependency ?? "checking")}</p>
+      <p className="text-sm text-muted" data-testid="capture-dependency" data-dependency={data?.dependency ?? "checking"}>{t.dependency} · {windowsState(locale, data?.dependency ?? "checking")}</p>
       {data?.captureSource && <p className="text-sm" data-testid="capture-scope" data-source={data.captureSource}>
         <Chip tone={data.captureSource === "live" ? "primary" : "muted"}>{SCOPE[data.captureSource][locale === "tr" ? 0 : 1]}</Chip>
       </p>}

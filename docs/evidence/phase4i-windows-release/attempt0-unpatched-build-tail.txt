@@ -1,0 +1,4 @@
+    raise PackagePolicyError(violations)
+package_policy.PackagePolicyError: package policy refused 4 item(s): build_user_path:app/web/apps/web/server.js; user_p
+rofile_path:app/web/apps/web/server.js; build_user_path:app/web/apps/web/.next-phase5c-f41a20261212/required-server-fil
+es.json; user_profile_path:app/web/apps/web/.next-phase5c-f41a20261212/required-server-files.json

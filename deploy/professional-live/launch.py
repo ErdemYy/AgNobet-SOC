@@ -122,7 +122,8 @@ def main(profile, open_browser):
                 web = subprocess.Popen([str(ROOT / "node" / "node.exe"), str(webroot / "server.js")],
                                        cwd=webroot, stdin=subprocess.DEVNULL, env=env)
                 await_ui(web)
-                threading.Thread(target=server.capture.refresh, daemon=True).start()
+                # No adapter discovery at startup (Phase 4I-R, B2): tshark/dumpcap run only on the admin's explicit
+                # "Refresh" (POST /windows/live/adapters). Until then the adapter list is empty and start is refused.
                 print(f"URL: {WEB_ORIGIN}/login?next=%2Foverview", flush=True)
                 for role, password in server.credentials.items():
                     print(f"{role}: {password}", flush=True)

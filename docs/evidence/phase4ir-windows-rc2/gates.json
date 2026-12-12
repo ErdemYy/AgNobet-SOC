@@ -1,0 +1,56 @@
+{
+ "LAB_LIVE_PUBLISH_ENABLED": false,
+ "LAB_LIVE_RUNS_ENABLED": false,
+ "liveAlertDetectors": [
+  "portscan_behavior"
+ ],
+ "ddosBotnetShadowLive": [],
+ "sensorFiles": [
+  "sensors/suricata-windows/agnobet-windows-offline.yaml",
+  "sensors/suricata-windows/classification.config",
+  "sensors/suricata-windows/reference.config",
+  "sensors/suricata-windows/threshold.config",
+  "sensors/suricata/rules/agnobet-fixture.rules",
+  "sensors/zeek-wsl/sandbox.sh",
+  "sensors/zeek-wsl/wsl.conf",
+  "sensors/zeek/agnobet.zeek"
+ ],
+ "candidateRulePresent": false,
+ "liveRulesSha256": "502d69d60071ccc77e40a87be2b12beaeb6b360000e6d6aa45e0da04a8086c82",
+ "liveRulesPinMatch": true,
+ "profilePins": {
+  "agnobet-windows-offline.yaml": "missing",
+  "classification.config": "missing",
+  "reference.config": "missing",
+  "threshold.config": "missing"
+ },
+ "demoRecordedSha256": "a3b030832fb4f8173deb37cad2c0f7c7123ff1fb3a929f653a6c1d00eea76727",
+ "demoRecordedPinMatch": true,
+ "demoRecordings": [
+  {
+   "id": "lab-fixture",
+   "inPackage": true,
+   "pinMatch": true
+  },
+  {
+   "id": "detection-scenarios",
+   "inPackage": true,
+   "pinMatch": true
+  },
+  {
+   "id": "cicids2017-portscan",
+   "inPackage": true,
+   "pinMatch": true
+  },
+  {
+   "id": "cicids2017-dos",
+   "inPackage": true,
+   "pinMatch": true
+  },
+  {
+   "id": "cicids2017-ddos",
+   "inPackage": true,
+   "pinMatch": true
+  }
+ ]
+}

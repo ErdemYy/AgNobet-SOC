@@ -1,0 +1,17 @@
+﻿{
+  "bytes": 106186960,
+  "files": 3448,
+  "sha256": "554f921239fa612fdf178ac04eb471075117f39c3abb9d2c6ecce8a90bea44f2",
+  "policy": {
+    "policy": "agnobet-package-policy-v1",
+    "files": 3448,
+    "bytes": 289581096,
+    "pcaps": [
+      "app/fixtures/agnobet-lab-fixture.pcap",
+      "app/showcase/ddos.pcap",
+      "app/showcase/dos.pcap",
+      "app/showcase/portscan.pcap"
+    ]
+  },
+  "unpacked_bytes": 289581096
+}
