@@ -24,6 +24,11 @@ export interface BackendHealth {
   databaseKind?: StoreKind;
   /** Declared restriction codes from the server; absent when the server declares none. */
   restrictions?: string[];
+  /**
+   * Security warnings from read-only preflights (for example Npcap not in the reviewed admin-only
+   * configuration). They do not make the API unready; they explain why a gated capability is off.
+   */
+  warnings?: string[];
 }
 
 export const INITIAL_HEALTH: BackendHealth = {
@@ -39,6 +44,7 @@ interface ReadyBody {
   checks: { database: { status: string; kind?: string }; redis: { status: string } };
   mode?: "restricted";
   restrictions?: string[];
+  warnings?: string[];
 }
 
 const RESTRICTION_RE = /^[a-z0-9_]{1,64}$/;
@@ -67,6 +73,11 @@ export function parseReadyBody(value: unknown): ReadyBody | null {
     const list = value.restrictions;
     if (!Array.isArray(list) || list.length > 32 || !list.every((r) => typeof r === "string" && RESTRICTION_RE.test(r))) return null;
     body.restrictions = list as string[];
+  }
+  if (value.warnings !== undefined) {
+    const list = value.warnings;
+    if (!Array.isArray(list) || list.length > 16 || !list.every((r) => typeof r === "string" && RESTRICTION_RE.test(r))) return null;
+    body.warnings = list as string[];
   }
   return body;
 }
@@ -132,5 +143,6 @@ export async function probeBackend(baseUrl: string, options: ProbeOptions = {}):
   };
   if (body.checks.database.kind === "local_json_store") result.databaseKind = "local_json_store";
   if (body.restrictions?.length) result.restrictions = body.restrictions;
+  if (body.warnings?.length) result.warnings = body.warnings;
   return result;
 }

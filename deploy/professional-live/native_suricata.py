@@ -127,6 +127,15 @@ def inherited_staging_dir(parent):
         shutil.rmtree(path, ignore_errors=True)
 
 
+def non_canonical(data: bytes) -> str | None:
+    """Pinned configuration is canonical LF UTF-8 without BOM; anything else is named, never normalised."""
+    if data.startswith(b"\xef\xbb\xbf"):
+        return "bom"
+    if b"\r" in data:
+        return "crlf" if b"\r\n" in data else "cr"
+    return None
+
+
 def verify_profile(profile_dir=PROFILE_DIR, rules=RULES_FILE):
     """Every configuration input must be the pinned file; any edit refuses the run before the engine starts."""
     profile_dir, rules = Path(profile_dir), Path(rules)
@@ -134,6 +143,9 @@ def verify_profile(profile_dir=PROFILE_DIR, rules=RULES_FILE):
         path = name if isinstance(name, Path) else profile_dir / name
         if not path.is_file():
             raise NativeSuricataError("suricata_config_missing", path.name)
+        problem = non_canonical(path.read_bytes())
+        if problem:  # named apart from a pin mismatch: a CRLF checkout is not an edited rule (Phase 4F)
+            raise NativeSuricataError("suricata_config_not_canonical", f"{path.name}:{problem}")
         if _sha256(path) != expected:
             raise NativeSuricataError("suricata_config_unverified", path.name)
     return {"profile": PROFILE_VERSION, "profile_sha256": PROFILE_PINS[PROFILE_FILE], "rules_sha256": RULES_SHA256}

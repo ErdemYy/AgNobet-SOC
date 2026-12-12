@@ -11,6 +11,7 @@ import stat
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from model_lab import PINS, verified
+import package_policy
 from pcap_features import FEATURES, SCHEMA
 
 SOURCE = Path(__file__).resolve().parent
@@ -30,15 +31,11 @@ RUNTIME_MODULES = (
     "cicids2017.py", "cicids2017_fanin.py", "cicids2017_target_windows.py",
     "live_ids.py", "live_alerts.py", "live_measurement.py", "live_validation.py",
     "ids_engines.py", "native_suricata.py", "wsl_zeek.py", "capture_spool.py", "capture_pipeline.py",
-    "disk_encryption.py", "capture_service.py", "demo_studio.py",
+    "disk_encryption.py", "capture_service.py", "demo_studio.py", "npcap_preflight.py",
 )
 # Pinned offline engine configuration copied next to the runtime (soc_engine.SENSORS_ROOT). The engines
 # themselves are never bundled: Suricata comes from its signed MSI, Zeek from the user-approved WSL import.
-ENGINE_CONFIG_FILES = (
-    "suricata-windows/agnobet-windows-offline.yaml", "suricata-windows/classification.config",
-    "suricata-windows/reference.config", "suricata-windows/threshold.config",
-    "suricata/rules/agnobet-fixture.rules", "zeek/agnobet.zeek", "zeek-wsl/sandbox.sh", "zeek-wsl/wsl.conf",
-)
+ENGINE_CONFIG_FILES = package_policy.ENGINE_CONFIG_FILES
 
 
 def digest(path):
@@ -96,14 +93,7 @@ def check_web_api_origin(dist):
                              f"AGNOBET_API_INTERNAL_URL={API_ORIGIN} and NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE=1")
 
 
-def path_name(name):
-    path = PurePosixPath(name)
-    if path.is_absolute() or name != path.as_posix() or any(
-        part in {".", ".."} or PureWindowsPath(part).is_reserved() or part.endswith((".", " "))
-        or any(c in '\\:<>|?*"\x00' for c in part) for part in path.parts
-    ):
-        raise ValueError(f"Unsafe bundle path: {name}")
-    return path
+path_name = package_policy.safe_name  # one definition of a safe bundle path (Phase 4F)
 
 
 FONT_LICENSES = ("Poppins-OFL.txt", "Outfit-OFL.txt", "JetBrainsMono-OFL.txt")
@@ -182,6 +172,10 @@ def stage(args):
                     for log_file in sub_src.iterdir():
                         if log_file.is_file() and log_file.suffix in (".json", ".log"):
                             shutil.copyfile(log_file, sub_dst / log_file.name)
+    # Canonical LF, no BOM, pinned bytes: refused here, before anything is copied (Phase 4F).
+    problems = package_policy.check_engine_config(REPO / "sensors")
+    if problems:
+        raise package_policy.PackagePolicyError(problems)
     for rel in ENGINE_CONFIG_FILES:
         target = app / "sensors" / rel
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -231,6 +225,8 @@ def stage(args):
 
 
 def archive(source, output, extracted):
+    # Every entry is inspected before the manifest is written or the archive exists (fail-closed, Phase 4F).
+    policy = package_policy.audit(source)
     manifest = {}
     for file in source.rglob("*"):
         if file.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
@@ -254,7 +250,7 @@ def archive(source, output, extracted):
                 shutil.copyfileobj(data, dest)
             if name != MANIFEST and digest(target) != manifest[name]:
                 raise ValueError(f"Extracted payload hash mismatch: {name}")
-    return {"bytes": output.stat().st_size, "files": len(manifest), "sha256": digest(output),
+    return {"bytes": output.stat().st_size, "files": len(manifest), "sha256": digest(output), "policy": policy,
             "unpacked_bytes": sum((source / name).stat().st_size for name in manifest)}
 
 

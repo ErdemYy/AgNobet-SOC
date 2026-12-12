@@ -43,7 +43,23 @@ describe("restricted readiness", () => {
     expect(h.state).toBe("degraded");
   });
 
+  it("carries Npcap security warnings without turning readiness into a fault", async () => {
+    const body = {
+      ...windowsReady,
+      checks: { ...windowsReady.checks, npcap: { status: "degraded", kind: "npcap_preflight" } },
+      warnings: ["npcap_admin_only_disabled", "lab_capture_blocked_by_npcap"],
+    };
+    const h = await probeBackend("http://api.test", { fetchImpl: respond(200, body), now: NOW });
+    expect(h.state).toBe("restricted");
+    expect(h.warnings).toEqual(["npcap_admin_only_disabled", "lab_capture_blocked_by_npcap"]);
+    const clean = await probeBackend("http://api.test", { fetchImpl: respond(200, windowsReady), now: NOW });
+    expect(clean.warnings).toBeUndefined();
+  });
+
   it.each([
+    { ...windowsReady, warnings: "npcap" },
+    { ...windowsReady, warnings: ["Npcap off!"] },
+    { ...windowsReady, warnings: Array.from({ length: 17 }, (_, i) => `w_${i}`) },
     { ...windowsReady, mode: "relaxed" },
     { ...windowsReady, restrictions: "suricata" },
     { ...windowsReady, restrictions: ["<script>"] },

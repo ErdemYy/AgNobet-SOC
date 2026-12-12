@@ -32,6 +32,7 @@ from pathlib import Path
 import capture_pipeline as cp
 import disk_encryption as de
 import ids_engines as ie
+import npcap_preflight
 import soc_engine
 from capture import LAB_ADAPTER_ID, CaptureError
 from live_measurement import ConsentError
@@ -65,10 +66,12 @@ def read_attestation(path: Path, keys, *, clock=time.time) -> dict | None:
 
 class SpoolService:
     def __init__(self, profile: Path, capture, lab_consents, spool_consents, soc, *, reserve, clock=time.time,
-                 analyze=ie.analyze_offline, encryption_gate=None, disk_free=None, engine_health=ie.health):
+                 analyze=ie.analyze_offline, encryption_gate=None, disk_free=None, engine_health=ie.health,
+                 npcap_gate=npcap_preflight.check):
         self.profile, self.capture, self.soc, self.clock = Path(profile), capture, soc, clock
         self.lab_consents, self.spool_consents = lab_consents, spool_consents
         self.reserve, self.analyze_fn, self.engine_health = reserve, analyze, engine_health
+        self.npcap_gate = npcap_gate  # read-only registry/SCM observation; no adapter is opened (Phase 4F)
         self.lock = threading.RLock()
         self.armed = False
         self.session = None
@@ -113,6 +116,12 @@ class SpoolService:
                                           clock=self.clock))
         if not soc_engine.LAB_LIVE_RUNS_ENABLED:
             dec = {"allowed": False, "reasons": [*dec["reasons"], "lab_live_runs_disabled"]}
+        # Npcap must be the reviewed admin-only, loopback, non-WinPcap 1.89 install (Phase 4F). Fail-closed: a
+        # configuration that cannot be read counts as not verified.
+        npcap = self.npcap_gate()
+        if npcap.get("state") != "PASS":
+            dec = {"allowed": False, "reasons": [*dec["reasons"], "npcap_not_verified",
+                                                 *[r for r in npcap.get("reasons", []) if r not in dec["reasons"]]]}
         return dec
 
     # -------------------------------------------------- consents
@@ -300,6 +309,7 @@ class SpoolService:
                             "captureScope": cap.get("captureScope")},
                 "ledger": cp.ledger_summary(self.profile / "pcap-spool-ledger.jsonl"),
                 "encryption": self.encryption(probe=False),
+                "npcap": self.npcap_gate(),
                 "publish": {"decision": self.decision(probe=False),
                             "engineSwitch": ie.LAB_LIVE_PUBLISH_ENABLED, "socSwitch": soc_engine.LAB_LIVE_RUNS_ENABLED,
                             "withheldRuns": len(self.soc.lab_live_withheld), "physicalLive": "refused"},

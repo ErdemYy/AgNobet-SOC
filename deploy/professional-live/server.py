@@ -234,6 +234,13 @@ class LabServer(ThreadingHTTPServer):
                 "checks": {"database": {"status": "up" if store_ok else "down", "kind": "local_json_store"},
                            "redis": {"status": "not_used", "kind": "not_used"}},
                 "restrictions": restrictions}
+        # Npcap preflight (read-only, Phase 4F): a missing or non-reviewed install is a visible warning. It blocks
+        # only the isolated lab capture (SpoolService.decision); offline analysis and Demo Studio stay available.
+        npcap = self.spool.npcap_gate()
+        body["checks"]["npcap"] = {"status": "up" if npcap["state"] == "PASS" else "degraded",
+                                   "kind": "npcap_preflight"}
+        if npcap["state"] != "PASS":
+            body["warnings"] = list(npcap["reasons"]) + ["lab_capture_blocked_by_npcap"]
         return (200 if store_ok else 503), body
 
     def ids_status(self):

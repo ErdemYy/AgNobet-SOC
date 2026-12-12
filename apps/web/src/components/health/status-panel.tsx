@@ -12,6 +12,8 @@ export interface StatusPanelLabels {
   componentStates: Record<ComponentState, string>;
   restrictionsTitle: string;
   restrictions: Record<string, string>;
+  warningsTitle: string;
+  warnings: Record<string, string>;
   lastChecked: string;
   never: string;
   retry: string;
@@ -76,6 +78,16 @@ export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; loc
           <ul className="mt-1.5 space-y-1 text-xs text-muted">
             {health.restrictions.map((code) => (
               <li key={code} data-code={code}>{Object.hasOwn(labels.restrictions, code) ? labels.restrictions[code] : code}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {health.warnings && health.warnings.length > 0 && (
+        <div className="border-t border-line px-5 py-3.5 sm:px-6" data-testid="status-warnings" role="note">
+          <p className="text-sm font-medium text-warning">{labels.warningsTitle}</p>
+          <ul className="mt-1.5 space-y-1 text-xs text-fg">
+            {health.warnings.map((code) => (
+              <li key={code} data-code={code}>{Object.hasOwn(labels.warnings, code) ? labels.warnings[code] : code}</li>
             ))}
           </ul>
         </div>

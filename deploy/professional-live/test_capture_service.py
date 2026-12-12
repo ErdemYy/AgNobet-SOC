@@ -24,6 +24,7 @@ from test_single_capture import scenario
 from test_soc_engine_and_api import _make_users
 from test_virtual_lab import APP, LAB, USER, WIFI, _fake, body, null_pcap
 
+NPCAP_PASS = {"state": "PASS", "reasons": [], "checks": [], "readOnly": True}
 BLOCKED = lambda root: {"state": "BLOCKED", "reasons": ["protection_not_on"], "volume": "C:"}  # noqa: E731
 
 
@@ -47,7 +48,7 @@ def switches_on(monkeypatch):
 
 class Rig:
     def __init__(self, tmp_path, *, gate=ENCRYPTED, zeek=recorded_zeek, analyze=None, disk_free=100 * 1024**3,
-                 soc=None):
+                 soc=None, npcap=NPCAP_PASS):
         self.profile = tmp_path / "profile"
         self.profile.mkdir(parents=True, exist_ok=True)
         self.capture = Capture(flow_features=True)
@@ -65,7 +66,8 @@ class Rig:
 
         self.svc = cs.SpoolService(self.profile, self.capture, self.lab_consents, self.spool_consents, self.soc,
                                    reserve=lambda mib: None, analyze=counted, encryption_gate=gate,
-                                   disk_free=lambda p: disk_free, engine_health=lambda: {"engines": "stub"})
+                                   disk_free=lambda p: disk_free, engine_health=lambda: {"engines": "stub"},
+                                   npcap_gate=lambda: npcap)
 
     def tokens(self):
         lab = self.lab_consents.create(body(), USER, [LAB])[1]["token"]

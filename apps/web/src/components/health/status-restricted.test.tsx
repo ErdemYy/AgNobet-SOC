@@ -48,6 +48,35 @@ describe("restricted health UI", () => {
     expect(list).toHaveTextContent("future_code");
   });
 
+  it.each([["tr", tr], ["en", en]] as const)("shows Npcap warnings apart from design restrictions (%s)", async (locale, dict) => {
+    const body = { ...windowsReady, warnings: ["npcap_admin_only_disabled", "lab_capture_blocked_by_npcap", "npcap_future"] };
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(body), { status: 200 }));
+    render(
+      <HealthProvider>
+        <StatusPanel labels={dict.status} locale={locale} />
+      </HealthProvider>,
+    );
+    await flush();
+    expect(screen.getByTestId("status-panel")).toHaveAttribute("data-state", "restricted");
+    const warnings = screen.getByTestId("status-warnings");
+    expect(warnings).toHaveTextContent(dict.status.warningsTitle);
+    expect(warnings).toHaveTextContent(dict.status.warnings.npcap_admin_only_disabled);
+    expect(warnings).toHaveTextContent(dict.status.warnings.lab_capture_blocked_by_npcap);
+    expect(warnings).toHaveTextContent("npcap_future");
+    expect(screen.getByTestId("status-restrictions")).not.toHaveTextContent(dict.status.warnings.npcap_admin_only_disabled);
+  });
+
+  it("shows no warning block when the preflight passes", async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(windowsReady), { status: 200 }));
+    render(
+      <HealthProvider>
+        <StatusPanel labels={tr.status} locale="tr" />
+      </HealthProvider>,
+    );
+    await flush();
+    expect(screen.queryByTestId("status-warnings")).toBeNull();
+  });
+
   it("shows a 503 as a service problem, not as restricted mode", async () => {
     const body = { ...windowsReady, status: "not_ready", checks: { ...windowsReady.checks, database: { status: "down", kind: "local_json_store" } } };
     vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(body), { status: 503 }));

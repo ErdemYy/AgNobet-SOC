@@ -3,3 +3,10 @@
 *.png binary
 *.ico binary
 *.woff2 binary
+# Engine configuration is pinned by the SHA-256 of its canonical LF bytes (Phase 4F): never CRLF in any checkout.
+*.rules text eol=lf
+*.zeek text eol=lf
+sensors/suricata-windows/*.yaml text eol=lf
+sensors/suricata-windows/*.config text eol=lf
+sensors/zeek-wsl/*.sh text eol=lf
+sensors/zeek-wsl/*.conf text eol=lf
