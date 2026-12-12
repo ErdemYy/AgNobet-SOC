@@ -1,0 +1,25 @@
+{
+ "hashScanBefore": [],
+ "cases": [],
+ "auditWithCic": [
+  [
+   "pcap_redistribution_withheld",
+   "app/docs/ddos.txt"
+  ],
+  [
+   "pcap_redistribution_withheld",
+   "app/showcase/portscan.pcap"
+  ],
+  [
+   "pcap_redistribution_withheld",
+   "app/web/public/dos-renamed.bin"
+  ]
+ ],
+ "archiveGate": "Withheld CIC-IDS2017 excerpt in package: ['app/docs/ddos.txt', 'app/showcase/portscan.pcap', 'app/web/public/dos-renamed.bin']",
+ "zipCreated": false,
+ "hashScanAfter": [],
+ "auditAfterCleanup": [
+  "app/fixtures/agnobet-detection-scenarios.pcap",
+  "app/fixtures/agnobet-lab-fixture.pcap"
+ ]
+}

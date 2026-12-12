@@ -1,0 +1,38 @@
+{
+ "mode": "Win32_ProcessStartTrace",
+ "processStarts": 171,
+ "watched": [
+  {
+   "type": "proc",
+   "cmd": "\"C:\\Program Files\\Wireshark\\tshark.exe\" -D",
+   "ppid": 28928,
+   "time": "2026-12-12T17:46:11.8804996Z",
+   "name": "tshark.exe",
+   "pid": 30368
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 30368,
+   "time": "2026-12-12T17:46:12.8876086Z",
+   "name": "dumpcap.exe",
+   "pid": 4416
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 28928,
+   "time": "2026-12-12T17:46:13.8953978Z",
+   "name": "dumpcap.exe",
+   "pid": 31424
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 28928,
+   "time": "2026-12-12T17:46:14.9030096Z",
+   "name": "dumpcap.exe",
+   "pid": 13192
+  }
+ ]
+}

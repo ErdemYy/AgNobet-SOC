@@ -84,6 +84,13 @@ export const en: Dictionary = {
       unknown: "Unknown",
       not_used: "Not used in this profile",
     },
+    about: {
+      title: "About · AğNöbet version",
+      ui: "Interface",
+      api: "Server",
+      unknown: "unknown",
+      mismatch: "Interface and server versions differ: the installation may be mixed or incomplete. Extract the package again.",
+    },
     restrictionsTitle: "Capabilities off by design",
     restrictions: {
       suricata_live_engine_blocked: "Live Suricata engine off (verified offline output only)",

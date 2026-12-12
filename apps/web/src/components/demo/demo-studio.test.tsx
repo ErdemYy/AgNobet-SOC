@@ -23,8 +23,8 @@ const catalog = (over: Record<string, unknown> = {}) => ({
     classification: "lab_fixture", synthetic: true, source: "agnobet_ingest.fixture", license: "project_own", engines: ["suricata", "zeek"],
     available: true, integrity: "verified", inSoc: true },
   { id: "cicids2017-portscan", file: "portscan.pcap", sha256: "6c529ee4a0e8994ae81399dfb512fc0cab955f12fd5fae77e7c4201cf26c3e84", size: 146412,
-    packets: 2028, origin: "pcap_replay", classification: "public_dataset", synthetic: false, source: "CIC-IDS2017", license: "UNB CIC: redistribution permitted with citation",
-    engines: ["live_ids_replay"], available: false, integrity: "recording_missing", inSoc: false }],
+    packets: 2028, origin: "pcap_replay", classification: "public_dataset", synthetic: false, source: "CIC-IDS2017", license: "UNB CIC: citation required",
+    engines: ["live_ids_replay"], available: false, integrity: "recording_missing", inSoc: false, distribution: "not_distributed", required: false }],
   ...over,
 });
 const conditions = (ok: boolean) => ["bitlocker_protection_on", "isolation_attestation", "memory"].map(id => ({ id, ok }));
@@ -97,6 +97,27 @@ describe("Demo Studio scenario library", () => {
     fireEvent.click(await screen.findByTestId("demo-tab-pcap"));
     expect(screen.getByTestId("recording-lab-fixture")).toHaveTextContent(`${t.licenseOwn} (agnobet_ingest.fixture)`);
     expect(screen.getByTestId("recording-cicids2017-portscan")).toHaveTextContent(t.licenseCic);
+    // Phase 4J-R: the CIC excerpt is catalogued (hash kept) but marked as not distributed, with no analyse action.
+    const row = screen.getByTestId("recording-cicids2017-portscan");
+    expect(row).toHaveTextContent(t.pcap.notDistributed);
+    expect(screen.getByTestId("not-distributed-cicids2017-portscan")).toHaveTextContent(t.pcap.notDistributedNote);
+    expect(row).toHaveTextContent("6c529ee4a0e8");
+    expect(within(row).queryByRole("button")).toBeNull();
+    expect(screen.queryByTestId("not-distributed-lab-fixture")).toBeNull();
+  });
+
+  it.each(["tr", "en"] as const)("keeps health green when only the optional CIC recordings are absent (%s)", async locale => {
+    const t = demoStudioLabels[locale];
+    const h = { ...health(), checks: [{ id: "recordings", ok: true, detail: [] },
+      { id: "external_recordings", ok: true, optional: true, detail: { available: [], notDistributed: ["cicids2017-portscan", "cicids2017-dos", "cicids2017-ddos"] } }] };
+    renderWithSession(<DemoStudio locale={locale} />, "analyst", routes({}, h as unknown as ReturnType<typeof health>));
+    fireEvent.click(await screen.findByTestId("demo-tab-health"));
+    expect(screen.getByTestId("check-recordings")).toHaveTextContent(t.health.ok);
+    const external = screen.getByTestId("check-external_recordings");
+    expect(external).toHaveAttribute("data-ok", "true");
+    expect(external).toHaveTextContent(t.health.optional);
+    expect(external).not.toHaveTextContent(t.health.notOk);
+    expect(screen.getByTestId("external-note")).toHaveTextContent(t.health.externalNote(3));
   });
 
   it("moves between sections with the keyboard", async () => {

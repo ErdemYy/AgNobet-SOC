@@ -22,16 +22,19 @@ from live_ids import DETECTORS as IDS_DETECTORS, GATES as IDS_GATES, hmac_mask, 
 from model_lab import ROOT, ModelError, inputs, registry, validate_fixture
 from model_runtime import ModelRuntime, RuntimeFailure
 from pcap_features import FEATURES as PCAP_FEATURES, SCHEMA as PCAP_SCHEMA
-from showcase import catalog as showcase_catalog
+from showcase import NOT_DISTRIBUTED, case_file as showcase_case_file, catalog as showcase_catalog
 from soc_api import RESPONSES
 from soc_contract import build_soc_event, resolve_detection_conflicts
 from soc_engine import LocalSocStore, USERNAME_RE
 import capture_pipeline
 import capture_service
 import secure_profile
+import release_version
 import demo_studio
 import ids_engines
 from windows_budget import MIB, HOST_RESERVE, COMMIT_RESERVE, keep_running, snapshot
+
+APP_DIR = Path(__file__).resolve().parent  # installed app/ or deploy/professional-live/
 
 WEB_PORT = 47631
 API_PORT = 47632
@@ -47,6 +50,12 @@ REPLAY = "/windows/replay"
 DEMO = "/demo"
 IDS = "/windows/ids"
 IDS_REPLAY_CASES = ("portscan", "dos", "ddos")
+
+
+def replay_input_present(case):
+    """The replay input exists in this installation (the CIC-IDS2017 excerpts are not distributed, Phase 4J-R)."""
+    path = ROOT / "showcase" / showcase_case_file(case)
+    return path.is_file() and not path.is_symlink()
 IDS_REPLAY_PACKETS = 50_000
 CICIDS_EVALUATION = "cicids2017-evaluation.json"
 
@@ -228,13 +237,17 @@ class LabServer(ThreadingHTTPServer):
                         if IDS_DETECTORS[name]["gate"] == "blocked"]
         restrictions.append("production_ids_blocked")
         try:
-            if showcase_catalog() is None:
+            replay_catalog = showcase_catalog()
+            if replay_catalog is None:
                 restrictions.append("offline_replay_catalog_unavailable")
+            elif replay_catalog["notDistributed"]:
+                restrictions.append("offline_replay_excerpts_not_distributed")
         except (ValueError, OSError):
             restrictions.append("offline_replay_catalog_invalid")
         if self.cicids is None:
             restrictions.append("flow_features_unavailable")
         body = {"status": "ready" if store_ok else "not_ready", "mode": "restricted",
+                "version": release_version.runtime_version(APP_DIR, APP_DIR.parents[1]),
                 "checks": {"database": {"status": "up" if store_ok else "down", "kind": "local_json_store"},
                            "redis": {"status": "not_used", "kind": "not_used"}},
                 "restrictions": restrictions}
@@ -261,6 +274,7 @@ class LabServer(ThreadingHTTPServer):
             "gates": list(IDS_GATES), "detectors": ids_matrix(), "engine": self.ids.summary(),
             "liveCapture": {"state": capture["state"], "pipeline": capture.get("liveIds")},
             "lastReplay": last, "replayCases": list(IDS_REPLAY_CASES),
+            "replayAvailable": {case: replay_input_present(case) for case in IDS_REPLAY_CASES},
             "engines": {"suricata": IDS_DETECTORS["suricata_live_engine"]["gate"],
                         "zeek": IDS_DETECTORS["zeek_live_engine"]["gate"]},
         }
@@ -297,6 +311,8 @@ class LabServer(ThreadingHTTPServer):
         if data is None or case not in IDS_REPLAY_CASES or case not in data["cases"]:
             raise ModelError("invalid_input")
         info = data["cases"][case]
+        if not replay_input_present(case):
+            raise ModelError(NOT_DISTRIBUTED)
         with (ROOT / "showcase" / f"{case}.pcap").open("rb") as stream:
             raw = stream.read(4 * 1024 * 1024 + 1)
         if len(raw) > 4 * 1024 * 1024:
@@ -910,7 +926,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 result = self.server.ids_replay(body["case"])
             except ModelError as exc:
-                return self.error(409 if str(exc) == "model_busy" else 422, str(exc))
+                return self.error(409 if str(exc) in ("model_busy", NOT_DISTRIBUTED) else 422, str(exc))
             except (OSError, ValueError):
                 return self.error(503, "resource_pressure")
             self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="ids.replay",
@@ -985,6 +1001,8 @@ class Handler(BaseHTTPRequestHandler):
                 if (data is None or not isinstance(body, dict) or set(body) != {"case"}
                         or not isinstance(body["case"], str) or body["case"] not in data["cases"]):
                     return self.error(422, "invalid_input")
+                if not replay_input_present(body["case"]):
+                    return self.error(409, NOT_DISTRIBUTED)
                 result = self.server.model_runtime.run({"replay": body["case"]}, self.server.reserve)
                 with self.server.lock:
                     self.server.last_replay = result
@@ -993,7 +1011,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, result)
             self.reply(200, self.server.infer(body))
         except ModelError as exc:
-            self.error(409 if str(exc) == "model_busy" else 422, str(exc))
+            self.error(409 if str(exc) in ("model_busy", NOT_DISTRIBUTED) else 422, str(exc))
         except RuntimeFailure as exc:
             self.reply(503, {"error": str(exc), "stage": exc.stage})
 

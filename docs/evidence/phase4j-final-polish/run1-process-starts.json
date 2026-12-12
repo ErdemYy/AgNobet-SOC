@@ -1,0 +1,59 @@
+{
+ "mode": "Win32_ProcessStartTrace",
+ "processStarts": 158,
+ "watched": [
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 30676,
+   "time": "2026-12-12T16:51:57.3147288Z",
+   "name": "tshark.exe",
+   "pid": 28548
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 28548,
+   "time": "2026-12-12T16:51:58.3282001Z",
+   "name": "dumpcap.exe",
+   "pid": 30844
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 30676,
+   "time": "2026-12-12T16:51:58.3282001Z",
+   "name": "dumpcap.exe",
+   "pid": 12400
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 30676,
+   "time": "2026-12-12T16:51:58.3282001Z",
+   "name": "dumpcap.exe",
+   "pid": 31220
+  }
+ ],
+ "countsByName": {
+  "CompPkgSrv.exe": 2,
+  "MoUsoCoreWorker.exe": 1,
+  "NgcIso.exe": 1,
+  "SearchFilterHost.exe": 3,
+  "WmiPrvSE.exe": 1,
+  "chrome.exe": 11,
+  "cmd.exe": 1,
+  "conhost.exe": 55,
+  "dumpcap.exe": 3,
+  "etwdump.exe": 2,
+  "git.exe": 22,
+  "node.exe": 2,
+  "powershell.exe": 9,
+  "python.exe": 2,
+  "svchost.exe": 3,
+  "taskkill.exe": 1,
+  "tasklist.exe": 37,
+  "tshark.exe": 1,
+  "whoami.exe": 1
+ }
+}

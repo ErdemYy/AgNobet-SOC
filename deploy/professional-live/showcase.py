@@ -48,6 +48,20 @@ def bounded(path, limit):
     return raw
 
 
+# The CIC-IDS2017 PCAP excerpts are not redistributed (Phase 4J-R): a package carries the catalogue and the derived
+# evidence only. A case whose input file is absent stays listed (hashes, source, research results) but cannot run.
+NOT_DISTRIBUTED = "replay_not_distributed"
+
+
+def case_file(case):
+    return "ddos_friday_extended.json" if case == "ddos_friday_extended" else f"{case}.pcap"
+
+
+def case_available(case, root=ROOT):
+    path = root / "showcase" / case_file(case)
+    return path.is_file() and not path.is_symlink()
+
+
 def catalog(root=ROOT):
     directory = root / "showcase"
     if not directory.is_dir():
@@ -61,7 +75,9 @@ def catalog(root=ROOT):
             or report["schema"] != SCHEMA or tuple(artifact["feature_order"]) != FEATURES
             or report["live_eligible"] is not False):
         raise ModelError("replay_manifest")
-    return {"cases": index, "evaluation": test, "source": "research", "modelSha256": PIN}
+    cases = {name: info | {"available": case_available(name, root)} for name, info in index.items()}
+    return {"cases": cases, "evaluation": test, "source": "research", "modelSha256": PIN,
+            "notDistributed": sorted(name for name, info in cases.items() if not info["available"])}
 
 
 def replay(case, stage, root=ROOT):
@@ -73,6 +89,8 @@ def replay(case, stage, root=ROOT):
     if cat is None or case not in cat["cases"]:
         raise ModelError("invalid_input")
     info = cat["cases"][case]
+    if not info["available"]:
+        raise ModelError(NOT_DISTRIBUTED)
     if case == "ddos_friday_extended":
         raw = bounded(directory / "ddos_friday_extended.json", 512 * 1024)
         if sha256(raw).hexdigest() != info["sha256"]:

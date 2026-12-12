@@ -80,6 +80,8 @@ export interface IdsStatus {
   liveCapture: { state: string; pipeline: PipelineStatus | null };
   lastReplay: ReplayResult | null;
   engines: { suricata: Gate; zeek: Gate };
+  /** Phase 4J-R: false for a case whose CIC-IDS2017 excerpt is not distributed. Older APIs omit it (all runnable). */
+  replayAvailable: Record<ReplayCase, boolean>;
 }
 
 const strings = (v: unknown): string[] | null => Array.isArray(v) && v.every((x) => typeof x === "string") ? v as string[] : null;
@@ -257,10 +259,13 @@ export function parseIdsStatus(v: unknown): IdsStatus | null {
   const suricata = oneOf(v.engines.suricata, GATES), zeek = oneOf(v.engines.zeek, GATES);
   if (detectors.some((d) => d === null) || !live || !replay || !lab || shadows.some((s) => s === null) || Object.values(policy).some((n) => n === null)) return null;
   if (!state || (v.liveCapture.pipeline !== null && !pipe) || (v.lastReplay !== null && !last) || !suricata || !zeek) return null;
+  const availability = v.replayAvailable;
+  if (availability !== undefined && (!isRec(availability) || !REPLAY_CASES.every((c) => typeof availability[c] === "boolean"))) return null;
+  const replayAvailable = Object.fromEntries(REPLAY_CASES.map((c) => [c, availability === undefined ? true : availability[c] === true])) as Record<ReplayCase, boolean>;
   return {
     detectors: detectors as DetectorSpec[], counts: { live, lab_live: lab, offline_replay: replay }, shadow: shadows as ShadowObservation[],
     policy: policy as IdsStatus["policy"], liveCapture: { state, pipeline: pipe ?? null }, lastReplay: last ?? null,
-    engines: { suricata, zeek },
+    engines: { suricata, zeek }, replayAvailable,
   };
 }
 

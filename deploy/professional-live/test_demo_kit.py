@@ -84,3 +84,59 @@ def test_guide_html_renders_tables_lists_and_escapes_markup():
     page = kit.markdown_to_html("# T\n\n| a | b |\n|---|---|\n| `x` | **y** |\n\n- one\n- <two>\n", "t")
     assert "<table>" in page and "<code>x</code>" in page and "<strong>y</strong>" in page
     assert "&lt;two&gt;" in page and "<two>" not in page
+
+
+def test_unverified_redistribution_is_never_copied_even_with_include_pcap(tmp_path, monkeypatch):
+    """Phase 4J: CIC-IDS2017 excerpts stay metadata-only; the synthetic project recordings may ship."""
+    fx = write_fixture(tmp_path / "src" / "agnobet-lab-fixture.pcap")
+    stub = tmp_path / "src" / "portscan.pcap"
+    stub.write_bytes(b"\xd4\xc3\xb2\xa1" + b"\x00" * 20)
+    monkeypatch.setattr(kit.ds, "locate", lambda rec, roots=None: (fx, "verified") if rec["id"] == "lab-fixture"
+                        else (stub, "verified") if rec["id"].startswith("cicids") else (None, "recording_missing"))
+    out = tmp_path / "kit"
+    res = kit.build(out, include_pcap=True, pdf=False, force=False)
+    assert res["pcapIncluded"] == ["lab-fixture"]
+    assert set(res["pcapWithheld"]) == {"cicids2017-portscan", "cicids2017-dos", "cicids2017-ddos"}
+    assert sorted(p.name for p in out.rglob("*.pcap")) == ["agnobet-lab-fixture.pcap"]
+    recs = {r["id"]: r for r in json.loads((out / "pcap" / "RECORDINGS.json").read_text(encoding="utf-8"))["recordings"]}
+    assert recs["cicids2017-dos"]["kitFile"] == "cicids2017-dos.pcap" and recs["cicids2017-dos"]["includedInKit"] is False
+    assert recs["cicids2017-dos"]["redistribution"] == "not_verified"
+    citation = (out / "pcap" / "CITATION-CICIDS2017.txt").read_text(encoding="utf-8")
+    assert "Sharafaldin" in citation and "NOT included" in citation and "may be redistributed" not in citation
+    for doc in ("SUNUM-REHBERI-TR", "DEMO-STUDIO-KULLANIM-TR", "GERCEK-VE-KAYITLI-ANALIZ-TR",
+                "LISANS-VE-VERI-KAYNAKLARI-TR", "KAYIT-VE-SENARYO-KATALOGU-TR"):
+        assert (out / "docs" / f"{doc}.md").is_file() and (out / "docs" / f"{doc}.html").is_file()
+    catalogue = (out / "docs" / "KAYIT-VE-SENARYO-KATALOGU-TR.md").read_text(encoding="utf-8")
+    assert all(r["sha256"] in catalogue for r in ds.RECORDINGS)
+    assert res["audit"]["problems"] == 0
+    manifest_ok(out)
+
+
+@pytest.mark.parametrize("rel, data, code", [
+    ("pcap/extra.pcap", b"\xd4\xc3\xb2\xa1" + b"\x00" * 20, "pcap_not_permitted"),
+    ("docs/renamed.txt", b"\xd4\xc3\xb2\xa1" + b"\x00" * 20, "pcap_not_permitted"),
+    ("docs/notes.txt", b"token " + b"ghp_" + b"A" * 36, "secret_github_token"),
+    ("docs/notes.txt", b"C:\\Users\\someone\\Desktop\\x", "personal_path"),
+    ("docs/notes.txt", b"contact: someone@gmail.com", "email_address"),
+    ("docs/notes.txt", b"password = Sunum2026GizliParola", "credential_assignment"),
+    ("docs/tool.exe", b"MZ", "file_type_not_allowed"),
+])
+def test_kit_audit_fails_closed(tmp_path, only_fixture, rel, data, code):
+    out = tmp_path / "kit"
+    kit.build(out, include_pcap=True, pdf=False, force=False)
+    (out / rel).write_bytes(data)
+    with pytest.raises(SystemExit) as exc:
+        kit.audit_kit(out)
+    assert code in str(exc.value)
+
+
+def test_guide_html_renders_block_quotes_as_notes():
+    page = kit.markdown_to_html("> **Not:**\n> - bir\n> - <iki>\n\nmetin\n", "t")
+    assert "<blockquote><p><strong>Not:</strong></p>\n<ul><li>bir</li><li>&lt;iki&gt;</li></ul></blockquote>" in page
+    assert "&gt; " not in page and "<p>metin</p>" in page
+
+
+def test_guide_html_keeps_numbering_and_nested_bullets():
+    page = kit.markdown_to_html("1. one\n   ```\n   cmd\n   ```\n2. two\n   - a\n   - b\n3. three\n", "t")
+    assert '<ol start="2"><li>two<ul><li>a</li><li>b</li></ul></li><li>three</li></ol>' in page
+    assert "<ol><li>one</li></ol>" in page and "<pre>   cmd</pre>" in page

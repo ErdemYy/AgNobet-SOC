@@ -79,8 +79,10 @@ def discover():
     windows = json.loads(probe(POWERSHELL, "-NoProfile", "-NonInteractive", "-Command", ADAPTERS))
     if windows["npcap"] != "Running":
         raise CaptureError("npcap_not_running")
+    # One "tshark -D" per refresh: its listing serves both the physical adapters and the lab adapter (Phase 4J).
+    listing = probe(tshark, "-D").splitlines()
     interfaces = {}
-    for line in probe(tshark, "-D").splitlines():
+    for line in listing:
         entry = NPF.search(line)
         if entry:
             interfaces[entry.group(1).upper()] = entry.group(0)
@@ -99,21 +101,22 @@ def discover():
         except (OSError, subprocess.SubprocessError):
             ethernet = False
         adapters.append({**row, "id": guid, "device": device, "addresses": addresses, "ready": ethernet})
-    lab = lab_adapter(tshark, dumpcap)
+    lab = lab_adapter(listing, dumpcap)
     if lab is not None:
         adapters.append(lab)
     return adapters
 
 
-def lab_adapter(tshark, dumpcap):
+def lab_adapter(listing, dumpcap):
     """The isolated lab adapter, offered only when Npcap loopback capture with DLT_NULL is available.
 
     It can only be started with a virtual_lab_portscan consent (see Capture.start). Its only monitored
     address is the lab target; the capture filter also requires both endpoints inside LAB_NETWORK.
+    ``listing`` is the line list of the same refresh's ``tshark -D``; it is not run a second time.
     """
     try:
         if not any(line.split(". ", 1)[-1].startswith(LAB_DEVICE + " ") or line.endswith(LAB_DEVICE)
-                   for line in probe(tshark, "-D").splitlines()):
+                   for line in listing):
             return None
         ready = any(line.strip().startswith("NULL ") for line in probe(dumpcap, "-i", LAB_DEVICE, "-L").splitlines())
     except (OSError, subprocess.SubprocessError, CaptureError):

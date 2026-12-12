@@ -1,0 +1,7 @@
+
+DEGISTI / CHANGED docs/LISANS-VE-VERI-KAYNAKLARI-TR.md
+LISTEDE YOK / NOT IN MANIFEST pcap/cicids2017-portscan.pcap
+IZINSIZ PCAP / UNLISTED PCAP cicids2017-portscan.pcap
+Dogrulanan / verified: 39  Sorunlu / problems: 3
+
+

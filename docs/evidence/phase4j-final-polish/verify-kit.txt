@@ -1,0 +1,3 @@
+PCAP pin OK  agnobet-detection-scenarios.pcap
+PCAP pin OK  agnobet-lab-fixture.pcap
+Dogrulanan / verified: 40  Sorunlu / problems: 0

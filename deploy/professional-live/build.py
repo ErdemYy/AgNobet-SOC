@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from model_lab import PINS, verified
 import package_policy
+import release_version
 from pcap_features import FEATURES, SCHEMA
 
 SOURCE = Path(__file__).resolve().parent
@@ -33,7 +34,7 @@ RUNTIME_MODULES = (
     "live_ids.py", "live_alerts.py", "live_measurement.py", "live_validation.py",
     "ids_engines.py", "native_suricata.py", "wsl_zeek.py", "capture_spool.py", "capture_pipeline.py",
     "disk_encryption.py", "capture_service.py", "demo_studio.py", "npcap_preflight.py",
-    "secure_profile.py",
+    "secure_profile.py", "release_version.py",
 )
 # Pinned offline engine configuration copied next to the runtime (soc_engine.SENSORS_ROOT). The engines
 # themselves are never bundled: Suricata comes from its signed MSI, Zeek from the user-approved WSL import.
@@ -76,6 +77,7 @@ def copy_web(source, web):
     copy_tree(sharp_semver / "node_modules" / "semver", modules / "sharp" / "node_modules" / "semver")
     shutil.copyfile(REPO / "apps" / "web" / "node_modules" / "next" / "license.md", modules / "next" / "license.md")
     relocate_standalone_paths(web / "apps" / "web", source.name, REPO)
+    check_no_runtime_disk_cache(web / "apps" / "web")
 
 
 # Next writes the build machine's absolute project paths into the standalone config (server.js and
@@ -97,6 +99,19 @@ def _relocate_config(config, build_root):
         if not isinstance(value, str) or Path(value) != build_root:
             raise ValueError(f"Next standalone {'.'.join(keys)} is not the build root")
         node[keys[-1]] = "../.."
+
+
+def check_no_runtime_disk_cache(project):
+    """The shipped Next config must keep the install folder read-only at run time (Phase 4J): route/ISR cache in
+    memory only (experimental.isrFlushToDisk=false) and no image optimizer cache (images.unoptimized=true)."""
+    matches = _NEXT_CONFIG_LINE.findall((Path(project) / "server.js").read_bytes().decode("utf-8"))
+    if len(matches) != 1:
+        raise ValueError("Standalone server.js must define exactly one nextConfig")
+    config = json.loads(matches[0])
+    if (config.get("experimental") or {}).get("isrFlushToDisk") is not False:
+        raise ValueError("Next route cache would be written into the install folder (isrFlushToDisk)")
+    if (config.get("images") or {}).get("unoptimized") is not True:
+        raise ValueError("Next image optimizer cache would be written into the install folder (images.unoptimized)")
 
 
 def relocate_standalone_paths(project, dist_name, build_root):
@@ -179,6 +194,11 @@ def stage(args):
     app.mkdir()
     copy_web(args.web, app / "web")
     web = app / "web" / "apps" / "web"
+    # One release version (Phase 4J): the shipped UI must have been built from the source version.
+    version = release_version.source_version(REPO)
+    release_version.check_web_build(web, version)
+    (output / release_version.RELEASE_FILE).write_text(
+        json.dumps(release_version.release_record(version), indent=2) + "\n", encoding="utf-8")
     copy_tree(args.web / "static", web / args.web.name / "static")
     public = REPO / "apps" / "web" / "public"
     if public.exists():
@@ -267,18 +287,21 @@ def stage(args):
             raise ValueError("Showcase requires shared live feature counters")
         directory = app / "showcase"
         directory.mkdir()
-        for name in ("index.json", "portscan.pcap", "dos.pcap", "ddos.pcap"):
-            shutil.copyfile(args.showcase / name, directory / name)
+        # Phase 4J-R: the CIC-IDS2017 PCAP excerpts are not redistributed. Only the catalogue, the derived target
+        # window evidence and the research model ship; the replay of a missing excerpt is shown as not distributed.
+        shutil.copyfile(args.showcase / "index.json", directory / "index.json")
         if (args.showcase / "ddos_friday_extended.json").is_file():
             shutil.copyfile(args.showcase / "ddos_friday_extended.json", directory / "ddos_friday_extended.json")
         for source, dest in (("portscan-research.json", "portscan.json"), ("portscan-research.model.txt", "portscan.txt")):
             shutil.copyfile(args.portscan / source, directory / dest)
         descriptor = catalog(app)
         if digest(directory / "portscan.txt") != PIN or any(
-            digest(directory / ("ddos_friday_extended.json" if name == "ddos_friday_extended" else f"{name}.pcap")) != case["sha256"]
-            for name, case in descriptor["cases"].items()
+            digest(directory / "ddos_friday_extended.json") != case["sha256"]
+            for name, case in descriptor["cases"].items() if name == "ddos_friday_extended"
         ):
             raise ValueError("Showcase artefact integrity mismatch")
+        if any(directory.glob("*.pcap*")):
+            raise ValueError("CIC-IDS2017 excerpts must not be packaged")
         shutil.copyfile(REPO / "docs" / "PROFESSOR_SOC_SHOWCASE_TR.md", output / "PROFESSOR_SOC_SHOWCASE_TR.md")
     cmd = (SOURCE / "Agnobet-Professional-SOC.cmd").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
     (output / "Agnobet-Professional-SOC.cmd").write_bytes(cmd)
@@ -297,6 +320,9 @@ def archive(source, output, extracted):
             manifest[path_name(file.relative_to(source).as_posix()).as_posix()] = digest(file)
     if len(manifest) != len({name.casefold() for name in manifest}):
         raise ValueError("Windows path collision")
+    withheld = sorted(name for name, value in manifest.items() if value in package_policy.WITHHELD_PCAPS)
+    if withheld:  # second, independent check on the exact bytes that would enter the archive (Phase 4J-R)
+        raise ValueError(f"Withheld CIC-IDS2017 excerpt in package: {withheld}")
     with ZipFile(output, "x", compression=ZIP_DEFLATED, compresslevel=5) as bundle:
         for name in sorted(manifest):
             bundle.write(source / name, name)
@@ -330,6 +356,11 @@ if __name__ == "__main__":
         or "final" in args.archive_name.casefold()
     ):
         parser.error("Archive name must be Agnobet-<label>-Windows.zip and must not claim a final release")
+    if args.archive_name is not None:
+        try:
+            release_version.check_archive_name(args.archive_name, release_version.source_version(REPO))
+        except release_version.ReleaseVersionError as exc:
+            parser.error(str(exc))
     if bool(args.showcase) != bool(args.portscan):
         parser.error("Showcase replay inputs and PortScan evidence must be supplied together")
     if any(path.resolve().is_relative_to(REPO) for path in (args.stage, args.delivery, args.extracted)):

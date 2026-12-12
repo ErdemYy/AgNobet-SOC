@@ -24,7 +24,7 @@ export const landingEn: typeof landingTr = {
       primaryCta: "Explore the platform",
       secondaryCta: "Technical architecture",
       annotations: [
-        { k: "ENGINES", v: "Suricata 8.0.8 · Zeek 9.0.1" },
+        { k: "ENGINES", v: "Suricata 8.0.8 · Zeek 9.0.2" },
         { k: "DETECTION", v: "6 explainable detectors" },
         { k: "STATUS", v: "Local development build" },
       ],
@@ -230,7 +230,7 @@ export const landingEn: typeof landingTr = {
       title: "FREQUENTLY ASKED QUESTIONS.",
       items: [
         { q: "What is AğNöbet?", tag: "PRODUCT", a: "A Network Detection & Response (NDR) platform that analyses network traffic captures, correlates suspicious behaviour and builds evidence-based incident cases for analyst review. It is currently in local development." },
-        { q: "What telemetry does it analyse?", tag: "TELEMETRY", a: "It processes authorised PCAP captures with Suricata 8.0.8 and Zeek 9.0.1: connection, DNS, HTTP, TLS, SSH and alert records. Live capture and sensor log shipping do not exist yet." },
+        { q: "What telemetry does it analyse?", tag: "TELEMETRY", a: "It processes authorised PCAP captures with Suricata 8.0.8 and the currently verified Zeek 9.0.2: connection, DNS, HTTP, TLS, SSH and alert records. The archived recorded analyses were produced earlier with Zeek 9.0.1 and are shown as recorded. Live capture and sensor log shipping do not exist yet." },
         { q: "How are threats detected?", tag: "DETECTION", a: "Six explainable behavioural detectors emit signals using versioned thresholds; threat-intelligence matches add context; correlation rules combine signals into incident cases. Every signal is an indicator, not a verdict." },
         { q: "Does it block attacks automatically?", tag: "RESPONSE", a: "No. AğNöbet performs no blocking, host isolation or any automatic response. Incidents are prepared for an analyst to review and decide." },
         { q: "How does machine learning contribute?", tag: "ML", a: "It runs in research and shadow mode: calibrated scores, SHAP explanations, host baselines and drift measurement. No model is active and ML output never creates signals or incidents." },

@@ -1,5 +1,6 @@
 "use client";
 
+import { publicEnv } from "@/lib/env";
 import type { ComponentState, ConnectionState } from "@/lib/health";
 
 import { useHealth } from "./health-provider";
@@ -16,6 +17,7 @@ export interface StatusPanelLabels {
   warnings: Record<string, string>;
   lastChecked: string;
   never: string;
+  about: { title: string; ui: string; api: string; unknown: string; mismatch: string };
   retry: string;
 }
 
@@ -32,6 +34,9 @@ export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; loc
   const checked = health.checkedAt
     ? new Intl.DateTimeFormat(locale, { timeStyle: "medium" }).format(new Date(health.checkedAt))
     : labels.never;
+
+  const uiVersion = publicEnv.version;
+  const versionMatch = health.version === uiVersion;
 
   const rows = [
     { key: "api", name: labels.components.api, state: health.api },
@@ -90,6 +95,17 @@ export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; loc
               <li key={code} data-code={code}>{Object.hasOwn(labels.warnings, code) ? labels.warnings[code] : code}</li>
             ))}
           </ul>
+        </div>
+      )}
+      {health.version !== undefined && (
+        <div className="border-t border-line px-5 py-3.5 sm:px-6" data-testid="status-about"
+          data-ui-version={uiVersion} data-api-version={health.version ?? ""} data-match={String(versionMatch)}>
+          <p className="text-sm text-fg">{labels.about.title}</p>
+          <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-xs text-muted">
+            <dt>{labels.about.ui}</dt><dd data-testid="about-ui-version">{uiVersion}</dd>
+            <dt>{labels.about.api}</dt><dd data-testid="about-api-version">{health.version ?? labels.about.unknown}</dd>
+          </dl>
+          {!versionMatch && <p className="mt-1.5 text-xs font-medium text-warning" role="note" data-testid="about-version-mismatch">{labels.about.mismatch}</p>}
         </div>
       )}
       <p className="border-t border-line px-5 py-3 font-mono text-[11px] text-muted sm:px-6">

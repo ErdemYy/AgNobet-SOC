@@ -1,0 +1,1078 @@
+{
+  "checks": {
+    "RUNTIME-launcher-cmd-startup": {
+      "status": "PASS",
+      "startupMs": 11448
+    },
+    "B2-no-tshark-dumpcap-at-startup": {
+      "status": "PASS",
+      "watcher": "Win32_ProcessStartTrace",
+      "processStartsSeen": 12
+    },
+    "PROFILE-new-secure-acl": {
+      "status": "PASS",
+      "policy": "agnobet-secure-profile-v1",
+      "state": "secure",
+      "problems": [],
+      "trustees": [
+        "administrators",
+        "system",
+        "user"
+      ]
+    },
+    "VERSION-api-health-ready": {
+      "status": "PASS",
+      "version": "1.3.0-rc.3"
+    },
+    "RUNTIME-health-ready-no-warnings": {
+      "status": "PASS",
+      "mode": "restricted",
+      "npcap": "up"
+    },
+    "AUTH-login-logout-wrong-password-401": {
+      "status": "PASS",
+      "wrongStatus": 401
+    },
+    "RBAC-analyst-and-csrf": {
+      "status": "PASS",
+      "analystLiveRead": 200,
+      "analystRefresh": 403,
+      "analystStart": 403,
+      "analystAdminUsers": 403,
+      "adminRefreshWithoutCsrf": 403
+    },
+    "IDS-gates-only-portscan-live": {
+      "status": "PASS",
+      "liveAlert": [
+        "portscan_behavior"
+      ]
+    },
+    "IDS-engine-health-read-only": {
+      "status": "PASS",
+      "suricata": {
+        "state": "ready",
+        "reason": null,
+        "live": "blocked"
+      },
+      "zeek": {
+        "state": "ready",
+        "reason": null,
+        "live": "blocked"
+      }
+    },
+    "LAB-switches-false-false-npcap-pass": {
+      "status": "PASS",
+      "armed": false,
+      "engineSwitch": false,
+      "socSwitch": false,
+      "decisionAllowed": false,
+      "reasons": [
+        "lab_live_publish_disabled",
+        "disk_encryption_not_verified",
+        "lab_isolation_not_verified",
+        "source_and_permission_tests_not_passed",
+        "lab_live_runs_disabled"
+      ],
+      "npcap": "PASS"
+    },
+    "LICENSE-two-packaged-three-not-distributed": {
+      "status": "PASS",
+      "packaged": 2,
+      "notDistributed": 3,
+      "cicBytesInInstall": 0
+    },
+    "DEMO-health-required-ok-optional-separate": "PASS",
+    "LICENSE-cic-replays-refused-not-live": {
+      "status": "PASS",
+      "refusals": 4
+    },
+    "UI-routes-tr-en-desktop-mobile": {
+      "status": "PASS",
+      "screens": 56
+    },
+    "UI-live-not-scanned-demo-health-readiness-tr-en": "PASS",
+    "VERSION-about-and-footer-tr-en": {
+      "status": "PASS",
+      "version": "1.3.0-rc.3"
+    },
+    "UI-cic-not-distributed-notes-and-disabled-replays-tr-en": "PASS",
+    "ZEEK-landing-9.0.2-current-9.0.1-recorded-only-tr-en": "PASS",
+    "B2-no-discovery-without-user-request": {
+      "status": "PASS",
+      "processStartsSeen": 142
+    },
+    "B2-explicit-refresh-lists-adapters-only": {
+      "status": "PASS",
+      "processes": 3,
+      "dependencyAfter": "ready"
+    },
+    "RUNTIME-install-folder-unchanged-read-only": {
+      "status": "PASS",
+      "entries": 3966
+    },
+    "RUNTIME-shutdown-clean": {
+      "status": "PASS",
+      "exitCode": 0
+    },
+    "SAFETY-no-suricata-zeek-wsl-docker": "PASS"
+  },
+  "memory": {
+    "beforeLaunch": {
+      "freeRamMiB": 6292,
+      "freeCommitMiB": 12218,
+      "processes": [],
+      "totalWorkingSetMiB": 0
+    },
+    "startup": {
+      "startupMs": 11448,
+      "freeRamMiB": 6206,
+      "freeCommitMiB": 11956,
+      "processes": [
+        {
+          "name": "python.exe",
+          "workingSetMiB": 36
+        },
+        {
+          "name": "node.exe",
+          "workingSetMiB": 98
+        }
+      ],
+      "totalWorkingSetMiB": 134
+    },
+    "idle": {
+      "freeRamMiB": 5815,
+      "freeCommitMiB": 11572,
+      "processes": [
+        {
+          "name": "python.exe",
+          "workingSetMiB": 37
+        },
+        {
+          "name": "node.exe",
+          "workingSetMiB": 122
+        }
+      ],
+      "totalWorkingSetMiB": 159
+    },
+    "afterExit": {
+      "freeRamMiB": 6354,
+      "freeCommitMiB": 12160,
+      "processes": [],
+      "totalWorkingSetMiB": 0
+    }
+  },
+  "routes": [
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/overview",
+      "overflow": 0,
+      "h1": "Genel Bakış",
+      "screenshot": "tr-desktop-overview.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/live",
+      "overflow": 0,
+      "h1": "Canlı Ağ İzleme",
+      "screenshot": "tr-desktop-live.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/telemetry",
+      "overflow": 0,
+      "h1": "Telemetri",
+      "screenshot": "tr-desktop-telemetry.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/detections",
+      "overflow": 0,
+      "h1": "Tespit sinyalleri",
+      "screenshot": "tr-desktop-detections.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/incidents",
+      "overflow": 0,
+      "h1": "Olaylar",
+      "screenshot": "tr-desktop-incidents.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/incidents/[id]",
+      "overflow": 0,
+      "h1": "Olay ayrıntısı",
+      "screenshot": "tr-desktop-incidents_detail.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/sensors",
+      "overflow": 0,
+      "h1": "Sensörler",
+      "screenshot": "tr-desktop-sensors.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/admin/users",
+      "overflow": 0,
+      "h1": "Kullanıcılar",
+      "screenshot": "tr-desktop-admin_users.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/admin/audit",
+      "overflow": 0,
+      "h1": "Denetim kaydı",
+      "screenshot": "tr-desktop-admin_audit.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/orbital",
+      "overflow": 0,
+      "h1": "Yörünge",
+      "screenshot": "tr-desktop-orbital.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/model-lab",
+      "overflow": 0,
+      "h1": "Yapay Zekâ Laboratuvarı",
+      "screenshot": "tr-desktop-model-lab.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/ml",
+      "overflow": 0,
+      "h1": "Makine Öğrenmesi",
+      "screenshot": "tr-desktop-ml.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/intelligence",
+      "overflow": 0,
+      "h1": "Tehdit istihbaratı merkezi",
+      "screenshot": "tr-desktop-intelligence.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "desktop",
+      "route": "/demo",
+      "overflow": 0,
+      "h1": "Demo Studio",
+      "screenshot": "tr-desktop-demo.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/overview",
+      "overflow": 0,
+      "h1": "Genel Bakış",
+      "screenshot": "tr-mobile-overview.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/live",
+      "overflow": 0,
+      "h1": "Canlı Ağ İzleme",
+      "screenshot": "tr-mobile-live.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/telemetry",
+      "overflow": 0,
+      "h1": "Telemetri",
+      "screenshot": "tr-mobile-telemetry.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/detections",
+      "overflow": 0,
+      "h1": "Tespit sinyalleri",
+      "screenshot": "tr-mobile-detections.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/incidents",
+      "overflow": 0,
+      "h1": "Olaylar",
+      "screenshot": "tr-mobile-incidents.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/incidents/[id]",
+      "overflow": 0,
+      "h1": "Olay ayrıntısı",
+      "screenshot": "tr-mobile-incidents_detail.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/sensors",
+      "overflow": 0,
+      "h1": "Sensörler",
+      "screenshot": "tr-mobile-sensors.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/admin/users",
+      "overflow": 0,
+      "h1": "Kullanıcılar",
+      "screenshot": "tr-mobile-admin_users.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/admin/audit",
+      "overflow": 0,
+      "h1": "Denetim kaydı",
+      "screenshot": "tr-mobile-admin_audit.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/orbital",
+      "overflow": 0,
+      "h1": "Yörünge",
+      "screenshot": "tr-mobile-orbital.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/model-lab",
+      "overflow": 0,
+      "h1": "Yapay Zekâ Laboratuvarı",
+      "screenshot": "tr-mobile-model-lab.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/ml",
+      "overflow": 0,
+      "h1": "Makine Öğrenmesi",
+      "screenshot": "tr-mobile-ml.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/intelligence",
+      "overflow": 0,
+      "h1": "Tehdit istihbaratı merkezi",
+      "screenshot": "tr-mobile-intelligence.png"
+    },
+    {
+      "lang": "tr",
+      "vp": "mobile",
+      "route": "/demo",
+      "overflow": 0,
+      "h1": "Demo Studio",
+      "screenshot": "tr-mobile-demo.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/overview",
+      "overflow": 0,
+      "h1": "Overview",
+      "screenshot": "en-desktop-overview.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/live",
+      "overflow": 0,
+      "h1": "Live Network Monitoring",
+      "screenshot": "en-desktop-live.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/telemetry",
+      "overflow": 0,
+      "h1": "Telemetry",
+      "screenshot": "en-desktop-telemetry.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/detections",
+      "overflow": 0,
+      "h1": "Detection signals",
+      "screenshot": "en-desktop-detections.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/incidents",
+      "overflow": 0,
+      "h1": "Incidents",
+      "screenshot": "en-desktop-incidents.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/incidents/[id]",
+      "overflow": 0,
+      "h1": "Incident details",
+      "screenshot": "en-desktop-incidents_detail.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/sensors",
+      "overflow": 0,
+      "h1": "Sensors",
+      "screenshot": "en-desktop-sensors.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/admin/users",
+      "overflow": 0,
+      "h1": "Users",
+      "screenshot": "en-desktop-admin_users.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/admin/audit",
+      "overflow": 0,
+      "h1": "Audit log",
+      "screenshot": "en-desktop-admin_audit.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/orbital",
+      "overflow": 0,
+      "h1": "Orbit",
+      "screenshot": "en-desktop-orbital.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/model-lab",
+      "overflow": 0,
+      "h1": "AI Model Lab",
+      "screenshot": "en-desktop-model-lab.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/ml",
+      "overflow": 0,
+      "h1": "Machine Learning",
+      "screenshot": "en-desktop-ml.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/intelligence",
+      "overflow": 0,
+      "h1": "Threat Intelligence Center",
+      "screenshot": "en-desktop-intelligence.png"
+    },
+    {
+      "lang": "en",
+      "vp": "desktop",
+      "route": "/demo",
+      "overflow": 0,
+      "h1": "Demo Studio",
+      "screenshot": "en-desktop-demo.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/overview",
+      "overflow": 0,
+      "h1": "Overview",
+      "screenshot": "en-mobile-overview.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/live",
+      "overflow": 0,
+      "h1": "Live Network Monitoring",
+      "screenshot": "en-mobile-live.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/telemetry",
+      "overflow": 0,
+      "h1": "Telemetry",
+      "screenshot": "en-mobile-telemetry.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/detections",
+      "overflow": 0,
+      "h1": "Detection signals",
+      "screenshot": "en-mobile-detections.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/incidents",
+      "overflow": 0,
+      "h1": "Incidents",
+      "screenshot": "en-mobile-incidents.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/incidents/[id]",
+      "overflow": 0,
+      "h1": "Incident details",
+      "screenshot": "en-mobile-incidents_detail.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/sensors",
+      "overflow": 0,
+      "h1": "Sensors",
+      "screenshot": "en-mobile-sensors.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/admin/users",
+      "overflow": 0,
+      "h1": "Users",
+      "screenshot": "en-mobile-admin_users.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/admin/audit",
+      "overflow": 0,
+      "h1": "Audit log",
+      "screenshot": "en-mobile-admin_audit.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/orbital",
+      "overflow": 0,
+      "h1": "Orbit",
+      "screenshot": "en-mobile-orbital.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/model-lab",
+      "overflow": 0,
+      "h1": "AI Model Lab",
+      "screenshot": "en-mobile-model-lab.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/ml",
+      "overflow": 0,
+      "h1": "Machine Learning",
+      "screenshot": "en-mobile-ml.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/intelligence",
+      "overflow": 0,
+      "h1": "Threat Intelligence Center",
+      "screenshot": "en-mobile-intelligence.png"
+    },
+    {
+      "lang": "en",
+      "vp": "mobile",
+      "route": "/demo",
+      "overflow": 0,
+      "h1": "Demo Studio",
+      "screenshot": "en-mobile-demo.png"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "route": "tr:desktop:/live#explicit-refresh",
+      "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    }
+  ],
+  "pageErrors": [],
+  "apiErrors": [],
+  "external": [],
+  "skipped": {
+    "DEMO-analyze-recording": "Not run: starts the real Suricata/Zeek engines (forbidden).",
+    "DEMO-pcap-upload": "Not run: no new PCAP input."
+  },
+  "watcherMode": "Win32_ProcessStartTrace",
+  "token": {
+    "administratorsGroup": "enabled",
+    "integrity": "high"
+  },
+  "release": {
+    "schema": "agnobet-release-v1",
+    "product": "AgNobet SOC Delivery",
+    "version": "1.3.0-rc.3",
+    "packageLabel": "v1.3.0-rc3",
+    "archiveName": "Agnobet-SOC-Delivery-v1.3.0-rc3-Windows.zip",
+    "versionSource": "apps/web/package.json",
+    "packagedUiVersion": "1.3.0-rc.3"
+  },
+  "installWritable": false,
+  "startupProcesses": {
+    "node.exe": 2,
+    "whoami.exe": 1,
+    "conhost.exe": 4,
+    "powershell.exe": 3,
+    "cmd.exe": 1,
+    "python.exe": 1
+  },
+  "profileSecurity": {
+    "policy": "agnobet-secure-profile-v1",
+    "state": "secure",
+    "problems": [],
+    "trustees": [
+      "administrators",
+      "system",
+      "user"
+    ]
+  },
+  "readiness": {
+    "status": "ready",
+    "mode": "restricted",
+    "version": "1.3.0-rc.3",
+    "checks": {
+      "database": {
+        "status": "up",
+        "kind": "local_json_store"
+      },
+      "redis": {
+        "status": "not_used",
+        "kind": "not_used"
+      },
+      "npcap": {
+        "status": "up",
+        "kind": "npcap_preflight"
+      }
+    },
+    "restrictions": [
+      "suricata_live_engine_blocked",
+      "zeek_live_engine_blocked",
+      "production_ids_blocked",
+      "offline_replay_excerpts_not_distributed"
+    ]
+  },
+  "rbac": {
+    "analystLiveRead": 200,
+    "analystRefresh": 403,
+    "analystStart": 403,
+    "analystAdminUsers": 403,
+    "adminRefreshWithoutCsrf": 403
+  },
+  "liveBeforeRefresh": {
+    "dependency": "not_scanned",
+    "adapters": 0,
+    "state": "idle"
+  },
+  "idsGates": {
+    "portscan_behavior": "live_candidate",
+    "auth_abuse_rate": "shadow_ready",
+    "beacon_periodicity": "shadow_ready",
+    "dns_anomaly": "shadow_ready",
+    "outbound_volume": "shadow_ready",
+    "single_source_flood": "shadow_ready",
+    "udp_icmp_flood": "shadow_ready",
+    "ddos_relative_window": "shadow_ready",
+    "cicids2017_portscan_model": "research_only",
+    "ctu13_botnet_model": "blocked",
+    "suricata_live_engine": "blocked",
+    "zeek_live_engine": "blocked"
+  },
+  "engineHealth": {
+    "suricata": {
+      "state": "ready",
+      "reason": null,
+      "live": "blocked"
+    },
+    "zeek": {
+      "state": "ready",
+      "reason": null,
+      "live": "blocked"
+    }
+  },
+  "spool": {
+    "armed": false,
+    "engineSwitch": false,
+    "socSwitch": false,
+    "decisionAllowed": false,
+    "reasons": [
+      "lab_live_publish_disabled",
+      "disk_encryption_not_verified",
+      "lab_isolation_not_verified",
+      "source_and_permission_tests_not_passed",
+      "lab_live_runs_disabled"
+    ],
+    "npcap": "PASS"
+  },
+  "demoRecordings": [
+    {
+      "id": "lab-fixture",
+      "available": true,
+      "integrity": "verified",
+      "distribution": "packaged",
+      "required": true,
+      "catalogueSha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+      "packagedSha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+      "size": 3136,
+      "classification": "lab_fixture",
+      "synthetic": true,
+      "engines": [
+        "suricata",
+        "zeek"
+      ],
+      "licenseClaimsRedistribution": false
+    },
+    {
+      "id": "detection-scenarios",
+      "available": true,
+      "integrity": "verified",
+      "distribution": "packaged",
+      "required": true,
+      "catalogueSha256": "30fd99cb5954f08422041f44e372a852fb66c9eda243a432e78a2060a2439ed5",
+      "packagedSha256": "30fd99cb5954f08422041f44e372a852fb66c9eda243a432e78a2060a2439ed5",
+      "size": 27669512,
+      "classification": "lab_fixture",
+      "synthetic": true,
+      "engines": [
+        "suricata",
+        "zeek"
+      ],
+      "licenseClaimsRedistribution": false
+    },
+    {
+      "id": "cicids2017-portscan",
+      "available": false,
+      "integrity": "recording_missing",
+      "distribution": "not_distributed",
+      "required": false,
+      "catalogueSha256": "6c529ee4a0e8994ae81399dfb512fc0cab955f12fd5fae77e7c4201cf26c3e84",
+      "packagedSha256": null,
+      "size": 146412,
+      "classification": "public_dataset",
+      "synthetic": false,
+      "engines": [
+        "live_ids_replay"
+      ],
+      "licenseClaimsRedistribution": false
+    },
+    {
+      "id": "cicids2017-dos",
+      "available": false,
+      "integrity": "recording_missing",
+      "distribution": "not_distributed",
+      "required": false,
+      "catalogueSha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4",
+      "packagedSha256": null,
+      "size": 27574,
+      "classification": "public_dataset",
+      "synthetic": false,
+      "engines": [
+        "live_ids_replay"
+      ],
+      "licenseClaimsRedistribution": false
+    },
+    {
+      "id": "cicids2017-ddos",
+      "available": false,
+      "integrity": "recording_missing",
+      "distribution": "not_distributed",
+      "required": false,
+      "catalogueSha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974",
+      "packagedSha256": null,
+      "size": 1224534,
+      "classification": "public_dataset",
+      "synthetic": false,
+      "engines": [
+        "live_ids_replay"
+      ],
+      "licenseClaimsRedistribution": false
+    }
+  ],
+  "cicBytesInInstall": [],
+  "pcapsInInstall": [
+    "app/fixtures/agnobet-detection-scenarios.pcap",
+    "app/fixtures/agnobet-lab-fixture.pcap"
+  ],
+  "demoHealth": [
+    {
+      "id": "suricata",
+      "ok": true,
+      "optional": false
+    },
+    {
+      "id": "zeek",
+      "ok": true,
+      "optional": false
+    },
+    {
+      "id": "memory",
+      "ok": true,
+      "optional": false
+    },
+    {
+      "id": "recordings",
+      "ok": true,
+      "optional": false
+    },
+    {
+      "id": "external_recordings",
+      "ok": true,
+      "optional": true
+    },
+    {
+      "id": "recorded_results",
+      "ok": true,
+      "optional": false
+    },
+    {
+      "id": "soc",
+      "ok": true,
+      "optional": false
+    },
+    {
+      "id": "internet",
+      "ok": true,
+      "optional": false
+    }
+  ],
+  "replayAvailable": {
+    "portscan": false,
+    "dos": false,
+    "ddos": false
+  },
+  "idsReplayRefusals": {
+    "portscan": [
+      409,
+      "replay_not_distributed"
+    ],
+    "dos": [
+      409,
+      "replay_not_distributed"
+    ],
+    "ddos": [
+      409,
+      "replay_not_distributed"
+    ]
+  },
+  "modelReplayCatalog": {
+    "cases": {
+      "portscan": false,
+      "dos": false,
+      "ddos": false,
+      "ddos_friday_extended": true
+    },
+    "notDistributed": [
+      "ddos",
+      "dos",
+      "portscan"
+    ]
+  },
+  "modelReplayRefusal": [
+    409,
+    "replay_not_distributed"
+  ],
+  "liveDependencyText_tr": "TShark / Npcap · Henüz taranmadı · Yenile ile tarayın",
+  "demoRecordedIncidents_tr": 7,
+  "demoHealthRows_tr": [
+    [
+      "check-suricata",
+      "true"
+    ],
+    [
+      "check-zeek",
+      "true"
+    ],
+    [
+      "check-memory",
+      "true"
+    ],
+    [
+      "check-recordings",
+      "true"
+    ],
+    [
+      "check-external_recordings",
+      "true"
+    ],
+    [
+      "check-recorded_results",
+      "true"
+    ],
+    [
+      "check-soc",
+      "true"
+    ],
+    [
+      "check-internet",
+      "true"
+    ]
+  ],
+  "externalNote_tr": "3 CIC-IDS2017 kaydı dağıtıma dahil değil; bu beklenen durumdur ve sağlık sonucunu etkilemez.",
+  "notDistributedRows_tr": 3,
+  "idsReplayNotice_tr": "Bu kayıtlar dağıtıma dahil değil: CIC-IDS2017 kesitleri bu pakette yok (yayıncı yeniden dağıtım şartı belirtmiyor), bu yüzden bu replay'ler burada çalışamaz.",
+  "idsReplayButtonsDisabled_tr": [
+    true,
+    true,
+    true
+  ],
+  "modelReplayDisabled_tr": [
+    true,
+    true,
+    true
+  ],
+  "statusWarnings_tr": 0,
+  "landingEngines_tr": true,
+  "landingZeek901Mentions_tr": [],
+  "about_tr": {
+    "ui": "1.3.0-rc.3",
+    "api": "1.3.0-rc.3",
+    "match": "true",
+    "mismatchShown": 0
+  },
+  "footer_tr": "Ağını izle. Tehditleri keşfet. Güvende kal. Sürüm 1.3.0-rc.3 · Yerel geliştirme yapısı · Üretim kullanımına hazır değildir.",
+  "liveDependencyText_en": "TShark / Npcap · Not scanned yet · use Refresh to scan",
+  "demoRecordedIncidents_en": 7,
+  "demoHealthRows_en": [
+    [
+      "check-suricata",
+      "true"
+    ],
+    [
+      "check-zeek",
+      "true"
+    ],
+    [
+      "check-memory",
+      "true"
+    ],
+    [
+      "check-recordings",
+      "true"
+    ],
+    [
+      "check-external_recordings",
+      "true"
+    ],
+    [
+      "check-recorded_results",
+      "true"
+    ],
+    [
+      "check-soc",
+      "true"
+    ],
+    [
+      "check-internet",
+      "true"
+    ]
+  ],
+  "externalNote_en": "3 CIC-IDS2017 recording(s) are not distributed; this is expected and does not affect health.",
+  "notDistributedRows_en": 3,
+  "idsReplayNotice_en": "Not distributed: the CIC-IDS2017 excerpts are not part of this package (the publisher states no redistribution terms), so these replays cannot run here.",
+  "idsReplayButtonsDisabled_en": [
+    true,
+    true,
+    true
+  ],
+  "modelReplayDisabled_en": [
+    true,
+    true,
+    true
+  ],
+  "statusWarnings_en": 0,
+  "landingEngines_en": true,
+  "landingZeek901Mentions_en": [],
+  "about_en": {
+    "ui": "1.3.0-rc.3",
+    "api": "1.3.0-rc.3",
+    "match": "true",
+    "mismatchShown": 0
+  },
+  "footer_en": "Watch your network. Discover threats. Stay secure. Build 1.3.0-rc.3 · Local development build · Not ready for production use.",
+  "discoveryBeforeExplicitRefresh": [],
+  "engineProcesses": [],
+  "refreshButtonEnabled": true,
+  "refreshEvents": [
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/v1/windows/live/adapters",
+      "time": "2026-12-12T17:46:07.446Z"
+    },
+    {
+      "kind": "response",
+      "method": "POST",
+      "path": "/api/v1/windows/live/adapters",
+      "time": "2026-12-12T17:46:13.344Z",
+      "status": 200
+    }
+  ],
+  "explicitRefresh": {
+    "httpStatus": 200,
+    "dependencyAfter": "ready",
+    "adaptersAfter": 2,
+    "stateAfter": "idle",
+    "captureSource": null,
+    "processes": [
+      {
+        "name": "tshark.exe",
+        "parent": "backend",
+        "args": "-D"
+      },
+      {
+        "name": "dumpcap.exe",
+        "parent": "tshark",
+        "args": "<exited before lookup>"
+      },
+      {
+        "name": "dumpcap.exe",
+        "parent": "backend",
+        "args": "<exited before lookup>"
+      }
+    ],
+    "stillRunningAfterRefresh": [],
+    "profileCaptureFiles": []
+  },
+  "explicitRefresh_tsharkStarts": 1,
+  "launcherExitCode": 0,
+  "afterExit": {
+    "installProcesses": [],
+    "listening": "",
+    "profileCaptureFiles": []
+  },
+  "installChanges": [],
+  "engineProcessesWholeRun": [],
+  "launcherStderr": [
+    ""
+  ]
+}

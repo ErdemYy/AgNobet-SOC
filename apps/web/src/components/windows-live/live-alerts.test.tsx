@@ -212,6 +212,25 @@ describe("LiveAlerts", () => {
     await waitFor(() => expect(screen.getByTestId("ids-source-offline_replay")).toHaveAttribute("aria-selected", "true"));
   });
 
+  it.each([["en", /Not distributed/], ["tr", /dağıtıma dahil değil/]] as const)(
+    "disables replays whose CIC excerpt is not distributed and says why (%s)", async (locale, text) => {
+      const post = vi.fn(() => json(200, {}));
+      const fetch = routes({
+        "GET /api/v1/windows/ids": () => json(200, status({ replayAvailable: { portscan: false, dos: false, ddos: false } })),
+        "POST /api/v1/windows/ids/replay": post,
+      });
+      renderWithSession(<LiveAlerts locale={locale} />, "admin", fetch);
+      expect(await screen.findByTestId("ids-replay-not-distributed")).toHaveTextContent(text);
+      for (const c of ["portscan", "dos", "ddos"]) expect(screen.getByTestId(`ids-replay-${c}`)).toBeDisabled();
+      expect(post).not.toHaveBeenCalled();
+    });
+
+  it("treats an older status without availability as runnable and rejects a malformed one", () => {
+    expect(parseIdsStatus(status())?.replayAvailable).toEqual({ portscan: true, dos: true, ddos: true });
+    expect(parseIdsStatus(status({ replayAvailable: { portscan: true, dos: false, ddos: true } }))?.replayAvailable.dos).toBe(false);
+    expect(parseIdsStatus(status({ replayAvailable: { portscan: "yes" } }))).toBeNull();
+  });
+
   it("translates the stopped capture state and names the isolated lab as the capture source", async () => {
     const lab = { ...pipeline, source: "lab_live" };
     const fetch = stubFetch({

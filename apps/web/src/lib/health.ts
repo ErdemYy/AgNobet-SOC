@@ -29,6 +29,8 @@ export interface BackendHealth {
    * configuration). They do not make the API unready; they explain why a gated capability is off.
    */
   warnings?: string[];
+  /** Release version the API reports (single source: apps/web/package.json); null = the server could not tell. */
+  version?: string | null;
 }
 
 export const INITIAL_HEALTH: BackendHealth = {
@@ -45,7 +47,11 @@ interface ReadyBody {
   mode?: "restricted";
   restrictions?: string[];
   warnings?: string[];
+  version?: string | null;
 }
+
+/** MAJOR.MINOR.PATCH[-rc.N], the only release version shape the build accepts (deploy/professional-live/release_version.py). */
+export const RELEASE_VERSION_RE = /^(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})(-rc\.[1-9]\d{0,2})?$/;
 
 const RESTRICTION_RE = /^[a-z0-9_]{1,64}$/;
 
@@ -78,6 +84,10 @@ export function parseReadyBody(value: unknown): ReadyBody | null {
     const list = value.warnings;
     if (!Array.isArray(list) || list.length > 16 || !list.every((r) => typeof r === "string" && RESTRICTION_RE.test(r))) return null;
     body.warnings = list as string[];
+  }
+  if (value.version !== undefined) {
+    if (value.version !== null && (typeof value.version !== "string" || !RELEASE_VERSION_RE.test(value.version))) return null;
+    body.version = value.version;
   }
   return body;
 }
@@ -144,5 +154,6 @@ export async function probeBackend(baseUrl: string, options: ProbeOptions = {}):
   if (body.checks.database.kind === "local_json_store") result.databaseKind = "local_json_store";
   if (body.restrictions?.length) result.restrictions = body.restrictions;
   if (body.warnings?.length) result.warnings = body.warnings;
+  if (body.version !== undefined) result.version = body.version;
   return result;
 }

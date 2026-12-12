@@ -57,6 +57,9 @@ def test_restricted_mode_is_ready_and_honest(server, monkeypatch):
     for item in ("suricata_live_engine_blocked", "zeek_live_engine_blocked", "production_ids_blocked",
                  "offline_replay_catalog_unavailable"):
         assert item in body["restrictions"]
+    # Phase 4J: the one release version (apps/web/package.json), never a path.
+    import release_version
+    assert body["version"] == release_version.source_version(Path(srv_mod.__file__).resolve().parents[2])
     # Unauthenticated probe exposes no paths or secrets.
     assert str(port) not in json.dumps(body) and "\\\\" not in json.dumps(body)
 
@@ -195,3 +198,38 @@ def test_low_memory_refuses_replay_before_spawning_a_worker(server, monkeypatch)
     srv.reserve(64)  # 100 MiB above the reserve admits the 64 MiB IDS replay ...
     with pytest.raises(ValueError, match="resource_pressure"):
         srv.reserve(256)  # ... but not a cold 256 MiB model worker
+
+
+# ------------------------------------------------------------------ not distributed excerpts (Phase 4J-R)
+def _catalogue_without_excerpts(root):
+    import showcase
+    from pcap_features import FEATURES, SCHEMA
+
+    directory = root / "showcase"
+    directory.mkdir(parents=True)
+    index = {case: {"sha256": "0" * 64, "packets": 1} for case in ("portscan", "dos", "ddos")}
+    (directory / "index.json").write_text(json.dumps(index), encoding="utf-8")
+    report = {"schema": SCHEMA, "live_eligible": False,
+              "evaluation": {"test": {"macro_f1": 1.0},
+                             "research_artifact": {"sha256": showcase.PIN, "feature_order": list(FEATURES)}}}
+    (directory / "portscan.json").write_text(json.dumps(report), encoding="utf-8")
+    return showcase
+
+
+def test_catalogue_keeps_cases_whose_excerpt_is_not_distributed(tmp_path):
+    showcase = _catalogue_without_excerpts(tmp_path)
+    data = showcase.catalog(tmp_path)
+    assert set(data["cases"]) == {"portscan", "dos", "ddos"}
+    assert all(case["available"] is False and case["sha256"] == "0" * 64 for case in data["cases"].values())
+    assert data["notDistributed"] == ["ddos", "dos", "portscan"]
+    with pytest.raises(showcase.ModelError, match="replay_not_distributed"):
+        showcase.replay("portscan", lambda _stage: None, root=tmp_path)
+
+
+def test_readiness_names_the_not_distributed_excerpts(server, monkeypatch):
+    srv_mod, _, port = server
+    monkeypatch.setattr(srv_mod, "showcase_catalog", lambda: {"cases": {}, "notDistributed": ["portscan"]})
+    status, body = _get(port, "/health/ready")
+    assert status == 200 and body["status"] == "ready"
+    assert "offline_replay_excerpts_not_distributed" in body["restrictions"]
+    assert not any("distribut" in w for w in body.get("warnings", []))  # a design restriction, not a warning

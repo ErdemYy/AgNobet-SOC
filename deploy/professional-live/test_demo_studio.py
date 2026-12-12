@@ -376,3 +376,46 @@ def test_unknown_request_id_style_paths_do_not_reach_the_engines(tmp_path):
     with pytest.raises(ds.DemoError):
         d.analyze_recording(str(uuid.uuid4()))
     assert d.calls == []
+
+
+# ------------------------------------------------------------------ distribution (Phase 4J-R)
+def test_cic_excerpts_are_catalogued_but_not_distributed():
+    by_id = {r["id"]: r for r in ds.RECORDINGS}
+    assert {i for i, r in by_id.items() if r["required"]} == {"lab-fixture", "detection-scenarios"}
+    for rid in ("cicids2017-portscan", "cicids2017-dos", "cicids2017-ddos"):
+        rec = by_id[rid]
+        assert rec["distribution"] == "not_distributed" and rec["required"] is False
+        assert rec["engines"] == ["live_ids_replay"] and len(rec["sha256"]) == 64 and "CIC-IDS2017" in rec["source"]
+        assert "redistribution permitted" not in rec["license"] and "citation" in rec["license"]
+
+
+def _located(present):
+    return lambda rec, roots=None: (Path("x.pcap"), "verified") if rec["id"] in present else (None, "recording_missing")
+
+
+def test_health_judges_only_required_recordings(tmp_path, monkeypatch):
+    monkeypatch.setattr(ds, "locate", _located({"lab-fixture", "detection-scenarios"}))
+    d = studio(tmp_path)
+    checks = {c["id"]: c for c in d.health()["checks"]}
+    assert checks["recordings"] == {"id": "recordings", "ok": True, "detail": []}
+    assert checks["external_recordings"]["ok"] is True and checks["external_recordings"]["optional"] is True
+    assert checks["external_recordings"]["detail"] == {
+        "available": [], "notDistributed": ["cicids2017-portscan", "cicids2017-dos", "cicids2017-ddos"]}
+    recs = {r["id"]: r for r in d.recordings()}
+    assert recs["cicids2017-dos"]["available"] is False and recs["cicids2017-dos"]["distribution"] == "not_distributed"
+    assert recs["lab-fixture"]["required"] is True
+
+
+def test_missing_required_recording_still_fails_health(tmp_path, monkeypatch):
+    monkeypatch.setattr(ds, "locate", _located({"lab-fixture"}))
+    checks = {c["id"]: c for c in studio(tmp_path).health()["checks"]}
+    assert checks["recordings"]["ok"] is False and checks["recordings"]["detail"] == ["detection-scenarios"]
+
+
+def test_a_users_own_cic_copy_is_reported_available_but_still_not_for_offline_engines(tmp_path, monkeypatch):
+    monkeypatch.setattr(ds, "locate", _located({"lab-fixture", "detection-scenarios", "cicids2017-portscan"}))
+    d = studio(tmp_path)
+    checks = {c["id"]: c for c in d.health()["checks"]}
+    assert checks["external_recordings"]["detail"]["available"] == ["cicids2017-portscan"]
+    with pytest.raises(ds.DemoError, match="recording_not_for_offline_engines"):
+        d.analyze_recording("cicids2017-portscan")

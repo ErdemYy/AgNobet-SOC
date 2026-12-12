@@ -216,7 +216,7 @@ C: Senaryo durumları SOC'deki gerçek sinyallerden ve hash ile doğrulanmış k
 **S: Kullandığınız saldırı kayıtları gerçek mi?**
 C: İki tür kayıt var. Bu ayrım arayüzde ve kitte açıkça etiketlenir.
 - **Sentetik lab kayıtları:** Projedeki deterministik üreteçlerle oluşturuldu ve `lab_simulation` olarak etiketlendi. Gerçek Suricata 8.0.8 ve Zeek ile analiz edildi.
-- **CIC-IDS2017 kesitleri:** Kamu veri setidir ve atıf koşuluyla yeniden dağıtılabilir.
+- **CIC-IDS2017 kesitleri:** Kamu veri setinden alınmıştır ve atıf zorunludur. Yayıncı sayfası yeniden dağıtım şartı belirtmediği için bu kesitler ne USB kitine ne de Windows paketine konur; uygulamada "Dağıtıma dahil değil" olarak listelenir ve replay düğmeleri pasiftir; ayrıntı `docs/LISANS-VE-VERI-KAYNAKLARI-TR.md` içindedir.
 
 **S: Zeek sürümü neden bazı kayıtlarda 9.0.1?**
 C: Paketlenmiş iki kayıtlı koşu Zeek 9.0.1 döneminde üretildi. Güncel pin 9.0.2'dir. Kayıtlı sonuçlar oldukları gibi gösterilir ve değiştirilmez.

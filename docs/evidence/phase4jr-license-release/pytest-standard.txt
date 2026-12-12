@@ -1,0 +1,18 @@
+SKIPPED [1] test_ids_engines.py:316: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:244: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:258: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:264: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:271: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:283: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:298: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:318: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:337: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:355: real engine refused: real_engines_not_requested
+SKIPPED [1] test_native_suricata.py:383: real engine refused: real_engines_not_requested
+SKIPPED [1] test_package_policy.py:152: symlink creation needs Developer Mode or elevation
+SKIPPED [1] test_secure_profile.py:259: token does not hold SeRestorePrivilege (standard user): only the refusal applies
+SKIPPED [3] test_suricata_scan_candidate.py:165: real engine refused: real_engines_not_requested
+SKIPPED [1] test_suricata_scan_candidate.py:185: real engine refused: real_engines_not_requested
+SKIPPED [1] test_wsl_zeek.py:262: real engine refused: real_engines_not_requested
+SKIPPED [1] test_wsl_zeek.py:318: real engine refused: real_engines_not_requested
+640 passed, 19 skipped in 85.00s (0:01:24)

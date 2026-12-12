@@ -31,7 +31,10 @@ function catalog(raw: unknown) {
   const extendedNames = isRec(extended) && typeof extended.name_tr === "string" && extended.name_tr.trim() &&
     typeof extended.name_en === "string" && extended.name_en.trim()
     ? { tr: extended.name_tr, en: extended.name_en } : null;
-  return {evaluation: raw.evaluation as unknown as Evaluation, evidence: replay(raw.evidence), extendedNames};
+  // Phase 4J-R: a catalogued case whose input is not distributed (CIC-IDS2017 excerpt) is listed but cannot run.
+  const unavailable = isRec(raw.cases)
+    ? Object.entries(raw.cases).filter(([, info]) => isRec(info) && info.available === false).map(([name]) => name) : [];
+  return {evaluation: raw.evaluation as unknown as Evaluation, evidence: replay(raw.evidence), extendedNames, unavailable};
 }
 
 export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
@@ -47,6 +50,7 @@ export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
   // 404 showcase_unavailable: this installation carries no replay excerpts (e.g. a source checkout).
   const [catalogMissing, setCatalogMissing] = useState(false);
   const [extendedNames, setExtendedNames] = useState<{tr: string; en: string} | null>(null);
+  const [unavailable, setUnavailable] = useState<string[]>([]);
   const tr = locale === "tr";
   const t = ddosShadowLabels[locale];
   const cases: Record<ReplayCase, string> = {
@@ -66,6 +70,7 @@ export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
         setPublished(response.data.evaluation);
         setResult(response.data.evidence);
         setExtendedNames(response.data.extendedNames);
+        setUnavailable(response.data.unavailable);
       }
     });
     return () => controller.abort();
@@ -95,8 +100,12 @@ export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
       : "Evaluate CICIDS2017 excerpts and catalogued target window evidence offline. Results appear in the session evidence."}</p>
     <div className="flex flex-wrap gap-2">
       {Object.entries(cases).map(([key, label]) =>
-        label && <Button disabled={busy || catalogLoading || catalogMissing} key={key} onClick={() => void run(key as ReplayCase)}>{label}</Button>)}
+        label && <Button disabled={busy || catalogLoading || catalogMissing || unavailable.includes(key)} key={key}
+          data-testid={`replay-${key}`} onClick={() => void run(key as ReplayCase)}>{label}</Button>)}
     </div>
+    {unavailable.length > 0 && <Notice tone="warning" testId="replay-not-distributed">{tr
+      ? "Bu kayıtlar dağıtıma dahil değil: CIC-IDS2017 kesitleri bu pakette yok (yayıncı yeniden dağıtım şartı belirtmiyor). Katalog, hash'ler ve geçmiş araştırma sonuçları korunur; ilgili replay'ler burada çalışmaz."
+      : "These recordings are not distributed: the CIC-IDS2017 excerpts are not in this package (the publisher states no redistribution terms). The catalogue, hashes and past research results are kept; those replays cannot run here."}</Notice>}
     {catalogLoading && <Notice>{tr ? "Önceki kanıt yükleniyor." : "Loading previous evidence."}</Notice>}
     {catalogMissing && <Notice tone="warning">{tr
       ? "Bu kurulumda offline replay kataloğu yok; replay çalıştırılamaz. Doğrulanmış paketten bütünlük kontrolüyle eklenebilir (stage_showcase.py)."

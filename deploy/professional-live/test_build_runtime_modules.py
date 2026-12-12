@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from build import API_ORIGIN, RUNTIME_MODULES, check_web_api_origin
+from build import API_ORIGIN, RUNTIME_MODULES, check_no_runtime_disk_cache, check_web_api_origin
 
 HERE = Path(__file__).resolve().parent
 SEPARATELY_COPIED = {"windows_budget.py"}   # copied from deploy/professor-demo by build.py
@@ -139,3 +139,18 @@ def test_standalone_relocation_fails_closed_on_unexpected_paths(tmp_path, case):
     with pytest.raises(ValueError, match=match):
         relocate_standalone_paths(project, dist, BUILD_ROOT)
     assert (project / "server.js").read_bytes() == before  # nothing written on refusal
+
+
+@pytest.mark.parametrize("extra, ok", [
+    ({"experimental": {"isrFlushToDisk": False}, "images": {"unoptimized": True}}, True),
+    ({}, False),                                                                   # Next defaults: writes to disk
+    ({"experimental": {"isrFlushToDisk": True}, "images": {"unoptimized": True}}, False),
+    ({"experimental": {"isrFlushToDisk": False}, "images": {"unoptimized": False}}, False),
+])
+def test_shipped_next_config_never_caches_into_the_install_folder(tmp_path, extra, ok):
+    project, _ = _standalone(tmp_path, extra=extra)
+    if ok:
+        check_no_runtime_disk_cache(project)
+    else:
+        with pytest.raises(ValueError):
+            check_no_runtime_disk_cache(project)

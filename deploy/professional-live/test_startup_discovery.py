@@ -115,3 +115,30 @@ def test_only_an_admin_refresh_with_csrf_discovers(api):
     status, body, _ = req("POST", "/api/v1/windows/live/adapters", {}, ad_cookie, ad_csrf)
     assert status == 200 and calls == ["discover"]
     assert body["dependency"] == "wifi_unavailable" and body["adapters"] == []
+
+
+def test_one_refresh_lists_interfaces_once(tmp_path, monkeypatch):
+    """Phase 4J: a refresh runs `tshark -D` once; its listing serves the physical and the lab adapter."""
+    for name in ("tshark.exe", "dumpcap.exe"):
+        (tmp_path / name).write_bytes(b"")
+    monkeypatch.setattr(capture, "WIRESHARK", tmp_path)
+    guid = "12345678-1234-1234-1234-123456789ABC"
+    calls = []
+
+    def fake_probe(*command):
+        calls.append([Path(str(command[0])).name, *command[1:]])
+        if Path(str(command[0])) == capture.POWERSHELL:
+            return json.dumps({"npcap": "Running", "adapters": [
+                {"id": "{" + guid + "}", "name": "Wi-Fi", "description": "test", "ips": ["192.0.2.10"]}]})
+        if command[1:] == ("-D",):
+            return f"1. \\Device\\NPF_{{{guid}}} (Wi-Fi)\n2. {capture.LAB_DEVICE} (Adapter for loopback traffic capture)\n"
+        if command[1:3] == ("-i", capture.LAB_DEVICE):
+            return "Data link types of interface:\n  NULL (BSD loopback)\n"
+        return "Data link types of interface:\n  EN10MB (Ethernet)\n"
+
+    monkeypatch.setattr(capture, "probe", fake_probe)
+    adapters = capture.discover()
+    assert [c for c in calls if c[0] == "tshark.exe"] == [["tshark.exe", "-D"]]
+    assert sorted(c[2] for c in calls if c[0] == "dumpcap.exe") == sorted([f"\\Device\\NPF_{{{guid}}}", capture.LAB_DEVICE])
+    assert all(c[0] != "dumpcap.exe" or c[3:] == ["-L"] for c in calls)        # listing only, never a capture
+    assert [a["id"] for a in adapters] == [guid.upper(), capture.LAB_ADAPTER_ID] and all(a["ready"] for a in adapters)

@@ -236,8 +236,10 @@ function RecordingRow({ t, locale, r, disabled, onAnalyse }: { t: DemoLabels; lo
       <p className="text-sm">{r.file} <Chip tone="muted">{r.synthetic ? t.pcap.synthetic : t.pcap.publicDataset}</Chip></p>
       <p className="font-mono text-[11px] text-muted">{t.pcap.sha}: {shortSha(r.sha256)} · {formatBytes(r.size, locale)} · {r.packets} {t.pcap.packets}</p>
       <p className="text-[11px] text-muted">{t.pcap.license}: {licenseText(t, r)}</p>
+      {r.distribution === "not_distributed" && <p className="text-[11px] text-muted" data-testid={`not-distributed-${r.id}`}>{t.pcap.notDistributedNote}</p>}
     </div>
     <div className="flex items-center gap-2">
+      {r.distribution === "not_distributed" && <Chip tone="muted">{t.pcap.notDistributed}</Chip>}
       <Chip tone={r.available ? "success" : "muted"}>{r.available ? t.pcap.available : t.pcap.missing}</Chip>
       {offline ? <Button disabled={disabled || !r.available} onClick={() => onAnalyse(r.id)} data-testid={`analyse-${r.id}`}>{t.analyse}</Button>
         : <span className="text-[11px] text-muted">{t.pcap.notOffline}</span>}
@@ -362,12 +364,19 @@ function SocDemo({ t, recorded }: { t: DemoLabels; recorded: Recorded | null }) 
 
 /* ------------------------------------------------------------------ G. Health */
 
+/** Optional external recordings absent from this installation (the CIC-IDS2017 excerpts are never distributed). */
+function notDistributed(c: { detail?: unknown }): number {
+  const detail = c.detail as { notDistributed?: unknown } | undefined;
+  return Array.isArray(detail?.notDistributed) ? detail.notDistributed.length : 0;
+}
+
 function HealthPanel({ t, health }: { t: DemoLabels; health: Health | null }) {
   if (!health) return <Notice tone="warning">{t.unavailable}</Notice>;
   return <div className="space-y-3" data-testid="demo-health">
     <ul>{health.checks.map(c => <li key={c.id} className="soc-system-row" data-testid={`check-${c.id}`} data-ok={c.ok}>
-      <span>{t.health.checks[c.id] ?? c.id}</span>
-      <Chip tone={c.ok ? "success" : "danger"}>{c.id === "internet" ? t.health.notRequired : c.ok ? t.health.ok : t.health.notOk}</Chip>
+      <span>{t.health.checks[c.id] ?? c.id}
+        {c.optional && notDistributed(c) > 0 && <span className="block text-[11px] text-muted" data-testid="external-note">{t.health.externalNote(notDistributed(c))}</span>}</span>
+      <Chip tone={c.optional ? "muted" : c.ok ? "success" : "danger"}>{c.id === "internet" ? t.health.notRequired : c.optional ? t.health.optional : c.ok ? t.health.ok : t.health.notOk}</Chip>
     </li>)}</ul>
     {health.fallbackAvailable && <p className="text-xs text-muted">{t.health.fallbackOn}</p>}
   </div>;

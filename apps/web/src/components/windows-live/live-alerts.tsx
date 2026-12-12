@@ -37,6 +37,7 @@ const L = {
     shadow: "Shadow observations (not alerts)", shadowNote: "Rules that are not validated for alerting, or windows with degraded data quality. They never create incidents.",
     shadowEmpty: "No Shadow observation yet.", abstained: "Abstained", shadowDecision: "Shadow",
     replay: "Offline replay (admin)", replayNote: "Replays a fixed, checksum-verified capture through the same pipeline. Results are labelled offline_replay.",
+    notDistributed: "Not distributed: the CIC-IDS2017 excerpts are not part of this package (the publisher states no redistribution terms), so these replays cannot run here.",
     replayResult: (c: string, s: number, a: number) => `${c}: ${s} signal(s), ${a} alert(s). Not counted as live.`,
     notify: "Browser notifications for new live alerts", notifyDenied: "The browser blocked notifications.",
     capture: "Capture", pipeline: (p: number, s: number) => `${p.toLocaleString("en")} packets · ${s} signal(s)`,
@@ -64,6 +65,7 @@ const L = {
     shadow: "Shadow gözlemleri (alarm değil)", shadowNote: "Alarm için doğrulanmamış kurallar veya veri kalitesi düşük pencereler. Asla olay oluşturmaz.",
     shadowEmpty: "Henüz Shadow gözlemi yok.", abstained: "Çekimser", shadowDecision: "Shadow",
     replay: "Offline replay (yönetici)", replayNote: "Sabit ve özeti doğrulanmış bir kaydı aynı hattan geçirir. Sonuçlar offline_replay olarak etiketlenir.",
+    notDistributed: "Bu kayıtlar dağıtıma dahil değil: CIC-IDS2017 kesitleri bu pakette yok (yayıncı yeniden dağıtım şartı belirtmiyor), bu yüzden bu replay'ler burada çalışamaz.",
     replayResult: (c: string, s: number, a: number) => `${c}: ${s} sinyal, ${a} alarm. Canlı sayılmaz.`,
     notify: "Yeni canlı alarmlar için tarayıcı bildirimi", notifyDenied: "Tarayıcı bildirimleri engelledi.",
     capture: "Yakalama", pipeline: (p: number, s: number) => `${p.toLocaleString("tr")} paket · ${s} sinyal`,
@@ -214,8 +216,10 @@ export function LiveAlerts({ locale }: { locale: Locale }) {
       <h3 className="font-medium">{t.replay}</h3>
       <p className="text-sm text-muted">{t.replayNote}</p>
       <div className="flex flex-wrap gap-2">
-        {REPLAY_CASES.map((c) => <Button key={c} loading={busy === `replay:${c}`} disabled={busy !== ""} onClick={() => void replay(c)} data-testid={`ids-replay-${c}`}>{c}</Button>)}
+        {REPLAY_CASES.map((c) => <Button key={c} loading={busy === `replay:${c}`} disabled={busy !== "" || status?.replayAvailable[c] === false}
+          onClick={() => void replay(c)} data-testid={`ids-replay-${c}`} data-available={status ? String(status.replayAvailable[c]) : undefined}>{c}</Button>)}
       </div>
+      {status && REPLAY_CASES.some((c) => !status.replayAvailable[c]) && <Notice tone="warning" testId="ids-replay-not-distributed">{t.notDistributed}</Notice>}
       {replayNote && <Notice testId="ids-replay-result">{replayNote}</Notice>}
     </div>}
   </section>;

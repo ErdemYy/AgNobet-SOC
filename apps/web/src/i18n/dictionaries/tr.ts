@@ -83,6 +83,13 @@ export const tr = {
       unknown: "Bilinmiyor",
       not_used: "Bu profilde kullanılmıyor",
     },
+    about: {
+      title: "Hakkında · AğNöbet sürümü",
+      ui: "Arayüz",
+      api: "Sunucu",
+      unknown: "bilinmiyor",
+      mismatch: "Arayüz ve sunucu sürümü farklı: kurulum karışık veya eksik olabilir. Paketi yeniden çıkarın.",
+    },
     restrictionsTitle: "Tasarım gereği kapalı yetenekler",
     restrictions: {
       suricata_live_engine_blocked: "Canlı Suricata motoru kapalı (yalnız doğrulanmış çevrimdışı çıktı)",

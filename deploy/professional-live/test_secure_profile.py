@@ -196,11 +196,73 @@ def test_real_wrong_user_sid_fails_closed_without_a_directory(tmp_path):
     assert err.value.code == "user_sid_mismatch" and not root.exists()
 
 
-def test_real_windows_refuses_a_foreign_owner_too(tmp_path):
-    """Second line of defence: the OS itself will not create a directory owned by an unrelated SID."""
+class _Luid(ctypes.Structure):
+    _fields_ = [("LowPart", wintypes.DWORD), ("HighPart", wintypes.LONG)]
+
+
+class _TokenPrivilege(ctypes.Structure):
+    _fields_ = [("PrivilegeCount", wintypes.DWORD), ("Luid", _Luid), ("Attributes", wintypes.DWORD)]
+
+
+def _set_restore_privilege(enabled: bool) -> bool | None:
+    """Set SeRestorePrivilege on this process token; return its previous state (None: the token does not hold it).
+
+    Only this test process's own token changes, and the caller puts the previous state back."""
+    adv = ctypes.WinDLL("advapi32", use_last_error=True)
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.GetCurrentProcess.restype = wintypes.HANDLE
+    adv.OpenProcessToken.argtypes = [wintypes.HANDLE, wintypes.DWORD, ctypes.POINTER(wintypes.HANDLE)]
+    adv.LookupPrivilegeValueW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR, ctypes.POINTER(_Luid)]
+    adv.AdjustTokenPrivileges.argtypes = [wintypes.HANDLE, wintypes.BOOL, ctypes.POINTER(_TokenPrivilege),
+                                          wintypes.DWORD, ctypes.POINTER(_TokenPrivilege), ctypes.POINTER(wintypes.DWORD)]
+    token = wintypes.HANDLE()
+    assert adv.OpenProcessToken(k32.GetCurrentProcess(), 0x0020 | 0x0008, ctypes.byref(token))  # ADJUST | QUERY
+    try:
+        luid = _Luid()
+        assert adv.LookupPrivilegeValueW(None, "SeRestorePrivilege", ctypes.byref(luid))
+        new, old, size = _TokenPrivilege(1, luid, 0x2 if enabled else 0), _TokenPrivilege(), wintypes.DWORD()
+        ok = adv.AdjustTokenPrivileges(token, False, ctypes.byref(new), ctypes.sizeof(old), ctypes.byref(old),
+                                       ctypes.byref(size))
+        if not ok or ctypes.get_last_error() == 1300:                   # ERROR_NOT_ALL_ASSIGNED: not held
+            return None
+        return bool(old.PrivilegeCount and old.Attributes & 0x2)
+    finally:
+        k32.CloseHandle(token)
+
+
+@pytest.fixture
+def restore_privilege():
+    """Yields the token's original SeRestorePrivilege state; afterwards restores it exactly."""
+    original = _set_restore_privilege(False)
+    if original is not None:
+        _set_restore_privilege(original)
+    yield original
+    if original is not None:
+        _set_restore_privilege(original)
+
+
+def test_real_windows_refuses_a_foreign_owner_without_restore_privilege(tmp_path, restore_privilege):
+    """Second line of defence: without an ENABLED SeRestorePrivilege, Windows will not create a directory owned by
+    an unrelated SID. A standard token does not hold the privilege; an elevated one holds it disabled, and some
+    shells (MSYS/Cygwin, e.g. Git Bash) enable it at start, so it is switched off here for this check and restored."""
+    if restore_privilege is not None:
+        assert _set_restore_privilege(False) is not None
     with pytest.raises(sp.ProfileSecurityError) as err:
         sp._create_with_dacl(tmp_path / "p", sp.expected_sddl("S-1-5-21-1-2-3-4242"))
     assert err.value.code == "profile_create_failed" and not (tmp_path / "p").exists()
+
+
+def test_real_windows_honours_an_enabled_restore_privilege(tmp_path, restore_privilege):
+    """The same call with SeRestorePrivilege ENABLED is allowed by Windows (documented OS behaviour). This is why
+    the product's own check (user_sid_mismatch, before any directory is created) is the first line of defence."""
+    if restore_privilege is None:
+        pytest.skip("token does not hold SeRestorePrivilege (standard user): only the refusal applies")
+    assert _set_restore_privilege(True) is not None
+    assert sp._create_with_dacl(tmp_path / "p", sp.expected_sddl("S-1-5-21-1-2-3-4242")) is True
+    assert sp.parse_sddl(sp.read_sddl(tmp_path / "p"))["owner"] == "S-1-5-21-1-2-3-4242"
+    with pytest.raises(sp.ProfileSecurityError) as err:                 # the product still refuses it
+        sp.ensure_profile(tmp_path / "q", user_sid="S-1-5-21-1-2-3-4242")
+    assert err.value.code == "user_sid_mismatch" and not (tmp_path / "q").exists()
 
 
 def test_real_secure_profile_is_not_secure_for_another_user_sid(tmp_path, user):

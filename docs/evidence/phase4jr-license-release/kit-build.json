@@ -1,0 +1,51 @@
+{
+  "audit": {
+    "files": 42,
+    "pcaps": [
+      "agnobet-detection-scenarios.pcap",
+      "agnobet-lab-fixture.pcap"
+    ],
+    "problems": 0
+  },
+  "evidence": [
+    "Agnobet-SOC-Delivery-v1.3.0-rc2-Windows.zip.sha256",
+    "build-result.json",
+    "verify-clean-install.json",
+    "gates.json",
+    "negative.json",
+    "secret-scan.json"
+  ],
+  "pcapWithheld": [
+    "cicids2017-portscan",
+    "cicids2017-dos",
+    "cicids2017-ddos"
+  ],
+  "out": "<home>\\AgNobet-Phase4JR-20261212\\AGNOBET-DEMO-KIT",
+  "files": 40,
+  "pcapIncluded": [
+    "lab-fixture",
+    "detection-scenarios"
+  ],
+  "recordingsAvailable": [
+    "lab-fixture",
+    "detection-scenarios",
+    "cicids2017-portscan",
+    "cicids2017-dos",
+    "cicids2017-ddos"
+  ],
+  "reports": [
+    "AGNOBET_DEMO_STUDIO_FINAL_TR.md",
+    "AGNOBET_PHASE4C_FINAL_INTEGRATION_TR.md",
+    "AGNOBET_PHASE4C_LIVE_PREFLIGHT_TR.md",
+    "AGNOBET_THREAT_DETECTION_PHASE5A_TR.md",
+    "AGNOBET_THREAT_DETECTION_PHASE5B_TR.md",
+    "AGNOBET_SURICATA_NATIVE_WINDOWS_PHASE2_TR.md",
+    "AGNOBET_ZEEK_REAL_ENGINE_PHASE3C_TR.md",
+    "AGNOBET_FINAL_WINDOWS_PACKAGE_ACCEPTANCE_TR.md",
+    "AGNOBET_PHASE4I_R_WINDOWS_RC2_ACCEPTANCE_TR.md"
+  ],
+  "pdf": {
+    "presentation/AGNOBET_DEMO_REHBERI_TR.pdf": "ok",
+    "docs/SUNUM-REHBERI-TR.pdf": "ok"
+  }
+}

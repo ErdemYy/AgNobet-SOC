@@ -119,12 +119,15 @@ def test_real_pins_match_the_recording_catalogue():
     assert pp.ALLOWED_PCAPS["app/fixtures/agnobet-lab-fixture.pcap"] == by_file["agnobet-lab-fixture.pcap"]
     assert pp.ALLOWED_PCAPS["app/fixtures/agnobet-detection-scenarios.pcap"] == \
         by_file["agnobet-detection-scenarios.pcap"]
-    # Exact paths only: every allowlisted PCAP is a catalogue recording at its packaged location.
-    assert len(pp.ALLOWED_PCAPS) == 5 and not any("*" in k or "?" in k for k in pp.ALLOWED_PCAPS)
-    packaged = {f"app/{p}" for r in ds.RECORDINGS for p in r["paths"] if not p.startswith("@repo")}
-    assert set(pp.ALLOWED_PCAPS) <= packaged | {f"app/showcase/{n}.pcap" for n in ("portscan", "dos", "ddos")}
-    for name in ("portscan", "dos", "ddos"):
-        assert pp.ALLOWED_PCAPS[f"app/showcase/{name}.pcap"] == by_file[f"{name}.pcap"]
+    # Exact paths only: only the two packaged project recordings may ship (Phase 4J-R).
+    assert len(pp.ALLOWED_PCAPS) == 2 and not any("*" in k or "?" in k for k in pp.ALLOWED_PCAPS)
+    packaged = {f"app/{p}" for r in ds.RECORDINGS if r["distribution"] == "packaged"
+                for p in r["paths"] if not p.startswith("@repo")}
+    assert set(pp.ALLOWED_PCAPS) <= packaged
+    # Every catalogue recording that is not distributed is withheld by its exact hash and size.
+    withheld = {r["sha256"]: (r["id"], r["size"]) for r in ds.RECORDINGS if r["distribution"] == "not_distributed"}
+    assert withheld == pp.WITHHELD_PCAPS and len(withheld) == 3
+    assert not set(withheld) & set(pp.ALLOWED_PCAPS.values())
 
 
 # ------------------------------------------------------------------ paths, links, collisions
@@ -279,3 +282,69 @@ def test_detection_scenarios_pin_is_exact_and_narrow(tmp_path):
     assert codes(exc) == {("pcap_pin_mismatch", "app/fixtures/agnobet-detection-scenarios.pcap"),
                           ("pcap_not_allowlisted", "app/fixtures/agnobet-detection-scenarios-2.pcap"),
                           ("pcap_not_allowlisted", "app/showcase/agnobet-detection-scenarios.pcap")}
+
+
+# ------------------------------------------------------------------ CIC-IDS2017 excerpts are never shipped (Phase 4J-R)
+
+CIC_LOOKALIKE = PCAP_MAGIC + b"cic-excerpt-stand-in"
+
+
+@pytest.fixture
+def withheld_stand_in(monkeypatch):
+    """Withhold a small stand-in exactly like the real CIC pins (same mechanism: size + SHA-256)."""
+    digest = hashlib.sha256(CIC_LOOKALIKE).hexdigest()
+    monkeypatch.setattr(pp, "WITHHELD_PCAPS", {**pp.WITHHELD_PCAPS, digest: ("stand-in", len(CIC_LOOKALIKE))})
+    monkeypatch.setattr(pp, "WITHHELD_SIZES", pp.WITHHELD_SIZES | {len(CIC_LOOKALIKE)})
+    return digest
+
+
+@pytest.mark.parametrize("rel", ["app/showcase/portscan.pcap", "app/showcase/dos.pcap", "app/fixtures/x.pcap",
+                                 "app/web/public/renamed.bin", "app/docs/excerpt.txt"])
+def test_withheld_excerpt_is_refused_under_any_path_or_extension(tmp_path, withheld_stand_in, rel):
+    clean_stage(tmp_path)
+    write(tmp_path, rel, CIC_LOOKALIKE)
+    with pytest.raises(pp.PackagePolicyError) as exc:
+        audit(tmp_path)
+    assert codes(exc) == {("pcap_redistribution_withheld", rel)}
+
+
+def test_former_showcase_allowlist_entries_are_gone(tmp_path):
+    for name in ("portscan", "dos", "ddos"):
+        assert f"app/showcase/{name}.pcap" not in pp.ALLOWED_PCAPS
+    clean_stage(tmp_path)
+    write(tmp_path, "app/showcase/portscan.pcap", PCAP_MAGIC)           # any capture there is now unlisted
+    with pytest.raises(pp.PackagePolicyError) as exc:
+        audit(tmp_path)
+    assert codes(exc) == {("pcap_not_allowlisted", "app/showcase/portscan.pcap")}
+
+
+REAL_SHOWCASE = Path(__file__).resolve().parent / "showcase"
+
+
+@pytest.mark.skipif(not (REAL_SHOWCASE / "portscan.pcap").is_file(), reason="no local CIC-IDS2017 excerpt to test with")
+def test_real_cic_excerpts_are_refused_even_renamed(tmp_path):
+    clean_stage(tmp_path)
+    expected = set()
+    for name in ("portscan", "dos", "ddos"):
+        source = REAL_SHOWCASE / f"{name}.pcap"
+        if source.is_file():
+            write(tmp_path, f"app/showcase/{name}.pcap", source.read_bytes())
+            write(tmp_path, f"app/assets/{name}.dat", source.read_bytes())
+            expected |= {("pcap_redistribution_withheld", f"app/showcase/{name}.pcap"),
+                         ("pcap_redistribution_withheld", f"app/assets/{name}.dat")}
+    with pytest.raises(pp.PackagePolicyError) as exc:
+        audit(tmp_path)
+    assert codes(exc) == expected
+
+
+def test_archive_refuses_withheld_bytes_even_if_the_audit_were_bypassed(tmp_path, monkeypatch, withheld_stand_in):
+    """Second, independent gate on the exact bytes that would enter the archive."""
+    import build
+
+    stage = clean_stage(tmp_path / "stage")
+    write(stage, "app/showcase/portscan.pcap", CIC_LOOKALIKE)
+    monkeypatch.setattr(build.package_policy, "audit", lambda source: {"bypassed": True})
+    out = tmp_path / "out.zip"
+    with pytest.raises(ValueError, match="Withheld CIC-IDS2017 excerpt"):
+        build.archive(stage, out, tmp_path / "extracted")
+    assert not out.exists() and not (tmp_path / "extracted").exists()

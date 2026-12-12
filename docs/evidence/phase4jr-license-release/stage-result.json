@@ -1,0 +1,19 @@
+{
+ "policy": {
+  "policy": "agnobet-package-policy-v1",
+  "files": 3448,
+  "bytes": 315879205,
+  "pcaps": [
+   "app/fixtures/agnobet-detection-scenarios.pcap",
+   "app/fixtures/agnobet-lab-fixture.pcap"
+  ]
+ },
+ "release": {
+  "schema": "agnobet-release-v1",
+  "product": "AgNobet SOC Delivery",
+  "version": "1.3.0-rc.3",
+  "packageLabel": "v1.3.0-rc3",
+  "archiveName": "Agnobet-SOC-Delivery-v1.3.0-rc3-Windows.zip",
+  "versionSource": "apps/web/package.json"
+ }
+}

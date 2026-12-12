@@ -336,6 +336,8 @@ def test_http_ids_routes_rbac_csrf_replay_and_dedup(tmp_path, monkeypatch):
     (showcase / "dos.pcap").write_bytes(benign)
     cases = {name: {"sha256": hashlib.sha256(data).hexdigest(), "packets": 1, "captureMd5": "-"}
              for name, data in (("portscan", scan), ("dos", benign))}
+    # Phase 4J-R: a catalogued case whose excerpt is not distributed stays listed but cannot run.
+    cases["ddos"] = {"sha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974", "packets": 17033}
     monkeypatch.setattr(srv_mod, "ROOT", tmp_path / "app")
     monkeypatch.setattr(srv_mod, "showcase_catalog", lambda: {"cases": cases})
     monkeypatch.setattr(srv_mod, "API_PORT", 0)
@@ -382,6 +384,9 @@ def test_http_ids_routes_rbac_csrf_replay_and_dedup(tmp_path, monkeypatch):
         assert req("GET", "/api/v1/windows/ids", cookie=admin, host="evil.example")[0] in (400, 403, 421)
         status = req("GET", "/api/v1/windows/ids", cookie=analyst)[1]
         assert status["engines"] == {"suricata": "blocked", "zeek": "blocked"}
+        assert status["replayAvailable"] == {"portscan": True, "dos": True, "ddos": False}
+        assert req("POST", "/api/v1/windows/ids/replay", {"case": "ddos"}, admin, admin_csrf)[:2] == \
+            (409, {"error": "replay_not_distributed"})
         assert status["engine"]["alerts"]["live"]["total"] == 0
         assert req("POST", "/api/v1/windows/ids/replay", {"case": "portscan"}, analyst, analyst_csrf)[0] == 403
         assert req("POST", "/api/v1/windows/ids/replay", {"case": "portscan"}, admin, None)[0] == 403

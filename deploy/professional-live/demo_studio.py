@@ -46,8 +46,9 @@ PCAP_MAGIC = {b"\xd4\xc3\xb2\xa1": "<", b"\xa1\xb2\xc3\xd4": ">", b"\x4d\x3c\xb2
 LINKTYPES = {0: "null", 1: "ethernet", 101: "raw", 113: "linux_sll", 228: "ipv4", 229: "ipv6", 276: "linux_sll2"}
 REPO = soc_engine.REPO_ROOT
 APP = soc_engine.SOURCE_DIR
-CIC_LICENSE = ("UNB CIC: redistribution permitted with citation of the CIC-IDS2017 dataset and Sharafaldin, "
-               "Lashkari, Ghorbani, ICISSP 2018 (https://www.unb.ca/cic/datasets/ids-2017.html)")
+# Checked against the publisher's page on 2026-12-12: a citation is required; no redistribution terms are stated.
+CIC_LICENSE = ("UNB CIC: citation of the CIC-IDS2017 dataset and Sharafaldin, Lashkari, Ghorbani, ICISSP 2018 required; "
+               "the publisher states no redistribution terms (https://www.unb.ca/cic/datasets/ids-2017.html)")
 
 # Recordings that already exist in this project. Nothing here is invented: each has a pinned SHA-256 and the
 # places it can be found (source checkout, packaged runtime, showcase build).
@@ -81,6 +82,14 @@ RECORDINGS = (
      "source": "CIC-IDS2017 (UNB CIC), 2017-07-07 DDoS excerpt", "license": CIC_LICENSE,
      "engines": ["live_ids_replay"], "paths": ("showcase/ddos.pcap",)},
 )
+# Distribution (Phase 4J-R). "packaged": the project's own synthetic recordings, required by Demo Studio and shipped
+# in the Windows package. "not_distributed": CIC-IDS2017 excerpts, kept in the catalogue (hash, source, research
+# history) but never redistributed: optional, present only where the user placed a permitted copy themselves.
+DISTRIBUTION = {"lab-fixture": "packaged", "detection-scenarios": "packaged", "cicids2017-portscan": "not_distributed",
+                "cicids2017-dos": "not_distributed", "cicids2017-ddos": "not_distributed"}
+for _rec in RECORDINGS:
+    _rec["distribution"] = DISTRIBUTION[_rec["id"]]
+    _rec["required"] = _rec["distribution"] == "packaged"
 BY_SHA = {r["sha256"]: r for r in RECORDINGS}
 
 # kind: "signals" (all rules must be present in the SOC), "normal", "soc", "shadow", "live".
@@ -287,7 +296,8 @@ class DemoStudio:
         for rec in RECORDINGS:
             path, state = locate(rec, self.roots)
             out.append({k: rec[k] for k in ("id", "file", "sha256", "size", "packets", "origin", "classification",
-                                             "synthetic", "source", "license", "engines")}
+                                             "synthetic", "source", "license", "engines", "distribution",
+                                             "required")}
                        | {"available": path is not None, "integrity": state,
                           "inSoc": any(r["pcap_sha256"] == rec["sha256"] for r in self.soc.runs.values())})
         return out
@@ -402,8 +412,13 @@ class DemoStudio:
             {"id": "zeek", "ok": engines.get("engines", {}).get("zeek", {}).get("state") == "ready",
              "detail": engines.get("engines", {}).get("zeek", {}).get("reason")},
             {"id": "memory", "ok": memory == "ok", "detail": memory},
-            {"id": "recordings", "ok": all(r["available"] for r in recordings),
-             "detail": [r["id"] for r in recordings if not r["available"]]},
+            # Only the two packaged project recordings decide health; the CIC-IDS2017 excerpts are optional and
+            # their absence is the expected state of a package (not distributed), never a failure.
+            {"id": "recordings", "ok": all(r["available"] for r in recordings if r["required"]),
+             "detail": [r["id"] for r in recordings if r["required"] and not r["available"]]},
+            {"id": "external_recordings", "ok": True, "optional": True,
+             "detail": {"available": [r["id"] for r in recordings if not r["required"] and r["available"]],
+                        "notDistributed": [r["id"] for r in recordings if not r["required"] and not r["available"]]}},
             {"id": "recorded_results", "ok": recorded is not None,
              "detail": "verified" if recorded else "recorded_results_unverified"},
             {"id": "soc", "ok": len(self.soc.incidents_by_id) > 0, "detail": len(self.soc.incidents_by_id)},

@@ -26,7 +26,7 @@ export const landingTr = {
       primaryCta: "Platformu Keşfet",
       secondaryCta: "Teknik Mimari",
       annotations: [
-        { k: "MOTORLAR", v: "Suricata 8.0.8 · Zeek 9.0.1" },
+        { k: "MOTORLAR", v: "Suricata 8.0.8 · Zeek 9.0.2" },
         { k: "TESPİT", v: "6 açıklanabilir dedektör" },
         { k: "DURUM", v: "Yerel geliştirme yapısı" },
       ],
@@ -232,7 +232,7 @@ export const landingTr = {
       title: "SIK SORULAN SORULAR.",
       items: [
         { q: "AğNöbet nedir?", tag: "ÜRÜN", a: "Ağ trafiği kayıtlarını analiz eden, şüpheli davranışları ilişkilendiren ve analist incelemesi için kanıta dayalı olay dosyaları oluşturan bir Ağ Tespit ve Müdahale (NDR) platformudur. Şu anda yerel geliştirme aşamasındadır." },
-        { q: "Hangi telemetriyi analiz ediyor?", tag: "TELEMETRİ", a: "Yetkili PCAP kayıtlarını Suricata 8.0.8 ve Zeek 9.0.1 ile işler: bağlantı, DNS, HTTP, TLS, SSH ve uyarı kayıtları. Canlı ağ yakalama ve sensörden kayıt gönderimi henüz yoktur." },
+        { q: "Hangi telemetriyi analiz ediyor?", tag: "TELEMETRİ", a: "Yetkili PCAP kayıtlarını Suricata 8.0.8 ve güncel doğrulanmış Zeek 9.0.2 ile işler: bağlantı, DNS, HTTP, TLS, SSH ve uyarı kayıtları. Arşivdeki kayıtlı analizler daha önce Zeek 9.0.1 ile üretilmiştir ve olduğu gibi gösterilir. Canlı ağ yakalama ve sensörden kayıt gönderimi henüz yoktur." },
         { q: "Tehditler nasıl tespit ediliyor?", tag: "TESPİT", a: "Altı açıklanabilir davranış dedektörü sürümlü eşiklerle sinyal üretir; tehdit istihbaratı eşleşmeleri bağlam ekler; korelasyon kuralları sinyalleri olay dosyalarında birleştirir. Her sinyal bir göstergedir, hüküm değildir." },
         { q: "Saldırıları otomatik olarak engelliyor mu?", tag: "MÜDAHALE", a: "Hayır. AğNöbet engelleme, host izolasyonu veya herhangi bir otomatik müdahale yapmaz. Olaylar bir analistin incelemesi ve kararı için hazırlanır." },
         { q: "Makine öğrenmesi neye katkı sağlıyor?", tag: "ML", a: "Araştırma ve gölge modda çalışır: kalibre edilmiş skorlar, SHAP açıklamaları, host temel çizgileri ve kayma ölçümü. Hiçbir model etkin değildir ve ML çıktısı sinyal veya olay oluşturmaz." },

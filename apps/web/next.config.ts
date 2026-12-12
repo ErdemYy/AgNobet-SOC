@@ -29,7 +29,10 @@ const windowsLive = process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1";
 
 const nextConfig: NextConfig = {
   distDir,
-  ...(windowsLive ? { output: "standalone" } : {}),
+  // Windows package (Phase 4J): the install folder must stay read-only at run time. Next would otherwise write its
+  // ISR/route cache (server/route-cache, e.g. the icon.svg metadata route) and the image optimizer cache
+  // (cache/images) under distDir. Keep the route cache in memory only and serve images as shipped (local files).
+  ...(windowsLive ? { output: "standalone", experimental: { isrFlushToDisk: false }, images: { unoptimized: true } } : {}),
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: { root: repoRoot },

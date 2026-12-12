@@ -13,9 +13,11 @@ export type Scenario = {
 export type Recording = {
   id: string; file: string; sha256: string; size: number; packets: number; origin: string; classification: string;
   synthetic: boolean; source: string; license: string; engines: string[]; available: boolean; integrity: string; inSoc: boolean;
+  /** Phase 4J-R: "not_distributed" recordings (CIC-IDS2017 excerpts) are catalogued but never shipped. */
+  distribution?: "packaged" | "not_distributed"; required?: boolean;
 };
 export type Catalog = { scenarios: Scenario[]; recordings: Recording[]; internetRequired: false; maxUploadBytes: number };
-export type Condition = { id: string; ok: boolean; detail?: unknown };
+export type Condition = { id: string; ok: boolean; detail?: unknown; optional?: boolean };
 export type LiveLab = { conditions: Condition[]; startEnabled: boolean; requiresAdmin: boolean; requiresExplicitConsent: boolean; armed: boolean; pipelineState: string | null };
 export type Health = { checks: Condition[]; liveLab: LiveLab; fallbackAvailable: boolean; analysisAvailable: boolean };
 export type RunSummary = { runId: string; origin: string; classification: string; pcapSha256: string; events: number;
@@ -39,7 +41,8 @@ export function parseCatalog(v: unknown): Catalog | null {
     typeof s.status === "string" && STATUSES.has(s.status) && strs(s.reasons) && strs(s.mitre) && strs(s.rules) && strs(s.links) &&
     isRec(s.verified) && typeof s.source === "string" && s.source !== "live");
   const recordings = v.recordings.every(r => isRec(r) && typeof r.id === "string" && typeof r.sha256 === "string" &&
-    /^[0-9a-f]{64}$/.test(r.sha256) && typeof r.available === "boolean" && typeof r.synthetic === "boolean" && r.origin !== "live");
+    /^[0-9a-f]{64}$/.test(r.sha256) && typeof r.available === "boolean" && typeof r.synthetic === "boolean" && r.origin !== "live" &&
+    (r.distribution === undefined || r.distribution === "packaged" || r.distribution === "not_distributed"));
   return scenarios && recordings ? v as unknown as Catalog : null;
 }
 
