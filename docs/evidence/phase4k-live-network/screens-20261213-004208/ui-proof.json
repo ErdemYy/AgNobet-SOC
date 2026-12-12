@@ -1,0 +1,153 @@
+{
+  "checks": {
+    "UI-tr-1366x768-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-tr-1920x1080-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-tr-2560x1440-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-en-1366x768-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-en-1920x1080-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-en-2560x1440-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-idle-and-recorded": {
+      "status": "PASS",
+      "shots": 8
+    },
+    "UI-physical-gates-blocked": {
+      "status": "PASS"
+    },
+    "UI-start-lab-through-controls": {
+      "status": "PASS"
+    },
+    "UI-tr-stream": {
+      "status": "PASS",
+      "state": "stream"
+    },
+    "UI-tr-adapter-locked-while-running": {
+      "status": "PASS"
+    },
+    "UI-en-stream": {
+      "status": "PASS",
+      "state": "stream"
+    },
+    "UI-en-adapter-locked-while-running": {
+      "status": "PASS"
+    },
+    "UI-isolated-lab": {
+      "status": "PASS"
+    },
+    "UI-analyst-restricted": {
+      "status": "PASS"
+    }
+  },
+  "shots": [
+    {
+      "name": "tr-1366x768-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1920x1080-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1920x1080-recorded-demo.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-2560x1440-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1366x768-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1920x1080-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1920x1080-recorded-demo.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-2560x1440-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-physical-gates-blocked.png"
+    },
+    {
+      "name": "en-physical-gates-blocked.png"
+    },
+    {
+      "name": "tr-1366x768-isolated-lab.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1920x1080-isolated-lab.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-chart-pps-tooltip.png"
+    },
+    {
+      "name": "tr-2560x1440-isolated-lab.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1366x768-isolated-lab.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1920x1080-isolated-lab.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-chart-pps-tooltip.png"
+    },
+    {
+      "name": "en-2560x1440-isolated-lab.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1920x1080-analyst-lab.png",
+      "horizontalOverflowPx": 0
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+  ],
+  "pageErrors": [],
+  "external": [],
+  "browser": "158.0.8127.18",
+  "throttled": [
+    "/api/v1/live/stream",
+    "/api/v1/live/stream",
+    "/api/v1/live/stream",
+    "/api/v1/live/stream",
+    "/api/v1/live/stream",
+    "/api/v1/live/stream",
+    "/api/v1/live/stream"
+  ]
+}

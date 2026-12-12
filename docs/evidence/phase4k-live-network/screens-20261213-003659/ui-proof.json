@@ -1,0 +1,94 @@
+{
+  "checks": {
+    "UI-tr-1366x768-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-tr-1920x1080-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-tr-2560x1440-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-en-1366x768-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-en-1920x1080-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-en-2560x1440-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-idle-and-recorded": {
+      "status": "PASS",
+      "shots": 8
+    },
+    "UI-start-lab-through-controls": {
+      "status": "PASS"
+    },
+    "UI-tr-stream": {
+      "status": "PASS",
+      "state": "stream"
+    }
+  },
+  "shots": [
+    {
+      "name": "tr-1366x768-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1920x1080-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1920x1080-recorded-demo.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-2560x1440-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1366x768-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1920x1080-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1920x1080-recorded-demo.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-2560x1440-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1366x768-isolated-lab.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1920x1080-isolated-lab.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-chart-pps-tooltip.png"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+  ],
+  "pageErrors": [],
+  "external": [],
+  "browser": "158.0.8127.18",
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('adapter-physical').first()\u001b[22m\n\u001b[2m    - locator resolved to <label class=\"lns-adapter \" data-testid=\"adapter-physical\">…</label>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    "
+}

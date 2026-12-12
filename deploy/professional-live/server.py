@@ -4,6 +4,7 @@ from collections import deque
 from datetime import UTC, datetime, timedelta
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,7 @@ from uuid import uuid4
 
 from capture import Capture, CaptureError
 from live_alerts import AlertEngine
-from live_measurement import ConsentError, ConsentStore, ValidationStore
+from live_measurement import LAB_PURPOSES, ConsentError, ConsentStore, ValidationStore
 from live_ids import DETECTORS as IDS_DETECTORS, GATES as IDS_GATES, hmac_mask, matrix as ids_matrix, run_replay
 from model_lab import ROOT, ModelError, inputs, registry, validate_fixture
 from model_runtime import ModelRuntime, RuntimeFailure
@@ -32,6 +33,7 @@ import secure_profile
 import release_version
 import demo_studio
 import ids_engines
+import live_network
 from windows_budget import MIB, HOST_RESERVE, COMMIT_RESERVE, keep_running, snapshot
 
 APP_DIR = Path(__file__).resolve().parent  # installed app/ or deploy/professional-live/
@@ -116,6 +118,9 @@ class LabServer(ThreadingHTTPServer):
         self.profile = profile
         self.cicids = cicids_summary(ROOT)
         self.capture = Capture(flow_features=self.cicids is not None)
+        # Network fingerprints are keyed per profile; the key never leaves the profile (Phase 4K).
+        self.capture.network_key = live_network.load_key(profile / "live-network.key")
+        self.live_owner = None  # session token of the administrator who started the current capture
         self.last_replay = None
         self.lock = threading.RLock()
         self.clients = threading.BoundedSemaphore(16)
@@ -147,6 +152,13 @@ class LabServer(ThreadingHTTPServer):
         self.spool_tick_error = None
         threading.Thread(target=self.spool_loop, daemon=True).start()
         self.validation = ValidationStore(profile / "validation")
+        # Live Network Studio (Phase 4K): views over the same capture, alerts and engine health; it starts nothing.
+        self.authorizations = live_network.NetworkAuthorizationStore(profile / "network-authorizations.json")
+        self.studio = live_network.LiveNetworkStudio(
+            capture=self.capture, alerts=self.ids, engines_health=ids_engines.health,
+            npcap_gate=lambda: self.spool.npcap_gate(), authorizations=self.authorizations, ids_matrix=ids_matrix)
+        self.live_guard_stop = threading.Event()
+        threading.Thread(target=self.live_guard_loop, daemon=True).start()
         self.capture.session_sink = self.finish_session
         self.ids_slot = threading.Lock()
         self.ids_cancel = threading.Event()
@@ -167,7 +179,51 @@ class LabServer(ThreadingHTTPServer):
             except Exception as exc:  # noqa: BLE001 - reported in the spool health view, never silent
                 self.spool_tick_error = type(exc).__name__
 
+    def verify_start(self, adapter):
+        """Re-check the gates on the freshly discovered adapter (the network may have changed since the decision)."""
+        npcap = self.spool.npcap_gate()
+        if adapter.get("lab"):
+            decision = live_network.lab_decision(adapter, npcap=npcap)
+            error = "lab_capture_blocked"
+        else:
+            decision = live_network.physical_decision(adapter, authorization=self.authorizations.active(adapter["id"]),
+                                                      npcap=npcap)
+            error = "physical_live_blocked"
+        if not decision["allowed"]:
+            raise CaptureError(error)
+
+    def live_guard_loop(self):
+        while not self.live_guard_stop.wait(1):
+            try:
+                self.live_guard()
+            except Exception:  # noqa: BLE001 - the guard never stops the server; the next tick retries
+                pass
+
+    def live_guard(self):
+        """A capture lives only as long as the administrator session that started it (logout, expiry, revocation)."""
+        state = self.capture.status()["state"]
+        with self.lock:
+            owner = self.live_owner
+            if state not in ("starting", "running"):
+                self.live_owner = None
+                return None
+            if owner is None:
+                return None
+            entry = self.sessions.get(owner)
+            alive = entry is not None and entry[0] > time.monotonic()
+        if not alive:
+            self.capture.stop("session_ended")
+            self.studio.record("session_stopped", reason="session_ended")
+            self.soc.record_audit(actor_type="system", actor_id=None, action="capture.stop", outcome="success",
+                                  details={"reason": "session_ended"})
+            with self.lock:
+                self.live_owner = None
+            return "session_ended"
+        return None
+
     def server_close(self):
+        self.live_guard_stop.set()
+        self.capture.stop("server_shutdown")
         self.spool_stop.set()
         self.spool.shutdown()
         super().server_close()
@@ -246,6 +302,8 @@ class LabServer(ThreadingHTTPServer):
             restrictions.append("offline_replay_catalog_invalid")
         if self.cicids is None:
             restrictions.append("flow_features_unavailable")
+        if not live_network.PHYSICAL_LIVE_ACCEPTED:
+            restrictions.append("physical_live_not_accepted")
         body = {"status": "ready" if store_ok else "not_ready", "mode": "restricted",
                 "version": release_version.runtime_version(APP_DIR, APP_DIR.parents[1]),
                 "checks": {"database": {"status": "up" if store_ok else "down", "kind": "local_json_store"},
@@ -598,10 +656,12 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/health/ready":
             return self.reply(*self.server.readiness())
-        _, session = self.session()
+        token, session = self.session()
         if session is None:
             return self.error(401, "session_expired")
         user = session["user"]
+        if path.startswith("/live/"):
+            return self.live_get(path, token, user)
         if path.startswith("/admin/") and user["role"] != "admin":
             self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="access.admin",
                                          outcome="denied", details={"path": path})
@@ -760,6 +820,63 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, OSError):
             return self.error(503, "local_evidence_unavailable")
         self.error(404, "not_found")
+
+    def live_get(self, path, token, user):
+        """agnobet.live.v1 read views (any signed-in role; detail is role-based) and the SSE stream."""
+        studio = self.server.studio
+        key = hashlib.sha256(token.encode()).hexdigest()
+        if not studio.rate.allow(key):
+            return self.error(429, "rate_limited")
+        if path == "/live/stream":
+            return self.live_stream(token, key, user)
+        if path == "/live/authorizations":
+            if user["role"] != "admin":
+                return self.error(403, "forbidden")
+            return self.reply(200, {"contract": live_network.CONTRACT, "items": self.server.authorizations.list()})
+        if path == "/live/snapshot" or path in live_network.LiveNetworkStudio.VIEWS:
+            try:
+                return self.reply(200, studio.view(path, user["role"]))
+            except (ValueError, OSError):
+                return self.error(503, "local_evidence_unavailable")
+        return self.error(404, "not_found")
+
+    def live_stream(self, token, key, user):
+        """Server-sent events: one snapshot per second for at most STREAM_MAX_SECONDS. The session is checked before
+        every event, so a logout, expiry or revocation ends the stream; connection counts are capped."""
+        studio = self.server.studio
+        if not studio.streams.acquire(key):
+            return self.error(429, "stream_limit")
+        try:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-store, no-transform")
+            self.send_header("X-Accel-Buffering", "no")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            self.wfile.write(b"retry: 2000\n\n")
+            self.wfile.flush()
+            deadline = time.monotonic() + live_network.STREAM_MAX_SECONDS
+            while time.monotonic() < deadline and not self.server.stop_requested.is_set():
+                with self.server.lock:
+                    entry = self.server.sessions.get(token)
+                    alive = entry is not None and entry[0] > time.monotonic()
+                if not alive:
+                    self.wfile.write(b"event: end\ndata: {\"reason\": \"session_ended\"}\n\n")
+                    break
+                data = json.dumps(studio.snapshot(user["role"]), allow_nan=False, ensure_ascii=False)
+                self.wfile.write(b"event: snapshot\ndata: " + data.encode() + b"\n\n")
+                self.wfile.flush()
+                time.sleep(live_network.STREAM_INTERVAL_S)
+            else:
+                self.wfile.write(b"event: end\ndata: {\"reason\": \"stream_lifetime\"}\n\n")
+            self.wfile.flush()
+        except CLIENT_GONE:
+            self.client_gone = True
+        finally:
+            studio.streams.release(key)
+        return None
 
     def _require_csrf_session(self):
         if self.headers.get_all("Origin") != [WEB_ORIGIN]:
@@ -994,7 +1111,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.spool",
                                                  outcome="denied", details={"path": path})
                 return self.error(403, "forbidden")
-            return self.capture_action(path, body, user)
+            return self.capture_action(path, body, user, token)
         try:
             if path == REPLAY:
                 data = showcase_catalog()
@@ -1015,9 +1132,41 @@ class Handler(BaseHTTPRequestHandler):
         except RuntimeFailure as exc:
             self.reply(503, {"error": str(exc), "stage": exc.stage})
 
-    def capture_action(self, path, body, user=None):
+    def live_authorization(self, path, body, user):
+        store = self.server.authorizations
+        if path == "/live/authorizations":
+            adapter = self.server.studio.adapter(body.get("interface")) if isinstance(body, dict) else None
+            code, payload = store.create(body, user, adapter)
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="live.network_authorization",
+                                         outcome="success" if code == 201 else "denied",
+                                         target_type="network_authorization" if code == 201 else None,
+                                         target_id=payload.get("id"),
+                                         details={k: payload[k] for k in ("interface", "scopeKind", "durationMinutes",
+                                                                           "networkCategory", "expiresAt")}
+                                         if code == 201 else {"error": payload.get("error")})
+            return self.reply(code, payload)
+        if path.startswith("/live/authorizations/") and path.endswith("/revoke") and body == {}:
+            auth_id = unquote(path.removeprefix("/live/authorizations/").removesuffix("/revoke"))
+            code, payload = store.revoke(auth_id)
+            if code == 200:
+                self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                             action="live.network_authorization_revoke", outcome="success",
+                                             target_type="network_authorization", target_id=auth_id)
+                selected = self.server.capture.status()
+                if selected.get("captureSource") == "live" and selected.get("selected") == payload.get("interface"):
+                    self.server.capture.stop("authorization_revoked")
+                    self.server.studio.record("session_stopped", reason="authorization_revoked")
+            return self.reply(code, payload)
+        return self.error(404, "not_found")
+
+    def capture_action(self, path, body, user=None, token=None):
         capture = self.server.capture
         spool = self.server.spool
+        if path.startswith("/live/authorizations"):
+            return self.live_authorization(path, body, user)
+        # Contract aliases (agnobet.live.v1) for the same gated start / stop.
+        path = {"/live/session/start": LIVE + "/start", "/live/session/stop": LIVE + "/stop",
+                "/live/adapters/refresh": LIVE + "/adapters"}.get(path, path)
         if path.startswith(IDS + "/spool/"):
             if path == IDS + "/spool/consents":
                 return self.reply(*spool.grant(body, user))
@@ -1033,6 +1182,19 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(404, "not_found")
         try:
             if path == LIVE + "/consents":
+                # A physical consent needs an active network authorization for that adapter and its current network.
+                if isinstance(body, dict) and body.get("purpose") not in LAB_PURPOSES:
+                    adapter = self.server.studio.adapter(body.get("interface"))
+                    if adapter is not None and not adapter.get("lab"):
+                        auth = self.server.authorizations.active(adapter["id"])
+                        decision = live_network.physical_decision(adapter, authorization=auth,
+                                                                  npcap={"state": "PASS"}, accepted=True)
+                        if not decision["allowed"]:
+                            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                                         action="capture.consent", outcome="denied",
+                                                         details={"reasons": decision["reasons"]})
+                            return self.reply(409, {"error": "network_authorization_required",
+                                                    "reasons": decision["reasons"]})
                 code, payload = self.server.consents.create(body, user, capture.adapters)
                 if code == 201:
                     # The token is never written to the audit log.
@@ -1052,6 +1214,15 @@ class Handler(BaseHTTPRequestHandler):
                         capture.stop("consent_revoked")
                 return self.reply(code, payload)
             if path == LIVE + "/start":
+                # Phase 4K: every gate of the chosen adapter is evaluated before a consent token is spent.
+                interface = body.get("interface") if isinstance(body, dict) else None
+                decision = self.server.studio.decision(interface) if isinstance(interface, str) else None
+                if decision is not None and self.server.studio.adapter(interface) is not None and not decision["allowed"]:
+                    error = "physical_live_blocked" if decision["kind"] == "physical" else "lab_capture_blocked"
+                    self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.start",
+                                                 outcome="denied", details={"interface": interface, "error": error,
+                                                                            "reasons": decision["reasons"]})
+                    return self.reply(409, {"error": error, "reasons": decision["reasons"]})
                 consent = None
                 if isinstance(body, dict) and set(body) == {"interface", "consent"}:
                     try:
@@ -1060,13 +1231,20 @@ class Handler(BaseHTTPRequestHandler):
                         return self.error(409 if str(exc) != "capture_consent_required" else 422, str(exc))
                 elif not isinstance(body, dict) or set(body) != {"interface", "authorized"} or body["authorized"] is not True:
                     return self.error(422, "capture_consent_required")
+                elif decision is not None and decision.get("kind") == "physical":
+                    # A checkbox is not a capture consent: a physical start always redeems a single-use consent.
+                    return self.error(422, "capture_consent_required")
                 try:
                     self.server.reserve(96)
-                    capture.start(body["interface"], consent=consent)
+                    capture.start(body["interface"], consent=consent, verify=self.server.verify_start)
                 except BaseException:
                     if consent is not None:
                         self.server.consents.release(consent["id"], consent["sessionId"])
                     raise
+                with self.server.lock:
+                    self.server.live_owner = token
+                self.server.studio.record("session_started", source=capture.capture_source(),
+                                          purpose=consent["purpose"] if consent else None)
                 if user:
                     details = {"interface": body["interface"]}
                     if consent is not None:
@@ -1075,7 +1253,10 @@ class Handler(BaseHTTPRequestHandler):
                     self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.start",
                                                  outcome="success", details=details)
             elif path == LIVE + "/stop" and body == {}:
+                was = capture.status()["state"]
                 capture.stop()
+                if was in ("starting", "running"):
+                    self.server.studio.record("session_stopped", reason="user_stopped")
                 if user:
                     self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.stop", outcome="success")
             elif path == LIVE + "/adapters" and body == {}:

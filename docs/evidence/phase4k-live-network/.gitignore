@@ -1,0 +1,9 @@
+# Phase 4K: earlier acceptance runs keep their JSON proof in git; their duplicate full-page screenshots stay on disk
+# only (preserved locally, ~44 MiB). The final run (screens-20261213-004544) is committed in full, and so is the
+# screenshot that documents the 1366x768 overflow found and fixed during acceptance.
+screens/*.png
+screens-20261213-003335/*.png
+!screens-20261213-003335/tr-1366x768-isolated-lab.png
+screens-20261213-003659/*.png
+screens-20261213-003938/*.png
+screens-20261213-004208/*.png

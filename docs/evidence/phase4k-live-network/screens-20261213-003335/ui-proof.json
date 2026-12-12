@@ -1,0 +1,84 @@
+{
+  "checks": {
+    "UI-tr-1366x768-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-tr-1920x1080-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-tr-2560x1440-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-en-1366x768-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-en-1920x1080-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-en-2560x1440-before-start": {
+      "status": "PASS",
+      "mode": "idle"
+    },
+    "UI-idle-and-recorded": {
+      "status": "PASS",
+      "shots": 8
+    },
+    "UI-start-lab-through-controls": {
+      "status": "PASS"
+    }
+  },
+  "shots": [
+    {
+      "name": "tr-1366x768-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1920x1080-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1920x1080-recorded-demo.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-2560x1440-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1366x768-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1920x1080-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-1920x1080-recorded-demo.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "en-2560x1440-idle.png",
+      "horizontalOverflowPx": 0
+    },
+    {
+      "name": "tr-1366x768-isolated-lab.png",
+      "horizontalOverflowPx": 38
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+  ],
+  "pageErrors": [],
+  "external": [],
+  "browser": "158.0.8127.18",
+  "error": "AssertionError [ERR_ASSERTION]: horizontal overflow 38px on tr-1366x768-isolated-lab\n    at shot (<home>\\Documents\\AgNobet\\docs\\evidence\\phase4k-live-network\\phase4k_ui.cjs:47:10)\n    at async <home>\\Documents\\AgNobet\\docs\\evidence\\phase4k-live-network\\phase4k_ui.cjs:122:9"
+}

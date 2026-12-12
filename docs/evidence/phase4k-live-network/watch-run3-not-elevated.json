@@ -1,0 +1,31 @@
+{
+ "mode": "__InstanceCreationEvent_0.1s",
+ "processesObserved": 245,
+ "watchedBinaries": [
+  {
+   "mode": "__InstanceCreationEvent_0.1s",
+   "time": "2026-12-12T21:01:19.3882006Z",
+   "type": "start"
+  },
+  {
+   "type": "proc",
+   "cmd": "\"C:\\Program Files\\Wireshark\\tshark.exe\" -D",
+   "ppid": 28464,
+   "time": "2026-12-12T21:01:32.0890783Z",
+   "name": "tshark.exe",
+   "pid": 11856
+  },
+  {
+   "type": "proc",
+   "cmd": "\"C:\\Program Files\\Wireshark\\dumpcap.exe\" --log-level MESSAGE --application-flavor wireshark -D -Z 840",
+   "ppid": 11856,
+   "time": "2026-12-12T21:01:33.1610414Z",
+   "name": "dumpcap.exe",
+   "pid": 20944
+  },
+  {
+   "time": "2026-12-12T21:02:30.6176824Z",
+   "type": "stop"
+  }
+ ]
+}

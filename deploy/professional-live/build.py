@@ -31,7 +31,7 @@ RUNTIME_MODULES = (
     "ddos_relative_window.py", "windows_job.py", "capture.py", "model_lab.py",
     "model_worker.py", "model_runtime.py", "pcap_features.py", "showcase.py",
     "cicids2017.py", "cicids2017_fanin.py", "cicids2017_target_windows.py",
-    "live_ids.py", "live_alerts.py", "live_measurement.py", "live_validation.py",
+    "live_ids.py", "live_alerts.py", "live_measurement.py", "live_validation.py", "live_network.py",
     "ids_engines.py", "native_suricata.py", "wsl_zeek.py", "capture_spool.py", "capture_pipeline.py",
     "disk_encryption.py", "capture_service.py", "demo_studio.py", "npcap_preflight.py",
     "secure_profile.py", "release_version.py",

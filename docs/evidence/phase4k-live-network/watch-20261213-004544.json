@@ -1,0 +1,192 @@
+{
+ "mode": "Win32_ProcessStartTrace",
+ "processesObserved": 424,
+ "captureCommands": 2,
+ "physicalCaptureCommands": 0,
+ "watchedBinaries": [
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:45:56.9329663Z",
+   "name": "tshark.exe",
+   "pid": 3980
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 3980,
+   "time": "2026-12-12T21:45:56.9329663Z",
+   "name": "dumpcap.exe",
+   "pid": 12804
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:45:56.9329663Z",
+   "name": "dumpcap.exe",
+   "pid": 28800
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:45:57.9354691Z",
+   "name": "dumpcap.exe",
+   "pid": 13052
+  },
+  {
+   "type": "proc",
+   "cmd": "",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:03.9896278Z",
+   "name": "tshark.exe",
+   "pid": 15196
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 15196,
+   "time": "2026-12-12T21:46:04.9949692Z",
+   "name": "dumpcap.exe",
+   "pid": 22404
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:04.9949692Z",
+   "name": "dumpcap.exe",
+   "pid": 17932
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:04.9949692Z",
+   "name": "dumpcap.exe",
+   "pid": 13192
+  },
+  {
+   "type": "proc",
+   "cmd": "\"C:\\Program Files\\Wireshark\\dumpcap.exe\" -i \\Device\\NPF_Loopback -p -y NULL -B 2 -s 118 -f \"ip and host 127.77.0.20 and src net 127.77.0.0/24 and dst net 127.77.0.0/24\" -a duration:90 -c 20000 -q -P -w -",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:06.0003451Z",
+   "name": "dumpcap.exe",
+   "pid": 21144
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:22.1222671Z",
+   "name": "tshark.exe",
+   "pid": 16300
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 16300,
+   "time": "2026-12-12T21:46:22.1222671Z",
+   "name": "dumpcap.exe",
+   "pid": 22724
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:22.1222671Z",
+   "name": "dumpcap.exe",
+   "pid": 29656
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:23.1299899Z",
+   "name": "dumpcap.exe",
+   "pid": 31572
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:23.1299899Z",
+   "name": "dumpcap.exe",
+   "pid": 5880
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:45.2243229Z",
+   "name": "tshark.exe",
+   "pid": 15004
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 15004,
+   "time": "2026-12-12T21:46:45.2243229Z",
+   "name": "dumpcap.exe",
+   "pid": 20444
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:46.2322697Z",
+   "name": "dumpcap.exe",
+   "pid": 10220
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:46.2322697Z",
+   "name": "dumpcap.exe",
+   "pid": 13976
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:50.2716879Z",
+   "name": "tshark.exe",
+   "pid": 20512
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 20512,
+   "time": "2026-12-12T21:46:50.2728379Z",
+   "name": "dumpcap.exe",
+   "pid": 26708
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:51.2795497Z",
+   "name": "dumpcap.exe",
+   "pid": 29192
+  },
+  {
+   "type": "proc",
+   "cmd": "<exited before lookup>",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:51.2795497Z",
+   "name": "dumpcap.exe",
+   "pid": 26944
+  },
+  {
+   "type": "proc",
+   "cmd": "\"C:\\Program Files\\Wireshark\\dumpcap.exe\" -i \\Device\\NPF_Loopback -p -y NULL -B 2 -s 118 -f \"ip and host 127.77.0.20 and src net 127.77.0.0/24 and dst net 127.77.0.0/24\" -a duration:90 -c 20000 -q -P -w -",
+   "ppid": 26880,
+   "time": "2026-12-12T21:46:52.2806949Z",
+   "name": "dumpcap.exe",
+   "pid": 11848
+  }
+ ]
+}

@@ -26,6 +26,8 @@ ADAPTER = {"id": "00000000-0000-4000-8000-00000000F1A7", "name": "Wi-Fi", "descr
            "device": r"\Device\NPF_{00000000-0000-4000-8000-00000000F1A7}",
            "ready": True, "addresses": frozenset({ipaddress.ip_address(HOST)})}
 USER = {"id": "u-admin", "role": "admin", "display_name": "Admin"}
+RAW_NETWORK = {"category": "Private", "name": "home-test", "gatewayMac": "02-00-00-00-00-01",
+               "prefixes": [f"{HOST}/24"]}
 
 
 class Clock:
@@ -242,7 +244,14 @@ def test_http_consent_start_and_validation_routes(tmp_path, monkeypatch):
     profile.mkdir()
     srv = srv_mod.LabServer(profile)
     monkeypatch.setattr(srv, "reserve", lambda memory: None)
-    srv.capture.adapters = [ADAPTER]
+    # Phase 4K: a physical start needs the physical acceptance switch, Npcap PASS, a Private network with a known
+    # identity and a network authorization for it. This test exercises the accepted chain with a fake dumpcap.
+    import live_network
+    monkeypatch.setattr(live_network, "PHYSICAL_LIVE_ACCEPTED", True)
+    monkeypatch.setattr(srv.spool, "npcap_gate", lambda: {"state": "PASS", "reasons": []})
+    discovered = ADAPTER | {"network": RAW_NETWORK}
+    with patch("capture.discover", return_value=[discovered]):
+        srv.capture.refresh()
     port = srv.server_address[1]
     monkeypatch.setattr(srv_mod, "API_HOST", f"127.0.0.1:{port}")
     thread = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
@@ -282,6 +291,12 @@ def test_http_consent_start_and_validation_routes(tmp_path, monkeypatch):
         assert req("POST", consent_path, body(), admin)[0] == 403                          # CSRF missing
         assert req("POST", consent_path, body(), admin, admin_csrf, origin="https://evil.example")[0] == 403
         assert req("GET", consent_path, cookie=analyst)[0] == 403
+        st, refused, _ = req("POST", consent_path, body(durationMinutes=20), admin, admin_csrf)
+        assert st == 409 and refused["error"] == "network_authorization_required"
+        st, auth, _ = req("POST", "/api/v1/live/authorizations",
+                          {"interface": ADAPTER["id"], "scopeKind": "own_home_network", "scope": "own home Wi-Fi",
+                           "ownerAttestation": True, "passiveOnly": True, "durationMinutes": 60}, admin, admin_csrf)
+        assert st == 201 and auth["networkCategory"] == "Private" and "networkFingerprint" not in auth
         st, created, _ = req("POST", consent_path, body(durationMinutes=20), admin, admin_csrf)
         assert st == 201 and created["token"]
         listed = req("GET", consent_path, cookie=admin)[1]["items"]
@@ -290,7 +305,7 @@ def test_http_consent_start_and_validation_routes(tmp_path, monkeypatch):
             json.dumps(srv.soc.audit_entries)
         assert created["token"] not in audit and "capture.consent" in audit
         # Start with a wrong token, then the right one (fake dumpcap stream).
-        with patch("capture.discover", return_value=[ADAPTER]), patch("capture.subprocess.Popen") as spawn:
+        with patch("capture.discover", return_value=[discovered]), patch("capture.subprocess.Popen") as spawn:
             _fake_process(spawn, live_pcap(benign_rows()))
             start = "/api/v1/windows/live/start"
             assert req("POST", start, {"interface": ADAPTER["id"], "consent": "x" * 30}, admin, admin_csrf)[0] == 422

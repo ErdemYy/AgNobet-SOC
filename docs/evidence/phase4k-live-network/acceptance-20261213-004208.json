@@ -1,0 +1,996 @@
+{
+  "kind": "phase4k_live_network_acceptance",
+  "startedAt": "2026-12-12T21:42:14.789519+00:00",
+  "physicalLiveAccepted": false,
+  "resources": [
+    "Snapshot(ram=7324549120, commit=13885829120, disk=71617994752, idle=3313680625000, total=4039798125000)",
+    "Snapshot(ram=7295369216, commit=13944094720, disk=71603396608, idle=3327090156250, total=4055700312500)"
+  ],
+  "checks": {
+    "idle_no_autostart": {
+      "snapshot": {
+        "mode": "idle",
+        "state": "idle",
+        "reason": null,
+        "captureSource": null,
+        "packets": 0,
+        "bytes": 0,
+        "payloadRetention": "none",
+        "rawPcap": "not_recorded",
+        "snaplenBytes": 128,
+        "seriesPoints": 0,
+        "seriesSample": [],
+        "pps": 0,
+        "bps": 0,
+        "protocols": [],
+        "connectionsActive": 0,
+        "connectionSample": [],
+        "connectionsRestricted": false,
+        "devices": {
+          "count": 0,
+          "evicted": 0,
+          "byClass": {},
+          "local": 0,
+          "peer": 0,
+          "restricted": false,
+          "items": 0
+        },
+        "pairs": [],
+        "events": [],
+        "eventCounts": {
+          "live": 0,
+          "lab_live": 0
+        },
+        "liveAlertDetectors": [
+          "portscan_behavior"
+        ],
+        "timeline": [],
+        "engines": {
+          "suricata": {
+            "state": "ready",
+            "expectedVersion": "8.0.8",
+            "mode": "offline_pcap",
+            "live": "blocked"
+          },
+          "zeek": {
+            "state": "ready",
+            "expectedVersion": "9.0.2",
+            "mode": "offline_pcap",
+            "live": "blocked"
+          }
+        },
+        "authorization": {
+          "physicalLive": "BLOCKED",
+          "npcap": "PASS",
+          "canStart": true,
+          "canStop": true,
+          "autoStart": false
+        }
+      },
+      "status": "PASS"
+    },
+    "refresh_explicit": {
+      "status": "PASS"
+    },
+    "physical_blocked_in_contract": {
+      "physicalCount": 1,
+      "status": "PASS"
+    },
+    "physical_refused": {
+      "dumpcapBefore": [],
+      "dumpcapAfter": [],
+      "status": "PASS"
+    },
+    "lab_capture_loopback_only": {
+      "dumpcap": [
+        {
+          "loopback": true,
+          "physical": false,
+          "stdout": true,
+          "snaplen": 118
+        }
+      ],
+      "status": "PASS"
+    },
+    "lab_real_telemetry": {
+      "packets": 232,
+      "seriesPoints": 10,
+      "status": "PASS"
+    },
+    "benign_no_alert": {
+      "events": 0,
+      "status": "PASS"
+    },
+    "sse_stream": {
+      "events": 3,
+      "status": "PASS"
+    },
+    "role_views": {
+      "views": {
+        "/live/session": 200,
+        "/live/traffic": 200,
+        "/live/connections": 200,
+        "/live/protocols": 200,
+        "/live/events": 200,
+        "/live/engines": 200,
+        "/live/adapter": 200,
+        "/live/authorization": 200
+      },
+      "status": "PASS"
+    },
+    "stop_cleanup": {
+      "dumpcapAfterStop": [],
+      "status": "PASS"
+    },
+    "logout_stops_capture": {
+      "seconds": 0.06,
+      "status": "PASS"
+    },
+    "ui_started_lab_only": {
+      "dumpcap": [
+        {
+          "loopback": true,
+          "physical": false,
+          "stdout": true,
+          "snaplen": 118
+        }
+      ],
+      "status": "PASS"
+    }
+  },
+  "adapters": {
+    "lab": {
+      "id": "AGNOBET-VIRTUAL-LAB-LOOPBACK",
+      "name": "AğNöbet virtual lab",
+      "kind": "isolated_lab",
+      "ready": true,
+      "decision": {
+        "allowed": true,
+        "reasons": [],
+        "kind": "isolated_lab"
+      }
+    },
+    "physicalCount": 1,
+    "physical": [
+      {
+        "ready": true,
+        "category": "Public",
+        "decision": {
+          "allowed": false,
+          "reasons": [
+            "network_category_not_private",
+            "network_authorization_required",
+            "physical_live_not_accepted"
+          ],
+          "physicalLive": "BLOCKED",
+          "kind": "physical"
+        }
+      }
+    ]
+  },
+  "refusals": {
+    "startPhysical": {
+      "status": 409,
+      "error": "physical_live_blocked",
+      "reasons": [
+        "network_category_not_private",
+        "network_authorization_required",
+        "physical_live_not_accepted"
+      ]
+    },
+    "legacyAuthorizedTrue": {
+      "status": 409,
+      "error": "physical_live_blocked",
+      "reasons": [
+        "network_category_not_private",
+        "network_authorization_required",
+        "physical_live_not_accepted"
+      ]
+    },
+    "physicalConsentWithoutAuthorization": {
+      "status": 409,
+      "error": "network_authorization_required"
+    },
+    "labConsentOnPhysical": {
+      "status": 409,
+      "error": "interface_not_allowed"
+    },
+    "authorizationWithoutAttestation": {
+      "status": 422,
+      "error": "attestation_required"
+    },
+    "analystStart": {
+      "status": 403,
+      "error": "forbidden"
+    },
+    "noCsrf": {
+      "status": 403,
+      "error": "csrf_failed"
+    },
+    "foreignOrigin": {
+      "status": 403,
+      "error": "csrf_origin"
+    }
+  },
+  "isolation": [
+    {
+      "at": "2026-12-12T21:42:23.859830+00:00",
+      "phase": "lab1",
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T21:43:13.477244+00:00",
+      "phase": "ui",
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    }
+  ],
+  "lab1": {
+    "start": 200,
+    "running": "running",
+    "dumpcap": [
+      {
+        "loopback": true,
+        "physical": false,
+        "stdout": true,
+        "snaplen": 118
+      }
+    ],
+    "requestsSent": 20,
+    "sse": {
+      "status": 200,
+      "contentType": "text/event-stream; charset=utf-8",
+      "events": [
+        {
+          "event": "snapshot",
+          "mode": "isolated_lab",
+          "state": "running",
+          "packets": 183
+        },
+        {
+          "event": "snapshot",
+          "mode": "isolated_lab",
+          "state": "running",
+          "packets": 206
+        },
+        {
+          "event": "snapshot",
+          "mode": "isolated_lab",
+          "state": "running",
+          "packets": 232
+        }
+      ]
+    },
+    "admin": {
+      "mode": "isolated_lab",
+      "state": "running",
+      "reason": null,
+      "captureSource": "lab_live",
+      "packets": 232,
+      "bytes": 13668,
+      "payloadRetention": "none",
+      "rawPcap": "not_recorded",
+      "snaplenBytes": 128,
+      "seriesPoints": 10,
+      "seriesSample": [
+        {
+          "t": 29297,
+          "packets": 24,
+          "bytes": 1410,
+          "offset": 6
+        },
+        {
+          "t": 29298,
+          "packets": 23,
+          "bytes": 1356,
+          "offset": 7
+        },
+        {
+          "t": 29299,
+          "packets": 21,
+          "bytes": 1248,
+          "offset": 8
+        },
+        {
+          "t": 29300,
+          "packets": 25,
+          "bytes": 1464,
+          "offset": 9
+        },
+        {
+          "t": 29301,
+          "packets": 24,
+          "bytes": 1410,
+          "offset": 10
+        }
+      ],
+      "pps": 23.4,
+      "bps": 1377.6,
+      "protocols": [
+        {
+          "protocol": "TCP",
+          "packets": 232,
+          "share": 1.0
+        }
+      ],
+      "connectionsActive": 20,
+      "connectionSample": [
+        {
+          "protocol": "TCP",
+          "sourcePort": 64353,
+          "destinationPort": 18080,
+          "packets": 12,
+          "bytes": 537,
+          "durationSeconds": 0.305418,
+          "lastSeen": "2026-12-12T21:42:38.542876+00:00",
+          "source": "IPv4 peer · bfb889ff",
+          "destination": "IPv4 local · 0f549463"
+        },
+        {
+          "protocol": "TCP",
+          "sourcePort": 64352,
+          "destinationPort": 18080,
+          "packets": 12,
+          "bytes": 537,
+          "durationSeconds": 0.302132,
+          "lastSeen": "2026-12-12T21:42:38.038284+00:00",
+          "source": "IPv4 peer · bfb889ff",
+          "destination": "IPv4 local · 0f549463"
+        },
+        {
+          "protocol": "TCP",
+          "sourcePort": 64351,
+          "destinationPort": 18080,
+          "packets": 12,
+          "bytes": 537,
+          "durationSeconds": 0.304796,
+          "lastSeen": "2026-12-12T21:42:37.538459+00:00",
+          "source": "IPv4 peer · bfb889ff",
+          "destination": "IPv4 local · 0f549463"
+        }
+      ],
+      "connectionsRestricted": false,
+      "devices": {
+        "count": 2,
+        "evicted": 0,
+        "byClass": {
+          "loopback": 2
+        },
+        "local": 1,
+        "peer": 1,
+        "restricted": false,
+        "items": 2
+      },
+      "pairs": [
+        {
+          "source": "IPv4 peer · bfb889ff",
+          "destination": "IPv4 local · 0f549463",
+          "connections": 15,
+          "packets": 179
+        },
+        {
+          "source": "IPv4 local · 0f549463",
+          "destination": "IPv4 peer · bfb889ff",
+          "connections": 5,
+          "packets": 53
+        }
+      ],
+      "events": [],
+      "eventCounts": {
+        "live": 0,
+        "lab_live": 0
+      },
+      "liveAlertDetectors": [
+        "portscan_behavior"
+      ],
+      "timeline": [
+        {
+          "kind": "session_started",
+          "source": "lab_live",
+          "purpose": "virtual_lab_portscan"
+        }
+      ],
+      "engines": {
+        "suricata": {
+          "state": "ready",
+          "expectedVersion": "8.0.8",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        },
+        "zeek": {
+          "state": "ready",
+          "expectedVersion": "9.0.2",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        }
+      },
+      "authorization": {
+        "physicalLive": "BLOCKED",
+        "npcap": "PASS",
+        "canStart": true,
+        "canStop": true,
+        "autoStart": false
+      }
+    },
+    "analyst": {
+      "mode": "isolated_lab",
+      "state": "running",
+      "reason": null,
+      "captureSource": "lab_live",
+      "packets": 232,
+      "bytes": 13668,
+      "payloadRetention": "none",
+      "rawPcap": "not_recorded",
+      "snaplenBytes": 128,
+      "seriesPoints": 10,
+      "seriesSample": [
+        {
+          "t": 29297,
+          "packets": 24,
+          "bytes": 1410,
+          "offset": 6
+        },
+        {
+          "t": 29298,
+          "packets": 23,
+          "bytes": 1356,
+          "offset": 7
+        },
+        {
+          "t": 29299,
+          "packets": 21,
+          "bytes": 1248,
+          "offset": 8
+        },
+        {
+          "t": 29300,
+          "packets": 25,
+          "bytes": 1464,
+          "offset": 9
+        },
+        {
+          "t": 29301,
+          "packets": 24,
+          "bytes": 1410,
+          "offset": 10
+        }
+      ],
+      "pps": 23.4,
+      "bps": 1377.6,
+      "protocols": [
+        {
+          "protocol": "TCP",
+          "packets": 232,
+          "share": 1.0
+        }
+      ],
+      "connectionsActive": 20,
+      "connectionSample": [
+        {
+          "protocol": "TCP",
+          "sourcePort": 64353,
+          "destinationPort": 18080,
+          "packets": 12,
+          "bytes": 537,
+          "durationSeconds": 0.305418,
+          "lastSeen": "2026-12-12T21:42:38.542876+00:00",
+          "source": "IPv4 peer",
+          "destination": "IPv4 local"
+        },
+        {
+          "protocol": "TCP",
+          "sourcePort": 64352,
+          "destinationPort": 18080,
+          "packets": 12,
+          "bytes": 537,
+          "durationSeconds": 0.302132,
+          "lastSeen": "2026-12-12T21:42:38.038284+00:00",
+          "source": "IPv4 peer",
+          "destination": "IPv4 local"
+        },
+        {
+          "protocol": "TCP",
+          "sourcePort": 64351,
+          "destinationPort": 18080,
+          "packets": 12,
+          "bytes": 537,
+          "durationSeconds": 0.304796,
+          "lastSeen": "2026-12-12T21:42:37.538459+00:00",
+          "source": "IPv4 peer",
+          "destination": "IPv4 local"
+        }
+      ],
+      "connectionsRestricted": true,
+      "devices": {
+        "count": 2,
+        "evicted": 0,
+        "byClass": {
+          "loopback": 2
+        },
+        "local": 1,
+        "peer": 1,
+        "restricted": true,
+        "items": 0
+      },
+      "pairs": [
+        {
+          "source": "IPv4 peer",
+          "destination": "IPv4 local",
+          "connections": 15,
+          "packets": 179
+        },
+        {
+          "source": "IPv4 local",
+          "destination": "IPv4 peer",
+          "connections": 5,
+          "packets": 53
+        }
+      ],
+      "events": [],
+      "eventCounts": {
+        "live": 0,
+        "lab_live": 0
+      },
+      "liveAlertDetectors": [
+        "portscan_behavior"
+      ],
+      "timeline": [
+        {
+          "kind": "session_started",
+          "source": "lab_live",
+          "purpose": "virtual_lab_portscan"
+        }
+      ],
+      "engines": {
+        "suricata": {
+          "state": "ready",
+          "expectedVersion": "8.0.8",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        },
+        "zeek": {
+          "state": "ready",
+          "expectedVersion": "9.0.2",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        }
+      },
+      "authorization": {
+        "physicalLive": "BLOCKED",
+        "npcap": "PASS",
+        "canStart": false,
+        "canStop": false,
+        "autoStart": false
+      }
+    },
+    "views": {
+      "/live/session": 200,
+      "/live/traffic": 200,
+      "/live/connections": 200,
+      "/live/protocols": 200,
+      "/live/events": 200,
+      "/live/engines": 200,
+      "/live/adapter": 200,
+      "/live/authorization": 200
+    },
+    "analystAuthorizationsStatus": 403,
+    "stop": 200,
+    "afterStop": {
+      "mode": "isolated_lab",
+      "state": "stopped",
+      "reason": "user_stopped",
+      "captureSource": "lab_live",
+      "packets": 232,
+      "bytes": 13668,
+      "payloadRetention": "none",
+      "rawPcap": "not_recorded",
+      "snaplenBytes": 128,
+      "seriesPoints": 10,
+      "seriesSample": [
+        {
+          "t": 29297,
+          "packets": 24,
+          "bytes": 1410,
+          "offset": 6
+        },
+        {
+          "t": 29298,
+          "packets": 23,
+          "bytes": 1356,
+          "offset": 7
+        },
+        {
+          "t": 29299,
+          "packets": 21,
+          "bytes": 1248,
+          "offset": 8
+        },
+        {
+          "t": 29300,
+          "packets": 25,
+          "bytes": 1464,
+          "offset": 9
+        },
+        {
+          "t": 29301,
+          "packets": 24,
+          "bytes": 1410,
+          "offset": 10
+        }
+      ],
+      "pps": 0,
+      "bps": 0,
+      "protocols": [
+        {
+          "protocol": "TCP",
+          "packets": 232,
+          "share": 1.0
+        }
+      ],
+      "connectionsActive": 0,
+      "connectionSample": [],
+      "connectionsRestricted": false,
+      "devices": {
+        "count": 2,
+        "evicted": 0,
+        "byClass": {
+          "loopback": 2
+        },
+        "local": 1,
+        "peer": 1,
+        "restricted": false,
+        "items": 2
+      },
+      "pairs": [],
+      "events": [],
+      "eventCounts": {
+        "live": 0,
+        "lab_live": 0
+      },
+      "liveAlertDetectors": [
+        "portscan_behavior"
+      ],
+      "timeline": [
+        {
+          "kind": "session_stopped",
+          "reason": "user_stopped"
+        },
+        {
+          "kind": "session_started",
+          "source": "lab_live",
+          "purpose": "virtual_lab_portscan"
+        }
+      ],
+      "engines": {
+        "suricata": {
+          "state": "ready",
+          "expectedVersion": "8.0.8",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        },
+        "zeek": {
+          "state": "ready",
+          "expectedVersion": "9.0.2",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        }
+      },
+      "authorization": {
+        "physicalLive": "BLOCKED",
+        "npcap": "PASS",
+        "canStart": true,
+        "canStop": true,
+        "autoStart": false
+      }
+    },
+    "dumpcapAfterStop": []
+  },
+  "logout": {
+    "start": 200,
+    "dumpcapRunning": [
+      {
+        "loopback": true,
+        "physical": false,
+        "stdout": true,
+        "snaplen": 118
+      }
+    ],
+    "stoppedAfterSeconds": 0.06,
+    "state": {
+      "mode": "idle",
+      "state": "stopped",
+      "reason": "session_ended",
+      "captureSource": "lab_live",
+      "packets": 0,
+      "bytes": 0,
+      "payloadRetention": "none",
+      "rawPcap": "not_recorded",
+      "snaplenBytes": 128,
+      "seriesPoints": 0,
+      "seriesSample": [],
+      "pps": 0,
+      "bps": 0,
+      "protocols": [],
+      "connectionsActive": 0,
+      "connectionSample": [],
+      "connectionsRestricted": true,
+      "devices": {
+        "count": 0,
+        "evicted": 0,
+        "byClass": {},
+        "local": 0,
+        "peer": 0,
+        "restricted": true,
+        "items": 0
+      },
+      "pairs": [],
+      "events": [],
+      "eventCounts": {
+        "live": 0,
+        "lab_live": 0
+      },
+      "liveAlertDetectors": [
+        "portscan_behavior"
+      ],
+      "timeline": [
+        {
+          "kind": "session_started",
+          "source": "lab_live",
+          "purpose": "virtual_lab_portscan"
+        },
+        {
+          "kind": "session_stopped",
+          "reason": "user_stopped"
+        },
+        {
+          "kind": "session_started",
+          "source": "lab_live",
+          "purpose": "virtual_lab_portscan"
+        }
+      ],
+      "engines": {
+        "suricata": {
+          "state": "ready",
+          "expectedVersion": "8.0.8",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        },
+        "zeek": {
+          "state": "ready",
+          "expectedVersion": "9.0.2",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        }
+      },
+      "authorization": {
+        "physicalLive": "BLOCKED",
+        "npcap": "PASS",
+        "canStart": false,
+        "canStop": false,
+        "autoStart": false
+      }
+    },
+    "dumpcapAfterLogout": []
+  },
+  "ui": {
+    "state": "running",
+    "requestsSent": 74,
+    "lastSnapshot": {
+      "mode": "isolated_lab",
+      "state": "running",
+      "reason": null,
+      "captureSource": "lab_live",
+      "packets": 862,
+      "bytes": 50766,
+      "payloadRetention": "none",
+      "rawPcap": "not_recorded",
+      "snaplenBytes": 128,
+      "seriesPoints": 37,
+      "seriesSample": [
+        {
+          "t": 29370,
+          "packets": 24,
+          "bytes": 1410,
+          "offset": 35
+        },
+        {
+          "t": 29371,
+          "packets": 14,
+          "bytes": 813,
+          "offset": 36
+        },
+        {
+          "t": 29372,
+          "packets": 24,
+          "bytes": 1410,
+          "offset": 37
+        },
+        {
+          "t": 29373,
+          "packets": 24,
+          "bytes": 1410,
+          "offset": 38
+        },
+        {
+          "t": 29374,
+          "packets": 21,
+          "bytes": 1248,
+          "offset": 39
+        }
+      ],
+      "pps": 21.4,
+      "bps": 1258.2,
+      "protocols": [
+        {
+          "protocol": "TCP",
+          "packets": 862,
+          "share": 1.0
+        }
+      ],
+      "connectionsActive": 60,
+      "connectionSample": [
+        {
+          "protocol": "TCP",
+          "sourcePort": 64872,
+          "destinationPort": 18080,
+          "packets": 10,
+          "bytes": 457,
+          "durationSeconds": 0.000711,
+          "lastSeen": "2026-12-12T21:43:51.225200+00:00",
+          "source": "IPv4 peer",
+          "destination": "IPv4 local"
+        },
+        {
+          "protocol": "TCP",
+          "sourcePort": 18080,
+          "destinationPort": 64854,
+          "packets": 11,
+          "bytes": 497,
+          "durationSeconds": 0.005393,
+          "lastSeen": "2026-12-12T21:43:50.721078+00:00",
+          "source": "IPv4 local",
+          "destination": "IPv4 peer"
+        },
+        {
+          "protocol": "TCP",
+          "sourcePort": 18080,
+          "destinationPort": 64841,
+          "packets": 10,
+          "bytes": 457,
+          "durationSeconds": 0.02608,
+          "lastSeen": "2026-12-12T21:43:50.206838+00:00",
+          "source": "IPv4 local",
+          "destination": "IPv4 peer"
+        }
+      ],
+      "connectionsRestricted": true,
+      "devices": {
+        "count": 2,
+        "evicted": 0,
+        "byClass": {
+          "loopback": 2
+        },
+        "local": 1,
+        "peer": 1,
+        "restricted": true,
+        "items": 0
+      },
+      "pairs": [
+        {
+          "source": "IPv4 peer",
+          "destination": "IPv4 local",
+          "connections": 51,
+          "packets": 606
+        },
+        {
+          "source": "IPv4 local",
+          "destination": "IPv4 peer",
+          "connections": 9,
+          "packets": 95
+        }
+      ],
+      "events": [],
+      "eventCounts": {
+        "live": 0,
+        "lab_live": 0
+      },
+      "liveAlertDetectors": [
+        "portscan_behavior"
+      ],
+      "timeline": [
+        {
+          "kind": "session_started",
+          "source": "lab_live",
+          "purpose": "virtual_lab_portscan"
+        },
+        {
+          "kind": "session_started",
+          "source": "lab_live",
+          "purpose": "virtual_lab_portscan"
+        },
+        {
+          "kind": "session_stopped",
+          "reason": "user_stopped"
+        },
+        {
+          "kind": "session_started",
+          "source": "lab_live",
+          "purpose": "virtual_lab_portscan"
+        }
+      ],
+      "engines": {
+        "suricata": {
+          "state": "ready",
+          "expectedVersion": "8.0.8",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        },
+        "zeek": {
+          "state": "ready",
+          "expectedVersion": "9.0.2",
+          "mode": "offline_pcap",
+          "live": "blocked"
+        }
+      },
+      "authorization": {
+        "physicalLive": "BLOCKED",
+        "npcap": "PASS",
+        "canStart": false,
+        "canStop": false,
+        "autoStart": false
+      }
+    }
+  },
+  "shutdownWhileRunning": "running",
+  "targetAccepted": 94,
+  "dumpcapBeforeShutdown": [
+    {
+      "loopback": true,
+      "physical": false,
+      "stdout": true,
+      "snaplen": 118
+    }
+  ],
+  "stateAtShutdown": "running",
+  "dumpcapAfterShutdown": [],
+  "finishedAt": "2026-12-12T21:43:54.181340+00:00"
+}

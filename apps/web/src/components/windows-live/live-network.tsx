@@ -44,7 +44,9 @@ const parse = (raw: unknown) => isRec(raw) && raw.source === "local_wifi_metadat
   Array.isArray(raw.adapters) && Array.isArray(raw.packetsRecent) && Array.isArray(raw.active) && isRec(raw.protocols)
   ? raw as unknown as Status : null;
 
-export function LiveNetwork({ locale }: {locale: Locale}) {
+/** `research`: only the shadow-mode research telemetry (DDoS shadow, target windows, CIC-IDS2017 evaluation) is shown;
+ * capture controls and traffic views live in the Live Network Studio (Phase 4K). */
+export function LiveNetwork({ locale, research = false }: {locale: Locale; research?: boolean}) {
   const labels = windowsLiveLabels[locale], t = labels.live;
   const { request, isAdmin } = useSession();
   const [data, setData] = useState<Status | null>(null);
@@ -98,6 +100,14 @@ export function LiveNetwork({ locale }: {locale: Locale}) {
   const active = ["starting", "running", "stopping"].includes(data?.state ?? "");
   const n = (v: number) => v.toLocaleString(locale);
   if (closing) return <div className="mt-6"><Notice tone="info">{t.closed}</Notice></div>;
+  if (research) return <div className="space-y-6" data-testid="research-telemetry">
+    {data && !pollFailed ? <>
+      <DdosShadowCard data={readDdosShadow(data.ddosShadow, data.captureSource === "lab_live" ? "lab_live" : "live")} locale={locale} capacity={data.capacityTelemetry ?? null} />
+      {data.targetWindows && data.targetWindows.length > 0 && <section className="soc-panel card-surface min-w-0">
+        <TargetWindows rows={data.targetWindows} locale={locale} />
+      </section>}
+    </> : <p className="text-sm text-muted">{pollFailed ? labels.unavailable : labels.loading}</p>}
+  </div>;
   return <div className="mt-6 space-y-6">
     <section className="soc-panel card-surface space-y-4">
       <div className="soc-panel-heading"><h2 data-testid="capture-title">{data?.captureSource === "lab_live" ? (locale === "tr" ? "SANAL LAB" : "VIRTUAL LAB") : "LIVE"} · {t.status}</h2><span className="font-mono text-sm" data-testid="capture-state" data-state={data?.state}>

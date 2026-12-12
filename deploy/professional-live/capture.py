@@ -27,6 +27,10 @@ SNAPLEN = 128
 WINDOW = 5
 FLOW_TTL = 30
 MAX_FLOWS = 256
+SERIES_SECONDS = 120              # Live Network Studio: per-second packets/bytes kept for the charts
+MAX_DEVICES = 256                 # distinct masked endpoints kept (LRU)
+MAX_PPS = 15_000                  # a capture whose packet rate exceeds this in any second is stopped
+DUMPCAP_JOB_MIB = 256             # job-object memory ceiling of dumpcap; the job kills it when the server exits
 TCP_FIN, TCP_SYN, TCP_RST, TCP_ACK = 0x01, 0x02, 0x04, 0x10
 # Isolated virtual lab: Npcap's loopback adapter, restricted to one private loopback subnet. Loopback
 # traffic is delivered inside the Windows TCP/IP stack and never reaches a network adapter.
@@ -51,9 +55,24 @@ $adapters = Get-NetAdapter -Physical | Where-Object {
     $_.Status -eq 'Up' -and ($_.NdisPhysicalMedium -in 1,9 -or $_.PhysicalMediaType -match '802\.11|Wireless')
 } | ForEach-Object {
     $index = $_.InterfaceIndex
+    $own = @($addresses | Where-Object InterfaceIndex -eq $index)
+    # Network identity facts (Phase 4K): read-only cmdlets, no packet is sent. Reduced to a keyed fingerprint in
+    # Python; the profile name and gateway MAC are never stored or returned.
+    $profile = Get-NetConnectionProfile -InterfaceIndex $index -ErrorAction SilentlyContinue | Select-Object -First 1
+    $route = Get-NetRoute -InterfaceIndex $index -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue |
+        Sort-Object RouteMetric | Select-Object -First 1
+    $mac = $null
+    if ($route -and $route.NextHop -and $route.NextHop -ne '0.0.0.0') {
+        $mac = [string](Get-NetNeighbor -InterfaceIndex $index -IPAddress $route.NextHop -ErrorAction SilentlyContinue |
+            Select-Object -First 1).LinkLayerAddress
+    }
     @{
         id = [string]$_.InterfaceGuid; name = $_.Name; description = $_.InterfaceDescription
-        ips = @($addresses | Where-Object InterfaceIndex -eq $index | ForEach-Object IPAddress)
+        ips = @($own | ForEach-Object IPAddress)
+        network = @{
+            category = [string]$profile.NetworkCategory; name = [string]$profile.Name; gatewayMac = $mac
+            prefixes = @($own | ForEach-Object { "$($_.IPAddress)/$($_.PrefixLength)" })
+        }
     }
 }
 @{ adapters = @($adapters); npcap = [string](Get-Service npcap -ErrorAction SilentlyContinue).Status } |
@@ -61,8 +80,35 @@ $adapters = Get-NetAdapter -Physical | Where-Object {
 """
 
 
+_POPEN = subprocess.Popen  # the real class, kept even when a test replaces subprocess.Popen with a double
+
+
 class CaptureError(ValueError):
     pass
+
+
+def bind_to_job(proc):
+    """Put dumpcap in its own kill-on-close job object: if the server process ends for any reason, Windows closes the
+    handle and terminates dumpcap, so no orphan capture survives. Test doubles without a process handle are skipped."""
+    if not isinstance(proc, _POPEN) or os.name != "nt":
+        return None
+    handle = proc._handle
+    import windows_job
+
+    job = windows_job.create(DUMPCAP_JOB_MIB, kill_on_close=True)
+    try:
+        windows_job.assign(job, int(handle))
+    except OSError:
+        windows_job.API.CloseHandle(job)
+        raise
+    return job
+
+
+def close_job(job):
+    if job is not None:
+        import windows_job
+
+        windows_job.API.CloseHandle(job)
 
 
 def probe(*command):
@@ -100,6 +146,7 @@ def discover():
             ethernet = any(line.strip().startswith("EN10MB ") for line in probe(dumpcap, "-i", device, "-L").splitlines())
         except (OSError, subprocess.SubprocessError):
             ethernet = False
+        # Raw network facts; reduced to {category, fingerprint} by Capture.refresh before anything else sees them.
         adapters.append({**row, "id": guid, "device": device, "addresses": addresses, "ready": ethernet})
     lab = lab_adapter(listing, dumpcap)
     if lab is not None:
@@ -385,6 +432,8 @@ class Capture:
         self.ids_sink = None       # set by the server: accepts live IDS signals
         self.session_sink = None   # set by the server: called once when a consented session ends
         self.ids = None
+        self.network_key = None    # profile key for network fingerprints (set by the server)
+        self.job = None
         self.reset()
 
     def reset(self):
@@ -393,6 +442,10 @@ class Capture:
         self.flows = OrderedDict()
         self.recent = deque(maxlen=48)
         self.buckets = deque(maxlen=WINDOW + 1)
+        self.series = deque(maxlen=SERIES_SECONDS)
+        self.devices = OrderedDict()
+        self.devices_evicted = 0
+        self.rate_limited = False
         self.protocols = Counter()
         self.state = "idle"
         self.reason = None
@@ -446,14 +499,18 @@ class Capture:
             if self.proc is not None:
                 raise CaptureError("capture_busy")
             try:
-                self.adapters = discover()
+                from live_network import network_identity
+
+                self.adapters = [a if a.get("lab") else
+                                 a | {"network": network_identity(a.get("network"), a["id"], self.network_key)}
+                                 for a in discover()]
                 self.dependency = "ready" if any(a["ready"] for a in self.adapters) else "wifi_unavailable"
             except CaptureError as exc:
                 self.adapters, self.dependency = [], str(exc)
             except (OSError, ValueError, subprocess.SubprocessError):
                 self.adapters, self.dependency = [], "discovery_failed"
 
-    def start(self, interface, consent=None, spool=None):
+    def start(self, interface, consent=None, spool=None, verify=None):
         """Start a bounded capture. With a redeemed consent, its granted limits and purpose apply.
 
         ``spool`` is the raw-PCAP consumer returned by ``CapturePipeline.attach`` (its own raw_pcap_spool
@@ -467,6 +524,8 @@ class Capture:
             adapter = next((a for a in self.adapters if a["id"] == interface and a["ready"]), None)
             if adapter is None:
                 raise CaptureError("interface_not_allowed")
+            if verify is not None:
+                verify(adapter)  # the caller's gates again, on the adapter as discovered just now (Phase 4K)
             # The lab adapter starts only under a lab consent; a lab consent never starts a physical adapter.
             lab_consent = consent is not None and consent.get("purpose") == LAB_PURPOSE
             if bool(adapter.get("lab")) != lab_consent:
@@ -501,6 +560,15 @@ class Capture:
                 self.proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, **OPTIONS)
             except OSError as exc:
                 self.state, self.reason = "failed", "capture_start_failed"
+                raise CaptureError(self.reason) from exc
+            try:
+                self.job = bind_to_job(self.proc)
+            except OSError as exc:
+                # Fail-closed: a dumpcap that could outlive the server is not left running.
+                self.proc.kill()
+                self.proc.wait()
+                self.proc = None
+                self.state, self.reason = "failed", "capture_job_unavailable"
                 raise CaptureError(self.reason) from exc
             self.state = "starting"
             self.worker = threading.Thread(target=self.consume, args=(self.proc, adapter["addresses"], spool),
@@ -553,7 +621,9 @@ class Capture:
         src, dst, sport, dport, proto, ip_bytes, tcp_flags, tcp_payload, _ = row
         if src not in addresses and dst not in addresses:
             return
-        src, dst = self.masked(src, src in addresses), self.masked(dst, dst in addresses)
+        src_local, dst_local = src in addresses, dst in addresses
+        src_ip, dst_ip = src, dst
+        src, dst = self.masked(src, src_local), self.masked(dst, dst_local)
         with self.lock:
             self.packets += 1
             self.bytes += wire
@@ -563,6 +633,15 @@ class Capture:
                 self.buckets.append([sec, 0, 0])
             self.buckets[-1][1] += 1
             self.buckets[-1][2] += wire
+            if not self.series or self.series[-1][0] != sec:
+                self.series.append([sec, 0, 0])
+            self.series[-1][1] += 1
+            self.series[-1][2] += wire
+            if self.series[-1][1] > MAX_PPS and not self.rate_limited:
+                self.rate_limited = True
+                self.stop("packet_rate_limit")
+            self.device(src_ip, src, src_local, wire, stamp)
+            self.device(dst_ip, dst, dst_local, wire, stamp)
             item = {"id": self.packets, "time": datetime.fromtimestamp(stamp, UTC).isoformat(),
                     "source": src, "destination": dst, "sourcePort": sport, "destinationPort": dport,
                     "protocol": proto, "wireBytes": wire}
@@ -578,6 +657,81 @@ class Capture:
                 if len(self.flows) > MAX_FLOWS:
                     self.flows.popitem(last=False)
                     self.flow_table_evicted += 1
+
+    def device(self, ip, tag, local, wire, stamp):
+        """One masked endpoint (called under the lock). Only the tag and its address class are kept."""
+        from live_network import address_class
+
+        entry = self.devices.pop(tag, None)
+        if entry is None:
+            entry = {"tag": tag, "role": "local" if local else "peer", "addressClass": address_class(ip),
+                     "version": ip.version, "packets": 0, "bytes": 0, "firstSeen": stamp}
+        entry["packets"] += 1
+        entry["bytes"] += wire
+        entry["lastSeen"] = stamp
+        self.devices[tag] = entry
+        if len(self.devices) > MAX_DEVICES:
+            self.devices.popitem(last=False)
+            self.devices_evicted += 1
+
+    def telemetry(self, admin=False):
+        """Live Network Studio views of the current capture. Role-based: an analyst gets aggregates and roles."""
+        with self.lock:
+            now = time.monotonic()
+            live = self.state == "running"
+            current = int(now)
+            # Complete seconds only (the current second is still filling).
+            series = [{"t": int(s), "packets": p, "bytes": b} for s, p, b in self.series if s < current]
+            if series and self.started is not None:
+                base = int(self.started)
+                series = [r | {"offset": r["t"] - base} for r in series]
+            total = sum(self.protocols.values())
+            protocols = [{"protocol": k, "packets": v, "share": round(v / total, 4) if total else 0}
+                         for k, v in self.protocols.most_common()]
+            flows = [v[1] for v in reversed(self.flows.values())] if live else []
+            connections = []
+            for f in flows[:64]:
+                flow = f.get("flow") or {}
+                row = {"protocol": f["protocol"], "sourcePort": f["sourcePort"], "destinationPort": f["destinationPort"],
+                       "packets": flow.get("originPackets", 0) + flow.get("responsePackets", 0),
+                       "bytes": (flow.get("originIpBytes") or 0) + (flow.get("responseIpBytes") or 0),
+                       "durationSeconds": flow.get("durationSeconds"), "lastSeen": f["time"]}
+                if admin:
+                    row |= {"source": f["source"], "destination": f["destination"]}
+                else:
+                    row |= {"source": f["source"].split(" · ")[0], "destination": f["destination"].split(" · ")[0]}
+                connections.append(row)
+            pair_counts = {}
+            for f in flows:
+                key = (f["source"], f["destination"])
+                flow = f.get("flow") or {}
+                agg = pair_counts.setdefault(key, {"connections": 0, "packets": 0})
+                agg["connections"] += 1
+                agg["packets"] += flow.get("originPackets", 0) + flow.get("responsePackets", 0)
+            pairs = sorted(pair_counts.items(), key=lambda kv: -kv[1]["packets"])[:10]
+            pairs = [({"source": s, "destination": d} if admin else
+                      {"source": s.split(" · ")[0], "destination": d.split(" · ")[0]}) | agg for (s, d), agg in pairs]
+            devices = sorted(self.devices.values(), key=lambda d: -d["packets"])
+            by_class = {}
+            for d in devices:
+                by_class[d["addressClass"]] = by_class.get(d["addressClass"], 0) + 1
+            device_view = {"count": len(devices), "evicted": self.devices_evicted, "byClass": by_class,
+                           "local": sum(1 for d in devices if d["role"] == "local"),
+                           "peer": sum(1 for d in devices if d["role"] == "peer"),
+                           "restricted": not admin}
+            if admin:
+                device_view["items"] = [{k: d[k] for k in ("tag", "role", "addressClass", "version", "packets", "bytes")}
+                                        | {"lastSeen": datetime.fromtimestamp(d["lastSeen"], UTC).isoformat()}
+                                        for d in devices[:40]]
+            elapsed = round((self.finished or now) - self.started, 1) if self.started else None
+            return {"series": series, "seriesSeconds": SERIES_SECONDS, "protocols": protocols,
+                    "connections": {"active": len(flows), "items": connections, "restricted": not admin,
+                                    "evicted": self.flow_table_evicted},
+                    "pairs": pairs, "devices": device_view, "elapsedSeconds": elapsed, "snaplenBytes": SNAPLEN,
+                    "limits": {"maxSeconds": self.limit_seconds, "maxPackets": self.limit_packets,
+                               "maxPacketsPerSecond": MAX_PPS, "maxFlows": MAX_FLOWS, "maxDevices": MAX_DEVICES,
+                               "seriesSeconds": SERIES_SECONDS, "snaplenBytes": SNAPLEN,
+                               "dumpcapJobMiB": DUMPCAP_JOB_MIB}}
 
     def consume(self, proc, addresses, spool=None):
         from cicids2017_target_windows import TargetWindowStream
@@ -639,6 +793,9 @@ class Capture:
                 proc.kill()
             proc.wait()
             proc.stdout.close()
+            with self.lock:
+                job, self.job = self.job, None
+            close_job(job)
             if spool is not None:
                 try:
                     spool.stop()  # closes the newest chunk so the pipeline can seal it

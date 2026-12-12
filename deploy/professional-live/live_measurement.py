@@ -34,6 +34,9 @@ PURPOSES = {
     "benign_measurement": {"maxMinutes": 60, "maxSessions": 1, "sessionSeconds": None, "maxPackets": 5_000_000},
     # Isolated virtual lab only (Npcap loopback, 127.77.0.0/24). Never valid for a physical adapter.
     "virtual_lab_portscan": {"maxMinutes": 30, "maxSessions": 6, "sessionSeconds": 90, "maxPackets": 20_000},
+    # Phase 4K: passive real-time monitoring of an authorized physical network (one session, at most 30 minutes).
+    # Starting it also needs a network authorization, Npcap PASS and the physical acceptance (live_network).
+    "physical_live_monitoring": {"maxMinutes": 30, "maxSessions": 1, "sessionSeconds": None, "maxPackets": 2_000_000},
 }
 LAB_PURPOSES = ("virtual_lab_portscan",)
 CONDITIONS = ("web", "file_transfer", "media", "idle", "mixed")
@@ -191,7 +194,7 @@ class ConsentStore:
             return 422, {"error": "invalid_duration"}
         if purpose == "benign_measurement" and condition not in CONDITIONS:
             return 422, {"error": "invalid_condition"}
-        if purpose in ("portscan_lab", *LAB_PURPOSES) and condition is not None:
+        if purpose in ("portscan_lab", "physical_live_monitoring", *LAB_PURPOSES) and condition is not None:
             return 422, {"error": "invalid_condition"}
         if not isinstance(scope, str) or not 1 <= len(scope.strip()) <= MAX_SCOPE:
             return 422, {"error": "invalid_scope"}

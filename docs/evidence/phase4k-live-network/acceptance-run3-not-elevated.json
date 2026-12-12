@@ -1,0 +1,120 @@
+{
+  "kind": "phase4k_live_network_acceptance",
+  "startedAt": "2026-12-12T21:01:25.797423+00:00",
+  "physicalLiveAccepted": false,
+  "resources": [
+    "Snapshot(ram=5996584960, commit=13807173632, disk=73098760192, idle=2965783906250, total=3647959218750)",
+    "Snapshot(ram=5927825408, commit=13482770432, disk=73097134080, idle=2968107656250, total=3651045781250)"
+  ],
+  "checks": {
+    "idle_no_autostart": {
+      "snapshot": {
+        "mode": "idle",
+        "state": "idle",
+        "reason": null,
+        "captureSource": null,
+        "packets": 0,
+        "bytes": 0,
+        "payloadRetention": "none",
+        "rawPcap": "not_recorded",
+        "snaplenBytes": 128,
+        "seriesPoints": 0,
+        "seriesSample": [],
+        "pps": 0,
+        "bps": 0,
+        "protocols": [],
+        "connectionsActive": 0,
+        "connectionSample": [],
+        "connectionsRestricted": false,
+        "devices": {
+          "count": 0,
+          "evicted": 0,
+          "byClass": {},
+          "local": 0,
+          "peer": 0,
+          "restricted": false,
+          "items": 0
+        },
+        "pairs": [],
+        "events": [],
+        "eventCounts": {
+          "live": 0,
+          "lab_live": 0
+        },
+        "liveAlertDetectors": [
+          "portscan_behavior"
+        ],
+        "timeline": [],
+        "engines": {
+          "suricata": {
+            "state": "ready",
+            "expectedVersion": "8.0.8",
+            "mode": "offline_pcap",
+            "live": "blocked"
+          },
+          "zeek": {
+            "state": "ready",
+            "expectedVersion": "9.0.2",
+            "mode": "offline_pcap",
+            "live": "blocked"
+          }
+        },
+        "authorization": {
+          "physicalLive": "BLOCKED",
+          "npcap": "PASS",
+          "canStart": true,
+          "canStop": true,
+          "autoStart": false
+        }
+      },
+      "status": "PASS"
+    },
+    "refresh_explicit": {
+      "status": "FAIL"
+    },
+    "physical_blocked_in_contract": {
+      "physicalCount": 0,
+      "status": "PASS"
+    }
+  },
+  "adapters": {
+    "lab": null,
+    "physicalCount": 0,
+    "physical": []
+  },
+  "refusals": {
+    "skipped": "no physical adapter listed"
+  },
+  "isolation": [
+    {
+      "at": "2026-12-12T21:01:42.439953+00:00",
+      "phase": "lab1",
+      "passed": true,
+      "routes": {
+        "127.77.0.10": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        },
+        "127.77.0.20": {
+          "nextHop": "0.0.0.0",
+          "prefix": "127.0.0.0/8",
+          "alias": "Loopback Pseudo-Interface 1",
+          "labAddressesOnAdapters": 0,
+          "forwarding": "Disabled",
+          "index": 1,
+          "isolated": true
+        }
+      }
+    }
+  ],
+  "error": "RuntimeError: lab_consent_failed:409",
+  "dumpcapBeforeShutdown": [],
+  "stateAtShutdown": "idle",
+  "dumpcapAfterShutdown": [],
+  "finishedAt": "2026-12-12T21:01:45.077230+00:00"
+}

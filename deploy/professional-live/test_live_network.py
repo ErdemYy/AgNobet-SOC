@@ -1,0 +1,575 @@
+"""Phase 4K Live Network Studio: physical gates, network authorization, agnobet.live.v1 views, SSE and cleanup.
+
+Isolated temp profiles. dumpcap is replaced by an in-memory pcap stream; no adapter is opened, no packet is captured
+or sent. The only real process started here is a short Python sleeper used to prove the kill-on-close job object.
+"""
+
+import http.client
+import ipaddress
+from io import BytesIO
+import json
+import struct
+import subprocess
+import sys
+import threading
+import time
+from unittest.mock import patch
+
+import pytest
+
+import capture as capture_mod
+import ids_testkit as kit
+import live_network as ln
+from capture import LAB_ADAPTER_ID, LAB_DEVICE, LAB_SCANNER, LAB_TARGET, Capture, CaptureError
+
+HOST = "10.9.0.20"
+GUID = "00000000-0000-4000-8000-00000000F1A7"
+RAW_NETWORK = {"category": "Private", "name": "home-test", "gatewayMac": "02-00-00-00-00-01", "prefixes": [f"{HOST}/24"]}
+PHYSICAL = {"id": GUID, "name": "Wi-Fi", "description": "lab", "device": rf"\Device\NPF_{{{GUID}}}", "ready": True,
+            "addresses": frozenset({ipaddress.ip_address(HOST)}), "network": RAW_NETWORK}
+LAB = {"id": LAB_ADAPTER_ID, "name": "AğNöbet virtual lab", "description": "lab", "device": LAB_DEVICE, "lab": True,
+       "ready": True, "addresses": frozenset({LAB_TARGET})}
+USER = {"id": "u-admin", "role": "admin"}
+KEY = b"k" * 32
+PASS = {"state": "PASS", "reasons": []}
+
+
+def auth_body(**over):
+    return {"interface": GUID, "scopeKind": "own_home_network", "scope": "own home Wi-Fi, own devices",
+            "ownerAttestation": True, "passiveOnly": True, "durationMinutes": 60} | over
+
+
+def identity(raw=RAW_NETWORK, key=KEY):
+    return ln.network_identity(raw, GUID, key)
+
+
+def adapter(**network):
+    return PHYSICAL | {"network": identity(RAW_NETWORK | network) if network else identity()}
+
+
+def eth_pcap(rows):
+    out = [struct.pack("<IHHiIII", 0xa1b2c3d4, 2, 4, 0, 0, 128, 1)]
+    for stamp, data in rows:
+        sec, cut = int(stamp), data[:128]
+        out.append(struct.pack("<IIII", sec, int(round((stamp - sec) * 1e6)), len(cut), len(data)) + cut)
+    return b"".join(out)
+
+
+def null_pcap(rows, snaplen=118):
+    out = [struct.pack("<IHHiIII", 0xa1b2c3d4, 2, 4, 0, 0, snaplen, 0)]
+    for stamp, eth in rows:
+        data = struct.pack("<I", 2) + eth[14:]
+        cut, sec = data[:snaplen], int(stamp)
+        out.append(struct.pack("<IIII", sec, int(round((stamp - sec) * 1e6)), len(cut), len(data)) + cut)
+    return b"".join(out)
+
+
+def fake(spawn, data, poll=0):
+    process = spawn.return_value
+    process.stdout = BytesIO(data)
+    process.wait.return_value = 0
+    process.poll.return_value = poll
+    return process
+
+
+# ------------------------------------------------------------------ defaults and pure gates
+def test_physical_live_is_blocked_by_default_and_never_starts_on_its_own():
+    assert ln.PHYSICAL_LIVE_ACCEPTED is False
+    assert ln.CONTRACT == "agnobet.live.v1" and ln.SCHEMA_VERSION == 1
+    capture = Capture()
+    assert capture.adapters == [] and capture.proc is None and capture.status()["state"] == "idle"
+
+
+def test_network_identity_is_a_keyed_fingerprint_without_name_or_mac():
+    one = identity()
+    assert one["category"] == "Private" and len(one["fingerprint"]) == 32
+    assert "home-test" not in json.dumps(one) and "02-00" not in json.dumps(one)
+    assert identity(RAW_NETWORK | {"name": "campus"})["fingerprint"] != one["fingerprint"]
+    assert identity(RAW_NETWORK | {"gatewayMac": "02-00-00-00-00-02"})["fingerprint"] != one["fingerprint"]
+    assert identity(key=b"x" * 32)["fingerprint"] != one["fingerprint"]
+    for missing in ({"name": ""}, {"gatewayMac": None}, {"prefixes": []}):
+        assert identity(RAW_NETWORK | missing)["fingerprint"] is None
+    assert identity(RAW_NETWORK | {"category": "Weird"})["category"] == "Unknown"
+    assert ln.network_identity(None, GUID, KEY) == {"category": "Unknown", "fingerprint": None}
+
+
+def test_physical_decision_lists_every_reason_and_needs_the_acceptance_switch():
+    a = adapter()
+    auth = {"interface": GUID, "networkFingerprint": a["network"]["fingerprint"]}
+    assert ln.physical_decision(a, authorization=auth, npcap=PASS) == {
+        "allowed": False, "reasons": ["physical_live_not_accepted"], "physicalLive": "BLOCKED"}
+    assert ln.physical_decision(a, authorization=auth, npcap=PASS, accepted=True)["allowed"] is True
+    worst = ln.physical_decision(adapter(category="DomainAuthenticated", name="") | {"ready": False},
+                                 authorization=None, npcap={"state": "FAIL"})
+    assert worst["reasons"] == ["adapter_not_ready", "network_category_not_private", "network_identity_unknown",
+                                "network_authorization_required", "npcap_not_verified", "physical_live_not_accepted"]
+    moved = adapter(name="school-wifi")          # same adapter, another network: the authorization no longer applies
+    assert "network_authorization_mismatch" in ln.physical_decision(moved, authorization=auth, npcap=PASS,
+                                                                     accepted=True)["reasons"]
+    for public in ("Public", "DomainAuthenticated"):
+        assert "network_category_not_private" in ln.physical_decision(
+            adapter(category=public), authorization=auth, npcap=PASS, accepted=True)["reasons"]
+    assert ln.physical_decision(LAB, authorization=None, npcap=PASS, accepted=True)["reasons"] == ["adapter_is_isolated_lab"]
+    assert ln.physical_decision(None, authorization=None, npcap=PASS, accepted=True)["reasons"] == ["adapter_not_selected"]
+    assert ln.lab_decision(LAB, npcap={"state": "FAIL"})["reasons"] == ["npcap_not_verified"]
+    assert ln.lab_decision(a, npcap=PASS)["reasons"] == ["adapter_not_isolated_lab"]
+
+
+def test_network_authorization_requires_attestations_and_a_private_known_network(tmp_path):
+    store = ln.NetworkAuthorizationStore(tmp_path / "auth.json")
+    a = adapter()
+    for bad in (auth_body(ownerAttestation=False), auth_body(passiveOnly=False), auth_body(scopeKind="school"),
+                auth_body(durationMinutes=481), auth_body(durationMinutes=True), auth_body(scope=" "),
+                {"interface": GUID}):
+        assert store.create(bad, USER, a)[0] == 422, bad
+    assert store.create(auth_body(), USER, LAB) == (409, {"error": "interface_not_allowed"})
+    assert store.create(auth_body(), USER, None) == (409, {"error": "interface_not_allowed"})
+    assert store.create(auth_body(), USER, adapter(category="Public")) == (409, {"error": "network_category_not_private"})
+    assert store.create(auth_body(), USER, adapter(gatewayMac=None)) == (409, {"error": "network_identity_unknown"})
+    code, first = store.create(auth_body(), USER, a)
+    assert code == 201 and first["state"] == "active" and first["networkTag"] == a["network"]["fingerprint"][:8]
+    assert "networkFingerprint" not in first
+    code, second = store.create(auth_body(scopeKind="written_permission"), USER, a)
+    states = {x["id"]: x["state"] for x in store.list()}
+    assert states == {first["id"]: "revoked", second["id"]: "active"}        # one active per adapter
+    saved = (tmp_path / "auth.json").read_text(encoding="utf-8")
+    assert "home-test" not in saved and "02-00-00" not in saved and HOST not in saved
+    assert store.revoke(second["id"])[1]["state"] == "revoked" and store.active(GUID) is None
+    assert store.revoke("missing")[0] == 404
+
+
+def test_rate_limiter_and_stream_slots():
+    now = [0.0]
+    limiter = ln.RateLimiter(capacity=3, rate=1.0, clock=lambda: now[0])
+    assert [limiter.allow("a") for _ in range(4)] == [True, True, True, False]
+    assert limiter.allow("b") is True
+    now[0] = 1.0
+    assert limiter.allow("a") is True and limiter.allow("a") is False
+    slots = ln.StreamSlots(total=3, per_session=2)
+    assert slots.acquire("a") and slots.acquire("a") and not slots.acquire("a")
+    assert slots.acquire("b") and not slots.acquire("c")
+    slots.release("a")
+    assert slots.acquire("c") and slots.count() == 3
+
+
+# ------------------------------------------------------------------ capture telemetry
+def _lab_capture(rows, **kw):
+    capture = Capture()
+    capture.adapters = [LAB]
+    consent = {"id": "c", "sessionId": "s", "purpose": "virtual_lab_portscan", "condition": None,
+               "interface": LAB_ADAPTER_ID, "grantedSeconds": 30, "maxPackets": 1000}
+    with patch("capture.discover", return_value=[LAB]), patch("capture.subprocess.Popen") as spawn:
+        fake(spawn, null_pcap(rows), **kw)
+        capture.start(LAB_ADAPTER_ID, consent=consent)
+        capture.worker.join(5)
+    return capture
+
+
+def benign_lab_rows(start=1_800_000_000.0):
+    rows = []
+    for i in range(20):  # 20 short connections to ONE service port: benign, never a scan
+        t = start + i * 0.4
+        sport = 40000 + i
+        rows += [(t, kit.frame(str(LAB_SCANNER), str(LAB_TARGET), sport, 8080, flags=kit.SYN)),
+                 (t + 0.01, kit.frame(str(LAB_TARGET), str(LAB_SCANNER), 8080, sport, flags=kit.SYN | kit.ACK)),
+                 (t + 0.02, kit.frame(str(LAB_SCANNER), str(LAB_TARGET), sport, 8080, flags=kit.ACK,
+                                      payload=b"GET / HTTP/1.1\r\n\r\n"))]
+    return rows
+
+
+def test_telemetry_is_real_bounded_and_role_based():
+    idle = Capture().telemetry(admin=True)
+    assert idle["series"] == [] and idle["protocols"] == [] and idle["devices"]["count"] == 0
+    assert idle["connections"] == {"active": 0, "items": [], "restricted": False, "evicted": 0}
+    capture = _lab_capture(benign_lab_rows())
+    assert capture.status()["state"] == "stopped" and capture.packets == 60
+    admin, analyst = capture.telemetry(admin=True), capture.telemetry(admin=False)
+    assert admin["protocols"] == [{"protocol": "TCP", "packets": 60, "share": 1.0}]
+    assert sum(r["packets"] for r in admin["series"]) <= 60 and all(r["bytes"] > 0 for r in admin["series"])
+    assert admin["devices"]["count"] == 2 and {d["addressClass"] for d in admin["devices"]["items"]} == {"loopback"}
+    assert {d["role"] for d in admin["devices"]["items"]} == {"local", "peer"}
+    assert "items" not in analyst["devices"] and analyst["devices"]["restricted"] is True
+    assert analyst["devices"]["local"] == 1 and analyst["devices"]["peer"] == 1
+    text = json.dumps(admin) + json.dumps(analyst)
+    assert "127.77" not in text and "GET /" not in text                          # tags only, no payload
+    assert admin["limits"]["maxPacketsPerSecond"] == capture_mod.MAX_PPS and admin["limits"]["snaplenBytes"] == 128
+
+
+def test_benign_lab_traffic_raises_no_alert():
+    from live_alerts import AlertEngine
+
+    engine = AlertEngine(None)
+    capture = Capture()
+    capture.ids_sink = engine.ingest
+    capture.adapters = [LAB]
+    consent = {"id": "c", "sessionId": "s", "purpose": "virtual_lab_portscan", "condition": None,
+               "interface": LAB_ADAPTER_ID, "grantedSeconds": 30, "maxPackets": 1000}
+    with patch("capture.discover", return_value=[LAB]), patch("capture.subprocess.Popen") as spawn:
+        fake(spawn, null_pcap(benign_lab_rows()))
+        capture.start(LAB_ADAPTER_ID, consent=consent)
+        capture.worker.join(5)
+    assert engine.list()["items"] == [] and capture.status()["liveIds"]["errors"] == 0
+
+
+def test_packet_rate_above_the_ceiling_stops_the_capture(monkeypatch):
+    monkeypatch.setattr(capture_mod, "MAX_PPS", 10)
+    rows = [(1_800_000_000.0 + i * 0.001, kit.frame(str(LAB_SCANNER), str(LAB_TARGET), 40000, 8080, flags=kit.ACK))
+            for i in range(30)]
+    capture = _lab_capture(rows, poll=None)
+    assert capture.rate_limited is True
+    assert capture.status()["reason"] == "packet_rate_limit" and capture.status()["state"] == "stopped"
+
+
+def test_dumpcap_job_object_kills_the_process_when_the_handle_closes():
+    proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"],
+                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        job = capture_mod.bind_to_job(proc)
+        assert job is not None and proc.poll() is None
+        capture_mod.close_job(job)                    # what Windows does when the server process ends
+        assert proc.wait(10) is not None
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+    assert capture_mod.bind_to_job(object()) is None  # test doubles are not bound
+
+
+def test_job_failure_is_fail_closed(monkeypatch):
+    capture = Capture()
+    capture.adapters = [LAB]
+    consent = {"id": "c", "sessionId": "s", "purpose": "virtual_lab_portscan", "condition": None,
+               "interface": LAB_ADAPTER_ID, "grantedSeconds": 30, "maxPackets": 1000}
+
+    def boom(proc):
+        raise OSError("no job")
+
+    monkeypatch.setattr(capture_mod, "bind_to_job", boom)
+    with patch("capture.discover", return_value=[LAB]), patch("capture.subprocess.Popen") as spawn:
+        process = fake(spawn, b"")
+        with pytest.raises(CaptureError, match="capture_job_unavailable"):
+            capture.start(LAB_ADAPTER_ID, consent=consent)
+    process.kill.assert_called_once()
+    assert capture.proc is None and capture.status()["state"] == "failed"
+
+
+def test_verify_callback_sees_the_freshly_discovered_adapter():
+    capture = Capture()
+    capture.network_key = KEY
+    with patch("capture.discover", return_value=[PHYSICAL]):
+        capture.refresh()
+    seen = []
+
+    def verify(a):
+        seen.append(a["network"])
+        raise CaptureError("physical_live_blocked")
+
+    moved = PHYSICAL | {"network": RAW_NETWORK | {"name": "school-wifi"}}
+    with patch("capture.discover", return_value=[moved]), patch("capture.subprocess.Popen") as spawn:
+        with pytest.raises(CaptureError, match="physical_live_blocked"):
+            capture.start(GUID, verify=verify)
+        spawn.assert_not_called()
+    assert seen[0]["fingerprint"] == identity(RAW_NETWORK | {"name": "school-wifi"})["fingerprint"]
+    assert PHYSICAL["network"] == RAW_NETWORK                         # discovery output is never mutated
+
+
+# ------------------------------------------------------------------ HTTP: gates, RBAC, contract, SSE, cleanup
+@pytest.fixture
+def server(tmp_path, monkeypatch):
+    import server as srv_mod
+
+    monkeypatch.setattr(srv_mod, "API_PORT", 0)
+    profile = tmp_path / "profile"
+    profile.mkdir()
+    srv = srv_mod.LabServer(profile)
+    monkeypatch.setattr(srv, "reserve", lambda memory: None)
+    npcap = {"value": PASS}
+    monkeypatch.setattr(srv.spool, "npcap_gate", lambda: npcap["value"])
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]):
+        srv.capture.refresh()
+    port = srv.server_address[1]
+    monkeypatch.setattr(srv_mod, "API_HOST", f"127.0.0.1:{port}")
+    thread = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+    thread.start()
+
+    def req(method, path, payload=None, cookie=None, csrf=None, origin=srv_mod.WEB_ORIGIN, raw=False):
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=15)
+        headers = {"Host": f"127.0.0.1:{port}"}
+        if cookie:
+            headers["Cookie"] = f"{srv_mod.COOKIE}={cookie}"
+        if method == "POST":
+            if origin:
+                headers["Origin"] = origin
+            if csrf:
+                headers["X-CSRF-Token"] = csrf
+        data = json.dumps(payload).encode() if payload is not None else b""
+        if payload is not None:
+            headers |= {"Content-Type": "application/json", "Content-Length": str(len(data))}
+        conn.request(method, path, body=data, headers=headers)
+        resp = conn.getresponse()
+        if raw:
+            return resp, conn
+        body = resp.read()
+        conn.close()
+        return resp.status, (json.loads(body) if body else None), resp.getheader("Set-Cookie") or ""
+
+    def login(role):
+        st, sess, cookie = req("POST", "/api/v1/auth/login", {"username": role, "password": srv.credentials[role]})
+        assert st == 200
+        token = next(p.split("=", 1)[1] for p in cookie.split(";") if p.strip().startswith(srv_mod.COOKIE + "="))
+        return token, sess["csrf_token"]
+
+    yield srv, req, login, npcap, profile
+    srv.shutdown()
+    srv.server_close()
+
+
+def _audit(srv, action):
+    return [e for e in srv.soc.audit_entries if e["action"] == action]
+
+
+def test_physical_start_is_refused_before_any_token_is_spent(server):
+    srv, req, login, _, _ = server
+    admin, csrf = login("admin")
+    st, auth, _ = req("POST", "/api/v1/live/authorizations", auth_body(), admin, csrf)
+    assert st == 201
+    consent_body = {"interface": GUID, "purpose": "physical_live_monitoring", "durationMinutes": 10,
+                    "condition": None, "scope": "own home Wi-Fi", "noRawPcap": True}
+    st, consent, _ = req("POST", "/api/v1/windows/live/consents", consent_body, admin, csrf)
+    assert st == 201 and consent["maxSessions"] == 1 and consent["sessionSeconds"] == 600
+    with patch("capture.subprocess.Popen") as spawn:
+        for path, body in (("/api/v1/windows/live/start", {"interface": GUID, "consent": consent["token"]}),
+                           ("/api/v1/live/session/start", {"interface": GUID, "consent": consent["token"]}),
+                           ("/api/v1/windows/live/start", {"interface": GUID, "authorized": True})):
+            st, refused, _ = req("POST", path, body, admin, csrf)
+            assert st == 409 and refused == {"error": "physical_live_blocked", "reasons": ["physical_live_not_accepted"]}
+        spawn.assert_not_called()
+    listed = req("GET", "/api/v1/windows/live/consents", cookie=admin)[1]["items"]
+    assert listed[0]["sessionsUsed"] == 0 and listed[0]["state"] == "active"         # token not spent
+    denied = _audit(srv, "capture.start")
+    assert denied and all(e["outcome"] == "denied" for e in denied) and consent["token"] not in json.dumps(denied)
+    assert "physical_live_not_accepted" in req("GET", "/health/ready")[1]["restrictions"]
+
+
+def test_physical_consent_needs_a_network_authorization(server):
+    srv, req, login, _, _ = server
+    admin, csrf = login("admin")
+    body = {"interface": GUID, "purpose": "physical_live_monitoring", "durationMinutes": 10, "condition": None,
+            "scope": "own home Wi-Fi", "noRawPcap": True}
+    st, refused, _ = req("POST", "/api/v1/windows/live/consents", body, admin, csrf)
+    assert st == 409 and refused["reasons"] == ["network_authorization_required"]
+    assert req("POST", "/api/v1/windows/live/consents", body | {"durationMinutes": 31}, admin, csrf)[0] == 409
+    assert _audit(srv, "capture.consent")[-1]["outcome"] == "denied"
+
+
+def test_authorization_api_is_admin_csrf_and_origin_bound(server):
+    srv, req, login, _, _ = server
+    admin, csrf = login("admin")
+    analyst, analyst_csrf = login("analyst")
+    path = "/api/v1/live/authorizations"
+    assert req("POST", path, auth_body(), analyst, analyst_csrf)[0] == 403
+    assert req("POST", path, auth_body(), admin)[0] == 403                                # CSRF missing
+    assert req("POST", path, auth_body(), admin, csrf, origin="https://evil.example")[0] == 403
+    assert req("POST", path, auth_body())[0] == 401
+    assert req("GET", path, cookie=analyst)[0] == 403
+    st, auth, _ = req("POST", path, auth_body(), admin, csrf)
+    assert st == 201
+    assert req("GET", path, cookie=admin)[1]["items"][0]["id"] == auth["id"]
+    assert req("POST", f"{path}/{auth['id']}/revoke", {}, admin, csrf)[1]["state"] == "revoked"
+    actions = {e["action"]: e["outcome"] for e in srv.soc.audit_entries if e["action"].startswith("live.")}
+    assert actions == {"live.network_authorization": "success", "live.network_authorization_revoke": "success"}
+
+
+def test_lab_start_needs_npcap_and_a_lab_consent(server):
+    srv, req, login, npcap, _ = server
+    admin, csrf = login("admin")
+    npcap["value"] = {"state": "FAIL", "reasons": ["npcap_admin_only_disabled"]}
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]), patch("capture.subprocess.Popen") as spawn:
+        st, refused, _ = req("POST", "/api/v1/windows/live/start", {"interface": LAB_ADAPTER_ID, "authorized": True},
+                             admin, csrf)
+        assert st == 409 and refused == {"error": "lab_capture_blocked", "reasons": ["npcap_not_verified"]}
+        npcap["value"] = PASS
+        st, refused, _ = req("POST", "/api/v1/windows/live/start", {"interface": LAB_ADAPTER_ID, "authorized": True},
+                             admin, csrf)
+        assert st == 409 and refused == {"error": "lab_consent_required"}
+        spawn.assert_not_called()
+
+
+def test_live_views_follow_the_contract_and_show_no_invented_numbers(server):
+    srv, req, login, _, _ = server
+    analyst, _ = login("analyst")
+    admin, _ = login("admin")
+    snap = req("GET", "/api/v1/live/snapshot", cookie=analyst)[1]
+    assert snap["contract"] == "agnobet.live.v1" and snap["schemaVersion"] == 1 and snap["mode"] == "idle"
+    assert snap["session"]["state"] == "idle" and snap["traffic"]["series"] == [] and snap["traffic"]["pps"] == 0
+    assert snap["protocols"] == [] and snap["events"]["items"] == [] and snap["devices"]["count"] == 0
+    assert snap["authorization"] == {"physicalLive": "BLOCKED", "npcap": "PASS", "canStart": False, "canStop": False,
+                                     "autoStart": False}
+    assert all("network" not in a and "decision" not in a for a in snap["adapters"])     # analyst: no network facts
+    admin_snap = req("GET", "/api/v1/live/snapshot", cookie=admin)[1]
+    physical = next(a for a in admin_snap["adapters"] if a["kind"] == "physical")
+    assert physical["network"]["category"] == "Private" and len(physical["network"]["tag"]) == 8
+    assert physical["decision"]["reasons"] == ["network_authorization_required", "physical_live_not_accepted"]
+    detectors = {d["id"]: d["liveAlert"] for d in admin_snap["events"]["liveDetectors"]}
+    assert [k for k, v in detectors.items() if v] == ["portscan_behavior"]          # only PortScan may alert live
+    assert "home-test" not in json.dumps(admin_snap) and "02-00-00" not in json.dumps(admin_snap)
+    for view, keys in ln.LiveNetworkStudio.VIEWS.items():
+        st, body, _ = req("GET", "/api/v1" + view, cookie=analyst)
+        assert st == 200 and set(body) == set(keys), view
+    assert req("GET", "/api/v1/live/unknown", cookie=analyst)[0] == 404
+    assert req("GET", "/api/v1/live/snapshot")[0] == 401
+
+
+def test_live_reads_are_rate_limited(server):
+    srv, req, login, _, _ = server
+    analyst, _ = login("analyst")
+    srv.studio.rate = ln.RateLimiter(capacity=2, rate=0.001)
+    codes = [req("GET", "/api/v1/live/session", cookie=analyst)[0] for _ in range(3)]
+    assert codes == [200, 200, 429]
+
+
+def _read_events(resp, count):
+    events, buffer = [], b""
+    while len(events) < count:
+        line = resp.fp.readline()
+        if not line:
+            break
+        if line == b"\n":
+            if buffer.startswith(b"event:"):
+                name, data = buffer.split(b"\n", 1)
+                events.append((name.split(b":", 1)[1].strip().decode(), json.loads(data.split(b":", 1)[1])))
+            buffer = b""
+        else:
+            buffer += line
+    return events
+
+
+def test_stream_sends_snapshots_ends_on_logout_and_is_capped(server, monkeypatch):
+    srv, req, login, _, _ = server
+    monkeypatch.setattr(ln, "STREAM_INTERVAL_S", 0.05)
+    srv.studio.streams = ln.StreamSlots(total=4, per_session=1)
+    admin, csrf = login("admin")
+    resp, conn = req("GET", "/api/v1/live/stream", cookie=admin, raw=True)
+    assert resp.status == 200 and resp.getheader("Content-Type").startswith("text/event-stream")
+    first = _read_events(resp, 2)
+    assert [e[0] for e in first] == ["snapshot", "snapshot"] and first[0][1]["contract"] == "agnobet.live.v1"
+    assert req("GET", "/api/v1/live/stream", cookie=admin)[0] == 429                       # one stream per session
+    assert req("POST", "/api/v1/auth/logout", {}, admin, csrf)[0] == 204
+    tail = _read_events(resp, 50)
+    assert tail and tail[-1] == ("end", {"reason": "session_ended"})
+    conn.close()
+    deadline = time.time() + 5
+    while srv.studio.streams.count() and time.time() < deadline:
+        time.sleep(0.05)
+    assert srv.studio.streams.count() == 0
+
+
+def _start_lab(req, admin, csrf, rows, poll=None):
+    consent = {"interface": LAB_ADAPTER_ID, "purpose": "virtual_lab_portscan", "durationMinutes": 10,
+               "condition": None, "scope": "own laptop, loopback lab only", "noRawPcap": True}
+    st, created, _ = req("POST", "/api/v1/windows/live/consents", consent, admin, csrf)
+    assert st == 201
+    return created["token"]
+
+
+def test_lab_session_feeds_the_studio_and_stops_when_the_session_ends(server):
+    srv, req, login, _, _ = server
+    admin, csrf = login("admin")
+    token = _start_lab(req, admin, csrf, benign_lab_rows())
+    started = threading.Event()
+
+    class Stream(BytesIO):
+        """A dumpcap stdout that stays open after its packets until the capture is stopped."""
+
+        def read(self, n=-1):
+            data = super().read(n)
+            if not data:
+                started.set()
+                while srv.capture.status()["state"] not in ("stopping", "stopped"):
+                    time.sleep(0.02)
+            return data
+
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]), patch("capture.subprocess.Popen") as spawn:
+        process = spawn.return_value
+        process.stdout = Stream(null_pcap(benign_lab_rows()))
+        process.wait.return_value = 0
+        process.poll.return_value = None
+        st, body, _ = req("POST", "/api/v1/live/session/start", {"interface": LAB_ADAPTER_ID, "consent": token},
+                          admin, csrf)
+        assert st == 200 and body["captureSource"] == "lab_live"
+        assert started.wait(5)
+        st, snap, _ = req("GET", "/api/v1/live/snapshot", cookie=admin)
+        assert st == 200, snap
+        assert snap["mode"] == "isolated_lab" and snap["session"]["captureSource"] == "lab_live"
+        assert snap["session"]["packets"] == 60 and snap["protocols"][0]["protocol"] == "TCP"
+        assert snap["session"]["payloadRetention"] == "none" and snap["session"]["rawPcap"] == "not_recorded"
+        assert snap["events"]["items"] == []                                              # benign: no alert
+        assert snap["timeline"][0]["kind"] == "session_started" and snap["timeline"][0]["source"] == "lab_live"
+        # The administrator session disappears (expiry / revocation): the guard stops the capture.
+        with srv.lock:
+            srv.sessions.clear()
+        assert srv.live_guard() == "session_ended"
+        srv.capture.worker.join(5)
+    assert srv.capture.status()["state"] == "stopped" and srv.capture.status()["reason"] == "session_ended"
+    assert srv.studio.timeline[0] == srv.studio.timeline[0] | {"kind": "session_stopped", "reason": "session_ended"}
+    process.kill.assert_called()
+
+
+def test_accepted_chain_starts_physical_only_on_the_authorized_network(server, monkeypatch):
+    """With the switch on (as after the physical acceptance), the gate chain lets the start through on the authorized
+    network and refuses it once the adapter is on another network."""
+    srv, req, login, _, _ = server
+    monkeypatch.setattr(ln, "PHYSICAL_LIVE_ACCEPTED", True)
+    admin, csrf = login("admin")
+    assert req("POST", "/api/v1/live/authorizations", auth_body(), admin, csrf)[0] == 201
+    body = {"interface": GUID, "purpose": "physical_live_monitoring", "durationMinutes": 10, "condition": None,
+            "scope": "own home Wi-Fi", "noRawPcap": True}
+    token = req("POST", "/api/v1/windows/live/consents", body, admin, csrf)[1]["token"]
+    moved = PHYSICAL | {"network": RAW_NETWORK | {"name": "school-wifi"}}
+    with patch("capture.discover", return_value=[moved, LAB]), patch("capture.subprocess.Popen") as spawn:
+        st, refused, _ = req("POST", "/api/v1/windows/live/start", {"interface": GUID, "consent": token}, admin, csrf)
+        assert st == 409 and refused == {"error": "physical_live_blocked"}                # verify on fresh discovery
+        spawn.assert_not_called()
+    listed = req("GET", "/api/v1/windows/live/consents", cookie=admin)[1]["items"]
+    assert listed[0]["sessionsUsed"] == 0                                                 # released
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]), patch("capture.subprocess.Popen") as spawn:
+        srv.capture.refresh()                         # the administrator refreshes on the authorized network again
+        fake(spawn, eth_pcap(kit.web_sessions(src=HOST, start=1_800_000_000.0, hosts=4)))
+        st, status, _ = req("POST", "/api/v1/windows/live/start", {"interface": GUID, "consent": token}, admin, csrf)
+        assert st == 200, status
+        args = spawn.call_args[0][0]
+        assert status["captureSource"] == "live" and args[args.index("-a") + 1] in ("duration:599", "duration:600")
+        assert "-w" in args and args[args.index("-w") + 1] == "-" and args[args.index("-s") + 1] == "128"
+        srv.capture.worker.join(5)
+    assert req("GET", "/api/v1/live/session", cookie=admin)[1]["mode"] == "real_live"
+
+
+def test_server_close_stops_a_running_capture(tmp_path, monkeypatch):
+    import server as srv_mod
+
+    monkeypatch.setattr(srv_mod, "API_PORT", 0)
+    profile = tmp_path / "p"
+    profile.mkdir()
+    srv = srv_mod.LabServer(profile)
+    stopped = []
+    monkeypatch.setattr(srv.capture, "stop", lambda reason="user_stopped", expected_process=None: stopped.append(reason))
+    srv.server_close()
+    assert stopped == ["server_shutdown"]
+
+
+def test_engine_health_is_cached_and_failure_tolerant():
+    calls = []
+
+    def health():
+        calls.append(1)
+        if len(calls) == 1:
+            raise OSError("tasklist unavailable")
+        return {"engines": {"suricata": {"state": "ready", "expected_version": "8.0.8"}}}
+
+    studio = ln.LiveNetworkStudio(capture=Capture(), alerts=None, engines_health=health, npcap_gate=lambda: PASS,
+                                  authorizations=None, ids_matrix=list)
+    assert studio.engines()["zeek"]["state"] == "unknown"
+    studio._engines = (None, -1e18)
+    assert studio.engines()["suricata"]["state"] == "ready"
+    for _ in range(5):
+        studio.engines()
+    assert len(calls) == 2                       # one read-only probe per TTL, not one per event
