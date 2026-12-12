@@ -1,0 +1,495 @@
+{
+  "phase": "4G",
+  "step": "verify",
+  "selfTest": false,
+  "testId": "1d83eb3f06c2",
+  "verified": "2026-12-12T11:20:28Z",
+  "prepareContext": {
+    "elevated": true,
+    "integrity": "high",
+    "administratorsEnabled": true,
+    "user": "<user>"
+  },
+  "verifyContext": {
+    "elevated": false,
+    "integrity": "medium",
+    "administratorsEnabled": false,
+    "user": "<user>"
+  },
+  "sameUserAcrossContexts": true,
+  "A1": {
+    "verdict": "PASS",
+    "summary": "39 passed in 0.31s",
+    "tests": [
+      "PASSED test_staging_acl.py::test_root_cause_mkdtemp_gets_a_protected_dacl",
+      "PASSED test_staging_acl.py::test_staging_dir_inherits_the_profile_acl_and_is_removed",
+      "PASSED test_staging_acl.py::test_staging_dir_is_removed_when_the_engine_fails",
+      "PASSED test_staging_acl.py::test_unified_analysis_moves_zeek_output_with_inherited_acl",
+      "PASSED test_secure_profile.py::test_real_new_profile_gets_exactly_the_policy_dacl",
+      "PASSED test_secure_profile.py::test_real_user_sid_is_the_token_user_and_owns_the_profile",
+      "PASSED test_secure_profile.py::test_real_unwanted_parent_aces_do_not_reach_the_profile",
+      "PASSED test_secure_profile.py::test_real_codex_sandbox_group_is_not_in_the_profile",
+      "PASSED test_secure_profile.py::test_real_children_inherit_only_the_profile_aces",
+      "PASSED test_secure_profile.py::test_real_the_application_can_work_in_its_profile",
+      "PASSED test_secure_profile.py::test_real_zeek_staging_inside_a_secure_profile_keeps_the_profile_aces",
+      "PASSED test_secure_profile.py::test_real_existing_profile_is_never_modified",
+      "PASSED test_secure_profile.py::test_real_wrong_user_sid_fails_closed_without_a_directory",
+      "PASSED test_secure_profile.py::test_real_windows_refuses_a_foreign_owner_too",
+      "PASSED test_secure_profile.py::test_real_secure_profile_is_not_secure_for_another_user_sid",
+      "PASSED test_secure_profile.py::test_acl_eval_no_access_for_broad_groups_or_another_user[S-1-1-0]",
+      "PASSED test_secure_profile.py::test_acl_eval_no_access_for_broad_groups_or_another_user[S-1-5-11]",
+      "PASSED test_secure_profile.py::test_acl_eval_no_access_for_broad_groups_or_another_user[S-1-5-32-545]",
+      "PASSED test_secure_profile.py::test_acl_eval_no_access_for_broad_groups_or_another_user[S-1-5-4]",
+      "PASSED test_secure_profile.py::test_acl_eval_no_access_for_broad_groups_or_another_user[S-1-5-21-1-2-3-4242]",
+      "PASSED test_secure_profile.py::test_acl_eval_user_system_administrators_have_their_rights",
+      "PASSED test_secure_profile.py::test_injected_acl_not_applied_removes_the_directory_and_raises",
+      "PASSED test_secure_profile.py::test_injected_unreadable_acl_after_creation_fails_closed",
+      "PASSED test_secure_profile.py::test_injected_create_failure_is_raised",
+      "PASSED test_secure_profile.py::test_injected_concurrent_creator_is_assessed_not_modified",
+      "PASSED test_secure_profile.py::test_reparse_point_profile_is_refused",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:AI(A;OICIID;FA;;;{u})(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)-dacl_inherits_from_parent]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P(A;OICI;0x1301bf;;;{u})(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FR;;;WD)-unexpected_ace_everyone]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P(A;OICI;0x1301bf;;;{u})(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FR;;;BU)-unexpected_ace_users]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P(A;OICI;0x1301bf;;;{u})(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FR;;;AU)-unexpected_ace_authenticated_users]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P(A;OICI;0x1301bf;;;{u})(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;GA;;;S-1-15-3-1-2)-unexpected_ace_appcontainer]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P(A;OICI;0x1301bf;;;{u})(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FR;;;S-1-5-21-7-7-7-1009)-unexpected_ace_other_account_or_group]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P(A;OICI;0x1301bf;;;{u})(A;OICI;FA;;;SY)-missing_ace_administrators]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)-missing_ace_user]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P(A;OICI;FA;;;{u})(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)-dacl_not_policy]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P(A;;0x1301bf;;;{u})(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)-dacl_not_policy]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:S-1-5-21-7-7-7-1009D:P(A;OICI;0x1301bf;;;{u})(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)-owner_other_account_or_group]",
+      "PASSED test_secure_profile.py::test_policy_checker_never_passes_a_wrong_root[O:{u}D:P-missing_ace_user]",
+      "PASSED test_secure_profile.py::test_policy_checker_passes_only_the_expected_sddl"
+    ]
+  },
+  "A2": {
+    "verdict": "PASS",
+    "runDir": "<test-profile>/runs/phase4g-1d83eb3f06c2",
+    "engines": {
+      "suricata": {
+        "status": "succeeded",
+        "version": "8.0.8",
+        "error_code": null
+      },
+      "zeek": {
+        "status": "succeeded",
+        "version": "9.0.2",
+        "error_code": null
+      }
+    },
+    "stagingLeftovers": [],
+    "elevatedAcl": {
+      "<test-profile>": {
+        "sddl": "O:<user>D:P(A;OICI;0x1301bf;;;<user>)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)",
+        "owner": "<user>",
+        "protected": true,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      },
+      "<test-profile>/runs": {
+        "sddl": "O:BAD:(A;OICIID;0x1301bf;;;<user>)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      },
+      "<test-profile>/runs/phase4g-1d83eb3f06c2": {
+        "sddl": "O:BAD:(A;OICIID;0x1301bf;;;<user>)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      },
+      "<test-profile>/runs/phase4g-1d83eb3f06c2/suricata": {
+        "sddl": "O:BAD:(A;OICIID;0x1301bf;;;<user>)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      },
+      "<test-profile>/runs/phase4g-1d83eb3f06c2/zeek": {
+        "sddl": "O:BAD:(A;OICIID;0x1301bf;;;<user>)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      },
+      "<test-profile>/runs/phase4g-1d83eb3f06c2/zeek/conn.log": {
+        "sddl": "O:BAD:(A;ID;0x1301bf;;;<user>)(A;ID;FA;;;SY)(A;ID;FA;;;BA)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "ID",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "ID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "ID",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      }
+    }
+  },
+  "A3": {
+    "verdict": "PASS",
+    "readConnLog": true,
+    "readError": null,
+    "zeekListing": [
+      "conn.log"
+    ],
+    "problems": {
+      "runDir": [],
+      "zeekDir": [],
+      "connLog": []
+    },
+    "profileRootPolicyProblems": [],
+    "acl": {
+      "profile": {
+        "sddl": "O:<user>D:P(A;OICI;0x1301bf;;;<user>)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)",
+        "owner": "<user>",
+        "protected": true,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      },
+      "runDir": {
+        "sddl": "O:BAD:(A;OICIID;0x1301bf;;;<user>)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      },
+      "zeekDir": {
+        "sddl": "O:BAD:(A;OICIID;0x1301bf;;;<user>)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      },
+      "connLog": {
+        "sddl": "O:BAD:(A;ID;0x1301bf;;;<user>)(A;ID;FA;;;SY)(A;ID;FA;;;BA)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "ID",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "ID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "ID",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      }
+    }
+  },
+  "A4": {
+    "verdict": "PASS",
+    "stagingLeftovers": [],
+    "unreadableDuringWalk": [
+      "<test-profile>/a1-pytest",
+      "<test-profile>/runs-legacy/legacy-run/zeek"
+    ],
+    "otherTrustees": [],
+    "appContainerCapabilities": [],
+    "foreignSandboxGroupRights": {
+      "<test-profile>/runs/phase4g-1d83eb3f06c2/zeek": 0,
+      "<test-profile>/runs/phase4g-1d83eb3f06c2/zeek/conn.log": 0
+    }
+  },
+  "N1": {
+    "verdict": "PASS",
+    "legacyConnLogFromNormalToken": "access_denied",
+    "legacyZeekSecurityDescriptor": "access_denied",
+    "checkerProblemsOnLegacyAcl": {
+      "<test-profile>/legacy-mkdtemp-*": [
+        "dacl_protected",
+        "explicit_ace:BA",
+        "explicit_ace:OW",
+        "explicit_ace:SY",
+        "unexpected_trustee:OW",
+        "user_has_no_read_ace"
+      ],
+      "<test-profile>/runs-legacy/legacy-run": [],
+      "<test-profile>/runs-legacy/legacy-run/zeek": [
+        "dacl_protected",
+        "explicit_ace:BA",
+        "explicit_ace:OW",
+        "explicit_ace:SY",
+        "unexpected_trustee:OW",
+        "user_has_no_read_ace"
+      ],
+      "<test-profile>/runs-legacy/legacy-run/zeek/conn.log": [
+        "unexpected_trustee:OW",
+        "user_has_no_read_ace"
+      ]
+    },
+    "elevatedAcl": {
+      "<test-profile>/legacy-mkdtemp-*": {
+        "sddl": "O:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FA;;;OW)",
+        "owner": "BA",
+        "protected": true,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "BA"
+          },
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "OW"
+          }
+        ]
+      },
+      "<test-profile>/runs-legacy/legacy-run": {
+        "sddl": "O:BAD:(A;OICIID;0x1301bf;;;<user>)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "0x1301bf",
+            "trustee": "<user>"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICIID",
+            "rights": "FA",
+            "trustee": "BA"
+          }
+        ]
+      },
+      "<test-profile>/runs-legacy/legacy-run/zeek": {
+        "sddl": "O:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FA;;;OW)",
+        "owner": "BA",
+        "protected": true,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "BA"
+          },
+          {
+            "type": "A",
+            "flags": "OICI",
+            "rights": "FA",
+            "trustee": "OW"
+          }
+        ]
+      },
+      "<test-profile>/runs-legacy/legacy-run/zeek/conn.log": {
+        "sddl": "O:BAD:(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;OW)",
+        "owner": "BA",
+        "protected": false,
+        "aces": [
+          {
+            "type": "A",
+            "flags": "ID",
+            "rights": "FA",
+            "trustee": "SY"
+          },
+          {
+            "type": "A",
+            "flags": "ID",
+            "rights": "FA",
+            "trustee": "BA"
+          },
+          {
+            "type": "A",
+            "flags": "ID",
+            "rights": "FA",
+            "trustee": "OW"
+          }
+        ]
+      }
+    }
+  },
+  "accepted": true
+}

@@ -130,7 +130,7 @@ def test_readiness_reports_npcap_without_blocking_offline_features(tmp_path, mon
     import server as srv_mod
 
     monkeypatch.setattr(srv_mod, "API_PORT", 0)
-    srv = srv_mod.LabServer(tmp_path)
+    srv = srv_mod.LabServer(tmp_path / "profile")   # a new profile: created with the secure DACL (4G-R)
     try:
         monkeypatch.setattr(srv.spool, "npcap_gate", lambda: npf.evaluate(raw))
         code, body = srv.readiness()

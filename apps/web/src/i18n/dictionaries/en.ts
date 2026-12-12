@@ -104,6 +104,7 @@ export const en: Dictionary = {
       npcap_registry_views_disagree: "Npcap registry views disagree",
       npcap_state_unknown: "Npcap configuration could not be read",
       lab_capture_blocked_by_npcap: "Isolated lab capture stays off until Npcap is verified; offline analysis and Demo Studio remain available",
+      profile_acl_not_hardened: "The existing profile folder inherits its parent folder's permissions; new profiles are created open only to you, SYSTEM and Administrators",
     },
     lastChecked: "Last checked",
     never: "—",

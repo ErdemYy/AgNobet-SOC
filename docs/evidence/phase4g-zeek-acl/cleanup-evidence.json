@@ -1,0 +1,17 @@
+{
+  "phase": "4G",
+  "step": "cleanup",
+  "selfTest": false,
+  "at": "2026-12-12T11:22:00Z",
+  "context": {
+    "elevated": true,
+    "integrity": "high",
+    "administratorsEnabled": true,
+    "user": "<user>"
+  },
+  "removed": [
+    "AgNobet-Phase4G-ACL-1d83eb3f06c2"
+  ],
+  "errors": [],
+  "remaining": []
+}

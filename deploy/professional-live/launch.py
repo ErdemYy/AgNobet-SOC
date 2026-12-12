@@ -14,6 +14,7 @@ import time
 from urllib.error import URLError
 from urllib.request import ProxyHandler, build_opener
 
+import secure_profile
 from server import LabServer, WEB_ORIGIN, WEB_PORT
 from windows_budget import BudgetError, MIB, HOST_RESERVE, COMMIT_RESERVE, cpu_between, keep_running, startup_window, snapshot
 from windows_job import bind_launcher
@@ -27,7 +28,8 @@ def profile_lock(profile):
         if path.exists() or path.is_symlink():
             if path.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
                 raise ValueError("Profile reparse point")
-    profile.mkdir(parents=True, exist_ok=True)
+    # A new profile root gets the protected AgNobet DACL atomically; an existing one is only assessed (4G-R).
+    secure_profile.ensure_profile(profile)
     with (profile / "launch.lock").open("a+b") as stream:
         if not stream.tell():
             stream.write(b"0")

@@ -66,6 +66,19 @@ describe("restricted health UI", () => {
     expect(screen.getByTestId("status-restrictions")).not.toHaveTextContent(dict.status.warnings.npcap_admin_only_disabled);
   });
 
+  it.each([["tr", tr], ["en", en]] as const)("names an older, inherited profile ACL (%s)", async (locale, dict) => {
+    const body = { ...windowsReady, warnings: ["profile_acl_not_hardened"] };
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(body), { status: 200 }));
+    render(
+      <HealthProvider>
+        <StatusPanel labels={dict.status} locale={locale} />
+      </HealthProvider>,
+    );
+    await flush();
+    expect(screen.getByTestId("status-warnings")).toHaveTextContent(dict.status.warnings.profile_acl_not_hardened);
+    expect(screen.getByTestId("status-panel")).toHaveAttribute("data-state", "restricted");
+  });
+
   it("shows no warning block when the preflight passes", async () => {
     vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(windowsReady), { status: 200 }));
     render(

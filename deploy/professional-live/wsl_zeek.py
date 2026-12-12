@@ -25,7 +25,6 @@ import shutil
 import subprocess
 import sys
 import tarfile
-import tempfile
 import threading
 import time
 import winreg
@@ -255,11 +254,12 @@ def analyze(pcap, runs_dir, *, origin, classification, display_name=None, zeek=r
     if origin not in EVIDENCE_ORIGINS:
         raise ValueError(f"WSL Zeek analyses recorded PCAPs only; origin {origin!r} is not offline")
     runs_dir = Path(runs_dir)
-    staging = (ns.inherited_staging_dir(runs_dir.parent) if runs_dir.parent.exists()
-               else tempfile.TemporaryDirectory())
-    with staging as tmp:
+    # Engine output is always staged inside the profile with its inherited ACL, never in a 0o700 mkdtemp
+    # directory (protected DACL, unreadable from the person's normal session when created elevated).
+    runs_dir.parent.mkdir(parents=True, exist_ok=True)
+    with ns.inherited_staging_dir(runs_dir.parent) as tmp:
         staged = Path(tmp) / "zeek"
-        engine = zeek(Path(pcap), staged, runs_dir.parent if runs_dir.parent.exists() else Path(tmp))
+        engine = zeek(Path(pcap), staged, runs_dir.parent)
         run_dir = suricata(pcap, runs_dir, origin=origin, classification=classification, display_name=display_name)
         shutil.move(str(staged), str(run_dir / "zeek"))
     manifest_path = run_dir / "manifest.json"

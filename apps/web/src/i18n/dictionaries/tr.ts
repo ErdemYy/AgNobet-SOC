@@ -103,6 +103,7 @@ export const tr = {
       npcap_registry_views_disagree: "Npcap kayıt defteri görünümleri birbiriyle çelişiyor",
       npcap_state_unknown: "Npcap yapılandırması okunamadı",
       lab_capture_blocked_by_npcap: "İzole laboratuvar yakalaması Npcap doğrulanana kadar kapalı; çevrimdışı analiz ve Demo Studio kullanılabilir",
+      profile_acl_not_hardened: "Mevcut profil klasörü üst klasörün izinlerini miras alıyor; yeni profiller yalnız size, SYSTEM ve Administrators grubuna açık oluşturulur",
     },
     lastChecked: "Son kontrol",
     never: "—",

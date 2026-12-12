@@ -28,6 +28,7 @@ from soc_contract import build_soc_event, resolve_detection_conflicts
 from soc_engine import LocalSocStore, USERNAME_RE
 import capture_pipeline
 import capture_service
+import secure_profile
 import demo_studio
 import ids_engines
 from windows_budget import MIB, HOST_RESERVE, COMMIT_RESERVE, keep_running, snapshot
@@ -99,6 +100,9 @@ class LabServer(ThreadingHTTPServer):
         super().handle_error(request, client_address)
 
     def __init__(self, profile):
+        # Fail-closed: a new profile root that cannot get the secure DACL stops the server before any file is
+        # written; an existing profile is assessed read-only and never modified (Phase 4G-R).
+        self.profile_security = secure_profile.ensure_profile(profile)
         super().__init__(("127.0.0.1", API_PORT), Handler)
         self.profile = profile
         self.cicids = cicids_summary(ROOT)
@@ -239,8 +243,14 @@ class LabServer(ThreadingHTTPServer):
         npcap = self.spool.npcap_gate()
         body["checks"]["npcap"] = {"status": "up" if npcap["state"] == "PASS" else "degraded",
                                    "kind": "npcap_preflight"}
+        warnings = []
         if npcap["state"] != "PASS":
-            body["warnings"] = list(npcap["reasons"]) + ["lab_capture_blocked_by_npcap"]
+            warnings += list(npcap["reasons"]) + ["lab_capture_blocked_by_npcap"]
+        if self.profile_security.get("state") not in ("secure", "not_windows"):
+            # An older profile keeps working, but whatever its parent folder grants applies to it as well.
+            warnings.append("profile_acl_not_hardened")
+        if warnings:
+            body["warnings"] = warnings
         return (200 if store_ok else 503), body
 
     def ids_status(self):
