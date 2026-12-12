@@ -28,7 +28,9 @@ Bu fazda gerçek yakalama yapılmadı. PortScan tekrarlanmadı, yeni ham PCAP ol
   - Hazırlık raporundaki komut yolu `<repo>` yapıldı.
   - WSL VM'nin kabul sonunda kendiliğinden kapandığı not edildi (vmmemWSL yok, 47632 serbest).
 
-## 2. Suricata imza değerlendirmesi — Sonuç: **NOT VERIFIED** (gerçek motor çalıştırması onay bekliyor)
+## 2. Suricata imza değerlendirmesi — Sonuç: rev 1 **FAIL**, rev 2 **PASS** (gerçek motor, 2026-12-12)
+
+> Güncelleme: Kişi 2026-12-12'de sohbette, mevcut hash'i doğrulanmış offline fikstürlerle sınırlı gerçek motor testini onayladı. Sonuçlar bu bölümün sonundaki "Gerçek motor sonuçları" alt başlığında. Aşağıdaki ilk değerlendirme o çalıştırmadan önce yazıldı.
 
 **Canlı çalıştırmada neden alert=0 çıktı:**
 - Canlı kural seti `sensors/suricata/rules/agnobet-fixture.rules` yalnız `sid:9000001` içeriyor: `/agnobet-fixture-canary` HTTP URI kanaryası. Bu kural `RULES_SHA256=502d69d6…` ile pinli.
@@ -69,6 +71,70 @@ alert tcp any any -> any any (msg:"AGNOBET CANDIDATE SCAN many closed-port TCP r
   - Her çalıştırmada aynı koşullar sağlanmalı: 512 MiB Windows job sınırı, pinli binary ve profil doğrulaması, fikstür hash'inin değişmemesi, `E:` hatasının olmaması.
 - Bu testler `run_real_engine_tests.py` listesine eklendi. Mevcut onay mekanizması değişmedi: kişinin onay ifadesini kendisinin yazması gerekiyor.
 - Canlı kural seti otomatik değiştirilmedi. Adayın canlıya alınması ayrı ve gözden geçirilmiş bir değişiklik olacak (yeni pin, yeni kabul).
+
+### Gerçek motor sonuçları (onaylı çalıştırma, 2026-12-12)
+
+**Kapsam ve korumalar:**
+- Mevcut onay mekanizması aynen kullanıldı: onay ifadesi, 30 dakikalık kapsamlı onay dosyası, token hash'i, Docker ve bellek kapıları, kök conftest guard'ı. Bunlara ek olarak kapsam daraltıldı:
+  - yalnız `engines=suricata`; WSL/Zeek conftest tarafından engelli
+  - yalnız `test_suricata_scan_candidate.py`
+  - tam liste çalıştırıcısı `run_real_engine_tests.py`, Zeek testlerini de topladığı için kullanılmadı
+- Benign test, yeni PCAP yazmak yerine mevcut `data/fixtures/agnobet-lab-fixture.pcap` dosyasını okuyacak şekilde değiştirildi (sha `4ee8ebdd…`).
+- Dört fikstürün hash'i çalıştırmadan önce pinlerle eşleşti; çalıştırmadan sonra değişmedi.
+- Her çalıştırmada pinli Suricata 8.0.8 ve pinli profil kullanıldı (`verify` / `verify_profile`). Canlı kural pini `502d69d6…` değişmedi.
+- Her çalıştırma 512 MiB Windows job içinde ve 120 s zaman aşımıyla yapıldı.
+
+**Rev 1 — FAIL** (`agnobet-scan-candidate.rev1.rules`, sha `1145c47b…`):
+
+| Fikstür | Beklenen | eve kaydı | sid 9000101 | Tepe bellek (job) | Sonuç |
+|---|---|---|---|---|---|
+| portscan | alert | 1010 | 1 | 45,3 MiB | PASS |
+| dos | yok | 91 | 0 | 45,0 MiB | PASS |
+| ddos | yok | 1765 | **1** | 45,7 MiB | **FAIL** |
+| lab fikstürü | yok | 12 | 0 | 45,1 MiB | PASS |
+
+**Kök neden (ölçüldü):**
+- DDoS alıntısı akışları ortadan kesiyor. 69 akışta yakalanan ilk paket hedeften (192.168.10.50) çıkmış: ACK, PSH-ACK veya SYN-ACK.
+- Suricata akışı ilk görülen pakete göre yönlendirdiği için hedefi istemci sanıyor. Saldırganların hedefe gönderdiği RST+ACK'ler `to_client` sayılıyor ve tek alıcı için 69 ≥ 20 eşiği aşılıyor.
+- Portscan tarafında 990 RST'nin hepsi SYN ile açılmış akışlardan geliyor.
+
+**Rev 2 — PASS** (`agnobet-scan-candidate.rev2.rules`, sha `9bdb849b…`):
+- Değişiklik ilkesel; eşik değiştirilmedi.
+  - `sid:9000102` yalnız açılış SYN'ini işaretliyor (`flowbits:set`, `noalert`).
+  - `sid:9000101 rev:2` RST+ACK'yi yalnız açılış SYN'i görülmüş (`flowbits:isset`) ve el sıkışması tamamlanmamış (`flow:to_client,not_established`) akışlarda sayıyor. Bir tarama sondası tam olarak böyle görünür: SYN, ardından RST+ACK.
+
+| Fikstür | Beklenen | eve kaydı | sid 9000101 | Tepe bellek (job) | Motor uyarısı | Sonuç |
+|---|---|---|---|---|---|---|
+| portscan (CICIDS2017) | alert | 1010 | 1 | 45,5 MiB | yalnız `setrlimit unavailable` | **PASS** |
+| dos | yok | 91 | 0 | 45,2 MiB | aynı | **PASS** |
+| ddos | yok | 1764 | 0 | 45,8 MiB | aynı | **PASS** |
+| lab fikstürü (benign) | yok | 12 | 0 | 45,1 MiB | aynı | **PASS** |
+
+- Exit kodu her çalıştırmada 0, `E:` hatası yok.
+- Tek uyarı Windows sürümüne özgü ve zararsız (`BENIGN_WARNINGS` içinde). Test artık başka bir uyarıyı reddediyor.
+- Kanıtlar: `docs/evidence/phase4d-suricata-candidate/`
+  - `rev1-results.jsonl`, `rev2-results.jsonl`
+  - kural kopyaları `rev1.rules` / `rev2.rules`
+
+**Dürüstlük notu:**
+- Rev 2, rev 1'in DDoS negatifinde başarısız olduğu görüldükten sonra tasarlandı. Bu nedenle DDoS negatifi rev 2 için tamamen bağımsız bir kanıt değil.
+- Düzeltme eşik ayarı değil; akışın ortadan yakalanmasından doğan bir yön hatasını gideriyor. Yine de rev 2'yi daha önce görülmemiş bir negatif ve pozitif veriyle (ör. ayrı onaylı lab oturumu) doğrulamak önerilir.
+- Aday hâlâ **canlı değil**. Kural seti otomatik etkinleştirilmedi ve canlı pin değişmedi.
+
+**Durum özeti:**
+
+| Doğrulama | Durum |
+|---|---|
+| Rev 1, mevcut offline fikstürler | **FAIL** (ddos yanlış pozitif) |
+| Rev 2, mevcut offline fikstürler | **PASS** (4/4) |
+| Rev 2, bağımsız (tuning'de görülmemiş) veri | **NOT VERIFIED** |
+| Canlı kullanım | Yok: sid 9000101 ve yardımcı sid 9000102 yalnız candidate |
+
+**Hash notu (satır sonu):**
+- Rev 2 testinde kullanılan çalışma kopyası CRLF satır sonluydu. `rev2-results.jsonl` dosyasındaki `9bdb849b…` değeri test edilen bu bayt dizisine ait.
+- Git, metin dosyalarını LF'ye normalleştirerek saklar; commit'teki rev 2 kural dosyalarının sha256 değeri `29cd3c16eaeb07bee964c83b324add0667f331a832779ec66d8ec86a0e7f0d4d`. Tek fark satır sonları.
+- Rev 1 kopyası zaten LF ve her iki yerde `1145c47b…`.
+- Tarihsel kanıt dosyaları değiştirilmedi.
 
 ## 3. Zeek ACL çözümü
 
@@ -120,7 +186,7 @@ Kod değişikliği gerekmedi. İsteğe bağlı iyileştirme önerisi (uygulanmad
 | Paket | Sonuç |
 |---|---|
 | Backend pytest (`deploy/professional-live`, tamamı) | **451 geçti**, 17 atlandı |
-| Yeni: `test_suricata_scan_candidate.py` | 3 geçti, 4 atlandı (gerçek motor: onay yok) |
+| Yeni: `test_suricata_scan_candidate.py` | Motorsuz 3 geçti. Gerçek motor (onaylı, yalnız Suricata): rev 1'de 3 PASS / 1 FAIL, rev 2'de **4/4 PASS** |
 | Yeni: `test_staging_acl.py` | 4 geçti |
 | Yeni: `test_soc_scan_correlation.py` | 2 geçti |
 | Vitest (`apps/web`) | **658 geçti** (43 dosya) |
@@ -137,21 +203,21 @@ Kod değişikliği gerekmedi. İsteğe bağlı iyileştirme önerisi (uygulanmad
 - **`a397e6e96ef01ad580d4231d1fc1ca206c6d5ded`**: `chore(ids): phase 4C acceptance evidence and phase 4D IDS hardening`
   - Kapsam: 4 rapor, 3 kanıt dizini, `.gitignore`, Zeek ACL düzeltmesi, Suricata adayı, 3 yeni test dosyası ve `run_real_engine_tests.py` liste güncellemesi.
 - Bu rapor ayrı bir commit'te eklendi.
+- Gerçek motor çalıştırmasından sonraki değişiklikler **commit edilmedi** (kişinin talimatı): rev 2 kuralı, test güncellemesi, bu rapor güncellemesi ve `docs/evidence/phase4d-suricata-candidate/`.
 - Push yapılmadı.
 - Not: Git kullanıcı kimliği yapılandırılmamıştı. Kalıcı ayar değiştirilmeden, yalnız bu commit için depo geçmişindeki yazar kimliği komut satırında verildi.
 
 ## 7. Kalan canlı doğrulamalar
 
-1. **Suricata adayı için gerçek motor kanıtı.** Kişi şu komutu çalıştırıp onay ifadesini kendisi yazmalı: `cd <repo>\deploy\professional-live; ..\..\.venv\Scripts\python.exe run_real_engine_tests.py`
-   - Sonuç PASS olursa durum NOT VERIFIED'dan VERIFIED'a geçer.
-   - FAIL olursa kural düzeltilir ya da bırakılır; sahte alarm üretilmez.
+1. **Suricata adayı.** Mevcut fikstürlerle gerçek motor kanıtı tamam (rev 2: 4/4 PASS; rev 1 DDoS'ta FAIL ve nedeni kayıtlı). Kalan iş: rev 2'yi tuning sırasında görülmemiş veriyle bağımsız olarak doğrulamak. Bu doğrulama **NOT VERIFIED**.
 2. **Zeek ACL düzeltmesinin canlı kanıtı.** Bir sonraki onaylı yükseltilmiş lab kabulünde yeni `zeek\` dizininin normal oturumdan okunabildiği doğrulanmalı. Bu fazda yeni yakalama yapılmadığı için yalnız birim ve entegrasyon testi düzeyinde doğrulandı.
 3. **Adayın canlı loopback taramasındaki davranışı.** 4C lab taramasında 99 kapalı port vardı ve 127.77.0.20'den RST bekleniyor. Bu, ancak ayrı ve onaylı bir lab oturumunda ölçülebilir.
 4. **Attestasyon süreleri.** BitLocker kaydı 2026-12-13 09:33 UTC'ye kadar geçerli; izolasyon ve kaynak testi attestasyonları 24 saatlik. Her yeni lab oturumundan önce yeniden ölçülmeli.
 
 ## 8. Windows final paket ön koşulları
 
-- [ ] Suricata aday imzası için gerçek motor pozitif ve negatif kanıtı (Bölüm 7.1). Canlıya alınacaksa yeni kural pini ve kabulü gerekir.
+- [x] Suricata aday imzası için gerçek motor pozitif ve negatif kanıtı (rev 2, offline fikstürler).
+- [ ] Rev 2'nin bağımsız veriyle doğrulanması. Canlıya alınacaksa yeni kural pini ve kabulü gerekir.
 - [ ] Zeek ACL düzeltmesinin bir sonraki onaylı lab kabulünde canlı doğrulanması.
 - [ ] Mevcut kabul profilindeki `zeek\` dizini: ya kişinin onaylı `icacls` işlemi (Bölüm 3) ya da retention ile kontrollü silinmesi.
 - [ ] `LAB_LIVE_PUBLISH_ENABLED` ve `LAB_LIVE_RUNS_ENABLED` pakette `False` kalmalı. Ürün yalnız onaylı oturum içinde açmalı.

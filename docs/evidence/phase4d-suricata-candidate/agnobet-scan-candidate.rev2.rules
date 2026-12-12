@@ -1,0 +1,24 @@
+# AgNobet Suricata scan signature CANDIDATE — id: agnobet-scan-candidate-v1
+#
+# STATUS: candidate, NOT LIVE. This file is not referenced by native_suricata.RULES_FILE, is not pinned and is
+# never loaded by the product. It is exercised only by test_suricata_scan_candidate.py through the person-approved
+# real-engine runner (run_real_engine_tests.py). Promoting it to the live ruleset is a separate, reviewed change.
+#
+# Why a behavioural signature and not a "SYN count" rule: Suricata rules cannot count DISTINCT destination ports.
+# A per-source SYN threshold fires on DoS/DDoS traffic to a single open port as well (offline fixture statistics:
+# dos 24 SYN/10 s to 1 port, ddos 864 SYN/10 s to 1 port). A vertical scan of mostly closed ports instead makes the
+# probed host answer with many TCP RST+ACK packets to one peer. Those answers travel to_client (the scanner opened
+# the flow); RSTs sent by DDoS clients towards the server travel to_server and are not counted.
+#
+# Limits: a scan of filtered (silently dropped) ports produces no RST and is not seen; a peer that legitimately
+# hits many closed ports in 10 s (misconfigured client) would also match. AgNobet's portscan_behavior detector
+# (distinct ports per window) stays the primary PortScan signal; this rule is corroborating engine evidence.
+#
+# Local sid range 9000000-9099999 is reserved for AgNobet rules.
+# rev 2 (after the rev 1 real-engine run, 2026-12-12): rev 1 also fired on the CICIDS2017 DDoS excerpt. That
+# excerpt cuts 69 flows mid-stream, so the first captured packet came from the victim, Suricata took the victim as
+# the client and the attackers' RST+ACK became to_client. A scan probe is SYN -> RST+ACK and never established, so
+# rev 2 counts only rejections in flows whose opening SYN was seen and that never completed the handshake. The
+# threshold is unchanged. sid 9000102 only marks the opening SYN and never alerts.
+alert tcp any any -> any any (msg:"AGNOBET CANDIDATE SCAN probe opening SYN seen (marker, no alert)"; flow:to_server; flags:S,CE; flowbits:set,agnobet.scan_syn; flowbits:noalert; classtype:attempted-recon; sid:9000102; rev:1; metadata:agnobet_ruleset agnobet-scan-candidate-v1, agnobet_status candidate_not_live;)
+alert tcp any any -> any any (msg:"AGNOBET CANDIDATE SCAN many closed-port TCP rejections to one peer (vertical scan)"; flow:to_client,not_established; flags:RA,CE; flowbits:isset,agnobet.scan_syn; threshold:type both, track by_dst, count 20, seconds 10; classtype:attempted-recon; sid:9000101; rev:2; metadata:agnobet_ruleset agnobet-scan-candidate-v1, agnobet_status candidate_not_live;)

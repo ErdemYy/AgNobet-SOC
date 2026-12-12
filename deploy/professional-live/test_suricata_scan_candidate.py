@@ -8,7 +8,7 @@ Two kinds of tests:
   the approval phrase (root conftest guard) and are skipped, never faked, when a fixture or the binary is absent.
 
 Fixtures (read only, never written): CICIDS2017 PortScan / DoS / DDoS header-only showcase excerpts (sha256 pinned
-in showcase/index.json) and the deterministic benign lab fixture.
+in showcase/index.json) and the existing deterministic benign lab fixture data/fixtures/agnobet-lab-fixture.pcap.
 """
 
 from __future__ import annotations
@@ -81,15 +81,21 @@ def test_candidate_is_not_part_of_the_live_ruleset():
     assert "candidates" not in ns.RULES_FILE.read_text(encoding="utf-8")
 
 
-def test_candidate_rule_is_one_reserved_sid_marked_not_live():
+MARKER_SID = 9000102
+
+
+def test_candidate_rules_are_reserved_sids_marked_not_live():
     rules = [line for line in CANDIDATE.read_text(encoding="utf-8").splitlines()
              if line.strip() and not line.lstrip().startswith("#")]
-    assert len(rules) == 1
-    rule = rules[0]
-    assert rule.startswith("alert tcp any any -> any any (")
-    assert f"sid:{SID};" in rule and 9000000 <= SID <= 9099999
-    for part in ("flow:to_client;", "flags:RA,CE;", "threshold:type both, track by_dst, count 20, seconds 10;",
-                 "classtype:attempted-recon;", "agnobet_status candidate_not_live"):
+    assert len(rules) == 2 and all(r.startswith("alert tcp any any -> any any (") for r in rules)
+    assert all("agnobet_status candidate_not_live" in r for r in rules)
+    marker, rule = rules
+    assert f"sid:{MARKER_SID};" in marker and "flowbits:noalert;" in marker
+    assert "flags:S,CE;" in marker and "flowbits:set,agnobet.scan_syn;" in marker
+    assert f"sid:{SID};" in rule and "rev:2;" in rule
+    assert all(9000000 <= x <= 9099999 for x in (SID, MARKER_SID))
+    for part in ("flow:to_client,not_established;", "flags:RA,CE;", "flowbits:isset,agnobet.scan_syn;",
+                 "threshold:type both, track by_dst, count 20, seconds 10;", "classtype:attempted-recon;"):
         assert part in rule
 
 
@@ -141,11 +147,19 @@ def _run_candidate(pcap: Path, tmp: Path) -> dict:
         peak = windows_job.peak_bytes(job)
     finally:
         windows_job.API.CloseHandle(job)
-    errors, _ = ns.engine_messages(tmp / "console.log")
+    errors, warnings = ns.engine_messages(tmp / "console.log")
     records = [json.loads(line) for line in (out / "eve.json").read_bytes().splitlines() if line.strip()]
     alerts = [r for r in records if r.get("event_type") == "alert"]
-    return {"exit": code, "errors": errors, "peak": peak, "records": len(records),
+    return {"exit": code, "errors": errors, "warnings": warnings, "peak": peak, "records": len(records),
             "sids": collections.Counter(a["alert"]["signature_id"] for a in alerts)}
+
+
+def _report(name, pcap_sha, result):
+    """One evidence line per fixture (shown with pytest -s): measured engine output, never inferred."""
+    print("CANDIDATE_RESULT " + json.dumps({"fixture": name, "pcap_sha256": pcap_sha, "exit": result["exit"],
+                                            "eve_records": result["records"], "alerts_by_sid": dict(result["sids"]),
+                                            "peak_job_bytes": result["peak"], "errors": result["errors"],
+                                            "warnings": result["warnings"]}))
 
 
 @real_engine
@@ -155,19 +169,28 @@ def test_real_engine_candidate_positive_and_negatives(name):
     before = _sha(pcap)
     with tempfile.TemporaryDirectory(prefix="agnobet-scan-candidate-") as tmp:
         result = _run_candidate(pcap, Path(tmp))
+    _report(name, before, result)
     assert _sha(pcap) == before                                  # the fixture is never modified
     assert result["exit"] == 0 and result["errors"] == []
+    assert set(result["warnings"]) <= set(ns.BENIGN_WARNINGS)
     assert result["peak"] is not None and result["peak"] <= ns.JOB_MEMORY_MIB * 1024**2
     assert set(result["sids"]) <= {SID}
     assert (result["sids"][SID] >= 1) is expected, result
 
 
+LAB_FIXTURE = (soc_engine.REPO_ROOT / "data" / "fixtures" / "agnobet-lab-fixture.pcap",
+               "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c")
+
+
 @real_engine
 def test_real_engine_candidate_benign_lab_fixture_is_silent(tmp_path):
-    from agnobet_ingest.fixture import write_fixture
-
-    pcap = tmp_path / "capture.pcap"
-    write_fixture(pcap)
+    """The existing deterministic lab fixture (pinned hash), read only: no new PCAP is written."""
+    pcap, sha = LAB_FIXTURE
+    if not pcap.is_file() or _sha(pcap) != sha:
+        pytest.skip("benign lab fixture is absent or not the pinned file; not faked")
     result = _run_candidate(pcap, tmp_path)
+    _report("lab_fixture", sha, result)
+    assert _sha(pcap) == sha
     assert result["exit"] == 0 and result["errors"] == []
+    assert set(result["warnings"]) <= set(ns.BENIGN_WARNINGS)
     assert result["sids"][SID] == 0
