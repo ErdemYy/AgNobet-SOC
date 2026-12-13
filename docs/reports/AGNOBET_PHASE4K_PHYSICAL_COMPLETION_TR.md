@@ -258,5 +258,8 @@ Kanıt: `docs/evidence/phase4k-live-network/physical-live-acceptance-20261213.js
   - Eski dosyanın dönüştürüldüğü ve dönüşümden sonra bağlamanın sürdüğü doğrulanıyor.
   - Başka bir profil anahtarıyla eşleşmenin olmadığı doğrulanıyor.
 
-**Kalan:** Bu düzeltme gerçek profilde bir sonraki koşuda teyit edilecek. Uygulama yeni paketle açıldığında eski kayıtlar etiketle yeniden yazılır.
+**Gerçek profilde teyit (aynı gün, düzeltilmiş paket `cbcc41f` ile):**
+- Uygulama açılırken yetki ve onay depoları etiketle yeniden yazıldı. Bu iki depoda adaptör GUID'i artık **0**.
+- Yeni denetim kayıtları yalnız `interfaceTag` yazıyor.
+- İlk koşudan kalan **3 eski denetim kaydı** GUID'i hâlâ düz metin olarak içeriyor. Denetim kaydı yalnız eklemeli (append-only) olduğu için ürün geçmiş kayıtları kendiliğinden değiştirmez. Bu kayıtların silinmesi ya da maskelenmesi kullanıcının kararıdır.
 
