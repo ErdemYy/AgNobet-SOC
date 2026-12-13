@@ -18,7 +18,7 @@ $path = Join-Path $desktop $env:AGNOBET_LNK_NAME
 $s = (New-Object -ComObject WScript.Shell).CreateShortcut($path)
 $s.TargetPath = $env:AGNOBET_LNK_TARGET
 $s.WorkingDirectory = $env:AGNOBET_LNK_DIR
-$s.IconLocation = "$env:SystemRoot\System32\imageres.dll,101"
+$s.IconLocation = $env:AGNOBET_LNK_ICON + ",0"
 $s.Description = 'AgNobet Professional SOC (yerel / local)'
 $s.Save()
 $path
@@ -37,7 +37,11 @@ def install(package_root: Path, runner=subprocess.run) -> Path:
     target = Path(package_root) / "Agnobet-Professional-SOC.cmd"
     if not target.is_file():
         raise ValueError(f"launcher not found: {target}")
-    env = {"AGNOBET_LNK_NAME": NAME, "AGNOBET_LNK_TARGET": str(target), "AGNOBET_LNK_DIR": str(target.parent)}
+    icon = Path(package_root) / "app" / "agnobet.ico"  # the web app's orbit mark (scripts/make_shortcut_icon.py)
+    if not icon.is_file():
+        raise ValueError(f"icon not found: {icon}")
+    env = {"AGNOBET_LNK_NAME": NAME, "AGNOBET_LNK_TARGET": str(target), "AGNOBET_LNK_DIR": str(target.parent),
+           "AGNOBET_LNK_ICON": str(icon)}
     result = runner(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", SCRIPT],
                     env=os.environ | env, capture_output=True, text=True, timeout=60, check=True)
     link = Path(result.stdout.strip().splitlines()[-1])

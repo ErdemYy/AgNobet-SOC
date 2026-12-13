@@ -17,7 +17,22 @@ AğNöbet bitirme projesi sunumu için hazırlanmış, **çevrimdışı** kullan
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\check-readiness.ps1
    ```
-3. **Sunum rehberini okuyun:** `docs/SUNUM-REHBERI-TR.md` (10–15 dakikalık akış).
+3. **Sunum rehberini okuyun:** `docs/SUNUM-REHBERI-TR.md` (10–15 dakikalık akış) ve hocanın önünde test için `presentation/HOCA_SUNUM_ADIMLARI_TR.md`.
+
+## Uygulamanın kurulumu (v1.3.0)
+
+USB'de kit klasörünün yanında `Agnobet-SOC-Delivery-v1.3.0-Windows.zip` ve SHA-256 dosyası bulunur.
+
+1. ZIP'in hash'ini kontrol edin; değer `evidence/Agnobet-SOC-Delivery-v1.3.0-Windows.zip.sha256` ile aynı olmalıdır:
+   ```powershell
+   Get-FileHash .\Agnobet-SOC-Delivery-v1.3.0-Windows.zip -Algorithm SHA256
+   ```
+2. ZIP'i yerel diske açın (USB'den çalıştırmayın).
+3. Masaüstü kısayolu için açılan klasörde bir kez çalıştırın:
+   ```powershell
+   .\Agnobet-Professional-SOC.cmd --install-shortcut
+   ```
+4. **AgNobet SOC** kısayoluyla açın. Parolalar yalnız ilk açılışta bir kez gösterilir; unutulursa `--reset-password admin`.
 
 ## İçerik
 
@@ -31,8 +46,8 @@ AğNöbet bitirme projesi sunumu için hazırlanmış, **çevrimdışı** kullan
 | `pcap/` | `RECORDINGS.json` (5 kaydın pinleri ve metadata'sı), CIC-IDS2017 atıf metni ve izinli PCAP dosyaları |
 | `scenarios/scenarios.json` | Senaryo tanımları (makine okunur) |
 | `fallback/` | Hash ile sabitlenmiş kayıtlı analiz sonuçları ve SHA-256 değeri |
-| `evidence/` | Windows rc2 kabulünden kanıt manifestleri (paket hash'i, temiz kurulum, paket kapıları) |
-| `presentation/` | Ayrıntılı Demo Studio rehberi ve soru-cevap (Markdown ve HTML) |
+| `evidence/` | v1.3.0 paket hash'i ve derleme özeti, izole lab kabulü (22/22), gerçek ağda durdurma yolları, rc2 paket kapıları |
+| `presentation/` | Ayrıntılı Demo Studio rehberi, soru-cevap ve hoca sunum adımları (Markdown ve HTML) |
 | `reports/` | İlgili faz raporları |
 | `scripts/` | `verify-kit.ps1` (hash kontrol aracı), `check-readiness.ps1` (salt okunur hazırlık kontrolü) |
 | `MANIFEST-SHA256.txt` | Kitteki her dosyanın SHA-256 değeri |
@@ -47,6 +62,7 @@ AğNöbet bitirme projesi sunumu için hazırlanmış, **çevrimdışı** kullan
   - Kamu veri setinden alınmıştır.
   - Yayıncı sayfası atıf istiyor ancak yeniden dağıtım hakkında bir ifade içermiyor. Bu nedenle kitte **yalnız hash ve atıf bilgisi** vardır.
   - Yeni Windows paketine de konmaz; uygulamada "Dağıtıma dahil değil" olarak görünür ve replay düğmeleri pasiftir. Suricata/Zeek analizi gibi sunulmaz.
-- **UDP/ICMP flood ve izole canlı PortScan:** Bu senaryoların PCAP'i yoktur.
+- **UDP/ICMP flood:** PCAP'i yoktur; yalnız pencere değerlendirme kanıtı vardır.
+- **İzole canlı PortScan:** Gerçek loopback yakalamasıyla doğrulandı (`evidence/lab-acceptance.json`, 22/22), ancak paket diske yazılmadığı için PCAP'i yoktur.
 
 `reports/` klasöründeki faz raporları yazıldıkları tarihin kaydıdır ve değiştirilmemiştir. Lisans konusunda güncel ve bağlayıcı açıklama `docs/LISANS-VE-VERI-KAYNAKLARI-TR.md` belgesidir.

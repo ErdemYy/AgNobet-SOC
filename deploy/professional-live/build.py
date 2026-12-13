@@ -229,6 +229,7 @@ def stage(args):
     shutil.copyfile(args.node_license, node / "LICENSE.txt")
     for name in RUNTIME_MODULES:
         shutil.copyfile(SOURCE / name, app / name)
+    shutil.copyfile(SOURCE / "agnobet.ico", app / "agnobet.ico")  # desktop shortcut icon
     # Demo Studio recorded results (hash-pinned in demo_studio.RECORDED_SHA256; refused at runtime if changed).
     (app / "demo").mkdir()
     shutil.copyfile(SOURCE / "demo" / "recorded-results.json", app / "demo" / "recorded-results.json")

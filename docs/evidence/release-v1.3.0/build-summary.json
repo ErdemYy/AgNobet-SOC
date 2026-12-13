@@ -1,0 +1,30 @@
+{
+  "schema": "agnobet.release-build.v1",
+  "date": "2026-12-13",
+  "release": {
+    "schema": "agnobet-release-v1",
+    "product": "AgNobet SOC Delivery",
+    "version": "1.3.0",
+    "packageLabel": "v1.3.0",
+    "archiveName": "Agnobet-SOC-Delivery-v1.3.0-Windows.zip",
+    "versionSource": "apps/web/package.json"
+  },
+  "archive": {
+    "name": "Agnobet-SOC-Delivery-v1.3.0-Windows.zip",
+    "bytes": 106654190,
+    "sha256": "7d887a16f0d3699c41d8f8ab26072a82f0223407d03395d5c6134705b303a8e8"
+  },
+  "extractedFiles": 3448,
+  "includes": {
+    "accountStore": true,
+    "shortcutTool": true,
+    "shortcutIcon": true
+  },
+  "verified": {
+    "backendTests": "712 passed, 17 skipped",
+    "labAcceptance": "22/22 (docs/evidence/lab-acceptance-20261213)",
+    "physicalStopPaths": "docs/evidence/phase4k-live-network/physical-stop-paths-20261213.json",
+    "startedFromDesktopShortcut": true,
+    "healthReadyVersion": "1.3.0"
+  }
+}
