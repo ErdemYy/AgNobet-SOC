@@ -246,8 +246,9 @@ def test_http_consent_start_and_validation_routes(tmp_path, monkeypatch):
     monkeypatch.setattr(srv, "reserve", lambda memory: None)
     # Phase 4K: a physical start needs the physical acceptance switch, Npcap PASS, a Private network with a known
     # identity and a network authorization for it. This test exercises the accepted chain with a fake dumpcap.
+    import capture as capture_mod
     import live_network
-    monkeypatch.setattr(live_network, "PHYSICAL_LIVE_ACCEPTED", True)
+    monkeypatch.setattr(capture_mod, "is_elevated", lambda: True)
     monkeypatch.setattr(srv.spool, "npcap_gate", lambda: {"state": "PASS", "reasons": []})
     discovered = ADAPTER | {"network": RAW_NETWORK}
     with patch("capture.discover", return_value=[discovered]):
@@ -293,9 +294,15 @@ def test_http_consent_start_and_validation_routes(tmp_path, monkeypatch):
         assert req("GET", consent_path, cookie=analyst)[0] == 403
         st, refused, _ = req("POST", consent_path, body(durationMinutes=20), admin, admin_csrf)
         assert st == 409 and refused["error"] == "network_authorization_required"
+        # The administrator's in-product opt-in (default off), then the six-statement network authorization.
+        st, setting, _ = req("POST", "/api/v1/live/settings/physical",
+                             {"enabled": True, "acknowledgements": {a: True for a in live_network.SETTING_ACKNOWLEDGEMENTS}},
+                             admin, admin_csrf)
+        assert st == 200 and setting["enabled"] is True
         st, auth, _ = req("POST", "/api/v1/live/authorizations",
                           {"interface": ADAPTER["id"], "scopeKind": "own_home_network", "scope": "own home Wi-Fi",
-                           "ownerAttestation": True, "passiveOnly": True, "durationMinutes": 60}, admin, admin_csrf)
+                           "attestations": {a: True for a in live_network.ATTESTATIONS}, "durationMinutes": 30},
+                          admin, admin_csrf)
         assert st == 201 and auth["networkCategory"] == "Private" and "networkFingerprint" not in auth
         st, created, _ = req("POST", consent_path, body(durationMinutes=20), admin, admin_csrf)
         assert st == 201 and created["token"]
@@ -312,9 +319,9 @@ def test_http_consent_start_and_validation_routes(tmp_path, monkeypatch):
             st, status, _ = req("POST", start, {"interface": ADAPTER["id"], "consent": created["token"]}, admin, admin_csrf)
             assert st == 200 and "duration:1200" in spawn.call_args[0][0]
             srv.capture.worker.join(5)
-            # Single-use: the same token cannot start a second measurement.
+            # Single-use: the authorization (and the token) cannot start a second physical session.
             assert req("POST", start, {"interface": ADAPTER["id"], "consent": created["token"]}, admin, admin_csrf)[1] == \
-                {"error": "consent_exhausted"}
+                {"error": "physical_live_blocked", "reasons": ["network_authorization_required"]}
         st, validation, _ = req("GET", "/api/v1/windows/validation", cookie=analyst)
         assert st == 200 and len(validation["reports"]) == 1
         assert validation["aggregate"]["detectors"]["ddos_relative_window"]["gateDecision"]["supportedGate"] == "shadow_ready"

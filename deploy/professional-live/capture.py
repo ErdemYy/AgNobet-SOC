@@ -815,6 +815,13 @@ class Capture:
                 def sink(signal, _forward=self.ids_sink, _salt=salt):
                     ledger.signal(signal)
                     return _forward(redact_for_measurement(signal, _salt))
+            if not self.lab:
+                from live_network import redact_dns_content
+
+                # Physical networks: DNS names never reach a store, a ledger or the UI. Outermost wrapper, so
+                # everything downstream sees only the session-keyed suffix tag.
+                def sink(signal, _forward=sink, _key=self.key):
+                    return _forward(redact_dns_content(signal, _key))
             evidence = {"captureSession": session}
             if self.session is not None:
                 evidence["validationSession"] = self.session["sessionId"]

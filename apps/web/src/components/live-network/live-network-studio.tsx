@@ -51,6 +51,8 @@ export function LiveNetworkStudio({ locale }: { locale: Locale }) {
         <p className="lns-eyebrow">{t.studio}</p>
         <p className="lns-mode" data-testid="mode-badge" data-mode={mode}><span className="lns-dot" aria-hidden />{t.mode[mode]}</p>
         <p className="lns-muted text-sm">{t.modeNote[mode]}</p>
+        <p className="lns-muted text-xs" data-testid="data-source" data-source={mode === "idle" ? "preflight" : mode}>
+          {t.physical.source}: {t.physical.sources[mode === "idle" ? "preflight" : mode]}</p>
       </div>
       <div className="lns-banner-side">
         <div role="tablist" aria-label={t.view.label} className="lns-segment">

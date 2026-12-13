@@ -4,6 +4,7 @@ Isolated temp profiles. dumpcap is replaced by an in-memory pcap stream; no adap
 or sent. The only real process started here is a short Python sleeper used to prove the kill-on-close job object.
 """
 
+import hashlib
 import http.client
 import ipaddress
 from io import BytesIO
@@ -34,9 +35,18 @@ KEY = b"k" * 32
 PASS = {"state": "PASS", "reasons": []}
 
 
+ALL_ATTESTED = {a: True for a in ln.ATTESTATIONS}
+ALL_ACKNOWLEDGED = {a: True for a in ln.SETTING_ACKNOWLEDGEMENTS}
+
+
 def auth_body(**over):
     return {"interface": GUID, "scopeKind": "own_home_network", "scope": "own home Wi-Fi, own devices",
-            "ownerAttestation": True, "passiveOnly": True, "durationMinutes": 60} | over
+            "attestations": dict(ALL_ATTESTED), "durationMinutes": 5} | over
+
+
+def without(name):
+    """An authorization body with one of the six statements unticked."""
+    return auth_body(attestations=ALL_ATTESTED | {name: False})
 
 
 def identity(raw=RAW_NETWORK, key=KEY):
@@ -118,10 +128,17 @@ def test_physical_decision_lists_every_reason_and_needs_the_acceptance_switch():
 def test_network_authorization_requires_attestations_and_a_private_known_network(tmp_path):
     store = ln.NetworkAuthorizationStore(tmp_path / "auth.json")
     a = adapter()
-    for bad in (auth_body(ownerAttestation=False), auth_body(passiveOnly=False), auth_body(scopeKind="school"),
-                auth_body(durationMinutes=481), auth_body(durationMinutes=True), auth_body(scope=" "),
-                {"interface": GUID}):
+    for name in ln.ATTESTATIONS:                                  # every statement is required on its own
+        code, refused = store.create(without(name), USER, a)
+        assert code == 422 and refused == {"error": "attestation_required", "missing": [name]}, name
+    for bad in (auth_body(attestations={}), auth_body(attestations=ALL_ATTESTED | {"extra": True}),
+                auth_body(attestations=ALL_ATTESTED | {"householdInformed": "yes"}), auth_body(scopeKind="school"),
+                auth_body(durationMinutes=31), auth_body(durationMinutes=0), auth_body(durationMinutes=True),
+                auth_body(scope=" "), {"interface": GUID},
+                {k: v for k, v in auth_body().items() if k != "attestations"} | {"ownerAttestation": True,
+                                                                                 "passiveOnly": True}):
         assert store.create(bad, USER, a)[0] == 422, bad
+    assert store.list() == []                                     # nothing was created
     assert store.create(auth_body(), USER, LAB) == (409, {"error": "interface_not_allowed"})
     assert store.create(auth_body(), USER, None) == (409, {"error": "interface_not_allowed"})
     assert store.create(auth_body(), USER, adapter(category="Public")) == (409, {"error": "network_category_not_private"})
@@ -161,7 +178,7 @@ def test_running_physical_check_stops_on_expiry_disconnect_and_network_change():
     assert ln.running_physical_check(auth, a) is None
     assert ln.running_physical_check(None, a) == "authorization_expired"
     assert ln.running_physical_check(auth, None) == "adapter_unavailable"                   # adapter gone or down
-    assert ln.running_physical_check(auth, identity(RAW_NETWORK | {"category": "Public"})) == "network_changed"
+    assert ln.running_physical_check(auth, identity(RAW_NETWORK | {"category": "Public"})) == "network_category_not_private"
     assert ln.running_physical_check(auth, identity(RAW_NETWORK | {"name": "cafe"})) == "network_changed"
     assert ln.running_physical_check(auth, {"category": "Unknown", "fingerprint": None}) == "network_changed"
 
@@ -346,6 +363,7 @@ def server(tmp_path, monkeypatch):
     # The running-capture guard re-reads the adapter's network; here it stays on the authorized test network and no
     # PowerShell probe is run.
     monkeypatch.setattr(srv.capture, "current_network", lambda interface: identity(key=srv.capture.network_key))
+    monkeypatch.setattr(capture_mod, "is_elevated", lambda: True)       # the reviewed setup runs elevated
     port = srv.server_address[1]
     monkeypatch.setattr(srv_mod, "API_HOST", f"127.0.0.1:{port}")
     thread = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
@@ -381,6 +399,13 @@ def server(tmp_path, monkeypatch):
     yield srv, req, login, npcap, profile
     srv.shutdown()
     srv.server_close()
+
+
+def enable_physical(req, admin, csrf):
+    """The administrator's explicit, acknowledged opt-in (as the settings panel sends it)."""
+    st, body, _ = req("POST", "/api/v1/live/settings/physical", {"enabled": True, "acknowledgements": ALL_ACKNOWLEDGED},
+                      admin, csrf)
+    assert st == 200 and body["enabled"] is True, body
 
 
 def _audit(srv, action):
@@ -602,8 +627,8 @@ def test_accepted_chain_starts_physical_only_on_the_authorized_network(server, m
     """With the switch on (as after the physical acceptance), the gate chain lets the start through on the authorized
     network and refuses it once the adapter is on another network."""
     srv, req, login, _, _ = server
-    monkeypatch.setattr(ln, "PHYSICAL_LIVE_ACCEPTED", True)
     admin, csrf = login("admin")
+    enable_physical(req, admin, csrf)
     assert req("POST", "/api/v1/live/authorizations", auth_body(), admin, csrf)[0] == 201
     body = {"interface": GUID, "purpose": "physical_live_monitoring", "durationMinutes": 10, "condition": None,
             "scope": "own home Wi-Fi", "noRawPcap": True}
@@ -631,8 +656,8 @@ def _run_physical(srv, req, login, monkeypatch):
     """Start an accepted physical capture (switch patched on, as after the acceptance) whose fake dumpcap stdout stays
     open until the capture is stopped. Returns the admin cookie/csrf and the Popen double."""
     srv.live_guard_stop.set()           # the test drives live_guard() itself: no background tick races it
-    monkeypatch.setattr(ln, "PHYSICAL_LIVE_ACCEPTED", True)
     admin, csrf = login("admin")
+    enable_physical(req, admin, csrf)
     st, auth, _ = req("POST", "/api/v1/live/authorizations", auth_body(durationMinutes=5), admin, csrf)
     assert st == 201
     body = {"interface": GUID, "purpose": "physical_live_monitoring", "durationMinutes": 10, "condition": None,
@@ -661,7 +686,7 @@ def _run_physical(srv, req, login, monkeypatch):
 @pytest.mark.parametrize(("event", "reason"), [
     ("expire", "authorization_expired"),
     ("roam", "network_changed"),
-    ("public", "network_changed"),
+    ("public", "network_category_not_private"),
     ("unplug", "adapter_unavailable"),
 ])
 def test_running_physical_capture_stops_when_its_conditions_end(server, monkeypatch, event, reason):
@@ -780,3 +805,221 @@ def test_engine_health_is_cached_and_failure_tolerant():
     for _ in range(5):
         studio.engines()
     assert len(calls) == 2                       # one read-only probe per TTL, not one per event
+
+
+# ------------------------------------------------------------------ Phase 4K completion: opt-in, single session, guards
+def test_physical_setting_is_off_by_default_needs_every_acknowledgement_and_survives_restart(tmp_path):
+    key = b"s" * 32
+    path = tmp_path / "physical-live-setting.json"
+    setting = ln.PhysicalLiveSetting(path, key)
+    assert setting.enabled() is False and setting.public()["integrity"] == "default" and not path.exists()
+    for name in ln.SETTING_ACKNOWLEDGEMENTS:
+        code, body = setting.change({"enabled": True, "acknowledgements": ALL_ACKNOWLEDGED | {name: False}}, USER)
+        assert code == 422 and body["error"] == "acknowledgement_required", name
+    for bad in ({"enabled": True}, {"enabled": "yes"}, {"enabled": False, "acknowledgements": ALL_ACKNOWLEDGED}, [], None):
+        assert setting.change(bad, USER)[0] == 422, bad
+    assert setting.enabled() is False and not path.exists()
+    assert setting.change({"enabled": True, "acknowledgements": ALL_ACKNOWLEDGED}, USER) == (200, setting.public())
+    assert setting.enabled() is True
+    restarted = ln.PhysicalLiveSetting(path, key)                  # application restart: the decision is restored
+    assert restarted.enabled() is True and restarted.public()["integrity"] == "verified"
+    assert ln.PhysicalLiveSetting(path, b"x" * 32).enabled() is False   # another profile key: not trusted
+    tampered = json.loads(path.read_text(encoding="utf-8"))
+    tampered["changedBy"] = "someone-else"
+    path.write_text(json.dumps(tampered), encoding="utf-8")
+    assert ln.PhysicalLiveSetting(path, key).enabled() is False       # altered file: fail closed
+    assert ln.PhysicalLiveSetting(path, key).public()["integrity"] == "invalid"
+    path.write_text("{not json", encoding="utf-8")
+    assert ln.PhysicalLiveSetting(path, key).enabled() is False
+    assert restarted.change({"enabled": False}, USER)[1]["enabled"] is False
+    assert ln.PhysicalLiveSetting(path, key).enabled() is False
+
+
+def test_physical_setting_api_is_admin_csrf_bound_audited_and_starts_nothing(server):
+    srv, req, login, _, _ = server
+    admin, csrf = login("admin")
+    analyst, analyst_csrf = login("analyst")
+    path = "/api/v1/live/settings/physical"
+    on = {"enabled": True, "acknowledgements": ALL_ACKNOWLEDGED}
+    assert req("GET", path, cookie=admin)[1]["enabled"] is False
+    assert req("GET", path, cookie=analyst)[0] == 403
+    assert req("POST", path, on, analyst, analyst_csrf)[0] == 403
+    assert req("POST", path, on, admin)[0] == 403                                        # CSRF missing
+    assert req("POST", path, on, admin, csrf, origin="https://evil.example")[0] == 403
+    assert req("POST", path, on)[0] == 401
+    assert req("GET", "/api/v1/live/snapshot", cookie=admin)[1]["authorization"]["physicalLive"] == "BLOCKED"
+    with patch("capture.subprocess.Popen") as spawn:
+        enable_physical(req, admin, csrf)
+        spawn.assert_not_called()                                    # enabling starts no capture
+    snap = req("GET", "/api/v1/live/snapshot", cookie=admin)[1]
+    assert snap["authorization"]["physicalLive"] == "ACCEPTED" and snap["session"]["state"] == "idle"
+    physical = next(a for a in snap["adapters"] if a["kind"] == "physical")
+    assert physical["decision"]["reasons"] == ["network_authorization_required"]    # the other gate stays
+    assert "physical_live_not_accepted" not in req("GET", "/health/ready")[1]["restrictions"]
+    actions = [(e["action"], e["outcome"]) for e in srv.soc.audit_entries if e["action"].startswith("live.physical")]
+    assert ("live.physical_setting_enable", "success") in actions
+
+
+def test_one_authorization_starts_one_session_and_a_failed_start_gives_it_back(server):
+    srv, req, login, _, _ = server
+    admin, csrf = login("admin")
+    enable_physical(req, admin, csrf)
+    assert req("POST", "/api/v1/live/authorizations", auth_body(), admin, csrf)[0] == 201
+    body = {"interface": GUID, "purpose": "physical_live_monitoring", "durationMinutes": 5, "condition": None,
+            "scope": "own home Wi-Fi", "noRawPcap": True}
+    token = req("POST", "/api/v1/windows/live/consents", body, admin, csrf)[1]["token"]
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]), \
+            patch("capture.subprocess.Popen", side_effect=OSError("dumpcap missing")):
+        st, failed, _ = req("POST", "/api/v1/windows/live/start", {"interface": GUID, "consent": token}, admin, csrf)
+    assert st == 409 and failed == {"error": "capture_start_failed"}
+    assert srv.authorizations.startable(GUID) is not None                            # given back: nothing ran
+    assert srv.capture.proc is None
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]), patch("capture.subprocess.Popen") as spawn:
+        fake(spawn, eth_pcap(kit.web_sessions(src=HOST, start=1_800_000_000.0, hosts=2)))
+        assert req("POST", "/api/v1/windows/live/start", {"interface": GUID, "consent": token}, admin, csrf)[0] == 200
+        srv.capture.worker.join(5)
+        assert srv.authorizations.startable(GUID) is None and srv.authorizations.active(GUID)["usedAt"]
+        token2 = req("POST", "/api/v1/windows/live/consents", body, admin, csrf)
+        assert token2[0] == 409 and token2[1]["reasons"] == ["network_authorization_required"]
+        assert spawn.call_count == 1
+    restarted = ln.NetworkAuthorizationStore(srv.authorizations.path)                # a restart revives nothing
+    assert restarted.startable(GUID) is None
+
+
+def test_another_adapter_or_a_non_elevated_session_cannot_use_the_authorization(server, monkeypatch):
+    srv, req, login, _, _ = server
+    admin, csrf = login("admin")
+    enable_physical(req, admin, csrf)
+    assert req("POST", "/api/v1/live/authorizations", auth_body(), admin, csrf)[0] == 201
+    assert srv.authorizations.startable("00000000-0000-4000-8000-00000000BEEF") is None   # bound to one adapter GUID
+    other = PHYSICAL | {"id": "00000000-0000-4000-8000-00000000BEEF"}
+    assert "network_authorization_required" in ln.physical_decision(
+        other | {"network": identity(key=srv.capture.network_key)}, authorization=None, npcap=PASS, accepted=True)["reasons"]
+    body = {"interface": GUID, "purpose": "physical_live_monitoring", "durationMinutes": 5, "condition": None,
+            "scope": "own home Wi-Fi", "noRawPcap": True}
+    token = req("POST", "/api/v1/windows/live/consents", body, admin, csrf)[1]["token"]
+    monkeypatch.setattr(capture_mod, "is_elevated", lambda: False)
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]), patch("capture.subprocess.Popen") as spawn:
+        st, refused, _ = req("POST", "/api/v1/windows/live/start", {"interface": GUID, "consent": token}, admin, csrf)
+        spawn.assert_not_called()
+    assert st == 409 and refused == {"error": "administrator_required"}
+    assert srv.authorizations.startable(GUID) is not None
+
+
+@pytest.mark.parametrize(("change", "reason"), [
+    ("setting_off", "physical_live_not_accepted"),
+    ("npcap", "npcap_unavailable"),
+    ("elevation", "administrator_required"),
+    ("superseded", "authorization_revoked"),
+    ("guard_error", "network_changed"),
+])
+def test_running_physical_capture_fails_closed_on_every_lost_condition(server, monkeypatch, change, reason):
+    srv, req, login, npcap, _ = server
+    try:
+        _, process, admin, csrf = _run_physical(srv, req, login, monkeypatch)
+        srv.network_checked = -1e18
+        assert srv.live_guard() is None
+        srv.network_checked = -1e18
+        if change == "setting_off":
+            st, body, _ = req("POST", "/api/v1/live/settings/physical", {"enabled": False}, admin, csrf)
+            assert st == 200 and body["enabled"] is False                 # the API stops the session at once
+            srv.capture.worker.join(5)
+            assert srv.capture.status()["reason"] == reason
+            return
+        if change == "npcap":
+            npcap["value"] = {"state": "FAIL", "reasons": ["npcap_not_installed"]}
+        elif change == "elevation":
+            monkeypatch.setattr(capture_mod, "is_elevated", lambda: False)
+        elif change == "superseded":                                  # a newer authorization never extends a session
+            assert req("POST", "/api/v1/live/authorizations", auth_body(), admin, csrf)[0] == 201
+        else:
+            monkeypatch.setattr(srv.capture, "current_network", lambda interface: 1 / 0)
+        assert srv.live_guard() == reason
+        srv.capture.worker.join(5)
+        assert srv.capture.status()["state"] == "stopped" and srv.capture.status()["reason"] == reason
+        process.kill.assert_called()
+        assert srv.capture.proc is None and srv.capture.job is None    # pipe closed, job handle released
+    finally:
+        patch.stopall()
+        srv.capture.stop("test_done")
+
+
+def test_closing_the_stream_does_not_stop_a_physical_capture_but_logout_does(server, monkeypatch):
+    srv, req, login, _, _ = server
+    monkeypatch.setattr(ln, "STREAM_INTERVAL_S", 0.05)
+    try:
+        _, _, admin, csrf = _run_physical(srv, req, login, monkeypatch)
+        resp, conn = req("GET", "/api/v1/live/stream", cookie=admin, raw=True)
+        assert resp.status == 200 and _read_events(resp, 1)[0][1]["mode"] == "real_live"
+        resp.close()
+        conn.close()                                                 # the dashboard tab goes away
+        deadline = time.time() + 3
+        while srv.studio.streams.count() and time.time() < deadline:
+            time.sleep(0.02)
+        assert srv.studio.streams.count() == 0
+        srv.network_checked = -1e18
+        assert srv.live_guard() is None and srv.capture.status()["state"] in ("starting", "running")
+        resp2, conn2 = req("GET", "/api/v1/live/stream", cookie=admin, raw=True)   # reconnect
+        assert resp2.status == 200 and _read_events(resp2, 1)[0][0] == "snapshot"
+        conn2.close()
+        assert req("POST", "/api/v1/auth/logout", {}, admin, csrf)[0] == 204    # logout stops it directly
+        srv.capture.worker.join(5)
+        assert srv.capture.status()["reason"] == "session_ended"
+    finally:
+        patch.stopall()
+        srv.capture.stop("test_done")
+
+
+def test_physical_capture_keeps_no_payload_dns_name_or_address(server, monkeypatch):
+    """Headers only: payload bytes, DNS names and real addresses appear neither in the views nor in the profile."""
+    srv, req, login, _, profile = server
+    admin, csrf = login("admin")
+    enable_physical(req, admin, csrf)
+    assert req("POST", "/api/v1/live/authorizations", auth_body(), admin, csrf)[0] == 201
+    body = {"interface": GUID, "purpose": "physical_live_monitoring", "durationMinutes": 5, "condition": None,
+            "scope": "own home Wi-Fi", "noRawPcap": True}
+    token = req("POST", "/api/v1/windows/live/consents", body, admin, csrf)[1]["token"]
+    rows = [(1_800_000_000.0 + i, kit.frame(HOST, "10.9.0.53", 51000 + i, 53, proto=17,
+                                            payload=kit.dns_query(i, f"{hashlib.sha256(str(i).encode()).hexdigest()[:32]}"
+                                                                     ".t.secret-home-domain.test", 16)))
+            for i in range(20)]
+    rows += [(1_800_000_030.0 + i, kit.frame(HOST, "10.9.0.99", 40000 + i, 80, flags=kit.PSH | kit.ACK,
+                                             payload=b"POST /login HTTP/1.1\r\npassword=hunter2-SECRET"))
+             for i in range(5)]
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]), patch("capture.subprocess.Popen") as spawn:
+        fake(spawn, eth_pcap(rows))
+        assert req("POST", "/api/v1/windows/live/start", {"interface": GUID, "consent": token}, admin, csrf)[0] == 200
+        srv.capture.worker.join(5)
+    shadow = json.dumps(srv.ids.shadow, ensure_ascii=False)
+    assert "dns-suffix · " in shadow                                   # the DNS anomaly was seen, name replaced
+    views = json.dumps([req("GET", "/api/v1/live/snapshot", cookie=c)[1] for c in (admin, login("analyst")[0])],
+                       ensure_ascii=False)
+    stored = "".join(p.read_text(encoding="utf-8", errors="replace") for p in profile.rglob("*") if p.is_file()
+                     and p.suffix in (".json", ".jsonl", ".log", ".txt"))
+    for secret in ("secret-home-domain", "hunter2", "password=", "POST /login", HOST, "10.9.0.53", "10.9.0.99"):
+        assert secret not in views and secret not in stored and secret not in shadow, secret
+    assert not [p for p in profile.rglob("*") if p.suffix in (".pcap", ".pcapng")]
+
+
+def test_physical_dumpcap_arguments_keep_every_limit():
+    args = capture_mod.capture_args(PHYSICAL, seconds=30 * 60, packets=2_000_000)
+    assert args[args.index("-s") + 1] == "128" and "-p" in args and "-I" not in args   # headers, no promiscuous/monitor
+    assert args[args.index("-w") + 1] == "-" and args[args.index("-c") + 1] == "2000000"
+    assert args[args.index("-a") + 1] == "duration:1800"
+    with pytest.raises(CaptureError):
+        capture_mod.capture_args(PHYSICAL, spool_snaplen=1600)                     # no raw spool on a physical adapter
+    from live_measurement import PURPOSES
+    rules = PURPOSES["physical_live_monitoring"]
+    assert rules["maxMinutes"] == 30 and rules["maxSessions"] == 1 and rules["maxPackets"] == 2_000_000
+    assert ln.AUTH_MAX_MINUTES == 30 and ln.AUTH_DEFAULT_MINUTES == 5
+    assert "Get-NetAdapter -Physical" in capture_mod.ADAPTERS                        # virtual adapters never listed
+
+
+def test_redact_dns_content_is_session_keyed_and_leaves_other_signals_alone():
+    signal = {"detector": "dns_anomaly", "metrics": {"suffix": "tunnel-lab.test", "encodedQueries": 20}}
+    one, two = ln.redact_dns_content(signal, b"a" * 32), ln.redact_dns_content(signal, b"b" * 32)
+    assert one["metrics"]["suffix"].startswith("dns-suffix · ") and "tunnel" not in json.dumps(one)
+    assert one["metrics"]["suffix"] != two["metrics"]["suffix"] and one["metrics"]["encodedQueries"] == 20
+    assert signal["metrics"]["suffix"] == "tunnel-lab.test"                          # input not mutated
+    other = {"detector": "portscan_behavior", "metrics": {"distinctProbedPorts": 40}}
+    assert ln.redact_dns_content(other, b"a" * 32) is other

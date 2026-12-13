@@ -17,6 +17,7 @@ import time
 from urllib.parse import parse_qs, unquote, urlsplit
 from uuid import uuid4
 
+import capture as capture_module
 from capture import Capture, CaptureError
 from live_alerts import AlertEngine
 from live_measurement import LAB_PURPOSES, ConsentError, ConsentStore, ValidationStore
@@ -122,6 +123,12 @@ class LabServer(ThreadingHTTPServer):
         # Network fingerprints are keyed per profile; the key never leaves the profile (Phase 4K).
         self.capture.network_key = live_network.load_key(profile / "live-network.key")
         self.live_owner = None  # session token of the administrator who started the current capture
+        # Physical live opt-in (default off, persisted with an HMAC under the profile key) and the network
+        # authorization the running physical session was started with (one authorization, one session).
+        self.physical_setting = live_network.PhysicalLiveSetting(profile / "physical-live-setting.json",
+                                                                 self.capture.network_key)
+        self.live_authorization = None
+        self.claimed_authorization = None
         self.last_replay = None
         self.lock = threading.RLock()
         self.clients = threading.BoundedSemaphore(16)
@@ -157,7 +164,8 @@ class LabServer(ThreadingHTTPServer):
         self.authorizations = live_network.NetworkAuthorizationStore(profile / "network-authorizations.json")
         self.studio = live_network.LiveNetworkStudio(
             capture=self.capture, alerts=self.ids, engines_health=ids_engines.health,
-            npcap_gate=lambda: self.spool.npcap_gate(), authorizations=self.authorizations, ids_matrix=ids_matrix)
+            npcap_gate=lambda: self.spool.npcap_gate(), authorizations=self.authorizations, ids_matrix=ids_matrix,
+            accepted=self.physical_setting.enabled)
         self.network_checked = -1e18        # monotonic time of the last running-capture network probe
         self.live_guard_stop = threading.Event()
         threading.Thread(target=self.live_guard_loop, daemon=True).start()
@@ -188,11 +196,19 @@ class LabServer(ThreadingHTTPServer):
             decision = live_network.lab_decision(adapter, npcap=npcap)
             error = "lab_capture_blocked"
         else:
-            decision = live_network.physical_decision(adapter, authorization=self.authorizations.active(adapter["id"]),
-                                                      npcap=npcap)
+            decision = live_network.physical_decision(adapter, authorization=self.authorizations.startable(adapter["id"]),
+                                                      npcap=npcap, accepted=self.physical_setting.enabled())
             error = "physical_live_blocked"
+            if not capture_module.is_elevated():
+                raise CaptureError("administrator_required")
         if not decision["allowed"]:
             raise CaptureError(error)
+        if not adapter.get("lab"):
+            # One authorization, one session: claimed (and persisted) right before dumpcap starts.
+            claimed = self.authorizations.claim(adapter["id"])
+            if claimed is None:
+                raise CaptureError(error)
+            self.claimed_authorization = claimed["id"]
 
     def live_guard_loop(self):
         while not self.live_guard_stop.wait(1):
@@ -212,6 +228,7 @@ class LabServer(ThreadingHTTPServer):
             owner = self.live_owner
             if state not in ("starting", "running"):
                 self.live_owner = None
+                self.live_authorization = None
                 self.network_checked = -1e18
                 return None
             alive = True
@@ -220,7 +237,10 @@ class LabServer(ThreadingHTTPServer):
                 alive = entry is not None and entry[0] > time.monotonic()
         reason = None if alive else "session_ended"
         if reason is None and status.get("captureSource") == "live":
-            reason = self.physical_guard(status.get("selected"))
+            try:
+                reason = self.physical_guard(status.get("selected"))
+            except Exception:  # noqa: BLE001 - a guard that cannot decide stops the capture (fail closed)
+                reason = "network_changed"
         if reason is None:
             return None
         self.capture.stop(reason)
@@ -232,19 +252,32 @@ class LabServer(ThreadingHTTPServer):
         return reason
 
     def physical_guard(self, interface):
-        """Stop reason for a running physical capture, or None. Authorization every tick; network every recheck."""
-        if self.authorizations.active(interface) is None:
-            return self.authorizations.ended(interface)
+        """Stop reason for a running physical capture, or None.
+
+        Every tick: the product switch and the session's own authorization (expired / revoked). Every
+        NETWORK_RECHECK_S: Npcap, elevation and the adapter's network (read-only). The session is bound to the
+        authorization it claimed at start; a newer authorization does not extend it."""
+        auth_id = self.live_authorization
+        if not self.physical_setting.enabled():
+            return "physical_live_not_accepted"
+        state = self.authorizations.status(auth_id) if auth_id else "expired"
+        if state != "active":
+            return "authorization_revoked" if state == "revoked" else "authorization_expired"
         now = time.monotonic()
         if now - self.network_checked < live_network.NETWORK_RECHECK_S:
             return None
         self.network_checked = now
+        if self.spool.npcap_gate().get("state") != "PASS":
+            return "npcap_unavailable"
+        if not capture_module.is_elevated():
+            return "administrator_required"
         network = self.capture.current_network(interface)
-        # Re-read the authorization after the (slow) probe: it may have been revoked or superseded meanwhile.
-        authorization = self.authorizations.active(interface)
-        if authorization is None:
-            return self.authorizations.ended(interface)
-        return live_network.running_physical_check(authorization, network)
+        # Re-read the authorization after the (slow) probe: it may have been revoked meanwhile.
+        state = self.authorizations.status(auth_id)
+        if state != "active":
+            return "authorization_revoked" if state == "revoked" else "authorization_expired"
+        return live_network.running_physical_check({"networkFingerprint": self.authorizations.fingerprint(auth_id)},
+                                                   network)
 
     def server_close(self):
         self.live_guard_stop.set()
@@ -327,7 +360,7 @@ class LabServer(ThreadingHTTPServer):
             restrictions.append("offline_replay_catalog_invalid")
         if self.cicids is None:
             restrictions.append("flow_features_unavailable")
-        if not live_network.PHYSICAL_LIVE_ACCEPTED:
+        if not self.physical_setting.enabled():
             restrictions.append("physical_live_not_accepted")
         body = {"status": "ready" if store_ok else "not_ready", "mode": "restricted",
                 "version": release_version.runtime_version(APP_DIR, APP_DIR.parents[1]),
@@ -858,6 +891,10 @@ class Handler(BaseHTTPRequestHandler):
             if user["role"] != "admin":
                 return self.error(403, "forbidden")
             return self.reply(200, {"contract": live_network.CONTRACT, "items": self.server.authorizations.list()})
+        if path == "/live/settings/physical":
+            if user["role"] != "admin":
+                return self.error(403, "forbidden")
+            return self.reply(200, {"contract": live_network.CONTRACT} | self.server.physical_setting.public())
         if path == "/live/snapshot" or path in live_network.LiveNetworkStudio.VIEWS:
             try:
                 return self.reply(200, studio.view(path, user["role"]))
@@ -1204,11 +1241,29 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(code, payload)
         return self.error(404, "not_found")
 
+    def physical_setting_change(self, body, user):
+        """Administrator opt-in / opt-out of physical live monitoring. Audited; turning it off stops a running
+        physical session at once. Enabling starts nothing."""
+        code, payload = self.server.physical_setting.change(body, user)
+        enabled = isinstance(body, dict) and body.get("enabled") is True
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                     action="live.physical_setting_" + ("enable" if enabled else "disable"),
+                                     outcome="success" if code == 200 else "denied",
+                                     details={"error": payload.get("error")} if code != 200 else {})
+        if code == 200 and not payload["enabled"]:
+            status = self.server.capture.status()
+            if status.get("captureSource") == "live" and status["state"] in ("starting", "running"):
+                self.server.capture.stop("physical_live_not_accepted")
+                self.server.studio.record("session_stopped", reason="physical_live_not_accepted")
+        return self.reply(code, payload)
+
     def capture_action(self, path, body, user=None, token=None):
         capture = self.server.capture
         spool = self.server.spool
         if path.startswith("/live/authorizations"):
             return self.live_authorization(path, body, user)
+        if path == "/live/settings/physical":
+            return self.physical_setting_change(body, user)
         # Contract aliases (agnobet.live.v1) for the same gated start / stop.
         path = {"/live/session/start": LIVE + "/start", "/live/session/stop": LIVE + "/stop",
                 "/live/adapters/refresh": LIVE + "/adapters"}.get(path, path)
@@ -1231,7 +1286,7 @@ class Handler(BaseHTTPRequestHandler):
                 if isinstance(body, dict) and body.get("purpose") not in LAB_PURPOSES:
                     adapter = self.server.studio.adapter(body.get("interface"))
                     if adapter is not None and not adapter.get("lab"):
-                        auth = self.server.authorizations.active(adapter["id"])
+                        auth = self.server.authorizations.startable(adapter["id"])
                         decision = live_network.physical_decision(adapter, authorization=auth,
                                                                   npcap={"state": "PASS"}, accepted=True)
                         if not decision["allowed"]:
@@ -1279,15 +1334,21 @@ class Handler(BaseHTTPRequestHandler):
                 elif decision is not None and decision.get("kind") == "physical":
                     # A checkbox is not a capture consent: a physical start always redeems a single-use consent.
                     return self.error(422, "capture_consent_required")
+                self.server.claimed_authorization = None
                 try:
                     self.server.reserve(96)
                     capture.start(body["interface"], consent=consent, verify=self.server.verify_start)
                 except BaseException:
                     if consent is not None:
                         self.server.consents.release(consent["id"], consent["sessionId"])
+                    if self.server.claimed_authorization is not None:
+                        self.server.authorizations.unclaim(self.server.claimed_authorization)
+                        self.server.claimed_authorization = None
                     raise
                 with self.server.lock:
                     self.server.live_owner = token
+                    self.server.live_authorization = self.server.claimed_authorization
+                    self.server.network_checked = -1e18
                 self.server.studio.record("session_started", source=capture.capture_source(),
                                           purpose=consent["purpose"] if consent else None)
                 if user:

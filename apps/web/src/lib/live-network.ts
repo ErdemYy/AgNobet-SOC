@@ -54,7 +54,11 @@ export type LiveSnapshot = {
   events: { items: LiveEvent[]; liveDetectors: { id: string; gate: string; liveAlert: boolean }[]; counts: Record<string, number> };
   timeline: TimelineItem[];
   engines: Record<string, EngineRow>;
-  authorization: { physicalLive: "ACCEPTED" | "BLOCKED"; npcap: string | null; canStart: boolean; canStop: boolean; autoStart: false };
+  authorization: {
+    physicalLive: "ACCEPTED" | "BLOCKED"; npcap: string | null; canStart: boolean; canStop: boolean; autoStart: false;
+    /** Administrator only: active network authorizations (masked network tag, never the network itself). */
+    authorizations?: AuthorizationRow[];
+  };
   adapters: AdapterRow[];
   limits: Record<string, number>;
 };
@@ -85,9 +89,21 @@ export function parseSnapshot(raw: unknown): LiveSnapshot | null {
   return raw as unknown as LiveSnapshot;
 }
 
+/** The six separate statements of the network authorization wizard (all required, server-checked). */
+export const ATTESTATIONS = ["networkOwnerOrAdministrator", "ownTrustedPrivateNetwork", "householdInformed",
+  "passiveMetadataOnly", "noContentInspection", "revocableAnyTime"] as const;
+export type Attestation = (typeof ATTESTATIONS)[number];
+/** What enabling physical live monitoring acknowledges (product setting, default off). */
+export const SETTING_ACKNOWLEDGEMENTS = ["passiveMetadataOnly", "ownAuthorizedNetworksOnly", "perSessionAuthorizationRequired"] as const;
+export const AUTH_DEFAULT_MINUTES = 5;
+export const AUTH_MAX_MINUTES = 30;
+
 export type AuthorizationBody = {
   interface: string; scopeKind: "own_home_network" | "own_lab_network" | "written_permission"; scope: string;
-  ownerAttestation: true; passiveOnly: true; durationMinutes: number;
+  attestations: Record<Attestation, true>; durationMinutes: number;
+};
+export type AuthorizationRow = {
+  id: string; interface: string; state: string; expiresAt: string; networkTag: string; networkCategory: string; used: boolean;
 };
 
 /**

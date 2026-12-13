@@ -27,6 +27,7 @@ discovery; neither the name nor the MAC is stored or returned.
 from __future__ import annotations
 
 from collections import deque
+import contextlib
 from datetime import UTC, datetime
 import hashlib
 import hmac
@@ -42,13 +43,15 @@ from uuid import uuid4
 
 CONTRACT = "agnobet.live.v1"
 SCHEMA_VERSION = 1
-# Product switch. Flipped only by a reviewed code change after the separate physical acceptance (Phase 4K report §7).
+# Code default of the physical-live product switch. It is never flipped in code: an administrator opts in inside the
+# product (``PhysicalLiveSetting``: explicit acknowledgements, audited, persisted and integrity-checked, default off).
 PHYSICAL_LIVE_ACCEPTED = False
 PHYSICAL_PURPOSE = "physical_live_monitoring"
 MODES = ("real_live", "isolated_lab", "recorded_demo")
 SCOPE_KINDS = ("own_home_network", "own_lab_network", "written_permission")
 SUPPORTED_CATEGORIES = ("Private",)
-AUTH_MAX_MINUTES = 480
+AUTH_MAX_MINUTES = 30            # a network authorization is short-lived and covers one physical session
+AUTH_DEFAULT_MINUTES = 5
 MAX_AUTHORIZATIONS = 100
 MAX_SCOPE = 200
 TIMELINE_ITEMS = 64
@@ -63,7 +66,12 @@ STREAM_MAX_PER_SESSION = 2
 # Read rate limit per session for the live API: token bucket.
 RATE_CAPACITY = 30
 RATE_PER_SECOND = 10.0
-AUTH_KEYS = {"interface", "scopeKind", "scope", "ownerAttestation", "passiveOnly", "durationMinutes"}
+AUTH_KEYS = {"interface", "scopeKind", "scope", "attestations", "durationMinutes"}
+# Six separate statements, each its own explicit tick in the UI; an authorization needs every one of them.
+ATTESTATIONS = ("networkOwnerOrAdministrator", "ownTrustedPrivateNetwork", "householdInformed",
+                "passiveMetadataOnly", "noContentInspection", "revocableAnyTime")
+# What enabling physical live monitoring acknowledges (PhysicalLiveSetting).
+SETTING_ACKNOWLEDGEMENTS = ("passiveMetadataOnly", "ownAuthorizedNetworksOnly", "perSessionAuthorizationRequired")
 
 
 def utc(stamp: float) -> str:
@@ -163,16 +171,23 @@ class NetworkAuthorizationStore:
 
     def public(self, item, now=None):
         now = self.clock() if now is None else now
-        state = "revoked" if item["revoked"] else "expired" if now >= item["expiresAtEpoch"] else "active"
         out = {k: v for k, v in item.items() if k not in ("expiresAtEpoch", "networkFingerprint")}
-        return out | {"state": state, "networkTag": item["networkFingerprint"][:8]}
+        return out | {"state": self._state(item, now), "networkTag": item["networkFingerprint"][:8],
+                      "used": item.get("usedAt") is not None}
+
+    @staticmethod
+    def _state(item, now):
+        return "revoked" if item["revoked"] else "expired" if now >= item["expiresAtEpoch"] else "active"
 
     def create(self, body, user, adapter):
         if not isinstance(body, dict) or set(body) != AUTH_KEYS:
             return 422, {"error": "invalid_input"}
-        minutes, scope = body["durationMinutes"], body["scope"]
-        if body["ownerAttestation"] is not True or body["passiveOnly"] is not True:
-            return 422, {"error": "attestation_required"}
+        minutes, scope, attestations = body["durationMinutes"], body["scope"], body["attestations"]
+        if not isinstance(attestations, dict) or set(attestations) != set(ATTESTATIONS):
+            return 422, {"error": "attestation_required", "missing": list(ATTESTATIONS)}
+        missing = [a for a in ATTESTATIONS if attestations[a] is not True]
+        if missing:
+            return 422, {"error": "attestation_required", "missing": missing}
         if body["scopeKind"] not in SCOPE_KINDS:
             return 422, {"error": "invalid_scope_kind"}
         if not isinstance(minutes, int) or isinstance(minutes, bool) or not 1 <= minutes <= AUTH_MAX_MINUTES:
@@ -189,9 +204,9 @@ class NetworkAuthorizationStore:
         now = self.clock()
         item = {"id": str(uuid4()), "interface": adapter["id"], "networkFingerprint": network["fingerprint"],
                 "networkCategory": network["category"], "scopeKind": body["scopeKind"], "scope": scope.strip(),
-                "ownerAttestation": True, "passiveOnly": True, "durationMinutes": minutes,
+                "attestations": list(ATTESTATIONS), "durationMinutes": minutes,
                 "createdAt": utc(now), "createdBy": user["id"], "expiresAt": utc(now + minutes * 60),
-                "expiresAtEpoch": now + minutes * 60, "revoked": False}
+                "expiresAtEpoch": now + minutes * 60, "revoked": False, "usedAt": None}
         with self.lock:
             # One active authorization per adapter: a new one supersedes the previous.
             superseded = [a for a in self.items if a["interface"] == adapter["id"] and not a["revoked"]]
@@ -222,10 +237,54 @@ class NetworkAuthorizationStore:
             return 200, self.public(item)
 
     def active(self, interface):
+        """The newest active authorization of the adapter (also one already used by the running session)."""
         now = self.clock()
         with self.lock:
             return next((dict(a) for a in self.items if a["interface"] == interface and not a["revoked"]
                          and now < a["expiresAtEpoch"]), None)
+
+    def startable(self, interface):
+        """An active authorization that has not started a session yet: one authorization, one physical session."""
+        found = self.active(interface)
+        return found if found is not None and found.get("usedAt") is None else None
+
+    def claim(self, interface):
+        """Atomically take the startable authorization of the adapter for one session (persisted before dumpcap
+        starts, so a crash never revives it). Returns the claimed item or None."""
+        now = self.clock()
+        with self.lock:
+            item = next((a for a in self.items if a["interface"] == interface and not a["revoked"]
+                         and now < a["expiresAtEpoch"]), None)
+            if item is None or item.get("usedAt") is not None:
+                return None
+            item["usedAt"] = utc(now)
+            try:
+                self._save()
+            except OSError:
+                item["usedAt"] = None
+                return None
+            return dict(item)
+
+    def unclaim(self, auth_id):
+        """Give back a claim whose dumpcap never started (a failed start), so the user can retry."""
+        with self.lock:
+            item = next((a for a in self.items if a["id"] == auth_id), None)
+            if item is not None and item.get("usedAt") is not None:
+                item["usedAt"] = None
+                with contextlib.suppress(OSError):
+                    self._save()
+
+    def status(self, auth_id):
+        """``active`` / ``revoked`` / ``expired`` of one authorization (``expired`` when unknown)."""
+        now = self.clock()
+        with self.lock:
+            item = next((a for a in self.items if a["id"] == auth_id), None)
+            return "expired" if item is None else self._state(item, now)
+
+    def fingerprint(self, auth_id):
+        with self.lock:
+            item = next((a for a in self.items if a["id"] == auth_id), None)
+            return None if item is None else item["networkFingerprint"]
 
     def list(self):
         now = self.clock()
@@ -244,6 +303,11 @@ class NetworkAuthorizationStore:
 NETWORK_RECHECK_S = 10.0
 
 
+STOP_REASONS = ("authorization_expired", "authorization_revoked", "adapter_unavailable", "network_changed",
+                "network_category_not_private", "administrator_required", "npcap_unavailable",
+                "physical_live_not_accepted")
+
+
 def running_physical_check(authorization, network) -> str | None:
     """Whether a *running* physical capture may continue, given its current authorization and adapter network.
 
@@ -253,10 +317,89 @@ def running_physical_check(authorization, network) -> str | None:
         return "authorization_expired"
     if network is None:
         return "adapter_unavailable"
-    if network.get("category") not in SUPPORTED_CATEGORIES or not network.get("fingerprint") or not hmac.compare_digest(
+    if network.get("category") not in (*SUPPORTED_CATEGORIES, "Unknown"):
+        return "network_category_not_private"       # Windows now reports Public / DomainAuthenticated
+    if network.get("category") == "Unknown" or not network.get("fingerprint") or not hmac.compare_digest(
             str(authorization.get("networkFingerprint")), str(network.get("fingerprint"))):
         return "network_changed"
     return None
+
+
+def redact_dns_content(signal, key: bytes):
+    """Physical live: DNS names never leave memory. A DNS anomaly keeps its counts and shares; the domain suffix is
+    replaced by a tag keyed to this capture session (same suffix, same tag, within the session only)."""
+    metrics = signal.get("metrics")
+    if not isinstance(metrics, dict) or "suffix" not in metrics:
+        return signal
+    suffix = str(metrics["suffix"]).encode("utf-8", "replace")
+    tag = hmac.new(key, b"dns-suffix|" + suffix, hashlib.sha256).hexdigest()[:8]
+    return signal | {"metrics": metrics | {"suffix": f"dns-suffix · {tag}"}}
+
+
+class PhysicalLiveSetting:
+    """The in-product opt-in for physical live monitoring (default off).
+
+    Enabling needs an administrator, CSRF and the explicit acknowledgements in ``SETTING_ACKNOWLEDGEMENTS``; every
+    change is audited by the caller. The state is persisted with an HMAC under the profile key: a missing, unreadable
+    or altered file reads as *off* (fail closed). Enabling starts nothing: each session still needs its own network
+    authorization, a single-use consent and the Start action."""
+
+    VERSION = 1
+
+    def __init__(self, path: Path, key: bytes, clock=time.time):
+        self.path, self.key, self.clock, self.lock = Path(path), key, clock, threading.Lock()
+        self.record = {"enabled": False, "changedAt": None, "changedBy": None, "acknowledgements": []}
+        self.integrity = "default"
+        try:
+            if self.path.is_file():
+                data = json.loads(self.path.read_text(encoding="utf-8"))
+                body = {k: data.get(k) for k in ("enabled", "changedAt", "changedBy", "acknowledgements")}
+                if (isinstance(data, dict) and data.get("version") == self.VERSION and isinstance(data.get("mac"), str)
+                        and hmac.compare_digest(data["mac"], self._mac(body)) and isinstance(body["enabled"], bool)):
+                    self.record, self.integrity = body, "verified"
+                else:
+                    self.integrity = "invalid"
+        except (OSError, ValueError):
+            self.integrity = "invalid"
+
+    def _mac(self, body) -> str:
+        material = json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+        return hmac.new(self.key, b"physical-live-setting|" + material, hashlib.sha256).hexdigest()
+
+    def enabled(self) -> bool:
+        with self.lock:
+            return self.record["enabled"] is True and self.integrity == "verified"
+
+    def public(self) -> dict:
+        with self.lock:
+            return {"enabled": self.record["enabled"] is True and self.integrity == "verified",
+                    "changedAt": self.record["changedAt"], "integrity": self.integrity,
+                    "acknowledgements": list(SETTING_ACKNOWLEDGEMENTS)}
+
+    def change(self, body, user):
+        """``{"enabled": true, "acknowledgements": {...all True}}`` or ``{"enabled": false}``."""
+        if not isinstance(body, dict) or not isinstance(body.get("enabled"), bool):
+            return 422, {"error": "invalid_input"}
+        enable = body["enabled"]
+        if enable:
+            acks = body.get("acknowledgements")
+            if set(body) != {"enabled", "acknowledgements"} or not isinstance(acks, dict) \
+                    or set(acks) != set(SETTING_ACKNOWLEDGEMENTS) or any(acks[a] is not True for a in acks):
+                return 422, {"error": "acknowledgement_required", "required": list(SETTING_ACKNOWLEDGEMENTS)}
+        elif set(body) != {"enabled"}:
+            return 422, {"error": "invalid_input"}
+        record = {"enabled": enable, "changedAt": utc(self.clock()), "changedBy": user["id"],
+                  "acknowledgements": list(SETTING_ACKNOWLEDGEMENTS) if enable else []}
+        with self.lock:
+            tmp = self.path.with_name(self.path.name + ".tmp")
+            try:
+                tmp.write_text(json.dumps(record | {"version": self.VERSION, "mac": self._mac(record)},
+                                          ensure_ascii=False, indent=1), encoding="utf-8")
+                os.replace(tmp, self.path)
+            except OSError:
+                return 503, {"error": "resource_pressure"}
+            self.record, self.integrity = record, "verified"
+        return 200, self.public()
 
 
 def physical_decision(adapter, *, authorization, npcap, accepted=None) -> dict:
@@ -350,8 +493,11 @@ class StreamSlots:
 class LiveNetworkStudio:
     """Builds the ``agnobet.live.v1`` views from the real capture, alert engine and engine health."""
 
-    def __init__(self, *, capture, alerts, engines_health, npcap_gate, authorizations, ids_matrix, clock=time.time):
+    def __init__(self, *, capture, alerts, engines_health, npcap_gate, authorizations, ids_matrix, clock=time.time,
+                 accepted=None):
         self.capture, self.alerts, self.engines_health = capture, alerts, engines_health
+        # The product switch as the administrator set it (PhysicalLiveSetting.enabled); the code default otherwise.
+        self.accepted = accepted if accepted is not None else (lambda: PHYSICAL_LIVE_ACCEPTED)
         self.npcap_gate, self.authorizations, self.ids_matrix, self.clock = npcap_gate, authorizations, ids_matrix, clock
         self.timeline = deque(maxlen=TIMELINE_ITEMS)
         self.lock = threading.Lock()
@@ -385,8 +531,8 @@ class LiveNetworkStudio:
         npcap = self.npcap_gate()
         if adapter is not None and adapter.get("lab"):
             return lab_decision(adapter, npcap=npcap) | {"kind": "isolated_lab"}
-        auth = self.authorizations.active(interface) if adapter is not None else None
-        return physical_decision(adapter, authorization=auth, npcap=npcap) | {"kind": "physical"}
+        auth = self.authorizations.startable(interface) if adapter is not None else None
+        return physical_decision(adapter, authorization=auth, npcap=npcap, accepted=self.accepted()) | {"kind": "physical"}
 
     # ------------------------------------------------------------------ views
     def mode(self, status) -> str:
@@ -456,9 +602,11 @@ class LiveNetworkStudio:
             "engines": {name: {"state": e.get("state"), "expectedVersion": e.get("expected_version"),
                                "mode": e.get("mode"), "live": e.get("live", "blocked")}
                         for name, e in engines.items()},
-            "authorization": {"physicalLive": "ACCEPTED" if PHYSICAL_LIVE_ACCEPTED else "BLOCKED",
+            "authorization": {"physicalLive": "ACCEPTED" if self.accepted() else "BLOCKED",
                               "npcap": npcap.get("state"), "canStart": role == "admin",
-                              "canStop": role == "admin", "autoStart": False},
+                              "canStop": role == "admin", "autoStart": False}
+                             | ({"authorizations": [a for a in self.authorizations.list() if a["state"] == "active"][:5]}
+                                if role == "admin" and self.authorizations is not None else {}),
             "adapters": adapters,
             "limits": telemetry["limits"] | {"streamMaxSeconds": STREAM_MAX_SECONDS,
                                              "streamMaxConcurrent": STREAM_MAX_TOTAL,
@@ -485,4 +633,5 @@ class LiveNetworkStudio:
 
 __all__ = ["CONTRACT", "LiveNetworkStudio", "MODES", "NetworkAuthorizationStore", "PHYSICAL_LIVE_ACCEPTED",
            "PHYSICAL_PURPOSE", "RateLimiter", "SCHEMA_VERSION", "StreamSlots", "address_class", "lab_decision",
-           "load_key", "network_identity", "network_prefixes", "physical_decision", "running_physical_check"]
+           "load_key", "network_identity", "network_prefixes", "physical_decision", "running_physical_check",
+           "PhysicalLiveSetting", "redact_dns_content", "ATTESTATIONS", "SETTING_ACKNOWLEDGEMENTS", "STOP_REASONS"]
