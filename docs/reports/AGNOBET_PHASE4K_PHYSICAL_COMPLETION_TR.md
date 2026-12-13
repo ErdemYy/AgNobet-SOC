@@ -5,9 +5,9 @@
 | CODE_COMPLETE | **EVET** | Bu checkpoint commit'i |
 | TESTS_PASS | **EVET** | Backend 689 / 17 atlandı, Vitest 707, tsc, ESLint, build (§8) |
 | SECURITY_REVIEW_PASS | **EVET (kod düzeyinde)** | §7. Gerçek ağda doğrulanmadı. |
-| USER_AUTHORIZATION_PENDING | **EVET** | Ürün ayarı kapalı, ağ yetkisi yok |
-| PHYSICAL_LIVE_ACCEPTANCE_PENDING | **EVET** | Gerçek kabul koşusu yapılmadı |
-| REAL_PHYSICAL_CAPTURE_NOT_RUN | **EVET** | Bu çalışmada fiziksel adaptörden hiçbir paket toplanmadı |
+| USER_AUTHORIZATION | **VERİLDİ (kullanıcı, 2026-12-13)** | Ayar açıldı, 6 beyanlı 5 dk yetki, Başlat kullanıcı tarafından (§11) |
+| PHYSICAL_LIVE_ACCEPTANCE | **PASS (ilk koşu)** | §11; GUID kalıcılığı koşu sonrası düzeltildi, sonraki koşuda gerçek profilde teyit edilecek |
+| REAL_PHYSICAL_CAPTURE | **ÇALIŞTIRILDI** | 1 oturum, 3.263 paket, `authorization_revoked` ile durdu |
 
 Başlangıç: `fa55a7a` (zincir `474e008 → aa1395b → fa55a7a`), dal `checkpoint/final-completion-phase1`. Push yapılmadı.
 
@@ -218,3 +218,45 @@ Girdi 4 kat büyürken bellek %12 arttı; tablolar sınırlı. Mevcut 15.000 pps
 7. **Durdurmak için:** **Gözlemi durdur**, **Yetkiyi iptal et**, ayarı kapatmak veya çıkış yapmak. Her biri yakalamayı hemen sonlandırır.
 
 İlk gerçek koşu, `AGNOBET_PHASE4K_CLOSURE_AND_READINESS_TR.md` §3.3'teki kabul senaryosuyla ve kullanıcının açık onayıyla yapılmalıdır.
+
+## 11. İlk gerçek fiziksel koşu (2026-12-13)
+
+Kanıt: `docs/evidence/phase4k-live-network/physical-live-acceptance-20261213.json`. Kanıt maskelidir; içinde SSID, MAC, IP, GUID ya da filtre metni yoktur.
+
+**Paket:** Paket `2dbb9b6` kaynağından `build.py` ile repo dışına üretildi. Uygulama yönetici olarak başlatıldı.
+
+**Kullanıcının yaptıkları (arayüzden):**
+- Ürün ayarını açtı (3 onay).
+- 6 beyanla 5 dakikalık ağ yetkisi verdi (Özel ağ).
+- Tek kullanımlık onayı oluşturdu ve **Başlat**'a bastı.
+
+**Çalışırken yapılan denetim (salt okunur, paket içeriğine bakılmadı):**
+- 1 dumpcap süreci vardı; onu AğNöbet API'si başlatmıştı.
+- dumpcap parametreleri:
+  - 128 bayt snaplen; promiscuous kapalı (`-p`); monitor modu (`-I`) yok.
+  - Çıktı yalnız stdout'a (`-w -`); dosya ya da halka tampon yok.
+  - 2.000.000 paket ve 297 sn sınırı.
+  - Arayüz GUID ile bağlı; BPF filtresi var.
+- Kaynak kullanımı: dumpcap 11 MiB ve 66 sn'de 0,19 sn CPU; API 49 MiB.
+- Kullanıcı, panoda paket ve bayt sayaçlarının arttığını ve "GERÇEK CANLI AĞ" etiketinin göründüğünü doğruladı.
+
+**Durdurma:**
+- Kullanıcı **Yetkiyi iptal et**'e bastı.
+- Oturum `authorization_revoked` nedeniyle hemen durdu; 3.263 paket görüldü.
+- Sonrasında dumpcap sayısı 0. API'nin tek alt süreci web arayüzü.
+- Yetki `revoked` ve `used` durumunda.
+
+**Profilin gizlilik taraması:**
+- 0 PCAP dosyası, 0 MAC, 0 IPv4 adresi, 0 alan adı, 0 payload izi.
+
+**Bulgu ve düzeltme:**
+- Adaptör GUID'i profilde düz metin olarak kalıyordu: denetim kaydında 3 kez, yetki ve onay depolarında 1'er kez. Arayüzde ya da raporlarda görünmüyordu.
+- Düzeltme: depolar ve denetim kaydı artık profil anahtarlı bir HMAC etiketi (`adapter-xxxxxxxxxxxxxxxx`) tutuyor. Eşleştirme bu etiketle yapılıyor.
+- Eski dosyalar açılışta etiketle yeniden yazılıyor.
+- Testler:
+  - Fiziksel koşu sonrası profilde GUID olmadığı doğrulanıyor.
+  - Eski dosyanın dönüştürüldüğü ve dönüşümden sonra bağlamanın sürdüğü doğrulanıyor.
+  - Başka bir profil anahtarıyla eşleşmenin olmadığı doğrulanıyor.
+
+**Kalan:** Bu düzeltme gerçek profilde bir sonraki koşuda teyit edilecek. Uygulama yeni paketle açıldığında eski kayıtlar etiketle yeniden yazılır.
+

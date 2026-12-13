@@ -41,6 +41,8 @@ import threading
 import time
 from uuid import uuid4
 
+from live_measurement import _tagged, adapter_tag
+
 CONTRACT = "agnobet.live.v1"
 SCHEMA_VERSION = 1
 # Code default of the physical-live product switch. It is never flipped in code: an administrator opts in inside the
@@ -152,26 +154,35 @@ class NetworkAuthorizationStore:
     """Written, expiring authorizations to observe one physical network from one adapter.
 
     An authorization never starts a capture; it is one of the gates of ``physical_decision``. It stores the network
-    fingerprint only (no network name, address or MAC)."""
+    fingerprint and a profile-keyed adapter tag only (no network name, address, MAC or adapter GUID)."""
 
-    def __init__(self, path: Path, clock=time.time):
-        self.path, self.clock, self.lock = Path(path), clock, threading.Lock()
+    def __init__(self, path: Path, clock=time.time, key=None):
+        self.path, self.clock, self.key, self.lock = Path(path), clock, key, threading.Lock()
         self.items: list[dict] = []
         try:
             data = json.loads(self.path.read_text(encoding="utf-8")) if self.path.is_file() else []
             if isinstance(data, list):
-                self.items = [a for a in data if isinstance(a, dict) and {"id", "interface", "networkFingerprint"} <= set(a)]
+                loaded = [a for a in data if isinstance(a, dict) and {"id", "networkFingerprint"} <= set(a)
+                          and ({"interface", "interfaceTag"} & set(a))]
+                self.items = [_tagged(a, key) for a in loaded]
+                if key and any("interface" in a for a in loaded):
+                    with contextlib.suppress(OSError):
+                        self._save()      # rewrite an older file without the raw adapter ids
         except (OSError, ValueError):
             self.items = []
 
     def _save(self):
         tmp = self.path.with_name(self.path.name + ".tmp")
-        tmp.write_text(json.dumps(self.items[:MAX_AUTHORIZATIONS], ensure_ascii=False, indent=1), encoding="utf-8")
+        rows = [_tagged(a, self.key) for a in self.items[:MAX_AUTHORIZATIONS]]
+        tmp.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
         os.replace(tmp, self.path)
+
+    def _of(self, item, interface):
+        return isinstance(interface, str) and hmac.compare_digest(item["interfaceTag"], adapter_tag(self.key, interface))
 
     def public(self, item, now=None):
         now = self.clock() if now is None else now
-        out = {k: v for k, v in item.items() if k not in ("expiresAtEpoch", "networkFingerprint")}
+        out = {k: v for k, v in item.items() if k not in ("expiresAtEpoch", "networkFingerprint", "interfaceTag")}
         return out | {"state": self._state(item, now), "networkTag": item["networkFingerprint"][:8],
                       "used": item.get("usedAt") is not None}
 
@@ -202,14 +213,15 @@ class NetworkAuthorizationStore:
         if not network.get("fingerprint"):
             return 409, {"error": "network_identity_unknown"}
         now = self.clock()
-        item = {"id": str(uuid4()), "interface": adapter["id"], "networkFingerprint": network["fingerprint"],
+        item = {"id": str(uuid4()), "interface": adapter["id"], "interfaceTag": adapter_tag(self.key, adapter["id"]),
+                "networkFingerprint": network["fingerprint"],
                 "networkCategory": network["category"], "scopeKind": body["scopeKind"], "scope": scope.strip(),
                 "attestations": list(ATTESTATIONS), "durationMinutes": minutes,
                 "createdAt": utc(now), "createdBy": user["id"], "expiresAt": utc(now + minutes * 60),
                 "expiresAtEpoch": now + minutes * 60, "revoked": False, "usedAt": None}
         with self.lock:
             # One active authorization per adapter: a new one supersedes the previous.
-            superseded = [a for a in self.items if a["interface"] == adapter["id"] and not a["revoked"]]
+            superseded = [a for a in self.items if self._of(a, adapter["id"]) and not a["revoked"]]
             for a in superseded:
                 a["revoked"] = True
             self.items.insert(0, item)
@@ -240,8 +252,8 @@ class NetworkAuthorizationStore:
         """The newest active authorization of the adapter (also one already used by the running session)."""
         now = self.clock()
         with self.lock:
-            return next((dict(a) for a in self.items if a["interface"] == interface and not a["revoked"]
-                         and now < a["expiresAtEpoch"]), None)
+            return next((dict(a) | {"interface": interface} for a in self.items if self._of(a, interface)
+                         and not a["revoked"] and now < a["expiresAtEpoch"]), None)
 
     def startable(self, interface):
         """An active authorization that has not started a session yet: one authorization, one physical session."""
@@ -253,7 +265,7 @@ class NetworkAuthorizationStore:
         starts, so a crash never revives it). Returns the claimed item or None."""
         now = self.clock()
         with self.lock:
-            item = next((a for a in self.items if a["interface"] == interface and not a["revoked"]
+            item = next((a for a in self.items if self._of(a, interface) and not a["revoked"]
                          and now < a["expiresAtEpoch"]), None)
             if item is None or item.get("usedAt") is not None:
                 return None
@@ -263,7 +275,7 @@ class NetworkAuthorizationStore:
             except OSError:
                 item["usedAt"] = None
                 return None
-            return dict(item)
+            return dict(item) | {"interface": interface}
 
     def unclaim(self, auth_id):
         """Give back a claim whose dumpcap never started (a failed start), so the user can retry."""
@@ -295,7 +307,7 @@ class NetworkAuthorizationStore:
         """Why the adapter has no active authorization: ``authorization_revoked`` when its newest one was revoked,
         else ``authorization_expired`` (it ran out, or there never was one)."""
         with self.lock:
-            latest = next((a for a in self.items if a["interface"] == interface), None)
+            latest = next((a for a in self.items if self._of(a, interface)), None)
         return "authorization_revoked" if latest is not None and latest["revoked"] else "authorization_expired"
 
 

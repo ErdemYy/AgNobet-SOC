@@ -103,7 +103,7 @@ export type AuthorizationBody = {
   attestations: Record<Attestation, true>; durationMinutes: number;
 };
 export type AuthorizationRow = {
-  id: string; interface: string; state: string; expiresAt: string; networkTag: string; networkCategory: string; used: boolean;
+  id: string; interface?: string; state: string; expiresAt: string; networkTag: string; networkCategory: string; used: boolean;
 };
 
 /**

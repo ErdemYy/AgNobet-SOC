@@ -14,6 +14,7 @@
 """
 
 from collections import OrderedDict
+import contextlib
 from datetime import UTC, datetime
 import hashlib
 import hmac
@@ -154,17 +155,39 @@ class ConsentError(ValueError):
     pass
 
 
+def adapter_tag(key, interface) -> str:
+    """Profile-keyed tag of an adapter id. Stores and the audit log keep this tag, never the adapter GUID itself."""
+    if not key:
+        return str(interface)
+    return "adapter-" + hmac.new(key, b"adapter|" + str(interface).encode("utf-8"), hashlib.sha256).hexdigest()[:16]
+
+
+def _tagged(item, key):
+    """A stored record with its adapter id replaced by the tag (older files kept the raw id)."""
+    out = dict(item)
+    if "interface" in out:
+        out.setdefault("interfaceTag", adapter_tag(key, out["interface"]))
+        if key:
+            del out["interface"]
+    return out
+
+
 class ConsentStore:
-    def __init__(self, path, clock=time.time):
+    def __init__(self, path, clock=time.time, key=None):
         self.path = Path(path)
         self.clock = clock
+        self.key = key
         self.lock = threading.Lock()
         self.items = []
         if self.path.is_file():
             try:
                 data = json.loads(self.path.read_text(encoding="utf-8"))
                 if isinstance(data, list):
-                    self.items = [c for c in data if isinstance(c, dict) and "tokenSha256" in c][:MAX_CONSENTS]
+                    loaded = [c for c in data if isinstance(c, dict) and "tokenSha256" in c][:MAX_CONSENTS]
+                    self.items = [_tagged(c, key) for c in loaded]
+                    if key and any("interface" in c for c in loaded):
+                        with contextlib.suppress(OSError):
+                            self._save()      # rewrite an older file without the raw adapter ids
             except (OSError, ValueError):
                 self.items = []
 
@@ -173,7 +196,10 @@ class ConsentStore:
         return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
     def _save(self):
-        _atomic_write(self.path, self.items[:MAX_CONSENTS])
+        _atomic_write(self.path, [_tagged(c, self.key) for c in self.items[:MAX_CONSENTS]])
+
+    def _bound(self, consent, interface):
+        return hmac.compare_digest(consent["interfaceTag"], adapter_tag(self.key, interface))
 
     @staticmethod
     def public(consent, now):
@@ -206,6 +232,7 @@ class ConsentStore:
         token = secrets.token_urlsafe(32)
         consent = {
             "id": str(uuid4()), "tokenSha256": self._digest(token), "purpose": purpose, "interface": body["interface"],
+            "interfaceTag": adapter_tag(self.key, body["interface"]),
             "durationMinutes": minutes, "condition": condition, "scope": scope.strip(), "noRawPcap": True,
             "sessionSeconds": rules["sessionSeconds"] or minutes * 60, "maxPackets": rules["maxPackets"],
             "maxSessions": rules["maxSessions"], "sessionsUsed": 0, "revoked": False,
@@ -239,7 +266,7 @@ class ConsentStore:
                 raise ConsentError("capture_consent_required")
             if consent["revoked"]:
                 raise ConsentError("consent_revoked")
-            if consent["interface"] != interface:
+            if not isinstance(interface, str) or not self._bound(consent, interface):
                 raise ConsentError("consent_interface_mismatch")
             if now >= consent["startDeadlineEpoch"] or now >= consent["expiresAtEpoch"]:
                 raise ConsentError("consent_expired")
@@ -257,7 +284,7 @@ class ConsentStore:
                 consent["sessionsUsed"] -= 1
                 consent["sessions"].pop()
                 raise ConsentError("resource_pressure") from exc
-            return dict(consent) | {"sessionId": session_id, "grantedSeconds": seconds}
+            return dict(consent) | {"interface": interface, "sessionId": session_id, "grantedSeconds": seconds}
 
     def release(self, consent_id, session_id):
         """Return an unused session slot when the capture could not start."""

@@ -20,6 +20,7 @@ import pytest
 
 import capture as capture_mod
 import ids_testkit as kit
+import live_measurement
 import live_network as ln
 from capture import LAB_ADAPTER_ID, LAB_DEVICE, LAB_SCANNER, LAB_TARGET, Capture, CaptureError
 
@@ -999,6 +1000,10 @@ def test_physical_capture_keeps_no_payload_dns_name_or_address(server, monkeypat
     for secret in ("secret-home-domain", "hunter2", "password=", "POST /login", HOST, "10.9.0.53", "10.9.0.99"):
         assert secret not in views and secret not in stored and secret not in shadow, secret
     assert not [p for p in profile.rglob("*") if p.suffix in (".pcap", ".pcapng")]
+    # The adapter GUID never persists: stores and the audit log keep a profile-keyed tag only.
+    assert GUID.lower() not in stored.lower()
+    tag = live_measurement.adapter_tag(srv.capture.network_key, GUID)
+    assert tag.startswith("adapter-") and tag in stored
 
 
 def test_physical_dumpcap_arguments_keep_every_limit():
@@ -1023,3 +1028,24 @@ def test_redact_dns_content_is_session_keyed_and_leaves_other_signals_alone():
     assert signal["metrics"]["suffix"] == "tunnel-lab.test"                          # input not mutated
     other = {"detector": "portscan_behavior", "metrics": {"distinctProbedPorts": 40}}
     assert ln.redact_dns_content(other, b"a" * 32) is other
+
+
+def test_stores_keep_an_adapter_tag_and_rewrite_older_files_without_the_guid(tmp_path):
+    key = b"k" * 32
+    old_auth = [{"id": "a1", "interface": GUID, "networkFingerprint": "f" * 64, "networkCategory": "Private",
+                 "revoked": False, "expiresAtEpoch": 4e9, "expiresAt": "x", "usedAt": None}]
+    (tmp_path / "auth.json").write_text(json.dumps(old_auth), encoding="utf-8")
+    old_consent = [{"id": "c1", "tokenSha256": "0" * 64, "interface": GUID, "revoked": False}]
+    (tmp_path / "consents.json").write_text(json.dumps(old_consent), encoding="utf-8")
+    auths = ln.NetworkAuthorizationStore(tmp_path / "auth.json", key=key)
+    live_measurement.ConsentStore(tmp_path / "consents.json", key=key)
+    for name in ("auth.json", "consents.json"):
+        text = (tmp_path / name).read_text(encoding="utf-8")
+        assert GUID not in text and live_measurement.adapter_tag(key, GUID) in text
+    found = auths.active(GUID)                                   # still bound to the same adapter after the rewrite
+    assert found is not None and found["interface"] == GUID and "interfaceTag" not in auths.public(found)
+    assert auths.active("00000000-0000-4000-8000-0000000000AA") is None
+    assert auths.ended(GUID) == "authorization_expired" and auths.claim(GUID)["id"] == "a1"
+    other = ln.NetworkAuthorizationStore(tmp_path / "auth.json", key=b"x" * 32)   # another profile key: no match
+    assert other.active(GUID) is None
+

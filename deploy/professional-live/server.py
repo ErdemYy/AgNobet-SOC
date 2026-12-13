@@ -20,7 +20,7 @@ from uuid import uuid4
 import capture as capture_module
 from capture import Capture, CaptureError
 from live_alerts import AlertEngine
-from live_measurement import LAB_PURPOSES, ConsentError, ConsentStore, ValidationStore
+from live_measurement import LAB_PURPOSES, ConsentError, ConsentStore, ValidationStore, adapter_tag
 from live_ids import DETECTORS as IDS_DETECTORS, GATES as IDS_GATES, hmac_mask, matrix as ids_matrix, run_replay
 from model_lab import ROOT, ModelError, inputs, registry, validate_fixture
 from model_runtime import ModelRuntime, RuntimeFailure
@@ -145,7 +145,7 @@ class LabServer(ThreadingHTTPServer):
         self.ids = AlertEngine(profile / "live-alerts.json", on_alert=self.soc.ingest_live_alert,
                                on_merge=self.soc.refresh_live_alert)
         self.capture.ids_sink = self.ids.ingest
-        self.consents = ConsentStore(profile / "capture-consents.json")
+        self.consents = ConsentStore(profile / "capture-consents.json", key=self.capture.network_key)
         # Raw-PCAP-to-disk consents are a separate store, redeemed only by the admin spool start (Phase 4C).
         self.spool_consents = capture_pipeline.SpoolConsentStore(profile / "pcap-spool-consents.json")
         self.profile_dir = profile
@@ -161,7 +161,8 @@ class LabServer(ThreadingHTTPServer):
         threading.Thread(target=self.spool_loop, daemon=True).start()
         self.validation = ValidationStore(profile / "validation")
         # Live Network Studio (Phase 4K): views over the same capture, alerts and engine health; it starts nothing.
-        self.authorizations = live_network.NetworkAuthorizationStore(profile / "network-authorizations.json")
+        self.authorizations = live_network.NetworkAuthorizationStore(profile / "network-authorizations.json",
+                                                                     key=self.capture.network_key)
         self.studio = live_network.LiveNetworkStudio(
             capture=self.capture, alerts=self.ids, engines_health=ids_engines.health,
             npcap_gate=lambda: self.spool.npcap_gate(), authorizations=self.authorizations, ids_matrix=ids_matrix,
@@ -1223,8 +1224,9 @@ class Handler(BaseHTTPRequestHandler):
                                          outcome="success" if code == 201 else "denied",
                                          target_type="network_authorization" if code == 201 else None,
                                          target_id=payload.get("id"),
-                                         details={k: payload[k] for k in ("interface", "scopeKind", "durationMinutes",
+                                         details={k: payload[k] for k in ("scopeKind", "durationMinutes",
                                                                            "networkCategory", "expiresAt")}
+                                         | {"interfaceTag": adapter_tag(self.server.capture.network_key, payload["interface"])}
                                          if code == 201 else {"error": payload.get("error")})
             return self.reply(code, payload)
         if path.startswith("/live/authorizations/") and path.endswith("/revoke") and body == {}:
@@ -1300,8 +1302,9 @@ class Handler(BaseHTTPRequestHandler):
                     # The token is never written to the audit log.
                     self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.consent",
                                                  outcome="success", target_type="consent", target_id=payload["id"],
-                                                 details={k: payload[k] for k in ("purpose", "interface", "durationMinutes",
-                                                                                   "condition", "maxSessions", "expiresAt")})
+                                                 details={k: payload[k] for k in ("purpose", "durationMinutes",
+                                                                                   "condition", "maxSessions", "expiresAt")}
+                                                 | {"interfaceTag": payload["interfaceTag"]})
                 return self.reply(code, payload)
             if path.startswith(LIVE + "/consents/") and path.endswith("/revoke") and body == {}:
                 consent_id = unquote(path.removeprefix(LIVE + "/consents/").removesuffix("/revoke"))
@@ -1320,7 +1323,9 @@ class Handler(BaseHTTPRequestHandler):
                 if decision is not None and self.server.studio.adapter(interface) is not None and not decision["allowed"]:
                     error = "physical_live_blocked" if decision["kind"] == "physical" else "lab_capture_blocked"
                     self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.start",
-                                                 outcome="denied", details={"interface": interface, "error": error,
+                                                 outcome="denied", details={
+                                                     "interfaceTag": adapter_tag(self.server.capture.network_key, interface),
+                                                     "error": error,
                                                                             "reasons": decision["reasons"]})
                     return self.reply(409, {"error": error, "reasons": decision["reasons"]})
                 consent = None
@@ -1352,7 +1357,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.studio.record("session_started", source=capture.capture_source(),
                                           purpose=consent["purpose"] if consent else None)
                 if user:
-                    details = {"interface": body["interface"]}
+                    details = {"interfaceTag": adapter_tag(self.server.capture.network_key, body["interface"])}
                     if consent is not None:
                         details |= {"consentId": consent["id"], "purpose": consent["purpose"],
                                     "grantedSeconds": consent["grantedSeconds"]}

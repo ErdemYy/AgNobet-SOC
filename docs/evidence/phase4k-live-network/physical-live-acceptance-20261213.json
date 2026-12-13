@@ -1,0 +1,55 @@
+{
+  "schema": "agnobet.phase4k.physical-live-acceptance.v1",
+  "date": "2026-12-13",
+  "masking": "No SSID, MAC, IP address, adapter GUID, BPF filter text, username, token or password is recorded here.",
+  "build": {
+    "sourceCommit": "2dbb9b6ab33f1b62d96f51664f3091a383525d28",
+    "version": "1.3.0-rc.3",
+    "method": "build.py package outside the repository, started with Agnobet-Professional-SOC.cmd (elevated)"
+  },
+  "userActions": {
+    "performedBy": "the user, in the product UI",
+    "physicalSettingEnabled": true,
+    "settingAcknowledgements": 3,
+    "networkAuthorization": {"attestations": 6, "durationMinutes": 5, "networkCategory": "Private"},
+    "consentPurpose": "physical_live_monitoring",
+    "startPressedByUser": true,
+    "stopMethod": "Revoke authorization (UI)"
+  },
+  "runningChecks": {
+    "dumpcapProcesses": 1,
+    "parentIsAgnobetApi": true,
+    "snaplenBytes": 128,
+    "promiscuousDisabled": true,
+    "monitorMode": false,
+    "output": "stdout pipe only (-w -), no file, no ring buffer",
+    "maxPackets": 2000000,
+    "durationSeconds": 297,
+    "interfaceBoundByGuid": true,
+    "bpfFilterPresent": true,
+    "dumpcapWorkingSetMiB": 11,
+    "dumpcapCpuSecondsAfter66s": 0.19,
+    "apiWorkingSetMiB": 48.9,
+    "dashboard": "packet and byte counters rising, mode label GERÇEK CANLI AĞ (confirmed by the user)"
+  },
+  "stop": {
+    "reason": "authorization_revoked",
+    "packetsObserved": 3263,
+    "dumpcapProcessesAfter": 0,
+    "apiChildProcessesAfter": ["node.exe (web UI)"],
+    "authorizationState": "revoked, used"
+  },
+  "privacyScanOfProfileAfterRun": {
+    "pcapFiles": 0,
+    "macLike": 0,
+    "ipv4Addresses": 0,
+    "domainNames": 0,
+    "payloadMarkers": 0,
+    "adapterGuidOccurrences": 5,
+    "adapterGuidFinding": "The raw adapter GUID was persisted in the audit log (3), the authorization store (1) and the consent store (1). Not shown in UI or reports. Fixed after this run: stores and audit now keep a profile-keyed HMAC tag (adapter-xxxxxxxxxxxxxxxx); older files are rewritten on load. Covered by tests; the next run verifies it on the real profile."
+  },
+  "status": {
+    "REAL_PHYSICAL_CAPTURE": "RUN (user-started, 1 session, passive metadata)",
+    "PHYSICAL_LIVE_ACCEPTANCE": "PASS for start, limits, live counters, revoke stop, cleanup and content minimization; GUID persistence fixed afterwards and to be re-confirmed on the next run"
+  }
+}

@@ -35,7 +35,7 @@ import ids_engines as ie
 import npcap_preflight
 import soc_engine
 from capture import LAB_ADAPTER_ID, CaptureError
-from live_measurement import ConsentError
+from live_measurement import ConsentError, adapter_tag
 
 ISOLATION_FILE = "lab-isolation-attestation.json"
 SOURCE_TESTS_FILE = "lab-source-tests-attestation.json"
@@ -129,8 +129,9 @@ class SpoolService:
         code, payload = self.spool_consents.create(body, user, self.capture.adapters)
         if code == 201:
             self._audit(user, "capture.spool_consent", "success", target=payload["id"],
-                        details={k: payload[k] for k in ("interface", "adapterKind", "durationMinutes", "quotaMiB",
-                                                         "retentionHours", "snaplen", "expiresAt")})
+                        details={k: payload[k] for k in ("adapterKind", "durationMinutes", "quotaMiB",
+                                                         "retentionHours", "snaplen", "expiresAt")}
+                        | {"interfaceTag": adapter_tag(self.capture.network_key, payload["interface"])})
         else:
             self._audit(user, "capture.spool_consent", "denied", details={"error": payload.get("error")})
         return code, payload
