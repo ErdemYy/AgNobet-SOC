@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import select
 import socket
 import tempfile
 import threading
@@ -868,7 +869,11 @@ class Handler(BaseHTTPRequestHandler):
                 data = json.dumps(studio.snapshot(user["role"]), allow_nan=False, ensure_ascii=False)
                 self.wfile.write(b"event: snapshot\ndata: " + data.encode() + b"\n\n")
                 self.wfile.flush()
-                time.sleep(live_network.STREAM_INTERVAL_S)
+                if self.peer_closed(live_network.STREAM_INTERVAL_S):
+                    # The client left (page change, tab closed): free the stream slot now, not after the next
+                    # failed write (Phase 4K: transient 429 stream_limit on fast navigation).
+                    self.client_gone = True
+                    break
             else:
                 self.wfile.write(b"event: end\ndata: {\"reason\": \"stream_lifetime\"}\n\n")
             self.wfile.flush()
@@ -877,6 +882,22 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             studio.streams.release(key)
         return None
+
+    def peer_closed(self, seconds):
+        """Wait up to `seconds`; True as soon as the client has closed its side of the connection. An SSE client
+        never sends after the request, so a readable socket means EOF (or reset). Stray bytes are ignored."""
+        end = time.monotonic() + seconds
+        while (left := end - time.monotonic()) > 0:
+            try:
+                ready, _, _ = select.select([self.connection], [], [], left)
+                if not ready:
+                    return False
+                if self.connection.recv(1, socket.MSG_PEEK) == b"":
+                    return True
+            except (OSError, ValueError):
+                return True
+            time.sleep(min(left, 0.05))  # bytes pending without EOF: do not spin
+        return False
 
     def _require_csrf_session(self):
         if self.headers.get_all("Origin") != [WEB_ORIGIN]:

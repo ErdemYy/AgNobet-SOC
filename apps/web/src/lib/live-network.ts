@@ -100,8 +100,12 @@ export function subscribeLive(options: {
   poll: () => Promise<LiveSnapshot | null>;
   eventSource?: typeof EventSource | undefined;
   intervalMs?: number;
+  streamRetryMs?: number;
 }): () => void {
-  const { onSnapshot, onState, poll, intervalMs = 1000 } = options;
+  // A refused or broken stream (e.g. a transient 429 stream_limit while a previous page's stream is still being
+  // released) falls back to polling, and polling hands back to the stream after `streamRetryMs`: one attempt each
+  // time, never a tight loop, and the server's per-session stream ceiling is unchanged.
+  const { onSnapshot, onState, poll, intervalMs = 1000, streamRetryMs = 15_000 } = options;
   const Source = options.eventSource ?? (typeof EventSource === "undefined" ? undefined : EventSource);
   let stopped = false;
   let failures = 0;
@@ -110,8 +114,10 @@ export function subscribeLive(options: {
 
   const startPolling = () => {
     onState("polling");
+    const retryAt = Date.now() + streamRetryMs;
     const tick = async () => {
       if (stopped) return;
+      if (Source && Date.now() >= retryAt) { failures = 0; startStream(); return; }
       const snap = await poll();
       if (stopped) return;
       if (snap) onSnapshot(snap);

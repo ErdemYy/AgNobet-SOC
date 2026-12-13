@@ -1,0 +1,95 @@
+{
+ "kind": "physical_live_preflight_read_only",
+ "at": "2026-12-12T22:07:25.391706+00:00",
+ "elevated": true,
+ "productSwitch": {
+  "PHYSICAL_LIVE_ACCEPTED": false,
+  "supportedCategories": [
+   "Private"
+  ],
+  "scopeKinds": [
+   "own_home_network",
+   "own_lab_network",
+   "written_permission"
+  ],
+  "authorizationMaxMinutes": 480
+ },
+ "npcap": {
+  "state": "PASS",
+  "reasons": [],
+  "checks": [
+   {
+    "id": "version",
+    "expected": "1.89",
+    "actual": "1.89",
+    "ok": true
+   },
+   {
+    "id": "AdminOnly",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+   },
+   {
+    "id": "LoopbackSupport",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+   },
+   {
+    "id": "WinPcapCompatible",
+    "expected": 0,
+    "actual": 0,
+    "ok": true
+   },
+   {
+    "id": "service",
+    "expected": "Running",
+    "actual": "Running",
+    "ok": true
+   }
+  ],
+  "expected": {
+   "version": "1.89",
+   "AdminOnly": 1,
+   "LoopbackSupport": 1,
+   "WinPcapCompatible": 0,
+   "service": "Running"
+  },
+  "readOnly": true
+ },
+ "binaries": [
+  {
+   "name": "dumpcap.exe",
+   "present": true,
+   "version": "5.0.0"
+  },
+  {
+   "name": "tshark.exe",
+   "present": true,
+   "version": "5.0.0"
+  }
+ ],
+ "connectionProfiles": [
+  {
+   "category": "Private",
+   "ipv4": "NoTraffic",
+   "media": "Unspecified",
+   "virtual": true,
+   "status": "Up"
+  },
+  {
+   "category": "Public",
+   "ipv4": "Internet",
+   "media": "Native 802.11",
+   "virtual": false,
+   "status": "Up"
+  }
+ ],
+ "wifiProfiles": [
+  {
+   "category": "Public",
+   "status": "Up"
+  }
+ ]
+}

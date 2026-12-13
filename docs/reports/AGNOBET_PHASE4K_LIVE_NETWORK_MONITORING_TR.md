@@ -74,7 +74,7 @@
   - `user_stopped`, `capture_limit`, `consent_revoked` ve `failed` gerekçeleri TR/EN çevrildi.
 - **Yakalama sürerken bağdaştırıcı seçimi kilitli:** oturum ortasında adaptör değiştirilemez; iki dilde denetlendi.
 - **SSE:** İki dilde de "Akış bağlı (SSE)".
-- **Gözlem (429):** Nihai koşuda 9 adet `429` vardı, hepsi `/api/v1/live/stream` (`stream_limit`). Test 19 hızlı sayfa geçişi yapıyor. Kapatılan sayfanın SSE bağlantısı sunucuda ~1 sn açık kalıyor ve oturum başına 2 akış sınırı geçici ret veriyor. İstemci her seferinde yeniden bağlandı; veri kaybı yok. Sınır bilinçli bir kaynak korumasıdır.
+- **Gözlem (429):** Nihai koşuda 9 adet `429` vardı, hepsi `/api/v1/live/stream` (`stream_limit`). Test 19 hızlı sayfa geçişi yapıyor. Kapatılan sayfanın SSE bağlantısı sunucuda ~1 sn açık kalıyor ve oturum başına 2 akış sınırı geçici ret veriyor. İstemci her seferinde yeniden bağlandı; veri kaybı yok. Sınır bilinçli bir kaynak korumasıdır. *Kapanış sonrası:* Kapanan bağlantı artık hemen algılanıyor ve sınır değiştirilmeden 429 sayısı 0'a indi (`acceptance-20261213-010456.json`); bkz. `AGNOBET_PHASE4K_CLOSURE_AND_READINESS_TR.md` §2.
 
 ## 2. Gerçek telemetri veri sözleşmesi — `agnobet.live.v1`
 
@@ -290,7 +290,7 @@ Fiziksel canlı kabul **ayrı ve açık onayınız** olmadan yapılmayacak. Öne
 
 1. **Fiziksel canlı kabul:** Bilerek BLOCKED. Ayrı onay, Özel ağ, ağ yetkisi ve incelenmiş anahtar değişikliği gerekir (bölüm 7).
 2. **İzole lab kabulü:** Tamamlandı (ACCEPTED). Engel yok.
-3. **Küçük iyileştirme:** Hızlı sayfa geçişlerinde, kapanan SSE bağlantısı sunucuda ~1 sn akış yuvası tuttuğu için geçici 429 görülebiliyor. İstemci kendini toparlıyor.
+3. **Küçük iyileştirme (giderildi, commit bekliyor):** Kapanan SSE bağlantısının akış yuvasını ~1 sn tutması geçici 429'a yol açıyordu. Düzeltme ve doğrulaması: `AGNOBET_PHASE4K_CLOSURE_AND_READINESS_TR.md` §2.
 4. **Etiketler:** Sayfa başlığı ve eski "Canlı IDS alarmları" paneli, kayıtlı demo sekmesindeyken de görünür. Bunlar canlı kaynağın kendi etiketleri; demo verisi göstermiyorlar.
 5. **Android:** Sözleşme hazır. Tablete ağ erişimi ve sertifika/eşleştirme tasarımı ayrı bir fazdır.
 

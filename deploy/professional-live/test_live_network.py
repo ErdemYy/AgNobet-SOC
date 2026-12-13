@@ -463,6 +463,30 @@ def test_stream_sends_snapshots_ends_on_logout_and_is_capped(server, monkeypatch
     assert srv.studio.streams.count() == 0
 
 
+def test_stream_slot_is_freed_as_soon_as_the_client_leaves(server, monkeypatch):
+    """Fast page changes: a closed SSE connection must release its slot at once, not after the next interval's
+    failed write. Limits are unchanged: the per-session ceiling still refuses a concurrent second stream."""
+    srv, req, login, _, _ = server
+    monkeypatch.setattr(ln, "STREAM_INTERVAL_S", 5.0)          # long interval: the old code held the slot >= 5 s
+    srv.studio.streams = ln.StreamSlots(total=4, per_session=1)
+    admin, _ = login("admin")
+    resp, conn = req("GET", "/api/v1/live/stream", cookie=admin, raw=True)
+    assert resp.status == 200 and _read_events(resp, 1)[0][0] == "snapshot"
+    assert req("GET", "/api/v1/live/stream", cookie=admin)[0] == 429                       # ceiling still enforced
+    t0 = time.time()
+    resp.close()                                                                             # the browser leaves
+    conn.close()
+    while srv.studio.streams.count() and time.time() - t0 < 4:
+        time.sleep(0.02)
+    freed = time.time() - t0
+    assert srv.studio.streams.count() == 0 and freed < 1.0, freed
+    resp2, conn2 = req("GET", "/api/v1/live/stream", cookie=admin, raw=True)                # the next page connects
+    assert resp2.status == 200 and _read_events(resp2, 1)[0][0] == "snapshot"
+    conn2.close()
+    analyst_stream = req("GET", "/api/v1/live/stream")[0]                                   # still needs a session
+    assert analyst_stream == 401
+
+
 def _start_lab(req, admin, csrf, rows, poll=None):
     consent = {"interface": LAB_ADAPTER_ID, "purpose": "virtual_lab_portscan", "durationMinutes": 10,
                "condition": None, "scope": "own laptop, loopback lab only", "noRawPcap": True}

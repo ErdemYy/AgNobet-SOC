@@ -7,3 +7,6 @@ screens-20261213-003335/*.png
 screens-20261213-003659/*.png
 screens-20261213-003938/*.png
 screens-20261213-004208/*.png
+
+# SSE fix verification run (Phase 4K follow-up): JSON proof committed, duplicate screenshots kept on disk only.
+screens-20261213-010456/*.png

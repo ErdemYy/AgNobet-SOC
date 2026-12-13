@@ -103,6 +103,39 @@ describe("agnobet.live.v1 parser", () => {
     expect(ended).toEqual(["ended"]);
     vi.useRealTimers();
   });
+
+  it("hands polling back to the stream after a refused stream (transient stream_limit)", async () => {
+    vi.useFakeTimers();
+    const sources: { onerror: (() => void) | null; listeners: Record<string, (e: MessageEvent) => void> }[] = [];
+    class FakeSource {
+      onerror: (() => void) | null = null;
+      listeners: Record<string, (e: MessageEvent) => void> = {};
+      constructor() { sources.push(this); }
+      addEventListener(name: string, fn: (e: MessageEvent) => void) { this.listeners[name] = fn; }
+      close() { /* noop */ }
+    }
+    const states: string[] = [];
+    const poll = vi.fn(async () => idle());
+    const stop = subscribeLive({ onSnapshot: () => undefined, onState: s => states.push(s), poll, streamRetryMs: 15_000,
+      eventSource: FakeSource as unknown as typeof EventSource });
+    sources[0]!.onerror!();                                   // e.g. 429 while the previous page's stream closes
+    await vi.advanceTimersByTimeAsync(2100);
+    sources[1]!.onerror!();
+    await vi.advanceTimersByTimeAsync(10);
+    expect(states.at(-1)).toBe("polling");
+    expect(sources).toHaveLength(2);
+    await vi.advanceTimersByTimeAsync(14_000);
+    expect(sources).toHaveLength(2);                          // no stream attempt during the back-off
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(sources).toHaveLength(3);                          // one new attempt, not a loop
+    const polled = poll.mock.calls.length;
+    sources[2]!.listeners.snapshot!({ data: JSON.stringify(idle()) } as MessageEvent);
+    expect(states.at(-1)).toBe("stream");
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(poll.mock.calls.length).toBe(polled);              // polling stopped once the stream is back
+    stop();
+    vi.useRealTimers();
+  });
 });
 
 describe("Live Network Studio (Phase 4K)", () => {
