@@ -1049,3 +1049,29 @@ def test_stores_keep_an_adapter_tag_and_rewrite_older_files_without_the_guid(tmp
     other = ln.NetworkAuthorizationStore(tmp_path / "auth.json", key=b"x" * 32)   # another profile key: no match
     assert other.active(GUID) is None
 
+
+
+def test_older_audit_entries_lose_the_adapter_guid_on_startup(tmp_path, monkeypatch):
+    import server as srv_mod
+
+    monkeypatch.setattr(srv_mod, "API_PORT", 0)
+    profile = tmp_path / "profile"
+    profile.mkdir()
+    old = [{"id": "e1", "occurred_at": "2026-12-13T10:00:00Z", "actor_type": "admin", "actor_id": "u1",
+            "action": "capture.start", "target_type": None, "target_id": None, "outcome": "success",
+            "request_id": "r1", "details": {"interface": GUID, "purpose": "physical_live_monitoring"}},
+           {"id": "e2", "occurred_at": "2026-12-13T09:59:00Z", "actor_type": "admin", "actor_id": "u1",
+            "action": "auth.login", "target_type": None, "target_id": None, "outcome": "success",
+            "request_id": "r2", "details": {}}]
+    (profile / "audit-log.json").write_text(json.dumps(old), encoding="utf-8")
+    srv = srv_mod.LabServer(profile)
+    try:
+        text = (profile / "audit-log.json").read_text(encoding="utf-8")
+        assert GUID not in text
+        rows = json.loads(text)
+        tag = live_measurement.adapter_tag(srv.capture.network_key, GUID)
+        assert rows[0]["details"] == {"interfaceTag": tag, "purpose": "physical_live_monitoring"}
+        assert [r["id"] for r in rows] == ["e1", "e2"] and rows[1] == old[1]        # nothing else changes
+        assert srv.soc.mask_audit_interfaces(lambda i: "x") == 0                     # idempotent
+    finally:
+        srv.server_close()

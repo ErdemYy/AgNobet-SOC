@@ -1472,6 +1472,20 @@ class LocalSocStore:
             },
         })
 
+    def mask_audit_interfaces(self, tag) -> int:
+        """Replace the raw adapter id older entries kept in ``details.interface`` by ``tag(id)`` (``interfaceTag``),
+        the form new entries use. Nothing else in an entry changes. Returns how many entries were masked."""
+        with self.lock:
+            masked = 0
+            for entry in self.audit_entries:
+                details = entry.get("details") if isinstance(entry, dict) else None
+                if isinstance(details, dict) and isinstance(details.get("interface"), str):
+                    details["interfaceTag"] = tag(details.pop("interface"))
+                    masked += 1
+            if masked:
+                _atomic_write_json(self.audit_path, self.audit_entries)
+            return masked
+
     def record_audit(self, *, actor_type, actor_id, action, outcome, target_type=None, target_id=None, details=None):
         with self.lock:
             entry = {

@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hashlib
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -142,6 +143,9 @@ class LabServer(ThreadingHTTPServer):
         self.evidence_path = profile / "model-evidence.json"
         self.evaluation = json.loads((ROOT / "evaluation.json").read_bytes()) if (ROOT / "evaluation.json").is_file() else {}
         self.soc = LocalSocStore(profile, ROOT, self.users)
+        # Older audit entries kept the adapter GUID; mask them with the same profile-keyed tag new entries use.
+        with contextlib.suppress(OSError):
+            self.soc.mask_audit_interfaces(lambda interface: adapter_tag(self.capture.network_key, interface))
         self.ids = AlertEngine(profile / "live-alerts.json", on_alert=self.soc.ingest_live_alert,
                                on_merge=self.soc.refresh_live_alert)
         self.capture.ids_sink = self.ids.ingest
