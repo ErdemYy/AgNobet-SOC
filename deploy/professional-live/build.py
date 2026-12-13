@@ -34,7 +34,7 @@ RUNTIME_MODULES = (
     "live_ids.py", "live_alerts.py", "live_measurement.py", "live_validation.py", "live_network.py",
     "ids_engines.py", "native_suricata.py", "wsl_zeek.py", "capture_spool.py", "capture_pipeline.py",
     "disk_encryption.py", "capture_service.py", "demo_studio.py", "npcap_preflight.py",
-    "secure_profile.py", "release_version.py",
+    "secure_profile.py", "release_version.py", "account_store.py", "shortcut.py",
 )
 # Pinned offline engine configuration copied next to the runtime (soc_engine.SENSORS_ROOT). The engines
 # themselves are never bundled: Suricata comes from its signed MSI, Zeek from the user-approved WSL import.

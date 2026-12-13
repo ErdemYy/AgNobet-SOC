@@ -30,6 +30,7 @@ from showcase import NOT_DISTRIBUTED, case_file as showcase_case_file, catalog a
 from soc_api import RESPONSES
 from soc_contract import build_soc_event, resolve_detection_conflicts
 from soc_engine import LocalSocStore, USERNAME_RE
+from account_store import AccountStore
 import capture_pipeline
 import capture_service
 import secure_profile
@@ -137,8 +138,11 @@ class LabServer(ThreadingHTTPServer):
         self.inference_slot = threading.Lock()
         self.stop_requested = threading.Event()
         self.sessions = {}
-        self.credentials = {role: secrets.token_urlsafe(24) for role in ("admin", "analyst")}
-        self.users = {role: self.user(role) for role in self.credentials}
+        # Accounts persist in the owner-only profile as scrypt hashes; `credentials` holds only the passwords
+        # generated in this start (first run), which the launcher prints once.
+        self.accounts = AccountStore(profile / "accounts.json")
+        self.credentials = self.accounts.bootstrap({role: self.user(role) for role in ("admin", "analyst")})
+        self.users = self.accounts.users
         self.bad_logins = deque(maxlen=5)
         self.evidence_path = profile / "model-evidence.json"
         self.evaluation = json.loads((ROOT / "evaluation.json").read_bytes()) if (ROOT / "evaluation.json").is_file() else {}
@@ -690,16 +694,17 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.soc.record_audit(actor_type="anonymous", actor_id=username, action="auth.login",
                                              outcome="denied", details={"reason": "rate_limited"})
                 return self.error(429, "rate_limited")
-            valid = self.server.credentials.get(username)
             user_obj = self.server.users.get(username)
-            if (valid is None or user_obj is None or not user_obj.get("is_active", True)
-                    or not secrets.compare_digest(valid.encode(), password.encode())):
+            if (not self.server.accounts.verify(username, password) or user_obj is None
+                    or not user_obj.get("is_active", True)):
                 attempts.append(now)
                 self.server.soc.record_audit(actor_type="anonymous", actor_id=username, action="auth.login",
                                              outcome="failure", details={"reason": "invalid_credentials"})
                 return self.error(401, "invalid_credentials")
             expiry = (datetime.now(UTC) + timedelta(seconds=SESSION_SECONDS)).isoformat()
             user_obj["last_login_at"] = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+            with contextlib.suppress(OSError):
+                self.server.accounts.save()
             previous = [key for key, (_, value) in self.server.sessions.items() if value["user"]["username"] == username]
             for key in previous:
                 del self.server.sessions[key]
@@ -1023,8 +1028,7 @@ class Handler(BaseHTTPRequestHandler):
                 "role": role, "is_active": True, "created_at": now,
                 "password_changed_at": now, "last_login_at": None,
             }
-            self.server.users[username] = new_user
-            self.server.credentials[username] = password
+            self.server.accounts.add(new_user, password)
             self.server.soc.users_by_name[username] = new_user
             self.server.soc.users_by_id[new_user["id"]] = new_user
         self.server.soc.record_audit(actor_type=actor["role"], actor_id=actor["id"], action="user.create",
@@ -1053,6 +1057,7 @@ class Handler(BaseHTTPRequestHandler):
                 if not target["is_active"]:
                     for tok in [k for k, (_, s) in self.server.sessions.items() if s["user"]["id"] == uid]:
                         del self.server.sessions[tok]
+        self.server.accounts.save()
         self.server.soc.record_audit(actor_type=actor["role"], actor_id=actor["id"], action="user.update",
                                      outcome="success", target_type="user", target_id=uid,
                                      details={"is_active": target["is_active"], "role": target["role"]})
@@ -1176,8 +1181,8 @@ class Handler(BaseHTTPRequestHandler):
                         return self.error(404, "not_found")
                     if not isinstance(pwd, str) or not 12 <= len(pwd) <= 128 or target["username"] in pwd.lower():
                         return self.error(422, "invalid_input")
-                    self.server.credentials[target["username"]] = pwd
                     target["password_changed_at"] = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+                    self.server.accounts.set_password(target["username"], pwd)
                 self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="user.password_reset",
                                              outcome="success", target_type="user", target_id=uid)
                 return self.reply(204)

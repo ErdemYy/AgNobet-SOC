@@ -12,6 +12,13 @@ Bu not, sunumda neyin nasıl gösterileceğini ve hocanın orada kendi gözüyle
 cd <AğNöbet repo klasörü>
 ```
 
+## 0.1 Açılış ve giriş
+
+- Masaüstündeki **AgNobet SOC** kısayolu uygulamayı yönetici olarak açar; Windows UAC onayı ister. Kısayol yoksa paket klasöründe `Agnobet-Professional-SOC.cmd --install-shortcut` ile yeniden oluşturulur.
+- Parolalar **yalnız ilk açılışta bir kez** konsolda gösterilir; saklayın. Sonraki açılışlarda aynı parolayla girilir. Parolalar profil klasöründe düz metin değil, tuzlu scrypt özeti olarak tutulur.
+- Parola unutulursa: uygulamayı kapatın ve paket klasöründe `Agnobet-Professional-SOC.cmd --reset-password admin` çalıştırın; yeni parola bir kez gösterilir.
+- Sunumda hocaya ayrı hesap açmak için: Kullanıcılar → yeni kullanıcı (analist rolü). Hesap kalıcıdır.
+
 ## 1. Tek komutla bütün testler (yaklaşık 3 dakika)
 
 Hocanın önünde çalıştırılacak komut:
@@ -60,7 +67,7 @@ Neyi kanıtlamaz: Gerçek bir ağdaki saldırganı. Bunun için 4. bölüme bak�
 
 ## 3. Arayüz turu
 
-Uygulamayı açın: `Agnobet-Professional-SOC.cmd`, yönetici olarak. Giriş bilgileri açılan pencerede yazar.
+Uygulamayı masaüstündeki **AgNobet SOC** kısayoluyla açın ve kayıtlı parolanızla girin.
 
 | Sayfa | Gösterilecek |
 |---|---|

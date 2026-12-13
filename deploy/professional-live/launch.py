@@ -14,7 +14,9 @@ import time
 from urllib.error import URLError
 from urllib.request import ProxyHandler, build_opener
 
+from account_store import AccountStore
 import secure_profile
+import shortcut
 from server import LabServer, WEB_ORIGIN, WEB_PORT
 from windows_budget import BudgetError, MIB, HOST_RESERVE, COMMIT_RESERVE, cpu_between, keep_running, startup_window, snapshot
 from windows_job import bind_launcher
@@ -95,6 +97,16 @@ def monitor(server, web, initial):
                     server.capture.stop("session_ended")
 
 
+def reset_password(profile, username):
+    """Local-console reset. It takes the profile lock, so it refuses while the SOC is running."""
+    with profile_lock(profile):
+        accounts = AccountStore(profile / "accounts.json")
+        try:
+            return accounts.reset(username)
+        except KeyError:
+            raise ValueError(f"unknown user: {username}") from None
+
+
 def main(profile, open_browser):
     with profile_lock(profile):
         first, initial = startup_window(profile)
@@ -125,8 +137,14 @@ def main(profile, open_browser):
                 # No adapter discovery at startup (Phase 4I-R, B2): tshark/dumpcap run only on the admin's explicit
                 # "Refresh" (POST /windows/live/adapters). Until then the adapter list is empty and start is refused.
                 print(f"URL: {WEB_ORIGIN}/login?next=%2Foverview", flush=True)
-                for role, password in server.credentials.items():
-                    print(f"{role}: {password}", flush=True)
+                if server.credentials:
+                    print("Ilk acilis: parolalar bir kez gosterilir, saklayin / First start: shown once, keep them",
+                          flush=True)
+                    for role, password in server.credentials.items():
+                        print(f"{role}: {password}", flush=True)
+                else:
+                    print("Giris: kayitli parolanizla / Sign in with your saved password "
+                          "(unutulursa / if forgotten: --reset-password admin)", flush=True)
                 print("Kapatmak icin / To stop: Ctrl+C", flush=True)
                 if open_browser:
                     os.startfile(f"{WEB_ORIGIN}/login?next=%2Foverview")
@@ -147,8 +165,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--profile", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "AgNobet" / "ProfessionalLive")
+    parser.add_argument("--reset-password", metavar="USER", help="new random password for USER, shown once")
+    parser.add_argument("--install-shortcut", action="store_true", help="create the desktop shortcut")
     arguments = parser.parse_args()
     try:
+        if arguments.install_shortcut:
+            print(f"Masaustu kisayolu / Desktop shortcut: {shortcut.install(ROOT.parent)}")
+            sys.exit(0)
+        if arguments.reset_password:
+            print(f"{arguments.reset_password}: {reset_password(arguments.profile.absolute(), arguments.reset_password)}")
+            print("Yeni parola bir kez gosterilir / The new password is shown once.")
+            sys.exit(0)
         main(arguments.profile.absolute(), not arguments.no_browser)
     except KeyboardInterrupt:
         pass
