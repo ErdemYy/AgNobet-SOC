@@ -47,18 +47,12 @@ SPOOL_MAX_SNAPLEN = 1600          # capture_pipeline.MAX_SNAPLEN
 NULL_HEADER = 4                   # DLT_NULL: 4-byte address family, host byte order
 NULL_FAMILIES = {2: 0x0800, 23: 0x86dd, 24: 0x86dd, 28: 0x86dd, 30: 0x86dd}
 OPTIONS = {"creationflags": subprocess.CREATE_NO_WINDOW, "stdin": subprocess.DEVNULL, "shell": False}
-ADAPTERS = r"""
-$ErrorActionPreference = 'Stop'
-[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-$addresses = Get-NetIPAddress -AddressState Preferred
-$adapters = Get-NetAdapter -Physical | Where-Object {
-    $_.Status -eq 'Up' -and ($_.NdisPhysicalMedium -in 1,9 -or $_.PhysicalMediaType -match '802\.11|Wireless')
-} | ForEach-Object {
-    $index = $_.InterfaceIndex
-    $own = @($addresses | Where-Object InterfaceIndex -eq $index)
-    # Network identity facts (Phase 4K): read-only cmdlets, no packet is sent. Reduced to a keyed fingerprint in
-    # Python; the profile name and gateway MAC are never stored or returned.
-    $profile = Get-NetConnectionProfile -InterfaceIndex $index -ErrorAction SilentlyContinue | Select-Object -First 1
+# Network identity facts (Phase 4K): read-only cmdlets, no packet is sent. Reduced to a keyed fingerprint in Python;
+# the profile name and gateway MAC are never stored or returned. Shared by discovery and the running-capture guard.
+NETWORK_FACTS = r"""
+function Get-AgNetworkFacts([int]$index) {
+    $own = @(Get-NetIPAddress -InterfaceIndex $index -AddressState Preferred -ErrorAction SilentlyContinue)
+    $conn = Get-NetConnectionProfile -InterfaceIndex $index -ErrorAction SilentlyContinue | Select-Object -First 1
     $route = Get-NetRoute -InterfaceIndex $index -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue |
         Sort-Object RouteMetric | Select-Object -First 1
     $mac = $null
@@ -67,17 +61,41 @@ $adapters = Get-NetAdapter -Physical | Where-Object {
             Select-Object -First 1).LinkLayerAddress
     }
     @{
+        category = [string]$conn.NetworkCategory; name = [string]$conn.Name; gatewayMac = $mac
+        prefixes = @($own | ForEach-Object { "$($_.IPAddress)/$($_.PrefixLength)" })
+    }
+}
+"""
+ADAPTERS = r"""
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+""" + NETWORK_FACTS + r"""
+$addresses = Get-NetIPAddress -AddressState Preferred
+$adapters = Get-NetAdapter -Physical | Where-Object {
+    $_.Status -eq 'Up' -and ($_.NdisPhysicalMedium -in 1,9 -or $_.PhysicalMediaType -match '802\.11|Wireless')
+} | ForEach-Object {
+    $index = $_.InterfaceIndex
+    $own = @($addresses | Where-Object InterfaceIndex -eq $index)
+    @{
         id = [string]$_.InterfaceGuid; name = $_.Name; description = $_.InterfaceDescription
         ips = @($own | ForEach-Object IPAddress)
-        network = @{
-            category = [string]$profile.NetworkCategory; name = [string]$profile.Name; gatewayMac = $mac
-            prefixes = @($own | ForEach-Object { "$($_.IPAddress)/$($_.PrefixLength)" })
-        }
+        network = Get-AgNetworkFacts $index
     }
 }
 @{ adapters = @($adapters); npcap = [string](Get-Service npcap -ErrorAction SilentlyContinue).Status } |
     ConvertTo-Json -Compress -Depth 5
 """
+# One adapter, re-read while a physical capture runs: is it still up, and on which network? ``__GUID__`` is replaced
+# by a validated GUID (hex and dashes only), never by free text.
+ADAPTER_NETWORK = r"""
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+""" + NETWORK_FACTS + r"""
+$adapter = Get-NetAdapter -Physical | Where-Object { [string]$_.InterfaceGuid -eq '{__GUID__}' } | Select-Object -First 1
+if (-not $adapter -or $adapter.Status -ne 'Up') { @{ up = $false } | ConvertTo-Json -Compress; return }
+@{ up = $true; network = Get-AgNetworkFacts $adapter.InterfaceIndex } | ConvertTo-Json -Compress -Depth 4
+"""
+GUID_TEXT = re.compile(r"[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}")
 
 
 _POPEN = subprocess.Popen  # the real class, kept even when a test replaces subprocess.Popen with a double
@@ -118,10 +136,28 @@ def probe(*command):
     return raw.decode("utf-8", errors="replace")
 
 
+def is_elevated() -> bool:
+    """True when this process holds an elevated administrator token (read-only check, nothing is changed).
+
+    With the reviewed Npcap configuration (AdminOnly=1) only an elevated process can open or even list the adapters,
+    so a normal session sees no adapter at all. That is an operating-system permission, not a missing Wi-Fi."""
+    if os.name != "nt":
+        return False
+    try:
+        import ctypes
+
+        return bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except (AttributeError, OSError):
+        return False
+
+
 def discover():
     tshark, dumpcap = (WIRESHARK / name for name in ("tshark.exe", "dumpcap.exe"))
     if not tshark.is_file() or not dumpcap.is_file():
         raise CaptureError("wireshark_missing")
+    if not is_elevated():
+        # Npcap AdminOnly: without elevation the listing is empty; say why instead of "no Wi-Fi found".
+        raise CaptureError("administrator_required")
     windows = json.loads(probe(POWERSHELL, "-NoProfile", "-NonInteractive", "-Command", ADAPTERS))
     if windows["npcap"] != "Running":
         raise CaptureError("npcap_not_running")
@@ -152,6 +188,17 @@ def discover():
     if lab is not None:
         adapters.append(lab)
     return adapters
+
+
+def adapter_network(interface):
+    """Re-read one physical adapter: ``None`` when it is gone or not Up, else its raw network facts (read-only)."""
+    if not isinstance(interface, str) or not GUID_TEXT.fullmatch(interface):
+        return None
+    raw = json.loads(probe(POWERSHELL, "-NoProfile", "-NonInteractive", "-Command",
+                           ADAPTER_NETWORK.replace("__GUID__", interface)))
+    if not isinstance(raw, dict) or raw.get("up") is not True:
+        return None
+    return raw.get("network") if isinstance(raw.get("network"), dict) else {}
 
 
 def lab_adapter(listing, dumpcap):
@@ -509,6 +556,21 @@ class Capture:
                 self.adapters, self.dependency = [], str(exc)
             except (OSError, ValueError, subprocess.SubprocessError):
                 self.adapters, self.dependency = [], "discovery_failed"
+
+    def current_network(self, interface):
+        """The network identity of a physical adapter *now* (``None``: the adapter is gone or down).
+
+        Used while a physical capture runs: Wi-Fi can roam to another network without dumpcap noticing. A probe that
+        cannot be read is reported as an unknown identity, so the caller fails closed."""
+        from live_network import network_identity
+
+        try:
+            raw = adapter_network(interface)
+        except (OSError, ValueError, CaptureError, subprocess.SubprocessError):
+            return {"category": "Unknown", "fingerprint": None}
+        if raw is None:
+            return None
+        return network_identity(raw, interface, self.network_key)
 
     def start(self, interface, consent=None, spool=None, verify=None):
         """Start a bounded capture. With a redeemed consent, its granted limits and purpose apply.

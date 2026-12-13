@@ -105,6 +105,11 @@ export const liveNetworkLabels = {
       consent_exhausted: "Onay kullanıldı; yeni onay gerekli.", consent_expired: "Onayın süresi doldu.",
       user_stopped: "Kullanıcı durdurdu", capture_limit: "Süre veya paket sınırına ulaşıldı", consent_revoked: "Onay geri alındı; yakalama durduruldu.",
       failed: "Yakalama hatayla durdu",
+      authorization_expired: "Ağ yetkisinin süresi doldu; yakalama durduruldu.", network_changed: "Bağdaştırıcı yetkili Özel ağda değil; yakalama durduruldu.",
+      adapter_unavailable: "Bağdaştırıcı bağlantısı kesildi; yakalama durduruldu.", capture_failed: "Dumpcap yakalaması hatayla bitti.",
+      administrator_required: "Yönetici yetkisi gerekli: Npcap (AdminOnly) bağdaştırıcıları yalnız yükseltilmiş oturuma gösterir.",
+      wifi_unavailable: "Yakalamaya hazır, bağlı Wi-Fi/Ethernet bağdaştırıcısı bulunamadı.", npcap_not_running: "Npcap servisi çalışmıyor.",
+      wireshark_missing: "TShark veya Dumpcap bulunamadı.", discovery_failed: "Bağdaştırıcılar okunamadı.",
     } as Record<string, string>,
     recorded: {
       note: "Bu görünüm kayıtlı analizlerden gelir; saniyelik trafik serisi kayıtlı veride yoktur, bu yüzden grafik gösterilmez.",
@@ -179,6 +184,11 @@ export const liveNetworkLabels = {
       consent_exhausted: "Consent already used; a new one is required.", consent_expired: "Consent expired.",
       user_stopped: "Stopped by user", capture_limit: "Duration or packet limit reached", consent_revoked: "Consent revoked; capture stopped.",
       failed: "Capture stopped with an error",
+      authorization_expired: "Network authorization expired; capture stopped.", network_changed: "Adapter is no longer on the authorized Private network; capture stopped.",
+      adapter_unavailable: "Adapter disconnected; capture stopped.", capture_failed: "Dumpcap capture ended with an error.",
+      administrator_required: "Administrator rights required: Npcap (AdminOnly) lists adapters only to an elevated session.",
+      wifi_unavailable: "No connected, capture-ready Wi-Fi/Ethernet adapter found.", npcap_not_running: "The Npcap service is not running.",
+      wireshark_missing: "TShark or Dumpcap not found.", discovery_failed: "Adapters could not be read.",
     } as Record<string, string>,
     recorded: {
       note: "This view comes from recorded analyses; recorded data has no per-second traffic series, so no chart is drawn.",

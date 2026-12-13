@@ -62,7 +62,8 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
 
     <fieldset className="space-y-2" disabled={running || working}>
       <legend className="lns-label">{c.adapters}</legend>
-      {!snap?.adapters.length ? <p className="lns-empty" data-testid="no-adapter">{t.empty.noAdapter}</p> :
+      {!snap?.adapters.length ? <p className="lns-empty" data-testid="no-adapter" data-dependency={snap?.session.dependency ?? ""}>
+        {t.errors[snap?.session.dependency ?? ""] ?? t.empty.noAdapter}</p> :
         snap.adapters.map(a => <label key={a.id} className={`lns-adapter ${selected === a.id ? "is-selected" : ""}`} data-testid={`adapter-${a.kind}`}>
           <input type="radio" name="lns-adapter" value={a.id} checked={selected === a.id} onChange={() => { setSelected(a.id); setError(""); }} />
           <span className="min-w-0 flex-1">

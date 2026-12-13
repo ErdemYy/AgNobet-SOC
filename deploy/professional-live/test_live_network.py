@@ -138,6 +138,63 @@ def test_network_authorization_requires_attestations_and_a_private_known_network
     assert store.revoke("missing")[0] == 404
 
 
+def test_network_identity_survives_address_rotation_on_the_same_network():
+    """DHCP renewals and IPv6 temporary (privacy) addresses rotate the host part on the *same* network: the fingerprint
+    is built from network prefixes, so an authorization made at home is not lost to ``mismatch`` an hour later."""
+    # As Windows lists them: the temporary IPv6 address with prefix length 128, the stable SLAAC one with 64.
+    home = RAW_NETWORK | {"prefixes": ["10.9.0.20/24", "2001:db8:1:2:a::1/64", "2001:db8:1:2:b::7/128", "fe80::1%5/64"]}
+    rotated = RAW_NETWORK | {"prefixes": ["10.9.0.57/24", "2001:db8:1:2:a::1/64", "2001:db8:1:2:c::9/128", "fe80::99%5/64"]}
+    assert ln.network_prefixes(home["prefixes"]) == ["10.9.0.0/24", "2001:db8:1:2::/64"]      # link-local dropped
+    assert identity(home)["fingerprint"] == identity(rotated)["fingerprint"]
+    other_subnet = RAW_NETWORK | {"prefixes": ["10.9.1.20/24", "2001:db8:1:2:a::1/64"]}
+    assert identity(other_subnet)["fingerprint"] != identity(home)["fingerprint"]
+    only_link_local = RAW_NETWORK | {"prefixes": ["fe80::1%5/64", "169.254.3.4/16", "not-an-ip/24"]}
+    assert identity(only_link_local)["fingerprint"] is None
+    for incomplete in ("00-00-00-00-00-00", "FF-FF-FF-FF-FF-FF", "", "000000000000"):      # unresolved neighbour entry
+        assert identity(RAW_NETWORK | {"gatewayMac": incomplete})["fingerprint"] is None
+    assert identity(RAW_NETWORK | {"gatewayMac": "02-00-00-00-00-01"}) == identity(RAW_NETWORK | {"gatewayMac": "02-00-00-00-00-01".lower()})
+
+
+def test_running_physical_check_stops_on_expiry_disconnect_and_network_change():
+    a = identity()
+    auth = {"interface": GUID, "networkFingerprint": a["fingerprint"]}
+    assert ln.running_physical_check(auth, a) is None
+    assert ln.running_physical_check(None, a) == "authorization_expired"
+    assert ln.running_physical_check(auth, None) == "adapter_unavailable"                   # adapter gone or down
+    assert ln.running_physical_check(auth, identity(RAW_NETWORK | {"category": "Public"})) == "network_changed"
+    assert ln.running_physical_check(auth, identity(RAW_NETWORK | {"name": "cafe"})) == "network_changed"
+    assert ln.running_physical_check(auth, {"category": "Unknown", "fingerprint": None}) == "network_changed"
+
+
+def test_authorization_end_reason_distinguishes_revoked_from_expired(tmp_path):
+    now = [1_000_000.0]
+    store = ln.NetworkAuthorizationStore(tmp_path / "auth.json", clock=lambda: now[0])
+    assert store.ended(GUID) == "authorization_expired"                                       # never authorized
+    code, item = store.create(auth_body(durationMinutes=5), USER, adapter())
+    assert code == 201 and store.active(GUID) is not None
+    now[0] += 5 * 60
+    assert store.active(GUID) is None and store.ended(GUID) == "authorization_expired"
+    code, item = store.create(auth_body(durationMinutes=5), USER, adapter())
+    store.revoke(item["id"])
+    assert store.ended(GUID) == "authorization_revoked"
+
+
+def test_adapter_network_probe_takes_only_a_guid(monkeypatch):
+    probed = []
+    monkeypatch.setattr(capture_mod, "probe", lambda *c: probed.append(c) or '{"up": false}')
+    for bad in ("'; Remove-Item x", "Wi-Fi", None, GUID + "x"):
+        assert capture_mod.adapter_network(bad) is None
+    assert probed == []
+    assert capture_mod.adapter_network(GUID) is None and len(probed) == 1                    # adapter not up
+    assert "{" + GUID + "}" in probed[0][-1] and "__GUID__" not in probed[0][-1]
+    monkeypatch.setattr(capture_mod, "probe", lambda *c: json.dumps({"up": True, "network": RAW_NETWORK}))
+    cap = Capture()
+    cap.network_key = KEY
+    assert cap.current_network(GUID) == identity()
+    monkeypatch.setattr(capture_mod, "probe", lambda *c: (_ for _ in ()).throw(subprocess.TimeoutExpired("ps", 8)))
+    assert cap.current_network(GUID) == {"category": "Unknown", "fingerprint": None}       # unreadable: fail closed
+
+
 def test_rate_limiter_and_stream_slots():
     now = [0.0]
     limiter = ln.RateLimiter(capacity=3, rate=1.0, clock=lambda: now[0])
@@ -286,6 +343,9 @@ def server(tmp_path, monkeypatch):
     monkeypatch.setattr(srv.spool, "npcap_gate", lambda: npcap["value"])
     with patch("capture.discover", return_value=[PHYSICAL, LAB]):
         srv.capture.refresh()
+    # The running-capture guard re-reads the adapter's network; here it stays on the authorized test network and no
+    # PowerShell probe is run.
+    monkeypatch.setattr(srv.capture, "current_network", lambda interface: identity(key=srv.capture.network_key))
     port = srv.server_address[1]
     monkeypatch.setattr(srv_mod, "API_HOST", f"127.0.0.1:{port}")
     thread = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
@@ -565,6 +625,129 @@ def test_accepted_chain_starts_physical_only_on_the_authorized_network(server, m
         assert "-w" in args and args[args.index("-w") + 1] == "-" and args[args.index("-s") + 1] == "128"
         srv.capture.worker.join(5)
     assert req("GET", "/api/v1/live/session", cookie=admin)[1]["mode"] == "real_live"
+
+
+def _run_physical(srv, req, login, monkeypatch):
+    """Start an accepted physical capture (switch patched on, as after the acceptance) whose fake dumpcap stdout stays
+    open until the capture is stopped. Returns the admin cookie/csrf and the Popen double."""
+    srv.live_guard_stop.set()           # the test drives live_guard() itself: no background tick races it
+    monkeypatch.setattr(ln, "PHYSICAL_LIVE_ACCEPTED", True)
+    admin, csrf = login("admin")
+    st, auth, _ = req("POST", "/api/v1/live/authorizations", auth_body(durationMinutes=5), admin, csrf)
+    assert st == 201
+    body = {"interface": GUID, "purpose": "physical_live_monitoring", "durationMinutes": 10, "condition": None,
+            "scope": "own home Wi-Fi", "noRawPcap": True}
+    token = req("POST", "/api/v1/windows/live/consents", body, admin, csrf)[1]["token"]
+
+    class Stream(BytesIO):
+        def read(self, n=-1):
+            data = super().read(n)
+            if not data:
+                while srv.capture.status()["state"] not in ("stopping", "stopped"):
+                    time.sleep(0.02)
+            return data
+
+    spawn = patch("capture.subprocess.Popen").start()
+    process = spawn.return_value
+    process.stdout = Stream(eth_pcap(kit.web_sessions(src=HOST, start=1_800_000_000.0, hosts=2)))
+    process.wait.return_value = 0
+    process.poll.return_value = None
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]):
+        st, status, _ = req("POST", "/api/v1/windows/live/start", {"interface": GUID, "consent": token}, admin, csrf)
+    assert st == 200 and status["captureSource"] == "live", status
+    return auth, process, admin, csrf
+
+
+@pytest.mark.parametrize(("event", "reason"), [
+    ("expire", "authorization_expired"),
+    ("roam", "network_changed"),
+    ("public", "network_changed"),
+    ("unplug", "adapter_unavailable"),
+])
+def test_running_physical_capture_stops_when_its_conditions_end(server, monkeypatch, event, reason):
+    """Authorization runs out, Wi-Fi roams to another (or a Public) network, or the adapter disconnects: the guard
+    stops dumpcap and records why. No real adapter is opened; dumpcap is a double."""
+    srv, req, login, _, _ = server
+    try:
+        _, process, _, _ = _run_physical(srv, req, login, monkeypatch)
+        srv.network_checked = -1e18
+        assert srv.live_guard() is None                                   # still on the authorized home network
+        assert srv.capture.status()["state"] in ("starting", "running")
+        if event == "expire":
+            later = time.time() + 6 * 60
+            srv.authorizations.clock = lambda: later
+        else:
+            key = srv.capture.network_key
+            moved = {"roam": identity(RAW_NETWORK | {"name": "cafe", "gatewayMac": "02-00-00-00-00-99"}, key),
+                     "public": identity(RAW_NETWORK | {"category": "Public"}, key), "unplug": None}[event]
+            monkeypatch.setattr(srv.capture, "current_network", lambda interface: moved)
+            srv.network_checked = -1e18
+        assert srv.live_guard() == reason
+        srv.capture.worker.join(5)
+        assert srv.capture.status()["state"] == "stopped" and srv.capture.status()["reason"] == reason
+        process.kill.assert_called()
+        assert srv.studio.timeline[0]["kind"] == "session_stopped" and srv.studio.timeline[0]["reason"] == reason
+        assert any(e["action"] == "capture.stop" and e["details"].get("reason") == reason for e in srv.soc.audit_entries)
+    finally:
+        patch.stopall()
+        srv.capture.stop("test_done")
+
+
+def test_revoking_the_authorization_stops_a_running_physical_capture(server, monkeypatch):
+    srv, req, login, _, _ = server
+    try:
+        auth, _, admin, csrf = _run_physical(srv, req, login, monkeypatch)
+        assert req("POST", f"/api/v1/live/authorizations/{auth['id']}/revoke", {}, admin, csrf)[0] == 200
+        srv.capture.worker.join(5)
+        assert srv.capture.status()["reason"] == "authorization_revoked"
+        assert srv.authorizations.ended(GUID) == "authorization_revoked"
+    finally:
+        patch.stopall()
+        srv.capture.stop("test_done")
+
+
+def test_the_network_probe_is_rate_limited_and_never_runs_for_the_lab(server, monkeypatch):
+    """The physical guard re-reads the network at most every NETWORK_RECHECK_S; a lab session never triggers it
+    (the modes do not mix)."""
+    srv, req, login, _, _ = server
+    calls = []
+    monkeypatch.setattr(srv.capture, "current_network",
+                        lambda interface: calls.append(interface) or identity(key=srv.capture.network_key))
+    try:
+        _run_physical(srv, req, login, monkeypatch)
+        srv.network_checked = -1e18
+        for _ in range(5):
+            assert srv.live_guard() is None
+        assert calls.count(GUID) == 1
+    finally:
+        patch.stopall()
+        srv.capture.stop("test_done")
+        srv.capture.worker.join(5)
+    calls.clear()
+    admin, csrf = login("admin")                        # the physical part's session is replaced; fine for the lab
+    token = _start_lab(req, admin, csrf, None)
+    with patch("capture.discover", return_value=[PHYSICAL, LAB]), patch("capture.subprocess.Popen") as spawn:
+        process = spawn.return_value
+        stop = threading.Event()
+
+        class Held(BytesIO):
+            def read(self, n=-1):
+                data = super().read(n)
+                if not data:
+                    stop.wait(5)
+                return data
+
+        process.stdout = Held(null_pcap(benign_lab_rows()))
+        process.wait.return_value = 0
+        process.poll.return_value = None
+        st, body, _ = req("POST", "/api/v1/live/session/start", {"interface": LAB_ADAPTER_ID, "consent": token},
+                          admin, csrf)
+        assert st == 200 and body["captureSource"] == "lab_live"
+        srv.network_checked = -1e18
+        assert srv.live_guard() is None and calls == []
+        stop.set()
+        srv.capture.stop("test_done")
+        srv.capture.worker.join(5)
 
 
 def test_server_close_stops_a_running_capture(tmp_path, monkeypatch):

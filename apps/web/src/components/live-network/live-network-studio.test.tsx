@@ -227,6 +227,27 @@ describe("Live Network Studio (Phase 4K)", () => {
     expect(posts(fetch)).toEqual([]);
   });
 
+  it("says why no adapter is listed: administrator rights, not a missing Wi-Fi", async () => {
+    const base = idle();
+    const snap = idle({ session: { ...base.session, dependency: "administrator_required" } });
+    renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) }));
+    const empty = await screen.findByTestId("no-adapter");
+    expect(empty).toHaveAttribute("data-dependency", "administrator_required");
+    expect(empty).toHaveTextContent("Yönetici yetkisi gerekli");
+    expect(empty).not.toHaveTextContent("Wi-Fi/Ethernet");
+  });
+
+  it("names the stop reason when a physical capture ends because its network changed or its authorization ran out", async () => {
+    const base = idle();
+    for (const [reason, text] of [["network_changed", "yetkili Özel ağda değil"], ["authorization_expired", "süresi doldu"],
+      ["adapter_unavailable", "bağlantısı kesildi"]] as const) {
+      const snap = idle({ session: { ...base.session, state: "stopped", reason, captureSource: "live", packets: 10 } });
+      const view = renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) }));
+      await waitFor(() => expect(document.body.textContent).toContain(text));
+      view.unmount();
+    }
+  });
+
   it("starts the isolated lab only with a fresh single-use consent and never shows the token", async () => {
     const snap = idle({ adapters: [{ id: LAB_ID, name: "AğNöbet virtual lab", kind: "isolated_lab", ready: true,
       decision: { allowed: true, kind: "isolated_lab", reasons: [] } }] });

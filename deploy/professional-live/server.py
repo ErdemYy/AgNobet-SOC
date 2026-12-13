@@ -158,6 +158,7 @@ class LabServer(ThreadingHTTPServer):
         self.studio = live_network.LiveNetworkStudio(
             capture=self.capture, alerts=self.ids, engines_health=ids_engines.health,
             npcap_gate=lambda: self.spool.npcap_gate(), authorizations=self.authorizations, ids_matrix=ids_matrix)
+        self.network_checked = -1e18        # monotonic time of the last running-capture network probe
         self.live_guard_stop = threading.Event()
         threading.Thread(target=self.live_guard_loop, daemon=True).start()
         self.capture.session_sink = self.finish_session
@@ -201,26 +202,49 @@ class LabServer(ThreadingHTTPServer):
                 pass
 
     def live_guard(self):
-        """A capture lives only as long as the administrator session that started it (logout, expiry, revocation)."""
-        state = self.capture.status()["state"]
+        """A capture lives only as long as the administrator session that started it (logout, expiry, revocation).
+
+        A physical capture additionally lives only while its network authorization is active and its adapter is still
+        up on the authorized Private network (Wi-Fi may roam to another network under a running dumpcap)."""
+        status = self.capture.status()
+        state = status["state"]
         with self.lock:
             owner = self.live_owner
             if state not in ("starting", "running"):
                 self.live_owner = None
+                self.network_checked = -1e18
                 return None
-            if owner is None:
-                return None
-            entry = self.sessions.get(owner)
-            alive = entry is not None and entry[0] > time.monotonic()
-        if not alive:
-            self.capture.stop("session_ended")
-            self.studio.record("session_stopped", reason="session_ended")
-            self.soc.record_audit(actor_type="system", actor_id=None, action="capture.stop", outcome="success",
-                                  details={"reason": "session_ended"})
-            with self.lock:
-                self.live_owner = None
-            return "session_ended"
-        return None
+            alive = True
+            if owner is not None:
+                entry = self.sessions.get(owner)
+                alive = entry is not None and entry[0] > time.monotonic()
+        reason = None if alive else "session_ended"
+        if reason is None and status.get("captureSource") == "live":
+            reason = self.physical_guard(status.get("selected"))
+        if reason is None:
+            return None
+        self.capture.stop(reason)
+        self.studio.record("session_stopped", reason=reason)
+        self.soc.record_audit(actor_type="system", actor_id=None, action="capture.stop", outcome="success",
+                              details={"reason": reason})
+        with self.lock:
+            self.live_owner = None
+        return reason
+
+    def physical_guard(self, interface):
+        """Stop reason for a running physical capture, or None. Authorization every tick; network every recheck."""
+        if self.authorizations.active(interface) is None:
+            return self.authorizations.ended(interface)
+        now = time.monotonic()
+        if now - self.network_checked < live_network.NETWORK_RECHECK_S:
+            return None
+        self.network_checked = now
+        network = self.capture.current_network(interface)
+        # Re-read the authorization after the (slow) probe: it may have been revoked or superseded meanwhile.
+        authorization = self.authorizations.active(interface)
+        if authorization is None:
+            return self.authorizations.ended(interface)
+        return live_network.running_physical_check(authorization, network)
 
     def server_close(self):
         self.live_guard_stop.set()

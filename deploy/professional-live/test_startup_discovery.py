@@ -122,6 +122,7 @@ def test_one_refresh_lists_interfaces_once(tmp_path, monkeypatch):
     for name in ("tshark.exe", "dumpcap.exe"):
         (tmp_path / name).write_bytes(b"")
     monkeypatch.setattr(capture, "WIRESHARK", tmp_path)
+    monkeypatch.setattr(capture, "is_elevated", lambda: True)     # Npcap AdminOnly: discovery runs elevated
     guid = "12345678-1234-1234-1234-123456789ABC"
     calls = []
 
@@ -142,3 +143,19 @@ def test_one_refresh_lists_interfaces_once(tmp_path, monkeypatch):
     assert sorted(c[2] for c in calls if c[0] == "dumpcap.exe") == sorted([f"\\Device\\NPF_{{{guid}}}", capture.LAB_DEVICE])
     assert all(c[0] != "dumpcap.exe" or c[3:] == ["-L"] for c in calls)        # listing only, never a capture
     assert [a["id"] for a in adapters] == [guid.upper(), capture.LAB_ADAPTER_ID] and all(a["ready"] for a in adapters)
+
+
+def test_a_normal_session_is_reported_as_needing_administrator_rights(tmp_path, monkeypatch):
+    """Npcap AdminOnly hides every adapter from a non-elevated process. That is reported as
+    ``administrator_required`` (an operating-system permission), not ``wifi_unavailable``, and nothing is probed."""
+    for name in ("tshark.exe", "dumpcap.exe"):
+        (tmp_path / name).write_bytes(b"")
+    monkeypatch.setattr(capture, "WIRESHARK", tmp_path)
+    monkeypatch.setattr(capture, "is_elevated", lambda: False)
+    probed = []
+    monkeypatch.setattr(capture, "probe", lambda *command: probed.append(command) or "")
+    with pytest.raises(capture.CaptureError, match="administrator_required"):
+        capture.discover()
+    cap = capture.Capture()
+    cap.refresh()
+    assert probed == [] and cap.adapters == [] and cap.dependency == "administrator_required"

@@ -84,6 +84,31 @@ def load_key(path: Path) -> bytes:
     return key
 
 
+def network_prefixes(values) -> list[str]:
+    """The *network* prefixes of an adapter's addresses (``10.9.0.0/24``, ``2001:db8:1::/64``), sorted and unique.
+
+    The host part is dropped: a DHCP lease or an IPv6 temporary (privacy) address rotates on the same network, and
+    must not turn an authorized home network into ``network_authorization_mismatch``. Link-local prefixes are the
+    same on every network and add nothing to the identity."""
+    out = set()
+    for value in values or []:
+        if not isinstance(value, str):
+            continue
+        address, _, length = value.partition("/")
+        address = address.split("%")[0]                       # IPv6 zone index (fe80::1%5)
+        try:
+            net = ipaddress.ip_interface(f"{address}/{length}" if length else address).network
+        except ValueError:
+            continue
+        if net.is_link_local or net.network_address.is_loopback or net.network_address.is_unspecified:
+            continue
+        if net.version == 6 and net.prefixlen > 64:
+            # Windows lists IPv6 temporary addresses as /128: their network is the SLAAC /64 they were made in.
+            net = net.supernet(new_prefix=64)
+        out.add(str(net))
+    return sorted(out)
+
+
 def network_identity(raw: dict | None, guid: str, key: bytes | None) -> dict:
     """Reduce the discovery facts of one adapter to ``{category, fingerprint}``.
 
@@ -93,9 +118,11 @@ def network_identity(raw: dict | None, guid: str, key: bytes | None) -> dict:
     raw = raw if isinstance(raw, dict) else {}
     category = raw.get("category") if raw.get("category") in ("Private", "Public", "DomainAuthenticated") else "Unknown"
     name, gateway = raw.get("name"), raw.get("gatewayMac")
-    prefixes = sorted(p for p in raw.get("prefixes") or [] if isinstance(p, str))
+    prefixes = network_prefixes(raw.get("prefixes"))
+    if not isinstance(gateway, str) or gateway.replace("-", "").replace(":", "").strip("0").upper() in ("", "F" * 12):
+        gateway = None      # an incomplete neighbour entry (all zero) or broadcast is not a gateway identity
     fingerprint = None
-    if key and isinstance(name, str) and name and isinstance(gateway, str) and gateway and prefixes:
+    if key and isinstance(name, str) and name and gateway and prefixes:
         material = json.dumps([guid.upper(), name, gateway.upper(), prefixes], ensure_ascii=False).encode()
         fingerprint = hmac.new(key, material, hashlib.sha256).hexdigest()[:32]
     return {"category": category, "fingerprint": fingerprint}
@@ -204,6 +231,32 @@ class NetworkAuthorizationStore:
         now = self.clock()
         with self.lock:
             return [self.public(a, now) for a in self.items]
+
+    def ended(self, interface) -> str:
+        """Why the adapter has no active authorization: ``authorization_revoked`` when its newest one was revoked,
+        else ``authorization_expired`` (it ran out, or there never was one)."""
+        with self.lock:
+            latest = next((a for a in self.items if a["interface"] == interface), None)
+        return "authorization_revoked" if latest is not None and latest["revoked"] else "authorization_expired"
+
+
+# A running physical capture re-reads its adapter's network this often (one read-only PowerShell probe).
+NETWORK_RECHECK_S = 10.0
+
+
+def running_physical_check(authorization, network) -> str | None:
+    """Whether a *running* physical capture may continue, given its current authorization and adapter network.
+
+    ``network`` is ``Capture.current_network``: ``None`` when the adapter is gone or down. Returns the stop reason or
+    ``None``. Nothing is relaxed: the same Private / fingerprint rules as the start gates."""
+    if authorization is None:
+        return "authorization_expired"
+    if network is None:
+        return "adapter_unavailable"
+    if network.get("category") not in SUPPORTED_CATEGORIES or not network.get("fingerprint") or not hmac.compare_digest(
+            str(authorization.get("networkFingerprint")), str(network.get("fingerprint"))):
+        return "network_changed"
+    return None
 
 
 def physical_decision(adapter, *, authorization, npcap, accepted=None) -> dict:
@@ -432,4 +485,4 @@ class LiveNetworkStudio:
 
 __all__ = ["CONTRACT", "LiveNetworkStudio", "MODES", "NetworkAuthorizationStore", "PHYSICAL_LIVE_ACCEPTED",
            "PHYSICAL_PURPOSE", "RateLimiter", "SCHEMA_VERSION", "StreamSlots", "address_class", "lab_decision",
-           "load_key", "network_identity", "physical_decision"]
+           "load_key", "network_identity", "network_prefixes", "physical_decision", "running_physical_check"]

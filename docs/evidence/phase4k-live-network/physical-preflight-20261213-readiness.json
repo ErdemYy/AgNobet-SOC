@@ -1,0 +1,116 @@
+{
+ "kind": "physical_live_preflight_read_only",
+ "revision": "phase4k-readiness",
+ "at": "2026-12-13T10:51:23.836285+00:00",
+ "elevated": true,
+ "productSwitch": {
+  "PHYSICAL_LIVE_ACCEPTED": false,
+  "supportedCategories": [
+   "Private"
+  ],
+  "authorizationMaxMinutes": 480,
+  "networkRecheckSeconds": 10.0
+ },
+ "npcap": {
+  "state": "PASS",
+  "reasons": [],
+  "checks": [
+   {
+    "id": "version",
+    "expected": "1.89",
+    "actual": "1.89",
+    "ok": true
+   },
+   {
+    "id": "AdminOnly",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+   },
+   {
+    "id": "LoopbackSupport",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+   },
+   {
+    "id": "WinPcapCompatible",
+    "expected": 0,
+    "actual": 0,
+    "ok": true
+   },
+   {
+    "id": "service",
+    "expected": "Running",
+    "actual": "Running",
+    "ok": true
+   }
+  ],
+  "expected": {
+   "version": "1.89",
+   "AdminOnly": 1,
+   "LoopbackSupport": 1,
+   "WinPcapCompatible": 0,
+   "service": "Running"
+  },
+  "readOnly": true
+ },
+ "binaries": [
+  {
+   "name": "dumpcap.exe",
+   "present": true,
+   "version": "5.0.0"
+  },
+  {
+   "name": "tshark.exe",
+   "present": true,
+   "version": "5.0.0"
+  }
+ ],
+ "dumpcapInterfaces": {
+  "count": 14,
+  "loopbackLabListed": true
+ },
+ "connectionProfiles": [
+  {
+   "status": "Up",
+   "carriesDefaultRoute": true,
+   "virtual": false,
+   "ipv4": "Internet",
+   "category": "Public",
+   "media": "Native 802.11"
+  },
+  {
+   "status": "Up",
+   "carriesDefaultRoute": false,
+   "virtual": true,
+   "ipv4": "NoTraffic",
+   "category": "Private",
+   "media": "Unspecified"
+  }
+ ],
+ "physicalAdapters": [
+  {
+   "kind": "physical_wifi_or_ethernet",
+   "category": "Public",
+   "listedByDumpcapByInterfaceGuid": true,
+   "identityReadable": true,
+   "identityStableAcrossTwoReads": true,
+   "gatewayNeighbourResolved": true,
+   "addressesOnAdapter": 4,
+   "networkPrefixesInFingerprint": 2,
+   "decisionWithoutAuthorization": {
+    "allowed": false,
+    "reasons": [
+     "network_category_not_private",
+     "network_authorization_required",
+     "physical_live_not_accepted"
+    ],
+    "physicalLive": "BLOCKED"
+   }
+  }
+ ],
+ "captureStarted": false,
+ "settingsChanged": false,
+ "masking": "no SSID, profile name, MAC, IP, prefix, GUID, fingerprint, user name or path recorded"
+}
