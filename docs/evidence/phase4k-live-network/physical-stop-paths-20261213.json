@@ -1,0 +1,15 @@
+{
+  "schema": "agnobet.physical-stop-paths.v1",
+  "date": "2026-12-13",
+  "scope": "real Wi-Fi (own private network), sessions started by the owner after the six statements; passive metadata only",
+  "captureArguments": {"snaplen": 128, "promiscuousOff": true, "monitorMode": false, "ringFiles": false, "stdoutPipe": true, "maxPackets": 2000000, "parentIsApi": true},
+  "sessions": [
+    {"stopPath": "product setting disabled", "reason": "physical_live_not_accepted", "packets": 1159, "dumpcapAfterStop": 0},
+    {"stopPath": "Stop button", "reason": "user_stopped", "packets": 1636, "dumpcapAfterStop": 0,
+     "observed": {"protocols": {"TCP": "89.7%", "UDP": "9.7%"}, "activeFlows": 24, "endpoints": 17, "securityEvents": 0,
+                  "endpointsShownAs": "masked tags only (e.g. 'IPv6 peer · <tag> :443')", "networkNameShownAs": "masked tag"}},
+    {"stopPath": "Wi-Fi turned off during capture", "reason": "adapter_unavailable", "packets": 391, "secondsAfterWifiDown": 8.5, "dumpcapAfterStop": 0}
+  ],
+  "profileScan": {"adapterGuid": 0, "mac": 0, "privateIp": 0, "pcapFiles": 0},
+  "note": "Earlier run: authorization revoke -> authorization_revoked (physical-live-acceptance-20261213.json)."
+}

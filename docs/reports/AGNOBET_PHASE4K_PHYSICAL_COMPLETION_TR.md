@@ -265,3 +265,15 @@ Kanıt: `docs/evidence/phase4k-live-network/physical-live-acceptance-20261213.js
 - Gerçek profilde sonuç: `details.interface` içeren kayıt **0**, `interfaceTag` içeren kayıt **3**; kayıt ve kullanıcı kimlikleri dışında GUID biçimli değer **0**.
 - **Sonuç: ilk fiziksel koşunun bütün kabul maddeleri ve sonrasındaki gizlilik düzeltmesi gerçek ortamda doğrulandı.**
 
+
+## 12. Durdurma yollarının gerçek ağda doğrulanması (2026-12-13)
+
+Sahibin başlattığı üç kısa oturumda dört durdurma yolunun tamamı gerçek Wi-Fi üzerinde denendi (yetki iptali önceki koşuda):
+
+| Yol | Neden | Paket | dumpcap sonra |
+|---|---|---|---|
+| Ürün ayarı kapatıldı | `physical_live_not_accepted` (anında) | 1.159 | 0 |
+| Gözlemi durdur | `user_stopped` (anında) | 1.636 | 0 |
+| Wi-Fi kapatıldı | `adapter_unavailable`, 8,5 sn sonra | 391 | 0 |
+
+Durdur oturumunda arayüz TCP %89,7 / UDP %9,7, 24 akış, 17 uç nokta ve 0 güvenlik olayı gösterdi; uç noktalar ve ağ adı yalnız maskeli etiketlerle görüntülendi. Profil taraması: adaptör kimliği, MAC, IP ve PCAP 0. Kanıt: `docs/evidence/phase4k-live-network/physical-stop-paths-20261213.json`.
