@@ -46,10 +46,10 @@
     "domainNames": 0,
     "payloadMarkers": 0,
     "adapterGuidOccurrences": 5,
-    "adapterGuidFinding": "The raw adapter GUID was persisted in the audit log (3), the authorization store (1) and the consent store (1). Not shown in UI or reports. Fixed after this run: stores and audit now keep a profile-keyed HMAC tag (adapter-xxxxxxxxxxxxxxxx); older files are rewritten on load. Covered by tests; the next run verifies it on the real profile."
+    "adapterGuidFinding": "The raw adapter GUID was persisted in the audit log (3), the authorization store (1) and the consent store (1). Not shown in UI or reports. Fixed after this run: stores and audit now keep a profile-keyed HMAC tag (adapter-xxxxxxxxxxxxxxxx); older files are rewritten on load. Covered by tests. Confirmed on the real profile with packages cbcc41f and df50f65: authorization and consent stores hold 0 adapter GUIDs; the 3 older audit entries were masked on startup (details.interface 0, interfaceTag 3); no GUID-shaped value other than record and user ids remains."
   },
   "status": {
     "REAL_PHYSICAL_CAPTURE": "RUN (user-started, 1 session, passive metadata)",
-    "PHYSICAL_LIVE_ACCEPTANCE": "PASS for start, limits, live counters, revoke stop, cleanup and content minimization; GUID persistence fixed afterwards and to be re-confirmed on the next run"
+    "PHYSICAL_LIVE_ACCEPTANCE": "PASS: start, limits, live counters, revoke stop, cleanup, content minimization; adapter GUID persistence fixed and confirmed on the real profile"
   }
 }

@@ -261,5 +261,7 @@ Kanıt: `docs/evidence/phase4k-live-network/physical-live-acceptance-20261213.js
 **Gerçek profilde teyit (aynı gün, düzeltilmiş paket `cbcc41f` ile):**
 - Uygulama açılırken yetki ve onay depoları etiketle yeniden yazıldı. Bu iki depoda adaptör GUID'i artık **0**.
 - Yeni denetim kayıtları yalnız `interfaceTag` yazıyor.
-- İlk koşudan kalan **3 eski denetim kaydı** GUID'i hâlâ düz metin olarak içeriyor. Denetim kaydı yalnız eklemeli (append-only) olduğu için ürün geçmiş kayıtları kendiliğinden değiştirmez. Bu kayıtların silinmesi ya da maskelenmesi kullanıcının kararıdır.
+- İlk koşudan kalan 3 eski denetim kaydı, kullanıcının onayıyla maskelendi (`df50f65`). Sunucu açılışta eski kayıtlardaki `details.interface` alanını aynı etiketle (`interfaceTag`) değiştiriyor; kaydın başka hiçbir alanı değişmiyor ve işlem tekrar çalıştırılsa da sonuç aynı kalıyor. Denetim kaydı hash zinciri kullanmadığı için bütünlük kaydı etkilenmiyor.
+- Gerçek profilde sonuç: `details.interface` içeren kayıt **0**, `interfaceTag` içeren kayıt **3**; kayıt ve kullanıcı kimlikleri dışında GUID biçimli değer **0**.
+- **Sonuç: ilk fiziksel koşunun bütün kabul maddeleri ve sonrasındaki gizlilik düzeltmesi gerçek ortamda doğrulandı.**
 
