@@ -1,0 +1,162 @@
+{
+  "schema": "agnobet.lab-acceptance.v1",
+  "date": "2026-12-13",
+  "command": "scripts\\windows-soc-check.ps1 -Lab",
+  "scope": "real dumpcap capture on the Npcap loopback lab only (127.77.0.10 -> 127.77.0.20, TCP connect); no physical network",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "id": "run_without_error",
+      "ok": true,
+      "detail": "no error"
+    },
+    {
+      "id": "positive_medium.one_alert",
+      "ok": true,
+      "detail": "1 new PortScan alert(s)"
+    },
+    {
+      "id": "positive_medium.severity",
+      "ok": true,
+      "detail": "severity medium (want medium)"
+    },
+    {
+      "id": "positive_medium.incident",
+      "ok": true,
+      "detail": "linked to an incident"
+    },
+    {
+      "id": "positive_medium.merged",
+      "ok": true,
+      "detail": "occurrences 2"
+    },
+    {
+      "id": "positive_medium.dumpcap_released",
+      "ok": true,
+      "detail": "dumpcap after stop: 0"
+    },
+    {
+      "id": "positive_high.one_alert",
+      "ok": true,
+      "detail": "1 new PortScan alert(s)"
+    },
+    {
+      "id": "positive_high.severity",
+      "ok": true,
+      "detail": "severity high (want high)"
+    },
+    {
+      "id": "positive_high.incident",
+      "ok": true,
+      "detail": "linked to an incident"
+    },
+    {
+      "id": "positive_high.dumpcap_released",
+      "ok": true,
+      "detail": "dumpcap after stop: 0"
+    },
+    {
+      "id": "negative_n1_single_service.silent",
+      "ok": true,
+      "detail": "0 new alert(s)"
+    },
+    {
+      "id": "negative_n1_single_service.dumpcap_released",
+      "ok": true,
+      "detail": "dumpcap after stop: 0"
+    },
+    {
+      "id": "negative_n2_slow_ports.silent",
+      "ok": true,
+      "detail": "0 new alert(s)"
+    },
+    {
+      "id": "negative_n2_slow_ports.dumpcap_released",
+      "ok": true,
+      "detail": "dumpcap after stop: 0"
+    },
+    {
+      "id": "negative_n3_repeated_service.silent",
+      "ok": true,
+      "detail": "0 new alert(s)"
+    },
+    {
+      "id": "negative_n3_repeated_service.dumpcap_released",
+      "ok": true,
+      "detail": "dumpcap after stop: 0"
+    },
+    {
+      "id": "lab_incidents",
+      "ok": true,
+      "detail": "2 lab incident(s)"
+    },
+    {
+      "id": "refused.labAdapterWithoutLabConsent",
+      "ok": true,
+      "detail": "status 409"
+    },
+    {
+      "id": "refused.labConsentOnPhysicalAdapter",
+      "ok": true,
+      "detail": "status 409"
+    },
+    {
+      "id": "refused.physicalPurposeOnLabAdapter",
+      "ok": true,
+      "detail": "status 409"
+    },
+    {
+      "id": "isolation_verified",
+      "ok": true,
+      "detail": "6/6 checks passed"
+    },
+    {
+      "id": "no_dumpcap_at_end",
+      "ok": true,
+      "detail": "dumpcap at end: 0"
+    }
+  ],
+  "alerts": [
+    {
+      "source": "lab_live",
+      "detector": "portscan_behavior",
+      "rule": "vertical_tcp_probe",
+      "severity": "high",
+      "confidence": 0.756,
+      "mitre": [
+        "T1046"
+      ],
+      "occurrences": 1
+    },
+    {
+      "source": "lab_live",
+      "detector": "portscan_behavior",
+      "rule": "vertical_tcp_probe",
+      "severity": "medium",
+      "confidence": 0.629,
+      "mitre": [
+        "T1046"
+      ],
+      "occurrences": 2
+    }
+  ],
+  "incidents": [
+    {
+      "origin": "lab_live",
+      "severity": "high",
+      "status": "new"
+    },
+    {
+      "origin": "lab_live",
+      "severity": "medium",
+      "status": "new"
+    }
+  ],
+  "suite": {
+    "backend": "PASS",
+    "typescript": "PASS",
+    "eslint": "PASS",
+    "vitest": "PASS",
+    "labRunSeconds": 124
+  }
+}

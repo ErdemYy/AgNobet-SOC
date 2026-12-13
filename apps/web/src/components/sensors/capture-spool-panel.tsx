@@ -39,7 +39,7 @@ export function CaptureSpoolPanel({ labels, never }: { labels: SensorLabels; nev
     <section className="space-y-4" data-testid="capture-spool" data-state="ready">
       <div className="space-y-1">
         <h2 className="font-medium text-fg">{t.title}</h2>
-        <p className="max-w-3xl text-xs leading-relaxed text-muted">{t.lead}</p>
+        <p className="max-w-3xl text-xs leading-relaxed text-muted" data-testid="capture-spool-lead">{process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1" ? t.leadWindows : t.lead}</p>
       </div>
       <dl className="card-surface grid gap-x-6 gap-y-2 p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
         <div><dt className="text-muted">{t.consent}</dt>

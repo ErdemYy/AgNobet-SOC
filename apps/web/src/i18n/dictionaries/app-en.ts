@@ -62,6 +62,7 @@ export const appEn: typeof appTr = {
     spool: {
       title: "Capture pipeline",
       lead: "One consented capture would feed sealed PCAP chunks to both engines. Writing raw packets to disk needs its own explicit consent; this build has no control that grants it or starts a capture.",
+      leadWindows: "Writing raw PCAP chunks to disk needs its own explicit consent, granted only for the isolated lab in Demo Studio. Physical live monitoring writes no packets to disk; it is managed on the Live Network page with a consented session.",
       consent: "Raw PCAP consent",
       consentNone: "Not granted",
       consentActive: "Active: {n}",

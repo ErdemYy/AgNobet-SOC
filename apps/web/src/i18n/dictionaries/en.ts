@@ -30,6 +30,7 @@ export const en: Dictionary = {
     operations: "Operations",
     administration: "Administration",
     historical: "Offline PCAP · no live monitoring",
+    historicalWindows: "Offline PCAP · live monitoring by consented session",
     label: "Main navigation",
     platform: "Platform",
     security: "Security",

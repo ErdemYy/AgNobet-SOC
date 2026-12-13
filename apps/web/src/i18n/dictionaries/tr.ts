@@ -29,6 +29,7 @@ export const tr = {
     operations: "Operasyon",
     administration: "Yönetim",
     historical: "Çevrimdışı PCAP · canlı izleme yok",
+    historicalWindows: "Çevrimdışı PCAP · canlı izleme onaylı oturumla",
     label: "Ana gezinme",
     platform: "Platform",
     security: "Güvenlik",

@@ -993,8 +993,15 @@ def test_physical_capture_keeps_no_payload_dns_name_or_address(server, monkeypat
         srv.capture.worker.join(5)
     shadow = json.dumps(srv.ids.shadow, ensure_ascii=False)
     assert "dns-suffix · " in shadow                                   # the DNS anomaly was seen, name replaced
-    views = json.dumps([req("GET", "/api/v1/live/snapshot", cookie=c)[1] for c in (admin, login("analyst")[0])],
-                       ensure_ascii=False)
+    snaps = [req("GET", "/api/v1/live/snapshot", cookie=c)[1] for c in (admin, login("analyst")[0])]
+    views = json.dumps(snaps, ensure_ascii=False)
+    # The DNS anomaly is listed as a shadow observation, apart from alerts and never counted as one.
+    for snap, admin_view in zip(snaps, (True, False), strict=True):
+        shadow = snap["events"]["shadow"]
+        assert any(o["detector"] == "dns_anomaly" and o["source"] == "live" for o in shadow)
+        assert not any(e["detector"] == "dns_anomaly" for e in snap["events"]["items"])
+        if not admin_view:
+            assert all(o["sourceEndpoint"] is None for o in shadow)
     stored = "".join(p.read_text(encoding="utf-8", errors="replace") for p in profile.rglob("*") if p.is_file()
                      and p.suffix in (".json", ".jsonl", ".log", ".txt"))
     for secret in ("secret-home-domain", "hunter2", "password=", "POST /login", HOST, "10.9.0.53", "10.9.0.99"):

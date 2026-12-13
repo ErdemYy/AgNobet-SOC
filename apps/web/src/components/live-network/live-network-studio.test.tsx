@@ -394,6 +394,32 @@ describe("Live Network Studio (Phase 4K)", () => {
     }
   });
 
+  it("lists shadow observations apart from alerts and says they are not alerts", async () => {
+    const base = idle();
+    const snap = idle({ mode: "real_live",
+      session: { ...base.session, state: "running", captureSource: "live", packets: 9, bytes: 900 },
+      events: { ...base.events, liveDetectors: [{ id: "portscan_behavior", gate: "live_candidate", liveAlert: true },
+        { id: "dns_anomaly", gate: "shadow_ready", liveAlert: false }, { id: "beacon_periodicity", gate: "shadow_ready", liveAlert: false }],
+        shadow: [{ id: "s1", source: "live", detector: "dns_anomaly", gate: "shadow_ready", attackType: "DNS anomaly",
+          severity: "low", confidence: 0.61, firstSeen: "2026-12-13T12:00:00Z", lastSeen: "2026-12-13T12:00:05Z", occurrences: 3,
+          sourceEndpoint: null }] } });
+    renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) }));
+    const panel = await screen.findByTestId("shadow-observations");
+    expect(panel).toHaveTextContent("Gölge gözlemler (alarm değil)");
+    expect(screen.getByTestId("detector-gates")).toHaveTextContent("portscan_behavior");
+    expect(screen.getByTestId("detector-gates")).toHaveTextContent("Yalnız gölge: 2");
+    expect(within(panel).getByTestId("shadow-row")).toHaveTextContent("DNS anomaly");
+    expect(within(panel).getByTestId("shadow-row")).toHaveTextContent("×3");
+    expect(screen.getByTestId("no-events")).toBeInTheDocument();                 // a shadow row is never an alert
+  });
+
+  it("rejects a snapshot whose shadow list is out of contract", async () => {
+    const bad = { ...idle(), events: { ...idle().events, shadow: [{ id: "x", source: "offline_replay", detector: "d" }] } };
+    renderWithSession(<LiveNetworkStudio locale="en" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, bad) }));
+    await waitFor(() => expect(screen.queryByTestId("shadow-observations")).toBeNull());
+    await waitFor(() => expect(document.body.textContent).toMatch(/unavailable|not available|could not/i));
+  });
+
   it("reports an unavailable API instead of rendering numbers", async () => {
     const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, { ...idle(), contract: "other" }) });
     renderWithSession(<LiveNetworkStudio locale="en" />, "admin", fetch);

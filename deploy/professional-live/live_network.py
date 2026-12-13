@@ -311,6 +311,9 @@ class NetworkAuthorizationStore:
         return "authorization_revoked" if latest is not None and latest["revoked"] else "authorization_expired"
 
 
+# Newest shadow observations listed in the snapshot (watched, never alerted).
+SHADOW_ITEMS = 20
+
 # A running physical capture re-reads its adapter's network this often (one read-only PowerShell probe).
 NETWORK_RECHECK_S = 10.0
 
@@ -580,6 +583,14 @@ class LiveNetworkStudio:
                    "destinationPort": a.get("destinationPort"),
                    "sourceEndpoint": a.get("sourceEndpoint") if role == "admin" else None}
                   for a in alerts[:50]]
+        # Shadow observations: detectors that watch the stream but may not raise an alert (gate below live). Shown
+        # apart from alerts, never counted as one; endpoints are masked tags and only the administrator sees them.
+        summary = self.alerts.summary() if hasattr(self.alerts, "summary") else {}
+        shadow = [{"id": o["id"], "source": o["source"], "detector": o["detector"], "gate": o.get("gate"),
+                   "attackType": o.get("attackType"), "severity": o.get("severity"), "confidence": o.get("confidence"),
+                   "firstSeen": o.get("firstSeen"), "lastSeen": o.get("lastSeen"), "occurrences": o.get("occurrences", 1),
+                   "sourceEndpoint": o.get("sourceEndpoint") if role == "admin" else None}
+                  for o in summary.get("shadowObservations", []) if o.get("source") in ("live", "lab_live")][:SHADOW_ITEMS]
         with self.lock:
             timeline = list(self.timeline)
         for e in events:
@@ -609,7 +620,8 @@ class LiveNetworkStudio:
             "devices": telemetry["devices"],
             "pairs": telemetry["pairs"],
             "events": {"items": events, "liveDetectors": live_detectors,
-                       "counts": {s: sum(1 for e in events if e["source"] == s) for s in ("live", "lab_live")}},
+                       "counts": {s: sum(1 for e in events if e["source"] == s) for s in ("live", "lab_live")},
+                       "shadow": shadow},
             "timeline": timeline[:TIMELINE_ITEMS],
             "engines": {name: {"state": e.get("state"), "expectedVersion": e.get("expected_version"),
                                "mode": e.get("mode"), "live": e.get("live", "blocked")}

@@ -64,6 +64,7 @@ export const appTr = {
     spool: {
       title: "Yakalama hattı",
       lead: "Tek bir izinli yakalama, mühürlenmiş PCAP parçalarını iki motora verecek. Ham paketlerin diske yazılması ayrı ve açık izin gerektirir; bu sürümde bu izni veren veya yakalamayı başlatan bir kontrol yoktur.",
+      leadWindows: "Ham PCAP parçalarının diske yazılması ayrı ve açık izin gerektirir; bu izin yalnız Demo Studio'daki izole laboratuvar için verilir. Fiziksel canlı izleme diske paket yazmaz; Canlı Ağ İzleme sayfasından, onaylı oturumla yönetilir.",
       consent: "Ham PCAP izni",
       consentNone: "Verilmedi",
       consentActive: "Etkin: {n}",

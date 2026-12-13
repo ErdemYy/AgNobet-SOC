@@ -27,6 +27,11 @@ export type LiveEvent = {
   attackType: string | null; rule: string | null; mitre: string[]; firstSeen: string | null; lastSeen: string | null;
   occurrences: number; incidentId: string | null; destinationPort: number | null; sourceEndpoint: string | null;
 };
+/** Watched by a detector whose gate is below live: shown apart, never an alert. */
+export type ShadowObservation = {
+  id: string; source: CaptureSource; detector: string; gate: string | null; attackType: string | null; severity: string | null;
+  confidence: number | null; firstSeen: string | null; lastSeen: string | null; occurrences: number; sourceEndpoint: string | null;
+};
 export type TimelineItem = {
   at: string; kind: "session_started" | "session_stopped" | "alert"; source?: string | null; reason?: string | null;
   purpose?: string | null; detector?: string; severity?: string | null; incidentId?: string | null;
@@ -51,7 +56,10 @@ export type LiveSnapshot = {
   connections: { active: number; items: Connection[]; restricted: boolean; evicted: number };
   devices: { count: number; evicted: number; byClass: Record<string, number>; local: number; peer: number; restricted: boolean; items?: Device[] };
   pairs: Pair[];
-  events: { items: LiveEvent[]; liveDetectors: { id: string; gate: string; liveAlert: boolean }[]; counts: Record<string, number> };
+  events: {
+    items: LiveEvent[]; liveDetectors: { id: string; gate: string; liveAlert: boolean }[]; counts: Record<string, number>;
+    shadow?: ShadowObservation[];
+  };
   timeline: TimelineItem[];
   engines: Record<string, EngineRow>;
   authorization: {
@@ -84,6 +92,8 @@ export function parseSnapshot(raw: unknown): LiveSnapshot | null {
   if (!isRec(d) || !num(d.count) || typeof d.restricted !== "boolean" || (d.items !== undefined && !arr(d.items))) return null;
   if (!arr(raw.pairs) || !isRec(e) || !arr(e.items) || !arr(e.liveDetectors) || !arr(raw.timeline)) return null;
   if (!e.items.every(x => isRec(x) && (x.source === "live" || x.source === "lab_live"))) return null;
+  if (e.shadow !== undefined && (!arr(e.shadow)
+    || !e.shadow.every(x => isRec(x) && str(x.detector) && (x.source === "live" || x.source === "lab_live")))) return null;
   if (!isRec(raw.engines) || !isRec(a) || (a.physicalLive !== "ACCEPTED" && a.physicalLive !== "BLOCKED") || a.autoStart !== false) return null;
   if (!arr(raw.adapters) || !raw.adapters.every(x => isRec(x) && str(x.id) && (x.kind === "physical" || x.kind === "isolated_lab"))) return null;
   return raw as unknown as LiveSnapshot;

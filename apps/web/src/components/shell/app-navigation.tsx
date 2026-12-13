@@ -81,7 +81,7 @@ export function AppNavigation({ labels, locale, user, links, pathname, signOut, 
         </li>)}</ul>
       </nav>
       <div className="soc-sidebar-foot">
-        <p className="soc-source-label">{labels.nav.historical}</p>
+        <p className="soc-source-label" data-testid="source-label">{process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1" ? labels.nav.historicalWindows : labels.nav.historical}</p>
         <div className="soc-user" data-testid={open ? "user-menu-mobile" : "user-menu"}><span className="soc-avatar" aria-hidden>{user.display_name.slice(0, 1).toLocaleUpperCase(locale)}</span>
           <div className="min-w-0"><p data-testid="user-name" className="truncate text-sm text-fg" title={user.display_name}>{user.display_name}</p>
             <span data-testid="role-badge" data-role={user.role} className="font-mono text-[10px] text-muted uppercase tracking-widest">{labels.auth.roles[user.role]}</span></div>

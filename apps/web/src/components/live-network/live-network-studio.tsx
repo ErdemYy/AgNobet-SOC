@@ -179,6 +179,18 @@ function DataView({ snap, t, locale, mode, admin }: { snap: LiveSnapshot; t: Liv
           <span className="lns-muted text-xs">{e.detector}{e.destinationPort !== null ? ` · ${e.destinationPort}` : ""} · {f.time(e.lastSeen ?? e.firstSeen)} · ×{e.occurrences}
             {e.incidentId && <> · <Link className="lns-link" href={`/incidents/${e.incidentId}`}>{t.incident}</Link></>}</span></li>)}</ul>
           : <p className="lns-empty" data-testid="no-events">{t.empty.noEvents}</p>}
+        <div className="mt-3 space-y-2 border-t pt-3" data-testid="shadow-observations">
+          <p className="lns-label">{t.shadow.title}</p>
+          <p className="lns-muted text-xs">{t.shadow.lead}</p>
+          <p className="text-xs" data-testid="detector-gates">
+            <span className="lns-muted">{t.shadow.liveDetectors}: </span>{snap.events.liveDetectors.filter(d => d.liveAlert).map(d => d.id).join(", ") || "—"}
+            <span className="lns-muted"> · {t.shadow.shadowDetectors}: </span>{snap.events.liveDetectors.filter(d => !d.liveAlert && d.gate === "shadow_ready").length}</p>
+          {(snap.events.shadow ?? []).length ? <ul className="lns-list">{(snap.events.shadow ?? []).slice(0, 8).map(o => <li key={o.id} className="lns-event" data-testid="shadow-row" data-source={o.source}>
+            <span className="flex flex-wrap items-center gap-2"><Chip tone="muted">{t.shadow.shadowDetectors}</Chip>
+              <span className="font-medium">{o.attackType ?? o.detector}</span></span>
+            <span className="lns-muted text-xs">{o.detector}{o.confidence !== null ? ` · ${t.shadow.confidence} ${o.confidence.toFixed(2)}` : ""} · {f.time(o.lastSeen ?? o.firstSeen)} · ×{o.occurrences}</span></li>)}</ul>
+            : <p className="lns-empty" data-testid="no-shadow">{t.empty.noShadow}</p>}
+        </div>
       </section>
       <section className="lns-panel" aria-labelledby="lns-timeline" data-testid="timeline"><h2 id="lns-timeline" className="lns-h2">{title.timeline}</h2>
         {snap.timeline.length ? <ol className="lns-timeline">{snap.timeline.slice(0, 14).map((r, i) => <li key={i} data-kind={r.kind}>

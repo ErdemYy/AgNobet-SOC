@@ -56,7 +56,7 @@ export const liveNetworkLabels = {
       devices: "Uç nokta", events: "Güvenlik olayı", elapsed: "Süre", window: "Son 5 sn ortalaması", total: "Oturum toplamı",
       table: "Akış tablosu", masked: "Maskeli etiket", detected: "Kabul edilmiş dedektör" },
     empty: { notStarted: "İzleme başlatılmadı", noAdapter: "Arayüz seçilmedi", noTraffic: "Henüz trafik yok",
-      noEvents: "Güvenlik olayı yok. Gerçek bir saldırı yoksa alarm üretilmez.", noTimeline: "Henüz oturum veya olay yok",
+      noEvents: "Güvenlik olayı yok. Gerçek bir saldırı yoksa alarm üretilmez.", noShadow: "Gölge gözlem yok.", noTimeline: "Henüz oturum veya olay yok",
       noConnections: "Etkin bağlantı yok", noDevices: "Uç nokta görülmedi", noSeries: "Henüz tamamlanmış saniye yok" },
     chart: { now: "şimdi", seconds: "sn", tableView: "Tablo görünümü", chartView: "Grafik görünümü", time: "Zaman", value: "Değer",
       ago: (s: number) => `${s} sn önce`, desc: (label: string, n: number) => `${label}, son ${n} saniye` },
@@ -115,6 +115,11 @@ export const liveNetworkLabels = {
       acknowledgement_required: "Etkinleştirmek için üç onayın hepsi gerekli.", invalid_duration: "Süre 1–30 dakika olmalı.",
       capture_start_failed: "Dumpcap başlatılamadı; yetki geri verildi, tekrar deneyebilirsiniz.",
     } as Record<string, string>,
+    shadow: {
+      title: "Gölge gözlemler (alarm değil)",
+      lead: "Bu dedektörler trafiği izler ama henüz gerçek etiketli saldırı verisiyle doğrulanmadıkları için alarm veya olay oluşturmaz. Alarm yalnız doğrulanmış dedektörlerden gelir.",
+      liveDetectors: "Alarm üretebilen", shadowDetectors: "Yalnız gölge", confidence: "güven",
+    },
     physical: {
       settingTitle: "Fiziksel canlı izleme (ürün ayarı)",
       settingWhat: "Açıldığında yönetici, yetkilendirdiği kendi Özel ağındaki gerçek Wi-Fi/Ethernet bağdaştırıcısında pasif trafik metaverisi gözlemi başlatabilir: zaman, protokol, paket/bayt sayıları ve maskeli uç noktalar. Paket içeriği, DNS adları, parolalar ve mesajlar toplanmaz; ham PCAP yazılmaz.",
@@ -167,7 +172,7 @@ export const liveNetworkLabels = {
       devices: "Endpoints", events: "Security events", elapsed: "Elapsed", window: "Mean of the last 5 s", total: "Session total",
       table: "Flow table", masked: "Masked tag", detected: "Accepted detector" },
     empty: { notStarted: "Monitoring not started", noAdapter: "No interface selected", noTraffic: "No traffic yet",
-      noEvents: "No security events. Without a real attack no alert is raised.", noTimeline: "No session or event yet",
+      noEvents: "No security events. Without a real attack no alert is raised.", noShadow: "No shadow observation.", noTimeline: "No session or event yet",
       noConnections: "No active connections", noDevices: "No endpoint observed", noSeries: "No completed second yet" },
     chart: { now: "now", seconds: "s", tableView: "Table view", chartView: "Chart view", time: "Time", value: "Value",
       ago: (s: number) => `${s} s ago`, desc: (label: string, n: number) => `${label}, last ${n} seconds` },
@@ -226,6 +231,11 @@ export const liveNetworkLabels = {
       acknowledgement_required: "All three acknowledgements are needed to enable it.", invalid_duration: "Duration must be 1–30 minutes.",
       capture_start_failed: "Dumpcap could not start; the authorization was given back, you can retry.",
     } as Record<string, string>,
+    shadow: {
+      title: "Shadow observations (not alerts)",
+      lead: "These detectors watch the traffic but raise no alert or incident yet, because they are not validated on real labelled attack data. Alerts come only from validated detectors.",
+      liveDetectors: "Can raise an alert", shadowDetectors: "Shadow only", confidence: "confidence",
+    },
     physical: {
       settingTitle: "Physical live monitoring (product setting)",
       settingWhat: "When on, an administrator can start passive traffic-metadata observation on a real Wi-Fi/Ethernet adapter of their own authorized Private network: time, protocol, packet/byte counts and masked endpoints. Packet content, DNS names, passwords and messages are not collected; no raw PCAP is written.",
