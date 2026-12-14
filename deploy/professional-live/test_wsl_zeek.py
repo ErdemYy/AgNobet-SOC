@@ -319,3 +319,75 @@ def real_engine(fn):
 def test_real_engine_distribution_matches_the_pins():
     assert set(wz.verify_pins()) == set(wz.PINS)
     wz.terminate()
+
+
+# ------------------------------------------------------------------ large PCAPs in pieces (2026-12-14)
+
+
+def _classic_pcap(records: int, size: int) -> bytes:
+    import struct
+    head = struct.pack("<IHHiIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 1)
+    body = b"".join(struct.pack("<IIII", i, 0, size, size) + bytes([i % 256]) * size for i in range(records))
+    return head + body
+
+
+def test_split_keeps_whole_records_and_the_header_in_every_piece():
+    data = _classic_pcap(10, 100)                                     # 24 + 10 * 116 bytes
+    pieces = wz.split_pcap(data, limit=24 + 3 * 116)
+    assert [len(p) for p in pieces] == [24 + 3 * 116] * 3 + [24 + 116]
+    assert all(p[:24] == data[:24] for p in pieces)
+    assert b"".join(p[24:] for p in pieces) == data[24:]               # nothing lost, nothing reordered
+    with pytest.raises(wz.WslZeekError) as err:
+        wz.split_pcap(b"\x0a\x0d\x0d\x0a" + b"\0" * 40, limit=30)    # pcapng is not split
+    assert err.value.code == "pcap_size"
+    with pytest.raises(wz.WslZeekError) as err:
+        wz.split_pcap(data[:-5], limit=24 + 3 * 116)
+    assert err.value.code == "pcap_truncated"
+    with pytest.raises(wz.WslZeekError) as err:
+        wz.split_pcap(data, limit=100)                                # one record larger than a piece
+    assert err.value.code == "pcap_size"
+
+
+def test_large_pcap_runs_piece_by_piece_in_one_vm_and_merges_the_logs(tmp_path, monkeypatch):
+    monkeypatch.setattr(wz, "MAX_PCAP", 24 + 3 * 116)
+    pcap = tmp_path / "big.pcap"
+    pcap.write_bytes(_classic_pcap(10, 100))
+    snap = wz.wb.Snapshot(ram=wz.ZEEK_GATE + wz.GIB, commit=10 * wz.GIB, disk=10 * wz.GIB, idle=0, total=1)
+    monkeypatch.setattr(wz, "installed", lambda: {"guid": "x"})
+    monkeypatch.setattr(wz, "docker_desktop_running", lambda: False)
+    monkeypatch.setattr(wz, "free_snapshot", lambda state: snap)
+    monkeypatch.setattr(wz, "verify_pins", lambda: {"pinned": "ok"})
+    terminated, inputs = [], []
+    monkeypatch.setattr(wz, "terminate", lambda: terminated.append(1))
+
+    class Done:
+        returncode, stderr = 0, b"zeek_exit=0\nmemory.peak=1000\npids.peak=4\n"
+
+    def fake_wsl(*args, stdin=None, timeout=60):
+        piece = base64.b64decode(stdin)
+        inputs.append(piece)
+        n = (len(piece) - 24) // 116
+        result = Done()
+        result.stdout = _tar_b64({"./conn.log": b"".join(b'{"piece":%d}\n' % len(inputs) for _ in range(n)),
+                                  "./dns.log": b'{"q":1}\n'})
+        return result
+
+    monkeypatch.setattr(wz, "_wsl", fake_wsl)
+    engine = wz.run_zeek(pcap, tmp_path / "zeek", tmp_path)
+    assert engine["status"] == "succeeded" and engine["pieces"] == 4 and len(inputs) == 4
+    assert all(p[:24] == pcap.read_bytes()[:24] for p in inputs)
+    assert engine["log_files"] == {"conn.log": 10, "dns.log": 4}
+    lines = (tmp_path / "zeek" / "conn.log").read_bytes().splitlines()
+    assert [json.loads(line)["piece"] for line in lines] == [1, 1, 1, 2, 2, 2, 3, 3, 3, 4]   # in capture order
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["big.pcap", "zeek"]                 # pieces cleaned up
+    assert terminated == [1]                                                                    # one VM, stopped once
+
+
+def test_too_many_pieces_are_refused_before_wsl_starts(tmp_path, monkeypatch):
+    _no_start(monkeypatch)
+    monkeypatch.setattr(wz, "MAX_PCAP", 24 + 116)
+    pcap = tmp_path / "huge.pcap"
+    pcap.write_bytes(_classic_pcap(wz.MAX_CHUNKS + 1, 100))
+    with pytest.raises(wz.WslZeekError) as err:
+        wz.run_zeek(pcap, tmp_path / "zeek", tmp_path)
+    assert err.value.code == "pcap_size"

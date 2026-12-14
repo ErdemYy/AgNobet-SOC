@@ -52,6 +52,11 @@ GIB = 1024**3
 ZEEK_GATE = int(5.5 * GIB)          # unchanged Faz 3 gate: free RAM with the VM up, before Zeek starts
 MAX_PCAP = 6 * 1024**2              # stays well inside the 8 MiB input tmpfs after base64 decoding
 MAX_LOGS = 16 * 1024**2
+# A larger classic PCAP is analysed in pieces of at most MAX_PCAP, one sandbox run each, without changing the pinned
+# sandbox. Up to 11 pieces covers the 64 MiB Demo Studio upload limit; the merged logs stay under MAX_MERGED_LOGS.
+MAX_CHUNKS = 11
+MAX_MERGED_LOGS = MAX_CHUNKS * MAX_LOGS
+PCAP_MAGICS = {b"\xd4\xc3\xb2\xa1": "<", b"\xa1\xb2\xc3\xd4": ">", b"\x4d\x3c\xb2\xa1": "<", b"\xa1\xb2\x3c\x4d": ">"}
 TIMEOUT_S = 180
 EVIDENCE_ORIGINS = ns.EVIDENCE_ORIGINS
 CREATE_NO_WINDOW = 0x08000000
@@ -203,12 +208,66 @@ class _Watch(threading.Thread):
                 return
 
 
+def split_pcap(data: bytes, limit: int = MAX_PCAP) -> list[bytes]:
+    """Split a classic libpcap file into whole-record pieces of at most ``limit`` bytes, each with the original
+    global header. pcapng, a truncated record or a single record larger than a piece is refused."""
+    import struct
+    order = PCAP_MAGICS.get(data[:4])
+    if order is None or len(data) < 24:
+        raise WslZeekError("pcap_size", "only a classic PCAP larger than one piece can be split")
+    header, pieces, current, pos = data[:24], [], bytearray(), 24
+    while pos < len(data):
+        if pos + 16 > len(data):
+            raise WslZeekError("pcap_truncated", str(pos))
+        incl = struct.unpack_from(order + "I", data, pos + 8)[0]
+        end = pos + 16 + incl
+        if end > len(data):
+            raise WslZeekError("pcap_truncated", str(pos))
+        if 24 + (end - pos) > limit:
+            raise WslZeekError("pcap_size", "record larger than one piece")
+        if current and 24 + len(current) + (end - pos) > limit:
+            pieces.append(header + bytes(current))
+            current = bytearray()
+        current += data[pos:end]
+        pos = end
+    if current:
+        pieces.append(header + bytes(current))
+    return pieces
+
+
+def merge_logs(parts: list[Path], dest: Path) -> dict:
+    """Concatenate the JSON-line logs of every piece, in order, into ``dest``. Connections that cross a piece
+    boundary appear as two records; nothing else changes."""
+    dest.mkdir(parents=True, exist_ok=False)
+    files, total = {}, 0
+    for part in parts:
+        for log in sorted(part.glob("*.log")):
+            data = log.read_bytes()
+            total += len(data)
+            if total > MAX_MERGED_LOGS:
+                raise WslZeekError("zeek_output_too_large")
+            if data and not data.endswith(b"\n"):
+                data += b"\n"
+            with (dest / log.name).open("ab") as out:
+                out.write(data)
+            files[log.name] = files.get(log.name, 0) + sum(
+                1 for line in data.splitlines() if line.strip() and not line.startswith(b"#"))
+    if "conn.log" not in files:
+        raise WslZeekError("zeek_output_incomplete", "conn.log missing")
+    return files
+
+
 def run_zeek(pcap: Path, dest: Path, state_dir: Path, timeout: int = TIMEOUT_S) -> dict:
-    """Run the pinned sandbox once and write the Zeek logs to ``dest``. Returns the engine record."""
+    """Run the pinned sandbox and write the Zeek logs to ``dest``. A PCAP larger than one sandbox input is split
+    into whole-record pieces run one after another in the same VM, and their logs are merged. Returns the engine
+    record."""
     pcap = Path(pcap)
     data = pcap.read_bytes()
-    if not data or len(data) > MAX_PCAP:
-        raise WslZeekError("pcap_size", str(len(data)))
+    if not data:
+        raise WslZeekError("pcap_size", "0")
+    pieces = [data] if len(data) <= MAX_PCAP else split_pcap(data, MAX_PCAP)
+    if len(pieces) > MAX_CHUNKS:
+        raise WslZeekError("pcap_size", f"{len(data)} bytes needs {len(pieces)} pieces, at most {MAX_CHUNKS}")
     if installed() is None:
         raise WslZeekError("zeek_wsl_not_installed", DISTRO)
     if docker_desktop_running():
@@ -218,34 +277,54 @@ def run_zeek(pcap: Path, dest: Path, state_dir: Path, timeout: int = TIMEOUT_S) 
     try:
         pins = verify_pins()                      # also boots the distribution
         ram_vm_up = gate(state_dir, "with the WSL VM up")
-        watch = _Watch(state_dir)
-        watch.start()
+        diags, consoles, min_ram = [], [], None
+        part_dirs = [dest.parent / f".{dest.name}-piece-{i:02d}" for i in range(len(pieces))] if len(pieces) > 1 \
+            else [dest]
         try:
-            r = _wsl("/bin/sh", "/opt/agnobet/sandbox.sh", stdin=base64.b64encode(data), timeout=timeout)
-        except subprocess.TimeoutExpired:
-            raise WslZeekError("zeek_timeout", f"{timeout}s") from None
+            for piece, part_dir in zip(pieces, part_dirs, strict=True):
+                watch = _Watch(state_dir)
+                watch.start()
+                try:
+                    r = _wsl("/bin/sh", "/opt/agnobet/sandbox.sh", stdin=base64.b64encode(piece), timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    raise WslZeekError("zeek_timeout", f"{timeout}s") from None
+                finally:
+                    watch.stop.set()
+                    watch.join(5)
+                stderr = r.stderr.decode(errors="replace")
+                diag = parse_stderr(stderr)
+                if watch.tripped:
+                    raise WslZeekError("host_memory_reserve", watch.tripped)
+                if r.returncode != 0 or diag["zeek_exit"] != 0:
+                    raise WslZeekError("zeek_failed", f"exit {r.returncode}; {stderr[-300:]}")
+                if diag["oom_kill"]:
+                    raise WslZeekError("zeek_oom_killed")
+                logs = extract_logs(r.stdout, part_dir)
+                diags.append(diag)
+                consoles.append(stderr)
+                if watch.min_ram is not None:
+                    min_ram = watch.min_ram if min_ram is None else min(min_ram, watch.min_ram)
+            if len(pieces) > 1:
+                logs = merge_logs(part_dirs, dest)
         finally:
-            watch.stop.set()
-            watch.join(5)
-        stderr = r.stderr.decode(errors="replace")
-        diag = parse_stderr(stderr)
-        if watch.tripped:
-            raise WslZeekError("host_memory_reserve", watch.tripped)
-        if r.returncode != 0 or diag["zeek_exit"] != 0:
-            raise WslZeekError("zeek_failed", f"exit {r.returncode}; {stderr[-300:]}")
-        if diag["oom_kill"]:
-            raise WslZeekError("zeek_oom_killed")
-        logs = extract_logs(r.stdout, dest)
-        (dest / "engine-console.txt").write_text(stderr, encoding="utf-8")
+            if len(pieces) > 1:
+                for part_dir in part_dirs:
+                    shutil.rmtree(part_dir, ignore_errors=True)
+        (dest / "engine-console.txt").write_text("\n".join(consoles), encoding="utf-8")
+        peaks = [d["memory_peak_bytes"] for d in diags if d["memory_peak_bytes"] is not None]
+        pids = [d["pids_peak"] for d in diags if d["pids_peak"] is not None]
+        cpus = [d["cpu_usage_usec"] for d in diags if d["cpu_usage_usec"] is not None]
+        diag = {"memory_peak_bytes": max(peaks) if peaks else None, "pids_peak": max(pids) if pids else None,
+                "cpu_usage_usec": sum(cpus) if cpus else None, "oom_kill": sum(d["oom_kill"] or 0 for d in diags)}
     finally:
         terminate()
-    return {"version": ENGINE_VERSION, "status": "succeeded", "exit_code": 0,
+    return {"version": ENGINE_VERSION, "status": "succeeded", "exit_code": 0, "pieces": len(pieces),
             "duration_s": round(time.perf_counter() - t0, 3), "log_files": logs, "error_code": None,
             "platform": "wsl2-linux", "distribution": DISTRO, "image_manifest_digest": IMAGE_MANIFEST,
             "pins": pins, "memory_peak_bytes": diag["memory_peak_bytes"], "pids_peak": diag["pids_peak"],
             "cpu_usage_usec": diag["cpu_usage_usec"], "oom_kill": diag["oom_kill"],
             "memory_limit_bytes": 512 * 1024**2, "free_ram_before_vm": ram_before_vm,
-            "free_ram_vm_up": ram_vm_up, "free_ram_min_during_run": watch.min_ram}
+            "free_ram_vm_up": ram_vm_up, "free_ram_min_during_run": min_ram}
 
 
 def analyze(pcap, runs_dir, *, origin, classification, display_name=None, zeek=run_zeek, suricata=ns.analyze):
