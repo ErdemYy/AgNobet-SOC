@@ -9,4 +9,8 @@ minimumReleaseAgeStrict: true
 # CVE-2026-118764: scoped to the vulnerable v10 transitive tooling branch.
 # Keep older, unaffected v3 consumers on their declared API.
 overrides:
-  minimatch@10.2.6: 11.0.1
+  minimatch@10.2.6: 11.0.10
+  # GHSA (2026-12): minimatch 11.0.0-11.0.7 quadratic wildcard compile, escape() mismatch, proto cache key -> 11.0.10.
+  minimatch@11.0.1: 11.0.10
+  # GHSA (2026-12): cross-spawn <7.1.1 command/argument injection on Windows (eslint dev tooling only).
+  cross-spawn@7.0.6: 7.1.2
