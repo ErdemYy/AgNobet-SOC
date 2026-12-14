@@ -110,16 +110,18 @@ def test_physical_decision_lists_every_reason_and_needs_the_acceptance_switch():
     assert ln.physical_decision(a, authorization=auth, npcap=PASS) == {
         "allowed": False, "reasons": ["physical_live_not_accepted"], "physicalLive": "BLOCKED"}
     assert ln.physical_decision(a, authorization=auth, npcap=PASS, accepted=True)["allowed"] is True
-    worst = ln.physical_decision(adapter(category="DomainAuthenticated", name="") | {"ready": False},
+    worst = ln.physical_decision(adapter(category="Unknown", name="") | {"ready": False},
                                  authorization=None, npcap={"state": "FAIL"})
     assert worst["reasons"] == ["adapter_not_ready", "network_category_not_private", "network_identity_unknown",
                                 "network_authorization_required", "npcap_not_verified", "physical_live_not_accepted"]
     moved = adapter(name="school-wifi")          # same adapter, another network: the authorization no longer applies
     assert "network_authorization_mismatch" in ln.physical_decision(moved, authorization=auth, npcap=PASS,
                                                                      accepted=True)["reasons"]
-    for public in ("Public", "DomainAuthenticated"):
-        assert "network_category_not_private" in ln.physical_decision(
-            adapter(category=public), authorization=auth, npcap=PASS, accepted=True)["reasons"]
+    # Owner decision (2026-12-14): any Windows category may be monitored with the user's authorization.
+    for category in ("Public", "DomainAuthenticated"):
+        other = adapter(category=category)
+        same = {"interface": GUID, "networkFingerprint": other["network"]["fingerprint"]}
+        assert ln.physical_decision(other, authorization=same, npcap=PASS, accepted=True)["allowed"] is True
     assert ln.physical_decision(LAB, authorization=None, npcap=PASS, accepted=True)["reasons"] == ["adapter_is_isolated_lab"]
     assert ln.physical_decision(None, authorization=None, npcap=PASS, accepted=True)["reasons"] == ["adapter_not_selected"]
     assert ln.lab_decision(LAB, npcap={"state": "FAIL"})["reasons"] == ["npcap_not_verified"]
@@ -142,7 +144,7 @@ def test_network_authorization_requires_attestations_and_a_private_known_network
     assert store.list() == []                                     # nothing was created
     assert store.create(auth_body(), USER, LAB) == (409, {"error": "interface_not_allowed"})
     assert store.create(auth_body(), USER, None) == (409, {"error": "interface_not_allowed"})
-    assert store.create(auth_body(), USER, adapter(category="Public")) == (409, {"error": "network_category_not_private"})
+    assert store.create(auth_body(), USER, adapter(category="Unknown")) == (409, {"error": "network_category_not_private"})
     assert store.create(auth_body(), USER, adapter(gatewayMac=None)) == (409, {"error": "network_identity_unknown"})
     code, first = store.create(auth_body(), USER, a)
     assert code == 201 and first["state"] == "active" and first["networkTag"] == a["network"]["fingerprint"][:8]
@@ -179,7 +181,8 @@ def test_running_physical_check_stops_on_expiry_disconnect_and_network_change():
     assert ln.running_physical_check(auth, a) is None
     assert ln.running_physical_check(None, a) == "authorization_expired"
     assert ln.running_physical_check(auth, None) == "adapter_unavailable"                   # adapter gone or down
-    assert ln.running_physical_check(auth, identity(RAW_NETWORK | {"category": "Public"})) == "network_category_not_private"
+    # the same network relabelled Public by Windows keeps running; only another network stops it
+    assert ln.running_physical_check(auth, identity(RAW_NETWORK | {"category": "Public"})) is None
     assert ln.running_physical_check(auth, identity(RAW_NETWORK | {"name": "cafe"})) == "network_changed"
     assert ln.running_physical_check(auth, {"category": "Unknown", "fingerprint": None}) == "network_changed"
 
@@ -496,7 +499,7 @@ def test_live_views_follow_the_contract_and_show_no_invented_numbers(server):
     assert physical["network"]["category"] == "Private" and len(physical["network"]["tag"]) == 8
     assert physical["decision"]["reasons"] == ["network_authorization_required", "physical_live_not_accepted"]
     detectors = {d["id"]: d["liveAlert"] for d in admin_snap["events"]["liveDetectors"]}
-    assert [k for k, v in detectors.items() if v] == ["portscan_behavior"]          # only PortScan may alert live
+    assert {k for k, v in detectors.items() if v} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood"}   # every deterministic detector alerts live
     assert "home-test" not in json.dumps(admin_snap) and "02-00-00" not in json.dumps(admin_snap)
     for view, keys in ln.LiveNetworkStudio.VIEWS.items():
         st, body, _ = req("GET", "/api/v1" + view, cookie=analyst)
@@ -687,7 +690,6 @@ def _run_physical(srv, req, login, monkeypatch):
 @pytest.mark.parametrize(("event", "reason"), [
     ("expire", "authorization_expired"),
     ("roam", "network_changed"),
-    ("public", "network_category_not_private"),
     ("unplug", "adapter_unavailable"),
 ])
 def test_running_physical_capture_stops_when_its_conditions_end(server, monkeypatch, event, reason):
@@ -991,17 +993,13 @@ def test_physical_capture_keeps_no_payload_dns_name_or_address(server, monkeypat
         fake(spawn, eth_pcap(rows))
         assert req("POST", "/api/v1/windows/live/start", {"interface": GUID, "consent": token}, admin, csrf)[0] == 200
         srv.capture.worker.join(5)
-    shadow = json.dumps(srv.ids.shadow, ensure_ascii=False)
+    # Every deterministic detector alerts live now (2026-12-14): the DNS anomaly is an alert, name still replaced.
+    shadow = json.dumps(srv.ids.alerts, ensure_ascii=False)
     assert "dns-suffix · " in shadow                                   # the DNS anomaly was seen, name replaced
     snaps = [req("GET", "/api/v1/live/snapshot", cookie=c)[1] for c in (admin, login("analyst")[0])]
     views = json.dumps(snaps, ensure_ascii=False)
-    # The DNS anomaly is listed as a shadow observation, apart from alerts and never counted as one.
-    for snap, admin_view in zip(snaps, (True, False), strict=True):
-        shadow = snap["events"]["shadow"]
-        assert any(o["detector"] == "dns_anomaly" and o["source"] == "live" for o in shadow)
-        assert not any(e["detector"] == "dns_anomaly" for e in snap["events"]["items"])
-        if not admin_view:
-            assert all(o["sourceEndpoint"] is None for o in shadow)
+    for snap in snaps:
+        assert any(e["detector"] == "dns_anomaly" for e in snap["events"]["items"])
     stored = "".join(p.read_text(encoding="utf-8", errors="replace") for p in profile.rglob("*") if p.is_file()
                      and p.suffix in (".json", ".jsonl", ".log", ".txt"))
     for secret in ("secret-home-domain", "hunter2", "password=", "POST /login", HOST, "10.9.0.53", "10.9.0.99"):

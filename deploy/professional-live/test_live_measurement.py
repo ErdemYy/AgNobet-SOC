@@ -375,8 +375,8 @@ def test_benign_session_stores_shadow_and_alerts_without_ports(tmp_path):
         capture.worker.join(5)
     summary = engine.summary()
     stored = (tmp_path / "live-alerts.json").read_text(encoding="utf-8")
-    assert summary["alerts"]["live"]["total"] == 1                 # the sweep is still alerted (masked, port-free)
-    assert any(o["detector"] == "beacon_periodicity" for o in summary["shadowObservations"])
+    assert summary["alerts"]["live"]["total"] == 2                 # the sweep and the beacon both alert (masked, port-free)
+    assert {a["detector"] for a in engine.list()["items"]} == {"portscan_behavior", "beacon_periodicity"}
     data = json.loads(stored)
     for row in data["alerts"] + data["shadow"]:
         assert row["destinationPort"] is None
@@ -455,7 +455,7 @@ def test_benign_session_stores_no_endpoint_tags_or_device_identifier(tmp_path):
     stored = (tmp_path / "live-alerts.json").read_text(encoding="utf-8")
     report_text = next((tmp_path / "validation").glob("benign-*.json")).read_text(encoding="utf-8")
     data = json.loads(stored)
-    assert data["alerts"] and data["shadow"]
+    assert data["alerts"]
     for text in (stored, report_text):
         assert not TAG.search(text)
         assert HOST not in text and "93.184.216.34" not in text and "10.9.3." not in text

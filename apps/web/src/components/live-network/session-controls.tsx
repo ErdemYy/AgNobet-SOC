@@ -17,6 +17,8 @@ const parseSetting = (raw: unknown) => isRec(raw) && typeof raw.enabled === "boo
 const NO_ATTESTATION = Object.fromEntries(ATTESTATIONS.map(a => [a, false])) as Record<Attestation, boolean>;
 const NO_ACK = Object.fromEntries(SETTING_ACKNOWLEDGEMENTS.map(a => [a, false])) as Record<string, boolean>;
 const DURATIONS = [5, 10, 15, 20, 30].filter(m => m <= AUTH_MAX_MINUTES);
+/** Gates the one-click start itself clears (it creates the authorization); any other reason keeps the button off. */
+const STARTABLE = new Set(["network_authorization_required", "network_authorization_mismatch"]);
 
 /**
  * Capture Session Controls. Every decision shown here comes from the API (`adapters[].decision`); the buttons only
@@ -26,7 +28,6 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
   const c = t.controls;
   const { request, isAdmin } = useSession();
   const [selected, setSelected] = useState("");
-  const [token, setToken] = useState<{ interface: string; token: string } | null>(null);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState("");
   const [minutes, setMinutes] = useState(10);
@@ -35,7 +36,6 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
     { scopeKind: "own_home_network", scope: "", durationMinutes: AUTH_DEFAULT_MINUTES });
   const [attested, setAttested] = useState<Record<Attestation, boolean>>(NO_ATTESTATION);
   const [acks, setAcks] = useState<Record<string, boolean>>(NO_ACK);
-  const [confirm, setConfirm] = useState(false);
   const p = t.physical;
   const accepted = snap?.authorization.physicalLive === "ACCEPTED";
   const allAttested = ATTESTATIONS.every(a => attested[a]);
@@ -44,7 +44,6 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
   const running = ["starting", "running", "stopping"].includes(snap?.session.state ?? "");
   const adapter: AdapterRow | undefined = snap?.adapters.find(a => a.id === selected);
   const decision = adapter?.decision;
-  const haveToken = token !== null && token.interface === selected;
 
   async function run<T>(fn: () => Promise<{ ok: true; data: T } | { ok: false; failure: Parameters<typeof apiFailureCode>[0] }>, then?: (d: T) => void) {
     setWorking(true); setError("");
@@ -52,6 +51,38 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
       const res = await fn();
       if (res.ok) then?.(res.data);
       else setError(apiFailureCode(res.failure));
+    } finally { setWorking(false); onChanged(); }
+  }
+
+  /** Lab: consent and start in one click (the consent is created for this start only). */
+  async function startLab(id: string) {
+    setWorking(true); setError("");
+    try {
+      const consent = await request(CONSENTS, { method: "POST", parse: parseToken, body: {
+        interface: id, purpose: "virtual_lab_portscan", durationMinutes: minutes, condition: null, scope: labScope.trim(), noRawPcap: true } });
+      if (!consent.ok) { setError(apiFailureCode(consent.failure)); return; }
+      const started = await request(`${LIVE_BASE}/session/start`, { method: "POST", parse: ignoreBody, body: { interface: id, consent: consent.data.token } });
+      if (!started.ok) setError(apiFailureCode(started.failure));
+    } finally { setWorking(false); onChanged(); }
+  }
+
+  /** Physical: the user's one tick authorizes this network for this session, then the session starts. */
+  async function startPhysical(id: string) {
+    setWorking(true); setError("");
+    try {
+      const scope = c.scopeKinds[auth.scopeKind]!;
+      const authorized = await request(`${LIVE_BASE}/authorizations`, { method: "POST", parse: parseAuth, body: {
+        interface: id, scopeKind: auth.scopeKind, scope,
+        attestations: Object.fromEntries(ATTESTATIONS.map(a => [a, true])) as AuthorizationBody["attestations"],
+        durationMinutes: auth.durationMinutes } });
+      if (!authorized.ok) { setError(apiFailureCode(authorized.failure)); return; }
+      const consent = await request(CONSENTS, { method: "POST", parse: parseToken, body: {
+        interface: id, purpose: "physical_live_monitoring", durationMinutes: Math.min(auth.durationMinutes, AUTH_MAX_MINUTES),
+        condition: null, scope, noRawPcap: true } });
+      if (!consent.ok) { setError(apiFailureCode(consent.failure)); return; }
+      const started = await request(`${LIVE_BASE}/session/start`, { method: "POST", parse: ignoreBody, body: { interface: id, consent: consent.data.token } });
+      if (!started.ok) setError(apiFailureCode(started.failure));
+      setAttested(NO_ATTESTATION);
     } finally { setWorking(false); onChanged(); }
   }
 
@@ -88,7 +119,7 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
       <Button disabled={running || working} onClick={() => void run(() => request(`${LIVE_BASE}/adapters/refresh`, { method: "POST", body: {}, parse: ignoreBody }))}
         data-testid="refresh-adapters">{c.refresh}</Button>
       <Button variant="danger" disabled={!running || working} data-testid="stop-capture"
-        onClick={() => void run(() => request(`${LIVE_BASE}/session/stop`, { method: "POST", body: {}, parse: ignoreBody }), () => setToken(null))}>{c.stop}</Button>
+        onClick={() => void run(() => request(`${LIVE_BASE}/session/stop`, { method: "POST", body: {}, parse: ignoreBody }))}>{c.stop}</Button>
     </div>
     <p className="lns-muted text-xs">{c.refreshNote}</p>
 
@@ -99,7 +130,7 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
         <span className="lns-muted">{a.used ? p.used : p.unused} · {p.expires} {a.expiresAt.slice(11, 19)}</span>
         <Button variant="danger" disabled={working} data-testid="revoke-authorization"
           onClick={() => void run(() => request(`${LIVE_BASE}/authorizations/${encodeURIComponent(a.id)}/revoke`, { method: "POST", body: {}, parse: ignoreBody }),
-            () => setToken(null))}>{p.revoke}</Button></li>)}</ul>
+          )}>{p.revoke}</Button></li>)}</ul>
     </div>}
 
     <fieldset className="space-y-2" disabled={running || working}>
@@ -132,56 +163,26 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
       <label className="block text-sm">{c.labScope}<input className={CONTROL} value={labScope} maxLength={200} onChange={e => setLabScope(e.target.value)} /></label>
       <label className="block text-sm">{c.minutes}<select className={CONTROL} value={minutes} onChange={e => setMinutes(Number(e.target.value))}>
         {[5, 10, 20, 30].map(m => <option key={m} value={m}>{m}</option>)}</select></label>
-      <Button disabled={working || !labScope.trim() || haveToken} data-testid="create-lab-consent"
-        onClick={() => void run(() => request(CONSENTS, { method: "POST", parse: parseToken, body: {
-          interface: adapter.id, purpose: "virtual_lab_portscan", durationMinutes: minutes, condition: null, scope: labScope.trim(), noRawPcap: true } }),
-        d => setToken({ interface: adapter.id, token: d.token }))}>{c.labConsent}</Button>
+      <Button variant="primary" disabled={working || !labScope.trim()} data-testid="start-lab"
+        onClick={() => void startLab(adapter.id)}>{c.startLab}</Button>
     </div>}
 
-    {adapter?.kind === "physical" && !running && <div className="space-y-2" data-testid="physical-authorization">
+    {adapter?.kind === "physical" && !running && <div className="space-y-3" data-testid="physical-authorization">
       <p className="lns-label">{p.wizardTitle}</p>
-      <p className="lns-muted text-xs">{p.wizardLead}</p>
-      <label className="block text-sm">{c.scopeKind}<select className={CONTROL} value={auth.scopeKind}
-        onChange={e => setAuth(s => ({ ...s, scopeKind: e.target.value as AuthorizationBody["scopeKind"] }))}>
-        {Object.entries(c.scopeKinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-      <label className="block text-sm">{c.scopeText}<input className={CONTROL} value={auth.scope} maxLength={200}
-        onChange={e => setAuth(s => ({ ...s, scope: e.target.value }))} /></label>
       <label className="block text-sm">{p.authMinutes}<select className={CONTROL} value={auth.durationMinutes} data-testid="auth-minutes"
         onChange={e => setAuth(s => ({ ...s, durationMinutes: Number(e.target.value) }))}>
         {DURATIONS.map(m => <option key={m} value={m}>{m}</option>)}</select></label>
-      <fieldset className="space-y-1" data-testid="attestations">
-        {ATTESTATIONS.map(a => <label key={a} className="flex items-start gap-2 text-sm">
-          <input type="checkbox" data-testid={`attest-${a}`} checked={attested[a]} onChange={e => setAttested(s => ({ ...s, [a]: e.target.checked }))} />
-          {p.attestations[a]}</label>)}
-      </fieldset>
-      <p className="lns-muted text-xs">{p.authBinding}</p>
-      <Button disabled={working || !allAttested || !auth.scope.trim()} data-testid="save-authorization"
-        onClick={() => void run(() => request(`${LIVE_BASE}/authorizations`, { method: "POST", parse: parseAuth, body: {
-          interface: adapter.id, scopeKind: auth.scopeKind, scope: auth.scope.trim(),
-          attestations: Object.fromEntries(ATTESTATIONS.map(a => [a, true])) as AuthorizationBody["attestations"],
-          durationMinutes: auth.durationMinutes } }), () => setAttested(NO_ATTESTATION))}>{c.saveAuth}</Button>
-      <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={confirm} onChange={e => setConfirm(e.target.checked)} />{c.confirm}</label>
-      <Button disabled={working || !confirm || haveToken || decision?.reasons.some(r => r !== "physical_live_not_accepted" && r !== "npcap_not_verified")}
-        data-testid="create-physical-consent"
-        onClick={() => void run(() => request(CONSENTS, { method: "POST", parse: parseToken, body: {
-          interface: adapter.id, purpose: "physical_live_monitoring", durationMinutes: Math.min(auth.durationMinutes, AUTH_MAX_MINUTES), condition: null,
-          scope: auth.scope.trim() || c.scopeKinds[auth.scopeKind]!, noRawPcap: true } }),
-        d => setToken({ interface: adapter.id, token: d.token }))}>{c.physicalConsent}</Button>
+      {/* One tick by the user covers the six statements, all shown; the server still records each of them. */}
+      <label className="flex items-start gap-2 rounded border p-3 text-sm" data-testid="attestations">
+        <input type="checkbox" data-testid="attest-all" checked={allAttested}
+          onChange={e => setAttested(Object.fromEntries(ATTESTATIONS.map(a => [a, e.target.checked])) as Record<Attestation, boolean>)} />
+        <span><span className="block font-medium">{p.attestAll}</span>
+          <ul className="lns-muted mt-1 list-disc space-y-0.5 pl-4 text-xs">{ATTESTATIONS.map(a => <li key={a}>{p.attestations[a]}</li>)}</ul></span>
+      </label>
+      <Button variant="primary" disabled={working || !allAttested || (decision?.reasons ?? []).some(r => !STARTABLE.has(r))}
+        data-testid="start-physical" onClick={() => void startPhysical(adapter.id)}>{c.startPhysical}</Button>
     </div>}
 
-    {haveToken && <p className="text-sm" data-testid="consent-ready"><Chip tone="primary">{c.consentReady}</Chip></p>}
-    {haveToken && adapter?.kind === "physical" && <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded border p-3 text-sm" data-testid="start-summary">
-      <dt className="lns-label col-span-2">{p.summaryTitle} · {p.sources.real_live}</dt>
-      <dt>{p.summaryAdapter}</dt><dd data-testid="summary-adapter">{adapter.name}</dd>
-      <dt>{p.summaryNetwork}</dt><dd>{adapter.network ? `${c.category[adapter.network.category] ?? adapter.network.category}${adapter.network.tag ? ` · ${adapter.network.tag}` : ""}` : "—"}</dd>
-      <dt>{p.summaryDuration}</dt><dd>{Math.min(auth.durationMinutes, AUTH_MAX_MINUTES)} {p.unit}</dd>
-      <dt>{p.summaryData}</dt><dd>{p.summaryDataValue}</dd>
-      <dt>{p.summaryLimits}</dt><dd>{p.summaryLimitsValue}</dd>
-      <dd className="lns-muted col-span-2 text-xs">{p.startNote}</dd>
-    </dl>}
-    <Button variant="primary" data-testid="start-capture" disabled={!adapter || !decision?.allowed || !haveToken || running || working}
-      onClick={() => void run(() => request(`${LIVE_BASE}/session/start`, { method: "POST", parse: ignoreBody,
-        body: { interface: selected, consent: token!.token } }), () => setToken(null))}>{c.start}</Button>
     {error && <Notice tone="warning"><span data-testid="control-error" data-code={error}>{t.errors[error] ?? error}</span></Notice>}
   </section>;
 }

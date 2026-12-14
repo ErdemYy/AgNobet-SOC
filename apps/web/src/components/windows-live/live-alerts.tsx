@@ -23,6 +23,7 @@ const L = {
     sourceNote: { live: "Raised from the authorised live capture.", lab_live: "Real packets from the isolated virtual lab (Npcap loopback, 127.77.0.0/24). Not a physical network; never counted as live.", offline_replay: "Replay of a fixed labelled capture. Never counted as live." },
     status: { new: "New", acknowledged: "Reviewed", false_positive: "False positive", closed: "Closed" },
     actions: { acknowledged: "Mark reviewed", false_positive: "False positive", closed: "Close" },
+    unverified: "Unverified", unverifiedNote: "This detector has not yet been verified on a real network: check before acting.",
     gate: { research_only: "Research only", shadow_ready: "Shadow", live_candidate: "Live candidate", live_verified: "Live verified", blocked: "Blocked" },
     severity: { info: "Info", low: "Low", medium: "Medium", high: "High", critical: "Critical" },
     open: "Open", total: "Total", lastAlert: "Last alert", none: "—",
@@ -51,6 +52,7 @@ const L = {
     sourceNote: { live: "Yetkili canlı yakalamadan üretildi.", lab_live: "İzole sanal laboratuvardan (Npcap loopback, 127.77.0.0/24) gerçek paketler. Fiziksel ağ değildir; asla canlı sayılmaz.", offline_replay: "Sabit, etiketli kaydın yeniden oynatımı. Asla canlı sayılmaz." },
     status: { new: "Yeni", acknowledged: "İncelendi", false_positive: "Yanlış pozitif", closed: "Kapatıldı" },
     actions: { acknowledged: "İncelendi olarak işaretle", false_positive: "Yanlış pozitif", closed: "Kapat" },
+    unverified: "Doğrulanmamış", unverifiedNote: "Bu dedektör gerçek ağda henüz doğrulanmadı: harekete geçmeden önce kontrol edin.",
     gate: { research_only: "Yalnız araştırma", shadow_ready: "Shadow", live_candidate: "Canlı aday", live_verified: "Canlı doğrulandı", blocked: "Engelli" },
     severity: { info: "Bilgi", low: "Düşük", medium: "Orta", high: "Yüksek", critical: "Kritik" },
     open: "Açık", total: "Toplam", lastAlert: "Son alarm", none: "—",
@@ -238,6 +240,7 @@ function AlertRow({ alert: a, locale, busy, onTransition }: {
       <SeverityMarker severity={a.severity} labels={t.severity} testId="ids-alert-severity" />
       <Chip tone="muted">{a.category}</Chip>
       <Chip tone={a.status === "new" ? "warning" : "muted"} testId="ids-alert-status" data={a.status}>{t.status[a.status]}</Chip>
+      {!a.liveVerified && <span title={t.unverifiedNote}><Chip tone="muted" testId="ids-alert-unverified">{t.unverified}</Chip></span>}
     </div>
     <p className="font-medium">{a.attackType} <span className="font-mono text-xs text-muted">{a.rule}</span></p>
     <p className="text-sm">{locale === "tr" ? a.reason.tr : a.reason.en}</p>

@@ -38,7 +38,7 @@ def udp_flood(n=N, sources=10, start=FLOOD_AT):
 
 def test_unanswered_udp_flood_is_a_shadow_signal_without_tcp_syn():
     signals, _ = run(history() + udp_flood())
-    assert [(s["rule"], s["gate"]) for s in signals] == [("unanswered_udp_rate", "shadow_ready")]
+    assert [(s["rule"], s["gate"]) for s in signals] == [("unanswered_udp_rate", "live_candidate")]
     s = signals[0]
     assert s["_raw"]["dst"] == TARGET and s["metrics"]["visibleSources"] == 10 and s["metrics"]["udpReplies"] == 0
     assert s["metrics"]["shadowOnly"] is True and s["mitre"] == ["T1498.001"]
@@ -114,8 +114,8 @@ def test_single_source_flood_still_needs_tcp_syn_and_matrix_stays_shadow():
     assert not [s for s in p.signals if s["detector"] == "single_source_flood"]
     assert [s["rule"] for s in p.signals if s["detector"] == "udp_icmp_flood"] == ["unanswered_udp_rate"]
     spec = DETECTORS["udp_icmp_flood"]
-    assert spec["gate"] == "shadow_ready" and spec["liveAlert"] is False
-    assert {n for n, s in DETECTORS.items() if s["liveAlert"]} == {"portscan_behavior"}
+    assert spec["gate"] == "live_candidate" and spec["liveAlert"] is True
+    assert {n for n, s in DETECTORS.items() if s["liveAlert"]} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood"}
     assert live_ids.UdpIcmpFlood.seconds == 10
 
 

@@ -44,7 +44,9 @@ def rules(signals, detector=None):
 # ------------------------------------------------------------------ acceptance matrix
 def test_only_the_narrow_portscan_rule_may_alert():
     alerting = {name for name, spec in DETECTORS.items() if spec["liveAlert"]}
-    assert alerting == {"portscan_behavior"}
+    # Owner decision (2026-12-14): every deterministic detector alerts live; models stay out.
+    assert alerting == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood"}
+    assert all(DETECTORS[n]["acceptance"]["liveVerified"] is False for n in alerting - {"portscan_behavior"})
     assert DETECTORS["portscan_behavior"]["gate"] == "live_candidate"
     assert not any(spec["acceptance"]["liveVerified"] for spec in DETECTORS.values())
     assert DETECTORS["ddos_relative_window"]["gate"] == "shadow_ready"
@@ -171,8 +173,8 @@ def test_engine_gates_sources_and_shadow_detectors(tmp_path):
     engine = AlertEngine(tmp_path / "alerts.json")
     assert engine.ingest(scan_signal(source="lab_simulation"))["decision"] == "rejected_source"
     ssh = feed(pipe(), [(1_700_000_000.0 + i * 4, kit.frame("10.9.0.44", "10.9.0.22", 43000 + i, 22)) for i in range(12)])[0]
-    assert engine.ingest(ssh)["decision"] == "shadow"
-    assert engine.list()["total"] == 0 and engine.summary()["shadowObservations"][0]["liveAlert"] is False
+    assert engine.ingest(ssh)["decision"] == "alerted"                  # SSH guessing alerts live (unverified)
+    assert engine.list()["total"] == 1
     first = engine.ingest(scan_signal())
     assert first["decision"] == "alerted"
     alert = engine.get(first["alertId"])
@@ -182,7 +184,7 @@ def test_engine_gates_sources_and_shadow_detectors(tmp_path):
         assert alert[field] not in (None, "", [], {}), field
     assert alert["source"] == "offline_replay" and alert["liveVerified"] is False and alert["isSynthetic"] is False
     summary = engine.summary()["alerts"]
-    assert summary["live"]["total"] == 0 and summary["offline_replay"]["total"] == 1
+    assert summary["live"]["total"] == 0 and summary["offline_replay"]["total"] == 2   # SSH guessing + the scan
 
 
 def test_dedup_cooldown_duplicate_evidence_and_false_positive_suppression(tmp_path):
@@ -321,7 +323,7 @@ def test_cicids2017_portscan_alerts_and_dos_ddos_do_not():
     for case in ("dos", "ddos"):
         assert not [s for s in found[case] if s["detector"] == "portscan_behavior"]
     floods = [s for s in found["ddos"] if s["detector"] == "single_source_flood"]
-    assert floods and all(DETECTORS[s["detector"]]["liveAlert"] is False for s in floods)
+    assert floods and all(DETECTORS[s["detector"]]["acceptance"]["liveVerified"] is False for s in floods)
 
 
 # ------------------------------------------------------------------ HTTP contract

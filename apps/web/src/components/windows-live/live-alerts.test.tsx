@@ -156,6 +156,8 @@ describe("LiveAlerts", () => {
     const badge = row.getByTestId("ids-alert-source");
     expect(badge).toHaveAttribute("data-value", source);
     expect(badge.textContent).toBe(badgeText);
+    // A detector not yet verified on a real network says so on every alert.
+    expect(row.getByTestId("ids-alert-unverified").textContent).toBe(locale === "tr" ? "Doğrulanmamış" : "Unverified");
     // Only a physical live capture gets the live (primary) tone.
     expect(badge.className.includes("text-[#8299ff]")).toBe(source === "live");
     // The detector gate is a labelled detail field, never a badge beside the source.

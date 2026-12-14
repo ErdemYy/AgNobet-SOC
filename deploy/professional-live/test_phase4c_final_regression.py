@@ -17,10 +17,9 @@ HISTORICAL = Path(__file__).resolve().parents[2] / "docs/evidence/claude-full-co
 
 
 def test_phase5b_detection_states_are_preserved():
-    assert {n for n, s in DETECTORS.items() if s["liveAlert"]} == {"portscan_behavior"}
+    assert {n for n, s in DETECTORS.items() if s["liveAlert"]} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood"}
     assert DETECTORS["portscan_behavior"]["gate"] == "live_candidate"
-    for shadow in ("udp_icmp_flood", "ddos_relative_window", "single_source_flood", "beacon_periodicity"):
-        assert DETECTORS[shadow]["gate"] == "shadow_ready" and DETECTORS[shadow]["liveAlert"] is False
+    assert DETECTORS["ddos_relative_window"]["gate"] == "shadow_ready"
     assert DETECTORS["ctu13_botnet_model"]["gate"] == "blocked"
     assert ie.LAB_LIVE_PUBLISH_ENABLED is False and soc_engine.LAB_LIVE_RUNS_ENABLED is False
 

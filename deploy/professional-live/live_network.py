@@ -51,7 +51,10 @@ PHYSICAL_LIVE_ACCEPTED = False
 PHYSICAL_PURPOSE = "physical_live_monitoring"
 MODES = ("real_live", "isolated_lab", "recorded_demo")
 SCOPE_KINDS = ("own_home_network", "own_lab_network", "written_permission")
-SUPPORTED_CATEGORIES = ("Private",)
+# Any Windows network category may be monitored (owner decision, 2026-12-14): the user's authorization statement,
+# not the Windows Private/Public label, says whether they may watch this network. The capture is still passive and
+# sees only what this computer's adapter receives. "Unknown" (no profile, no identity) is still refused.
+SUPPORTED_CATEGORIES = ("Private", "Public", "DomainAuthenticated")
 AUTH_MAX_MINUTES = 30            # a network authorization is short-lived and covers one physical session
 AUTH_DEFAULT_MINUTES = 5
 MAX_AUTHORIZATIONS = 100
@@ -327,13 +330,13 @@ def running_physical_check(authorization, network) -> str | None:
     """Whether a *running* physical capture may continue, given its current authorization and adapter network.
 
     ``network`` is ``Capture.current_network``: ``None`` when the adapter is gone or down. Returns the stop reason or
-    ``None``. Nothing is relaxed: the same Private / fingerprint rules as the start gates."""
+    ``None``. The same category / fingerprint rules as the start gates: a different network stops the capture."""
     if authorization is None:
         return "authorization_expired"
     if network is None:
         return "adapter_unavailable"
     if network.get("category") not in (*SUPPORTED_CATEGORIES, "Unknown"):
-        return "network_category_not_private"       # Windows now reports Public / DomainAuthenticated
+        return "network_category_not_private"       # Windows reports no usable profile
     if network.get("category") == "Unknown" or not network.get("fingerprint") or not hmac.compare_digest(
             str(authorization.get("networkFingerprint")), str(network.get("fingerprint"))):
         return "network_changed"

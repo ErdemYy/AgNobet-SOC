@@ -210,7 +210,7 @@ describe("Live Network Studio (Phase 4K)", () => {
     const snap = idle({ adapters: [
       { id: PHYSICAL_ID, name: "Wi-Fi", kind: "physical", ready: true, network: { category: "Public", tag: "a1b2c3d4" },
         decision: { allowed: false, kind: "physical", physicalLive: "BLOCKED",
-          reasons: ["network_category_not_private", "network_authorization_required", "physical_live_not_accepted"] } },
+          reasons: ["network_authorization_required", "physical_live_not_accepted"] } },
       { id: LAB_ID, name: "AğNöbet virtual lab", kind: "isolated_lab", ready: true, decision: { allowed: true, kind: "isolated_lab", reasons: [] } },
     ] });
     const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) });
@@ -218,15 +218,13 @@ describe("Live Network Studio (Phase 4K)", () => {
     fireEvent.click(await screen.findByTestId("adapter-physical"));
     const gates = screen.getByTestId("start-gates");
     expect(gates).toHaveAttribute("data-allowed", "false");
-    expect(gates.querySelectorAll("[data-reason]")).toHaveLength(3);
+    expect(gates.querySelectorAll("[data-reason]")).toHaveLength(2);
     expect(gates).toHaveTextContent("Fiziksel canlı izleme ürün ayarında kapalı");
     expect(screen.getByTestId("physical-live-state")).toHaveAttribute("data-value", "BLOCKED");
-    expect(screen.getByTestId("start-capture")).toBeDisabled();
-    expect(screen.getByTestId("create-physical-consent")).toBeDisabled();                     // not even after confirming
-    expect(screen.getByTestId("save-authorization")).toBeDisabled();                          // attestations unticked
+    fireEvent.click(screen.getByTestId("attest-all"));
+    expect(screen.getByTestId("start-physical")).toBeDisabled();                             // the product switch is off
     expect(posts(fetch)).toEqual([]);
   });
-
   it("says why no adapter is listed: administrator rights, not a missing Wi-Fi", async () => {
     const base = idle();
     const snap = idle({ session: { ...base.session, dependency: "administrator_required" } });
@@ -248,7 +246,7 @@ describe("Live Network Studio (Phase 4K)", () => {
     }
   });
 
-  it("starts the isolated lab only with a fresh single-use consent and never shows the token", async () => {
+  it("starts the isolated lab in one click with a fresh single-use consent and never shows the token", async () => {
     const snap = idle({ adapters: [{ id: LAB_ID, name: "AğNöbet virtual lab", kind: "isolated_lab", ready: true,
       decision: { allowed: true, kind: "isolated_lab", reasons: [] } }] });
     const fetch = stubFetch({
@@ -258,16 +256,13 @@ describe("Live Network Studio (Phase 4K)", () => {
     });
     renderWithSession(<LiveNetworkStudio locale="en" />, "admin", fetch);
     fireEvent.click(await screen.findByTestId("adapter-isolated_lab"));
-    expect(screen.getByTestId("start-capture")).toBeDisabled();
-    fireEvent.click(screen.getByTestId("create-lab-consent"));
-    await screen.findByTestId("consent-ready");
-    expect(document.body.textContent).not.toContain("t".repeat(43));
-    fireEvent.click(screen.getByTestId("start-capture"));
+    expect(posts(fetch)).toEqual([]);
+    fireEvent.click(screen.getByTestId("start-lab"));
     await waitFor(() => expect(posts(fetch).map(p => p[0])).toEqual(["/api/v1/windows/live/consents", "/api/v1/live/session/start"]));
+    expect(document.body.textContent).not.toContain("t".repeat(43));
     expect(posts(fetch)[0]![1]).toMatchObject({ purpose: "virtual_lab_portscan", interface: LAB_ID, noRawPcap: true, condition: null });
     expect(posts(fetch)[1]![1]).toEqual({ interface: LAB_ID, consent: "t".repeat(43) });
   });
-
   const physicalRow = (reasons: string[], allowed = false) => ({ id: PHYSICAL_ID, name: "Wi-Fi", kind: "physical" as const, ready: true,
     network: { category: "Private", tag: "a1b2c3d4" }, decision: { allowed, kind: "physical" as const, physicalLive: allowed ? "ACCEPTED" : "BLOCKED", reasons } });
 
@@ -305,31 +300,38 @@ describe("Live Network Studio (Phase 4K)", () => {
     await waitFor(() => expect(posts(fetch)).toEqual([["/api/v1/live/settings/physical", { enabled: false }]]));
   });
 
-  it("creates a network authorization only when all six statements are ticked, 5 minutes by default, 30 at most", async () => {
+  it("one user tick covers all six statements; start is off until it is ticked; 5 minutes by default, 30 at most", async () => {
     const snap = idle({ authorization: { ...idle().authorization, physicalLive: "ACCEPTED" },
       adapters: [physicalRow(["network_authorization_required"])] });
     const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap),
-      "POST /api/v1/live/authorizations": () => json(201, { id: "a1", state: "active" }) });
+      "POST /api/v1/live/authorizations": () => json(201, { id: "a1", state: "active" }),
+      "POST /api/v1/windows/live/consents": () => json(201, { id: "c1", token: "p".repeat(43), state: "active" }),
+      "POST /api/v1/live/session/start": () => json(200, {}) });
     renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", fetch);
     fireEvent.click(await screen.findByTestId("adapter-physical"));
     const minutes = screen.getByTestId("auth-minutes") as HTMLSelectElement;
     expect(minutes.value).toBe("5");
     expect(Array.from(minutes.options).map(o => Number(o.value))).toEqual([5, 10, 15, 20, 30]);
-    fireEvent.change(screen.getByLabelText("Kapsam açıklaması"), { target: { value: "Evimdeki kendi Wi-Fi ağım" } });
-    const save = screen.getByTestId("save-authorization");
     const ids = ["networkOwnerOrAdministrator", "ownTrustedPrivateNetwork", "householdInformed", "passiveMetadataOnly",
       "noContentInspection", "revocableAnyTime"];
-    expect(within(screen.getByTestId("attestations")).getAllByRole("checkbox")).toHaveLength(6);
-    for (const id of ids.slice(0, 5)) { fireEvent.click(screen.getByTestId(`attest-${id}`)); expect(save).toBeDisabled(); }
-    expect(screen.getByText("Bu ağdaki diğer kullanıcıları bilgilendirdim.")).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("attest-revocableAnyTime"));
-    expect(save).toBeEnabled();
-    fireEvent.click(save);
-    await waitFor(() => expect(posts(fetch)).toHaveLength(1));
-    expect(posts(fetch)[0]).toEqual(["/api/v1/live/authorizations", { interface: PHYSICAL_ID, scopeKind: "own_home_network",
-      scope: "Evimdeki kendi Wi-Fi ağım", durationMinutes: 5, attestations: Object.fromEntries(ids.map(i => [i, true])) }]);
+    const box = screen.getByTestId("attestations");
+    expect(within(box).getAllByRole("checkbox")).toHaveLength(1);
+    expect(within(box).getAllByRole("listitem")).toHaveLength(6);                             // every statement shown
+    expect(box).toHaveTextContent("Bu ağdaki diğer kullanıcıları bilgilendirdim.");
+    const start = screen.getByTestId("start-physical");
+    expect(start).toBeDisabled();
+    fireEvent.click(screen.getByTestId("attest-all"));
+    expect(start).toBeEnabled();
+    expect(posts(fetch)).toEqual([]);                                                          // ticking posts nothing
+    fireEvent.click(start);
+    await waitFor(() => expect(posts(fetch).map(p => p[0])).toEqual(
+      ["/api/v1/live/authorizations", "/api/v1/windows/live/consents", "/api/v1/live/session/start"]));
+    expect(posts(fetch)[0]![1]).toEqual({ interface: PHYSICAL_ID, scopeKind: "own_home_network",
+      scope: "Kendi ev ağım", durationMinutes: 5, attestations: Object.fromEntries(ids.map(i => [i, true])) });
+    expect(posts(fetch)[1]![1]).toMatchObject({ purpose: "physical_live_monitoring", durationMinutes: 5, noRawPcap: true });
+    expect(posts(fetch)[2]![1]).toEqual({ interface: PHYSICAL_ID, consent: "p".repeat(43) });
+    expect(document.body.textContent).not.toContain("p".repeat(43));
   });
-
   it("keeps Revoke visible for an active authorization, also while a physical session runs", async () => {
     const base = idle();
     const snap = idle({ mode: "real_live",
@@ -348,35 +350,21 @@ describe("Live Network Studio (Phase 4K)", () => {
     await waitFor(() => expect(posts(fetch).map(p => p[0])).toEqual(["/api/v1/live/authorizations/auth-1/revoke"]));
   });
 
-  it("shows adapter, network, duration and limits before Start and posts nothing until Start is pressed", async () => {
-    const snap = idle({ authorization: { ...idle().authorization, physicalLive: "ACCEPTED" }, adapters: [physicalRow([], true)] });
-    const fetch = stubFetch({
-      "GET /api/v1/live/snapshot": () => json(200, snap),
-      "POST /api/v1/windows/live/consents": () => json(201, { id: "c1", token: "p".repeat(43), state: "active" }),
-      "POST /api/v1/live/session/start": () => json(200, {}),
-    });
+  it("stops at the first refused step and says why, starting nothing", async () => {
+    const snap = idle({ authorization: { ...idle().authorization, physicalLive: "ACCEPTED" },
+      adapters: [physicalRow(["network_authorization_required"])] });
+    const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap),
+      "POST /api/v1/live/authorizations": () => json(409, { error: "network_identity_unknown" }) });
     renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", fetch);
-    expect(await screen.findByTestId("data-source")).toHaveAttribute("data-source", "preflight");
     fireEvent.click(await screen.findByTestId("adapter-physical"));
-    expect(screen.queryByTestId("start-summary")).toBeNull();
-    fireEvent.click(screen.getByText("Bu oturumu başlatmayı ayrıca onaylıyorum."));
-    fireEvent.click(screen.getByTestId("create-physical-consent"));
-    const summary = await screen.findByTestId("start-summary");
-    expect(within(summary).getByTestId("summary-adapter")).toHaveTextContent("Wi-Fi");
-    expect(summary).toHaveTextContent("Özel ağ · a1b2c3d4");
-    expect(summary).toHaveTextContent("5 dk");
-    expect(summary).toHaveTextContent("2.000.000 paket");
-    expect(summary).toHaveTextContent("Başlat'a basmadan hiçbir paket toplanmaz.");
-    expect(posts(fetch).map(p => p[0])).toEqual(["/api/v1/windows/live/consents"]);
-    expect(posts(fetch)[0]![1]).toMatchObject({ purpose: "physical_live_monitoring", durationMinutes: 5, noRawPcap: true });
-    expect(document.body.textContent).not.toContain("p".repeat(43));
-    fireEvent.click(screen.getByTestId("start-capture"));
-    await waitFor(() => expect(posts(fetch).map(p => p[0])).toEqual(["/api/v1/windows/live/consents", "/api/v1/live/session/start"]));
+    fireEvent.click(screen.getByTestId("attest-all"));
+    fireEvent.click(screen.getByTestId("start-physical"));
+    expect(await screen.findByTestId("control-error")).toHaveAttribute("data-code", "network_identity_unknown");
+    expect(posts(fetch).map(p => p[0])).toEqual(["/api/v1/live/authorizations"]);
   });
-
   it("names every fail-closed stop reason of a physical session", async () => {
     const base = idle();
-    for (const [reason, text] of [["npcap_unavailable", "Npcap hazır değil"], ["network_category_not_private", "Özel değil"],
+    for (const [reason, text] of [["npcap_unavailable", "Npcap hazır değil"], ["network_category_not_private", "profilini okuyamadı"],
       ["physical_live_not_accepted", "ürün ayarında kapalı"], ["administrator_required", "Yönetici yetkisi gerekli"]] as const) {
       const snap = idle({ session: { ...base.session, state: "stopped", reason, captureSource: "live", packets: 3 } });
       const view = renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) }));

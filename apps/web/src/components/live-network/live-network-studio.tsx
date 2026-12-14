@@ -101,6 +101,7 @@ function DataView({ snap, t, locale, mode, admin }: { snap: LiveSnapshot; t: Liv
   const title = t.titles[mode];
   const s = snap.session;
   const idle = mode === "idle";
+  const verified = new Set(snap.events.liveDetectors.filter(d => d.gate === "live_verified").map(d => d.id));
   const emptyTraffic = idle ? (s.selectedAdapter ? t.empty.noTraffic : t.empty.notStarted) : t.empty.noTraffic;
   const kpis: [string, string, string, string][] = [
     [t.kpi.pps, f.n(snap.traffic.pps), t.kpi.window, "kpi-pps"],
@@ -175,7 +176,8 @@ function DataView({ snap, t, locale, mode, admin }: { snap: LiveSnapshot; t: Liv
         {snap.events.items.length ? <ul className="lns-list">{snap.events.items.slice(0, 12).map(e => <li key={e.id} className="lns-event" data-source={e.source}>
           <span className="flex flex-wrap items-center gap-2"><Chip tone={e.severity === "high" || e.severity === "critical" ? "danger" : "warning"}>{e.severity ?? "—"}</Chip>
             <Chip tone={e.source === "live" ? "primary" : "muted"} data={e.source}>{t.sourceLabel[e.source]}</Chip>
-            <span className="font-medium">{e.attackType ?? e.detector}</span></span>
+            <span className="font-medium">{e.attackType ?? e.detector}</span>
+            {!verified.has(e.detector) && <Chip tone="muted" data="unverified">{t.unverified}</Chip>}</span>
           <span className="lns-muted text-xs">{e.detector}{e.destinationPort !== null ? ` · ${e.destinationPort}` : ""} · {f.time(e.lastSeen ?? e.firstSeen)} · ×{e.occurrences}
             {e.incidentId && <> · <Link className="lns-link" href={`/incidents/${e.incidentId}`}>{t.incident}</Link></>}</span></li>)}</ul>
           : <p className="lns-empty" data-testid="no-events">{t.empty.noEvents}</p>}

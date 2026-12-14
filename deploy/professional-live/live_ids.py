@@ -34,8 +34,10 @@ VOLATILE_EVIDENCE = frozenset(("replayId",))
 
 GATES = ("research_only", "shadow_ready", "live_candidate", "live_verified", "blocked")
 
-# Acceptance matrix. `liveAlert` is the only switch the alert engine honours. It is True only for a
-# narrow deterministic rule whose offline acceptance evidence is recorded in `acceptance`.
+# Acceptance matrix. `liveAlert` is the only switch the alert engine honours.
+# Owner decision (2026-12-14): every deterministic detector raises live alerts. Those without real-network
+# verification keep `acceptance.liveVerified: False`, which every alert carries and the UI shows as "unverified".
+# Research and blocked models stay out of live alerting.
 DETECTORS = {
     "portscan_behavior": {
         "kind": "deterministic_rule", "version": "1.0.0", "category": "reconnaissance", "attackType": "PortScan",
@@ -52,7 +54,7 @@ DETECTORS = {
     },
     "auth_abuse_rate": {
         "kind": "deterministic_rule", "version": "1.0.0", "category": "credential_access", "attackType": "suspected_auth_abuse",
-        "gate": "shadow_ready", "liveAlert": False, "mitre": ["T1110"],
+        "gate": "live_candidate", "liveAlert": True, "mitre": ["T1110"],
         "dataNeeds": ["TCP connection starts to SSH/FTP/Telnet/RDP", "FTP 530 replies inside the snaplen"],
         "observability": "Connection rate is visible. SSH/RDP login outcomes are encrypted and never inferred. FTP 530 replies are counted only when visible in plaintext.",
         "falsePositiveRisk": "Automation, monitoring probes and connection pools to the same service.",
@@ -60,7 +62,7 @@ DETECTORS = {
     },
     "beacon_periodicity": {
         "kind": "deterministic_rule", "version": "1.0.0", "category": "command_and_control", "attackType": "periodic_beacon_candidate",
-        "gate": "shadow_ready", "liveAlert": False, "mitre": ["T1071"],
+        "gate": "live_candidate", "liveAlert": True, "mitre": ["T1071"],
         "dataNeeds": ["TCP connection start times per source, destination and port"],
         "observability": "Periodic TCP connection starts are visible. Botnet identity and C&C content are not.",
         "falsePositiveRisk": "Update checks, telemetry, keep-alive polling and monitoring agents are periodic by design.",
@@ -68,7 +70,7 @@ DETECTORS = {
     },
     "dns_anomaly": {
         "kind": "deterministic_rule", "version": "1.0.0", "category": "dns", "attackType": "dns_anomaly",
-        "gate": "shadow_ready", "liveAlert": False, "mitre": ["T1071.004", "T1568.002"],
+        "gate": "live_candidate", "liveAlert": True, "mitre": ["T1071.004", "T1568.002"],
         "dataNeeds": ["Plain DNS over UDP/53 query names and response codes inside the snaplen"],
         "observability": "Plain DNS names and NXDOMAIN codes are visible. DNS over TLS/HTTPS and truncated names are not analysed.",
         "falsePositiveRisk": "CDN and cloud generated names, security products issuing encoded lookups.",
@@ -76,7 +78,7 @@ DETECTORS = {
     },
     "outbound_volume": {
         "kind": "deterministic_rule", "version": "1.0.0", "category": "exfiltration", "attackType": "large_outbound_transfer",
-        "gate": "shadow_ready", "liveAlert": False, "mitre": ["T1041"],
+        "gate": "live_candidate", "liveAlert": True, "mitre": ["T1041"],
         "dataNeeds": ["IP total length per direction between an internal and an external host"],
         "observability": "Byte volume and direction are visible. Content and intent are not.",
         "falsePositiveRisk": "Backups, cloud sync and uploads.",
@@ -84,7 +86,7 @@ DETECTORS = {
     },
     "single_source_flood": {
         "kind": "deterministic_rule", "version": "1.0.0", "category": "availability", "attackType": "single_source_dos_candidate",
-        "gate": "shadow_ready", "liveAlert": False, "mitre": ["T1498", "T1499"],
+        "gate": "live_candidate", "liveAlert": True, "mitre": ["T1498", "T1499"],
         "dataNeeds": ["Packet rate per visible source and target"],
         "observability": "Rate floods from one visible address. NAT can merge many senders into one address; low-rate DoS (slowloris) is not visible by rate.",
         "falsePositiveRisk": "Bulk transfers and streaming between two hosts.",
@@ -92,7 +94,7 @@ DETECTORS = {
     },
     "udp_icmp_flood": {
         "kind": "deterministic_rule", "version": "0.1.0", "category": "availability", "attackType": "udp_icmp_flood_candidate",
-        "gate": "shadow_ready", "liveAlert": False, "mitre": ["T1498.001"],
+        "gate": "live_candidate", "liveAlert": True, "mitre": ["T1498.001"],
         "dataNeeds": ["Both directions of UDP/ICMP traffic for the target", "30 s of conversation history before judging"],
         "observability": "Unanswered UDP or ICMP volume per target, independent of TCP SYN. Conversations the target opened "
                          "itself (QUIC downloads, streams it requested) are excluded. Low-rate floods below the rate floor are not visible.",
