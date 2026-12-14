@@ -94,6 +94,7 @@ def test_unreadable_profile_file_is_preserved_before_overwrite(tmp_path, monkeyp
     garbage = b"{ corrupt profile file"
     (tmp_path / name).write_bytes(garbage)
     monkeypatch.setattr(srv_mod, "API_PORT", 0)
+    monkeypatch.setattr(srv_mod, "SHOW_RECORDED_RUNS", True)    # these workflows act on the recorded runs
     srv = srv_mod.LabServer(tmp_path)
     try:
         assert srv.readiness()[0] == 503

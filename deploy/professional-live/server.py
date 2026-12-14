@@ -55,6 +55,7 @@ LIVE = "/windows/live"
 MODELS = "/windows/models"
 REPLAY = "/windows/replay"
 DEMO = "/demo"
+SHOW_RECORDED_RUNS = False
 IDS = "/windows/ids"
 IDS_REPLAY_CASES = ("portscan", "dos", "ddos")
 
@@ -147,7 +148,9 @@ class LabServer(ThreadingHTTPServer):
         self.bad_logins = deque(maxlen=5)
         self.evidence_path = profile / "model-evidence.json"
         self.evaluation = json.loads((ROOT / "evaluation.json").read_bytes()) if (ROOT / "evaluation.json").is_file() else {}
-        self.soc = LocalSocStore(profile, ROOT, self.users)
+        # The screens show this profile's own data only; the recorded reference runs stay out (owner decision,
+        # 2026-12-14: no demo data on the screens).
+        self.soc = LocalSocStore(profile, ROOT, self.users, recorded=SHOW_RECORDED_RUNS)
         # Older audit entries kept the adapter GUID; mask them with the same profile-keyed tag new entries use.
         with contextlib.suppress(OSError):
             self.soc.mask_audit_interfaces(lambda interface: adapter_tag(self.capture.network_key, interface))

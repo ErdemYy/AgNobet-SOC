@@ -291,7 +291,9 @@ export function TelemetryView({ apiUrl = "", labels, locale, initialFilters = EM
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t.states.emptyBody}</p>
                 </>
               )}
-              {overview.summary.runs_total === 0 ? (
+              {overview.summary.runs_total === 0 && process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1" ? (
+                <p className="mt-4 text-sm text-muted" data-testid="telemetry-windows-hint">{t.states.windowsHint}</p>
+              ) : overview.summary.runs_total === 0 ? (
                 <div className="mt-4 space-y-2">
                   <p className="text-sm text-muted">{t.states.labHint}</p>
                   {t.states.emptySteps.map((step) => <code key={step} className="block w-fit max-w-full break-all rounded-md border border-line bg-surface px-3 py-1.5 text-xs">{step}</code>)}

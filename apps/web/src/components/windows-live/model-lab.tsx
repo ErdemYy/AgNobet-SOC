@@ -122,7 +122,6 @@ export function ModelLab({locale}: {locale: Locale}) {
     : worker?.state === "running" ? (l ? "Tahmin çalışıyor" : "Inference running")
       : worker ? windowsState(locale, worker.state) : labels.loading;
   return <div className="mt-6 space-y-6">
-    <ReplayPanel locale={locale} />
     <Notice tone="warning" live={false}>{t.blocked}</Notice>
     {error && <Notice tone="warning">{windowsState(locale, error)}</Notice>}
     {!data && !error && <p role="status">{labels.loading}</p>}
@@ -156,7 +155,31 @@ export function ModelLab({locale}: {locale: Locale}) {
           </li>)}</ul>
         </details>}
       </Panel>
-      <Panel title={"DEMO · " + t.inference}>
+      {/* Accuracy first: the measured evaluation of the selected model. */}
+      {model && <>
+        <Panel title={t.evaluation}>
+          <p className="text-sm text-muted">{model.recomputed ? t.recomputed : t.historical} · {t.fitSource} · {model.source}</p>
+          <dl className="mt-3 text-sm">
+            <Detail label={t.testHash}>{model.dataset.files.test}</Detail>
+            <Detail label={t.modelHash}>{model.files["model.txt"]}</Detail>
+            <Detail label={t.threshold}>{n(model.threshold)}</Detail>
+            {model.recomputed && <Detail label={t.overlap}>{n(model.recomputed.test_rows_seen_in_any_fit_split)}</Detail>}
+          </dl>
+          {model.recomputed && <p className="mt-2 text-xs text-muted">{model.recomputed.split_protocol} · {t.featureAudit}</p>}
+          <Evaluation title={t.full} metrics={model.recomputed?.full ?? model.evaluation} locale={locale} />
+          {model.recomputed && <Evaluation title={t.clean} metrics={model.recomputed.unique_unseen_features} locale={locale} />}
+          <details className="mt-4 text-sm"><summary>{t.importance} · {n(model.explanations.rows)}</summary>
+            <dl>{Object.entries(model.explanations.mean_abs_shap).sort((a, b) => b[1] - a[1]).map(([key, v]) =>
+              <Detail key={key} label={key}>{n(v)}</Detail>)}</dl>
+          </details>
+        </Panel>
+      </>}
+      {/* Trying a model on a synthetic sample, the validation lab and training evidence: folded away. */}
+      <details className="soc-panel card-surface" data-testid="model-lab-tools">
+        <summary className="cursor-pointer font-medium">{t.tools}</summary>
+        <div className="mt-4 space-y-6">
+      <ReplayPanel locale={locale} />
+      <Panel title={t.inference}>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="text-sm">{t.model}<select className={CONTROL} value={modelId} disabled={busy}
             onChange={e => {setModelId(e.target.value); setResult(null);}}>
@@ -268,22 +291,6 @@ export function ModelLab({locale}: {locale: Locale}) {
             <dl>{Object.entries(model.training.params).map(([key, v]) => <Detail key={key} label={key}>{String(v)}</Detail>)}</dl>
           </details>
         </Panel>
-        <Panel title={t.evaluation}>
-          <p className="text-sm text-muted">{model.recomputed ? t.recomputed : t.historical} · {t.fitSource} · {model.source}</p>
-          <dl className="mt-3 text-sm">
-            <Detail label={t.testHash}>{model.dataset.files.test}</Detail>
-            <Detail label={t.modelHash}>{model.files["model.txt"]}</Detail>
-            <Detail label={t.threshold}>{n(model.threshold)}</Detail>
-            {model.recomputed && <Detail label={t.overlap}>{n(model.recomputed.test_rows_seen_in_any_fit_split)}</Detail>}
-          </dl>
-          {model.recomputed && <p className="mt-2 text-xs text-muted">{model.recomputed.split_protocol} · {t.featureAudit}</p>}
-          <Evaluation title={t.full} metrics={model.recomputed?.full ?? model.evaluation} locale={locale} />
-          {model.recomputed && <Evaluation title={t.clean} metrics={model.recomputed.unique_unseen_features} locale={locale} />}
-          <details className="mt-4 text-sm"><summary>{t.importance} · {n(model.explanations.rows)}</summary>
-            <dl>{Object.entries(model.explanations.mean_abs_shap).sort((a, b) => b[1] - a[1]).map(([key, v]) =>
-              <Detail key={key} label={key}>{n(v)}</Detail>)}</dl>
-          </details>
-        </Panel>
       </>}
       {history.length > 0 && <Panel title={t.history}>
         <ul className="text-sm">{history.slice(0, 10).map(row => <li key={row.id} className="soc-system-row flex-wrap">
@@ -292,6 +299,8 @@ export function ModelLab({locale}: {locale: Locale}) {
           <span>{row.prediction} · {n(row.probability)}</span>
         </li>)}</ul>
       </Panel>}
+        </div>
+      </details>
     </>}
   </div>;
 }

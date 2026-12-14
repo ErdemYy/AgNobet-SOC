@@ -214,14 +214,15 @@ export function LiveAlerts({ locale }: { locale: Locale }) {
     {status && <GateMatrix status={status} locale={locale} />}
     {status && <ShadowList status={status} locale={locale} />}
 
-    {isAdmin && <div className="space-y-2 rounded-md border border-line p-3" data-testid="ids-replay">
+    {/* Shown only when this package carries at least one replay capture: no dead buttons. */}
+    {isAdmin && status && REPLAY_CASES.some((c) => status.replayAvailable[c]) && <div className="space-y-2 rounded-md border border-line p-3" data-testid="ids-replay">
       <h3 className="font-medium">{t.replay}</h3>
       <p className="text-sm text-muted">{t.replayNote}</p>
       <div className="flex flex-wrap gap-2">
         {REPLAY_CASES.map((c) => <Button key={c} loading={busy === `replay:${c}`} disabled={busy !== "" || status?.replayAvailable[c] === false}
           onClick={() => void replay(c)} data-testid={`ids-replay-${c}`} data-available={status ? String(status.replayAvailable[c]) : undefined}>{c}</Button>)}
       </div>
-      {status && REPLAY_CASES.some((c) => !status.replayAvailable[c]) && <Notice tone="warning" testId="ids-replay-not-distributed">{t.notDistributed}</Notice>}
+      {REPLAY_CASES.some((c) => !status.replayAvailable[c]) && <Notice tone="warning" testId="ids-replay-not-distributed">{t.notDistributed}</Notice>}
       {replayNote && <Notice testId="ids-replay-result">{replayNote}</Notice>}
     </div>}
   </section>;

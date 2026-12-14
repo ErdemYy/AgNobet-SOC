@@ -232,13 +232,13 @@ def _atomic_write_json(path: Path, payload) -> None:
             os.unlink(tmp)
 
 
-def _discover_run_dirs(root: Path, extra: tuple[Path, ...] = ()) -> list[Path]:
+def _discover_run_dirs(root: Path, extra: tuple[Path, ...] = (), *, bundled: bool = True) -> list[Path]:
     candidates = [
         root / "ids_runs",
         *extra,
         REPO_ROOT / "data" / "e2e-test" / "runs" / "ed147e2d03dc43b58c31e93847e42f47",
         REPO_ROOT / "data" / "runs" / "596049a42fd34173b3c3377437254190",
-    ]
+    ] if bundled else list(extra)
     found = []
     seen_runs = set()
     for path in candidates:
@@ -1211,7 +1211,9 @@ def _correlate_incidents(signals: list[dict]):
 class LocalSocStore:
     """Thread-safe, profile-persisted SOC store backing all core SOC routes."""
 
-    def __init__(self, profile: Path, root: Path, initial_users: dict):
+    def __init__(self, profile: Path, root: Path, initial_users: dict, *, recorded: bool = True):
+        """``recorded=False``: the screens show only this profile's own data (live alerts, lab and own engine
+        runs); the recorded reference runs shipped with the package are not loaded."""
         self.profile = profile
         self.root = root
         self.lock = threading.RLock()
@@ -1226,7 +1228,9 @@ class LocalSocStore:
         self.events_by_id = {}
         # Runs published by the real offline engines from this Windows profile (Faz 4A).
         self.engine_runs_dir = profile / "engine_runs"
-        for run_dir in _discover_run_dirs(root, (self.engine_runs_dir,)):
+        run_dirs = _discover_run_dirs(root, (self.engine_runs_dir,)) if recorded else _discover_run_dirs(
+            self.profile / ".no-recorded-runs", (self.engine_runs_dir,), bundled=False)
+        for run_dir in run_dirs:
             run_item, run_events = _parse_run_events(run_dir)
             self.runs[run_item["id"]] = run_item
             self.events.extend(run_events)

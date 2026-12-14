@@ -18,13 +18,16 @@ export default async function LivePage() {
     <PageHeading eyebrowIndex="T.02" eyebrow={local} title={t.studio} lead={t.lead} />
     <LiveNetworkStudio locale={locale} />
     <div className="mt-8 space-y-6">
-      <details className="soc-panel card-surface" data-testid="research-details">
-        <summary className="cursor-pointer font-medium">{t.research}</summary>
-        <div className="mt-4"><LiveNetwork locale={locale} research /></div>
-      </details>
-      <CaptureSpoolPanel labels={getDictionary(locale).sensors} never={getDictionary(locale).sensors.never} />
       <LiveAlerts locale={locale} />
-      <MeasurementPanel locale={locale} />
+      {/* Research and measurement tools stay available, folded away so the screen stays calm. */}
+      <details className="soc-panel card-surface" data-testid="research-details">
+        <summary className="cursor-pointer font-medium">{t.advanced}</summary>
+        <div className="mt-4 space-y-6">
+          <LiveNetwork locale={locale} research />
+          <CaptureSpoolPanel labels={getDictionary(locale).sensors} never={getDictionary(locale).sensors.never} />
+          <MeasurementPanel locale={locale} />
+        </div>
+      </details>
     </div>
   </ProtectedFrame>;
 }

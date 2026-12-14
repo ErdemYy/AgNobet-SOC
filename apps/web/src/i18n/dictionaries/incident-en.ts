@@ -147,7 +147,7 @@ export const incidentEn: typeof incidentTr = {
     loading: "Loading incidents…",
     states: {
       emptyTitle: "No incidents yet",
-      emptyBody: "No cases are visible. On a fresh setup, start with the synthetic sample in Telemetry. If detection signals exist, check the correlation worker's progress.",
+      emptyBody: "No cases are visible. Cases open here once a monitoring session or a lab scan produces related detections.",
       noMatchTitle: "No matching incidents",
       noMatchBody: "No incident matches the selected filters. Expand the date range or reset the filters.",
       errorTitle: "Incidents could not be loaded",

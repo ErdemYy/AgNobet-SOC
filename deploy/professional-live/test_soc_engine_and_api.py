@@ -316,6 +316,7 @@ def test_http_server_soc_endpoints_rbac_csrf_and_workflows(tmp_path, monkeypatch
 
     # Bind to an ephemeral free port to avoid colliding with any running instance
     monkeypatch.setattr(srv_mod, "API_PORT", 0)
+    monkeypatch.setattr(srv_mod, "SHOW_RECORDED_RUNS", True)    # these workflows act on the recorded runs
     srv = srv_mod.LabServer(tmp_path)
     port = srv.server_address[1]
     monkeypatch.setattr(srv_mod, "API_HOST", f"127.0.0.1:{port}")
@@ -435,3 +436,18 @@ def test_http_server_soc_endpoints_rbac_csrf_and_workflows(tmp_path, monkeypatch
         srv.model_runtime.close()
         srv.capture.stop("test_done")
 
+
+
+def test_the_screens_carry_no_recorded_demo_data_by_default(tmp_path, monkeypatch):
+    """Owner decision (2026-12-14): a fresh profile shows no recorded reference runs, only its own data."""
+    import server as srv_mod
+
+    monkeypatch.setattr(srv_mod, "API_PORT", 0)
+    assert srv_mod.SHOW_RECORDED_RUNS is False
+    srv = srv_mod.LabServer(tmp_path)
+    try:
+        assert srv.soc.runs == {} and srv.soc.events == [] and srv.soc.signals == []
+        assert list(srv.soc.incidents_by_id) == []
+    finally:
+        srv.server_close()
+        srv.model_runtime.close()

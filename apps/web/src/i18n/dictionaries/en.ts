@@ -144,6 +144,7 @@ export const en: Dictionary = {
       emptyTitle: "No observations yet",
       emptyBody:
         "There are no telemetry records in this workspace yet.",
+      windowsHint: "Data appears here once a monitoring session runs in Live Network Monitoring or a lab scan runs in Demo Studio.",
       emptySteps: ["uv run --locked python -m scripts.v1_local_acceptance --prepare-images"],
       labHint: "With Docker running, start the synthetic PCAP check from the repository root. The command prints the path to the disposable lab's JSON results.",
       localImportHint: "To populate this workspace, follow the README steps for local PCAP analysis and persistence. Refresh Telemetry once processing finishes.",

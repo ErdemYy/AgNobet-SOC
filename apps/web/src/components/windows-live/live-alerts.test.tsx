@@ -214,18 +214,19 @@ describe("LiveAlerts", () => {
     await waitFor(() => expect(screen.getByTestId("ids-source-offline_replay")).toHaveAttribute("aria-selected", "true"));
   });
 
-  it.each([["en", /Not distributed/], ["tr", /dağıtıma dahil değil/]] as const)(
-    "disables replays whose CIC excerpt is not distributed and says why (%s)", async (locale, text) => {
-      const post = vi.fn(() => json(200, {}));
-      const fetch = routes({
-        "GET /api/v1/windows/ids": () => json(200, status({ replayAvailable: { portscan: false, dos: false, ddos: false } })),
-        "POST /api/v1/windows/ids/replay": post,
-      });
-      renderWithSession(<LiveAlerts locale={locale} />, "admin", fetch);
-      expect(await screen.findByTestId("ids-replay-not-distributed")).toHaveTextContent(text);
-      for (const c of ["portscan", "dos", "ddos"]) expect(screen.getByTestId(`ids-replay-${c}`)).toBeDisabled();
-      expect(post).not.toHaveBeenCalled();
-    });
+  it("hides the replay controls when the package carries no replay capture, and says why when some are missing", async () => {
+    const none = routes({ "GET /api/v1/windows/ids": () => json(200, status({ replayAvailable: { portscan: false, dos: false, ddos: false } })) });
+    const view = renderWithSession(<LiveAlerts locale="tr" />, "admin", none);
+    await waitFor(() => expect(none).toHaveBeenCalled());
+    await screen.findByTestId("ids-gates");
+    expect(screen.queryByTestId("ids-replay")).toBeNull();                                     // no dead buttons
+    view.unmount();
+    const some = routes({ "GET /api/v1/windows/ids": () => json(200, status({ replayAvailable: { portscan: true, dos: false, ddos: false } })) });
+    renderWithSession(<LiveAlerts locale="tr" />, "admin", some);
+    expect(await screen.findByTestId("ids-replay-not-distributed")).toHaveTextContent(/dağıtıma dahil değil/);
+    expect(screen.getByTestId("ids-replay-dos")).toBeDisabled();
+    expect(screen.getByTestId("ids-replay-portscan")).toBeEnabled();
+  });
 
   it("treats an older status without availability as runnable and rejects a malformed one", () => {
     expect(parseIdsStatus(status())?.replayAvailable).toEqual({ portscan: true, dos: true, ddos: true });

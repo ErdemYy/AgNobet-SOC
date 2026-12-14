@@ -144,6 +144,7 @@ export const tr = {
       emptyBody:
         "Bu çalışma alanında henüz telemetri kaydı yok.",
       emptySteps: ["uv run --locked python -m scripts.v1_local_acceptance --prepare-images"],
+      windowsHint: "Veri, Canlı Ağ İzleme'de bir izleme oturumu veya Demo Studio'da bir laboratuvar taraması çalıştığında burada görünür.",
       labHint: "Docker açıkken depo kökünden sentetik PCAP kabulünü çalıştırabilirsiniz. Geçici laboratuvarın sonuçları komutun yazdırdığı JSON dosyasına kaydedilir.",
       localImportHint: "Bu çalışma alanını veriyle doldurmak için README’deki yerel PCAP analiz ve kalıcı kaydetme adımlarını uygulayın. İşleme bittiğinde Telemetriyi yenileyin.",
       noOutput: "Görülebilen analizlerden henüz kayıt gelmedi. Analiz ayrıntısındaki çalışma durumunu kontrol edin ve görünümü yenileyin.",

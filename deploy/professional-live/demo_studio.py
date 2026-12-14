@@ -318,6 +318,9 @@ class DemoStudio:
                             "origin": sorted({s["origin"] for s in signals}),
                             "detectedAt": min((s["detected_at"] for s in signals), default=None)}
                 status = "blocked" if missing else "ready"
+                # Its lab recording is here but has not been analysed in this profile yet: one click runs it.
+                if missing and rec is not None and rec["available"] and not rec["inSoc"]:
+                    status, reasons = "not_run", ["analysis_not_run"]
                 if sc.get("liveShadow") and status == "ready":
                     status, reasons = "limited", [*reasons, "live_detector_shadow_only"]
             elif sc["kind"] == "normal":
@@ -330,7 +333,8 @@ class DemoStudio:
                             "behaviouralSignals": len(behavioural),
                             "signatureCanary": len(fired) - len(behavioural)}
                 if not fixture:
-                    status, reasons = "blocked", ["baseline_run_missing"]
+                    status, reasons = ("not_run", ["analysis_not_run"]) if rec is not None and rec["available"] \
+                        else ("blocked", ["baseline_run_missing"])
                 elif behavioural:
                     status, reasons = "blocked", ["baseline_not_negative"]
                 else:
@@ -340,7 +344,7 @@ class DemoStudio:
                 verified = {"incidents": len(incidents), "signals": len(self.soc.signals),
                             "events": len(self.soc.events),
                             "status": dict(Counter(i["status"] for i in incidents))}
-                status = "ready" if incidents else "blocked"
+                status = "ready" if incidents else "not_run"
                 reasons = [] if incidents else ["no_incidents"]
             elif sc["kind"] == "shadow":
                 evidence = REPO / sc["evidence"]

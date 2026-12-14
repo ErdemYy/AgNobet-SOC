@@ -419,3 +419,13 @@ def test_a_users_own_cic_copy_is_reported_available_but_still_not_for_offline_en
     assert checks["external_recordings"]["detail"]["available"] == ["cicids2017-portscan"]
     with pytest.raises(ds.DemoError, match="recording_not_for_offline_engines"):
         d.analyze_recording("cicids2017-portscan")
+
+
+def test_without_recorded_runs_a_present_recording_is_not_run_yet_rather_than_blocked(tmp_path, fixture_root):
+    """No demo data on the screens (2026-12-14): an empty profile says "run it", not "blocked"."""
+    soc = LocalSocStore(tmp_path / "profile", APP, _make_users(), recorded=False)
+    by = {s["id"]: s for s in studio(tmp_path, soc=soc, roots=fixture_root).catalog()["scenarios"]}
+    assert by["05"]["status"] == "not_run" and by["05"]["reasons"] == ["analysis_not_run"]
+    assert by["08"]["status"] == "not_run"
+    assert by["09"]["status"] == "not_run" and by["09"]["reasons"] == ["no_incidents"]
+    assert not any(s["status"] == "ready" for s in by.values())          # nothing is ready from recorded data

@@ -83,7 +83,7 @@ export const detectEn: typeof detectTr = {
     loading: "Loading signals…",
     states: {
       emptyTitle: "No signals yet",
-      emptyBody: "No signals are visible. On a fresh setup, start with the synthetic sample in Telemetry. If observations exist, check the detection worker's progress.",
+      emptyBody: "No signals are visible. Signals appear here once a monitoring session or a lab scan produces a detection.",
       noMatchTitle: "No matching signals",
       noMatchBody: "No signal matches the selected filters. Expand the date range or reset the filters.",
       errorTitle: "Signals could not be loaded",

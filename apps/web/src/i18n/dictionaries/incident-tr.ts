@@ -150,7 +150,7 @@ export const incidentTr = {
     loading: "Olaylar yükleniyor…",
     states: {
       emptyTitle: "Henüz olay yok",
-      emptyBody: "Görülebilen bir vaka yok. İlk kurulumda Telemetri ekranındaki sentetik örnekle başlayın. Tespit sinyalleri varsa korelasyon çalışanının ilerlemesini kontrol edin.",
+      emptyBody: "Görülebilen bir vaka yok. Vakalar, bir izleme oturumu veya laboratuvar taraması ilişkili tespitler ürettiğinde burada açılır.",
       noMatchTitle: "Eşleşen olay yok",
       noMatchBody: "Seçili filtrelerle eşleşen vaka yok. Tarih aralığını genişletin veya filtreleri sıfırlayın.",
       errorTitle: "Olaylar yüklenemedi",

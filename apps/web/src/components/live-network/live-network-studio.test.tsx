@@ -49,13 +49,6 @@ function lab(): LiveSnapshot {
   });
 }
 
-const RECORDED = {
-  label: "recorded", integrity: "verified", recordedAt: "2026-12-11", schema: "agnobet-demo-recorded-v1",
-  runs: { "detection-scenarios": { classification: "lab_fixture", eventKinds: { dns: 243, flow: 464 },
-    engines: { suricata: { version: "8.0.8", status: "succeeded" }, zeek: { version: "9.0.1", status: "succeeded" } } } },
-  incidents: [{ titleTr: "Olası DNS tünelleme", titleEn: "Suspected DNS tunneling", severity: "high", detectors: ["dns_tunneling"], mitre: ["T1071.004"], signals: 1 }],
-};
-
 const posts = (fetch: ReturnType<typeof stubFetch>) =>
   fetch.mock.calls.filter(([, init]) => (init?.method ?? "GET").toUpperCase() === "POST").map(([url, init]) =>
     [new URL(String(url), "http://localhost").pathname, init?.body ? JSON.parse(String(init.body)) : null] as const);
@@ -183,17 +176,12 @@ describe("Live Network Studio (Phase 4K)", () => {
     expect(screen.getByRole("heading", { name: "Live packets/s" })).toBeInTheDocument();
   });
 
-  it.each(["tr", "en"] as const)("%s: the recorded demo view never carries a LIVE label", async (locale) => {
-    const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, idle()), "GET /api/v1/demo/recorded": () => json(200, RECORDED) });
-    renderWithSession(<LiveNetworkStudio locale={locale} />, "admin", fetch);
-    fireEvent.click(await screen.findByTestId("view-recorded"));
-    const view = await screen.findByTestId("recorded-view");
-    expect(screen.getByTestId("mode-badge")).toHaveTextContent(locale === "tr" ? "KAYITLI DEMO" : "RECORDED DEMO");
-    const studio = screen.getByTestId("live-network-studio");
-    expect(studio.textContent).not.toMatch(/\blive\b|canlı/i);
-    expect(within(view).getByText(/zeek 9\.0\.1/)).toBeInTheDocument();
-    expect(screen.queryByTestId("chart-pps")).toBeNull();                                      // no invented series
-    expect(screen.queryByTestId("session-controls")).toBeNull();
+  it("offers no recorded demo view: the screen shows only this computer's own data", async () => {
+    const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, idle()) });
+    renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", fetch);
+    await screen.findByTestId("mode-badge");
+    expect(screen.queryByTestId("view-recorded")).toBeNull();
+    expect(fetch.mock.calls.some(([url]) => String(url).includes("/demo/recorded"))).toBe(false);
   });
 
   it("gives analysts aggregates only and no capture controls", async () => {
@@ -237,7 +225,7 @@ describe("Live Network Studio (Phase 4K)", () => {
 
   it("names the stop reason when a physical capture ends because its network changed or its authorization ran out", async () => {
     const base = idle();
-    for (const [reason, text] of [["network_changed", "yetkili Özel ağda değil"], ["authorization_expired", "süresi doldu"],
+    for (const [reason, text] of [["network_changed", "yetki verilen ağda değil"], ["authorization_expired", "süresi doldu"],
       ["adapter_unavailable", "bağlantısı kesildi"]] as const) {
       const snap = idle({ session: { ...base.session, state: "stopped", reason, captureSource: "live", packets: 10 } });
       const view = renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) }));

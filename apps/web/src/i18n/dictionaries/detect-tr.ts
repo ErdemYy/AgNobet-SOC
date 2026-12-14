@@ -86,7 +86,7 @@ export const detectTr = {
     loading: "Sinyaller yükleniyor…",
     states: {
       emptyTitle: "Henüz sinyal yok",
-      emptyBody: "Görülebilen bir sinyal yok. İlk kurulumda Telemetri ekranındaki sentetik örnekle başlayın. Gözlem varsa tespit çalışanının ilerlemesini kontrol edin.",
+      emptyBody: "Görülebilen bir sinyal yok. Sinyaller, bir izleme oturumu veya laboratuvar taraması tespit ürettiğinde burada görünür.",
       noMatchTitle: "Eşleşen sinyal yok",
       noMatchBody: "Seçili filtrelerle eşleşen sinyal yok. Tarih aralığını genişletin veya filtreleri sıfırlayın.",
       errorTitle: "Sinyaller yüklenemedi",

@@ -7,44 +7,26 @@ import { Chip, Notice } from "@/components/ui/primitives";
 import type { Locale } from "@/i18n/config";
 import { liveNetworkLabels, type LiveNetworkLabels } from "@/i18n/live-network";
 import { LIVE_BASE, parseSnapshot, subscribeLive, type LiveSnapshot, type ViewMode } from "@/lib/live-network";
-import { isRec } from "@/lib/validate";
 import { SeriesChart } from "./series-chart";
 import { SessionControls } from "./session-controls";
 
 const PPS_COLOR = "#2aa7b2";   // validated (dark surface): turquoise, single series
 const BPS_COLOR = "#6f86ff";   // validated (dark surface): blue, single series
 
-type Recorded = {
-  recordedAt: string; integrity: "verified";
-  runs: Record<string, { classification: string; eventKinds: Record<string, number>; engines: Record<string, { version: string; status: string }> }>;
-  incidents: { titleTr: string; titleEn: string; severity: string; detectors: string[]; mitre: string[]; signals: number }[];
-};
-const parseRecorded = (raw: unknown): Recorded | null => isRec(raw) && raw.label === "recorded" && raw.integrity === "verified"
-  && isRec(raw.runs) && Array.isArray(raw.incidents) && typeof raw.recordedAt === "string" ? raw as unknown as Recorded : null;
-
 export function LiveNetworkStudio({ locale }: { locale: Locale }) {
   const t = liveNetworkLabels[locale];
   const { request, isAdmin } = useSession();
-  const [view, setView] = useState<"data" | "recorded">("data");
   const [snap, setSnap] = useState<LiveSnapshot | null>(null);
   const [stream, setStream] = useState<"connecting" | "stream" | "polling" | "unavailable" | "ended">("connecting");
-  const [recorded, setRecorded] = useState<Recorded | null | "error">(null);
   const poll = useCallback(async () => {
     const res = await request(`${LIVE_BASE}/snapshot`, { parse: parseSnapshot });
     return res.ok ? res.data : null;
   }, [request]);
   const refresh = useCallback(() => { void poll().then(s => { if (s) setSnap(s); }); }, [poll]);
 
-  useEffect(() => {
-    if (view !== "data") return;
-    return subscribeLive({ onSnapshot: setSnap, onState: setStream, poll });
-  }, [view, poll]);
-  useEffect(() => {
-    if (view !== "recorded" || recorded) return;
-    void request("/api/v1/demo/recorded", { parse: parseRecorded }).then(r => setRecorded(r.ok ? r.data : "error"));
-  }, [view, recorded, request]);
+  useEffect(() => subscribeLive({ onSnapshot: setSnap, onState: setStream, poll }), [poll]);
 
-  const mode: ViewMode = view === "recorded" ? "recorded_demo" : snap?.mode ?? "idle";
+  const mode: ViewMode = snap?.mode ?? "idle";
   return <div className="lns" data-testid="live-network-studio" data-mode={mode}>
     <header className="lns-banner" data-mode={mode}>
       <div className="min-w-0">
@@ -55,17 +37,11 @@ export function LiveNetworkStudio({ locale }: { locale: Locale }) {
           {t.physical.source}: {t.physical.sources[mode === "idle" ? "preflight" : mode]}</p>
       </div>
       <div className="lns-banner-side">
-        <div role="tablist" aria-label={t.view.label} className="lns-segment">
-          {(["data", "recorded"] as const).map(v => <button key={v} role="tab" type="button" aria-selected={view === v}
-            className={view === v ? "is-active" : ""} data-testid={`view-${v}`} onClick={() => setView(v)}>
-            {v === "data" ? t.view.data : t.view.recorded}</button>)}
-        </div>
-        {view === "data" && <p className="lns-muted text-xs" data-testid="stream-state" data-state={stream}>{t.stream[stream]}</p>}
+        <p className="lns-muted text-xs" data-testid="stream-state" data-state={stream}>{t.stream[stream]}</p>
       </div>
     </header>
 
-    {view === "recorded" ? <RecordedView data={recorded} t={t} locale={locale} /> :
-      <div className="lns-shell">
+    <div className="lns-shell">
         <div className="lns-main">
           {!snap ? <Notice tone={stream === "unavailable" ? "warning" : "info"}>{stream === "unavailable" ? t.stream.unavailable : t.stream.connecting}</Notice>
             : <DataView snap={snap} t={t} locale={locale} mode={snap.mode} admin={isAdmin} />}
@@ -74,7 +50,7 @@ export function LiveNetworkStudio({ locale }: { locale: Locale }) {
           <SessionControls snap={snap} t={t} onChanged={refresh} />
           {snap && <EnginePanel snap={snap} t={t} />}
         </aside>
-      </div>}
+      </div>
   </div>;
 }
 
@@ -221,33 +197,4 @@ function EnginePanel({ snap, t }: { snap: LiveSnapshot; t: LiveNetworkLabels }) 
       <li key={d.id}><Chip tone="primary" data={d.id}>{d.id}</Chip></li>)}</ul>
     <p className="lns-muted text-xs">{e.portscanOnly}</p>
   </section>;
-}
-
-function RecordedView({ data, t, locale }: { data: Recorded | null | "error"; t: LiveNetworkLabels; locale: Locale }) {
-  const f = useFormat(locale);
-  const title = t.titles.recorded_demo;
-  if (data === "error") return <Notice tone="warning">{t.recorded.unavailable}</Notice>;
-  if (!data) return <Notice tone="info">{t.stream.connecting}</Notice>;
-  const kinds: Record<string, number> = {};
-  for (const run of Object.values(data.runs)) for (const [k, v] of Object.entries(run.eventKinds)) kinds[k] = (kinds[k] ?? 0) + v;
-  const total = Object.values(kinds).reduce((a, b) => a + b, 0);
-  const engines = Object.values(data.runs).flatMap(r => Object.entries(r.engines).map(([n, e]) => `${n} ${e.version}`));
-  return <div className="space-y-4" data-testid="recorded-view">
-    <Notice tone="info">{t.recorded.note}</Notice>
-    <div className="lns-kpis">{[[t.recorded.runs, f.n(Object.keys(data.runs).length)], [t.recorded.events, f.n(total)],
-      [t.recorded.incidents, f.n(data.incidents.length)], [t.recorded.recordedAt, data.recordedAt]].map(([l, v]) =>
-      <div className="lns-kpi" key={l}><p className="lns-kpi-label">{l}</p><p className="lns-kpi-value">{v}</p><p className="lns-kpi-note">{t.recorded.integrity}</p></div>)}</div>
-    <div className="lns-grid-2">
-      <section className="lns-panel" aria-labelledby="rec-kinds"><h2 id="rec-kinds" className="lns-h2">{title.protocols}</h2>
-        <ul className="lns-bars">{Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => <li key={k}><span className="lns-bar-label">{k}</span>
-          <span className="lns-bar" role="meter" aria-valuemin={0} aria-valuemax={total} aria-valuenow={v} aria-label={k}><span style={{ width: `${Math.max(2, (v / total) * 100)}%` }} /></span>
-          <span className="lns-bar-value">{f.n(v)}</span></li>)}</ul>
-        <p className="lns-muted text-xs">{t.recorded.engine}: {[...new Set(engines)].join(" · ")}</p></section>
-      <section className="lns-panel" aria-labelledby="rec-events"><h2 id="rec-events" className="lns-h2">{title.events}</h2>
-        <ul className="lns-list">{data.incidents.map((i, n) => <li key={n} className="lns-event">
-          <span className="flex flex-wrap items-center gap-2"><Chip tone={i.severity === "high" || i.severity === "critical" ? "danger" : "warning"}>{i.severity}</Chip>
-            <span className="font-medium">{locale === "tr" ? i.titleTr : i.titleEn}</span></span>
-          <span className="lns-muted text-xs">{i.detectors.join(", ")} · {i.mitre.join(", ")}</span></li>)}</ul></section>
-    </div>
-  </div>;
 }

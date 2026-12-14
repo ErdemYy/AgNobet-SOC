@@ -23,7 +23,7 @@ export const windowsLiveLabels = {
     },
     lab: {
       title: "Yapay Zekâ Laboratuvarı", lead: "Yerel LightGBM modelleri, kayıtlı eğitim kanıtları ve tek örnekli araştırma tahmini.",
-      registry: "Model kaydı", training: "Eğitim kanıtı", evaluation: "Model değerlendirmesi", inference: "Tahmin çalıştır",
+      registry: "Model kaydı", tools: "Modeli dene, offline replay ve eğitim kanıtı", training: "Eğitim kanıtı", evaluation: "Model değerlendirmesi", inference: "Tahmin çalıştır",
       explanation: "Tahmin açıklaması", feature: "Özellik", contribution: "Ham marja katkı", value: "Değer",
       model: "Model seç", sample: "Veri örneği seç", preview: "Girdi önizlemesi", evidence: "Tahmin kanıtı",
       history: "Son kaydedilen tahminler", provenance: "Veri kaynağı", hash: "Artefakt SHA-256",
@@ -69,7 +69,7 @@ export const windowsLiveLabels = {
     },
     lab: {
       title: "AI Model Lab", lead: "Local LightGBM models, archived training evidence and single-sample research inference.",
-      registry: "Model registry", training: "Training evidence", evaluation: "Model evaluation", inference: "Run inference",
+      registry: "Model registry", tools: "Try a model, offline replay and training evidence", training: "Training evidence", evaluation: "Model evaluation", inference: "Run inference",
       explanation: "Prediction explanation", feature: "Feature", contribution: "Raw-margin contribution", value: "Value",
       model: "Select model", sample: "Select input sample", preview: "Input preview", evidence: "Inference evidence",
       history: "Recent saved predictions", provenance: "Data provenance", hash: "Artifact SHA-256",
