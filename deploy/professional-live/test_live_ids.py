@@ -45,7 +45,7 @@ def rules(signals, detector=None):
 def test_only_the_narrow_portscan_rule_may_alert():
     alerting = {name for name, spec in DETECTORS.items() if spec["liveAlert"]}
     # Owner decision (2026-12-14): every deterministic detector alerts live; models stay out.
-    assert alerting == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood"}
+    assert alerting == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood", "distributed_flood"}
     assert all(DETECTORS[n]["acceptance"]["liveVerified"] is False for n in alerting - {"portscan_behavior"})
     assert DETECTORS["portscan_behavior"]["gate"] == "live_candidate"
     assert not any(spec["acceptance"]["liveVerified"] for spec in DETECTORS.values())

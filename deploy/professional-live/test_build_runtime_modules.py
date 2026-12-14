@@ -9,7 +9,9 @@ from build import API_ORIGIN, RUNTIME_MODULES, check_no_runtime_disk_cache, chec
 
 HERE = Path(__file__).resolve().parent
 SEPARATELY_COPIED = {"windows_budget.py"}   # copied from deploy/professor-demo by build.py
-NEVER_PACKAGED = {"virtual_lab.py"}         # active loopback probe; lab drivers only
+# Traffic generators ship only as the loopback-only Attack Test Lab (attack_lab.py + virtual_lab.py isolation checks,
+# owner request 2026-12-14); test_attack_lab pins every address they can use to 127.77.0.0/24.
+NEVER_PACKAGED = set()
 
 
 def local_imports(path):

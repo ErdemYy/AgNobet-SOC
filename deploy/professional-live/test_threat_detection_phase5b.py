@@ -115,7 +115,7 @@ def test_single_source_flood_still_needs_tcp_syn_and_matrix_stays_shadow():
     assert [s["rule"] for s in p.signals if s["detector"] == "udp_icmp_flood"] == ["unanswered_udp_rate"]
     spec = DETECTORS["udp_icmp_flood"]
     assert spec["gate"] == "live_candidate" and spec["liveAlert"] is True
-    assert {n for n, s in DETECTORS.items() if s["liveAlert"]} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood"}
+    assert {n for n, s in DETECTORS.items() if s["liveAlert"]} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood", "distributed_flood"}
     assert live_ids.UdpIcmpFlood.seconds == 10
 
 

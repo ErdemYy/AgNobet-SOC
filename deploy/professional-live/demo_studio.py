@@ -321,6 +321,12 @@ class DemoStudio:
                 # Its lab recording is here but has not been analysed in this profile yet: one click runs it.
                 if missing and rec is not None and rec["available"] and not rec["inSoc"]:
                     status, reasons = "not_run", ["analysis_not_run"]
+                # Analysed, but Zeek (which the behavioural rules need) could not start for lack of free memory:
+                # say that, rather than a bare "blocked". The memory gate itself is never bypassed.
+                elif missing and rec is not None and rec["inSoc"]:
+                    runs = [r for r in self.soc.runs.values() if r["pcap_sha256"] == rec["sha256"]]
+                    if runs and all(r.get("zeek_error_code") == "insufficient_memory" for r in runs):
+                        status, reasons = "needs_memory", ["zeek_insufficient_memory"]
                 if sc.get("liveShadow") and status == "ready":
                     status, reasons = "limited", [*reasons, "live_detector_shadow_only"]
             elif sc["kind"] == "normal":

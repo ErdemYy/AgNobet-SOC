@@ -16,7 +16,7 @@ import { Presentation } from "./presentation";
 
 const SECTIONS = ["library", "pcap", "normal", "live", "soc", "presentation", "health"] as const;
 export type Section = (typeof SECTIONS)[number];
-const TONE = { ready: "success", limited: "warning", blocked: "danger", not_run: "muted" } as const;
+const TONE = { ready: "success", limited: "warning", blocked: "danger", not_run: "muted", needs_memory: "warning" } as const;
 
 export function StatusChip({ status, t }: { status: Scenario["status"]; t: DemoLabels }) {
   return <span data-testid="scenario-status" data-status={status}><Chip tone={TONE[status]}>{t.status[status]}</Chip></span>;

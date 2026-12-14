@@ -171,7 +171,7 @@ def test_lab_signals_are_still_gated_shadow_detectors_never_alert():
     pipe.finish()
     assert ("lab_live", "portscan_behavior") in signal_sources
     # The lab source changes no gate; the relative DDoS baseline stays Shadow.
-    assert {n for n, d in live_ids.DETECTORS.items() if d["liveAlert"]} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood"}
+    assert {n for n, d in live_ids.DETECTORS.items() if d["liveAlert"]} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood", "distributed_flood"}
     assert live_ids.DETECTORS["ddos_relative_window"]["gate"] == "shadow_ready"
 
 

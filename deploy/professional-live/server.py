@@ -23,6 +23,7 @@ from capture import Capture, CaptureError
 from live_alerts import AlertEngine
 from live_measurement import LAB_PURPOSES, ConsentError, ConsentStore, ValidationStore, adapter_tag
 from live_ids import DETECTORS as IDS_DETECTORS, GATES as IDS_GATES, hmac_mask, matrix as ids_matrix, run_replay
+from attack_lab import AttackLab, AttackLabError
 from model_lab import ROOT, ModelError, inputs, ml_evaluations, ml_model_detail, ml_models, registry, validate_fixture
 from model_runtime import ModelRuntime, RuntimeFailure
 from pcap_features import FEATURES as PCAP_FEATURES, SCHEMA as PCAP_SCHEMA
@@ -175,6 +176,11 @@ class LabServer(ThreadingHTTPServer):
         self.spool_tick_error = None
         threading.Thread(target=self.spool_loop, daemon=True).start()
         self.validation = ValidationStore(profile / "validation")
+        # Attack Test Lab: one consented isolated-lab session per scenario; the same capture, detectors and alerts.
+        self.attack_lab = AttackLab(profile / "attack-lab.json", start_capture=self.start_attack_capture,
+                                    stop_capture=self.stop_attack_capture,
+                                    capture_state=lambda: self.capture.status()["state"],
+                                    session_signals=self.attack_session_signals)
         # Live Network Studio (Phase 4K): views over the same capture, alerts and engine health; it starts nothing.
         self.authorizations = live_network.NetworkAuthorizationStore(profile / "network-authorizations.json",
                                                                      key=self.capture.network_key)
@@ -225,6 +231,53 @@ class LabServer(ThreadingHTTPServer):
             if claimed is None:
                 raise CaptureError(error)
             self.claimed_authorization = claimed["id"]
+
+    def start_attack_capture(self, scenario, user, token):
+        """Start the isolated lab capture for one Attack Test Lab scenario (same gates, consent and audit as a lab start)."""
+        interface = capture_module.LAB_ADAPTER_ID
+        self.capture.refresh()
+        decision = self.studio.decision(interface)
+        if not decision["allowed"]:
+            raise AttackLabError("lab_capture_blocked")
+        code, payload = self.consents.create({"interface": interface, "purpose": capture_module.LAB_ATTACK_PURPOSE,
+                                              "durationMinutes": 5, "condition": None, "noRawPcap": True,
+                                              "scope": f"Attack Test Lab · {scenario} · isolated loopback lab"},
+                                             user, self.capture.adapters)
+        if code != 201:
+            raise AttackLabError(payload.get("error", "consent_failed"))
+        consent = self.consents.redeem(payload["token"], interface)
+        try:
+            self.reserve(96)
+            self.capture.start(interface, consent=consent, verify=self.verify_start)
+        except BaseException:
+            self.consents.release(consent["id"], consent["sessionId"])
+            raise
+        with self.lock:
+            self.live_owner = token
+            self.network_checked = -1e18
+        self.studio.record("session_started", source=self.capture.capture_source(), purpose=consent["purpose"])
+        self.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="capture.start", outcome="success",
+                              details={"purpose": consent["purpose"], "scenario": scenario, "consentId": consent["id"],
+                                       "grantedSeconds": consent["grantedSeconds"]})
+
+    def stop_attack_capture(self):
+        was = self.capture.status()["state"]
+        self.capture.stop("attack_lab_done")
+        deadline = time.monotonic() + 15
+        while self.capture.status()["state"] in ("starting", "running", "stopping") and time.monotonic() < deadline:
+            time.sleep(0.1)
+        if was in ("starting", "running"):
+            self.studio.record("session_stopped", reason="attack_lab_done")
+        with self.lock:
+            self.live_owner = None
+
+    def attack_session_signals(self):
+        """The finished lab session's live IDS signals, whether each detector alerts live, and the packet count."""
+        with self.capture.lock:
+            pipeline, packets = self.capture.ids, self.capture.packets
+        signals = list(pipeline.signals) if pipeline is not None else []
+        alerts = {s["detector"]: int(bool(IDS_DETECTORS.get(s["detector"], {}).get("liveAlert"))) for s in signals}
+        return signals, alerts, packets
 
     def live_guard_loop(self):
         while not self.live_guard_stop.wait(1):
@@ -753,6 +806,8 @@ class Handler(BaseHTTPRequestHandler):
                 if user["role"] != "admin":
                     return self.error(403, "forbidden")
                 return self.reply(200, {"items": self.server.consents.list()})
+            if path == LIVE + "/attack-lab":
+                return self.reply(200, self.server.attack_lab.status())
             if path == "/windows/validation":
                 if user["role"] not in ("admin", "analyst"):
                     return self.error(403, "forbidden")
@@ -1339,6 +1394,22 @@ class Handler(BaseHTTPRequestHandler):
             if path == IDS + "/spool/finalize":
                 return self.reply(*spool.finalize(body, user))
             return self.error(404, "not_found")
+        if path == LIVE + "/attack-lab/run":
+            scenarios = body.get("scenarios") if isinstance(body, dict) and set(body) == {"scenarios"} else None
+            if not isinstance(scenarios, list) or not all(isinstance(x, str) for x in scenarios):
+                return self.error(422, "invalid_input")
+            try:
+                self.server.attack_lab.start(scenarios, user, token)
+            except AttackLabError as exc:
+                return self.error(409 if str(exc) != "invalid_scenario" else 422, str(exc))
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="attack_lab.run",
+                                         outcome="success", details={"scenarios": scenarios})
+            return self.reply(202, self.server.attack_lab.status())
+        if path == LIVE + "/attack-lab/stop" and body == {}:
+            self.server.attack_lab.stop()
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="attack_lab.stop",
+                                         outcome="success")
+            return self.reply(200, self.server.attack_lab.status())
         try:
             if path == LIVE + "/consents":
                 # A physical consent needs an active network authorization for that adapter and its current network.

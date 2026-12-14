@@ -35,11 +35,14 @@ PURPOSES = {
     "benign_measurement": {"maxMinutes": 60, "maxSessions": 1, "sessionSeconds": None, "maxPackets": 5_000_000},
     # Isolated virtual lab only (Npcap loopback, 127.77.0.0/24). Never valid for a physical adapter.
     "virtual_lab_portscan": {"maxMinutes": 30, "maxSessions": 6, "sessionSeconds": 90, "maxPackets": 20_000},
+    # Attack Test Lab (2026-12-14): one scenario per session on the same isolated loopback lab. Long enough for the
+    # 8 x 10 s beacon and the 30 s UDP-flood warm-up; enough packets for a 10 s window at 6,000 UDP packets/s.
+    "virtual_lab_attack": {"maxMinutes": 10, "maxSessions": 1, "sessionSeconds": 150, "maxPackets": 400_000},
     # Phase 4K: passive real-time monitoring of an authorized physical network (one session, at most 30 minutes).
     # Starting it also needs a network authorization, Npcap PASS and the physical acceptance (live_network).
     "physical_live_monitoring": {"maxMinutes": 30, "maxSessions": 1, "sessionSeconds": None, "maxPackets": 2_000_000},
 }
-LAB_PURPOSES = ("virtual_lab_portscan",)
+LAB_PURPOSES = ("virtual_lab_portscan", "virtual_lab_attack")
 CONDITIONS = ("web", "file_transfer", "media", "idle", "mixed")
 START_DEADLINE_SECONDS = 15 * 60
 MAX_CONSENTS = 200
@@ -49,7 +52,8 @@ MAX_REPORTS = 500
 
 # Window length of each live IDS detector (seconds). Kept in step with live_ids by a test.
 IDS_WINDOWS = {"portscan_behavior": 10, "auth_abuse_rate": 60, "beacon_periodicity": 60, "dns_anomaly": 60,
-               "outbound_volume": 60, "single_source_flood": 10, "udp_icmp_flood": 10}
+               "outbound_volume": 60, "single_source_flood": 10, "udp_icmp_flood": 10,
+               "distributed_flood": 10}
 DDOS = "ddos_relative_window"
 DDOS_WINDOW = 5
 

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { PageHeading, ProtectedFrame } from "@/components/shell/page-frame";
+import { AttackLab } from "@/components/live-network/attack-lab";
 import { LiveNetworkStudio } from "@/components/live-network/live-network-studio";
 import { LiveAlerts } from "@/components/windows-live/live-alerts";
 import { LiveNetwork } from "@/components/windows-live/live-network";
@@ -18,6 +19,7 @@ export default async function LivePage() {
     <PageHeading eyebrowIndex="T.02" eyebrow={local} title={t.studio} lead={t.lead} />
     <LiveNetworkStudio locale={locale} />
     <div className="mt-8 space-y-6">
+      <AttackLab locale={locale} />
       <LiveAlerts locale={locale} />
       {/* Research and measurement tools stay available, folded away so the screen stays calm. */}
       <details className="soc-panel card-surface" data-testid="research-details">

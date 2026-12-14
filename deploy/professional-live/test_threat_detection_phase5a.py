@@ -97,7 +97,7 @@ def test_beacon_survives_syn_retransmissions():
 
 
 def test_acceptance_matrix_is_unchanged():
-    assert {n for n, spec in DETECTORS.items() if spec["liveAlert"]} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood"}
+    assert {n for n, spec in DETECTORS.items() if spec["liveAlert"]} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood", "distributed_flood"}
     for name in ("auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "single_source_flood"):
         assert DETECTORS[name]["gate"] == "live_candidate" and DETECTORS[name]["acceptance"]["liveVerified"] is False
     assert DETECTORS["ctu13_botnet_model"]["gate"] == "blocked"

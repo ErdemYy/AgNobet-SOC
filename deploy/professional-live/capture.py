@@ -40,6 +40,7 @@ LAB_NETWORK = ipaddress.ip_network("127.77.0.0/24")
 LAB_TARGET = ipaddress.ip_address("127.77.0.20")
 LAB_SCANNER = ipaddress.ip_address("127.77.0.10")
 LAB_PURPOSE = "virtual_lab_portscan"
+LAB_ATTACK_PURPOSE = "virtual_lab_attack"   # Attack Test Lab: same isolated adapter, one scenario per session
 LAB_SOURCE = "lab_live"
 LAB_EVIDENCE = {"captureScope": "isolated_virtual_lab", "acceptanceKind": "virtual_lab_validation",
                 "network": "npcap_loopback_127.77.0.0/24", "physicalNetwork": False}
@@ -204,7 +205,7 @@ def adapter_network(interface):
 def lab_adapter(listing, dumpcap):
     """The isolated lab adapter, offered only when Npcap loopback capture with DLT_NULL is available.
 
-    It can only be started with a virtual_lab_portscan consent (see Capture.start). Its only monitored
+    It can only be started with a virtual_lab_portscan or virtual_lab_attack consent (see Capture.start). Its only monitored
     address is the lab target; the capture filter also requires both endpoints inside LAB_NETWORK.
     ``listing`` is the line list of the same refresh's ``tshark -D``; it is not run a second time.
     """
@@ -589,7 +590,7 @@ class Capture:
             if verify is not None:
                 verify(adapter)  # the caller's gates again, on the adapter as discovered just now (Phase 4K)
             # The lab adapter starts only under a lab consent; a lab consent never starts a physical adapter.
-            lab_consent = consent is not None and consent.get("purpose") == LAB_PURPOSE
+            lab_consent = consent is not None and consent.get("purpose") in (LAB_PURPOSE, LAB_ATTACK_PURPOSE)
             if bool(adapter.get("lab")) != lab_consent:
                 raise CaptureError("lab_consent_required" if adapter.get("lab") else "interface_not_allowed")
             if spool is not None and (not adapter.get("lab") or getattr(spool, "interface", None) != adapter["id"]

@@ -429,3 +429,16 @@ def test_without_recorded_runs_a_present_recording_is_not_run_yet_rather_than_bl
     assert by["08"]["status"] == "not_run"
     assert by["09"]["status"] == "not_run" and by["09"]["reasons"] == ["no_incidents"]
     assert not any(s["status"] == "ready" for s in by.values())          # nothing is ready from recorded data
+
+
+def test_a_recording_analysed_without_zeek_memory_says_so_instead_of_blocked(tmp_path, fixture_root):
+    """Zeek refused for lack of free memory: the scenario names that cause; the memory gate itself is not touched."""
+    soc = LocalSocStore(tmp_path / "profile", APP, _make_users(), recorded=False)
+    sha = next(r["sha256"] for r in ds.RECORDINGS if r["id"] == "detection-scenarios")
+    run = {"id": "run-mem", "pcap_sha256": sha, "zeek_status": "failed", "zeek_error_code": "insufficient_memory"}
+    soc.runs[run["id"]] = run
+    by = {s["id"]: s for s in studio(tmp_path, soc=soc, roots=fixture_root).catalog()["scenarios"]}
+    assert by["01"]["status"] == "needs_memory" and by["01"]["reasons"] == ["zeek_insufficient_memory"]
+    run["zeek_error_code"] = "zeek_crashed"
+    by = {s["id"]: s for s in studio(tmp_path, soc=soc, roots=fixture_root).catalog()["scenarios"]}
+    assert by["01"]["status"] == "blocked"

@@ -4,7 +4,7 @@
  */
 import { isRec } from "./validate";
 
-export type ScenarioStatus = "ready" | "limited" | "blocked" | "not_run";
+export type ScenarioStatus = "ready" | "limited" | "blocked" | "not_run" | "needs_memory";
 export type Scenario = {
   id: string; key: string; kind: "signals" | "normal" | "soc" | "shadow" | "live"; category: string; engine: string;
   rules: string[]; recording: string | null; source: string; status: ScenarioStatus; reasons: string[];
@@ -31,7 +31,7 @@ export type AnalysisResult = { run: RunSummary; duplicate: boolean; sha256: stri
   comparison: { recordedRunId: string; eventKindsMatch: boolean; suricataLogsMatch: boolean; recordedSignals: number } | null;
   inspection?: { format: string; linktype: string; packets: number } };
 
-const STATUSES = new Set(["ready", "limited", "blocked", "not_run"]);
+const STATUSES = new Set(["ready", "limited", "blocked", "not_run", "needs_memory"]);
 const strs = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === "string");
 const cond = (v: unknown): v is Condition => isRec(v) && typeof v.id === "string" && typeof v.ok === "boolean";
 

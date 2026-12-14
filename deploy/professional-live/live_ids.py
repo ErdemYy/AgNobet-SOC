@@ -102,6 +102,16 @@ DETECTORS = {
         "acceptance": {"basis": "offline_replay", "criteria": "shadow only; reply-ratio condition has no labelled bidirectional attack data yet",
                        "liveVerified": False},
     },
+    "distributed_flood": {
+        "kind": "deterministic_rule", "version": "0.1.0", "category": "availability", "attackType": "distributed_dos_candidate",
+        "gate": "live_candidate", "liveAlert": True, "mitre": ["T1498", "T1499"],
+        "dataNeeds": ["Unsolicited packets per visible source towards one target", "Which peers the target itself contacted"],
+        "observability": "Many visible sources flooding one target with unsolicited TCP SYN, UDP or ICMP within 10 s. Spoofed "
+                         "or NAT-merged sources change the visible count; a flood that never reaches this capture point is not visible.",
+        "falsePositiveRisk": "Flash crowds towards a host that serves the public; many peers of a P2P client.",
+        "acceptance": {"basis": "isolated_virtual_lab", "criteria": "lab attack test; no labelled real-network DDoS yet",
+                       "liveVerified": False},
+    },
     "ddos_relative_window": {
         "kind": "statistical_rule", "version": "1.0", "category": "availability", "attackType": "DoS_DDoS_shadow_candidate",
         "gate": "shadow_ready", "liveAlert": False, "mitre": ["T1498"],
@@ -256,7 +266,7 @@ class LiveIdsPipeline:
         self.ring = deque(maxlen=RING_SIZE)
         self.established = OrderedDict()
         self.detectors = [PortScan(self), AuthAbuse(self), Beacon(self), DnsAnomaly(self),
-                          OutboundVolume(self), SingleSourceFlood(self), UdpIcmpFlood(self)]
+                          OutboundVolume(self), SingleSourceFlood(self), UdpIcmpFlood(self), DistributedFlood(self)]
 
     # ---------------------------------------------------------------- bookkeeping
     def counters(self):
@@ -764,7 +774,9 @@ class OutboundVolume(Windowed):
     def packet(self, index, stamp, row, payload):
         if row.ip_bytes is None or row.sport is None:
             return
-        src_internal, dst_internal = is_internal(row.src), is_internal(row.dst)
+        local = self.pipe.local or ()
+        src_internal = is_internal(row.src) or row.src in local
+        dst_internal = is_internal(row.dst) or row.dst in local
         if src_internal == dst_internal:
             return
         internal, external, port = (row.src, row.dst, row.dport) if src_internal else (row.dst, row.src, row.sport)
@@ -967,6 +979,94 @@ class UdpIcmpFlood(Windowed):
                     quality=quality, first_index=first_index, last_index=state["last"].get(dst),
                     sample_filter=(lambda r, d=dst: r[3] == d))
         self.pipe.release(len(state["inbound"]))
+
+
+class DistributedFlood(Windowed):
+    """Many visible sources sending unsolicited traffic to one target within one window (distributed DoS).
+
+    Unsolicited towards a target: TCP SYN without ACK, ICMP, and UDP from a peer the target never opened a
+    conversation with (it never sent that peer UDP or a TCP SYN). Separate from SingleSourceFlood (one visible
+    source) and UdpIcmpFlood (rate floor per target). Conditions were fixed before the lab test, not fitted.
+    """
+
+    seconds = 10
+    MIN_SOURCES = 20
+    MIN_PACKETS = 3000              # unsolicited packets per window (300/s)
+    MAX_TOP_SHARE = 0.5             # no single source carries most of it
+    MIN_UNSOLICITED_SHARE = 0.6     # of all packets towards the target
+    MAX_CONTACTED = 50_000
+    MAX_SOURCES = 4096
+
+    def __init__(self, pipe):
+        super().__init__(pipe)
+        self.contacted = OrderedDict()   # (target, peer): the target opened a conversation with this peer
+
+    def new_state(self):
+        return {"targets": {}, "last": {}}
+
+    def packet(self, index, stamp, row, payload):
+        dst = row.dst
+        syn = row.tcp_flags is not None and row.tcp_flags & (TCP_SYN | TCP_ACK) == TCP_SYN
+        if row.protocol == "UDP" or (row.protocol == "TCP" and syn):
+            key = (row.src, dst)
+            if key in self.contacted:
+                self.contacted.move_to_end(key)
+            else:
+                if len(self.contacted) >= self.MAX_CONTACTED:
+                    self.contacted.popitem(last=False)
+                self.contacted[key] = True
+        if dst.is_multicast or dst.is_unspecified or dst == ipaddress.ip_address("255.255.255.255"):
+            return
+        state = self.state(stamp, index)
+        item = state["targets"].get(dst)
+        if item is None:
+            if not self.pipe.reserve():
+                return
+            item = state["targets"][dst] = {"total": 0, "syn": 0, "udp": 0, "icmp": 0, "sources": Counter()}
+        item["total"] += 1
+        if row.protocol == "TCP" and syn:
+            kind = "syn"
+        elif row.protocol in ("ICMP", "ICMPv6"):
+            kind = "icmp"
+        elif row.protocol == "UDP" and (dst, row.src) not in self.contacted:
+            kind = "udp"
+        else:
+            return
+        item[kind] += 1
+        if row.src in item["sources"] or len(item["sources"]) < self.MAX_SOURCES:
+            item["sources"][row.src] += 1
+        state["last"][dst] = index
+
+    def close(self, state, start, end, quality, first_index):
+        for dst, it in state["targets"].items():
+            unsolicited = it["syn"] + it["udp"] + it["icmp"]
+            if unsolicited < self.MIN_PACKETS:
+                continue
+            top_src, top = it["sources"].most_common(1)[0]
+            top_share = top / unsolicited
+            share = unsolicited / it["total"]
+            conditions = [condition("visible_sources", ">=", self.MIN_SOURCES, len(it["sources"])),
+                          condition("unsolicited_packets_per_window", ">=", self.MIN_PACKETS, unsolicited),
+                          condition("top_source_share", "<=", self.MAX_TOP_SHARE, round(top_share, 4)),
+                          condition("unsolicited_share", ">=", self.MIN_UNSOLICITED_SHARE, round(share, 4))]
+            if not all(c["met"] for c in conditions):
+                continue
+            sources = len(it["sources"])
+            self.pipe.emit(
+                detector="distributed_flood", rule="many_source_unsolicited_rate", severity="high", confidence=0.5,
+                start=start, end=end, window_seconds=self.seconds, src=top_src, dst=dst, port=None,
+                metrics={"unsolicitedPackets": unsolicited, "packetsPerSecond": round(unsolicited / self.seconds, 1),
+                         "visibleSources": sources, "topSourceShare": round(top_share, 4),
+                         "synPackets": it["syn"], "udpPackets": it["udp"], "icmpPackets": it["icmp"],
+                         "unsolicitedShare": round(share, 4), "spoofingOrNatUncertain": True},
+                conditions=conditions,
+                reason={"en": f"{unsolicited} unsolicited packets from {sources} visible sources to one target within "
+                              f"{self.seconds} s; no source carries more than {top_share * 100:.0f}%. Distributed flood candidate.",
+                        "tr": f"{self.seconds} sn içinde {sources} görünen kaynaktan tek hedefe {unsolicited} istenmemiş paket; "
+                              f"hiçbir kaynak %{top_share * 100:.0f} payından fazlasını taşımıyor. Dağıtık flood adayı."},
+                quality=quality, first_index=first_index, last_index=state["last"].get(dst),
+                sample_filter=(lambda r, d=dst: r[3] == d))
+        self.pipe.release(len(state["targets"]))
 
 
 def hmac_mask(key):

@@ -24,8 +24,9 @@ SHOWCASE_NAME = "Agnobet-Professional-SOC-Showcase-v1-Windows.zip"
 MANIFEST = "WINDOWS_LIVE_MANIFEST.json"
 SCENARIOS_PCAP = "agnobet-detection-scenarios.pcap"
 # Every local module the packaged launcher/server imports (directly or transitively).
-# `windows_budget.py` is copied separately from deploy/professor-demo. `virtual_lab.py` is an
-# active loopback probe tool used only by supervised lab drivers and is deliberately NOT packaged.
+# `windows_budget.py` is copied separately from deploy/professor-demo. `attack_lab.py` (Attack Test Lab, owner request
+# 2026-12-14) and the `virtual_lab.py` isolation checks it uses generate traffic only between 127.77.0.0/24 loopback
+# lab addresses, after proving from the routing table that this subnet stays on the loopback pseudo-interface.
 RUNTIME_MODULES = (
     "launch.py", "server.py", "soc_api.py", "soc_contract.py", "soc_engine.py",
     "ddos_relative_window.py", "windows_job.py", "capture.py", "model_lab.py",
@@ -35,6 +36,7 @@ RUNTIME_MODULES = (
     "ids_engines.py", "native_suricata.py", "wsl_zeek.py", "capture_spool.py", "capture_pipeline.py",
     "disk_encryption.py", "capture_service.py", "demo_studio.py", "npcap_preflight.py",
     "secure_profile.py", "release_version.py", "account_store.py", "shortcut.py", "tablet_bridge.py",
+    "attack_lab.py", "virtual_lab.py",
 )
 # Pinned offline engine configuration copied next to the runtime (soc_engine.SENSORS_ROOT). The engines
 # themselves are never bundled: Suricata comes from its signed MSI, Zeek from the user-approved WSL import.

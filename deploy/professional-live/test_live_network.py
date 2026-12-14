@@ -499,7 +499,7 @@ def test_live_views_follow_the_contract_and_show_no_invented_numbers(server):
     assert physical["network"]["category"] == "Private" and len(physical["network"]["tag"]) == 8
     assert physical["decision"]["reasons"] == ["network_authorization_required", "physical_live_not_accepted"]
     detectors = {d["id"]: d["liveAlert"] for d in admin_snap["events"]["liveDetectors"]}
-    assert {k for k, v in detectors.items() if v} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood"}   # every deterministic detector alerts live
+    assert {k for k, v in detectors.items() if v} == {"portscan_behavior", "auth_abuse_rate", "beacon_periodicity", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood", "distributed_flood"}   # every deterministic detector alerts live
     assert "home-test" not in json.dumps(admin_snap) and "02-00-00" not in json.dumps(admin_snap)
     for view, keys in ln.LiveNetworkStudio.VIEWS.items():
         st, body, _ = req("GET", "/api/v1" + view, cookie=analyst)

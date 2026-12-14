@@ -140,7 +140,7 @@ def summarise(results):
     for name in DETECTORS:
         sig = sum(r["detectors"].get(name, {}).get("signals", 0) for r in results if r["kind"] == "real")
         hours = sum(r["hours"] for r in results if r["kind"] == "real")
-        if sig or name in ("auth_abuse_rate", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood", "beacon_periodicity"):
+        if sig or name in ("auth_abuse_rate", "dns_anomaly", "outbound_volume", "single_source_flood", "udp_icmp_flood", "distributed_flood", "beacon_periodicity"):
             shadow_rates[name] = {"realSignals": sig, "realHours": round(hours, 3),
                                   "signalsPerHour": round(sig / hours, 4) if hours else None}
     return {"portscan_behavior": scan, "beacon_periodicity": beacon, "signalRatesOnRealCaptures": shadow_rates}
