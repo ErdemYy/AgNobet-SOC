@@ -23,7 +23,7 @@ from capture import Capture, CaptureError
 from live_alerts import AlertEngine
 from live_measurement import LAB_PURPOSES, ConsentError, ConsentStore, ValidationStore, adapter_tag
 from live_ids import DETECTORS as IDS_DETECTORS, GATES as IDS_GATES, hmac_mask, matrix as ids_matrix, run_replay
-from model_lab import ROOT, ModelError, inputs, registry, validate_fixture
+from model_lab import ROOT, ModelError, inputs, ml_evaluations, ml_model_detail, ml_models, registry, validate_fixture
 from model_runtime import ModelRuntime, RuntimeFailure
 from pcap_features import FEATURES as PCAP_FEATURES, SCHEMA as PCAP_SCHEMA
 from showcase import NOT_DISTRIBUTED, case_file as showcase_case_file, catalog as showcase_catalog
@@ -873,6 +873,14 @@ class Handler(BaseHTTPRequestHandler):
                 sid = unquote(path.removeprefix("/sensors/"))
                 sensor = soc.sensor_get(sid, user)
                 return self.reply(200, sensor) if sensor else self.error(404, "not_found")
+            # ML registry: the verified LightGBM research models (same reports as the AI Model Lab)
+            if path == "/ml/models":
+                return self.reply(200, ml_models())
+            if path.startswith("/ml/models/") and path.count("/") == 3:
+                detail = ml_model_detail(unquote(path.removeprefix("/ml/models/")))
+                return self.reply(200, detail) if detail else self.error(404, "not_found")
+            if path == "/ml/evaluations":
+                return self.reply(200, ml_evaluations(params.get("model_id") or None))
             # ML health
             if path == "/ml/health":
                 try:

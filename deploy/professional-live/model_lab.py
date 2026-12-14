@@ -152,3 +152,93 @@ def model_text(raw):
     # The text format stores byte offsets for LF-delimited trees. The protected
     # Windows artifacts were written with CRLF and are hashed before decoding.
     return raw["model.txt"].decode("utf-8").replace("\r\n", "\n")
+
+
+# ---------------------------------------------------------------- /ml page (2026-12-14)
+# The Machine Learning page reads the same verified LightGBM reports the AI Model Lab shows, in the registry shape
+# it expects. Research only: no model is active, nothing here raises a signal or an incident.
+ML_LIMITATIONS = {
+    "en": ["Research only: the local LightGBM models never raise a live signal, incident or block.",
+           "Live connection is blocked: the live capture keeps no Zeek conn counters or service semantics the "
+           "agnobet-flow-v1 schema needs.",
+           "Measured on the UNSW-NB15 January 2015 held-out test; another network may behave differently."],
+    "tr": ["Yalnız araştırma: yerel LightGBM modelleri hiçbir zaman canlı sinyal, olay veya engelleme üretmez.",
+           "Canlı bağlantı engelli: canlı yakalama agnobet-flow-v1 şemasının istediği Zeek conn sayaçlarını ve "
+           "servis anlamlarını tutmaz.",
+           "UNSW-NB15 Ocak 2015 ayrılmış testinde ölçüldü; başka bir ağda davranış farklı olabilir."],
+}
+ML_BLOCKERS = ["research_only", "live_feature_schema_mismatch"]
+
+
+def _ml_item(model_id, report, artifact):
+    test, op = report["test"], report["test"]["at"]["operating"]
+    attack = op["per_class"]["attack"]
+    return {
+        "id": model_id, "kind": "lightgbm_flow_classifier", "name": f"LightGBM flow · {report['source']}",
+        "version": report["config_version"], "status": "validated", "status_reason": "research_only",
+        "research_only": True, "feature_schema": SCHEMA,
+        "dataset_source": f"UNSW-NB15 · {report['source']}", "trained_at": report["trained_at"],
+        "registered_at": report["trained_at"], "activated_at": None, "artifact_sha256": artifact,
+        "summary": {"test_rows": test["rows"], "test_attack_share": test["attack_share"], "pr_auc": test["pr_auc"],
+                    "roc_auc": test["roc_auc"], "brier": test["brier"], "ece": test["ece"],
+                    "operating_threshold": op["threshold"], "precision": attack["precision"],
+                    "recall": attack["recall"], "f1": attack["f1"], "fpr": op["fpr"], "fnr": op["fnr"],
+                    "macro_f1": op["macro_f1"], "bootstrap_95": test.get("bootstrap_95", {}),
+                    "seed_pr_auc": report.get("seed_variation_test_pr_auc"), "latency": report.get("latency", {})},
+        "parity_status": "live_feature_schema_mismatch", "dataset_gates_passed": True, "version_lock": 1,
+    }
+
+
+def ml_models(model_root=ROOT / "models"):
+    items = []
+    for model_id in PINS:
+        try:
+            _, report, _, artifact = verified(model_id, model_root)
+        except ModelError:
+            continue                      # an unverified model is never listed as validated
+        items.append(_ml_item(model_id, report, artifact))
+    return {"items": items}
+
+
+def ml_model_detail(model_id, model_root=ROOT / "models"):
+    if model_id not in PINS:
+        return None
+    try:
+        _, report, pins, artifact = verified(model_id, model_root)
+    except ModelError:
+        return None
+    thresholds = {k: v for k, v in report["thresholds"].items() if isinstance(v, (int, float))}
+    return _ml_item(model_id, report, artifact) | {
+        "dataset_sha256": report["dataset"]["manifest_sha256"], "config_version": report["config_version"],
+        "calibration": {"chosen": report["calibration"].get("chosen")}, "thresholds": thresholds,
+        "gates": {"checks": {}}, "explanations": {"method": report["explanations"].get("method"),
+                                                  "mean_abs_shap": report["explanations"].get("mean_abs_shap", {})},
+        "activation_blockers": ML_BLOCKERS, "artifact_verified": True, "has_visible_inferences": False,
+        "artifact_files": pins, "events": [], "limitations": ML_LIMITATIONS,
+    }
+
+
+def _ml_metrics(split, baselines=None):
+    return {"attack_share": split.get("attack_share"), "pr_auc": split.get("pr_auc"), "roc_auc": split.get("roc_auc"),
+            "brier": split.get("brier"), "ece": split.get("ece"), "at": split.get("at", {}),
+            "reliability": split.get("reliability", []), "recall_by_category": split.get("recall_by_category", {}),
+            "baselines": baselines}
+
+
+def ml_evaluations(model_id=None, model_root=ROOT / "models"):
+    items = []
+    for mid in PINS:
+        if model_id is not None and mid != model_id:
+            continue
+        try:
+            _, report, _, _ = verified(mid, model_root)
+        except ModelError:
+            continue
+        created = report["trained_at"]
+        for split, data, baselines in (("valid", report["valid"], None), ("calib", report["calib"], None),
+                                       ("test", report["test"], report.get("baselines_on_test")),
+                                       ("test_novel", report["test"].get("novel_feature_vectors_only"), None)):
+            if data:
+                items.append({"model_id": mid, "split": split, "rows": data["rows"], "created_at": created,
+                              "metrics": _ml_metrics(data, baselines)})
+    return {"items": items}

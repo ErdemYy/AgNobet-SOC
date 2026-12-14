@@ -35,7 +35,6 @@ RESPONSES = {
                                                 "tr": ["Yerel araştırma modelleri Yapay Zekâ Laboratuvarı'nda."]},
                    "research_inference_rows": 0, "abstained_rows": 0, "last_inference_at": None,
                    "signals_from_ml": "not_implemented"},
-    "/ml/models": [],
     # No operational model runs here, so there is no drift to measure: an honest empty report
     # (the /ml page shows its empty state instead of a misleading load error from a 404).
     "/ml/drift": {"items": [], "overall": "insufficient_data"},

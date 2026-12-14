@@ -382,6 +382,19 @@ def test_http_server_soc_endpoints_rbac_csrf_and_workflows(tmp_path, monkeypatch
         assert st == 200 and drift == {"items": [], "overall": "insufficient_data"}
         st, ml_health, _ = req("GET", "/api/v1/ml/health", cookie=an_cookie)
         assert st == 200 and ml_health["operational_inference"] == "disabled"
+        # The registry lists the verified research models with their held-out test accuracy, never as active
+        st, models, _ = req("GET", "/api/v1/ml/models", cookie=an_cookie)
+        assert st == 200 and isinstance(models["items"], list)
+        for model in models["items"]:
+            assert model["status"] == "validated" and model["research_only"] is True and model["activated_at"] is None
+            assert 0 < model["summary"]["roc_auc"] <= 1
+            st, detail, _ = req("GET", f"/api/v1/ml/models/{model['id']}", cookie=an_cookie)
+            assert st == 200 and "research_only" in detail["activation_blockers"]
+            st, evals, _ = req("GET", f"/api/v1/ml/evaluations?model_id={model['id']}", cookie=an_cookie)
+            assert st == 200 and [e["split"] for e in evals["items"]] == ["valid", "calib", "test", "test_novel"]
+            assert all(e["model_id"] == model["id"] for e in evals["items"])
+        st, _, _ = req("GET", "/api/v1/ml/models/not-a-model", cookie=an_cookie)
+        assert st == 404
         assert ml_health["signals_from_ml"] == "not_implemented"
         # CTU-13 is blocked in the detector catalog: the limitations must not describe it as running
         for lang in ("en", "tr"):
