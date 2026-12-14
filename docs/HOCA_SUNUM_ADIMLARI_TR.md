@@ -89,6 +89,15 @@ Bu adımlar her oturumda kullanıcı tarafından yapılır; ürün bunları bili
 
 İsteğe bağlı canlı tespit gösterimi: Aynı ağdaki **kendi** cihazınızdan bu bilgisayara bir port taraması yapın, örneğin başka bir bilgisayarda `nmap <bu bilgisayarın IP adresi>`. PortScan dedektörü canlı alarm üretir. Bunu yalnız kendi ağınızda ve kendi cihazınızla yapın.
 
+## 4.1 Tablette canlı takip (isteğe bağlı)
+
+1. Bilgisayarda Yönetim → **Tablet ile takip** → **Köprüyü aç**.
+2. Tablette **AğNöbet** uygulamasını açın. Adres ve sertifika kodu ilk kurulumda bir kez girilir.
+3. Tablette analist hesabıyla girin. Bilgisayarda olan her alarm ve grafik tablette anında görünür.
+4. Tablet yalnız izler: yakalama başlatamaz, beyan veremez, ayar değiştiremez.
+
+Köprü yalnız Özel ağda çalışır. Okul ağı Ortak olduğundan sunumda kendi telefonunuzun etkin noktasını kullanın ve Windows'ta o ağı Özel yapın.
+
 ## 5. Sorulursa: dürüst sınırlar
 
 - **Canlı alarm:** Yalnız port taraması (T1046) canlı alarm üretir. Diğer 7 dedektör (kaba kuvvet, beacon, DNS anomalisi, veri sızdırma hacmi, flood türleri) trafiği izler ama yalnız **gölge gözlem** yazar. Gerçek etiketli saldırı verisiyle doğrulanmadan alarma açılmaları yanlış alarm üretirdi.

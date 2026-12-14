@@ -21,7 +21,7 @@ An **offline** presentation kit for the AğNöbet graduation project. The presen
 | `pcap/` | `RECORDINGS.json` (pins and metadata of all five recordings), CIC-IDS2017 citation, the permitted PCAP files |
 | `scenarios/` | Scenario definitions (machine readable) |
 | `fallback/` | Hash-pinned recorded analysis results |
-| `evidence/` | v1.3.0 package hash and build summary, isolated lab acceptance (22/22), real-network stop paths, rc2 package gates |
+| `evidence/` | v1.4.0 package and tablet APK hashes, build summary, isolated lab acceptance (22/22), real-network stop paths, rc2 package gates |
 | `presentation/`, `reports/` | Detailed guide and phase reports |
 | `scripts/` | `verify-kit.ps1` (hash check), `check-readiness.ps1` (read-only readiness) |
 | `MANIFEST-SHA256.txt` | SHA-256 of every file in the kit |

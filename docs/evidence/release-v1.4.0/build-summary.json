@@ -1,0 +1,42 @@
+{
+  "schema": "agnobet.release-build.v1",
+  "date": "2026-12-14",
+  "release": {
+    "schema": "agnobet-release-v1",
+    "product": "AgNobet SOC Delivery",
+    "version": "1.4.0",
+    "packageLabel": "v1.4.0",
+    "archiveName": "Agnobet-SOC-Delivery-v1.4.0-Windows.zip",
+    "versionSource": "apps/web/package.json"
+  },
+  "archive": {
+    "name": "Agnobet-SOC-Delivery-v1.4.0-Windows.zip",
+    "bytes": 106696651,
+    "sha256": "805cb2d3ebfb2b88b470f841a5089153197dab7c08df5318fc2c6aa75f5781f2"
+  },
+  "tabletApk": {
+    "name": "AgNobet-Tablet-v1.4.0.apk",
+    "bytes": 54054,
+    "sha256": "d47759c6dbc41da768f3c1a830640b18092cb922f013d5353cf4a3952a38b6f0",
+    "minSdk": 29,
+    "permissions": [
+      "android.permission.INTERNET"
+    ],
+    "signature": "apksigner verify passed"
+  },
+  "tabletBridge": {
+    "defaultOff": true,
+    "privateNetworkOnly": true,
+    "readOnly": true,
+    "pinnedCertificate": "SHA-256 prefix (16 hex) typed on the tablet",
+    "certificateMaker": "Windows .NET CertificateRequest in memory; no certificate store written; no third-party crypto shipped",
+    "packagedPythonLoadsCertificate": true,
+    "realNetworkTrial": "not yet: the PC was on a Public campus network, where the bridge correctly refused to start"
+  },
+  "verified": {
+    "backendTests": "721 passed, 17 skipped",
+    "webTests": "716 passed",
+    "typescript": "clean",
+    "eslint": "clean"
+  }
+}

@@ -19,13 +19,13 @@ AğNöbet bitirme projesi sunumu için hazırlanmış, **çevrimdışı** kullan
    ```
 3. **Sunum rehberini okuyun:** `docs/SUNUM-REHBERI-TR.md` (10–15 dakikalık akış) ve hocanın önünde test için `presentation/HOCA_SUNUM_ADIMLARI_TR.md`.
 
-## Uygulamanın kurulumu (v1.3.0)
+## Uygulamanın kurulumu (v1.4.0)
 
-USB'de kit klasörünün yanında `Agnobet-SOC-Delivery-v1.3.0-Windows.zip` ve SHA-256 dosyası bulunur.
+USB'de kit klasörünün yanında `Agnobet-SOC-Delivery-v1.4.0-Windows.zip` ve SHA-256 dosyası bulunur.
 
-1. ZIP'in hash'ini kontrol edin; değer `evidence/Agnobet-SOC-Delivery-v1.3.0-Windows.zip.sha256` ile aynı olmalıdır:
+1. ZIP'in hash'ini kontrol edin; değer `evidence/Agnobet-SOC-Delivery-v1.4.0-Windows.zip.sha256` ile aynı olmalıdır:
    ```powershell
-   Get-FileHash .\Agnobet-SOC-Delivery-v1.3.0-Windows.zip -Algorithm SHA256
+   Get-FileHash .\Agnobet-SOC-Delivery-v1.4.0-Windows.zip -Algorithm SHA256
    ```
 2. ZIP'i yerel diske açın (USB'den çalıştırmayın).
 3. Masaüstü kısayolu için açılan klasörde bir kez çalıştırın:
@@ -33,6 +33,17 @@ USB'de kit klasörünün yanında `Agnobet-SOC-Delivery-v1.3.0-Windows.zip` ve S
    .\Agnobet-Professional-SOC.cmd --install-shortcut
    ```
 4. **AgNobet SOC** kısayoluyla açın. Parolalar yalnız ilk açılışta bir kez gösterilir; unutulursa `--reset-password admin`.
+
+## Tablet ile takip (isteğe bağlı)
+
+USB'de `AgNobet-Tablet-v1.4.0.apk` de bulunur; hash'i `evidence/AgNobet-Tablet-v1.4.0.apk.sha256` dosyasındadır. Tablet, bilgisayardaki arayüzün aynısını Özel Wi-Fi üzerinden şifreli ve **yalnız izleme** amaçlı gösterir.
+
+1. APK'yı tablete kopyalayıp kurun (bilinmeyen kaynaklardan yükleme izni gerekir).
+2. Bilgisayarda Yönetim → **Tablet ile takip** → **Köprüyü aç**. Windows Güvenlik Duvarı sorarsa yalnız **Özel ağlar** için izin verin.
+3. Tablette uygulamayı açın, ekrandaki **adres** ve **sertifika kodunu** girin.
+4. Bilgisayarda **Eşleştirme kodu oluştur**; 8 haneli kodu tablette girin. Ardından tablette analist hesabıyla oturum açın.
+
+Köprü yalnız Windows'un Özel olarak işaretlediği ağda açılır; okul veya kampüs gibi Ortak ağlarda açılmaz. Orada kendi telefonunuzun etkin noktasını kullanın.
 
 ## İçerik
 
@@ -46,7 +57,7 @@ USB'de kit klasörünün yanında `Agnobet-SOC-Delivery-v1.3.0-Windows.zip` ve S
 | `pcap/` | `RECORDINGS.json` (5 kaydın pinleri ve metadata'sı), CIC-IDS2017 atıf metni ve izinli PCAP dosyaları |
 | `scenarios/scenarios.json` | Senaryo tanımları (makine okunur) |
 | `fallback/` | Hash ile sabitlenmiş kayıtlı analiz sonuçları ve SHA-256 değeri |
-| `evidence/` | v1.3.0 paket hash'i ve derleme özeti, izole lab kabulü (22/22), gerçek ağda durdurma yolları, rc2 paket kapıları |
+| `evidence/` | v1.4.0 paket ve tablet APK hash'leri, derleme özeti, izole lab kabulü (22/22), gerçek ağda durdurma yolları, rc2 paket kapıları |
 | `presentation/` | Ayrıntılı Demo Studio rehberi, soru-cevap ve hoca sunum adımları (Markdown ve HTML) |
 | `reports/` | İlgili faz raporları |
 | `scripts/` | `verify-kit.ps1` (hash kontrol aracı), `check-readiness.ps1` (salt okunur hazırlık kontrolü) |

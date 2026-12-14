@@ -47,11 +47,12 @@ PROFESSOR_STEPS = REPO / "docs" / "HOCA_SUNUM_ADIMLARI_TR.md"
 GUIDE = REPO / "docs" / "guides" / "AGNOBET_DEMO_REHBERI_TR.md"
 DOCS = ("SUNUM-REHBERI-TR.md", "DEMO-STUDIO-KULLANIM-TR.md", "GERCEK-VE-KAYITLI-ANALIZ-TR.md",
         "LISANS-VE-VERI-KAYNAKLARI-TR.md")
-# Evidence of the v1.3.0 release, the isolated-lab acceptance and the real-network stop paths (masked, committed),
+# Evidence of the v1.4.0 release (Windows package and tablet APK), the isolated-lab acceptance and the real-network stop paths (masked, committed),
 # plus the gate evidence of the accepted rc2 package the release builds on.
 EVIDENCE = (
-    "docs/evidence/release-v1.3.0/Agnobet-SOC-Delivery-v1.3.0-Windows.zip.sha256",
-    "docs/evidence/release-v1.3.0/build-summary.json",
+    "docs/evidence/release-v1.4.0/Agnobet-SOC-Delivery-v1.4.0-Windows.zip.sha256",
+    "docs/evidence/release-v1.4.0/AgNobet-Tablet-v1.4.0.apk.sha256",
+    "docs/evidence/release-v1.4.0/build-summary.json",
     "docs/evidence/lab-acceptance-20261213/lab-acceptance.json",
     "docs/evidence/phase4k-live-network/physical-stop-paths-20261213.json",
     *(f"docs/evidence/phase4ir-windows-rc2/{n}" for n in (

@@ -17,6 +17,7 @@ import { LanguageSwitcher } from "./language-switcher";
 import { AppNavigation } from "./app-navigation";
 import { windowsLiveLabels } from "@/i18n/windows-live";
 import { demoStudioLabels } from "@/i18n/demo-studio";
+import { tabletLabels } from "@/i18n/tablet";
 
 export interface HeaderLabels {
   nav: Dictionary["nav"];
@@ -84,6 +85,9 @@ export function SiteHeader({ labels, locale }: { labels: HeaderLabels; locale: L
           ? [
               { href: "/admin/users", label: labels.nav.users, match: "/admin/users", testId: "nav-users" },
               { href: "/admin/audit", label: labels.nav.audit, match: "/admin/audit", testId: "nav-audit" },
+              ...(process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1"
+                ? [{ href: "/admin/tablet", label: tabletLabels[locale].nav, match: "/admin/tablet", testId: "nav-tablet" }]
+                : []),
             ]
           : []),
       ]

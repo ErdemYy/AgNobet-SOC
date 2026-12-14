@@ -31,6 +31,7 @@ from soc_api import RESPONSES
 from soc_contract import build_soc_event, resolve_detection_conflicts
 from soc_engine import LocalSocStore, USERNAME_RE
 from account_store import AccountStore
+from tablet_bridge import BridgeError, TabletBridge
 import capture_pipeline
 import capture_service
 import secure_profile
@@ -150,6 +151,9 @@ class LabServer(ThreadingHTTPServer):
         # Older audit entries kept the adapter GUID; mask them with the same profile-keyed tag new entries use.
         with contextlib.suppress(OSError):
             self.soc.mask_audit_interfaces(lambda interface: adapter_tag(self.capture.network_key, interface))
+        # Read-only tablet bridge (off on every start; the admin turns it on for the session).
+        self.tablet = TabletBridge(profile, WEB_PORT, WEB_ORIGIN, audit=lambda action, **details: self.soc.record_audit(
+            actor_type="system", actor_id=None, action=action, outcome="success", details=details))
         self.ids = AlertEngine(profile / "live-alerts.json", on_alert=self.soc.ingest_live_alert,
                                on_merge=self.soc.refresh_live_alert)
         self.capture.ids_sink = self.ids.ingest
@@ -289,6 +293,7 @@ class LabServer(ThreadingHTTPServer):
                                                    network)
 
     def server_close(self):
+        self.tablet.stop("server_shutdown")
         self.live_guard_stop.set()
         self.capture.stop("server_shutdown")
         self.spool_stop.set()
@@ -872,6 +877,8 @@ class Handler(BaseHTTPRequestHandler):
                 except Exception:
                     n_models = 0
                 return self.reply(200, soc.ml_health(n_models))
+            if path == "/admin/tablet":
+                return self.reply(200, self.server.tablet.status())
             # Admin users & audit
             if path == "/admin/users":
                 with self.server.lock:
@@ -1170,6 +1177,8 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/admin/sensors":
                 code, payload = self.server.soc.sensor_create(body, user)
                 return self.reply(code, payload)
+            if path.startswith("/admin/tablet/"):
+                return self.tablet_action(path.removeprefix("/admin/tablet/"), body, user)
             if path == "/admin/users":
                 return self.admin_create_user(body, user)
             if path.startswith("/admin/users/") and path.endswith("/password"):
@@ -1251,6 +1260,34 @@ class Handler(BaseHTTPRequestHandler):
                     self.server.studio.record("session_stopped", reason="authorization_revoked")
             return self.reply(code, payload)
         return self.error(404, "not_found")
+
+    def tablet_action(self, action, body, user):
+        """Admin control of the read-only tablet bridge: start, stop, pairing code, revoke paired devices."""
+        tablet = self.server.tablet
+        if action not in ("start", "stop", "pair", "revoke"):
+            return self.error(404, "not_found")
+        if body != {}:
+            return self.error(422, "invalid_input")
+        try:
+            if action == "start":
+                payload = tablet.start()
+            elif action == "stop":
+                tablet.stop("admin_stopped")
+                payload = tablet.status()
+            elif action == "pair":
+                payload = tablet.new_code()
+            else:
+                tablet.revoke()
+                payload = tablet.status()
+        except BridgeError as exc:
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="tablet." + action,
+                                         outcome="denied", details={"error": exc.code})
+            return self.error(409, exc.code)
+        except (OSError, ImportError, ValueError):
+            return self.error(503, "tablet_bridge_unavailable")
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="tablet." + action,
+                                     outcome="success")
+        return self.reply(200, payload)
 
     def physical_setting_change(self, body, user):
         """Administrator opt-in / opt-out of physical live monitoring. Audited; turning it off stops a running
