@@ -1,15 +1,16 @@
-# Isolated offline-analysis candidate. The native build and runtime use the same Ubuntu base.
-# For the R7 ABI trial, the build stage can be overridden with the verified R6 Zeek OCI layout.
+# Offline analysis engine: Zeek 9.0.1 from its release archive, without Node.js, on Ubuntu.
+# CI builds, starts and scans the runtime-minimal target. The first build compiles Zeek (30-60 minutes).
+# Packages come from the current archive, because a dated snapshot also freezes known holes; the image
+# scan in CI judges what was really installed. The base digest and the Zeek archive stay pinned.
 FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db AS ubuntu-base
-ARG APT_SNAPSHOT=20261127T180000Z
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get -o Acquire::Retries=2 update --error-on=any \
     && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 FROM ubuntu-base AS build
-RUN apt-get --snapshot "${APT_SNAPSHOT}" -o Acquire::Retries=2 update --error-on=any \
-    && apt-get --snapshot "${APT_SNAPSHOT}" install -y --no-install-recommends \
+RUN apt-get -o Acquire::Retries=2 update --error-on=any \
+    && apt-get install -y --no-install-recommends \
        curl bison cmake g++ flex libfl-dev libpcap-dev libssl-dev \
        make python3 python3-dev swig zlib1g-dev cppzmq-dev libmaxminddb-dev libkrb5-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -23,14 +24,18 @@ ARG BUILD_JOBS=4
 RUN ./configure --prefix=/usr/local/zeek --disable-javascript \
        --disable-zeekctl --disable-zkg --disable-zeek-client --disable-python \
     && cmake --build build --parallel "${BUILD_JOBS}" \
-    && cmake --install build \
-    && find /usr/local/zeek/bin -type f ! -name zeek -delete
+    && cmake --install build --strip \
+    && find /usr/local/zeek/bin -type f ! -name zeek -delete \
+    && rm -rf build
 
 FROM ubuntu-base AS runtime
-RUN apt-get --snapshot "${APT_SNAPSHOT}" -o Acquire::Retries=2 update --error-on=any \
-    && apt-get --snapshot "${APT_SNAPSHOT}" install -y --no-install-recommends --no-remove \
+# pebble is the service manager of the Ubuntu base image. Nothing here starts it.
+RUN apt-get -o Acquire::Retries=2 update --error-on=any \
+    && apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends --no-remove \
        libpcap0.8t64 libssl3t64 zlib1g libmaxminddb0 libzmq5 libstdc++6 \
        libkrb5-3 libgssapi-krb5-2 \
+    && rm /usr/bin/pebble \
     && test -z "$(dpkg --audit)" \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local/zeek /usr/local/zeek

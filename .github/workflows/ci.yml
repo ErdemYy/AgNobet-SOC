@@ -65,8 +65,6 @@ jobs:
         run: >-
           uv run pytest -m "not engines" --basetemp="$HOME/agnobet-pytest"
           --deselect apps/api/tests/test_phase5c_hardening.py::test_encrypted_synthetic_database_and_evidence_restore
-      - name: Coverage research contracts (no data set needed)
-        run: uv run --with numpy pytest research/coverage -q
       - run: uv run pytest scripts/test_phase5c_reporting.py scripts/test_phase5cr_database.py -q
       - name: Validate single migration head
         run: uv run python -c "from agnobet_api.readiness import expected_schema_revision; assert expected_schema_revision() is not None"
@@ -79,6 +77,21 @@ jobs:
           # agnobet_ml.registry.check_structure refuses such a file before LightGBM reads it.
           # Remove this exception when a fixed release exists.
           uv tool run pip-audit==2.10.1 -r /tmp/agnobet-requirements.txt --ignore-vuln CVE-2026-92786
+
+  # These contracts run the live rules of the Windows edition, whose capture module exists only there.
+  coverage-contracts:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      AGNOBET_ENV: test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - run: uv sync --all-packages --frozen
+      - name: Coverage research contracts (no data set needed)
+        run: uv run pytest research/coverage -q
 
   web:
     runs-on: ubuntu-24.04
@@ -107,18 +120,53 @@ jobs:
         run: docker compose -f deploy/production-example/compose.yml --profile reviewed-example config --quiet
       - name: Build API image without runtime secrets
         run: docker build -f deploy/production-example/Dockerfile.api -t agnobet-api:prepared .
-      - name: Build Redis, non-root PostgreSQL and offline engine candidates
+      - name: Build Redis, non-root PostgreSQL and Suricata candidates
         run: |
           docker build -f deploy/production-example/Dockerfile.redis -t agnobet-redis:8.2-runtime .
           docker build -f deploy/production-example/Dockerfile.postgres -t agnobet-postgres:17.12-runtime .
-          docker build -f deploy/production-example/Dockerfile.zeek -t agnobet-zeek:9.0.1-runtime .
           docker build -f deploy/production-example/Dockerfile.suricata -t agnobet-suricata:8.0.8-runtime .
       - name: Scan image dependencies
         run: |
           failed=0
-          for image in $(docker compose -f deploy/production-example/compose.yml --profile reviewed-example config --images) agnobet-zeek:9.0.1-runtime agnobet-suricata:8.0.8-runtime; do
+          for image in $(docker compose -f deploy/production-example/compose.yml --profile reviewed-example config --images) agnobet-suricata:8.0.8-runtime; do
             docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro \
               aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c \
               image --scanners vuln --exit-code 1 --severity HIGH,CRITICAL "$image" || failed=1
           done
           exit "$failed"
+
+  # Compiles Zeek without Node.js. Only the compiled stage is cached; the packages of the image that
+  # is scanned are installed anew in every run.
+  zeek-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v4
+      - name: Compile Zeek
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: deploy/production-example/Dockerfile.zeek-ubuntu
+          target: build
+          cache-from: type=gha,scope=zeek-build
+          cache-to: type=gha,scope=zeek-build,mode=max
+      - name: Build the runtime image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: deploy/production-example/Dockerfile.zeek-ubuntu
+          target: runtime-minimal
+          no-cache-filters: runtime,runtime-minimal
+          load: true
+          tags: agnobet-zeek:9.0.1-runtime
+      - name: Start the engine without a network
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL agnobet-zeek:9.0.1-runtime zeek --version
+          docker run --rm --network none --read-only --cap-drop ALL agnobet-zeek:9.0.1-runtime zeek -N > plugins.txt
+          for analyzer in DNS HTTP SSL SSH; do grep "Zeek::$analyzer " plugins.txt; done
+      - name: Scan image dependencies
+        run: >-
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro
+          aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c
+          image --scanners vuln --exit-code 1 --severity HIGH,CRITICAL agnobet-zeek:9.0.1-runtime

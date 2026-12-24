@@ -47,12 +47,15 @@ Repo kökünden yalnız image hazırlamak için:
 ```powershell
 docker build -f deploy/production-example/Dockerfile.api -t agnobet-api:prepared .
 docker build -f deploy/production-example/Dockerfile.postgres -t agnobet-postgres:17.12-runtime .
-docker build -f deploy/production-example/Dockerfile.zeek -t agnobet-zeek:9.0.1-runtime .
+docker build -f deploy/production-example/Dockerfile.redis -t agnobet-redis:8.2-runtime .
+docker build -f deploy/production-example/Dockerfile.zeek-ubuntu --target runtime-minimal -t agnobet-zeek:9.0.1-runtime .
 docker build -f deploy/production-example/Dockerfile.suricata -t agnobet-suricata:8.0.8-runtime .
 ```
 
 Engine varsayılanları bu yerel etiketleri kullanır; ilk kullanımdan önce build
-gerekir. Ham scanner sayıları API/PG/Suricata 0 CRITICAL/0 HIGH, Zeek 5/150'dir.
+gerekir. `Dockerfile.zeek-ubuntu` Zeek'i kaynaktan ve Node.js olmadan derler (ilk seferde 30-60 dakika).
+Üreticinin hazır dosyasını kullanan `Dockerfile.zeek` yalnız karşılaştırma içindir: 24 Aralık 2026
+taramasında 5 CRITICAL/131 HIGH, çoğunun düzeltmesi yok. Güncel sayılar CI'daki taramadan okunur.
 Zeek label'ı güvenli kabul edilmiş bir image anlamına gelmez. Her yeni build'in
 paket envanteri ve digest'i yeniden doğrulanmalıdır; OS repository snapshot'ı
 sabitlenmiş ve imzalı yayın provenance'ı hazırlanmış değildir.
