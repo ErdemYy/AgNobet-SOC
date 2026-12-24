@@ -6,6 +6,7 @@
  * invented client-side. Parsers reject malformed responses, so a broken API
  * shows an error state instead of partial or fabricated data.
  */
+import { alertTitle } from "@/i18n/alert-names";
 import type { RequestFn } from "./api";
 import { bool, isRec, num, oneOf, str, type Rec } from "./validate";
 
@@ -140,7 +141,8 @@ export interface DetectorStatus {
   telemetry: string[];
   rules: string[];
   techniques: string[];
-  status: "enabled" | "disabled" | "not_deployed";
+  /** `recorded_only`: evaluates recorded engine runs and never live traffic (Windows profile). */
+  status: "enabled" | "disabled" | "not_deployed" | "recorded_only";
   config_version: string | null;
   config: Record<string, unknown> | null;
   windows_evaluated: number;
@@ -152,6 +154,8 @@ export interface DetectorStatus {
 }
 
 export interface DetectorCatalog {
+  /** `recorded_runs`: these rules only read stored engine runs here; live detection is a separate engine. */
+  scope: "stream" | "recorded_runs";
   detectors: DetectorStatus[];
   worker: { state: "active" | "idle" | "never_run"; last_checkpoint_at: string | null; messages_committed: number | null };
 }
@@ -322,7 +326,7 @@ export function parseSummary(v: unknown): Summary | null {
 
 function parseDetector(v: unknown): DetectorStatus | null {
   if (!isRec(v)) return null;
-  const status = oneOf(v.status, ["enabled", "disabled", "not_deployed"] as const);
+  const status = oneOf(v.status, ["enabled", "disabled", "not_deployed", "recorded_only"] as const);
   const name = bilingual(v.name);
   const description = bilingual(v.description);
   const id = str(v.id);
@@ -347,11 +351,12 @@ function parseDetector(v: unknown): DetectorStatus | null {
 export function parseCatalog(v: unknown): DetectorCatalog | null {
   if (!isRec(v) || !Array.isArray(v.detectors) || !isRec(v.worker)) return null;
   const detectors = v.detectors.map(parseDetector);
+  const scope = v.scope === undefined ? "stream" : oneOf(v.scope, ["stream", "recorded_runs"] as const);
   const state = oneOf(v.worker.state, ["active", "idle", "never_run"] as const);
   const last = nullable(v.worker.last_checkpoint_at, str);
   const committed = nullable(v.worker.messages_committed, num);
-  if (detectors.some((d) => d === null) || !state || last === undefined || committed === undefined) return null;
-  return { detectors: detectors as DetectorStatus[], worker: { state, last_checkpoint_at: last, messages_committed: committed } };
+  if (detectors.some((d) => d === null) || !scope || !state || last === undefined || committed === undefined) return null;
+  return { scope, detectors: detectors as DetectorStatus[], worker: { state, last_checkpoint_at: last, messages_committed: committed } };
 }
 
 // --------------------------------------------------------------------------- requests
@@ -368,6 +373,13 @@ export interface SignalFilters {
 }
 
 export const EMPTY_FILTERS: SignalFilters = { detector: "", severity: "", origin: "", src_ip: "", since: "", until: "" };
+
+/** A `datetime-local` value (`YYYY-MM-DDTHH:MM`) that is a real calendar time, else "". */
+export function sinceParam(value: string | undefined): string {
+  if (!value || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return "";
+  const at = Date.parse(`${value}:00Z`);
+  return Number.isNaN(at) || new Date(at).toISOString().slice(0, 16) !== value ? "" : value;
+}
 
 const toUtc = (local: string) => (local ? `${local.length === 16 ? `${local}:00` : local}Z` : "");
 
@@ -400,4 +412,4 @@ export const getCatalog = (request: RequestFn, signal?: AbortSignal) =>
 
 /** Locale-appropriate text of a bilingual value. */
 export const pick = (b: Bilingual, locale: string) => (locale === "en" ? b.en : b.tr);
-export const titleOf = (s: SignalItem, locale: string) => (locale === "en" ? s.title_en : s.title_tr);
+export const titleOf = (s: SignalItem, locale: string) => alertTitle(locale === "en" ? s.title_en : s.title_tr, locale);

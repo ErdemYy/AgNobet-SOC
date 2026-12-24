@@ -5,6 +5,7 @@ import { useSession } from "@/components/auth/session-provider";
 import { Button, CheckboxField, Chip, Notice, SelectField, TextField } from "@/components/ui/primitives";
 import type { Locale } from "@/i18n/config";
 import { apiFailureCode } from "@/lib/api";
+import { plainError } from "@/lib/error-messages";
 import {
   CONDITIONS, MAX_MINUTES, PURPOSES, createConsent, draftError, getValidation, listConsents, revokeConsent, startWithConsent,
   type Condition, type Consent, type ConsentDraft, type CreatedConsent, type Purpose, type ValidationStatus,
@@ -18,7 +19,7 @@ const L = {
   en: {
     title: "Validation consent and benign measurement",
     lead: "A capture beyond the plain 60-second observation needs a scoped, time-limited consent bound to one adapter. No capture file is written; benign measurements keep only per-window counts without addresses.",
-    purpose: { portscan_lab: "PortScan lab window (60 s sessions)", benign_measurement: "Benign Wi-Fi measurement (one session)", virtual_lab_portscan: "Isolated virtual lab PortScan (loopback only, 90 s sessions)" },
+    purpose: { portscan_lab: "PortScan lab window (60 s sessions)", benign_measurement: "Benign Wi-Fi measurement (one session)", virtual_lab_portscan: "Isolated lab PortScan (loopback only, 90 s sessions)" },
     condition: { web: "Web browsing", file_transfer: "File transfer", media: "Media / calls", idle: "Idle / background", mixed: "Mixed" },
     adapter: "Wi-Fi adapter", purposeLabel: "Purpose", conditionLabel: "Traffic condition", minutes: "Duration (minutes)", scope: "Scope: owned devices, network, purpose",
     noRawPcap: "I confirm: only my own or explicitly authorised devices and network; no raw capture file is stored.",
@@ -37,7 +38,7 @@ const L = {
   tr: {
     title: "Doğrulama izni ve benign ölçüm",
     lead: "Basit 60 saniyelik gözlemin ötesindeki yakalama için tek bir adaptöre bağlı, kapsamlı ve süreli izin gerekir. Yakalama dosyası yazılmaz; benign ölçüm yalnız adres içermeyen pencere sayılarını saklar.",
-    purpose: { portscan_lab: "PortScan laboratuvar penceresi (60 sn oturumlar)", benign_measurement: "Benign Wi-Fi ölçümü (tek oturum)", virtual_lab_portscan: "İzole sanal lab PortScan (yalnız loopback, 90 sn oturumlar)" },
+    purpose: { portscan_lab: "PortScan laboratuvar penceresi (60 sn oturumlar)", benign_measurement: "Benign Wi-Fi ölçümü (tek oturum)", virtual_lab_portscan: "İzole laboratuvar PortScan (yalnız loopback, 90 sn oturumlar)" },
     condition: { web: "Web gezintisi", file_transfer: "Dosya aktarımı", media: "Medya / görüşme", idle: "Boşta / arka plan", mixed: "Karışık" },
     adapter: "Wi-Fi adaptörü", purposeLabel: "Amaç", conditionLabel: "Trafik koşulu", minutes: "Süre (dakika)", scope: "Kapsam: sahip olunan cihazlar, ağ, amaç",
     noRawPcap: "Onaylıyorum: yalnız bana ait veya açıkça yetkilendirilmiş cihazlar ve ağ; ham yakalama dosyası saklanmaz.",
@@ -105,7 +106,7 @@ export function MeasurementPanel({ locale }: { locale: Locale }) {
     setBusy(true);
     const result = await createConsent(request, draft);
     setBusy(false);
-    if (result.ok) { setCreated(result.data); setTick((n) => n + 1); } else setError(apiFailureCode(result.failure));
+    if (result.ok) { setCreated(result.data); setTick((n) => n + 1); } else setError(plainError(locale, apiFailureCode(result.failure)));
   }
 
   async function start() {
@@ -115,14 +116,14 @@ export function MeasurementPanel({ locale }: { locale: Locale }) {
     setBusy(false);
     // A benign measurement token is single-use: drop it whatever happened. A lab window keeps it for its next 60 s session.
     if (created.purpose === "benign_measurement") setCreated(null);
-    if (result.ok) setNote(t.started); else setError(apiFailureCode(result.failure));
+    if (result.ok) setNote(t.started); else setError(plainError(locale, apiFailureCode(result.failure)));
     setTick((n) => n + 1);
   }
 
   async function revoke(id: string) {
     setError("");
     const result = await revokeConsent(request, id);
-    if (!result.ok) setError(apiFailureCode(result.failure));
+    if (!result.ok) setError(plainError(locale, apiFailureCode(result.failure)));
     if (created?.id === id) setCreated(null);
     setTick((n) => n + 1);
   }

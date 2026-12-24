@@ -92,12 +92,14 @@ export const tr = {
       mismatch: "Arayüz ve sunucu sürümü farklı: kurulum karışık veya eksik olabilir. Paketi yeniden çıkarın.",
     },
     restrictionsTitle: "Tasarım gereği kapalı yetenekler",
+    unknownRestriction: "Tanımlanmamış kısıt",
+    unknownWarning: "Tanımlanmamış güvenlik uyarısı",
     restrictions: {
       suricata_live_engine_blocked: "Canlı Suricata motoru kapalı (yalnız doğrulanmış çevrimdışı çıktı)",
       zeek_live_engine_blocked: "Canlı Zeek motoru kapalı (yalnız doğrulanmış çevrimdışı çıktı)",
       production_ids_blocked: "Üretim IDS hazırlığı engelli (disk kotası, izolasyon ve RAM kapıları)",
-      offline_replay_catalog_unavailable: "Offline replay kataloğu bu kurulumda yok",
-      offline_replay_catalog_invalid: "Offline replay kataloğu bütünlük kontrolünden geçmedi",
+      offline_replay_catalog_unavailable: "Çevrimdışı kayıt kataloğu bu kurulumda yok",
+      offline_replay_catalog_invalid: "Çevrimdışı kayıt kataloğu bütünlük kontrolünden geçmedi",
       flow_features_unavailable: "Akış özellik sayaçları yok; DDoS Gölge Modu pencereleri üretilmez",
     },
     warningsTitle: "Güvenlik uyarıları",
@@ -119,10 +121,10 @@ export const tr = {
     noTraffic: "Trafik akışı yok: Faz 0'da gerçek veya sahte olay akışı gösterilmez.",
   },
   telemetry: {
+    unknownValue: "Tanımlanmamış değer",
     metaTitle: "Telemetri — AğNöbet",
     metaDescription:
       "PCAP kayıtlarının Suricata ve Zeek ile çevrimdışı analizinden üretilen, normalleştirilmiş ağ gözlemleri.",
-    eyebrow: "Faz 1 · Çevrimdışı PCAP analizi",
     title: "Telemetri",
     lead: "Bu sayfa, bir PCAP kaydının Suricata ve Zeek ile çevrimdışı analizinden üretilen, normalleştirilmiş gözlemleri gösterir. Canlı bir ağ akışı değildir; gösterilen her değer API'den gelen gerçek bir yanıttır.",
     scopeNote:
@@ -333,7 +335,7 @@ export const tr = {
     },
   },
   footer: {
-    tagline: "Ağını izle. Tehditleri keşfet. Güvende kal.",
+    tagline: "Ağınızı izleyin, tehditleri inceleyin.",
     build: "Sürüm",
     notice: "Yerel geliştirme yapısı · Üretim kullanımına hazır değildir.",
   },

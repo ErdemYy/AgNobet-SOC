@@ -1,5 +1,5 @@
 import {expect,test} from "@playwright/test";
-import {apiFetch,signIn,overflow,watchCsp} from "./helpers";
+import {apiFetch,signIn,overflow,switchToEnglish, watchCsp} from "./helpers";
 import {buildGraph,type EvidencePage} from "../src/lib/orbital";
 
 test('orbital is protected and topology is never public',async({page})=>{
@@ -10,7 +10,7 @@ for(const locale of ['tr','en'] as const) for(const width of [375,390,768,1024,1
   test(`orbital ${locale} ${width}: grounded scene and accessible selection`,async({page},info)=>{
     test.setTimeout(60000);await page.setViewportSize({width,height:1000});
     const csp=watchCsp(page);await signIn(page,'analyst','/orbital');
-    if(locale==='en')await page.getByRole('button',{name:'English (EN)'}).click();
+    if(locale==='en')await switchToEnglish(page);
     await expect(page.getByTestId('orbital-view')).toHaveAttribute('data-state','ready');
     await expect(page.getByTestId('orbital-stage')).toHaveAttribute('data-renderer','ready');
     const response=(await apiFetch(page,'/api/v1/visualization/observations?limit=500')).body as EvidencePage;
@@ -168,7 +168,7 @@ for(const locale of ['tr','en'] as const) for(const width of [375,1600]) {
   test(`polished exploration ${locale} ${width}: labels, context, edges and keyboard`,async({page})=>{
     await page.setViewportSize({width,height:1000});await page.emulateMedia({reducedMotion:'reduce'});
     const csp=watchCsp(page);await signIn(page,'analyst','/orbital');
-    if(locale==='en')await page.getByRole('button',{name:'English (EN)'}).click();
+    if(locale==='en')await switchToEnglish(page);
     await expect(page.getByTestId('orbital-view')).toHaveAttribute('data-state','ready');
     const canvas=page.getByTestId('orbital-canvas');await expect(canvas).toHaveAttribute('data-frames',/^[1-9]\d*$/);
     await expect(canvas).toHaveAttribute('data-reduced','true');

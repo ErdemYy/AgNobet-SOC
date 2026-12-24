@@ -52,7 +52,7 @@ function columns(labels: MlLabels): Column<ModelItem>[] {
       header: t.columns.parity,
       cell: (m) => (
         <Chip tone={parityTone(m.parity_status)} testId="model-parity" data={m.parity_status ?? "unknown"}>
-          {labelFor(labels.parity, m.parity_status ?? "unknown")}
+          {labelFor(labels.parity, m.parity_status ?? "unknown", labels.unknownValue)}
         </Chip>
       ),
     },

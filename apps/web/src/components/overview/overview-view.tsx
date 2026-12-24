@@ -27,6 +27,16 @@ function Panel({title, href, labels, children}: {title: string; href: string; la
   return <section className="soc-panel card-surface"><div className="soc-panel-heading"><h2>{title}</h2><Link href={href}>{labels.open} <span aria-hidden>↗</span></Link></div>{children}</section>;
 }
 
+function IntelPanel({labels: t, revision}: {labels: Dictionary["soc"]; revision: number}) {
+  const {request} = useSession();
+  const intel = useResource(useCallback((s: AbortSignal) => intelSummary(request, s), [request]), revision, true);
+  return <Panel title={t.intel} href="/intelligence" labels={t}><Content resource={intel} labels={t}>{d => <>
+    <dl><div className="soc-system-row"><dt>{t.enabledProviders}</dt><dd className="font-mono">{d.providers_enabled}</dd></div><div className="soc-system-row"><dt>{t.activeIndicators}</dt><dd className="font-mono">{d.indicators_active}</dd></div></dl>
+    <ul className="mt-3 flex flex-wrap gap-2">{Object.entries(d.providers_by_status).map(([s,n]) => <li key={s}><Chip tone={s === "healthy" ? "success" : s === "failed" ? "danger" : "muted"}>{(t.providerStates as Record<string,string>)[s] ?? s} {n}</Chip></li>)}</ul>
+    <p className="mt-4 text-xs text-muted">{t.kev}: <span className="font-mono">{d.vulnerabilities}</span></p>
+  </>}</Content></Panel>;
+}
+
 export function OverviewView({labels, locale}: {labels: Dictionary; locale: string}) {
   const t = labels.soc; const {request, expire} = useSession(); const [revision, setRevision] = useState(0);
   const windows = process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1"
@@ -39,10 +49,9 @@ export function OverviewView({labels, locale}: {labels: Dictionary; locale: stri
   const detections = useResource(useCallback((s: AbortSignal) => detectionSummary(request, s), [request]), revision, true);
   const incidents = useResource(useCallback((s: AbortSignal) => incidentSummary(request, s), [request]), revision, true);
   const sensors = useResource(useCallback((s: AbortSignal) => listSensors(request, s), [request]), revision, true);
-  const intel = useResource(useCallback((s: AbortSignal) => intelSummary(request, s), [request]), revision, true);
   const ml = useResource(useCallback((s: AbortSignal) => mlHealth(request, s), [request]), revision, true);
   const recent = useResource(useCallback((s: AbortSignal) => listSignals(request, SIGNAL_FILTERS, 0, s, 3), [request]), revision, true);
-  const refreshing = [telemetry, detections, incidents, sensors, intel, ml, recent].some(r => r.status === "ready" && r.refreshing);
+  const refreshing = [telemetry, detections, incidents, sensors, ml, recent].some(r => r.status === "ready" && r.refreshing);
   const value = (r: Resource<unknown>, n: number | undefined) => r.status === "error" ? "—" : r.status === "loading" ? "…" : n?.toLocaleString(locale) ?? "—";
   return <div className="space-y-6" data-testid="soc-overview">
     <div className="soc-toolbar"><p className="max-w-4xl text-xs leading-relaxed text-muted">{windows?.overviewScope ?? t.scope}</p><Button onClick={() => setRevision(n => n + 1)}>{t.refresh} <span aria-hidden>↻</span></Button></div>
@@ -51,7 +60,7 @@ export function OverviewView({labels, locale}: {labels: Dictionary; locale: stri
       <section className="card-surface space-y-2 p-5" data-testid="overview-first-run">
         <h2 className="font-display text-lg font-semibold">{t.firstRunTitle}</h2>
         <p className="text-sm text-muted">{windows?.overviewEmpty ?? t.firstRunBody}</p>
-        <Link className="inline-block text-sm text-primary underline" href={windows ? "/live" : "/telemetry"}>{windows?.live.title ?? t.firstRunLink}</Link>
+        <Link className="touch-target inline-block text-sm text-primary underline" href={windows ? "/live" : "/telemetry"}>{windows?.live.title ?? t.firstRunLink}</Link>
       </section>
     )}
     <div className="soc-metric-grid" aria-live="polite">
@@ -93,11 +102,9 @@ export function OverviewView({labels, locale}: {labels: Dictionary; locale: stri
         <Panel title={t.sensors} href="/sensors" labels={t}><Content resource={sensors} labels={t}>{d => d.items.length === 0 ? <p className="text-sm text-muted">{t.empty}</p> : <ul>{d.items.map(s => <li key={s.id} className="soc-system-row"><Link href={`/sensors/${s.id}`} className="min-w-0 break-words hover:text-primary">{s.name}</Link><Chip tone="muted">{t.sensorStates[s.status]}</Chip></li>)}</ul>}</Content></Panel>
       </div>
       <Panel title={t.protocols} href="/telemetry" labels={t}><Content resource={telemetry} labels={t}>{d => <Distribution locale={locale} empty={t.empty} rows={Object.entries(d.by_app_protocol).sort((a,b) => b[1]-a[1]).map(([label,value]) => ({label:label.toUpperCase(),value,href:`/telemetry?protocol=${encodeURIComponent(label)}`}))} />}</Content></Panel>
-      <Panel title={t.intel} href="/intelligence" labels={t}><Content resource={intel} labels={t}>{d => <>
-        <dl><div className="soc-system-row"><dt>{t.enabledProviders}</dt><dd className="font-mono">{d.providers_enabled}</dd></div><div className="soc-system-row"><dt>{t.activeIndicators}</dt><dd className="font-mono">{d.indicators_active}</dd></div></dl>
-        <ul className="mt-3 flex flex-wrap gap-2">{Object.entries(d.providers_by_status).map(([s,n]) => <li key={s}><Chip tone={s === "healthy" ? "success" : s === "failed" ? "danger" : "muted"}>{(t.providerStates as Record<string,string>)[s] ?? s} {n}</Chip></li>)}</ul>
-        <p className="mt-4 text-xs text-muted">{t.kev}: <span className="font-mono">{d.vulnerabilities}</span></p>
-      </>}</Content></Panel>
+      {/* The Windows edition has no indicator database: nothing is asked and no zero is shown for it. */}
+      {windows ? <Panel title={t.intel} href="/intelligence" labels={t}><p className="text-sm text-muted" data-testid="overview-intel-unsupported">{windows.noIntel}</p></Panel>
+        : <IntelPanel labels={t} revision={revision} />}
     </div>
   </div>;
 }

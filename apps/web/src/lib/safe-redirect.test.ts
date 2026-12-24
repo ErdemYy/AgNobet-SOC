@@ -30,13 +30,13 @@ describe("sanitizeNext (open-redirect guard)", () => {
     ["", "empty"],
     ["/%E0%A4%A", "malformed percent-encoding"],
   ])("rejects %s (%s) and falls back", (input) => {
-    expect(sanitizeNext(input)).toBe("/telemetry");
+    expect(sanitizeNext(input)).toBe("/command-center");
   });
 
   it("falls back for null / undefined / overlong input", () => {
-    expect(sanitizeNext(null)).toBe("/telemetry");
-    expect(sanitizeNext(undefined)).toBe("/telemetry");
-    expect(sanitizeNext(`/${"a".repeat(600)}`)).toBe("/telemetry");
+    expect(sanitizeNext(null)).toBe("/command-center");
+    expect(sanitizeNext(undefined)).toBe("/command-center");
+    expect(sanitizeNext(`/${"a".repeat(600)}`)).toBe("/command-center");
   });
 
   it("uses a caller-supplied fallback", () => {
@@ -46,12 +46,12 @@ describe("sanitizeNext (open-redirect guard)", () => {
 
 describe("loginUrl / isProtectedPath", () => {
   it("encodes the destination and the reason", () => {
-    expect(loginUrl("/sensors/a b")).toBe("/login?next=%2Ftelemetry"); // whitespace is rejected -> default
+    expect(loginUrl("/sensors/a b")).toBe("/login?next=%2Fcommand-center"); // whitespace is rejected -> default
     expect(loginUrl("/admin/users", "expired")).toBe("/login?next=%2Fadmin%2Fusers&reason=expired");
   });
 
   it("never emits an unsafe next", () => {
-    expect(loginUrl("//evil.com")).toBe("/login?next=%2Ftelemetry");
+    expect(loginUrl("//evil.com")).toBe("/login?next=%2Fcommand-center");
   });
 
   it("knows which routes need a session", () => {

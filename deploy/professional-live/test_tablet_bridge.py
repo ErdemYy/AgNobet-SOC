@@ -170,6 +170,27 @@ def test_a_paired_tablet_follows_the_soc_as_if_it_were_local(env):
     assert resp.getheader("Location") == f"https://127.0.0.1:{bridge.port}/login?next=%2Foverview"
 
 
+def test_a_tablet_starts_on_the_command_centre(env):
+    bridge, _, _ = env
+    bridge.start()
+    code = bridge.new_code()["pairing"]["code"]
+    resp, _ = call(bridge, "POST", "/__tablet/pair", {"code": code}, form=True)
+    assert resp.getheader("Location") == "/login?next=%2Fcommand-center"
+    cookie = resp.getheader("Set-Cookie").split(";")[0]
+    # The v1.4.0 viewer opens /overview by itself when it starts.
+    first = {"Cookie": cookie, "Sec-Fetch-Site": "none"}
+    resp, _ = call(bridge, "GET", "/overview", headers=first)
+    assert (resp.status, resp.getheader("Location")) == (303, "/command-center")
+    assert Upstream.seen == []
+    # The menu still reaches the old overview.
+    menu = {"Cookie": cookie, "Sec-Fetch-Site": "same-origin"}
+    assert call(bridge, "GET", "/overview", headers=menu)[0].status == 200
+    assert Upstream.seen[-1]["path"] == "/overview"
+    # An unpaired device learns nothing about the pages.
+    resp, _ = call(bridge, "GET", "/overview", headers={"Sec-Fetch-Site": "none"})
+    assert resp.getheader("Location") == "/__tablet/pair"
+
+
 def test_the_tablet_is_read_only_whatever_account_it_uses(env):
     bridge, _, _ = env
     bridge.start()
@@ -180,7 +201,9 @@ def test_the_tablet_is_read_only_whatever_account_it_uses(env):
         resp, data = call(bridge, "POST", path, {}, headers={"Cookie": cookie, "Origin": origin})
         assert resp.status == 403 and json.loads(data)["error"] == "tablet_read_only"
     for method in ("PUT", "PATCH", "DELETE"):
-        assert call(bridge, method, "/api/v1/admin/users/x", {}, headers={"Cookie": cookie})[0].status == 405
+        resp, _ = call(bridge, method, "/api/v1/admin/users/x", {}, headers={"Cookie": cookie})
+        assert resp.status == 405
+        assert resp.getheader("Connection") == "close"  # the body was not read
     assert Upstream.seen == []
 
     resp, _ = call(bridge, "POST", "/api/v1/auth/login", {"username": "analyst", "password": "p"},

@@ -1,0 +1,254 @@
+{
+  "schema": "agnobet-live03-metrics-v1",
+  "package": {
+    "version": "2.0.0-rc.2",
+    "sha256": "6f7188c6c3faadfa7360d4b74365b8a6c59946bd2af7dd48fbf78a6d53910d7f"
+  },
+  "session": {
+    "startedAt": "2026-12-23T08:20:01Z",
+    "elapsedSeconds": 295.4,
+    "limitSeconds": 299,
+    "endReason": "user_stopped",
+    "stoppedBy": "observer, through the UI stop button"
+  },
+  "traffic": {
+    "packets": 207898,
+    "bytes": 161660068,
+    "inboundBytes": null,
+    "outboundBytes": null,
+    "directionNote": "Sampled flow totals exceed the session total, so no direction split is published.",
+    "lastProtocolReading": {
+      "atSeconds": 293.7,
+      "packets": 207649,
+      "TCP": 136934,
+      "UDP": 70585,
+      "ICMPv6": 90,
+      "ICMP": 40
+    },
+    "packetsPerSecond": {
+      "mean": 703.8,
+      "peakSecond": 5458
+    },
+    "megabitsPerSecond": {
+      "mean": 4.38,
+      "peakSecond": 49.39
+    }
+  },
+  "endpoints": {
+    "uniqueTotal": null,
+    "inTableMax": 256,
+    "tableLimit": 256,
+    "evictedEntries": 489,
+    "note": "Masked network endpoints, not physical devices."
+  },
+  "connections": {
+    "uniqueTotal": null,
+    "activeMax": 256,
+    "tableLimit": 256,
+    "activeLast": 140,
+    "evictedEntries": 5341
+  },
+  "continuity": {
+    "secondsInSeries": 296,
+    "missingSeconds": 0,
+    "qualityReadFailures": 4,
+    "coverageUncertain": true,
+    "largestGapBetweenQualitySamplesSeconds": 6.41
+  },
+  "loss": {
+    "kernelDropped": null,
+    "interfaceDropped": null,
+    "queueDropped": null,
+    "parseErrors": 0,
+    "detectorCapacityEvents": 0,
+    "timestampRegressions": 0
+  },
+  "detectors": {
+    "portscan_behavior": {
+      "windows": 23,
+      "reliableWindows": 23,
+      "stateItems": 0,
+      "ownTable": null,
+      "capacityEvents": 0,
+      "abstained": 0,
+      "signals": 0,
+      "alerts": 0,
+      "degradedReasons": {},
+      "warmup": null,
+      "lastReliableWindowAt": "2026-12-23T08:24:40Z"
+    },
+    "auth_abuse_rate": {
+      "windows": 0,
+      "reliableWindows": 0,
+      "stateItems": 0,
+      "ownTable": null,
+      "capacityEvents": 0,
+      "abstained": 0,
+      "signals": 0,
+      "alerts": 0,
+      "degradedReasons": {},
+      "warmup": null,
+      "lastReliableWindowAt": null
+    },
+    "beacon_periodicity": {
+      "windows": 4,
+      "reliableWindows": 4,
+      "stateItems": null,
+      "ownTable": {
+        "kind": "connection_history",
+        "items": 450,
+        "limit": 4096
+      },
+      "capacityEvents": 0,
+      "abstained": 0,
+      "signals": 0,
+      "alerts": 0,
+      "degradedReasons": {},
+      "warmup": null,
+      "lastReliableWindowAt": "2026-12-23T08:24:00Z"
+    },
+    "dns_anomaly": {
+      "windows": 4,
+      "reliableWindows": 4,
+      "stateItems": 0,
+      "ownTable": null,
+      "capacityEvents": 0,
+      "abstained": 0,
+      "signals": 0,
+      "alerts": 0,
+      "degradedReasons": {},
+      "warmup": null,
+      "lastReliableWindowAt": "2026-12-23T08:24:00Z"
+    },
+    "outbound_volume": {
+      "windows": 4,
+      "reliableWindows": 4,
+      "stateItems": 130,
+      "ownTable": null,
+      "capacityEvents": 0,
+      "abstained": 0,
+      "signals": 0,
+      "alerts": 0,
+      "degradedReasons": {},
+      "warmup": null,
+      "lastReliableWindowAt": "2026-12-23T08:24:00Z"
+    },
+    "single_source_flood": {
+      "windows": 29,
+      "reliableWindows": 29,
+      "stateItems": 53,
+      "ownTable": null,
+      "capacityEvents": 0,
+      "abstained": 0,
+      "signals": 4,
+      "alerts": 1,
+      "degradedReasons": {},
+      "warmup": null,
+      "lastReliableWindowAt": "2026-12-23T08:24:50Z"
+    },
+    "udp_icmp_flood": {
+      "windows": 29,
+      "reliableWindows": 25,
+      "stateItems": 28,
+      "ownTable": null,
+      "capacityEvents": 0,
+      "abstained": 0,
+      "signals": 0,
+      "alerts": 0,
+      "degradedReasons": {
+        "conversation_history_warmup": 4
+      },
+      "warmup": {
+        "requiredSeconds": 30,
+        "observedSeconds": 30
+      },
+      "lastReliableWindowAt": "2026-12-23T08:24:50Z"
+    },
+    "distributed_flood": {
+      "windows": 29,
+      "reliableWindows": 29,
+      "stateItems": 28,
+      "ownTable": null,
+      "capacityEvents": 0,
+      "abstained": 0,
+      "signals": 0,
+      "alerts": 0,
+      "degradedReasons": {},
+      "warmup": null,
+      "lastReliableWindowAt": "2026-12-23T08:24:50Z"
+    }
+  },
+  "sharedPool": {
+    "maxItems": 1807,
+    "limit": 120000
+  },
+  "alert": {
+    "count": 1,
+    "signalsMerged": 4,
+    "detector": "single_source_flood",
+    "severity": "medium",
+    "confidence": 0.4,
+    "lastWindow": {
+      "packets": 3940,
+      "seconds": 10,
+      "synWithoutAck": 657,
+      "thresholds": {
+        "packets": 2000,
+        "newTcp": 100
+      }
+    },
+    "direction": "this computer to one local-link endpoint",
+    "port": "TCP 53",
+    "classification": null
+  },
+  "performance": {
+    "logicalCores": 16,
+    "cpuPercentOneCore": {
+      "mean": 31.2,
+      "median": 11.9,
+      "peak": 216.7
+    },
+    "cpuPercentWholeMachine": {
+      "mean": 1.95,
+      "peak": 13.54
+    },
+    "rssMiB": {
+      "mean": 198.0,
+      "peak": 355.6,
+      "first30s": 188.2,
+      "last30s": 196.7
+    },
+    "uiUpdateMs": {
+      "median": 14,
+      "p95": 20,
+      "max": 27,
+      "samples": 91
+    },
+    "pageReadIntervalMs": {
+      "live": 2001,
+      "commandCenter": 2000.5
+    },
+    "stop": {
+      "textMs": 31,
+      "serverMs": 152,
+      "confirmedTextMs": 79
+    },
+    "startSeconds": 1.92,
+    "exitAfterShutdownReplySeconds": 0.07,
+    "profileBytes": 34000,
+    "freeRamMinGiB": 4.63,
+    "observer": {
+      "cpuMean": 12.2,
+      "rssPeakMiB": 982
+    }
+  },
+  "after": {
+    "packetsAfterStop": 0,
+    "captureProcesses": 0,
+    "rawCaptureFiles": 0,
+    "activeAuthorizations": 0,
+    "consent": "exhausted",
+    "physicalSetting": false,
+    "profileDeleted": true
+  }
+}

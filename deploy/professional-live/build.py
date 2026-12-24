@@ -3,7 +3,7 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path, PurePosixPath, PureWindowsPath
+from pathlib import Path
 import re
 import shutil
 import sys
@@ -13,6 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from model_lab import PINS, verified
 import package_policy
 import release_version
+import third_party
 from pcap_features import FEATURES, SCHEMA
 
 SOURCE = Path(__file__).resolve().parent
@@ -30,14 +31,22 @@ SCENARIOS_PCAP = "agnobet-detection-scenarios.pcap"
 RUNTIME_MODULES = (
     "launch.py", "server.py", "soc_api.py", "soc_contract.py", "soc_engine.py",
     "ddos_relative_window.py", "windows_job.py", "capture.py", "model_lab.py",
+    "capture_quality.py", "runtime_contracts.py",
     "model_worker.py", "model_runtime.py", "pcap_features.py", "showcase.py",
     "cicids2017.py", "cicids2017_fanin.py", "cicids2017_target_windows.py",
-    "live_ids.py", "live_alerts.py", "live_measurement.py", "live_validation.py", "live_network.py",
+    "live_ids.py", "threat_coverage.py", "live_alerts.py", "live_measurement.py", "live_validation.py", "live_network.py",
     "ids_engines.py", "native_suricata.py", "wsl_zeek.py", "capture_spool.py", "capture_pipeline.py",
     "disk_encryption.py", "capture_service.py", "demo_studio.py", "npcap_preflight.py",
     "secure_profile.py", "release_version.py", "account_store.py", "shortcut.py", "tablet_bridge.py",
-    "attack_lab.py", "virtual_lab.py",
+    "attack_lab.py", "virtual_lab.py", "lab_reference.py", "lab_run_archive.py", "lab_timing.py",
+    "lab_preregistration.py", "least_privilege.py", "reply_observation.py",
+    "ai_shadow.py", "ai_shadow_worker.py", "ai_shadow_models.py",
 )
+# AI-03: the shadow process computes its windows with the research extractor itself, not with a
+# copy of it.
+SHADOW_EXTRACTOR = ("features.py", "features2.py", "fast.py")
+# B18: the main system's own file decides whether a Zeek log is lost, here as well.
+ZEEK_SOURCE = REPO / "apps" / "ingest" / "src" / "agnobet_ingest" / "zeek_source.py"
 # Pinned offline engine configuration copied next to the runtime (soc_engine.SENSORS_ROOT). The engines
 # themselves are never bundled: Suricata comes from its signed MSI, Zeek from the user-approved WSL import.
 ENGINE_CONFIG_FILES = package_policy.ENGINE_CONFIG_FILES
@@ -186,6 +195,28 @@ def check_font_licenses(public):
             raise ValueError(f"Font license missing or not OFL 1.1: {name}")
 
 
+def stage_runtime(app: Path) -> None:
+    """Use the same Python runtime inventory for isolated validation and full packaging."""
+    sources = [SOURCE / name for name in RUNTIME_MODULES]
+    sources.append(SOURCE.parent / "professor-demo" / "windows_budget.py")
+    sources.append(ZEEK_SOURCE)
+    if len({p.name.casefold() for p in sources}) != len(sources):
+        raise ValueError("duplicate_runtime_module")
+    for path in sources:
+        if not path.is_file() or path.is_symlink() or (app / path.name).exists():
+            raise ValueError(f"invalid_runtime_module:{path.name}")
+    for path in sources:
+        with path.open("rb") as src, (app / path.name).open("xb") as dest:
+            shutil.copyfileobj(src, dest)
+    extractor = app / "research" / "ai"
+    extractor.mkdir(parents=True)
+    for name in SHADOW_EXTRACTOR:
+        path = REPO / "research" / "ai" / name
+        if not path.is_file() or path.is_symlink():
+            raise ValueError(f"invalid_shadow_extractor:{name}")
+        shutil.copyfile(path, extractor / name)
+
+
 def stage(args):
     output = args.stage.resolve()
     if output.is_relative_to(REPO):
@@ -229,8 +260,7 @@ def stage(args):
     node.mkdir()
     shutil.copyfile(args.node, node / "node.exe")
     shutil.copyfile(args.node_license, node / "LICENSE.txt")
-    for name in RUNTIME_MODULES:
-        shutil.copyfile(SOURCE / name, app / name)
+    stage_runtime(app)
     shutil.copyfile(SOURCE / "agnobet.ico", app / "agnobet.ico")  # desktop shortcut icon
     # Demo Studio recorded results (hash-pinned in demo_studio.RECORDED_SHA256; refused at runtime if changed).
     (app / "demo").mkdir()
@@ -269,7 +299,6 @@ def stage(args):
     if digest(scenarios) != package_policy.ALLOWED_PCAPS["app/fixtures/" + SCENARIOS_PCAP]:
         raise ValueError("Detection scenarios PCAP does not match its pin")
     shutil.copyfile(scenarios, app / "fixtures" / SCENARIOS_PCAP)
-    shutil.copyfile(SOURCE.parent / "professor-demo" / "windows_budget.py", app / "windows_budget.py")
     models = REPO / "data" / "ml" / "models"
     for name in PINS:
         raw, _, _, _ = verified(name, models)
@@ -308,8 +337,8 @@ def stage(args):
         shutil.copyfile(REPO / "docs" / "PROFESSOR_SOC_SHOWCASE_TR.md", output / "PROFESSOR_SOC_SHOWCASE_TR.md")
     cmd = (SOURCE / "Agnobet-Professional-SOC.cmd").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
     (output / "Agnobet-Professional-SOC.cmd").write_bytes(cmd)
-    guide = "PROFESSOR_LIVE_AI_DEMO_TR.md"
-    shutil.copyfile(REPO / "docs" / guide, output / guide)
+    shutil.copyfile(REPO / "docs" / "WINDOWS_KULLANIM_TR_EN.md", output / "BENI_OKU_README.md")
+    third_party.write(output, REPO / "apps" / "web", args.python.name.split("-")[1])
 
 
 def archive(source, output, extracted):

@@ -1,0 +1,30 @@
+{
+ "command": "python scripts/ruff_delta.py <old> <new>",
+ "sinceRc3": {
+  "old": 9365,
+  "new": 9149,
+  "added": 182,
+  "removed": 398,
+  "addedByRule": {
+   "S101": 182
+  },
+  "addedByFile": {
+   "deploy/professional-live/test_ai_shadow.py": 74,
+   "deploy/professional-live/test_live04a.py": 62,
+   "deploy/professional-live/test_detect03b.py": 38,
+   "deploy/professional-live/test_account_store.py": 3,
+   "deploy/professional-live/test_build_runtime_modules.py": 3,
+   "deploy/professional-live/test_launch_monitor.py": 2
+  }
+ },
+ "sincePreAi03": {
+  "old": 8938,
+  "new": 9149,
+  "added": 259,
+  "removed": 48,
+  "addedByRule": {
+   "S101": 259
+  }
+ },
+ "note": "Every added finding is an assert in a pytest file (S101)."
+}

@@ -1,0 +1,292 @@
+{
+ "schema": "agnobet-ai-01b-freeze-v1",
+ "use": "external_evaluation_only",
+ "source": "https://www.stratosphereips.org/datasets-iot23",
+ "server": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/",
+ "licence": "https://creativecommons.org/licenses/by/2.0/",
+ "licenceNote": "the data set page and README say CC BY 2.0; READMEs of single scenarios also carry an older sentence asking for authorisation from the Stratosphere Lab",
+ "downloadedBytes": 895807289,
+ "scenarios": [
+  {
+   "key": "hide_and_seek",
+   "folder": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-1-1/",
+   "kind": "malicious",
+   "subject": "Hide and Seek",
+   "why": "longest recording (112 h); horizontal scanning, unlike anything in training",
+   "files": {
+    "recording": {
+     "bytes": 145928231,
+     "sha256": "8ebcd17af4e2d20b1cf7ad564760756f457a80b791a0757a2b1a624b2724969c"
+    },
+    "labels": {
+     "bytes": 148305428,
+     "sha256": "953e8c27a9b2fcfc2776aa136baf9249e6dde4cf752b9192ac7ca0e63b86e232"
+    },
+    "readme": {
+     "bytes": 1745,
+     "sha256": "27b932e5777c5b457eafc2f9cd8db3792527e509b31b123dfdf70d6e0c86fcfa"
+    }
+   },
+   "publishedRecordingSha256": null,
+   "matchesPublished": null
+  },
+  {
+   "key": "muhstik",
+   "folder": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-3-1/",
+   "kind": "malicious",
+   "subject": "Muhstik",
+   "why": "other subnet; IRC-controlled botnet",
+   "files": {
+    "recording": {
+     "bytes": 57919772,
+     "sha256": "c674dc0c8d584fa66e6f00c60df973c5fbacad551c850a76d75ec9952641d00b"
+    },
+    "labels": {
+     "bytes": 24383537,
+     "sha256": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0"
+    },
+    "readme": {
+     "bytes": 3663,
+     "sha256": "426f8ce8680c2593815f6d8bdc4f1f9cf183210a26d9459f135d4d100e91558f"
+    }
+   },
+   "publishedRecordingSha256": null,
+   "matchesPublished": null
+  },
+  {
+   "key": "hakai",
+   "folder": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-8-1/",
+   "kind": "malicious",
+   "subject": "Hakai",
+   "why": "small; command traffic is dominant according to the published flow table",
+   "files": {
+    "recording": {
+     "bytes": 2098362,
+     "sha256": "80dcc2602519479ddcde889fa902fee19a76696630811452f8df38888af894f2"
+    },
+    "labels": {
+     "bytes": 1431000,
+     "sha256": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a"
+    },
+    "readme": {
+     "bytes": 1688,
+     "sha256": "1788755a075f580c3628e4698ba4dad699f91c058dede73bae3f480bb5cba840"
+    }
+   },
+   "publishedRecordingSha256": null,
+   "matchesPublished": null
+  },
+  {
+   "key": "torii",
+   "folder": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-20-1/",
+   "kind": "malicious",
+   "subject": "Torii",
+   "why": "small and quiet; tests the case with few malicious flows",
+   "files": {
+    "recording": {
+     "bytes": 4057401,
+     "sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9"
+    },
+    "labels": {
+     "bytes": 419604,
+     "sha256": "ef48ad72f65efd13d517223e61e4d877ba53a082ddb8159324b18d3f310d0711"
+    },
+    "readme": {
+     "bytes": 1786,
+     "sha256": "67a196f4c4203865df1e5ffe767551590d611d60aaab1b2df0ff865cfaee3e3c"
+    }
+   },
+   "publishedRecordingSha256": null,
+   "matchesPublished": null
+  },
+  {
+   "key": "mirai",
+   "folder": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-34-1/",
+   "kind": "malicious",
+   "subject": "Mirai",
+   "why": "scan, command traffic and an outgoing flood in one recording",
+   "files": {
+    "recording": {
+     "bytes": 126317980,
+     "sha256": "92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699"
+    },
+    "labels": {
+     "bytes": 2926718,
+     "sha256": "d69e49b2aae8c1bd33286936531658202dec47d989f0439bad3f8be180467a6e"
+    },
+    "readme": {
+     "bytes": 1596,
+     "sha256": "940e8778cba292b4c9d2f8b7e10d77976c8eccfc8b6b8bfa79faa53230203f7f"
+    },
+    "capinfos": {
+     "bytes": 1174,
+     "sha256": "4afd8f2e42f77e45cd1520a5d01a7f06361a3be0c25a5cd00d28d1e6735c36eb"
+    }
+   },
+   "publishedRecordingSha256": "92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699",
+   "matchesPublished": true
+  },
+  {
+   "key": "hue_bridge",
+   "folder": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-Honeypot-Capture-4-1/",
+   "kind": "benign",
+   "subject": "Philips Hue",
+   "why": "real, uninfected device; quiet",
+   "files": {
+    "recording": {
+     "bytes": 376840,
+     "sha256": "bc5a57306d9a5f614b09d9c0976f007667fee5b6de3427fbab094fa3084b9b64"
+    },
+    "labels": {
+     "bytes": 61653,
+     "sha256": "aebe40ea0e03b120265a5c7bc140dd9b0d3fe2fce65559e84776b7dd5360e71e"
+    },
+    "readme": {
+     "bytes": 2821,
+     "sha256": "640e713a2864cd3c6b0343518375fde49fed0b10f266c939cc96c1b81e3c0a30"
+    },
+    "capinfos": {
+     "bytes": 1176,
+     "sha256": "3f2ee5ca9c8e13aa676d58d98470dab536c2c1392a68bd66af6d17483014c90f"
+    }
+   },
+   "publishedRecordingSha256": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+   "matchesPublished": false
+  },
+  {
+   "key": "echo_dot",
+   "folder": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-Honeypot-Capture-5-1/",
+   "kind": "benign",
+   "subject": "Amazon Echo",
+   "why": "real, uninfected device; high volume, a hard negative for volume rules",
+   "files": {
+    "recording": {
+     "bytes": 381382656,
+     "sha256": "f6c2a4808a3fc3d7c01ae7656f1b341a1c7338bcd4d5a371f96280035efcbf79"
+    },
+    "labels": {
+     "bytes": 182147,
+     "sha256": "f36db06e7d6ba7364e932a5b003f75835e004b320d70019e8a2f0ba8685d9262"
+    },
+    "readme": {
+     "bytes": 311,
+     "sha256": "b970d43aef87cd87ae9906e0da32d5a1b4bc53df8015d166248a4231487af368"
+    }
+   },
+   "publishedRecordingSha256": null,
+   "matchesPublished": null
+  }
+ ],
+ "reserved": {
+  "CTU-IoT-Malware-Capture-21-1": "Torii; kept unopened for a later single test",
+  "CTU-IoT-Malware-Capture-42-1": "Trojan; kept unopened for a later single test",
+  "CTU-Honeypot-Capture-7-1": "Somfy door lock, benign; kept unopened for a later single test"
+ },
+ "notSelected": {
+  "too_large_for_the_download_or_disk_limit": [
+   "CTU-IoT-Malware-Capture-7-1",
+   "CTU-IoT-Malware-Capture-9-1",
+   "CTU-IoT-Malware-Capture-17-1",
+   "CTU-IoT-Malware-Capture-33-1",
+   "CTU-IoT-Malware-Capture-35-1",
+   "CTU-IoT-Malware-Capture-36-1",
+   "CTU-IoT-Malware-Capture-39-1",
+   "CTU-IoT-Malware-Capture-43-1",
+   "CTU-IoT-Malware-Capture-44-1",
+   "CTU-IoT-Malware-Capture-48-1",
+   "CTU-IoT-Malware-Capture-49-1",
+   "CTU-IoT-Malware-Capture-52-1",
+   "CTU-IoT-Malware-Capture-60-1"
+  ]
+ },
+ "features": {
+  "schema": "agnobet-live-window-v1",
+  "sha256": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+  "count": 37
+ },
+ "models": [
+  {
+   "id": "agnobet-research-robust-behaviour",
+   "version": "ai-01a.1",
+   "family": "robust_behaviour",
+   "file": "robust_behaviour-f5fbeab69893.json",
+   "sha256": "f5fbeab698932ad424848de6fd94029c639f29c89f3f02bb70d3fc454be70eff",
+   "threshold": 95.26708157324781
+  },
+  {
+   "id": "agnobet-research-isolation-forest",
+   "version": "ai-01a.1",
+   "family": "isolation_forest",
+   "file": "isolation_forest-bab93613e9ea.pickle",
+   "sha256": "bab93613e9eaced01af9ac644d4aa278df75ac391073c744a0410fc6670617fd",
+   "threshold": 0.6500595450414126
+  },
+  {
+   "id": "agnobet-research-random-forest",
+   "version": "ai-01a.1",
+   "family": "random_forest",
+   "file": "random_forest-361e343edab5.pickle",
+   "sha256": "361e343edab56f4237041bc1bcf81d65ad7340a1326cb79322bf5bcf16e55b01",
+   "threshold": 0.18025137362637358
+  },
+  {
+   "id": "agnobet-research-lightgbm",
+   "version": "ai-01a.1",
+   "family": "lightgbm",
+   "file": "lightgbm-31b4f0ad53a7.pickle",
+   "sha256": "31b4f0ad53a7614c5d40ce90913d9d3fafa9dd0c584535402cac4a3ad8fca964",
+   "threshold": 0.0004019073389306629
+  }
+ ],
+ "volumeReference": {
+  "feature": "packets_per_second",
+  "threshold": 152.0
+ },
+ "labelRules": {
+  "flowSlackSeconds": 1.0,
+  "maliciousShare": 0.5,
+  "unmatchedShare": 0.1
+ },
+ "protocol": {
+  "unit": "one 10 s window of the recorded device in which it sent or received a packet",
+  "excluded": {
+   "partial_window": "first or last window of a recording",
+   "baseline_warmup": "fewer than 12 earlier windows, as in AI-01A"
+  },
+  "labels": {
+   "malicious": "at least half of the device's packets belong to flows labelled malicious",
+   "mixed": "some malicious packets, but under half; reported apart",
+   "unmatched": "no malicious packet and over 10% of packets without a labelled flow",
+   "unflagged_on_infected_device": "no malicious packet; not used as a trusted negative",
+   "benign": "window of an uninfected device's recording without a malicious flow"
+  },
+  "matched": "candidate in a malicious window",
+  "falseCandidate": "candidate in a benign window",
+  "thresholds": "stored with each model in AI-01A; not recalculated",
+  "generalisesHere": {
+   "maliciousScenariosWithAtLeastHalfOfWindowsFound": 3,
+   "minimumMaliciousWindowsInAScenario": 30,
+   "maximumBenignCandidateShareInEachBenignRecording": 0.05
+  },
+  "featureStability": {
+   "stable": "benign 2018 against each benign IoT device: rank separation under 0.75",
+   "networkDependent": "rank separation or missing-share gap of 0.9 or more for a device",
+   "note": "rank separation compares two benign sets; it is not a detection result"
+  },
+  "readOnce": "the scenarios are scored once with this record; any repeat is disclosed"
+ },
+ "metricGate": {
+  "label_source": "independent",
+  "min_positive_units": 30,
+  "min_negative_units": 30,
+  "min_independent_captures": 2
+ },
+ "code": {
+  "iot23.py": "8bbb5ffeffe329a5925f22840bd74070c74918b170f36a9f1ebbae0bf3aad58b",
+  "external.py": "3cb53b8d2de788203700caf6a0a277ecbb44bfe829b44d568894bc0f0d93aee3",
+  "features.py": "5f799a63e98ef7a96ea47fabe70c199b9f08181eaa1bf019018e7a4731eeb214",
+  "models.py": "bbe14d5bcede25da5bf7950138fb1fdcb3fb8cc2ce88ec9eb5990163d18df01a",
+  "artefacts.py": "a29f8fd7a96c63857d8f46ed2621238ea350282b8f253ace712405fe6f162101",
+  "sensor.py": "f4653d6c8051eea8fc16d48b5286839197e2ca3a97b5a177962eb570e1e8aaba"
+ }
+}

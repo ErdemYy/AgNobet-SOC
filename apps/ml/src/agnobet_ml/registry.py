@@ -86,6 +86,66 @@ def artifact_hash(files: dict[str, str]) -> str:
     return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
 
 
+def check_structure(text: str) -> None:
+    """Refuse a model text whose trees point outside themselves.
+
+    LightGBM up to 4.7.0 does not check this and can write outside its memory (CVE-2026-92786; no
+    fixed release on 2026-12-23). Every node and leaf must be reached exactly once from its tree's
+    root, and features and category sets must exist."""
+    head, *trees = text.replace("\r\n", "\n").split("end of trees")[0].split("\nTree=")
+    try:
+        features_n = int(_fields(head)["max_feature_idx"]) + 1
+        if not trees:
+            raise ValueError
+        for tree in trees:
+            _check_tree(_fields(tree), features_n)
+    except (KeyError, ValueError, IndexError) as exc:
+        raise IntegrityError("model_structure_invalid") from exc
+
+
+def _fields(block: str) -> dict[str, str]:
+    return dict(line.split("=", 1) for line in block.splitlines() if "=" in line)
+
+
+def _check_tree(tree: dict[str, str], features_n: int) -> None:
+    def numbers(name: str) -> list[int]:
+        return [int(v) for v in tree.get(name, "").split()]
+
+    leaves, sets = int(tree["num_leaves"]), int(tree["num_cat"])
+    if leaves < 1 or sets < 0:
+        raise ValueError
+    if leaves == 1:
+        return
+    children = numbers("left_child") + numbers("right_child")
+    split, kinds = numbers("split_feature"), numbers("decision_type")
+    if len(tree["leaf_value"].split()) != leaves or {len(split), len(kinds)} != {leaves - 1}:
+        raise ValueError
+    if sorted(children) != [*range(-leaves, 0), *range(1, leaves - 1)]:
+        raise ValueError
+    if not all(0 <= f < features_n for f in split):
+        raise ValueError
+    # One parent each is not enough: two nodes could still point at each other.
+    half, reached, open_nodes = leaves - 1, 0, [0]
+    if len(numbers("left_child")) != half:
+        raise ValueError
+    while open_nodes:
+        node = open_nodes.pop()
+        reached += 1
+        open_nodes += [c for c in (children[node], children[node + half]) if c >= 0]
+    if reached != half:
+        raise ValueError
+    if sets:
+        bounds, words = numbers("cat_boundaries"), numbers("cat_threshold")
+        chosen = [float(t) for t, k in zip(tree["threshold"].split(), kinds, strict=True) if k & 1]
+        if (
+            len(bounds) != sets + 1 or bounds[0] != 0 or bounds != sorted(bounds)
+            or bounds[-1] != len(words) or not all(0 <= c < sets for c in chosen)
+        ):  # fmt: skip
+            raise ValueError
+    elif any(k & 1 for k in kinds):
+        raise ValueError
+
+
 def load(
     model_id: str, expected_files: dict[str, str], expected_artifact: str, root: Path = MODELS_DIR
 ) -> LoadedModel:
@@ -93,7 +153,9 @@ def load(
     if artifact_hash(files) != expected_artifact:
         raise IntegrityError("artifact_hash_mismatch")
     d = artifact_dir(model_id, root)
-    booster = lgb.Booster(model_str=(d / "model.txt").read_text(encoding="utf-8"))
+    text = (d / "model.txt").read_text(encoding="utf-8")
+    check_structure(text)
+    booster = lgb.Booster(model_str=text)
     if list(booster.feature_name()) != list(features.FEATURES):
         raise IntegrityError("feature_contract_mismatch")
     cal = Calibrator.from_json(json.loads((d / "calibration.json").read_text(encoding="utf-8")))

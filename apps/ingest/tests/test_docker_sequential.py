@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import replace
 from pathlib import Path
 from subprocess import TimeoutExpired
@@ -331,7 +332,9 @@ def layout(tmp_path: Path) -> Path:
     return tmp_path
 
 
-def _adapter(layout: Path, fake: FakeDocker, images: dict[Engine, DockerImage] | None = None):
+def _adapter(
+    layout: Path, fake: FakeDocker, images: dict[Engine, DockerImage] | None = None
+) -> Any:
     return DockerSequentialAdapter(
         platform=fake,
         images=IMAGES if images is None else images,
@@ -341,7 +344,7 @@ def _adapter(layout: Path, fake: FakeDocker, images: dict[Engine, DockerImage] |
     )
 
 
-def _analyze(layout: Path, fake: FakeDocker):
+def _analyze(layout: Path, fake: FakeDocker) -> Any:
     return analyze_sequential(
         layout / "synthetic.pcap",
         Origin.LAB_SIMULATION,
@@ -636,7 +639,7 @@ def test_adapt29_30_cli_gate(
 
     for name in ("create_engine", "_redis", "get_settings", "get_ingest_settings"):
         monkeypatch.setattr(cli, name, forbidden)
-    monkeypatch.setattr(cli.os, "environ", {})
+    monkeypatch.setattr(os, "environ", {})
     args = [
         "analyze",
         "synthetic.pcap",

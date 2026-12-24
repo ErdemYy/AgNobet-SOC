@@ -1,0 +1,399 @@
+{
+ "schema": "agnobet-ai-01b-exploratory-v1",
+ "status": "post_hoc_not_a_result",
+ "singleFeatureRules": {
+  "tcp_attempts_out": {
+   "threshold": 39.0,
+   "counts": {
+    "hide_and_seek": {
+     "malicious": {
+      "windows": 38761,
+      "candidates": 12,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 1511,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "windows": 12788,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 27,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "windows": 450,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 5697,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 885,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "windows": 25,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 220,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 8367,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "windows": 809,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 43,
+      "candidates": 0,
+      "abstained": 3
+     },
+     "malicious": {
+      "windows": 4025,
+      "candidates": 4,
+      "abstained": 0
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "windows": 3777,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "windows": 881,
+      "candidates": 0,
+      "abstained": 0
+     }
+    }
+   }
+  },
+  "remote_hosts_contacted": {
+   "threshold": 29.0,
+   "counts": {
+    "hide_and_seek": {
+     "malicious": {
+      "windows": 38761,
+      "candidates": 2,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 1511,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "windows": 12788,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 27,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "windows": 450,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 5697,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 885,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "windows": 25,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 220,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 8367,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "windows": 809,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 43,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 4025,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "windows": 3777,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "windows": 881,
+      "candidates": 0,
+      "abstained": 0
+     }
+    }
+   }
+  },
+  "flow_age_mean_s": {
+   "threshold": 544.5523086666666,
+   "counts": {
+    "hide_and_seek": {
+     "malicious": {
+      "windows": 38761,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 1511,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "windows": 12788,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 27,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "windows": 450,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 5697,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 885,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "windows": 25,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 220,
+      "candidates": 175,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 8367,
+      "candidates": 8230,
+      "abstained": 0
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "windows": 809,
+      "candidates": 0,
+      "abstained": 2
+     },
+     "mixed": {
+      "windows": 43,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 4025,
+      "candidates": 0,
+      "abstained": 506
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "windows": 3777,
+      "candidates": 0,
+      "abstained": 2061
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "windows": 881,
+      "candidates": 0,
+      "abstained": 624
+     }
+    }
+   }
+  },
+  "flow_age_max_s": {
+   "threshold": 1271.681669,
+   "counts": {
+    "hide_and_seek": {
+     "malicious": {
+      "windows": 38761,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 1511,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "windows": 12788,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 27,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "windows": 450,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 5697,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 885,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "windows": 25,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 220,
+      "candidates": 183,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 8367,
+      "candidates": 8138,
+      "abstained": 0
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "windows": 809,
+      "candidates": 0,
+      "abstained": 2
+     },
+     "mixed": {
+      "windows": 43,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 4025,
+      "candidates": 0,
+      "abstained": 506
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "windows": 3777,
+      "candidates": 0,
+      "abstained": 2061
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "windows": 881,
+      "candidates": 0,
+      "abstained": 624
+     }
+    }
+   }
+  }
+ },
+ "microsecondsPerPacket": {
+  "echo_dot": {
+   "decodeOnly": 2.8,
+   "featuresWithDecode": 20.5,
+   "v1WithDecode": 34.0
+  },
+  "muhstik": {
+   "decodeOnly": 2.8,
+   "featuresWithDecode": 25.3,
+   "v1WithDecode": 47.1
+  },
+  "hide_and_seek": {
+   "decodeOnly": 2.8,
+   "featuresWithDecode": 25.4,
+   "v1WithDecode": 46.8
+  }
+ }
+}

@@ -41,7 +41,13 @@ MAX_OFFSET = 10_000
 WORKER_ACTIVE_SECONDS = 300
 
 DetectorId = Literal[
-    "port_scan", "ssh_bruteforce", "beaconing", "dns_tunneling", "dga", "outbound_transfer", "ids_signature"
+    "port_scan",
+    "ssh_bruteforce",
+    "beaconing",
+    "dns_tunneling",
+    "dga",
+    "outbound_transfer",
+    "ids_signature",
 ]
 SeverityName = Literal["info", "low", "medium", "high", "critical"]
 SEVERITY_RANK = {"info": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}

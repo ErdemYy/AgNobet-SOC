@@ -1,0 +1,911 @@
+{
+ "schema": "agnobet-flow-results-v1",
+ "runId": "m06-flow-1",
+ "scope": "FLOW_RESEARCH_ONLY",
+ "experimentSha256": "a5e168cbba2dff0e95a2f0fbbcc3d4fbc963fdbc0b5f0bae85bf60fe2319beec",
+ "atStart": {
+  "freeRamGiB": 4.98,
+  "freeDiskGiB": 20.7
+ },
+ "metrics": {
+  "precision": null,
+  "recall": null,
+  "f1": null,
+  "prAuc": null,
+  "rocAuc": null
+ },
+ "whyNoMetrics": "publisher labels, development data, one scanning device and one event per environment; the metric gate is not met",
+ "data": {
+  "russellmitchell": {
+   "rows": {
+    "read": 377704,
+    "duplicate": 50115,
+    "duplicate_with_other_label": 1,
+    "kept": 327589
+   },
+   "flowsWithoutMonitoredDevice": 23552,
+   "flowsByLabelBeforeMerging": {
+    "host_discover_local": 131068,
+    "benign DNS": 69211,
+    "proxy": 48468,
+    "HTTPS": 26261,
+    "browsing/update": 25822,
+    "service_scan": 23112,
+    "data exfiltration": 15778,
+    "HTTP(S) DMZ": 12622,
+    "NTP": 6213,
+    "benign_share": 6208,
+    "NetBIOS": 3508,
+    "mDNS": 1577,
+    "mail": 1112,
+    "mDNSv6": 1111,
+    "HTTP(S) intra": 910,
+    "QUIC": 850,
+    "dns_brute_force_start": 814,
+    "HTTP": 785,
+    "bootp": 717,
+    "monitoring": 484,
+    "systemd-resolver (local)": 344,
+    "broken flow - benign": 256,
+    "OpenVPN": 137,
+    "dirb_scan": 90,
+    "wpscan": 76,
+    "benign DNS - attacker requesting updates": 44,
+    "SSH": 24,
+    "host_discover_dmz": 21,
+    "online_cracking": 11,
+    "DNS": 5,
+    "GoogleDNS": 5,
+    "update/command on unassigned port": 2,
+    "upload_rce_shell": 2,
+    "check_whoami": 2,
+    "check_uname_r": 2,
+    "read_profile": 2,
+    "check_who": 2,
+    "check_meminfo": 2,
+    "check_uname_a": 2,
+    "check_user_id": 2,
+    "check_df": 2,
+    "check_netstat_nat": 2,
+    "check_id": 2,
+    "read_resolv": 2,
+    "check_netstat_t": 2,
+    "list_home": 2,
+    "check_last": 2,
+    "list_web_dir": 2,
+    "check_date": 2,
+    "list_www": 2,
+    "check_netstat_l": 2,
+    "clear": 2,
+    "check_wp_config": 2,
+    "check_ps_a": 2,
+    "read_passwd": 2,
+    "check_release": 2,
+    "check_cpuinfo": 2,
+    "dump_wp_users": 2,
+    "read_group": 2,
+    "check_uptime": 2,
+    "check_network_config": 2
+   },
+   "abstained": {
+    "russellmitchell:d1:w0": "abstain:partial_window",
+    "russellmitchell:d2:w0": "abstain:partial_window",
+    "russellmitchell:d3:w0": "abstain:partial_window",
+    "russellmitchell:d7:w27581": "abstain:unknown_label",
+    "russellmitchell:d4:w27581": "abstain:unknown_label",
+    "russellmitchell:d5:w34559": "abstain:partial_window",
+    "russellmitchell:d4:w34559": "abstain:partial_window"
+   },
+   "windows": {
+    "abstain:partial_window": 5,
+    "abstain:unknown_label": 2,
+    "benign": 110524,
+    "other": 69,
+    "scan": 121
+   },
+   "devices": 14,
+   "scanDevices": 1,
+   "scanEpisodes": 1,
+   "scanSeconds": 1210,
+   "observedHours": 96.0,
+   "benignWindowsOfScanDevices": 9994,
+   "missing": {
+    "new_target_share:history_too_short": 7,
+    "log_starts_1m_vs_10m:history_too_short": 109,
+    "new_target_share:no_connection_attempt": 74670,
+    "target_entropy_bits:no_connection_attempt": 74670,
+    "start_gap_mean_ms:too_few_starts": 101046,
+    "start_gap_cv:too_few_starts": 101046,
+    "peak_second_start_share:no_outgoing_start": 36029
+   },
+   "secondsToRead": 5.4,
+   "featureMsPerWindow": 0.0292
+  },
+  "fox": {
+   "rows": {
+    "read": 351908,
+    "duplicate": 76248,
+    "duplicate_with_other_label": 1,
+    "kept": 275660
+   },
+   "flowsWithoutMonitoredDevice": 20954,
+   "flowsByLabelBeforeMerging": {
+    "benign DNS": 79043,
+    "proxy": 64434,
+    "HTTPS": 34918,
+    "host_discover_local": 32788,
+    "browsing/update": 27876,
+    "benign_share": 23074,
+    "HTTP(S) DMZ": 18427,
+    "data exfiltration": 14668,
+    "service_scan": 13901,
+    "NTP": 10084,
+    "dirb_scan": 8259,
+    "NetBIOS": 3918,
+    "mDNS": 3607,
+    "QUIC": 2992,
+    "mail": 2942,
+    "mDNSv6": 2940,
+    "HTTP(S) intra": 2371,
+    "bootp": 1334,
+    "dns_brute_force_start": 1192,
+    "HTTP": 944,
+    "broken flow - benign": 692,
+    "monitoring": 606,
+    "systemd-resolver (local)": 366,
+    "host_discover_dmz": 148,
+    "wpscan": 128,
+    "OpenVPN": 77,
+    "online_cracking": 61,
+    "benign DNS - attacker requesting updates": 55,
+    "SSH": 19,
+    "DNS": 7,
+    "STUN VoIP": 7,
+    "update/command on unassigned port": 2,
+    "upload_rce_shell": 2,
+    "check_user_id": 2,
+    "check_netstat_t": 2,
+    "read_resolv": 2,
+    "check_network_config": 2,
+    "check_ps_a": 2,
+    "check_release": 2,
+    "read_group": 2,
+    "read_passwd": 2,
+    "check_date": 2,
+    "list_web_dir": 2,
+    "check_wp_config": 2,
+    "dump_wp_users": 2,
+    "read_profile": 2
+   },
+   "abstained": {
+    "fox:d1:w0": "abstain:partial_window",
+    "fox:d2:w0": "abstain:partial_window",
+    "fox:d3:w0": "abstain:partial_window",
+    "fox:d4:w0": "abstain:partial_window",
+    "fox:d5:w0": "abstain:partial_window",
+    "fox:d1:w30683": "abstain:unknown_label",
+    "fox:d2:w30683": "abstain:unknown_label",
+    "fox:d2:w43199": "abstain:partial_window"
+   },
+   "windows": {
+    "abstain:partial_window": 6,
+    "abstain:unknown_label": 2,
+    "benign": 118967,
+    "other": 437,
+    "scan": 21
+   },
+   "devices": 15,
+   "scanDevices": 1,
+   "scanEpisodes": 1,
+   "scanSeconds": 210,
+   "observedHours": 120.0,
+   "benignWindowsOfScanDevices": 10898,
+   "missing": {
+    "new_target_share:no_connection_attempt": 76789,
+    "target_entropy_bits:no_connection_attempt": 76789,
+    "start_gap_mean_ms:too_few_starts": 103717,
+    "start_gap_cv:too_few_starts": 103717,
+    "log_starts_1m_vs_10m:history_too_short": 139,
+    "new_target_share:history_too_short": 2,
+    "peak_second_start_share:no_outgoing_start": 37687
+   },
+   "secondsToRead": 5.2,
+   "featureMsPerWindow": 0.0251
+  }
+ },
+ "directions": {
+  "russellmitchell->fox": {
+   "sizes": {
+    "train": {
+     "scan": 121,
+     "benign": 88150
+    },
+    "calibration": {
+     "benign": 22099
+    },
+    "test": {
+     "benign": 118967,
+     "other": 437,
+     "scan": 21
+    },
+    "dropped": {}
+   },
+   "problems": [],
+   "fitted": true,
+   "equalBenignVectorsKept": 52350,
+   "methods": {
+    "start_spread": {
+     "scan": {
+      "windows": 21,
+      "flagged": 21,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 882,
+      "abstained": 0,
+      "episodes": 42,
+      "devicesFlagged": 2,
+      "largestDeviceShare": 0.762,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 26,
+      "abstained": 0,
+      "episodes": 3,
+      "devicesFlagged": 2,
+      "largestDeviceShare": 0.667,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 168
+     }
+    },
+    "one_column": {
+     "scan": {
+      "windows": 21,
+      "flagged": 20,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 0,
+      "ruleOnly": 1
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 8,
+      "abstained": 0,
+      "episodes": 8,
+      "devicesFlagged": 2,
+      "largestDeviceShare": 0.625,
+      "notByRule": 1,
+      "ruleOnly": 875
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 26
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 3
+     }
+    },
+    "robust_behaviour": {
+     "scan": {
+      "windows": 21,
+      "flagged": 0,
+      "abstained": 21,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 21
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 0,
+      "abstained": 118967,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 882
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 0,
+      "abstained": 437,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 26
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 0
+     }
+    },
+    "logistic": {
+     "scan": {
+      "windows": 21,
+      "flagged": 21,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 1,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 1,
+      "ruleOnly": 882
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 26
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 1
+     },
+     "threshold": -1.1894730182607862
+    },
+    "lightgbm": {
+     "scan": {
+      "windows": 21,
+      "flagged": 21,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 10,
+      "abstained": 0,
+      "episodes": 10,
+      "devicesFlagged": 2,
+      "largestDeviceShare": 0.8,
+      "notByRule": 8,
+      "ruleOnly": 880
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 26
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 2
+     },
+     "threshold": 0.004269022094065686
+    }
+   },
+   "onePercentPoint": {
+    "logistic": {
+     "scan": {
+      "windows": 21,
+      "flagged": 21,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 1602,
+      "abstained": 0,
+      "episodes": 1216,
+      "devicesFlagged": 9,
+      "largestDeviceShare": 0.285,
+      "notByRule": 1533,
+      "ruleOnly": 813
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 6,
+      "abstained": 0,
+      "episodes": 6,
+      "devicesFlagged": 2,
+      "largestDeviceShare": 0.667,
+      "notByRule": 5,
+      "ruleOnly": 25
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 479
+     }
+    },
+    "lightgbm": {
+     "scan": {
+      "windows": 21,
+      "flagged": 21,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 1125,
+      "abstained": 0,
+      "episodes": 713,
+      "devicesFlagged": 9,
+      "largestDeviceShare": 0.475,
+      "notByRule": 909,
+      "ruleOnly": 666
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 125,
+      "abstained": 0,
+      "episodes": 5,
+      "devicesFlagged": 2,
+      "largestDeviceShare": 0.6,
+      "notByRule": 117,
+      "ruleOnly": 18
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 267
+     }
+    }
+   },
+   "controls": {
+    "logistic:shuffled_labels": {
+     "scan": {
+      "windows": 21,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 21
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 17,
+      "abstained": 0,
+      "episodes": 17,
+      "devicesFlagged": 3,
+      "largestDeviceShare": 0.824,
+      "notByRule": 8,
+      "ruleOnly": 873
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 2,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 0,
+      "ruleOnly": 24
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 2
+     }
+    },
+    "logistic:missingness_only": {
+     "scan": {
+      "windows": 21,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 21
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 882
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 26
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 0
+     }
+    },
+    "lightgbm:shuffled_labels": {
+     "scan": {
+      "windows": 21,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 21
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 1,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 1,
+      "ruleOnly": 882
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 26
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 0
+     }
+    },
+    "lightgbm:missingness_only": {
+     "scan": {
+      "windows": 21,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 21
+     },
+     "benign": {
+      "windows": 118967,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 882
+     },
+     "other": {
+      "windows": 437,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "devicesFlagged": 0,
+      "largestDeviceShare": null,
+      "notByRule": 0,
+      "ruleOnly": 26
+     },
+     "benignOfScanDevice": {
+      "windows": 10898,
+      "flagged": 0
+     }
+    }
+   },
+   "repeat": {
+    "logistic": {
+     "sameScores": true,
+     "otherSeed": {
+      "scan": {
+       "windows": 21,
+       "flagged": 21,
+       "abstained": 0,
+       "episodes": 1,
+       "devicesFlagged": 1,
+       "largestDeviceShare": 1.0,
+       "notByRule": 0,
+       "ruleOnly": 0
+      },
+      "benign": {
+       "windows": 118967,
+       "flagged": 1,
+       "abstained": 0,
+       "episodes": 1,
+       "devicesFlagged": 1,
+       "largestDeviceShare": 1.0,
+       "notByRule": 1,
+       "ruleOnly": 882
+      },
+      "other": {
+       "windows": 437,
+       "flagged": 0,
+       "abstained": 0,
+       "episodes": 0,
+       "devicesFlagged": 0,
+       "largestDeviceShare": null,
+       "notByRule": 0,
+       "ruleOnly": 26
+      },
+      "benignOfScanDevice": {
+       "windows": 10898,
+       "flagged": 1
+      }
+     }
+    },
+    "lightgbm": {
+     "sameScores": true,
+     "otherSeed": {
+      "scan": {
+       "windows": 21,
+       "flagged": 21,
+       "abstained": 0,
+       "episodes": 1,
+       "devicesFlagged": 1,
+       "largestDeviceShare": 1.0,
+       "notByRule": 0,
+       "ruleOnly": 0
+      },
+      "benign": {
+       "windows": 118967,
+       "flagged": 10,
+       "abstained": 0,
+       "episodes": 10,
+       "devicesFlagged": 2,
+       "largestDeviceShare": 0.8,
+       "notByRule": 8,
+       "ruleOnly": 880
+      },
+      "other": {
+       "windows": 437,
+       "flagged": 0,
+       "abstained": 0,
+       "episodes": 0,
+       "devicesFlagged": 0,
+       "largestDeviceShare": null,
+       "notByRule": 0,
+       "ruleOnly": 26
+      },
+      "benignOfScanDevice": {
+       "windows": 10898,
+       "flagged": 2
+      }
+     }
+    }
+   },
+   "cost": {
+    "logistic": {
+     "fitSeconds": 2.145,
+     "windows": 300,
+     "threads": 1,
+     "p50Ms": 0.0123,
+     "p95Ms": 0.0133
+    },
+    "lightgbm": {
+     "fitSeconds": 0.606,
+     "windows": 300,
+     "threads": 1,
+     "p50Ms": 0.3702,
+     "p95Ms": 0.4012
+    }
+   },
+   "artefacts": {
+    "logistic": {
+     "sha256": "3ee42f24d6d459029ebe2f1875649a8499cf586112b7cfc28a16699e4eaf1393",
+     "bytes": 1877,
+     "schema": "agnobet-flow-start-v1"
+    },
+    "lightgbm": {
+     "sha256": "9a88245674b021217aad0b6642ece296cdebbdfcae6352fbe386b109e0277dd0",
+     "bytes": 160997,
+     "schema": "agnobet-flow-start-v1"
+    }
+   },
+   "importance": {
+    "logistic": [
+     [
+      "missing:start_gap_cv",
+      -2.1779
+     ],
+     [
+      "missing:start_gap_mean_ms",
+      -2.1779
+     ],
+     [
+      "missing:new_target_share",
+      -1.7649
+     ],
+     [
+      "missing:target_entropy_bits",
+      -1.7649
+     ],
+     [
+      "udp_starts_out",
+      -1.4064
+     ],
+     [
+      "target_ports",
+      -1.0476
+     ]
+    ],
+    "lightgbm": [
+     [
+      "target_entropy_bits",
+      0.9703
+     ],
+     [
+      "targets_per_port_max",
+      0.0263
+     ],
+     [
+      "tcp_starts_out",
+      0.0028
+     ],
+     [
+      "attempt_targets_10m",
+      0.0006
+     ],
+     [
+      "peak_second_start_share",
+      0.0
+     ],
+     [
+      "start_gap_cv",
+      0.0
+     ]
+    ]
+   },
+   "process": {
+    "seconds": 36.224,
+    "peakRssMiB": 805.0,
+    "startRssMiB": 36.6,
+    "lowestFreeRamGiB": 4.29
+   }
+  },
+  "fox->russellmitchell": {
+   "sizes": {
+    "train": {
+     "scan": 21,
+     "benign": 94933
+    },
+    "calibration": {
+     "benign": 23788
+    },
+    "test": {
+     "benign": 110524,
+     "other": 69,
+     "scan": 121
+    },
+    "dropped": {}
+   },
+   "problems": [
+    "too_few:train:scan:21_of_30"
+   ],
+   "fitted": false,
+   "equalBenignVectorsKept": 44305,
+   "methods": {
+    "start_spread": {
+     "scan": {
+      "windows": 121,
+      "flagged": 120,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "benign": {
+      "windows": 110524,
+      "flagged": 638,
+      "abstained": 0,
+      "episodes": 24,
+      "devicesFlagged": 2,
+      "largestDeviceShare": 0.625,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "other": {
+      "windows": 69,
+      "flagged": 17,
+      "abstained": 0,
+      "episodes": 1,
+      "devicesFlagged": 1,
+      "largestDeviceShare": 1.0,
+      "notByRule": 0,
+      "ruleOnly": 0
+     },
+     "benignOfScanDevice": {
+      "windows": 9994,
+      "flagged": 87
+     }
+    }
+   },
+   "process": {
+    "seconds": 18.662,
+    "peakRssMiB": 418.2,
+    "startRssMiB": 36.6,
+    "lowestFreeRamGiB": 4.61
+   }
+  }
+ },
+ "verdicts": {
+  "logistic": {
+   "gainOverStartSpread": {
+    "russellmitchell->fox": 0
+   },
+   "benignEpisodes": 1,
+   "startSpreadBenignEpisodes": 42,
+   "failedRules": [
+    "1"
+   ],
+   "tooThin": [
+    "fox->russellmitchell:not_fitted",
+    "russellmitchell->fox:test_scan_windows_21_of_30"
+   ],
+   "status": "REJECTED"
+  },
+  "lightgbm": {
+   "gainOverStartSpread": {
+    "russellmitchell->fox": 0
+   },
+   "benignEpisodes": 10,
+   "startSpreadBenignEpisodes": 42,
+   "failedRules": [
+    "1"
+   ],
+   "tooThin": [
+    "fox->russellmitchell:not_fitted",
+    "russellmitchell->fox:test_scan_windows_21_of_30"
+   ],
+   "status": "REJECTED"
+  }
+ },
+ "productPath": "INCOMPATIBLE",
+ "activation": "BLOCKED",
+ "minutes": 0.93
+}

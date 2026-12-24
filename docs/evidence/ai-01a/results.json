@@ -1,0 +1,3253 @@
+{
+ "schema": "agnobet-ai-01a-v1",
+ "use": "development_only",
+ "features": "agnobet-live-window-v1",
+ "featuresSha256": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+ "falseAlarmShare": 0.01,
+ "settings": {
+  "robust_behaviour": {
+   "min_present": 10,
+   "top": 3
+  },
+  "isolation_forest": {
+   "n_estimators": 200,
+   "random_state": 20261222,
+   "n_jobs": 4
+  },
+  "random_forest": {
+   "n_estimators": 200,
+   "min_samples_leaf": 5,
+   "class_weight": "balanced",
+   "random_state": 20261222,
+   "n_jobs": 4
+  },
+  "lightgbm": {
+   "n_estimators": 200,
+   "num_leaves": 15,
+   "min_child_samples": 30,
+   "learning_rate": 0.05,
+   "class_weight": "balanced",
+   "random_state": 20261222,
+   "n_jobs": 4,
+   "deterministic": true,
+   "force_col_wise": true,
+   "verbosity": -1
+  }
+ },
+ "atStart": {
+  "freeRamGiB": 7.33,
+  "freeDiskGiB": 24.31
+ },
+ "extraction": [
+  {
+   "block": "quiet_1",
+   "windows": 508,
+   "packets": 46870,
+   "seconds": 1.6,
+   "peakRssMiB": 27,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "quiet_2",
+   "windows": 531,
+   "packets": 27671,
+   "seconds": 1.0,
+   "peakRssMiB": 26,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "quiet_3",
+   "windows": 449,
+   "packets": 16117,
+   "seconds": 0.7,
+   "peakRssMiB": 27,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "quiet_4",
+   "windows": 754,
+   "packets": 42391,
+   "seconds": 1.6,
+   "peakRssMiB": 27,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "loic_udp",
+   "windows": 476,
+   "packets": 31008584,
+   "seconds": 753.8,
+   "peakRssMiB": 36,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "hoic",
+   "windows": 955,
+   "packets": 10837997,
+   "seconds": 331.8,
+   "peakRssMiB": 50,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "bot_am_h26",
+   "windows": 1333,
+   "packets": 128100,
+   "seconds": 4.1,
+   "peakRssMiB": 30,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "bot_pm_h26",
+   "windows": 1501,
+   "packets": 126473,
+   "seconds": 4.2,
+   "peakRssMiB": 30,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "bot_am_h29",
+   "windows": 1314,
+   "packets": 126711,
+   "seconds": 4.0,
+   "peakRssMiB": 30,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "bot_pm_h29",
+   "windows": 1694,
+   "packets": 173563,
+   "seconds": 5.5,
+   "peakRssMiB": 31,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "bot_am_h30",
+   "windows": 1321,
+   "packets": 144710,
+   "seconds": 4.5,
+   "peakRssMiB": 30,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  },
+  {
+   "block": "bot_pm_h30",
+   "windows": 1672,
+   "packets": 149161,
+   "seconds": 4.9,
+   "peakRssMiB": 31,
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+  }
+ ],
+ "data": {
+  "blocks": {
+   "quiet_1": {
+    "day": "2018-02-21",
+    "event": null,
+    "windows": 508,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "benign": 494
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 132
+    },
+    "benignWithOutsideAttempts": 284,
+    "attackerPacketShareMedian": null
+   },
+   "quiet_2": {
+    "day": "2018-02-21",
+    "event": null,
+    "windows": 531,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "benign": 517
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 17
+    },
+    "benignWithOutsideAttempts": 299,
+    "attackerPacketShareMedian": null
+   },
+   "quiet_3": {
+    "day": "2018-02-21",
+    "event": null,
+    "windows": 449,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "benign": 435
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 11
+    },
+    "benignWithOutsideAttempts": 302,
+    "attackerPacketShareMedian": null
+   },
+   "quiet_4": {
+    "day": "2018-02-21",
+    "event": null,
+    "windows": 754,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 11
+    },
+    "labels": {
+     "benign": 741
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 194
+    },
+    "benignWithOutsideAttempts": 465,
+    "attackerPacketShareMedian": null
+   },
+   "loic_udp": {
+    "day": "2018-02-21",
+    "event": "loic_udp",
+    "windows": 476,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "benign": 422,
+     "embargo": 10,
+     "attack": 30
+    },
+    "degradedQuality": {},
+    "benignWithOutsideAttempts": 139,
+    "attackerPacketShareMedian": 1.0
+   },
+   "hoic": {
+    "day": "2018-02-21",
+    "event": "hoic",
+    "windows": 955,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "benign": 565,
+     "embargo": 20,
+     "ambiguous": 32,
+     "attack": 324
+    },
+    "degradedQuality": {},
+    "benignWithOutsideAttempts": 255,
+    "attackerPacketShareMedian": 0.9998
+   },
+   "bot_am_h26": {
+    "day": "2018-03-02",
+    "event": "bot_am",
+    "windows": 1333,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "benign": 477,
+     "embargo": 24,
+     "ambiguous": 518,
+     "attack": 300
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 198
+    },
+    "benignWithOutsideAttempts": 383,
+    "attackerPacketShareMedian": 0.8547
+   },
+   "bot_pm_h26": {
+    "day": "2018-03-02",
+    "event": "bot_pm",
+    "windows": 1501,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "ambiguous": 575,
+     "embargo": 20,
+     "attack": 539,
+     "benign": 353
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 55
+    },
+    "benignWithOutsideAttempts": 299,
+    "attackerPacketShareMedian": 0.7143
+   },
+   "bot_am_h29": {
+    "day": "2018-03-02",
+    "event": "bot_am",
+    "windows": 1314,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "benign": 458,
+     "embargo": 24,
+     "ambiguous": 514,
+     "attack": 304
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 175
+    },
+    "benignWithOutsideAttempts": 390,
+    "attackerPacketShareMedian": 0.8475
+   },
+   "bot_pm_h29": {
+    "day": "2018-03-02",
+    "event": "bot_pm",
+    "windows": 1694,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "ambiguous": 573,
+     "embargo": 24,
+     "attack": 542,
+     "benign": 541
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 237
+    },
+    "benignWithOutsideAttempts": 402,
+    "attackerPacketShareMedian": 0.6944
+   },
+   "bot_am_h30": {
+    "day": "2018-03-02",
+    "event": "bot_am",
+    "windows": 1321,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "benign": 465,
+     "embargo": 24,
+     "ambiguous": 334,
+     "attack": 484
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 115
+    },
+    "benignWithOutsideAttempts": 403,
+    "attackerPacketShareMedian": 0.6504
+   },
+   "bot_pm_h30": {
+    "day": "2018-03-02",
+    "event": "bot_pm",
+    "windows": 1672,
+    "excluded": {
+     "partial_window": 2,
+     "baseline_warmup": 12
+    },
+    "labels": {
+     "ambiguous": 573,
+     "embargo": 23,
+     "attack": 542,
+     "benign": 520
+    },
+    "degradedQuality": {
+     "undecodable_ip_header": 55
+    },
+    "benignWithOutsideAttempts": 487,
+    "attackerPacketShareMedian": 0.6024
+   }
+  },
+  "folds": {
+   "loic_udp": {
+    "testBlocks": [
+     "quiet_1",
+     "loic_udp"
+    ],
+    "sizes": {
+     "train": {
+      "attack": 2846,
+      "benign": 3523
+     },
+     "validation": {
+      "attack": 0,
+      "benign": 1012
+     },
+     "test": {
+      "attack": 30,
+      "benign": 916
+     }
+    },
+    "splitProblems": [
+     "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+     "group_in_several_parts:cse-cic-ids2018/2018-03-02"
+    ],
+    "comparisonInterface": {
+     "status": "NOT_COMPARABLE",
+     "problems": [
+      "too_few_units:validation:positive",
+      "too_few_independent_test_groups",
+      "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+      "group_in_several_parts:cse-cic-ids2018/2018-03-02"
+     ],
+     "models": null
+    },
+    "metricGate": {
+     "status": "NOT_MET",
+     "blockers": [
+      "label_source_schedule_context",
+      "insufficient_independent_captures"
+     ],
+     "withheld": [
+      "precision",
+      "recall",
+      "f1",
+      "prAuc",
+      "rocAuc",
+      "falseAlarmRate"
+     ]
+    }
+   },
+   "hoic": {
+    "testBlocks": [
+     "quiet_2",
+     "hoic"
+    ],
+    "sizes": {
+     "train": {
+      "attack": 2612,
+      "benign": 3396
+     },
+     "validation": {
+      "attack": 0,
+      "benign": 978
+     },
+     "test": {
+      "attack": 324,
+      "benign": 1082
+     }
+    },
+    "splitProblems": [
+     "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+     "group_in_several_parts:cse-cic-ids2018/2018-03-02",
+     "identical_vectors_across_parts:2"
+    ],
+    "comparisonInterface": {
+     "status": "NOT_COMPARABLE",
+     "problems": [
+      "too_few_units:validation:positive",
+      "too_few_independent_test_groups",
+      "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+      "group_in_several_parts:cse-cic-ids2018/2018-03-02",
+      "identical_vectors_across_parts:2"
+     ],
+     "models": null
+    },
+    "metricGate": {
+     "status": "NOT_MET",
+     "blockers": [
+      "label_source_schedule_context",
+      "insufficient_independent_captures"
+     ],
+     "withheld": [
+      "precision",
+      "recall",
+      "f1",
+      "prAuc",
+      "rocAuc",
+      "falseAlarmRate"
+     ]
+    }
+   },
+   "bot_am": {
+    "testBlocks": [
+     "quiet_3",
+     "bot_am_h26",
+     "bot_am_h29",
+     "bot_am_h30"
+    ],
+    "sizes": {
+     "train": {
+      "attack": 1788,
+      "benign": 2913
+     },
+     "validation": {
+      "attack": 0,
+      "benign": 828
+     },
+     "test": {
+      "attack": 1088,
+      "benign": 1835
+     }
+    },
+    "splitProblems": [
+     "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+     "group_in_several_parts:cse-cic-ids2018/2018-03-02",
+     "identical_vectors_across_parts:2"
+    ],
+    "comparisonInterface": {
+     "status": "NOT_COMPARABLE",
+     "problems": [
+      "too_few_units:validation:positive",
+      "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+      "group_in_several_parts:cse-cic-ids2018/2018-03-02",
+      "identical_vectors_across_parts:2"
+     ],
+     "models": null
+    },
+    "metricGate": {
+     "status": "NOT_MET",
+     "blockers": [
+      "label_source_schedule_context"
+     ],
+     "withheld": [
+      "precision",
+      "recall",
+      "f1",
+      "prAuc",
+      "rocAuc",
+      "falseAlarmRate"
+     ]
+    }
+   },
+   "bot_pm": {
+    "testBlocks": [
+     "quiet_4",
+     "bot_pm_h26",
+     "bot_pm_h29",
+     "bot_pm_h30"
+    ],
+    "sizes": {
+     "train": {
+      "attack": 1382,
+      "benign": 2633
+     },
+     "validation": {
+      "attack": 0,
+      "benign": 764
+     },
+     "test": {
+      "attack": 1623,
+      "benign": 2155
+     }
+    },
+    "splitProblems": [
+     "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+     "group_in_several_parts:cse-cic-ids2018/2018-03-02",
+     "identical_vectors_across_parts:2"
+    ],
+    "comparisonInterface": {
+     "status": "NOT_COMPARABLE",
+     "problems": [
+      "too_few_units:validation:positive",
+      "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+      "group_in_several_parts:cse-cic-ids2018/2018-03-02",
+      "identical_vectors_across_parts:2"
+     ],
+     "models": null
+    },
+    "metricGate": {
+     "status": "NOT_MET",
+     "blockers": [
+      "label_source_schedule_context"
+     ],
+     "withheld": [
+      "precision",
+      "recall",
+      "f1",
+      "prAuc",
+      "rocAuc",
+      "falseAlarmRate"
+     ]
+    }
+   },
+   "day_02-21": {
+    "testBlocks": [
+     "quiet_1",
+     "quiet_2",
+     "quiet_3",
+     "quiet_4",
+     "loic_udp",
+     "hoic"
+    ],
+    "sizes": {
+     "train": {
+      "attack": 2582,
+      "benign": 1931
+     },
+     "validation": {
+      "attack": 0,
+      "benign": 561
+     },
+     "test": {
+      "attack": 354,
+      "benign": 3174
+     }
+    },
+    "splitProblems": [
+     "group_in_several_parts:cse-cic-ids2018/2018-03-02"
+    ],
+    "comparisonInterface": {
+     "status": "NOT_COMPARABLE",
+     "problems": [
+      "too_few_units:validation:positive",
+      "too_few_independent_test_groups",
+      "group_in_several_parts:cse-cic-ids2018/2018-03-02"
+     ],
+     "models": null
+    },
+    "metricGate": {
+     "status": "NOT_MET",
+     "blockers": [
+      "label_source_schedule_context",
+      "insufficient_independent_captures"
+     ],
+     "withheld": [
+      "precision",
+      "recall",
+      "f1",
+      "prAuc",
+      "rocAuc",
+      "falseAlarmRate"
+     ]
+    }
+   },
+   "day_03-02": {
+    "testBlocks": [
+     "bot_am_h26",
+     "bot_pm_h26",
+     "bot_am_h29",
+     "bot_pm_h29",
+     "bot_am_h30",
+     "bot_pm_h30"
+    ],
+    "sizes": {
+     "train": {
+      "attack": 294,
+      "benign": 2224
+     },
+     "validation": {
+      "attack": 0,
+      "benign": 633
+     },
+     "test": {
+      "attack": 2711,
+      "benign": 2814
+     }
+    },
+    "splitProblems": [
+     "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+     "identical_vectors_across_parts:2"
+    ],
+    "comparisonInterface": {
+     "status": "NOT_COMPARABLE",
+     "problems": [
+      "too_few_units:validation:positive",
+      "too_few_independent_test_groups",
+      "group_in_several_parts:cse-cic-ids2018/2018-02-21",
+      "identical_vectors_across_parts:2"
+     ],
+     "models": null
+    },
+    "metricGate": {
+     "status": "NOT_MET",
+     "blockers": [
+      "label_source_schedule_context",
+      "insufficient_independent_captures"
+     ],
+     "withheld": [
+      "precision",
+      "recall",
+      "f1",
+      "prAuc",
+      "rocAuc",
+      "falseAlarmRate"
+     ]
+    }
+   }
+  },
+  "benignDayShift": {}
+ },
+ "fits": {
+  "loic_udp": {
+   "robust_behaviour": {
+    "status": "counted",
+    "threshold": 76.4222045571643,
+    "counts": {
+     "tn": 910,
+     "fp": 6,
+     "tp": 30
+    },
+    "byBlock": {
+     "quiet_1": {
+      "tn": 488,
+      "fp": 6
+     },
+     "loic_udp": {
+      "tn": 422,
+      "tp": 30
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      20586.78319,
+      23438.19485,
+      23574.01949,
+      23586.8938,
+      23886.5168
+     ],
+     "benign": [
+      1.81168,
+      2.83073,
+      4.11443,
+      6.28166,
+      13.91873
+     ]
+    },
+    "trainWindows": 3523,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 0.032,
+    "fitPeakRssGrowthMiB": 1.1,
+    "scoreMicrosecondsPerWindowBatch": 6.5,
+    "scoreMillisecondsSingleWindow": 0.007,
+    "topReason": {
+     "tp": [
+      [
+       "packets_per_second",
+       30
+      ]
+     ],
+     "fp": [
+      [
+       "ip_bytes_per_second",
+       6
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 0.386,
+     "peakRssMiB": 61.4,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.27
+    }
+   },
+   "isolation_forest": {
+    "status": "counted",
+    "threshold": 0.6468932228524946,
+    "counts": {
+     "tn": 910,
+     "fp": 6,
+     "fn": 1,
+     "tp": 29
+    },
+    "byBlock": {
+     "quiet_1": {
+      "tn": 488,
+      "fp": 6
+     },
+     "loic_udp": {
+      "tn": 422,
+      "fn": 1,
+      "tp": 29
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.64977,
+      0.66029,
+      0.66527,
+      0.66803,
+      0.6765
+     ],
+     "benign": [
+      0.38122,
+      0.42465,
+      0.46773,
+      0.49192,
+      0.5286
+     ]
+    },
+    "trainWindows": 3523,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 2.066,
+    "fitPeakRssGrowthMiB": 119.6,
+    "scoreMicrosecondsPerWindowBatch": 17.7,
+    "scoreMillisecondsSingleWindow": 10.046,
+    "topReason": {
+     "tp": [
+      [
+       "udp_packet_share",
+       29
+      ]
+     ],
+     "fp": [
+      [
+       "tcp_attempts_out",
+       4
+      ],
+      [
+       "remote_hosts_contacted",
+       1
+      ],
+      [
+       "ip_bytes_per_second",
+       1
+      ]
+     ],
+     "fn": [
+      [
+       "udp_packet_share",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.102,
+     "peakRssMiB": 180.2,
+     "startRssMiB": 24.0,
+     "lowestFreeRamGiB": 7.15
+    }
+   },
+   "random_forest": {
+    "status": "counted",
+    "threshold": 0.14905215617715617,
+    "counts": {
+     "tn": 889,
+     "fp": 27,
+     "tp": 30
+    },
+    "byBlock": {
+     "quiet_1": {
+      "tn": 467,
+      "fp": 27
+     },
+     "loic_udp": {
+      "tn": 422,
+      "tp": 30
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.35675,
+      0.36615,
+      0.37856,
+      0.38581,
+      0.40612
+     ],
+     "benign": [
+      0.0,
+      0.0,
+      0.0,
+      0.00056,
+      0.08229
+     ]
+    },
+    "trainWindows": 6369,
+    "trainAttackWindows": 2846,
+    "features": 37,
+    "fitSeconds": 2.189,
+    "fitPeakRssGrowthMiB": 122.4,
+    "scoreMicrosecondsPerWindowBatch": 14.1,
+    "scoreMillisecondsSingleWindow": 8.983,
+    "topReason": {
+     "tp": [
+      [
+       "packets_per_second",
+       30
+      ]
+     ],
+     "fp": [
+      [
+       "tcp_attempts_out",
+       9
+      ],
+      [
+       "z_bytes",
+       7
+      ],
+      [
+       "packets_per_flow",
+       2
+      ],
+      [
+       "inbound_byte_share",
+       2
+      ],
+      [
+       "peak_second_packet_share",
+       2
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.353,
+     "peakRssMiB": 182.5,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.15
+    }
+   },
+   "lightgbm": {
+    "status": "counted",
+    "threshold": 0.00037643784590689545,
+    "counts": {
+     "tn": 903,
+     "fp": 13,
+     "tp": 30
+    },
+    "byBlock": {
+     "quiet_1": {
+      "tn": 481,
+      "fp": 13
+     },
+     "loic_udp": {
+      "tn": 422,
+      "tp": 30
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.99951,
+      0.99982,
+      0.99982,
+      0.99982,
+      0.99982
+     ],
+     "benign": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      0.0001
+     ]
+    },
+    "trainWindows": 6369,
+    "trainAttackWindows": 2846,
+    "features": 37,
+    "fitSeconds": 1.816,
+    "fitPeakRssGrowthMiB": 119.9,
+    "scoreMicrosecondsPerWindowBatch": 7.3,
+    "scoreMillisecondsSingleWindow": 0.359,
+    "topReason": {
+     "tp": [
+      [
+       "packets_per_second",
+       30
+      ]
+     ],
+     "fp": [
+      [
+       "tcp_attempts_out",
+       8
+      ],
+      [
+       "attempts_out_refused_share",
+       4
+      ],
+      [
+       "packets_per_second",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 2.196,
+     "peakRssMiB": 180.5,
+     "startRssMiB": 23.8,
+     "lowestFreeRamGiB": 7.16
+    }
+   }
+  },
+  "hoic": {
+   "robust_behaviour": {
+    "status": "counted",
+    "threshold": 93.53835982191136,
+    "counts": {
+     "tn": 1080,
+     "fp": 2,
+     "fn": 1,
+     "tp": 323
+    },
+    "byBlock": {
+     "quiet_2": {
+      "tn": 515,
+      "fp": 2
+     },
+     "hoic": {
+      "tn": 565,
+      "fn": 1,
+      "tp": 323
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      1240.33248,
+      1419.89763,
+      1882.68267,
+      2138.26002,
+      2142.95777
+     ],
+     "benign": [
+      1.5172,
+      2.65572,
+      3.33683,
+      6.06525,
+      17.11986
+     ]
+    },
+    "trainWindows": 3396,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 0.032,
+    "fitPeakRssGrowthMiB": 1.0,
+    "scoreMicrosecondsPerWindowBatch": 6.7,
+    "scoreMillisecondsSingleWindow": 0.007,
+    "topReason": {
+     "tp": [
+      [
+       "tcp_attempts_in",
+       60
+      ]
+     ],
+     "fp": [
+      [
+       "ip_bytes_per_second",
+       2
+      ]
+     ],
+     "fn": [
+      [
+       "tcp_attempts_in",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 0.372,
+     "peakRssMiB": 61.5,
+     "startRssMiB": 23.9,
+     "lowestFreeRamGiB": 7.27
+    }
+   },
+   "isolation_forest": {
+    "status": "counted",
+    "threshold": 0.650966022347124,
+    "counts": {
+     "tn": 1078,
+     "fp": 4,
+     "fn": 324
+    },
+    "byBlock": {
+     "quiet_2": {
+      "tn": 513,
+      "fp": 4
+     },
+     "hoic": {
+      "tn": 565,
+      "fn": 324
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.5556,
+      0.55968,
+      0.56545,
+      0.5711,
+      0.59542
+     ],
+     "benign": [
+      0.37266,
+      0.41152,
+      0.45433,
+      0.49212,
+      0.52461
+     ]
+    },
+    "trainWindows": 3396,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 1.952,
+    "fitPeakRssGrowthMiB": 120.3,
+    "scoreMicrosecondsPerWindowBatch": 14.4,
+    "scoreMillisecondsSingleWindow": 10.332,
+    "topReason": {
+     "fp": [
+      [
+       "tcp_attempts_out",
+       4
+      ]
+     ],
+     "fn": [
+      [
+       "ip_bytes_per_second",
+       48
+      ],
+      [
+       "active_flows",
+       11
+      ],
+      [
+       "tcp_attempts_in",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.29,
+     "peakRssMiB": 180.4,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.15
+    }
+   },
+   "random_forest": {
+    "status": "counted",
+    "threshold": 0.19478225940725935,
+    "counts": {
+     "tn": 1077,
+     "fp": 5,
+     "fn": 9,
+     "tp": 315
+    },
+    "byBlock": {
+     "quiet_2": {
+      "tn": 512,
+      "fp": 5
+     },
+     "hoic": {
+      "tn": 565,
+      "fn": 9,
+      "tp": 315
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.19641,
+      0.22577,
+      0.27308,
+      0.27596,
+      0.36744
+     ],
+     "benign": [
+      0.0,
+      0.0,
+      0.0,
+      0.001,
+      0.00694
+     ]
+    },
+    "trainWindows": 6008,
+    "trainAttackWindows": 2612,
+    "features": 37,
+    "fitSeconds": 2.125,
+    "fitPeakRssGrowthMiB": 122.0,
+    "scoreMicrosecondsPerWindowBatch": 12.3,
+    "scoreMillisecondsSingleWindow": 9.186,
+    "topReason": {
+     "tp": [
+      [
+       "iat_mean_ms",
+       48
+      ],
+      [
+       "iat_max_ms",
+       6
+      ],
+      [
+       "peak_second_packet_share",
+       5
+      ],
+      [
+       "z_packets",
+       1
+      ]
+     ],
+     "fp": [
+      [
+       "tcp_attempts_out",
+       3
+      ],
+      [
+       "inbound_byte_share",
+       1
+      ],
+      [
+       "iat_max_ms",
+       1
+      ]
+     ],
+     "fn": [
+      [
+       "iat_mean_ms",
+       6
+      ],
+      [
+       "iat_max_ms",
+       2
+      ],
+      [
+       "z_packets",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.456,
+     "peakRssMiB": 182.2,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.15
+    }
+   },
+   "lightgbm": {
+    "status": "counted",
+    "threshold": 0.00033037551030768494,
+    "counts": {
+     "tn": 1077,
+     "fp": 5,
+     "tp": 324
+    },
+    "byBlock": {
+     "quiet_2": {
+      "tn": 512,
+      "fp": 5
+     },
+     "hoic": {
+      "tn": 565,
+      "tp": 324
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.83468,
+      0.83468,
+      0.83468,
+      0.83468,
+      0.99959
+     ],
+     "benign": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      3e-05
+     ]
+    },
+    "trainWindows": 6008,
+    "trainAttackWindows": 2612,
+    "features": 37,
+    "fitSeconds": 1.799,
+    "fitPeakRssGrowthMiB": 119.8,
+    "scoreMicrosecondsPerWindowBatch": 7.6,
+    "scoreMillisecondsSingleWindow": 0.362,
+    "topReason": {
+     "tp": [
+      [
+       "packets_per_second",
+       59
+      ],
+      [
+       "z_bytes",
+       1
+      ]
+     ],
+     "fp": [
+      [
+       "tcp_attempts_out",
+       3
+      ],
+      [
+       "attempts_out_refused_share",
+       2
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 2.201,
+     "peakRssMiB": 180.0,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.15
+    }
+   }
+  },
+  "bot_am": {
+   "robust_behaviour": {
+    "status": "counted",
+    "threshold": 144.94463527524493,
+    "counts": {
+     "tn": 1831,
+     "fp": 4,
+     "fn": 1088
+    },
+    "byBlock": {
+     "quiet_3": {
+      "tn": 435
+     },
+     "bot_am_h26": {
+      "tn": 475,
+      "fp": 2,
+      "fn": 300
+     },
+     "bot_am_h29": {
+      "tn": 457,
+      "fp": 1,
+      "fn": 304
+     },
+     "bot_am_h30": {
+      "tn": 464,
+      "fp": 1,
+      "fn": 484
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      7.10298,
+      14.69799,
+      26.39702,
+      37.76289,
+      50.95589
+     ],
+     "benign": [
+      1.39584,
+      2.53738,
+      5.01957,
+      11.16511,
+      25.99638
+     ]
+    },
+    "trainWindows": 2913,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 0.025,
+    "fitPeakRssGrowthMiB": 0.9,
+    "scoreMicrosecondsPerWindowBatch": 6.9,
+    "scoreMillisecondsSingleWindow": 0.007,
+    "topReason": {
+     "fp": [
+      [
+       "ip_bytes_per_second",
+       4
+      ]
+     ],
+     "fn": [
+      [
+       "flow_age_max_s",
+       54
+      ],
+      [
+       "active_flows",
+       5
+      ],
+      [
+       "packets_per_flow",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 0.384,
+     "peakRssMiB": 61.0,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.26
+    }
+   },
+   "isolation_forest": {
+    "status": "counted",
+    "threshold": 0.6572716027796975,
+    "counts": {
+     "tn": 1825,
+     "fp": 10,
+     "fn": 1088
+    },
+    "byBlock": {
+     "quiet_3": {
+      "tn": 432,
+      "fp": 3
+     },
+     "bot_am_h26": {
+      "tn": 474,
+      "fp": 3,
+      "fn": 300
+     },
+     "bot_am_h29": {
+      "tn": 456,
+      "fp": 2,
+      "fn": 304
+     },
+     "bot_am_h30": {
+      "tn": 463,
+      "fp": 2,
+      "fn": 484
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.4775,
+      0.49916,
+      0.53412,
+      0.5496,
+      0.57449
+     ],
+     "benign": [
+      0.38777,
+      0.40643,
+      0.42752,
+      0.46199,
+      0.52635
+     ]
+    },
+    "trainWindows": 2913,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 1.961,
+    "fitPeakRssGrowthMiB": 119.9,
+    "scoreMicrosecondsPerWindowBatch": 10.1,
+    "scoreMillisecondsSingleWindow": 10.713,
+    "topReason": {
+     "fp": [
+      [
+       "tcp_attempts_out",
+       6
+      ],
+      [
+       "active_flows",
+       4
+      ]
+     ],
+     "fn": [
+      [
+       "tcp_attempts_out",
+       29
+      ],
+      [
+       "flow_age_max_s",
+       12
+      ],
+      [
+       "local_ports_targeted",
+       10
+      ],
+      [
+       "flow_age_mean_s",
+       5
+      ],
+      [
+       "tcp_attempts_in",
+       3
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.39,
+     "peakRssMiB": 180.9,
+     "startRssMiB": 24.0,
+     "lowestFreeRamGiB": 7.17
+    }
+   },
+   "random_forest": {
+    "status": "counted",
+    "threshold": 0.24555948218448215,
+    "counts": {
+     "tn": 1806,
+     "fp": 29,
+     "tp": 1088
+    },
+    "byBlock": {
+     "quiet_3": {
+      "tn": 435
+     },
+     "bot_am_h26": {
+      "tn": 468,
+      "fp": 9,
+      "tp": 300
+     },
+     "bot_am_h29": {
+      "tn": 449,
+      "fp": 9,
+      "tp": 304
+     },
+     "bot_am_h30": {
+      "tn": 454,
+      "fp": 11,
+      "tp": 484
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.69873,
+      0.74761,
+      0.75812,
+      0.765,
+      0.78429
+     ],
+     "benign": [
+      0.0,
+      0.0,
+      0.00063,
+      0.01248,
+      0.12991
+     ]
+    },
+    "trainWindows": 4701,
+    "trainAttackWindows": 1788,
+    "features": 37,
+    "fitSeconds": 2.061,
+    "fitPeakRssGrowthMiB": 121.3,
+    "scoreMicrosecondsPerWindowBatch": 7.5,
+    "scoreMillisecondsSingleWindow": 9.273,
+    "topReason": {
+     "tp": [
+      [
+       "packets_per_second",
+       45
+      ],
+      [
+       "tcp_attempts_out",
+       15
+      ]
+     ],
+     "fp": [
+      [
+       "packets_per_second",
+       22
+      ],
+      [
+       "tcp_attempts_out",
+       5
+      ],
+      [
+       "peak_second_packet_share",
+       1
+      ],
+      [
+       "flow_age_mean_s",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.553,
+     "peakRssMiB": 181.4,
+     "startRssMiB": 23.9,
+     "lowestFreeRamGiB": 7.22
+    }
+   },
+   "lightgbm": {
+    "status": "counted",
+    "threshold": 0.036352599182821604,
+    "counts": {
+     "tn": 1806,
+     "fp": 29,
+     "tp": 1088
+    },
+    "byBlock": {
+     "quiet_3": {
+      "tn": 435
+     },
+     "bot_am_h26": {
+      "tn": 466,
+      "fp": 11,
+      "tp": 300
+     },
+     "bot_am_h29": {
+      "tn": 449,
+      "fp": 9,
+      "tp": 304
+     },
+     "bot_am_h30": {
+      "tn": 456,
+      "fp": 9,
+      "tp": 484
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.99941,
+      0.99981,
+      0.99984,
+      0.99988,
+      0.99989
+     ],
+     "benign": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      0.0006
+     ]
+    },
+    "trainWindows": 4701,
+    "trainAttackWindows": 1788,
+    "features": 37,
+    "fitSeconds": 1.767,
+    "fitPeakRssGrowthMiB": 119.6,
+    "scoreMicrosecondsPerWindowBatch": 8.1,
+    "scoreMillisecondsSingleWindow": 0.363,
+    "topReason": {
+     "tp": [
+      [
+       "packets_per_second",
+       59
+      ],
+      [
+       "tcp_attempts_out",
+       1
+      ]
+     ],
+     "fp": [
+      [
+       "packets_per_second",
+       27
+      ],
+      [
+       "tcp_attempts_out",
+       2
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 2.196,
+     "peakRssMiB": 179.7,
+     "startRssMiB": 24.0,
+     "lowestFreeRamGiB": 7.23
+    }
+   }
+  },
+  "bot_pm": {
+   "robust_behaviour": {
+    "status": "counted",
+    "threshold": 65.35461542009422,
+    "counts": {
+     "tn": 2138,
+     "fp": 17,
+     "fn": 1623
+    },
+    "byBlock": {
+     "quiet_4": {
+      "tn": 735,
+      "fp": 6
+     },
+     "bot_pm_h26": {
+      "fn": 539,
+      "tn": 353
+     },
+     "bot_pm_h29": {
+      "fn": 542,
+      "tn": 530,
+      "fp": 11
+     },
+     "bot_pm_h30": {
+      "fn": 542,
+      "tn": 520
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      1.71708,
+      1.89599,
+      2.50675,
+      6.60155,
+      8.60396
+     ],
+     "benign": [
+      1.27745,
+      1.8103,
+      3.06722,
+      7.00941,
+      16.83992
+     ]
+    },
+    "trainWindows": 2633,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 0.022,
+    "fitPeakRssGrowthMiB": 0.8,
+    "scoreMicrosecondsPerWindowBatch": 7.3,
+    "scoreMillisecondsSingleWindow": 0.008,
+    "topReason": {
+     "fp": [
+      [
+       "ip_bytes_per_second",
+       16
+      ],
+      [
+       "packets_per_flow",
+       1
+      ]
+     ],
+     "fn": [
+      [
+       "packets_per_second",
+       55
+      ],
+      [
+       "z_bytes",
+       3
+      ],
+      [
+       "z_tcp_attempts",
+       1
+      ],
+      [
+       "inbound_byte_share",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 0.38,
+     "peakRssMiB": 60.9,
+     "startRssMiB": 23.9,
+     "lowestFreeRamGiB": 7.34
+    }
+   },
+   "isolation_forest": {
+    "status": "counted",
+    "threshold": 0.6318888949169215,
+    "counts": {
+     "tn": 2138,
+     "fp": 17,
+     "fn": 1623
+    },
+    "byBlock": {
+     "quiet_4": {
+      "tn": 734,
+      "fp": 7
+     },
+     "bot_pm_h26": {
+      "fn": 539,
+      "tn": 353
+     },
+     "bot_pm_h29": {
+      "fn": 542,
+      "tn": 531,
+      "fp": 10
+     },
+     "bot_pm_h30": {
+      "fn": 542,
+      "tn": 520
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.44076,
+      0.45283,
+      0.47389,
+      0.49526,
+      0.52268
+     ],
+     "benign": [
+      0.37423,
+      0.39232,
+      0.4141,
+      0.44933,
+      0.52373
+     ]
+    },
+    "trainWindows": 2633,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 1.898,
+    "fitPeakRssGrowthMiB": 120.4,
+    "scoreMicrosecondsPerWindowBatch": 8.7,
+    "scoreMillisecondsSingleWindow": 9.975,
+    "topReason": {
+     "fp": [
+      [
+       "remote_hosts_contacted",
+       11
+      ],
+      [
+       "iat_cv",
+       3
+      ],
+      [
+       "tcp_attempts_out",
+       2
+      ],
+      [
+       "active_flows",
+       1
+      ]
+     ],
+     "fn": [
+      [
+       "tcp_attempts_out",
+       56
+      ],
+      [
+       "tcp_attempts_in",
+       3
+      ],
+      [
+       "z_bytes",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.343,
+     "peakRssMiB": 181.4,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.22
+    }
+   },
+   "random_forest": {
+    "status": "counted",
+    "threshold": 0.2146649151502093,
+    "counts": {
+     "tn": 2149,
+     "fp": 6,
+     "tp": 1620,
+     "fn": 3
+    },
+    "byBlock": {
+     "quiet_4": {
+      "tn": 738,
+      "fp": 3
+     },
+     "bot_pm_h26": {
+      "tp": 539,
+      "tn": 353
+     },
+     "bot_pm_h29": {
+      "tp": 540,
+      "fn": 2,
+      "tn": 539,
+      "fp": 2
+     },
+     "bot_pm_h30": {
+      "tp": 541,
+      "fn": 1,
+      "tn": 519,
+      "fp": 1
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.81346,
+      0.96314,
+      0.97877,
+      0.98218,
+      0.98468
+     ],
+     "benign": [
+      0.0,
+      0.0,
+      0.0,
+      0.00357,
+      0.04233
+     ]
+    },
+    "trainWindows": 4015,
+    "trainAttackWindows": 1382,
+    "features": 37,
+    "fitSeconds": 2.068,
+    "fitPeakRssGrowthMiB": 121.4,
+    "scoreMicrosecondsPerWindowBatch": 6.8,
+    "scoreMillisecondsSingleWindow": 9.283,
+    "topReason": {
+     "tp": [
+      [
+       "packets_per_second",
+       59
+      ],
+      [
+       "tcp_attempts_out",
+       1
+      ]
+     ],
+     "fp": [
+      [
+       "flow_age_max_s",
+       3
+      ],
+      [
+       "packets_per_second",
+       2
+      ],
+      [
+       "tcp_attempts_out",
+       1
+      ]
+     ],
+     "fn": [
+      [
+       "peak_second_packet_share",
+       1
+      ],
+      [
+       "tcp_attempts_out",
+       1
+      ],
+      [
+       "packets_per_second",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.372,
+     "peakRssMiB": 182.1,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.23
+    }
+   },
+   "lightgbm": {
+    "status": "counted",
+    "threshold": 0.003674472491094801,
+    "counts": {
+     "tn": 2150,
+     "fp": 5,
+     "tp": 1621,
+     "fn": 2
+    },
+    "byBlock": {
+     "quiet_4": {
+      "tn": 739,
+      "fp": 2
+     },
+     "bot_pm_h26": {
+      "tp": 539,
+      "tn": 353
+     },
+     "bot_pm_h29": {
+      "tp": 540,
+      "fn": 2,
+      "tn": 538,
+      "fp": 3
+     },
+     "bot_pm_h30": {
+      "tp": 542,
+      "tn": 520
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.99982,
+      0.99997,
+      0.99998,
+      0.99998,
+      0.99998
+     ],
+     "benign": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      6e-05
+     ]
+    },
+    "trainWindows": 4015,
+    "trainAttackWindows": 1382,
+    "features": 37,
+    "fitSeconds": 1.763,
+    "fitPeakRssGrowthMiB": 119.1,
+    "scoreMicrosecondsPerWindowBatch": 8.4,
+    "scoreMillisecondsSingleWindow": 0.365,
+    "topReason": {
+     "tp": [
+      [
+       "packets_per_second",
+       47
+      ],
+      [
+       "tcp_attempts_out",
+       13
+      ]
+     ],
+     "fp": [
+      [
+       "packets_per_second",
+       2
+      ],
+      [
+       "tcp_attempts_out",
+       2
+      ],
+      [
+       "attempts_out_refused_share",
+       1
+      ]
+     ],
+     "fn": [
+      [
+       "peak_second_packet_share",
+       2
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 2.188,
+     "peakRssMiB": 179.2,
+     "startRssMiB": 24.0,
+     "lowestFreeRamGiB": 7.22
+    }
+   }
+  },
+  "day_02-21": {
+   "robust_behaviour": {
+    "status": "counted",
+    "threshold": 76.67288427596685,
+    "counts": {
+     "tn": 3151,
+     "fp": 23,
+     "tp": 353,
+     "fn": 1
+    },
+    "byBlock": {
+     "quiet_1": {
+      "tn": 488,
+      "fp": 6
+     },
+     "quiet_2": {
+      "tn": 512,
+      "fp": 5
+     },
+     "quiet_3": {
+      "tn": 433,
+      "fp": 2
+     },
+     "quiet_4": {
+      "tn": 731,
+      "fp": 10
+     },
+     "loic_udp": {
+      "tn": 422,
+      "tp": 30
+     },
+     "hoic": {
+      "tn": 565,
+      "fn": 1,
+      "tp": 323
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      1258.17521,
+      1605.71019,
+      1904.47639,
+      2156.215,
+      21611.67589
+     ],
+     "benign": [
+      1.63996,
+      3.29168,
+      4.94587,
+      8.74658,
+      33.55663
+     ]
+    },
+    "trainWindows": 1931,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 0.017,
+    "fitPeakRssGrowthMiB": 0.7,
+    "scoreMicrosecondsPerWindowBatch": 6.7,
+    "scoreMillisecondsSingleWindow": 0.007,
+    "topReason": {
+     "tp": [
+      [
+       "tcp_attempts_in",
+       54
+      ],
+      [
+       "packets_per_second",
+       6
+      ]
+     ],
+     "fp": [
+      [
+       "ip_bytes_per_second",
+       15
+      ],
+      [
+       "flow_age_mean_s",
+       8
+      ]
+     ],
+     "fn": [
+      [
+       "tcp_attempts_in",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 0.384,
+     "peakRssMiB": 61.2,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.35
+    }
+   },
+   "isolation_forest": {
+    "status": "counted",
+    "threshold": 0.6486689102002511,
+    "counts": {
+     "tn": 3159,
+     "fp": 15,
+     "tp": 30,
+     "fn": 324
+    },
+    "byBlock": {
+     "quiet_1": {
+      "tn": 490,
+      "fp": 4
+     },
+     "quiet_2": {
+      "tn": 514,
+      "fp": 3
+     },
+     "quiet_3": {
+      "tn": 432,
+      "fp": 3
+     },
+     "quiet_4": {
+      "tn": 736,
+      "fp": 5
+     },
+     "loic_udp": {
+      "tn": 422,
+      "tp": 30
+     },
+     "hoic": {
+      "tn": 565,
+      "fn": 324
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.54933,
+      0.55454,
+      0.56198,
+      0.57939,
+      0.67581
+     ],
+     "benign": [
+      0.37158,
+      0.40711,
+      0.45882,
+      0.53147,
+      0.56906
+     ]
+    },
+    "trainWindows": 1931,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 1.931,
+    "fitPeakRssGrowthMiB": 120.0,
+    "scoreMicrosecondsPerWindowBatch": 9.6,
+    "scoreMillisecondsSingleWindow": 10.282,
+    "topReason": {
+     "tp": [
+      [
+       "udp_packet_share",
+       29
+      ],
+      [
+       "tcp_packet_share",
+       1
+      ]
+     ],
+     "fp": [
+      [
+       "tcp_attempts_out",
+       13
+      ],
+      [
+       "remote_hosts_contacted",
+       2
+      ]
+     ],
+     "fn": [
+      [
+       "ip_bytes_per_second",
+       50
+      ],
+      [
+       "active_flows",
+       9
+      ],
+      [
+       "tcp_attempts_in",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.702,
+     "peakRssMiB": 181.0,
+     "startRssMiB": 24.1,
+     "lowestFreeRamGiB": 7.22
+    }
+   },
+   "random_forest": {
+    "status": "counted",
+    "threshold": 0.17065882034632032,
+    "counts": {
+     "tn": 3135,
+     "fp": 39,
+     "fn": 354
+    },
+    "byBlock": {
+     "quiet_1": {
+      "tn": 468,
+      "fp": 26
+     },
+     "quiet_2": {
+      "tn": 509,
+      "fp": 8
+     },
+     "quiet_3": {
+      "tn": 435
+     },
+     "quiet_4": {
+      "tn": 736,
+      "fp": 5
+     },
+     "loic_udp": {
+      "tn": 422,
+      "fn": 30
+     },
+     "hoic": {
+      "tn": 565,
+      "fn": 324
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.02824,
+      0.02824,
+      0.02907,
+      0.03657,
+      0.06308
+     ],
+     "benign": [
+      0.0,
+      0.0,
+      0.00091,
+      0.00504,
+      0.02157
+     ]
+    },
+    "trainWindows": 4513,
+    "trainAttackWindows": 2582,
+    "features": 37,
+    "fitSeconds": 2.059,
+    "fitPeakRssGrowthMiB": 120.9,
+    "scoreMicrosecondsPerWindowBatch": 6.2,
+    "scoreMillisecondsSingleWindow": 9.003,
+    "topReason": {
+     "fp": [
+      [
+       "inbound_byte_share",
+       6
+      ],
+      [
+       "inbound_packet_share",
+       5
+      ],
+      [
+       "packets_per_second",
+       5
+      ],
+      [
+       "ip_bytes_per_second",
+       4
+      ],
+      [
+       "attempts_in_refused_share",
+       3
+      ]
+     ],
+     "fn": [
+      [
+       "peak_second_packet_share",
+       48
+      ],
+      [
+       "z_packets",
+       7
+      ],
+      [
+       "z_bytes",
+       4
+      ],
+      [
+       "mean_ip_packet_bytes",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.611,
+     "peakRssMiB": 181.5,
+     "startRssMiB": 23.9,
+     "lowestFreeRamGiB": 7.22
+    }
+   },
+   "lightgbm": {
+    "status": "counted",
+    "threshold": 0.0004365693238150617,
+    "counts": {
+     "tn": 3125,
+     "fp": 49,
+     "fn": 341,
+     "tp": 13
+    },
+    "byBlock": {
+     "quiet_1": {
+      "tn": 470,
+      "fp": 24
+     },
+     "quiet_2": {
+      "tn": 506,
+      "fp": 11
+     },
+     "quiet_3": {
+      "tn": 432,
+      "fp": 3
+     },
+     "quiet_4": {
+      "tn": 730,
+      "fp": 11
+     },
+     "loic_udp": {
+      "tn": 422,
+      "fn": 17,
+      "tp": 13
+     },
+     "hoic": {
+      "tn": 565,
+      "fn": 324
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      0.0003
+     ],
+     "benign": [
+      2e-05,
+      2e-05,
+      2e-05,
+      8e-05,
+      0.00013
+     ]
+    },
+    "trainWindows": 4513,
+    "trainAttackWindows": 2582,
+    "features": 37,
+    "fitSeconds": 1.816,
+    "fitPeakRssGrowthMiB": 118.6,
+    "scoreMicrosecondsPerWindowBatch": 6.7,
+    "scoreMillisecondsSingleWindow": 0.352,
+    "topReason": {
+     "tp": [
+      [
+       "z_packets",
+       13
+      ]
+     ],
+     "fp": [
+      [
+       "attempts_out_refused_share",
+       40
+      ],
+      [
+       "tcp_attempts_out",
+       9
+      ]
+     ],
+     "fn": [
+      [
+       "remote_hosts_contacted",
+       52
+      ],
+      [
+       "z_packets",
+       7
+      ],
+      [
+       "tcp_packet_share",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 2.273,
+     "peakRssMiB": 179.0,
+     "startRssMiB": 24.0,
+     "lowestFreeRamGiB": 7.22
+    }
+   }
+  },
+  "day_03-02": {
+   "robust_behaviour": {
+    "status": "counted",
+    "threshold": 177.13219459722418,
+    "counts": {
+     "tn": 2803,
+     "fp": 11,
+     "fn": 2711
+    },
+    "byBlock": {
+     "bot_am_h26": {
+      "tn": 474,
+      "fp": 3,
+      "fn": 300
+     },
+     "bot_pm_h26": {
+      "fn": 539,
+      "tn": 353
+     },
+     "bot_am_h29": {
+      "tn": 457,
+      "fp": 1,
+      "fn": 304
+     },
+     "bot_pm_h29": {
+      "fn": 542,
+      "tn": 536,
+      "fp": 5
+     },
+     "bot_am_h30": {
+      "tn": 463,
+      "fp": 2,
+      "fn": 484
+     },
+     "bot_pm_h30": {
+      "fn": 542,
+      "tn": 520
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      3.05007,
+      4.08744,
+      11.36364,
+      17.51525,
+      38.80412
+     ],
+     "benign": [
+      1.60547,
+      2.28151,
+      3.99192,
+      8.41908,
+      21.23352
+     ]
+    },
+    "trainWindows": 2224,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 0.018,
+    "fitPeakRssGrowthMiB": 0.7,
+    "scoreMicrosecondsPerWindowBatch": 6.8,
+    "scoreMillisecondsSingleWindow": 0.007,
+    "topReason": {
+     "fp": [
+      [
+       "ip_bytes_per_second",
+       11
+      ]
+     ],
+     "fn": [
+      [
+       "packets_per_second",
+       30
+      ],
+      [
+       "flow_age_max_s",
+       22
+      ],
+      [
+       "active_flows",
+       6
+      ],
+      [
+       "packets_per_flow",
+       1
+      ],
+      [
+       "ip_bytes_per_second",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 0.403,
+     "peakRssMiB": 61.4,
+     "startRssMiB": 24.2,
+     "lowestFreeRamGiB": 7.34
+    }
+   },
+   "isolation_forest": {
+    "status": "counted",
+    "threshold": 0.6606371204209373,
+    "counts": {
+     "tn": 2805,
+     "fp": 9,
+     "fn": 2711
+    },
+    "byBlock": {
+     "bot_am_h26": {
+      "tn": 475,
+      "fp": 2,
+      "fn": 300
+     },
+     "bot_pm_h26": {
+      "fn": 539,
+      "tn": 353
+     },
+     "bot_am_h29": {
+      "tn": 457,
+      "fp": 1,
+      "fn": 304
+     },
+     "bot_pm_h29": {
+      "fn": 542,
+      "tn": 536,
+      "fp": 5
+     },
+     "bot_am_h30": {
+      "tn": 464,
+      "fp": 1,
+      "fn": 484
+     },
+     "bot_pm_h30": {
+      "fn": 542,
+      "tn": 520
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.47114,
+      0.48773,
+      0.51093,
+      0.5381,
+      0.56672
+     ],
+     "benign": [
+      0.39304,
+      0.41127,
+      0.4314,
+      0.46173,
+      0.5326
+     ]
+    },
+    "trainWindows": 2224,
+    "trainAttackWindows": 0,
+    "features": 37,
+    "fitSeconds": 1.914,
+    "fitPeakRssGrowthMiB": 120.6,
+    "scoreMicrosecondsPerWindowBatch": 7.5,
+    "scoreMillisecondsSingleWindow": 10.379,
+    "topReason": {
+     "fp": [
+      [
+       "tcp_attempts_out",
+       7
+      ],
+      [
+       "ip_bytes_per_second",
+       1
+      ],
+      [
+       "packets_per_second",
+       1
+      ]
+     ],
+     "fn": [
+      [
+       "tcp_attempts_out",
+       57
+      ],
+      [
+       "tcp_attempts_in",
+       2
+      ],
+      [
+       "packets_per_flow",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 3.306,
+     "peakRssMiB": 182.0,
+     "startRssMiB": 24.0,
+     "lowestFreeRamGiB": 7.22
+    }
+   },
+   "random_forest": {
+    "status": "counted",
+    "threshold": 0.042634814531873365,
+    "counts": {
+     "tn": 2750,
+     "fp": 64,
+     "tp": 973,
+     "fn": 1738
+    },
+    "byBlock": {
+     "bot_am_h26": {
+      "tn": 450,
+      "fp": 27,
+      "tp": 158,
+      "fn": 142
+     },
+     "bot_pm_h26": {
+      "tp": 184,
+      "fn": 355,
+      "tn": 352,
+      "fp": 1
+     },
+     "bot_am_h29": {
+      "tn": 442,
+      "fp": 16,
+      "tp": 159,
+      "fn": 145
+     },
+     "bot_pm_h29": {
+      "tp": 151,
+      "fn": 391,
+      "fp": 11,
+      "tn": 530
+     },
+     "bot_am_h30": {
+      "tn": 456,
+      "fp": 9,
+      "fn": 310,
+      "tp": 174
+     },
+     "bot_pm_h30": {
+      "tp": 147,
+      "fn": 395,
+      "tn": 520
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      0.0,
+      0.00571,
+      0.02605,
+      0.20013,
+      0.2074
+     ],
+     "benign": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.01631
+     ]
+    },
+    "trainWindows": 2518,
+    "trainAttackWindows": 294,
+    "features": 37,
+    "fitSeconds": 1.932,
+    "fitPeakRssGrowthMiB": 118.8,
+    "scoreMicrosecondsPerWindowBatch": 4.5,
+    "scoreMillisecondsSingleWindow": 8.849,
+    "topReason": {
+     "tp": [
+      [
+       "peak_second_packet_share",
+       59
+      ],
+      [
+       "z_packets",
+       1
+      ]
+     ],
+     "fp": [
+      [
+       "peak_second_packet_share",
+       37
+      ],
+      [
+       "packets_per_second",
+       13
+      ],
+      [
+       "z_packets",
+       5
+      ],
+      [
+       "iat_mean_ms",
+       2
+      ],
+      [
+       "ip_bytes_per_second",
+       2
+      ]
+     ],
+     "fn": [
+      [
+       "peak_second_packet_share",
+       26
+      ],
+      [
+       "packets_per_flow",
+       19
+      ],
+      [
+       "mean_ip_packet_bytes",
+       7
+      ],
+      [
+       "packets_per_second",
+       6
+      ],
+      [
+       "z_packets",
+       2
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 4.211,
+     "peakRssMiB": 180.3,
+     "startRssMiB": 24.0,
+     "lowestFreeRamGiB": 7.23
+    }
+   },
+   "lightgbm": {
+    "status": "counted",
+    "threshold": 2.230379024173306e-05,
+    "counts": {
+     "tn": 2791,
+     "fp": 23,
+     "fn": 2707,
+     "tp": 4
+    },
+    "byBlock": {
+     "bot_am_h26": {
+      "tn": 470,
+      "fp": 7,
+      "fn": 300
+     },
+     "bot_pm_h26": {
+      "fn": 538,
+      "tp": 1,
+      "tn": 353
+     },
+     "bot_am_h29": {
+      "tn": 453,
+      "fp": 5,
+      "fn": 303,
+      "tp": 1
+     },
+     "bot_pm_h29": {
+      "fn": 542,
+      "tn": 532,
+      "fp": 9
+     },
+     "bot_am_h30": {
+      "tn": 463,
+      "fp": 2,
+      "fn": 483,
+      "tp": 1
+     },
+     "bot_pm_h30": {
+      "fn": 541,
+      "tp": 1,
+      "tn": 520
+     }
+    },
+    "scoreQuantiles_5_25_50_75_95": {
+     "attack": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05
+     ],
+     "benign": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05
+     ]
+    },
+    "trainWindows": 2518,
+    "trainAttackWindows": 294,
+    "features": 37,
+    "fitSeconds": 1.713,
+    "fitPeakRssGrowthMiB": 116.7,
+    "scoreMicrosecondsPerWindowBatch": 5.3,
+    "scoreMillisecondsSingleWindow": 0.357,
+    "topReason": {
+     "tp": [
+      [
+       "packets_per_second",
+       4
+      ]
+     ],
+     "fp": [
+      [
+       "packets_per_second",
+       21
+      ],
+      [
+       "ip_bytes_per_second",
+       2
+      ]
+     ],
+     "fn": [
+      [
+       "packets_per_second",
+       49
+      ],
+      [
+       "peak_second_packet_share",
+       10
+      ],
+      [
+       "z_remote_hosts",
+       1
+      ]
+     ]
+    },
+    "process": {
+     "seconds": 2.108,
+     "peakRssMiB": 177.2,
+     "startRssMiB": 23.9,
+     "lowestFreeRamGiB": 7.22
+    }
+   }
+  }
+ },
+ "sideChecks": {
+  "loic_udp": {
+   "robust_behaviour[top=1]": {
+    "tn": 911,
+    "fp": 5,
+    "tp": 30
+   },
+   "robust_behaviour[top=8]": {
+    "tn": 910,
+    "fp": 6,
+    "tp": 30
+   },
+   "isolation_forest[max_samples=1024]": {
+    "tn": 910,
+    "fp": 6,
+    "tp": 30
+   },
+   "isolation_forest[n_estimators=500]": {
+    "tn": 910,
+    "fp": 6,
+    "fn": 3,
+    "tp": 27
+   },
+   "random_forest[min_samples_leaf=20]": {
+    "tn": 881,
+    "fp": 35,
+    "tp": 30
+   },
+   "random_forest[max_depth=6]": {
+    "tn": 887,
+    "fp": 29,
+    "tp": 30
+   },
+   "lightgbm[num_leaves=7,n_estimators=100]": {
+    "tn": 897,
+    "fp": 19,
+    "tp": 30
+   },
+   "lightgbm[min_child_samples=100]": {
+    "tn": 898,
+    "fp": 18,
+    "tp": 30
+   },
+   "robust_behaviour[no_outside_attempts_in_reference]": {
+    "tn": 910,
+    "fp": 6,
+    "tp": 30
+   },
+   "isolation_forest[no_outside_attempts_in_reference]": {
+    "tn": 910,
+    "fp": 6,
+    "fn": 16,
+    "tp": 14
+   },
+   "control:volume_only": {
+    "tn": 905,
+    "fp": 11,
+    "tp": 30
+   },
+   "control:lightgbm_on_missingness_only": {
+    "tn": 916,
+    "fn": 30
+   },
+   "control:lightgbm_on_shuffled_labels": {
+    "tn": 897,
+    "fp": 19,
+    "fn": 30
+   }
+  },
+  "hoic": {
+   "robust_behaviour[top=1]": {
+    "tn": 1081,
+    "fp": 1,
+    "fn": 1,
+    "tp": 323
+   },
+   "robust_behaviour[top=8]": {
+    "tn": 1080,
+    "fp": 2,
+    "fn": 1,
+    "tp": 323
+   },
+   "isolation_forest[max_samples=1024]": {
+    "tn": 1080,
+    "fp": 2,
+    "fn": 298,
+    "tp": 26
+   },
+   "isolation_forest[n_estimators=500]": {
+    "tn": 1079,
+    "fp": 3,
+    "fn": 324
+   },
+   "random_forest[min_samples_leaf=20]": {
+    "tn": 1078,
+    "fp": 4,
+    "fn": 15,
+    "tp": 309
+   },
+   "random_forest[max_depth=6]": {
+    "tn": 1076,
+    "fp": 6,
+    "fn": 10,
+    "tp": 314
+   },
+   "lightgbm[num_leaves=7,n_estimators=100]": {
+    "tn": 1077,
+    "fp": 5,
+    "tp": 324
+   },
+   "lightgbm[min_child_samples=100]": {
+    "tn": 1077,
+    "fp": 5,
+    "tp": 324
+   },
+   "robust_behaviour[no_outside_attempts_in_reference]": {
+    "tn": 1080,
+    "fp": 2,
+    "fn": 1,
+    "tp": 323
+   },
+   "isolation_forest[no_outside_attempts_in_reference]": {
+    "tn": 1080,
+    "fp": 2,
+    "fn": 324
+   },
+   "control:volume_only": {
+    "tn": 1080,
+    "fp": 2,
+    "fn": 1,
+    "tp": 323
+   },
+   "control:lightgbm_on_missingness_only": {
+    "tn": 1082,
+    "fn": 324
+   },
+   "control:lightgbm_on_shuffled_labels": {
+    "tn": 1072,
+    "fp": 10,
+    "fn": 324
+   }
+  },
+  "bot_am": {
+   "robust_behaviour[top=1]": {
+    "tn": 1828,
+    "fp": 7,
+    "fn": 1088
+   },
+   "robust_behaviour[top=8]": {
+    "tn": 1831,
+    "fp": 4,
+    "fn": 1088
+   },
+   "isolation_forest[max_samples=1024]": {
+    "tn": 1826,
+    "fp": 9,
+    "fn": 1088
+   },
+   "isolation_forest[n_estimators=500]": {
+    "tn": 1826,
+    "fp": 9,
+    "fn": 1088
+   },
+   "random_forest[min_samples_leaf=20]": {
+    "tn": 1804,
+    "fp": 31,
+    "tp": 1088
+   },
+   "random_forest[max_depth=6]": {
+    "tn": 1805,
+    "fp": 30,
+    "tp": 1088
+   },
+   "lightgbm[num_leaves=7,n_estimators=100]": {
+    "tn": 1791,
+    "fp": 44,
+    "tp": 1088
+   },
+   "lightgbm[min_child_samples=100]": {
+    "tn": 1807,
+    "fp": 28,
+    "tp": 1088
+   },
+   "robust_behaviour[no_outside_attempts_in_reference]": {
+    "tn": 1830,
+    "fp": 5,
+    "fn": 1088
+   },
+   "isolation_forest[no_outside_attempts_in_reference]": {
+    "tn": 1827,
+    "fp": 8,
+    "fn": 1088
+   },
+   "control:volume_only": {
+    "tn": 1831,
+    "fp": 4,
+    "fn": 1088
+   },
+   "control:lightgbm_on_missingness_only": {
+    "tn": 1835,
+    "fn": 1088
+   },
+   "control:lightgbm_on_shuffled_labels": {
+    "tn": 1829,
+    "fp": 6,
+    "fn": 1088
+   }
+  },
+  "bot_pm": {
+   "robust_behaviour[top=1]": {
+    "tn": 2144,
+    "fp": 11,
+    "fn": 1623
+   },
+   "robust_behaviour[top=8]": {
+    "tn": 2140,
+    "fp": 15,
+    "fn": 1623
+   },
+   "isolation_forest[max_samples=1024]": {
+    "tn": 2140,
+    "fp": 15,
+    "fn": 1623
+   },
+   "isolation_forest[n_estimators=500]": {
+    "tn": 2141,
+    "fp": 14,
+    "fn": 1623
+   },
+   "random_forest[min_samples_leaf=20]": {
+    "tn": 2148,
+    "fp": 7,
+    "tp": 1620,
+    "fn": 3
+   },
+   "random_forest[max_depth=6]": {
+    "tn": 2149,
+    "fp": 6,
+    "tp": 1620,
+    "fn": 3
+   },
+   "lightgbm[num_leaves=7,n_estimators=100]": {
+    "tn": 2151,
+    "fp": 4,
+    "tp": 1621,
+    "fn": 2
+   },
+   "lightgbm[min_child_samples=100]": {
+    "tn": 2152,
+    "fp": 3,
+    "tp": 1620,
+    "fn": 3
+   },
+   "robust_behaviour[no_outside_attempts_in_reference]": {
+    "tn": 2139,
+    "fp": 16,
+    "fn": 1623
+   },
+   "isolation_forest[no_outside_attempts_in_reference]": {
+    "tn": 2144,
+    "fp": 11,
+    "fn": 1623
+   },
+   "control:volume_only": {
+    "tn": 2143,
+    "fp": 12,
+    "fn": 1623
+   },
+   "control:lightgbm_on_missingness_only": {
+    "tn": 2155,
+    "fn": 1623
+   },
+   "control:lightgbm_on_shuffled_labels": {
+    "tn": 2132,
+    "fp": 23,
+    "fn": 1613,
+    "tp": 10
+   }
+  },
+  "day_02-21": {
+   "robust_behaviour[top=1]": {
+    "tn": 3154,
+    "fp": 20,
+    "tp": 353,
+    "fn": 1
+   },
+   "robust_behaviour[top=8]": {
+    "tn": 3154,
+    "fp": 20,
+    "tp": 353,
+    "fn": 1
+   },
+   "isolation_forest[max_samples=1024]": {
+    "tn": 3161,
+    "fp": 13,
+    "tp": 31,
+    "fn": 323
+   },
+   "isolation_forest[n_estimators=500]": {
+    "tn": 3158,
+    "fp": 16,
+    "tp": 30,
+    "fn": 324
+   },
+   "random_forest[min_samples_leaf=20]": {
+    "tn": 3125,
+    "fp": 49,
+    "fn": 354
+   },
+   "random_forest[max_depth=6]": {
+    "tn": 3137,
+    "fp": 37,
+    "fn": 354
+   },
+   "lightgbm[num_leaves=7,n_estimators=100]": {
+    "tn": 3113,
+    "fp": 61,
+    "fn": 354
+   },
+   "lightgbm[min_child_samples=100]": {
+    "tn": 3130,
+    "fp": 44,
+    "fn": 354
+   },
+   "robust_behaviour[no_outside_attempts_in_reference]": {
+    "tn": 3159,
+    "fp": 15,
+    "tp": 353,
+    "fn": 1
+   },
+   "isolation_forest[no_outside_attempts_in_reference]": {
+    "tn": 3158,
+    "fp": 16,
+    "fn": 341,
+    "tp": 13
+   },
+   "control:volume_only": {
+    "tn": 3149,
+    "fp": 25,
+    "tp": 353,
+    "fn": 1
+   },
+   "control:lightgbm_on_missingness_only": {
+    "tn": 3174,
+    "fn": 354
+   },
+   "control:lightgbm_on_shuffled_labels": {
+    "tn": 3049,
+    "fp": 125,
+    "fn": 354
+   }
+  },
+  "day_03-02": {
+   "robust_behaviour[top=1]": {
+    "tn": 2799,
+    "fp": 15,
+    "fn": 2711
+   },
+   "robust_behaviour[top=8]": {
+    "tn": 2803,
+    "fp": 11,
+    "fn": 2711
+   },
+   "isolation_forest[max_samples=1024]": {
+    "tn": 2795,
+    "fp": 19,
+    "fn": 2711
+   },
+   "isolation_forest[n_estimators=500]": {
+    "tn": 2803,
+    "fp": 11,
+    "fn": 2711
+   },
+   "random_forest[min_samples_leaf=20]": {
+    "tn": 2754,
+    "fp": 60,
+    "fn": 1878,
+    "tp": 833
+   },
+   "random_forest[max_depth=6]": {
+    "tn": 2750,
+    "fp": 64,
+    "tp": 973,
+    "fn": 1738
+   },
+   "lightgbm[num_leaves=7,n_estimators=100]": {
+    "tn": 2799,
+    "fp": 15,
+    "fn": 2711
+   },
+   "lightgbm[min_child_samples=100]": {
+    "tn": 2794,
+    "fp": 20,
+    "fn": 2686,
+    "tp": 25
+   },
+   "robust_behaviour[no_outside_attempts_in_reference]": {
+    "tn": 2802,
+    "fp": 12,
+    "fn": 2711
+   },
+   "isolation_forest[no_outside_attempts_in_reference]": {
+    "tn": 2800,
+    "fp": 14,
+    "fn": 2711
+   },
+   "control:volume_only": {
+    "tn": 2803,
+    "fp": 11,
+    "fn": 2711
+   },
+   "control:lightgbm_on_missingness_only": {
+    "tn": 2814,
+    "fn": 2711
+   },
+   "control:lightgbm_on_shuffled_labels": {
+    "tn": 2795,
+    "fp": 19,
+    "fn": 2711
+   }
+  }
+ },
+ "atEnd": {
+  "freeRamGiB": 7.38,
+  "freeDiskGiB": 24.3
+ }
+}

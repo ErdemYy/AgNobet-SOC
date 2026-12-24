@@ -3,18 +3,20 @@
 import { useEffect, useState } from "react";
 import { useSession } from "@/components/auth/session-provider";
 import { Button, CONTROL, Chip, Notice } from "@/components/ui/primitives";
+import { EndReason } from "@/components/ui/end-reason";
 import { Distribution, MetricCard } from "@/components/ui/soc";
 import type { Locale } from "@/i18n/config";
-import { windowsLiveLabels, windowsState } from "@/i18n/windows-live";
+import { windowsLiveLabels, windowsState, windowsStates } from "@/i18n/windows-live";
 import { apiFailureCode, ignoreBody } from "@/lib/api";
+import { plainError } from "@/lib/error-messages";
 import { readDdosShadow, type CapacityTelemetry, type TargetWindow } from "@/lib/ddos-shadow";
 import { isRec } from "@/lib/validate";
 import { DdosShadowCard, TargetWindows } from "./ddos-shadow-card";
 
 const PATH = "/api/v1/windows/live";
 const SCOPE = {
-  live: ["Fiziksel bağdaştırıcı · yetkili canlı yakalama", "Physical adapter · authorised live capture"],
-  lab_live: ["İzole sanal laboratuvar · Npcap loopback · fiziksel ağ değil", "Isolated virtual lab · Npcap loopback · not a physical network"],
+  live: ["Canlı ağ · yetkili izleme", "Live network · authorised monitoring"],
+  lab_live: ["İzole laboratuvar · gerçek ağ değildir", "Isolated lab · not a real network"],
 } as const;
 type Packet = {
   id: number; time: string; source: string; destination: string; protocol: string;
@@ -110,14 +112,14 @@ export function LiveNetwork({ locale, research = false }: {locale: Locale; resea
   </div>;
   return <div className="mt-6 space-y-6">
     <section className="soc-panel card-surface space-y-4">
-      <div className="soc-panel-heading"><h2 data-testid="capture-title">{data?.captureSource === "lab_live" ? (locale === "tr" ? "SANAL LAB" : "VIRTUAL LAB") : "LIVE"} · {t.status}</h2><span className="font-mono text-sm" data-testid="capture-state" data-state={data?.state}>
+      <div className="soc-panel-heading"><h2 data-testid="capture-title">{data?.captureSource === "lab_live" ? (locale === "tr" ? "İzole laboratuvar" : "Isolated lab") : "LIVE"} · {t.status}</h2><span className="font-mono text-sm" data-testid="capture-state" data-state={data?.state}>
         {data ? windowsState(locale, data.state) : labels.loading}
       </span></div>
       <p className="text-sm text-muted" data-testid="capture-dependency" data-dependency={data?.dependency ?? "checking"}>{t.dependency} · {windowsState(locale, data?.dependency ?? "checking")}</p>
       {data?.captureSource && <p className="text-sm" data-testid="capture-scope" data-source={data.captureSource}>
         <Chip tone={data.captureSource === "live" ? "primary" : "muted"}>{SCOPE[data.captureSource][locale === "tr" ? 0 : 1]}</Chip>
       </p>}
-      {data?.reason && <p className="text-sm text-muted">{windowsState(locale, data.reason)}</p>}
+      {data?.reason && <p className="text-sm text-muted"><EndReason code={data.reason} locale={locale} /></p>}
       <p className="text-sm text-muted">{t.restriction}</p>
       {isAdmin ? <>
         <label className="block max-w-xl text-sm">{t.adapter}
@@ -135,7 +137,7 @@ export function LiveNetwork({ locale, research = false }: {locale: Locale; resea
           <Button disabled={working} onClick={() => void action("shutdown")}>{t.shutdown}</Button>
         </div>
       </> : <p className="text-sm text-muted">{t.admin}</p>}
-      {(error || pollFailed) && <Notice tone="warning">{error ? windowsState(locale, error) : labels.unavailable}</Notice>}
+      {(error || pollFailed) && <Notice tone="warning">{error ? plainError(locale, error, windowsStates(locale)) : labels.unavailable}</Notice>}
     </section>
     {data && !pollFailed && <>
       <div className="soc-metric-grid">
@@ -178,9 +180,9 @@ export function LiveNetwork({ locale, research = false }: {locale: Locale; resea
           {data.featureBreakdown && <details className="text-sm">
             <summary className="cursor-pointer">{locale === "tr" ? "Akış kapanış ve çekimserlik nedenleri" : "Flow closure and abstention reasons"}</summary>
             <dl>{Object.entries({...data.featureBreakdown.completeReasons, ...data.featureBreakdown.abstentionReasons}).map(([reason, count]) =>
-              <div className="soc-system-row" key={reason}><dt className="wrap-anywhere font-mono">{reason}</dt><dd>{n(count)}</dd></div>)}</dl>
+              <div className="soc-system-row" key={reason}><dt className="wrap-anywhere" data-code={reason}>{windowsState(locale, reason)}</dt><dd>{n(count)}</dd></div>)}</dl>
           </details>}
-          {data.flowFeatures.error && <Notice tone="warning">{windowsState(locale, data.flowFeatures.error)}</Notice>}
+          {data.flowFeatures.error && <Notice tone="warning">{plainError(locale, data.flowFeatures.error, windowsStates(locale))}</Notice>}
         </section>
       )}
       <section className="soc-panel card-surface"><div className="soc-panel-heading"><h2>{t.protocols}</h2></div>

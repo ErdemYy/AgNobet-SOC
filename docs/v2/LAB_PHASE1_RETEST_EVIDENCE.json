@@ -1,0 +1,732 @@
+{
+  "schema": "agnobet-lab-phase1-retest-evidence-v1",
+  "date": "2026-12-22",
+  "scope": "infrastructure acceptance; normal scenario only; isolated loopback; not a detection performance result",
+  "dataSource": "lab_live",
+  "gitHeadAtRun": "212b7b4",
+  "package": {
+    "zipSha256": "04ecaad474bc87da05aa83c69a4c316cf364f91303123a76b22424b92069abae",
+    "filesVerified": 3486
+  },
+  "criteria": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "R5": true,
+    "R6": true,
+    "R7": true,
+    "R8": true
+  },
+  "driverAdminGroup": "deny_only",
+  "chainHeads": {
+    "archiveHead": "b91646a9efc3ddb3648bddea5b09467462701a8903695ca95559f5c811d341ab",
+    "referenceHead": "099d7a3f8318da52784e7f1fbc1c983dc66e347986234a8bf2aeb17a6b84a897"
+  },
+  "adapter": {
+    "expectedPreregistration": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+    "accepted": 2,
+    "rejectedByReason": {
+      "run_cancelled": 1
+    },
+    "captureGroups": 2,
+    "verdict": "NOT_EVALUABLE",
+    "metricBlockers": [
+      "no_attack_units"
+    ],
+    "source": {
+      "name": "attack-lab-runs",
+      "kind": "run_archive",
+      "sha256": "f8b0ed1a0be724bbe067149df8f0d71986895702ce008789811ca745065ecc5f",
+      "results": 3,
+      "historySummaryOnly": 0,
+      "archiveHead": "b91646a9efc3ddb3648bddea5b09467462701a8903695ca95559f5c811d341ab",
+      "referenceHead": "099d7a3f8318da52784e7f1fbc1c983dc66e347986234a8bf2aeb17a6b84a897",
+      "preregistrationVerified": true,
+      "preregistrationStatuses": [
+        "draft_k1_k5_accepted_unsealed"
+      ],
+      "referenceRecords": 3
+    }
+  },
+  "runs": [
+    {
+      "batchId": "attack-lab/2026-12-22/82f404c7",
+      "captureStopReason": null,
+      "durationSeconds": 30.8,
+      "error": null,
+      "evidence": {
+        "capturedPackets": 283,
+        "generator": {
+          "dnsQueries": 10,
+          "sinkBytes": 200000,
+          "uploadBytes": 200000,
+          "webRequests": 20
+        },
+        "signals": 0,
+        "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hash": "44c2bb628c50d1b2036f078188e0e0aeb70c2dd16726cea92a712abb214f9724",
+      "isolation": true,
+      "observation": {
+        "detected": [],
+        "expected": [],
+        "missed": [],
+        "unexpected": [],
+        "verdict": "pass"
+      },
+      "preregistration": {
+        "id": "agnobet-lab-preregistration-v1/draft-4",
+        "sealed": false,
+        "status": "draft_k1_k5_accepted_unsealed"
+      },
+      "preregistrationSha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "processSession": "proc/e97c853c53cd513c",
+      "reference": {
+        "hash": "9f93aabee5a74bc5492f196ffe5c46972c84a01a6956e2850d9dd68e4b4c29c7",
+        "processSession": "proc/e97c853c53cd513c",
+        "runGroup": "attack-lab/2026-12-22/82f404c7",
+        "seq": 0
+      },
+      "runId": "196c806ec50de19a3ed0f15bbb993e6c",
+      "scenario": "normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-run-v1",
+      "seq": 0,
+      "startedAt": "2026-12-22T08:45:16.866494+00:00",
+      "status": "completed"
+    },
+    {
+      "batchId": "attack-lab/2026-12-22/2b0cc5f7",
+      "captureStopReason": null,
+      "durationSeconds": 30.5,
+      "error": null,
+      "evidence": {
+        "capturedPackets": 282,
+        "generator": {
+          "dnsQueries": 10,
+          "sinkBytes": 200000,
+          "uploadBytes": 200000,
+          "webRequests": 20
+        },
+        "signals": 0,
+        "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hash": "8fc6a9ab0c1756f264e70fe6332247ee2a00eb3e3840b9f57b7d32b2dced27a6",
+      "isolation": true,
+      "observation": {
+        "detected": [],
+        "expected": [],
+        "missed": [],
+        "unexpected": [],
+        "verdict": "pass"
+      },
+      "preregistration": {
+        "id": "agnobet-lab-preregistration-v1/draft-4",
+        "sealed": false,
+        "status": "draft_k1_k5_accepted_unsealed"
+      },
+      "preregistrationSha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+      "prev": "44c2bb628c50d1b2036f078188e0e0aeb70c2dd16726cea92a712abb214f9724",
+      "processSession": "proc/19867219d6c4fbb1",
+      "reference": {
+        "hash": "d39c6c50ced9b0e4008f03a6ac3fea8852f18fe1f8673c3eb12c2833e817af2a",
+        "processSession": "proc/19867219d6c4fbb1",
+        "runGroup": "attack-lab/2026-12-22/2b0cc5f7",
+        "seq": 1
+      },
+      "runId": "42aa7021abc44afabb1db2f815c28cd2",
+      "scenario": "normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-run-v1",
+      "seq": 1,
+      "startedAt": "2026-12-22T08:46:05.564026+00:00",
+      "status": "completed"
+    },
+    {
+      "batchId": "attack-lab/2026-12-22/2b0cc5f7",
+      "cancellation": {
+        "generatorStarted": true,
+        "operations": {
+          "completedBeforeStop": {
+            "dnsQuery": 4,
+            "webRequest": 7
+          },
+          "inFlightAtStop": {},
+          "startedAfterStop": {}
+        },
+        "phase": "attacking",
+        "reason": "user_stopped",
+        "requestedUtc": "2026-12-22T08:46:51.904610Z"
+      },
+      "captureStopReason": null,
+      "durationSeconds": 17.6,
+      "error": "cancelled",
+      "evidence": {
+        "capturedPackets": 96,
+        "generator": {
+          "dnsQueries": 4,
+          "sinkBytes": 0,
+          "webRequests": 7
+        },
+        "signals": 0,
+        "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hash": "b91646a9efc3ddb3648bddea5b09467462701a8903695ca95559f5c811d341ab",
+      "isolation": true,
+      "observation": {
+        "detected": [],
+        "expected": [],
+        "missed": [],
+        "unexpected": [],
+        "verdict": "cancelled"
+      },
+      "preregistration": {
+        "id": "agnobet-lab-preregistration-v1/draft-4",
+        "sealed": false,
+        "status": "draft_k1_k5_accepted_unsealed"
+      },
+      "preregistrationSha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+      "prev": "8fc6a9ab0c1756f264e70fe6332247ee2a00eb3e3840b9f57b7d32b2dced27a6",
+      "processSession": "proc/19867219d6c4fbb1",
+      "reference": {
+        "hash": "099d7a3f8318da52784e7f1fbc1c983dc66e347986234a8bf2aeb17a6b84a897",
+        "processSession": "proc/19867219d6c4fbb1",
+        "runGroup": "attack-lab/2026-12-22/2b0cc5f7",
+        "seq": 2
+      },
+      "runId": "381849bbd23595c2aacac0bf1c676d92",
+      "scenario": "normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-run-v1",
+      "seq": 2,
+      "startedAt": "2026-12-22T08:46:36.065098+00:00",
+      "status": "cancelled"
+    }
+  ],
+  "referenceRecords": [
+    {
+      "clock": {
+        "domain": "sensor-proc/e97c853c53cd",
+        "endedMonotonic": 846754.0489239,
+        "source": "perf_counter",
+        "startedMonotonic": 846734.2568657
+      },
+      "completion": "completed",
+      "counters": {
+        "generatorStarted": 1,
+        "plannedSeconds": 25
+      },
+      "endedUtc": "2026-12-22T08:45:46.121525Z",
+      "expectedClass": null,
+      "hash": "9f93aabee5a74bc5492f196ffe5c46972c84a01a6956e2850d9dd68e4b4c29c7",
+      "preregistration": {
+        "id": "agnobet-lab-preregistration-v1/draft-4",
+        "sealed": false,
+        "status": "draft_k1_k5_accepted_unsealed"
+      },
+      "preregistrationSha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "processSession": "proc/e97c853c53cd513c",
+      "referenceSource": "attacker_generator_log",
+      "runGroup": "attack-lab/2026-12-22/82f404c7",
+      "scenarioId": "attack_lab/normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-reference-label-v1",
+      "seq": 0,
+      "startedUtc": "2026-12-22T08:45:26.329721Z",
+      "visibility": {
+        "coverage": "both_directions",
+        "path": "loopback",
+        "snaplen": 128
+      }
+    },
+    {
+      "clock": {
+        "domain": "sensor-proc/19867219d6c4",
+        "endedMonotonic": 846802.3951833,
+        "source": "perf_counter",
+        "startedMonotonic": 846782.6182306
+      },
+      "completion": "completed",
+      "counters": {
+        "generatorStarted": 1,
+        "plannedSeconds": 25
+      },
+      "endedUtc": "2026-12-22T08:46:34.467849Z",
+      "expectedClass": null,
+      "hash": "d39c6c50ced9b0e4008f03a6ac3fea8852f18fe1f8673c3eb12c2833e817af2a",
+      "preregistration": {
+        "id": "agnobet-lab-preregistration-v1/draft-4",
+        "sealed": false,
+        "status": "draft_k1_k5_accepted_unsealed"
+      },
+      "preregistrationSha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+      "prev": "9f93aabee5a74bc5492f196ffe5c46972c84a01a6956e2850d9dd68e4b4c29c7",
+      "processSession": "proc/19867219d6c4fbb1",
+      "referenceSource": "attacker_generator_log",
+      "runGroup": "attack-lab/2026-12-22/2b0cc5f7",
+      "scenarioId": "attack_lab/normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-reference-label-v1",
+      "seq": 1,
+      "startedUtc": "2026-12-22T08:46:14.691190Z",
+      "visibility": {
+        "coverage": "both_directions",
+        "path": "loopback",
+        "snaplen": 128
+      }
+    },
+    {
+      "clock": {
+        "domain": "sensor-proc/19867219d6c4",
+        "endedMonotonic": 846820.0036268,
+        "source": "perf_counter",
+        "startedMonotonic": 846813.4456883
+      },
+      "completion": "cancelled",
+      "counters": {
+        "generatorStarted": 1,
+        "plannedSeconds": 25
+      },
+      "endedUtc": "2026-12-22T08:46:52.076389Z",
+      "expectedClass": null,
+      "hash": "099d7a3f8318da52784e7f1fbc1c983dc66e347986234a8bf2aeb17a6b84a897",
+      "preregistration": {
+        "id": "agnobet-lab-preregistration-v1/draft-4",
+        "sealed": false,
+        "status": "draft_k1_k5_accepted_unsealed"
+      },
+      "preregistrationSha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+      "prev": "d39c6c50ced9b0e4008f03a6ac3fea8852f18fe1f8673c3eb12c2833e817af2a",
+      "processSession": "proc/19867219d6c4fbb1",
+      "referenceSource": "attacker_generator_log",
+      "runGroup": "attack-lab/2026-12-22/2b0cc5f7",
+      "scenarioId": "attack_lab/normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-reference-label-v1",
+      "seq": 2,
+      "startedUtc": "2026-12-22T08:46:45.518578Z",
+      "visibility": {
+        "coverage": "both_directions",
+        "path": "loopback",
+        "snaplen": 128
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "label": "A",
+      "batch": [
+        "normal"
+      ],
+      "phases": [
+        {
+          "at": "2026-12-22T08:45:17.418Z",
+          "phase": "isolation",
+          "startedAt": "2026-12-22T08:45:16.866494+00:00",
+          "queue": 0
+        },
+        {
+          "at": "2026-12-22T08:45:21.971Z",
+          "phase": "starting_capture",
+          "startedAt": "2026-12-22T08:45:16.866494+00:00",
+          "queue": 0
+        },
+        {
+          "at": "2026-12-22T08:45:26.660Z",
+          "phase": "attacking",
+          "startedAt": "2026-12-22T08:45:16.866494+00:00",
+          "queue": 0
+        },
+        {
+          "at": "2026-12-22T08:45:47.849Z",
+          "phase": "idle",
+          "startedAt": null,
+          "queue": 0
+        }
+      ],
+      "captureStates": [
+        {
+          "at": "2026-12-22T08:45:17.418Z",
+          "v": [
+            "idle",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "at": "2026-12-22T08:45:25.094Z",
+          "v": [
+            "starting",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:45:25.623Z",
+          "v": [
+            "running",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:45:47.849Z",
+          "v": [
+            "stopped",
+            "attack_lab_done",
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        }
+      ],
+      "ui": [
+        {
+          "run": 1,
+          "notice": "Normal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn)",
+          "chip": "Normal test trafiği oluşturuluyor",
+          "correct": true,
+          "oldText": false
+        }
+      ],
+      "packets": [],
+      "externalRequests": 0,
+      "gates": {
+        "archiveOk": true,
+        "runsBefore": 0,
+        "labIdle": true,
+        "capture": "idle",
+        "physicalEnabled": false,
+        "autoStart": false,
+        "authorizations": 0,
+        "preregistration": {
+          "sha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+          "id": "agnobet-lab-preregistration-v1/draft-4",
+          "status": "draft_k1_k5_accepted_unsealed",
+          "sealed": false
+        },
+        "visibility": "visible"
+      },
+      "start": {
+        "total": 0,
+        "timing": {
+          "stage": "alert_served",
+          "utc": "2026-12-22T08:45:16.859832Z",
+          "utcDomain": "sensor-host-utc",
+          "monotonic": 846724.7883575,
+          "clockDomain": "sensor-proc/e97c853c53cd",
+          "clockSource": "perf_counter"
+        }
+      },
+      "observedStarts": 1,
+      "history": [
+        {
+          "scenario": "normal",
+          "verdict": "pass",
+          "startedAt": "2026-12-22T08:45:16.866494+00:00",
+          "durationSeconds": 30.8
+        }
+      ],
+      "summary": {
+        "scenarios": 9,
+        "run": 1,
+        "attacksDetected": 0,
+        "attacksRun": 0,
+        "falsePositives": 0,
+        "extraDetections": 0
+      },
+      "othersRun": 0,
+      "end": {
+        "total": 0,
+        "timing": {
+          "stage": "alert_served",
+          "utc": "2026-12-22T08:45:47.852457Z",
+          "utcDomain": "sensor-host-utc",
+          "monotonic": 846755.779974,
+          "clockDomain": "sensor-proc/e97c853c53cd",
+          "clockSource": "perf_counter"
+        }
+      },
+      "ok": true,
+      "shutdown": 204,
+      "exit": 0,
+      "utcMinusMonotonicDriftMs": 1.008
+    },
+    {
+      "label": "B",
+      "batch": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "phases": [
+        {
+          "at": "2026-12-22T08:46:06.115Z",
+          "phase": "isolation",
+          "startedAt": "2026-12-22T08:46:05.564026+00:00",
+          "queue": 2
+        },
+        {
+          "at": "2026-12-22T08:46:10.400Z",
+          "phase": "starting_capture",
+          "startedAt": "2026-12-22T08:46:05.564026+00:00",
+          "queue": 2
+        },
+        {
+          "at": "2026-12-22T08:46:15.008Z",
+          "phase": "attacking",
+          "startedAt": "2026-12-22T08:46:05.564026+00:00",
+          "queue": 2
+        },
+        {
+          "at": "2026-12-22T08:46:36.135Z",
+          "phase": "isolation",
+          "startedAt": "2026-12-22T08:46:36.065098+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:46:41.276Z",
+          "phase": "starting_capture",
+          "startedAt": "2026-12-22T08:46:36.065098+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:46:45.854Z",
+          "phase": "attacking",
+          "startedAt": "2026-12-22T08:46:36.065098+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:46:53.998Z",
+          "phase": "idle",
+          "startedAt": null,
+          "queue": 0
+        }
+      ],
+      "captureStates": [
+        {
+          "at": "2026-12-22T08:46:06.115Z",
+          "v": [
+            "idle",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "at": "2026-12-22T08:46:13.456Z",
+          "v": [
+            "starting",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:46:13.974Z",
+          "v": [
+            "running",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:46:36.135Z",
+          "v": [
+            "stopped",
+            "attack_lab_done",
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:46:44.284Z",
+          "v": [
+            "starting",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:46:44.799Z",
+          "v": [
+            "running",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:46:53.998Z",
+          "v": [
+            "stopped",
+            "attack_lab_done",
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        }
+      ],
+      "ui": [
+        {
+          "run": 1,
+          "notice": "Normal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn) · 2 senaryo sırada",
+          "chip": "Normal test trafiği oluşturuluyor",
+          "correct": true,
+          "oldText": false
+        },
+        {
+          "run": 2,
+          "notice": "Normal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn) · 1 senaryo sırada",
+          "chip": "Normal test trafiği oluşturuluyor",
+          "correct": true,
+          "oldText": false
+        }
+      ],
+      "packets": [
+        [
+          "2026-12-22T08:46:52.435Z",
+          96
+        ],
+        [
+          "2026-12-22T08:46:52.963Z",
+          96
+        ],
+        [
+          "2026-12-22T08:46:53.483Z",
+          96
+        ],
+        [
+          "2026-12-22T08:46:53.998Z",
+          96
+        ]
+      ],
+      "externalRequests": 0,
+      "gates": {
+        "archiveOk": true,
+        "runsBefore": 1,
+        "labIdle": true,
+        "capture": "idle",
+        "physicalEnabled": false,
+        "autoStart": false,
+        "authorizations": 0,
+        "preregistration": {
+          "sha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+          "id": "agnobet-lab-preregistration-v1/draft-4",
+          "status": "draft_k1_k5_accepted_unsealed",
+          "sealed": false
+        },
+        "visibility": "visible"
+      },
+      "start": {
+        "total": 0,
+        "timing": {
+          "stage": "alert_served",
+          "utc": "2026-12-22T08:46:05.559841Z",
+          "utcDomain": "sensor-host-utc",
+          "monotonic": 846773.4874736,
+          "clockDomain": "sensor-proc/19867219d6c4",
+          "clockSource": "perf_counter"
+        }
+      },
+      "stopClickedAt": "2026-12-22T08:46:51.868Z",
+      "observedStarts": 2,
+      "history": [
+        {
+          "scenario": "normal",
+          "verdict": "cancelled",
+          "startedAt": "2026-12-22T08:46:36.065098+00:00",
+          "durationSeconds": 17.6
+        },
+        {
+          "scenario": "normal",
+          "verdict": "pass",
+          "startedAt": "2026-12-22T08:46:05.564026+00:00",
+          "durationSeconds": 30.5
+        },
+        {
+          "scenario": "normal",
+          "verdict": "pass",
+          "startedAt": "2026-12-22T08:45:16.866494+00:00",
+          "durationSeconds": 30.8
+        }
+      ],
+      "summary": {
+        "scenarios": 9,
+        "run": 1,
+        "attacksDetected": 0,
+        "attacksRun": 0,
+        "falsePositives": 0,
+        "extraDetections": 0
+      },
+      "othersRun": 0,
+      "sixSecondsAfterIdle": {
+        "running": null,
+        "queue": 0,
+        "runs": 3,
+        "capture": "stopped"
+      },
+      "end": {
+        "total": 0,
+        "timing": {
+          "stage": "alert_served",
+          "utc": "2026-12-22T08:47:00.035807Z",
+          "utcDomain": "sensor-host-utc",
+          "monotonic": 846827.9628215,
+          "clockDomain": "sensor-proc/19867219d6c4",
+          "clockSource": "perf_counter"
+        }
+      },
+      "ok": true,
+      "shutdown": 204,
+      "exit": 0,
+      "utcMinusMonotonicDriftMs": 0.618
+    }
+  ],
+  "resources": {
+    "A": {
+      "samples": 90,
+      "seconds": 45.7,
+      "minFreeRamGiB": 7.003,
+      "treeRssMiBMedian": 174.5,
+      "treeRssMiBMax": 300.2,
+      "treeCpuOneCorePctMedian": 6.0,
+      "treeCpuOneCorePctMax": 158.6,
+      "diskFreeDeltaMiB": 0.39,
+      "captureProcesses": 1,
+      "nonLoopbackCaptureSamples": 0
+    },
+    "B": {
+      "samples": 124,
+      "seconds": 63.2,
+      "minFreeRamGiB": 7.017,
+      "treeRssMiBMedian": 174.7,
+      "treeRssMiBMax": 302.1,
+      "treeCpuOneCorePctMedian": 4.5,
+      "treeCpuOneCorePctMax": 207.8,
+      "diskFreeDeltaMiB": 0.55,
+      "captureProcesses": 2,
+      "nonLoopbackCaptureSamples": 0
+    }
+  },
+  "privacyHits": {},
+  "fileSha256": {
+    "attack-lab-reference.jsonl": "5ef815ef460d20cb43b8d280d773d3f91b428e700dfecb274baef6eedfab7a23",
+    "attack-lab-runs/196c806ec50de19a3ed0f15bbb993e6c.json": "e18cd0f83120019f176daad01dd010f9eac76832974b544017a23ab49aa04e13",
+    "attack-lab-runs/381849bbd23595c2aacac0bf1c676d92.json": "65e09452b4b4a5827c60ac6e311c457b8613341c4911168626a139a38cf6ffdd",
+    "attack-lab-runs/42aa7021abc44afabb1db2f815c28cd2.json": "3cc90f1ad8556e82ea036cc5c93ab171b234aab6a534287b271f5baf39855925",
+    "attack-lab.json": "80c4c7f858e245a440c83009dd428abd614da52f7f9d6bf3d57f0c87ef8f78c1"
+  },
+  "screenshotsSha256": {
+    "session-a-result.png": "9c2bb7ecc0f2682785d53872045f2174f3bb204b0c0080a544c34f5719a08fdd",
+    "session-a-running.png": "94501afe61c1f7d6bc20bd6b1bd58c57122bc77e144e994fe4c3b0cde3fe7a50",
+    "session-b-result.png": "978277091b0d8b8a00fd0150e73e4eef00cf594d5b0ca18c51a7cb66e1411cd8",
+    "session-b-run2-running.png": "712d92558bbbc1e3541c3cca9406582ad947b3745129170c1fc967e93d4c9c7b"
+  }
+}

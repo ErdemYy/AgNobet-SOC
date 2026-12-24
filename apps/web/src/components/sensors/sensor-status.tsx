@@ -1,6 +1,6 @@
 import type { Dictionary } from "@/i18n/dictionaries/tr";
-import { format } from "@/lib/format";
-import { MODE_CAPABILITIES, type Sensor, type SensorCapability, type SensorStatus } from "@/lib/sensors";
+import { format, formatDateTime } from "@/lib/format";
+import { MODE_CAPABILITIES, type Sensor, type SensorCapability, type SensorStatus, type SourceHealth } from "@/lib/sensors";
 
 import { Chip } from "../ui/primitives";
 
@@ -27,6 +27,19 @@ export function reasonText(reason: string, labels: SensorLabels, windowMinutes: 
   const map = labels.reasons as Record<string, string>;
   const template = Object.hasOwn(map, reason) ? map[reason]! : labels.reasons.unknown;
   return format(template, { minutes: windowMinutes });
+}
+
+/** Whether the connection log could be read. Shown beside the sensor status: neither replaces the other. */
+export function SourceHealthNote({ health, labels, never }: { health: SourceHealth; labels: SensorLabels["sourceHealth"]; never: string }) {
+  return (
+    <div className="min-w-0 space-y-1 text-xs leading-relaxed" data-testid="source-health" data-state={health.state}>
+      <Chip tone={health.warning ? "warning" : health.state === "ok" ? "success" : "muted"}>{labels.title}: {labels.states[health.state]}</Chip>
+      <p className="max-w-md text-muted">{labels.notes[health.state]}</p>
+      {health.warning && <p className="text-muted">
+        {health.since && <>{labels.since}: {formatDateTime(health.since, never)} · </>}{labels.lastOk}: {formatDateTime(health.lastOkAt, never)}
+      </p>}
+    </div>
+  );
 }
 
 export function SensorCapabilities({ mode, capabilities, labels }: {

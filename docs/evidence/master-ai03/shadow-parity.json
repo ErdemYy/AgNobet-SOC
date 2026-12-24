@@ -1,0 +1,212 @@
+{
+ "note": "offline replay of local development recordings; not a live capture's capacity",
+ "runs": [
+  {
+   "recording": "hide_and_seek",
+   "packets": 150000,
+   "windows": 2896,
+   "packetsLongerThan128": 812,
+   "v1Schema37Equal": 2896,
+   "v2SchemaEqual": 2896,
+   "differingFeatures": {},
+   "missingReasons": {
+    "attempts_in_refused_share:no_connection_attempt": 2896,
+    "attempts_in_unanswered_share:no_connection_attempt": 2896,
+    "contact_interval_cv_min:too_few_contacts": 1677,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "z_packets:baseline_warmup": 12,
+    "z_bytes:baseline_warmup": 12,
+    "z_remote_hosts:baseline_warmup": 12,
+    "z_tcp_attempts:baseline_warmup": 12,
+    "long_flow_share:history_too_short": 7,
+    "new_target_share:history_too_short": 6,
+    "new_flow_share:flow_warmup": 4,
+    "remote_hosts_contacted:flow_warmup": 4
+   }
+  },
+  {
+   "recording": "muhstik",
+   "packets": 150000,
+   "windows": 4284,
+   "packetsLongerThan128": 10946,
+   "v1Schema37Equal": 4284,
+   "v2SchemaEqual": 4284,
+   "differingFeatures": {},
+   "missingReasons": {
+    "attempts_in_refused_share:no_connection_attempt": 4284,
+    "attempts_in_unanswered_share:no_connection_attempt": 4284,
+    "attempts_out_refused_share:no_connection_attempt": 199,
+    "attempts_out_unanswered_share:no_connection_attempt": 199,
+    "new_target_share:no_connection_attempt": 199,
+    "contact_interval_cv_min:no_contact": 177,
+    "contact_interval_cv_min:too_few_contacts": 155,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "z_packets:baseline_warmup": 12,
+    "z_bytes:baseline_warmup": 12,
+    "z_remote_hosts:baseline_warmup": 12,
+    "z_tcp_attempts:baseline_warmup": 12
+   }
+  },
+  {
+   "recording": "hakai",
+   "packets": 23623,
+   "windows": 7045,
+   "packetsLongerThan128": 0,
+   "v1Schema37Equal": 7045,
+   "v2SchemaEqual": 7045,
+   "differingFeatures": {},
+   "missingReasons": {
+    "attempts_in_refused_share:no_connection_attempt": 7045,
+    "attempts_in_unanswered_share:no_connection_attempt": 7045,
+    "attempts_out_refused_share:no_connection_attempt": 4989,
+    "attempts_out_unanswered_share:no_connection_attempt": 4989,
+    "new_target_share:no_connection_attempt": 4989,
+    "iat_mean_ms:fewer_than_three_packets": 4081,
+    "iat_cv:fewer_than_three_packets": 4081,
+    "iat_max_ms:fewer_than_three_packets": 4081,
+    "contact_interval_cv_min:no_contact": 3486,
+    "log_packets_vs_previous:previous_window_not_observed": 1045,
+    "log_bytes_vs_previous:previous_window_not_observed": 1045,
+    "syn_repeat_share:no_syn": 462
+   }
+  },
+  {
+   "recording": "torii",
+   "packets": 50156,
+   "windows": 8626,
+   "packetsLongerThan128": 55,
+   "v1Schema37Equal": 8626,
+   "v2SchemaEqual": 8626,
+   "differingFeatures": {},
+   "missingReasons": {
+    "attempts_in_refused_share:no_connection_attempt": 8626,
+    "attempts_in_unanswered_share:no_connection_attempt": 8626,
+    "attempts_out_refused_share:no_connection_attempt": 8619,
+    "attempts_out_unanswered_share:no_connection_attempt": 8619,
+    "new_target_share:no_connection_attempt": 8619,
+    "syn_repeat_share:no_syn": 8613,
+    "attempts_answered_share_1m:no_connection_attempt": 8594,
+    "iat_mean_ms:fewer_than_three_packets": 402,
+    "iat_cv:fewer_than_three_packets": 402,
+    "iat_max_ms:fewer_than_three_packets": 402,
+    "tcp_reset_packet_share:no_tcp": 37,
+    "z_packets:baseline_warmup": 12
+   }
+  },
+  {
+   "recording": "mirai",
+   "packets": 150000,
+   "windows": 3781,
+   "packetsLongerThan128": 55525,
+   "v1Schema37Equal": 3781,
+   "v2SchemaEqual": 3781,
+   "differingFeatures": {},
+   "missingReasons": {
+    "attempts_in_refused_share:no_connection_attempt": 3779,
+    "attempts_in_unanswered_share:no_connection_attempt": 3779,
+    "new_target_share:no_connection_attempt": 1446,
+    "attempts_out_refused_share:no_connection_attempt": 1444,
+    "attempts_out_unanswered_share:no_connection_attempt": 1444,
+    "syn_repeat_share:no_syn": 1367,
+    "attempts_answered_share_1m:no_connection_attempt": 1161,
+    "log_packets_vs_previous:previous_window_not_observed": 1055,
+    "log_bytes_vs_previous:previous_window_not_observed": 1055,
+    "iat_mean_ms:fewer_than_three_packets": 791,
+    "iat_cv:fewer_than_three_packets": 791,
+    "iat_max_ms:fewer_than_three_packets": 791
+   }
+  },
+  {
+   "recording": "hue_bridge",
+   "packets": 21664,
+   "windows": 3786,
+   "packetsLongerThan128": 9422,
+   "v1Schema37Equal": 3786,
+   "v2SchemaEqual": 3786,
+   "differingFeatures": {},
+   "missingReasons": {
+    "attempts_in_refused_share:no_connection_attempt": 3786,
+    "attempts_in_unanswered_share:no_connection_attempt": 3786,
+    "syn_repeat_share:no_syn": 3675,
+    "attempts_out_refused_share:no_connection_attempt": 3675,
+    "attempts_out_unanswered_share:no_connection_attempt": 3675,
+    "new_target_share:no_connection_attempt": 3675,
+    "attempts_answered_share_1m:no_connection_attempt": 3440,
+    "log_packets_vs_previous:previous_window_not_observed": 2119,
+    "log_bytes_vs_previous:previous_window_not_observed": 2119,
+    "iat_mean_ms:fewer_than_three_packets": 1645,
+    "iat_cv:fewer_than_three_packets": 1645,
+    "iat_max_ms:fewer_than_three_packets": 1645
+   }
+  },
+  {
+   "recording": "echo_dot",
+   "packets": 150000,
+   "windows": 8,
+   "packetsLongerThan128": 98627,
+   "v1Schema37Equal": 8,
+   "v2SchemaEqual": 8,
+   "differingFeatures": {},
+   "missingReasons": {
+    "attempts_in_refused_share:no_connection_attempt": 8,
+    "attempts_in_unanswered_share:no_connection_attempt": 8,
+    "z_packets:baseline_warmup": 7,
+    "z_bytes:baseline_warmup": 7,
+    "z_remote_hosts:baseline_warmup": 7,
+    "z_tcp_attempts:baseline_warmup": 7,
+    "contact_interval_cv_min:too_few_contacts": 6,
+    "syn_repeat_share:no_syn": 4,
+    "attempts_out_refused_share:no_connection_attempt": 4,
+    "attempts_out_unanswered_share:no_connection_attempt": 4,
+    "new_target_share:no_connection_attempt": 4,
+    "contact_interval_cv_min:no_contact": 2
+   }
+  },
+  {
+   "recording": "quiet_1",
+   "packets": 50089,
+   "windows": 508,
+   "packetsLongerThan128": 16795,
+   "v1Schema37Equal": 508,
+   "v2SchemaEqual": 508,
+   "differingFeatures": {},
+   "missingReasons": {
+    "attempts_out_refused_share:no_connection_attempt": 420,
+    "attempts_out_unanswered_share:no_connection_attempt": 420,
+    "new_target_share:no_connection_attempt": 420,
+    "attempts_in_refused_share:no_connection_attempt": 219,
+    "attempts_in_unanswered_share:no_connection_attempt": 219,
+    "attempts_answered_share_1m:no_connection_attempt": 218,
+    "syn_repeat_share:no_syn": 172,
+    "contact_interval_cv_min:no_contact": 62,
+    "iat_mean_ms:fewer_than_three_packets": 18,
+    "iat_cv:fewer_than_three_packets": 18,
+    "iat_max_ms:fewer_than_three_packets": 18,
+    "contact_interval_cv_min:too_few_contacts": 14
+   }
+  },
+  {
+   "recording": "quiet_4",
+   "packets": 47215,
+   "windows": 754,
+   "packetsLongerThan128": 13019,
+   "v1Schema37Equal": 754,
+   "v2SchemaEqual": 754,
+   "differingFeatures": {},
+   "missingReasons": {
+    "attempts_out_refused_share:no_connection_attempt": 702,
+    "attempts_out_unanswered_share:no_connection_attempt": 702,
+    "new_target_share:no_connection_attempt": 702,
+    "attempts_answered_share_1m:no_connection_attempt": 507,
+    "attempts_in_refused_share:no_connection_attempt": 283,
+    "attempts_in_unanswered_share:no_connection_attempt": 283,
+    "syn_repeat_share:no_syn": 252,
+    "contact_interval_cv_min:no_contact": 174,
+    "iat_mean_ms:fewer_than_three_packets": 43,
+    "iat_cv:fewer_than_three_packets": 43,
+    "iat_max_ms:fewer_than_three_packets": 43,
+    "contact_interval_cv_min:too_few_contacts": 16
+   }
+  }
+ ]
+}

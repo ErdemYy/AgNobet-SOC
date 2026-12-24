@@ -1,0 +1,146 @@
+{
+  "families": {
+    "heavy_legitimate_service": {
+      "falseCandidates": 0,
+      "fixtures": 3
+    },
+    "large_legitimate_transfer": {
+      "falseCandidates": 2,
+      "fixtures": 4
+    },
+    "normal_web": {
+      "falseCandidates": 0,
+      "fixtures": 3
+    }
+  },
+  "fixtures": [
+    {
+      "family": "normal_web",
+      "inputSha256": "6295c0510c3bb1d2f7d2e3c23d488f2d020ebbfccf6481e7a5f2d036bd5f7c40",
+      "name": "normal_web_3x4",
+      "packets": 192,
+      "v1": {
+        "detectors": [],
+        "disposition": "no_candidate",
+        "signals": 0
+      }
+    },
+    {
+      "family": "normal_web",
+      "inputSha256": "cdd231061e501d3fd0004e6487027c0081e8ed1020ed26db69ed87e8ec37d19c",
+      "name": "normal_web_10x5",
+      "packets": 800,
+      "v1": {
+        "detectors": [],
+        "disposition": "no_candidate",
+        "signals": 0
+      }
+    },
+    {
+      "family": "normal_web",
+      "inputSha256": "f366dd363822b9a4f8d5a1d7da23a8e977767c70e4f92e3c1217ec3c18a2e30b",
+      "name": "normal_web_25x4",
+      "packets": 1600,
+      "v1": {
+        "detectors": [],
+        "disposition": "no_candidate",
+        "signals": 0
+      }
+    },
+    {
+      "family": "heavy_legitimate_service",
+      "inputSha256": "0dc26e06edfb1a086563f597e7d1f6bea98dc775ff067fe31f8890f6c9e27d29",
+      "name": "flash_crowd_150x12",
+      "packets": 14400,
+      "v1": {
+        "detectors": [],
+        "disposition": "no_candidate",
+        "signals": 0
+      }
+    },
+    {
+      "family": "heavy_legitimate_service",
+      "inputSha256": "9e07660e6f9c2c6cc065075bb00c08bb7c5c6d457770d650e377dc42171b2ac0",
+      "name": "flash_crowd_300x12",
+      "packets": 28800,
+      "v1": {
+        "detectors": [],
+        "disposition": "no_candidate",
+        "signals": 0
+      }
+    },
+    {
+      "family": "heavy_legitimate_service",
+      "inputSha256": "7ef975930a0d70a20f90b8384c161768dc92ceaba5dfd6027fd6d9bbc4b9a9cd",
+      "name": "flash_crowd_600x6",
+      "packets": 28800,
+      "v1": {
+        "detectors": [],
+        "disposition": "no_candidate",
+        "signals": 0
+      }
+    },
+    {
+      "family": "large_legitimate_transfer",
+      "inputSha256": "06d48810d32e44c044ab9655a54b1e1a599cee17a6c24d8b151bdea43719f8ab",
+      "name": "download_6000_1p",
+      "packets": 9003,
+      "v1": {
+        "detectors": [],
+        "disposition": "no_candidate",
+        "signals": 0
+      }
+    },
+    {
+      "family": "large_legitimate_transfer",
+      "inputSha256": "80abd47028ce1c0dca624ce2da3cc4107b719a01935de05c0ec7d20fcce1a98d",
+      "name": "download_12000_4p",
+      "packets": 18012,
+      "v1": {
+        "detectors": [],
+        "disposition": "no_candidate",
+        "signals": 0
+      }
+    },
+    {
+      "family": "large_legitimate_transfer",
+      "inputSha256": "e0432b2a98ee9ab14c74b3919517d3ce2e3e3f7a7cb9f464ef5c1ae402ace744",
+      "name": "upload_12000_1p",
+      "packets": 18003,
+      "v1": {
+        "detectors": [
+          "outbound_volume"
+        ],
+        "disposition": "candidate",
+        "signals": 1
+      }
+    },
+    {
+      "family": "large_legitimate_transfer",
+      "inputSha256": "40c6db441eb66a3deca97dee54ff37dd653c1413e5704cca1f6ace90a4d40e1a",
+      "name": "upload_20000_2p",
+      "packets": 30006,
+      "v1": {
+        "detectors": [
+          "outbound_volume"
+        ],
+        "disposition": "candidate",
+        "signals": 2
+      }
+    }
+  ],
+  "gate": {
+    "label_source": "independent",
+    "min_independent_captures": 2,
+    "min_negative_units": 30,
+    "min_positive_units": 30
+  },
+  "labelSource": "constructed",
+  "metricBlockers": [
+    "label_source_constructed",
+    "insufficient_negative_units"
+  ],
+  "metricGate": "NOT_MET",
+  "schema": "agnobet-lab-negative-controls-v1",
+  "unit": "constructed_negative_control_fixture"
+}

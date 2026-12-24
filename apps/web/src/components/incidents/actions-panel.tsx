@@ -53,7 +53,7 @@ interface Ctx {
 /** A 403 without a more specific mapped code is shown as "not allowed". */
 function failureText(labels: IncidentLabels, failure: ApiFailure): string {
   const errors = labels.errors as Record<string, string>;
-  if (failure.kind === "api" && failure.status === 403 && !(failure.code in errors)) return errors.forbidden ?? errors.unknown ?? failure.code;
+  if (failure.kind === "api" && failure.status === 403 && !Object.hasOwn(errors, failure.code)) return errors.forbidden ?? errorMessage(errors, failure);
   return errorMessage(errors, failure);
 }
 

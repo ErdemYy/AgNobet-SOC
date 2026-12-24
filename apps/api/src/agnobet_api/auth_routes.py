@@ -82,6 +82,7 @@ class SessionOut(BaseModel):
     csrf_token: str
     idle_expires_at: datetime
     absolute_expires_at: datetime
+    first_login: bool = False  # true only in the reply to an account's first sign-in (UI-03)
 
 
 def _user_out(u: User) -> UserOut:
@@ -150,6 +151,7 @@ async def login(request: Request, body: LoginRequest, response: Response) -> Ses
         if ok and user is not None and user.is_active:
             if new_hash is not None:
                 user.password_hash = new_hash
+            first_login = user.last_login_at is None
             user.last_login_at = datetime.now(UTC)
             issued = await create_session(session, user, settings)
             out = SessionOut(
@@ -157,6 +159,7 @@ async def login(request: Request, body: LoginRequest, response: Response) -> Ses
                 csrf_token=issued.csrf_token,
                 idle_expires_at=issued.idle_expires_at,
                 absolute_expires_at=issued.absolute_expires_at,
+                first_login=first_login,
             )
             user_id = user.id
         else:

@@ -1,0 +1,790 @@
+{
+ "label": "TEST / OFFLINE",
+ "stableSha256": "4eeadf6cd7863d0d5d09fe747f0d3d31f27644d3aeaaf385e9232a7985eced0a",
+ "runs": 2,
+ "sameDigest": true,
+ "independent": false,
+ "note": "Development recordings used before; counts only, never a rate.",
+ "result": {
+  "schema": "agnobet-offline-events-v1-result",
+  "codeSha256": "1bfd2b4eee8623b68ab6626cbbe37ec760adfb44809bfd960223484b5ee7ad5f",
+  "planStatus": "DRAFT",
+  "toleranceSeconds": 10,
+  "manifestProblems": [],
+  "sources": [
+   {
+    "id": "hide_and_seek",
+    "version": "IoT-23 as downloaded for AI-01B",
+    "sha256": "80a4d440db9f577d592cc7d6aa266e8f426c76fdb373508a13304af32c224eef",
+    "label": "OFFLINE",
+    "use": "development",
+    "labelMethod": "publisher_from_same_traffic",
+    "group": "CTU-IoT-Malware-Capture-1-1",
+    "independence": "group_declared",
+    "accepted": true,
+    "problems": [],
+    "rateBlockers": [
+     "development_input",
+     "already_seen",
+     "rule_chosen_on_this_input",
+     "label_not_independent",
+     "plan_is_a_draft",
+     "plan_belongs_to_other_code"
+    ],
+    "counts": {
+     "signals": 286,
+     "alerts": 44,
+     "normalPeriodsSeen": 0,
+     "decisions": {
+      "alerted": 44,
+      "merged": 242
+     },
+     "events": {
+      "confirmed": 9,
+      "uncertain": 0,
+      "outOfScope": 0
+     },
+     "alertVerdicts": {
+      "hit": 2,
+      "other_class": 42
+     },
+     "time": {
+      "observedSeconds": 402860,
+      "labelledNormalSeconds": 0,
+      "normalSecondsSeen": 0.0,
+      "eventSeconds": 402860,
+      "unlabelledSeconds": 0.0,
+      "visibility": {
+       "ok": 402840,
+       "one_way": 0,
+       "lost": 20,
+       "capacity": 0
+      },
+      "visibilityNotMeasuredSeconds": 0.0,
+      "coverage": 1.0
+     },
+     "perClass": {
+      "port_scan": {
+       "detectors": [
+        "portscan_behavior"
+       ],
+       "events": 1,
+       "alerts": 0,
+       "signals": 0,
+       "tp": 0,
+       "fn": 1,
+       "fp": 0,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 0,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {
+        "no_signal_partly_visibility_lost": 1
+       },
+       "alertsWithoutBothDirections": 0,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 0,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      },
+      "auth_abuse": {
+       "detectors": [
+        "auth_abuse_rate"
+       ],
+       "events": 0,
+       "alerts": 15,
+       "signals": 75,
+       "tp": 0,
+       "fn": 0,
+       "fp": 15,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 15,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {},
+       "alertsWithoutBothDirections": 15,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 0,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      },
+      "c2_beacon": {
+       "detectors": [
+        "beacon_periodicity"
+       ],
+       "events": 8,
+       "alerts": 29,
+       "signals": 211,
+       "tp": 2,
+       "fn": 6,
+       "fp": 27,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 27,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {
+        "no_signal": 6
+       },
+       "alertsWithoutBothDirections": 29,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 2,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      }
+     }
+    }
+   },
+   {
+    "id": "muhstik",
+    "version": "IoT-23 as downloaded for AI-01B",
+    "sha256": "f7cc1e0c8092e1d3a6ce365bee5ec42e211102c46c2b306d9098bb7b9669a053",
+    "label": "OFFLINE",
+    "use": "development",
+    "labelMethod": "publisher_from_same_traffic",
+    "group": "CTU-IoT-Malware-Capture-3-1",
+    "independence": "group_declared",
+    "accepted": true,
+    "problems": [],
+    "rateBlockers": [
+     "development_input",
+     "already_seen",
+     "rule_chosen_on_this_input",
+     "label_not_independent",
+     "plan_is_a_draft",
+     "plan_belongs_to_other_code"
+    ],
+    "counts": {
+     "signals": 1435,
+     "alerts": 93,
+     "normalPeriodsSeen": 0,
+     "decisions": {
+      "alerted": 93,
+      "merged": 1342
+     },
+     "events": {
+      "confirmed": 4087,
+      "uncertain": 0,
+      "outOfScope": 161
+     },
+     "alertVerdicts": {
+      "hit": 6,
+      "other_class": 86,
+      "repeat_notice": 1
+     },
+     "time": {
+      "observedSeconds": 130060,
+      "labelledNormalSeconds": 0,
+      "normalSecondsSeen": 0.0,
+      "eventSeconds": 128260,
+      "unlabelledSeconds": 1800.0,
+      "visibility": {
+       "ok": 128270,
+       "one_way": 0,
+       "lost": 20,
+       "capacity": 0
+      },
+      "visibilityNotMeasuredSeconds": 1770.0,
+      "coverage": 0.9862
+     },
+     "perClass": {
+      "port_scan": {
+       "detectors": [
+        "portscan_behavior"
+       ],
+       "events": 3,
+       "alerts": 3,
+       "signals": 34,
+       "tp": 2,
+       "fn": 1,
+       "fp": 0,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 0,
+       "repeatNotices": 1,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {
+        "no_signal": 1
+       },
+       "alertsWithoutBothDirections": 3,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 2,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      },
+      "auth_abuse": {
+       "detectors": [
+        "auth_abuse_rate"
+       ],
+       "events": 0,
+       "alerts": 86,
+       "signals": 326,
+       "tp": 0,
+       "fn": 0,
+       "fp": 86,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 86,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {},
+       "alertsWithoutBothDirections": 86,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 0,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      },
+      "c2_beacon": {
+       "detectors": [
+        "beacon_periodicity"
+       ],
+       "events": 4084,
+       "alerts": 4,
+       "signals": 1075,
+       "tp": 4,
+       "fn": 4080,
+       "fp": 0,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 0,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {
+        "covered_by_an_alert_credited_to_another_event": 4076,
+        "no_signal": 3,
+        "no_signal_partly_visibility_lost": 1
+       },
+       "alertsWithoutBothDirections": 4,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 4,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      }
+     }
+    }
+   },
+   {
+    "id": "hakai",
+    "version": "IoT-23 as downloaded for AI-01B",
+    "sha256": "305b2cda19fe2a6da2920d679b4826aecda85ea5b11c304e96875c7bfabd9722",
+    "label": "OFFLINE",
+    "use": "development",
+    "labelMethod": "publisher_from_same_traffic",
+    "group": "CTU-IoT-Malware-Capture-8-1",
+    "independence": "group_declared",
+    "accepted": true,
+    "problems": [],
+    "rateBlockers": [
+     "development_input",
+     "already_seen",
+     "rule_chosen_on_this_input",
+     "label_not_independent",
+     "plan_is_a_draft",
+     "plan_belongs_to_other_code"
+    ],
+    "counts": {
+     "signals": 256,
+     "alerts": 2,
+     "normalPeriodsSeen": 0,
+     "decisions": {
+      "alerted": 2,
+      "merged": 254
+     },
+     "events": {
+      "confirmed": 1645,
+      "uncertain": 0,
+      "outOfScope": 0
+     },
+     "alertVerdicts": {
+      "hit": 2
+     },
+     "time": {
+      "observedSeconds": 86400,
+      "labelledNormalSeconds": 0,
+      "normalSecondsSeen": 0.0,
+      "eventSeconds": 65830,
+      "unlabelledSeconds": 20570.0,
+      "visibility": {
+       "ok": 70430,
+       "one_way": 0,
+       "lost": 20,
+       "capacity": 0
+      },
+      "visibilityNotMeasuredSeconds": 15950.0,
+      "coverage": 0.8152
+     },
+     "perClass": {
+      "c2_beacon": {
+       "detectors": [
+        "beacon_periodicity"
+       ],
+       "events": 1645,
+       "alerts": 2,
+       "signals": 256,
+       "tp": 2,
+       "fn": 1643,
+       "fp": 0,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 0,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {
+        "covered_by_an_alert_credited_to_another_event": 1638,
+        "no_signal": 4,
+        "no_signal_partly_visibility_lost": 1
+       },
+       "alertsWithoutBothDirections": 2,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 2,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      }
+     }
+    }
+   },
+   {
+    "id": "torii",
+    "version": "IoT-23 as downloaded for AI-01B",
+    "sha256": "d90e8013e277043b855e715f7352cab72c11b92c657dd857f243f13e1001bf8e",
+    "label": "OFFLINE",
+    "use": "development",
+    "labelMethod": "publisher_from_same_traffic",
+    "group": "CTU-IoT-Malware-Capture-20-1",
+    "independence": "group_declared",
+    "accepted": true,
+    "problems": [],
+    "rateBlockers": [
+     "development_input",
+     "already_seen",
+     "rule_chosen_on_this_input",
+     "label_not_independent",
+     "plan_is_a_draft",
+     "plan_belongs_to_other_code"
+    ],
+    "counts": {
+     "signals": 0,
+     "alerts": 0,
+     "normalPeriodsSeen": 0,
+     "decisions": {},
+     "events": {
+      "confirmed": 6,
+      "uncertain": 0,
+      "outOfScope": 0
+     },
+     "alertVerdicts": {},
+     "time": {
+      "observedSeconds": 86390,
+      "labelledNormalSeconds": 0,
+      "normalSecondsSeen": 0.0,
+      "eventSeconds": 85880,
+      "unlabelledSeconds": 510.0,
+      "visibility": {
+       "ok": 86240,
+       "one_way": 0,
+       "lost": 20,
+       "capacity": 0
+      },
+      "visibilityNotMeasuredSeconds": 130.0,
+      "coverage": 0.9983
+     },
+     "perClass": {
+      "c2_beacon": {
+       "detectors": [
+        "beacon_periodicity"
+       ],
+       "events": 6,
+       "alerts": 0,
+       "signals": 0,
+       "tp": 0,
+       "fn": 6,
+       "fp": 0,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 0,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {
+        "no_signal": 5,
+        "no_signal_partly_visibility_lost": 1
+       },
+       "alertsWithoutBothDirections": 0,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 0,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      }
+     }
+    }
+   },
+   {
+    "id": "mirai",
+    "version": "IoT-23 as downloaded for AI-01B",
+    "sha256": "ec8c911497706a3430e6aee7b405a842c8d97cbe752bd3abb9e055363b85e9c2",
+    "label": "OFFLINE",
+    "use": "development",
+    "labelMethod": "publisher_from_same_traffic",
+    "group": "CTU-IoT-Malware-Capture-34-1",
+    "independence": "group_declared",
+    "accepted": true,
+    "problems": [],
+    "rateBlockers": [
+     "development_input",
+     "already_seen",
+     "rule_chosen_on_this_input",
+     "label_not_independent",
+     "plan_is_a_draft",
+     "plan_belongs_to_other_code"
+    ],
+    "counts": {
+     "signals": 27,
+     "alerts": 18,
+     "normalPeriodsSeen": 0,
+     "decisions": {
+      "alerted": 18,
+      "merged": 9
+     },
+     "events": {
+      "confirmed": 1002,
+      "uncertain": 0,
+      "outOfScope": 0
+     },
+     "alertVerdicts": {
+      "hit": 9,
+      "other_class": 5,
+      "repeat_notice": 4
+     },
+     "time": {
+      "observedSeconds": 86410,
+      "labelledNormalSeconds": 0,
+      "normalSecondsSeen": 0.0,
+      "eventSeconds": 40690,
+      "unlabelledSeconds": 45720.0,
+      "visibility": {
+       "ok": 48840,
+       "one_way": 0,
+       "lost": 60,
+       "capacity": 0
+      },
+      "visibilityNotMeasuredSeconds": 37510.0,
+      "coverage": 0.5652
+     },
+     "perClass": {
+      "dos": {
+       "detectors": [
+        "single_source_flood",
+        "udp_icmp_flood"
+       ],
+       "events": 0,
+       "alerts": 4,
+       "signals": 8,
+       "tp": 0,
+       "fn": 0,
+       "fp": 4,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 4,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {},
+       "alertsWithoutBothDirections": 4,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 0,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      },
+      "ddos": {
+       "detectors": [
+        "distributed_flood"
+       ],
+       "events": 3,
+       "alerts": 0,
+       "signals": 0,
+       "tp": 0,
+       "fn": 3,
+       "fp": 0,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 0,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {
+        "no_signal": 2,
+        "visibility_lost": 1
+       },
+       "alertsWithoutBothDirections": 0,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 0,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      },
+      "port_scan": {
+       "detectors": [
+        "portscan_behavior"
+       ],
+       "events": 2,
+       "alerts": 0,
+       "signals": 0,
+       "tp": 0,
+       "fn": 2,
+       "fp": 0,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 0,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {
+        "no_signal": 1,
+        "visibility_lost": 1
+       },
+       "alertsWithoutBothDirections": 0,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 0,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      },
+      "c2_beacon": {
+       "detectors": [
+        "beacon_periodicity"
+       ],
+       "events": 997,
+       "alerts": 13,
+       "signals": 17,
+       "tp": 9,
+       "fn": 988,
+       "fp": 0,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 0,
+       "repeatNotices": 4,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {
+        "no_signal": 984,
+        "no_signal_partly_visibility_lost": 4
+       },
+       "alertsWithoutBothDirections": 13,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 9,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      },
+      "exfiltration": {
+       "detectors": [
+        "outbound_volume"
+       ],
+       "events": 0,
+       "alerts": 1,
+       "signals": 2,
+       "tp": 0,
+       "fn": 0,
+       "fp": 1,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 1,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 0,
+       "missedBecause": {},
+       "alertsWithoutBothDirections": 1,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 0,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      }
+     }
+    }
+   },
+   {
+    "id": "hue_bridge",
+    "version": "IoT-23 as downloaded for AI-01B",
+    "sha256": "bfca403e5b7bb9510da4244b90438d2d610e615de85e17f244ce4e78639e6d5a",
+    "label": "OFFLINE",
+    "use": "development",
+    "labelMethod": "publisher_from_same_traffic",
+    "group": "CTU-Honeypot-Capture-4-1",
+    "independence": "group_declared",
+    "accepted": true,
+    "problems": [],
+    "rateBlockers": [
+     "development_input",
+     "already_seen",
+     "rule_chosen_on_this_input",
+     "label_not_independent",
+     "plan_is_a_draft",
+     "plan_belongs_to_other_code"
+    ],
+    "counts": {
+     "signals": 3,
+     "alerts": 2,
+     "normalPeriodsSeen": 2578,
+     "decisions": {
+      "alerted": 2,
+      "merged": 1
+     },
+     "events": {
+      "confirmed": 0,
+      "uncertain": 0,
+      "outOfScope": 0
+     },
+     "alertVerdicts": {
+      "unlabelled_time": 2
+     },
+     "time": {
+      "observedSeconds": 78850,
+      "labelledNormalSeconds": 37860,
+      "normalSecondsSeen": 37850.0,
+      "eventSeconds": 0,
+      "unlabelledSeconds": 40990.0,
+      "visibility": {
+       "ok": 37850,
+       "one_way": 0,
+       "lost": 10,
+       "capacity": 0
+      },
+      "visibilityNotMeasuredSeconds": 40990.0,
+      "coverage": 0.48
+     },
+     "perClass": {
+      "c2_beacon": {
+       "detectors": [
+        "beacon_periodicity"
+       ],
+       "events": 0,
+       "alerts": 2,
+       "signals": 3,
+       "tp": 0,
+       "fn": 0,
+       "fp": 0,
+       "fpInNormalTime": 0,
+       "fpOtherClass": 0,
+       "repeatNotices": 0,
+       "hitsForAnotherClass": 0,
+       "alertsOnUncertainLabels": 0,
+       "alertsInUnlabelledTime": 2,
+       "missedBecause": {},
+       "alertsWithoutBothDirections": 2,
+       "delaySeconds": {
+        "measured": 0,
+        "notMeasured": 0,
+        "median": null,
+        "max": null
+       },
+       "supported": true
+      }
+     }
+    }
+   },
+   {
+    "id": "echo_dot",
+    "version": "IoT-23 as downloaded for AI-01B",
+    "sha256": "4d2cc9a987b0c667465ee1bc5eac1fad6e9d6a5942db299495229d69b76ac136",
+    "label": "OFFLINE",
+    "use": "development",
+    "labelMethod": "publisher_from_same_traffic",
+    "group": "CTU-Honeypot-Capture-5-1",
+    "independence": "group_declared",
+    "accepted": true,
+    "problems": [],
+    "rateBlockers": [
+     "development_input",
+     "already_seen",
+     "rule_chosen_on_this_input",
+     "label_not_independent",
+     "plan_is_a_draft",
+     "plan_belongs_to_other_code"
+    ],
+    "counts": {
+     "signals": 0,
+     "alerts": 0,
+     "normalPeriodsSeen": 516,
+     "decisions": {},
+     "events": {
+      "confirmed": 0,
+      "uncertain": 0,
+      "outOfScope": 0
+     },
+     "alertVerdicts": {},
+     "time": {
+      "observedSeconds": 18220,
+      "labelledNormalSeconds": 8930,
+      "normalSecondsSeen": 8930.0,
+      "eventSeconds": 0,
+      "unlabelledSeconds": 9290.0,
+      "visibility": {
+       "ok": 8930,
+       "one_way": 0,
+       "lost": 0,
+       "capacity": 0
+      },
+      "visibilityNotMeasuredSeconds": 9290.0,
+      "coverage": 0.4901
+     },
+     "perClass": {}
+    }
+   }
+  ],
+  "crossProblems": [],
+  "rates": null,
+  "rateReasons": [
+   "already_seen",
+   "development_input",
+   "label_not_independent",
+   "plan_belongs_to_other_code",
+   "plan_is_a_draft",
+   "rule_chosen_on_this_input"
+  ]
+ }
+}

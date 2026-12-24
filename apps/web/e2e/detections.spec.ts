@@ -67,6 +67,7 @@ test("filters are applied by the API: one detector, then an empty time range", a
   await expect(page.locator(`[data-testid=signal-row]:not([data-detector=${detector}])`)).toHaveCount(0);
   await expect(page.getByTestId("signals-summary")).toContainText(`/ ${summary.by_detector[detector!]}`);
 
+  await page.getByTestId("filter-more").locator("summary").click();
   await page.getByTestId("filter-since").fill("2001-01-01T00:00");
   await page.getByTestId("filter-until").fill("2001-01-02T00:00");
   await page.getByTestId("filter-apply").click();
@@ -92,7 +93,7 @@ test("switches to English", async ({ page }) => {
   await signIn(page, "admin", "/detections");
   await page.getByRole("button", { name: "English" }).first().click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Detection signals");
-  await expect(page.getByTestId("detections-not-incident")).toContainText("Signals are not incidents");
+  await expect(page.getByTestId("detections-not-incident")).toContainText("A signal is not a confirmed incident");
 });
 
 for (const vp of VIEWPORTS) {

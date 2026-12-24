@@ -1,0 +1,125 @@
+{
+ "schema": "agnobet-blind-eval-v1",
+ "sources": [
+  {
+   "id": "russellmitchell",
+   "record": "10.5281/zenodo.13168643",
+   "family": "ait-lds-v2",
+   "environment": "russellmitchell",
+   "groups": [
+    "russellmitchell"
+   ],
+   "use": "train",
+   "seenIn": [
+    "m06-flow-1"
+   ],
+   "labelMethod": "schedule",
+   "license": "CC BY 4.0",
+   "permission": "MASTER-06 AIT_PILOT_2",
+   "labels": null,
+   "scores": null
+  },
+  {
+   "id": "fox",
+   "record": "10.5281/zenodo.13168643",
+   "family": "ait-lds-v2",
+   "environment": "fox",
+   "groups": [
+    "fox"
+   ],
+   "use": "development",
+   "seenIn": [
+    "m06-flow-1"
+   ],
+   "labelMethod": "schedule",
+   "license": "CC BY 4.0",
+   "permission": "MASTER-06 AIT_PILOT_2",
+   "labels": null,
+   "scores": null
+  },
+  {
+   "id": "harrison",
+   "record": "10.5281/zenodo.13168643",
+   "family": "ait-lds-v2",
+   "environment": "harrison",
+   "groups": [],
+   "use": "evaluation",
+   "seenIn": [],
+   "labelMethod": "schedule",
+   "license": "CC BY 4.0",
+   "permission": null,
+   "labels": null,
+   "scores": null
+  },
+  {
+   "id": "santos",
+   "record": "10.5281/zenodo.13168643",
+   "family": "ait-lds-v2",
+   "environment": "santos",
+   "groups": [],
+   "use": "evaluation",
+   "seenIn": [],
+   "labelMethod": "schedule",
+   "license": "CC BY 4.0",
+   "permission": null,
+   "labels": null,
+   "scores": null
+  },
+  {
+   "id": "shaw",
+   "record": "10.5281/zenodo.13168643",
+   "family": "ait-lds-v2",
+   "environment": "shaw",
+   "groups": [],
+   "use": "evaluation",
+   "seenIn": [],
+   "labelMethod": "schedule",
+   "license": "CC BY 4.0",
+   "permission": null,
+   "labels": null,
+   "scores": null
+  },
+  {
+   "id": "wardbeck",
+   "record": "10.5281/zenodo.13168643",
+   "family": "ait-lds-v2",
+   "environment": "wardbeck",
+   "groups": [],
+   "use": "evaluation",
+   "seenIn": [],
+   "labelMethod": "schedule",
+   "license": "CC BY 4.0",
+   "permission": null,
+   "labels": null,
+   "scores": null
+  },
+  {
+   "id": "wheeler",
+   "record": "10.5281/zenodo.13168643",
+   "family": "ait-lds-v2",
+   "environment": "wheeler",
+   "groups": [],
+   "use": "evaluation",
+   "seenIn": [],
+   "labelMethod": "schedule",
+   "license": "CC BY 4.0",
+   "permission": null,
+   "labels": null,
+   "scores": null
+  },
+  {
+   "id": "wilson",
+   "record": "10.5281/zenodo.13168643",
+   "family": "ait-lds-v2",
+   "environment": "wilson",
+   "groups": [],
+   "use": "evaluation",
+   "seenIn": [],
+   "labelMethod": "schedule",
+   "license": "CC BY 4.0",
+   "permission": null,
+   "labels": null,
+   "scores": null
+  }
+ ]
+}

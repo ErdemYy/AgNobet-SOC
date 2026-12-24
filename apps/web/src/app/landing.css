@@ -67,7 +67,7 @@
     font-size: 11px;
     letter-spacing: 0.08em;
     color: var(--color-fg-strong);
-    background: rgb(0 0 0 / 0.35);
+    background: rgb(7 12 20 / 0.35);
   }
 
   .lp-chip {
@@ -139,7 +139,7 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 999px;
-    background: #000;
+    background: var(--color-bg);
     color: var(--color-fg-strong);
     transition: transform 0.35s var(--ease-out-expo);
   }
@@ -195,7 +195,7 @@
   inset: 0;
   z-index: -10;
   overflow: hidden;
-  background: #000;
+  background: var(--color-bg);
   pointer-events: none;
 }
 
@@ -214,7 +214,7 @@
 .lp-stage-atmo {
   position: absolute;
   inset: 0;
-  background: radial-gradient(60% 45% at 78% 52%, rgb(58 155 255 / 0.16), transparent 70%);
+  background: radial-gradient(60% 45% at 78% 52%, rgb(55 198 223 / 0.16), transparent 70%);
   opacity: 0.6;
   will-change: opacity;
 }
@@ -222,15 +222,15 @@
 .lp-stage-dim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.86));
+  background: linear-gradient(180deg, rgb(7 12 20 / 0.55), rgb(7 12 20 / 0.86));
   opacity: 0;
 }
 
 /* Hero legibility: a soft shade behind the bottom-left headline. */
 .lp-hero-shade {
   background:
-    radial-gradient(70% 60% at 0% 100%, rgb(0 0 0 / 0.72), transparent 70%),
-    linear-gradient(0deg, rgb(0 0 0 / 0.55), transparent 45%);
+    radial-gradient(70% 60% at 0% 100%, rgb(7 12 20 / 0.72), transparent 70%),
+    linear-gradient(0deg, rgb(7 12 20 / 0.55), transparent 45%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -254,13 +254,13 @@
    framing; content sections carry their own shade so text stays legible. */
 @supports not (animation-timeline: scroll()) {
   .lp-section {
-    background: rgb(0 0 0 / 0.74);
+    background: rgb(7 12 20 / 0.74);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lp-section {
-    background: rgb(0 0 0 / 0.78);
+    background: rgb(7 12 20 / 0.78);
   }
 }
 
@@ -316,14 +316,14 @@
 
 @supports not (animation-timeline: scroll()) {
   .lp-header {
-    background: rgb(0 0 0 / 0.82);
+    background: rgb(7 12 20 / 0.82);
     backdrop-filter: blur(12px);
   }
 }
 
 @keyframes lp-header-solid {
   to {
-    background: rgb(0 0 0 / 0.86);
+    background: rgb(7 12 20 / 0.86);
     border-bottom-color: var(--color-line);
     backdrop-filter: blur(12px);
   }
@@ -336,7 +336,7 @@
   z-index: 100;
   display: grid;
   place-items: center;
-  background: #000;
+  background: var(--color-bg);
   pointer-events: none;
   animation: lp-pre-out 0.55s var(--ease-out-expo) 1s forwards;
 }
@@ -386,7 +386,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(58 155 255 / 0.6), var(--color-fg-strong) 70%, rgb(242 243 248 / 0.4));
+  background: linear-gradient(90deg, rgb(55 198 223 / 0.6), var(--color-fg-strong) 70%, rgb(242 243 248 / 0.4));
   transform-origin: left;
   animation: lp-pre-bar 1s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
@@ -567,11 +567,11 @@
  * data-fade blends a toned section into a planet-visible neighbour instead of
  * cutting hard; data-glow adds a restrained light field. */
 .lp-section[data-tone="void"] {
-  --lp-tone: #000;
+  --lp-tone: #070c14;
 }
 
 .lp-section[data-tone="ink"] {
-  --lp-tone: #05070c;
+  --lp-tone: #09111b;
 }
 
 .lp-section[data-tone="void"],
@@ -608,13 +608,13 @@
 
 .lp-section[data-glow="violet"]::before {
   background:
-    radial-gradient(38% 34% at 16% 64%, rgb(155 84 255 / 0.11), transparent 70%),
-    radial-gradient(30% 28% at 88% 26%, rgb(58 155 255 / 0.07), transparent 70%);
+    radial-gradient(38% 34% at 16% 64%, rgb(93 143 230 / 0.11), transparent 70%),
+    radial-gradient(30% 28% at 88% 26%, rgb(55 198 223 / 0.07), transparent 70%);
 }
 
 /* Preview: a soft horizon glow behind the framed application. */
 .lp-preview-glow {
-  background: radial-gradient(55% 45% at 50% 60%, rgb(58 155 255 / 0.18), transparent 72%);
+  background: radial-gradient(55% 45% at 50% 60%, rgb(55 198 223 / 0.18), transparent 72%);
 }
 
 /* ---------------------------------------------------------- headline lines */
@@ -636,8 +636,8 @@
 
 .lp-finale-shade {
   background:
-    radial-gradient(55% 45% at 50% 48%, rgb(0 0 0 / 0.62), transparent 78%),
-    linear-gradient(0deg, rgb(0 0 0 / 0.5), transparent 40%);
+    radial-gradient(55% 45% at 50% 48%, rgb(7 12 20 / 0.62), transparent 78%),
+    linear-gradient(0deg, rgb(7 12 20 / 0.5), transparent 40%);
 }
 
 /* Horizontal chip strips: fade the trailing edge so overflow reads as "more". */

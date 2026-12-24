@@ -1,3 +1,4 @@
+import { sourceNames } from "../source-names";
 import type { intelTr } from "./intel-tr";
 
 /** Phase 3A strings (Threat Intelligence Center), English. Mirrors `intel-tr.ts`. */
@@ -7,11 +8,10 @@ const refreshHint = (prefix: string) => process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_
 
 export const intelEn: typeof intelTr = {
   intelligence: {
+    unknownValue: "Unrecognized value",
     metaTitle: "Threat intelligence",
     metaDescription:
       "Indicators from public threat feeds, their matches against network observations and the CISA KEV vulnerability catalog, with provider, license and provenance.",
-    eyebrow: "06",
-    eyebrowLabel: "Threat intelligence",
     title: "Threat Intelligence Center",
     lead: "Indicators from public threat feeds and how they match your network observations. Every record carries its provider, license and observation provenance.",
     notProof:
@@ -209,7 +209,7 @@ export const intelEn: typeof intelTr = {
         status: "Status",
         statuses: { active: "Active", withdrawn: "Withdrawn", any: "Any" },
         origin: "Origin",
-        origins: { derived: "Real record", lab_simulation: "Laboratory", live: "Live IDS", lab_live: "Virtual lab (isolated)", offline_replay: "Offline replay" },
+        origins: sourceNames.en,
         provider: "Provider",
         indicatorType: "Indicator type",
         any: "Any",
@@ -337,8 +337,6 @@ export const intelEn: typeof intelTr = {
     },
     detail: {
       metaTitle: "Indicator details",
-      eyebrow: "06",
-      eyebrowLabel: "Threat intelligence",
       pageTitle: "Indicator details",
       pageLead: "The indicator's sources, provenance, timeline, limitations and matches.",
       back: "All intelligence",

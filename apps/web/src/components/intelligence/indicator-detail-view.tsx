@@ -287,7 +287,7 @@ function Detail({ detail, labels, locale }: { detail: IndicatorDetail; labels: I
                 <time dateTime={e.time} className="font-mono text-[11px] whitespace-nowrap text-muted">
                   {formatDateTime(e.time)}
                 </time>
-                <span className="text-fg">{labelFor(t.timeline.kinds, e.kind)}</span>
+                <span className="text-fg">{labelFor(t.timeline.kinds, e.kind, labels.unknownValue)}</span>
                 {e.provider_id && <span className="font-mono text-[11px] text-muted [overflow-wrap:anywhere]">{format(t.timeline.provider, { provider: names.get(e.provider_id) ?? e.provider_id })}</span>}
               </li>
             ))}

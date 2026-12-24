@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { freshLiveAlerts, parseAlert, parseIdsStatus, parseReplayResult, type LiveAlert } from "@/lib/live-ids";
+import { floodEvidence, freshLiveAlerts, parseAlert, parseClassification, parseIdsStatus, parseReplayResult, type LiveAlert } from "@/lib/live-ids";
 import { parseSummary } from "@/lib/detections";
 import { SUMMARY } from "@/lib/detections.fixtures";
 import { headerOf, json, renderWithSession, stubFetch } from "@/test-utils";
@@ -83,6 +85,36 @@ describe("live IDS parsers", () => {
     expect(parseReplayResult({ ...replay, source: "live" })).toBeNull();
   });
 
+  it("never presents a flood alert as a verified DoS or DDoS class", () => {
+    const flood = (over: Record<string, unknown> = {}) => parseAlert(alertFixture({ detector: "single_source_flood", category: "availability",
+      attackType: "single_source_dos_candidate", rule: "visible_source_packet_rate", metrics: { packets: 2400, natSourceCountUncertain: true }, ...over })) as LiveAlert;
+    expect(floodEvidence(flood())).toEqual({ sourcesUnverified: true, evidenceInsufficient: false });
+    expect(floodEvidence(flood({ detector: "distributed_flood", metrics: { spoofingOrNatUncertain: true } }))?.sourcesUnverified).toBe(true);
+    expect(floodEvidence(flood({ metrics: { independentSourcesVerified: true } }))?.sourcesUnverified).toBe(false);
+    const degraded = flood({ dataQuality: { ...alertFixture().dataQuality, status: "degraded", flags: ["capacity_exceeded"] } });
+    expect(floodEvidence(degraded)?.evidenceInsufficient).toBe(true);
+    expect(floodEvidence(parseAlert(alertFixture()) as LiveAlert)).toBeNull();
+  });
+
+  it("reads the optional versioned flood classification and drops a malformed one", () => {
+    const c = { schema: "agnobet-flood-classification-v1", candidate: "volumetric_flood", legacyAttackType: "distributed_dos_candidate",
+      evidenceQuality: "sufficient", evidenceFlags: [], visibleSources: 40, independentSources: null, sourceAttribution: "unverified",
+      verifiedClass: null, displayClass: "flood_unattributed" };
+    const base = { detector: "distributed_flood", category: "availability", attackType: "distributed_dos_candidate" };
+    const parsed = parseAlert(alertFixture({ ...base, classification: c })) as LiveAlert;
+    expect(parsed.classification?.visibleSources).toBe(40);
+    expect(floodEvidence(parsed)).toEqual({ sourcesUnverified: true, evidenceInsufficient: false });
+    // Older engines omit it; a malformed or unknown-version one never breaks the alert, it is just dropped.
+    expect(parseAlert(alertFixture(base))?.classification).toBeUndefined();
+    expect(parseAlert(alertFixture({ ...base, classification: { ...c, schema: "v9" } }))?.classification).toBeUndefined();
+    expect(parseClassification({ ...c, visibleSources: -1 })).toBeUndefined();
+    expect(parseClassification({ ...c, verifiedClass: 7 })).toBeUndefined();
+    // A class only counts as verified with verified attribution; insufficient evidence is reported even with an ok window.
+    expect(floodEvidence({ ...parsed, classification: { ...parsed.classification!, verifiedClass: "ddos" } })?.sourcesUnverified).toBe(true);
+    expect(floodEvidence({ ...parsed, classification: { ...parsed.classification!, verifiedClass: "ddos", sourceAttribution: "verified" } })?.sourcesUnverified).toBe(false);
+    expect(floodEvidence({ ...parsed, classification: { ...parsed.classification!, evidenceQuality: "insufficient" } })?.evidenceInsufficient).toBe(true);
+  });
+
   it("notifies only for new live alerts after the first poll", () => {
     const a = parseAlert(alertFixture()) as LiveAlert;
     const r = parseAlert(alertFixture({ id: "al-2", source: "offline_replay", evidenceRefs: [] })) as LiveAlert;
@@ -136,12 +168,12 @@ describe("LiveAlerts", () => {
   });
 
   it.each([
-    ["offline_replay", "tr", "Offline replay · canlı sayılmaz", "Dedektör doğrulama kapısı", "Canlı aday"],
-    ["offline_replay", "en", "Offline replay · not live", "Detector validation gate", "Live candidate"],
-    ["lab_live", "tr", "Sanal lab · canlı sayılmaz", "Dedektör doğrulama kapısı", "Canlı aday"],
-    ["lab_live", "en", "Virtual lab · not live", "Detector validation gate", "Live candidate"],
-    ["live", "tr", "Canlı · fiziksel ağ", "Dedektör doğrulama kapısı", "Canlı aday"],
-    ["live", "en", "Live · physical network", "Detector validation gate", "Live candidate"],
+    ["offline_replay", "tr", "Çevrimdışı kayıt", "Dedektör doğrulama kapısı", "Canlı aday"],
+    ["offline_replay", "en", "Offline recording", "Detector validation gate", "Live candidate"],
+    ["lab_live", "tr", "İzole laboratuvar", "Dedektör doğrulama kapısı", "Canlı aday"],
+    ["lab_live", "en", "Isolated lab", "Detector validation gate", "Live candidate"],
+    ["live", "tr", "Canlı ağ", "Dedektör doğrulama kapısı", "Canlı aday"],
+    ["live", "en", "Live network", "Detector validation gate", "Live candidate"],
   ] as const)("labels a %s alert (%s) by its source and keeps the detector gate out of the badges", async (source, locale, badgeText, gateLabel, gate) => {
     const fetch = stubFetch({
       "GET /api/v1/windows/ids": () => json(200, status()),
@@ -159,7 +191,7 @@ describe("LiveAlerts", () => {
     // A detector not yet verified on a real network says so on every alert.
     expect(row.getByTestId("ids-alert-unverified").textContent).toBe(locale === "tr" ? "Doğrulanmamış" : "Unverified");
     // Only a physical live capture gets the live (primary) tone.
-    expect(badge.className.includes("text-[#8299ff]")).toBe(source === "live");
+    expect(badge.className.includes("text-[var(--soc-chip-primary,#8299ff)]")).toBe(source === "live");
     // The detector gate is a labelled detail field, never a badge beside the source.
     const gateField = row.getByTestId("ids-alert-gate");
     expect(gateField.tagName).toBe("DD");
@@ -167,6 +199,55 @@ describe("LiveAlerts", () => {
     expect(gateField.textContent).toBe(gate);
     expect(gateField.previousElementSibling?.textContent).toBe(gateLabel);
     expect(badge.parentElement).not.toHaveTextContent(gate);
+  });
+
+  it.each(["tr", "en"] as const)("shows a flood alert as an unattributed candidate with insufficient evidence (%s)", async (locale) => {
+    const flood = alertFixture({ detector: "single_source_flood", category: "availability", attackType: "single_source_dos_candidate",
+      rule: "visible_source_packet_rate", metrics: { packets: 2400, natSourceCountUncertain: true },
+      dataQuality: { ...alertFixture().dataQuality, status: "degraded", flags: ["incomplete_transport_headers"] } });
+    renderWithSession(<LiveAlerts locale={locale} />, "analyst", routes({
+      "GET /api/v1/windows/ids/alerts": (url) => json(200, url.searchParams.get("source") === "live" ? { items: [flood], total: 1 } : { items: [], total: 0 }),
+    }));
+    const row = within(await screen.findByTestId("ids-alert"));
+    expect(row.getByText(locale === "tr" ? "Kaynağı doğrulanmamış flood adayı" : "Flood candidate, sources unverified")).toBeInTheDocument();
+    expect(row.getByTestId("ids-alert-flood-attribution")).toHaveTextContent("single_source_dos_candidate");
+    expect(row.getByTestId("ids-alert-evidence-insufficient").textContent).toBe(locale === "tr" ? "Kanıt yetersiz" : "Insufficient evidence");
+  });
+
+  it.each([
+    ["tr", "Eksik: Kapasite doldu, Diğer neden", "Bu kayıtta bağlantı denemelerine gelen yanıt ölçülmemiş", "Erişilebilirlik"],
+    ["en", "Incomplete: Capacity exceeded, Another reason", "Replies to connection attempts were not measured for this record", "Availability"],
+  ] as const)("says in words what an older flood alert cannot tell (%s)", async (locale, quality, replies, category) => {
+    // The shape of the LIVE-03 alert (B14): stored before the reply observation existed.
+    const flood = alertFixture({ detector: "single_source_flood", category: "availability", attackType: "single_source_dos_candidate",
+      rule: "visible_source_packet_rate", metrics: { packets: 3940, natSourceCountUncertain: true },
+      dataQuality: { ...alertFixture().dataQuality, status: "degraded", flags: ["capacity_exceeded", "something_new"] } });
+    renderWithSession(<LiveAlerts locale={locale} />, "analyst", routes({
+      "GET /api/v1/windows/ids/alerts": (url) => json(200, url.searchParams.get("source") === "live" ? { items: [flood], total: 1 } : { items: [], total: 0 }),
+    }));
+    const row = within(await screen.findByTestId("ids-alert"));
+    expect(row.getByTestId("ids-alert-quality")).toHaveTextContent(quality);
+    expect(row.getByTestId("ids-alert-quality")).toHaveAttribute("data-code", "degraded capacity_exceeded something_new");
+    expect(row.getByTestId("ids-alert-replies-missing")).toHaveTextContent(replies);
+    expect(row.getByTestId("ids-alert-category")).toHaveTextContent(category);
+    expect(row.getByTestId("ids-alert-flood-state")).not.toHaveTextContent(/[a-z]_[a-z]/);
+  });
+
+  it("keeps candidate, evidence quality, visible sources and verified class apart on a flood alert", async () => {
+    const flood = alertFixture({ detector: "distributed_flood", category: "availability", attackType: "distributed_dos_candidate",
+      rule: "many_source_unsolicited_rate", metrics: { unsolicitedPackets: 4800, visibleSources: 40, spoofingOrNatUncertain: true },
+      classification: { schema: "agnobet-flood-classification-v1", candidate: "volumetric_flood", legacyAttackType: "distributed_dos_candidate",
+        evidenceQuality: "sufficient", evidenceFlags: [], visibleSources: 40, independentSources: null, sourceAttribution: "unverified",
+        verifiedClass: null, displayClass: "flood_unattributed" } });
+    renderWithSession(<LiveAlerts locale="tr" />, "analyst", routes({
+      "GET /api/v1/windows/ids/alerts": (url) => json(200, url.searchParams.get("source") === "live" ? { items: [flood], total: 1 } : { items: [], total: 0 }),
+    }));
+    const row = within(await screen.findByTestId("ids-alert"));
+    expect(row.getByTestId("ids-alert-flood-state")).toHaveAttribute("data-schema", "agnobet-flood-classification-v1");
+    expect(row.getByTestId("ids-alert-flood-quality").textContent).toBe("Yeterli");
+    expect(row.getByTestId("ids-alert-flood-visible").textContent).toBe("40");
+    expect(row.getByTestId("ids-alert-flood-verified").textContent).toBe("Doğrulanmadı (bağımsız kaynak bilinmiyor)");
+    expect(row.queryByTestId("ids-alert-evidence-insufficient")).toBeNull();
   });
 
   it("shows an honest empty state instead of placeholder alerts", async () => {
@@ -244,8 +325,21 @@ describe("LiveAlerts", () => {
     const card = await screen.findByTestId("ids-capture");
     expect(card).not.toHaveTextContent("running");
     expect(screen.getByTestId("ids-capture-source")).toHaveAttribute("data-source", "lab_live");
-    expect(screen.getByTestId("ids-capture-source")).toHaveTextContent("Sanal lab (izole)");
+    expect(screen.getByTestId("ids-capture-source")).toHaveTextContent("İzole laboratuvar");
     expect(screen.getByTestId("ids-capture-source")).not.toHaveTextContent("Fiziksel");
+  });
+
+  it("opens on the source being captured and keeps the user's own choice", async () => {
+    const lab = { ...pipeline, source: "lab_live" };
+    const fetch = stubFetch({
+      "GET /api/v1/windows/ids": () => json(200, status({ liveCapture: { state: "running", pipeline: lab } })),
+      "GET /api/v1/windows/ids/alerts": () => json(200, { items: [], total: 0 }),
+    });
+    renderWithSession(<LiveAlerts locale="tr" />, "analyst", fetch);
+    await waitFor(() => expect(screen.getByTestId("ids-source-lab_live")).toHaveAttribute("aria-selected", "true"));
+    fireEvent.click(screen.getByTestId("ids-source-live"));
+    expect(screen.getByTestId("ids-source-live")).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByTestId("ids-source-lab_live")).toHaveAttribute("aria-selected", "false");
   });
 
   it("shows a stopped capture in the user's language, never the raw state", async () => {
@@ -265,5 +359,55 @@ describe("LiveAlerts", () => {
     const box = await screen.findByTestId("ids-notify");
     expect(box).not.toBeChecked();
     expect(window.localStorage.getItem(NOTIFY_KEY)).toBeNull();
+  });
+});
+
+describe("alert latency (DETECT-02A.2)", () => {
+  const lat = {
+    schema: "agnobet-detection-latency-v1", packetWindowEndUtc: "2026-12-08T10:00:10+00:00", packetClock: "pcap_header_host_utc",
+    decision: { stage: "detector_decision", utc: "2026-12-08T10:00:10.100000Z", utcDomain: "sensor-host-utc", monotonic: 10.1, clockDomain: "sensor-proc/aa" },
+    persisted: { stage: "alert_persisted", utc: "2026-12-08T10:00:10.104000Z", utcDomain: "sensor-host-utc", monotonic: 10.104, clockDomain: "sensor-proc/aa" },
+  };
+
+  it("parses latency on alerts and leaves legacy alerts unchanged", () => {
+    expect(parseAlert(alertFixture({ latency: lat }))?.latency?.persisted.stage).toBe("alert_persisted");
+    const legacy = parseAlert(alertFixture());
+    expect(legacy).not.toBeNull();
+    expect(legacy?.latency).toBeUndefined();
+    const broken = parseAlert(alertFixture({ latency: { ...lat, decision: null } }));
+    expect(broken).not.toBeNull();
+    expect(broken?.latency).toBeUndefined();
+  });
+
+  it("stamps the first render of a measured alert in the DOM and nothing else", async () => {
+    const served = { stage: "alert_served", utc: "2026-12-08T10:00:11.000000Z", utcDomain: "sensor-host-utc", monotonic: 11, clockDomain: "sensor-proc/aa" };
+    renderWithSession(<LiveAlerts locale="en" />, "analyst", stubFetch({
+      "GET /api/v1/windows/ids": () => json(200, status()),
+      "GET /api/v1/windows/ids/alerts": (url) => json(200, url.searchParams.get("source") === "live"
+        ? { items: [alertFixture({ latency: lat })], total: 1, timing: served } : { items: [], total: 0 }),
+    }));
+    const row = await screen.findByTestId("ids-alert");
+    await waitFor(() => expect(row.closest("article")?.dataset.visibleClock).toMatch(/^browser\//));
+    const el = row.closest("article") as HTMLElement;
+    expect(el.dataset.servedUtc).toBe(served.utc);
+    expect(Number.isNaN(Date.parse(el.dataset.visibleUtc ?? ""))).toBe(false);
+    expect(el.dataset.visibleState).toBe(document.visibilityState);
+    // The research reader consumes exactly these attributes (shared fixture).
+    const fixture = JSON.parse(readFileSync(resolve(process.cwd(), "../../research/validation/tests/latency_row.json"), "utf8")) as Record<string, string>;
+    expect(Object.keys(el.dataset).sort()).toEqual(Object.keys(fixture).sort());
+    expect([el.dataset.servedMonotonic, el.dataset.servedClock]).toEqual(["11", "sensor-proc/aa"]);
+  });
+
+  it("keeps the first stamp when the row is mounted again", async () => {
+    const routes = () => stubFetch({
+      "GET /api/v1/windows/ids": () => json(200, status()),
+      "GET /api/v1/windows/ids/alerts": () => json(200, { items: [alertFixture({ id: "al-remount", latency: lat })], total: 1 }),
+    });
+    const first = renderWithSession(<LiveAlerts locale="en" />, "analyst", routes());
+    const before = { ...(await screen.findByTestId("ids-alert")).dataset };
+    first.unmount();
+    await new Promise((r) => setTimeout(r, 15));
+    renderWithSession(<LiveAlerts locale="en" />, "analyst", routes());
+    expect({ ...(await screen.findByTestId("ids-alert")).dataset }).toEqual(before);
   });
 });

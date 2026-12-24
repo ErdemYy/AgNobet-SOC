@@ -42,7 +42,7 @@ test.describe("anonymous access", () => {
     await page.getByTestId("login-username").fill(creds.username);
     await page.getByTestId("login-password").fill(creds.password);
     await page.getByTestId("login-submit").click();
-    await expect(page).toHaveURL(`${baseURL}/telemetry`, { timeout: 20_000 });
+    await expect(page).toHaveURL(`${baseURL}/command-center`, { timeout: 20_000 });
   });
 
   test("an authenticated visitor on /login is sent on to next", async ({ page }) => {
@@ -108,7 +108,15 @@ test.describe("login", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await expect(page.getByTestId("user-name")).toHaveText("E2E Admin");
     await expect(page.getByTestId("role-badge").first()).toHaveText(/admin/i);
-    for (const id of ["nav-telemetry", "nav-sensors", "nav-users", "nav-audit"]) {
+    for (const id of ["nav-telemetry", "nav-sensors"]) {
+      await expect(page.locator(`[data-testid=${id}]:visible`)).toHaveCount(1);
+    }
+    // V2-01B: administration lives in the collapsible "Settings" group, closed unless one of its pages is open.
+    const settings = page.getByTestId("nav-section-settings");
+    await expect(settings).toHaveAttribute("aria-expanded", "false");
+    await settings.click();
+    await expect(settings).toHaveAttribute("aria-expanded", "true");
+    for (const id of ["nav-users", "nav-audit"]) {
       await expect(page.locator(`[data-testid=${id}]:visible`)).toHaveCount(1);
     }
   });
@@ -123,6 +131,9 @@ test.describe("analyst (read-only)", () => {
     await expect(page.locator("[data-testid=nav-sensors]:visible")).toHaveCount(1);
     await expect(page.getByTestId("nav-users")).toHaveCount(0);
     await expect(page.getByTestId("nav-audit")).toHaveCount(0);
+    await expect(page.getByTestId("nav-section-settings")).toHaveCount(0);
+    // The only entry an analyst has under settings is the introduction.
+    await expect(page.locator("[data-testid=nav-welcome]:visible")).toHaveCount(1);
 
     for (const path of ["/admin/users", "/admin/audit"]) {
       await page.goto(path);
@@ -199,7 +210,10 @@ test.describe("admin: users", () => {
     await otherPage.getByTestId("login-username").fill(username);
     await otherPage.getByTestId("login-password").fill(password);
     await otherPage.getByTestId("login-submit").click();
-    await expect(otherPage).toHaveURL(/\/telemetry$/, { timeout: 20_000 });
+    // UI-03: a new account's first sign-in opens the introduction; it can be left at once.
+    await expect(otherPage).toHaveURL(/\/welcome\?step=1$/, { timeout: 20_000 });
+    await otherPage.getByTestId("welcome-later").click();
+    await expect(otherPage).toHaveURL(/\/command-center$/, { timeout: 20_000 });
 
     // ...until an admin deactivates it (confirmation required).
     await row.getByTestId("user-toggle").click();

@@ -33,15 +33,16 @@ describe("DDoS Shadow Mode", () => {
     const fetch = stubFetch({ "GET /api/v1/windows/live": () => json(200, { ...live, ddosShadow: warmup, capacityTelemetry }) });
     renderWithSession(<LiveNetwork locale="tr" />, "analyst", fetch);
     const card = within(await screen.findByTestId("ddos-shadow"));
-    expect(card.getByText("CANLI WI-FI")).toBeVisible();
+    expect(card.getByText("Canlı ağ")).toBeVisible();
     expect(card.getByText("3,1596")).toBeVisible();
     expect(card.getByText("3 / 12")).toBeVisible();
-    expect(card.getByTestId("ddos-shadow-status")).toHaveTextContent("INSUFFICIENT_BASELINE");
+    expect(card.getByTestId("ddos-shadow-status")).toHaveTextContent("Alışılmış trafik henüz öğreniliyor");
+    expect(card.getByTestId("ddos-shadow-status")).toHaveAttribute("data-code", "INSUFFICIENT_BASELINE");
     expect(card.getByTestId("ddos-shadow-status")).toHaveTextContent("12 gözlem penceresi");
-    expect(card.getByTestId("ddos-shadow-capacity")).toHaveTextContent("strict_complete_flows_only");
-    expect(card.getByTestId("ddos-shadow-capacity")).toHaveTextContent("natSourceCountUncertain");
+    expect(card.getByTestId("ddos-shadow-capacity")).toHaveTextContent("Yalnız eksiksiz gözlenen akışlar");
     expect(card.getByTestId("ddos-shadow-capacity")).toHaveTextContent("kapanışı gözlemlenebilen");
-    expect(card.getByText(/research_shadow_only/)).toBeVisible();
+    expect(card.getByTestId("ddos-shadow-model")).toHaveTextContent("Yalnızca araştırma amaçlı gölge analiz");
+    expect(card.getByTestId("ddos-shadow-model")).toHaveAttribute("data-validation", "research_shadow_only");
     expect(card.getByText(/Model araştırma amaçlı çalışır/)).toBeVisible();
     expect(screen.queryByText("NO ATTACK OBSERVED")).toBeNull();
   });
@@ -52,9 +53,8 @@ describe("DDoS Shadow Mode", () => {
     render(<DdosShadowCard locale="en" data={readDdosShadow(summary, "live")} />);
     expect(screen.getByText("2.2254")).toBeVisible();
     expect(screen.getByText("Ready")).toBeVisible();
-    expect(screen.getByText("READY")).toBeVisible();
     expect(screen.getByText(/enough baseline observations/)).toBeVisible();
-    expect(screen.getByTestId("ddos-shadow-status")).toHaveTextContent("NO_ATTACK_OBSERVED");
+    expect(screen.getByTestId("ddos-shadow-status")).toHaveAttribute("data-code", "NO_ATTACK_OBSERVED");
     expect(screen.getByTestId("ddos-shadow-status")).toHaveAttribute("data-tone", "info");
     expect(screen.getByTestId("ddos-shadow-status")).toHaveTextContent("No DDoS candidate exceeded the threshold in the evaluated traffic windows.");
   });
@@ -126,7 +126,7 @@ describe("DDoS Shadow Mode", () => {
     fireEvent.click(button);
     const card = await screen.findByTestId("ddos-shadow");
     expect(card).toHaveAttribute("data-source", "offline_replay");
-    expect(within(card).getByText("OFFLINE REPLAY")).toBeVisible();
+    expect(within(card).getByText("Offline recording")).toBeVisible();
     expect(within(card).getByTestId("ddos-shadow-status")).toHaveAttribute("data-tone", "warning");
     expect(card).toHaveTextContent("Live alerting is disabled");
     expect(card).toHaveTextContent("Incidents generated 0");
@@ -178,8 +178,8 @@ describe("DDoS Shadow Mode", () => {
     expect(data?.observations).toHaveLength(1);
     expect(readDdosShadow({ ...lab, capabilityStatus: "live_research_shadow" }, "lab_live")?.capability).toBeNull();
     render(<DdosShadowCard locale="tr" data={data} />);
-    expect(screen.getByTestId("ddos-shadow-lab")).toHaveTextContent("SANAL LAB · FİZİKSEL DEĞİL");
-    expect(screen.queryByText("CANLI WI-FI")).toBeNull();
+    expect(screen.getByTestId("ddos-shadow-lab")).toHaveTextContent("İzole laboratuvar");
+    expect(screen.queryByText("Canlı ağ")).toBeNull();
     expect(data?.alertsGenerated).toBe(0);
     expect(data?.incidentsGenerated).toBe(0);
   });
@@ -188,13 +188,13 @@ describe("DDoS Shadow Mode", () => {
     const lab = { ...live, captureScope: "isolated_virtual_lab", captureSource: "lab_live" };
     const fetch = stubFetch({ "GET /api/v1/windows/live": () => json(200, lab) });
     const { unmount } = renderWithSession(<LiveNetwork locale="tr" />, "analyst", fetch);
-    expect(await screen.findByTestId("capture-title")).toHaveTextContent("SANAL LAB · Yakalama durumu");
+    expect(await screen.findByTestId("capture-title")).toHaveTextContent("İzole laboratuvar · Yakalama durumu");
     expect(screen.getByTestId("capture-title")).not.toHaveTextContent("LIVE");
     expect(screen.getByTestId("capture-state")).toHaveTextContent("Durduruldu");
     expect(screen.getByTestId("capture-scope")).toHaveAttribute("data-source", "lab_live");
     unmount();
     renderWithSession(<LiveNetwork locale="en" />, "analyst", stubFetch({ "GET /api/v1/windows/live": () => json(200, lab) }));
-    expect(await screen.findByTestId("capture-title")).toHaveTextContent("VIRTUAL LAB · Capture status");
+    expect(await screen.findByTestId("capture-title")).toHaveTextContent("Isolated lab · Capture status");
     expect(screen.getByTestId("capture-state")).toHaveTextContent("Stopped");
   });
 

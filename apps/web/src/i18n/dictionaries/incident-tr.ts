@@ -4,12 +4,14 @@
  * Wording rules: an incident is an investigation case, never proof of compromise.
  * AğNöbet performs no containment: never say anything was blocked, isolated or contained.
  */
+import { sourceNames } from "../source-names";
+import { DETECTOR_NAMES } from "../detector-names";
+
 export const incidentTr = {
   incidents: {
+    unknownValue: "Diğer kayıt",
     metaTitle: "Olaylar",
     metaDescription: "İlişkilendirilmiş tespit sinyallerinden oluşan inceleme dosyaları: puan, kanıt, zaman çizelgesi ve analist işlemleri.",
-    eyebrow: "05",
-    eyebrowLabel: "Olay yönetimi",
     title: "Olaylar",
     lead: "İlişkili tespit sinyallerinden oluşturulan inceleme dosyaları. Her olay açıklanabilir bir risk puanı, kanıt zinciri ve analist iş akışı taşır.",
     notCompromise:
@@ -31,7 +33,7 @@ export const incidentTr = {
       bySeverity: "Önem derecesine göre",
       byStatus: "Duruma göre",
       lab: "Laboratuvar kaynaklı",
-      derived: "Gerçek kayıtlardan",
+      derived: sourceNames.tr.derived,
       recent: "Son değişiklikler",
       recentNone: "Henüz bir değişiklik kaydı yok.",
       actorSystem: "sistem",
@@ -53,7 +55,7 @@ export const incidentTr = {
       resolved: "Çözüldü",
       closed: "Kapatıldı",
     },
-    origin: { derived: "Gerçek kayıt", lab_simulation: "Laboratuvar", live: "Canlı IDS", lab_live: "Sanal lab (izole)", offline_replay: "Offline replay" },
+    origin: sourceNames.tr,
     dispositions: {
       true_positive: "Doğru pozitif",
       false_positive: "Yanlış pozitif",
@@ -67,9 +69,11 @@ export const incidentTr = {
       dns_tunneling: "DNS tünelleme",
       dga: "DGA benzeri DNS",
       outbound_transfer: "Olağandışı dışa aktarım",
+      ...DETECTOR_NAMES.tr,
       ids_signature: "Suricata imza eşleşmesi",
     },
     rules: {
+      live_alert_escalation: "Uyarıdan açılan olay",
       recon_to_ssh: "Keşif → SSH denemesi",
       recon_to_suspicious_comm: "Keşif → şüpheli iletişim",
       ssh_to_beacon: "SSH → beacon",
@@ -79,6 +83,7 @@ export const incidentTr = {
       signature_with_behavior: "İmza eşleşmesi + davranış",
     },
     relations: {
+      same_actor_window: "Aynı kaynak, aynı zaman penceresi",
       scan_target_match: "Aynı hedefe tarama ve erişim",
       same_internal_host: "Aynı iç ağ cihazı",
       target_becomes_source: "Hedef sonradan kaynak oldu",
@@ -106,6 +111,7 @@ export const incidentTr = {
     },
     filters: {
       label: "Olay filtreleri",
+      more: "Diğer filtreler",
       status: "Durum",
       statusOpen: "Açık (yeni, önceliklendirildi, inceleniyor)",
       severity: "Önem",
@@ -186,8 +192,6 @@ export const incidentTr = {
     detail: {
       orbital: "Yörüngede incele",
       metaTitle: "Olay ayrıntısı",
-      eyebrow: "05",
-      eyebrowLabel: "Olay yönetimi",
       pageTitle: "Olay ayrıntısı",
       pageLead: "Bu inceleme dosyasının puanı, ilişkili sinyalleri, kanıt zinciri, zaman çizelgesi ve analist işlemleri.",
       back: "Tüm olaylar",
@@ -202,6 +206,9 @@ export const incidentTr = {
       summary: "Özet",
       basisLabel: "Dayanak",
       basis: "Kural {rule} (sürüm {ruleVersion}) · yapılandırma {config}",
+      sections: "Olay bölümleri",
+      statusLabel: "Durum",
+      times: "Kayıt zamanları",
       riskScore: "Risk puanı",
       evidenceStrength: "Kanıt gücü",
       computedSeverity: "Hesaplanan: {severity}",
@@ -237,7 +244,28 @@ export const incidentTr = {
       band: "Önem bandı",
       bands: "Bant alt sınırları",
       model: "Model",
+      inputs: {
+        highest_severity: "en yüksek önem",
+        max_severity: "en yüksek önem",
+        alerts: "uyarı",
+        distinct_detectors: "farklı dedektör",
+        evidence_events: "kanıt kaydı",
+        weighted_mean_confidence: "ağırlıklı ortalama güven",
+        basis: "dayanak",
+        effective_signals: "etkin sinyal",
+        signals: "sinyal",
+        duplicates: "yinelenen",
+        detectors: "dedektörler",
+        rule: "kural",
+        best_closeness: "en yakın eşleşme",
+        repeated_windows: "tekrarlanan pencere",
+      },
+      otherInput: "diğer girdi",
       components: {
+        max_signal_severity: { label: "En yüksek önem", hint: "Olaydaki sinyallerin en yüksek önem derecesine göre puan." },
+        repeated_alerts: { label: "Tekrarlanan uyarılar", hint: "Aynı olaya eklenen her yeni uyarı için sınırlı ek puan." },
+        multi_stage_diversity: { label: "Aşama çeşitliliği", hint: "Birbirinden farklı dedektörlerin getirdiği sınırlı ek puan." },
+        evidence_volume: { label: "Kanıt miktarı", hint: "Kanıt sayısının getirdiği sınırlı ek puan." },
         impact: { label: "Etki", hint: "Sayılan sinyaller arasındaki en yüksek önem derecesine göre puan." },
         confidence: { label: "Güven", hint: "Dedektör güvenlerinin (sezgisel) bağımsızlığa göre ağırlıklı ortalaması." },
         independent: {
@@ -337,9 +365,9 @@ export const incidentTr = {
         packet_header: "Paket başlığı",
         live_signal: "Canlı sinyal",
         live_alert: "Canlı alarm",
-        virtual_lab_capture: "İzole sanal lab yakalaması",
-        lab_live_signal: "Sanal lab sinyali",
-        lab_live_alert: "Sanal lab alarmı",
+        virtual_lab_capture: "İzole laboratuvar yakalaması",
+        lab_live_signal: "İzole laboratuvar sinyali",
+        lab_live_alert: "İzole laboratuvar alarmı",
         incident: "Olay",
       },
       runs: "Analiz çalışmaları",

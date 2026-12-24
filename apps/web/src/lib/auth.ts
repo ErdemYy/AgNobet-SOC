@@ -20,6 +20,8 @@ export interface Session {
   csrf_token: string;
   idle_expires_at: string;
   absolute_expires_at: string;
+  /** Present only in the reply to an account's first sign-in. */
+  first_login?: boolean;
 }
 
 export function parseUser(value: unknown): UserOut | null {
@@ -54,7 +56,7 @@ export function parseSession(value: unknown): Session | null {
   const idle = str(value.idle_expires_at);
   const abs = str(value.absolute_expires_at);
   if (!user || !csrf || !idle || !abs) return null;
-  return { user, csrf_token: csrf, idle_expires_at: idle, absolute_expires_at: abs };
+  return { user, csrf_token: csrf, idle_expires_at: idle, absolute_expires_at: abs, ...(value.first_login === true ? { first_login: true } : {}) };
 }
 
 /* ------------------------------------------------------------------ login */

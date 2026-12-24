@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { DEFAULT_AFTER_LOGIN } from "@/lib/safe-redirect";
+
 import { useSession } from "./session-provider";
 import { SessionExpired, type AuthStateLabels } from "./states";
 
@@ -14,6 +16,7 @@ import { SessionExpired, type AuthStateLabels } from "./states";
 export function AuthGate({ labels, children }: { labels: AuthStateLabels; children: ReactNode }) {
   const { state } = useSession();
   const pathname = usePathname();
-  if (state.status === "expired") return <SessionExpired labels={labels} next={pathname || "/telemetry"} />;
+  // Only ever reached in the browser: the filters of the page come back after the new sign-in.
+  if (state.status === "expired") return <SessionExpired labels={labels} next={pathname ? `${pathname}${window.location.search}` : DEFAULT_AFTER_LOGIN} />;
   return <>{children}</>;
 }

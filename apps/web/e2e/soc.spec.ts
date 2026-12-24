@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { signIn, apiFetch, overflow, watchCsp } from "./helpers";
+import { signIn, apiFetch, overflow, switchToEnglish, watchCsp } from "./helpers";
 
 const WIDTHS = [375,768,1024,1440,1600,1920];
 const PATHS = ["/overview","/telemetry","/detections","/incidents","/intelligence","/ml","/sensors","/admin/users","/admin/audit"];
@@ -19,7 +19,7 @@ for (const locale of ["tr","en"] as const) for (const width of WIDTHS) {
     await page.setViewportSize({width,height:1000});
     const csp = watchCsp(page);
     await signIn(page,"admin","/overview");
-    if (locale === "en") { await page.getByRole("button",{name:"English (EN)"}).click(); await expect(page.locator("html")).toHaveAttribute("lang","en"); }
+    if (locale === "en") { await switchToEnglish(page); await expect(page.locator("html")).toHaveAttribute("lang","en"); }
     for (const path of PATHS) {
       await page.goto(path);
       await expect(page.getByRole("heading",{level:1})).toBeVisible();
@@ -62,7 +62,7 @@ test("mobile navigation traps focus, locks background and restores focus on Esca
   await page.screenshot({path:`${SCREENS}/tr-375-navigation.png`});
   await expect(page.getByTestId("nav-users")).toHaveCount(0);
   expect(await page.locator(".soc-content").evaluate(e=>(e as HTMLElement).inert)).toBe(true);
-  const links=dialog.locator('a[href],button:not([disabled])');
+  const links=dialog.locator('a[href]:visible,button:not([disabled]):visible');
   await links.first().focus(); await page.keyboard.press("Shift+Tab"); await expect(links.last()).toBeFocused();
   await page.keyboard.press("Tab"); await expect(links.first()).toBeFocused();
   await page.keyboard.press("Escape"); await expect(dialog).toHaveCount(0); await expect(toggle).toBeFocused();
@@ -97,7 +97,7 @@ for (const locale of ['tr','en'] as const) {
     await page.setViewportSize({width:375,height:480});
     const csp=watchCsp(page);
     await signIn(page,'analyst','/detections');
-    if(locale==='en') await page.getByRole('button',{name:'English (EN)'}).click();
+    if(locale==='en') await switchToEnglish(page);
     const opener=page.getByTestId('signal-open').first();
     await opener.click();
     const dialog=page.getByTestId('signal-detail');

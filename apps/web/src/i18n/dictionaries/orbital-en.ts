@@ -1,7 +1,9 @@
+import { sourceNames } from "../source-names";
+
 export const orbitalEn={orbital:{
   fit:"Fit network to view",focus:"Focus selection",direction:"Observed direction",connected:"Connected endpoints",engine:"Source engine",openTelemetry:"Open in Telemetry",
   navigation:"Zoom and home",rotation:"Rotation",pan:"Pan",homeCamera:"Home",moreCamera:"Camera options",quickSelect:"Choose a host or relationship",inspect:"Inspect evidence",connections:"Emphasize connections",disclosure:"Selection highlights related connections. All hosts and relationships remain available in the lists.",contextLimit:"Context limited",
-  title:"Orbit",eyebrow:"Evidence-driven network view",lead:"From observations to relationships. Explore historical network records, signals and investigation cases in one space.",
+  title:"Orbit",lead:"From observations to relationships. Explore historical network records, signals and investigation cases in one space.",
   topology:"Network topology",globe:"Illustrative globe",incident:"Incident explorer",scope:"Historical / offline observations · Not a live feed. Lines represent observed communication, not confirmed attacks.",
   abstract:"ABSTRACT LAYOUT / NOT GEOGRAPHIC",illustrative:"ILLUSTRATIVE PLANET / NO LOCATION DATA",geo:"Geographic data is unavailable. Private and laboratory addresses are never placed on Earth. No endpoints or attack routes are drawn on the globe.",
   lab:"Synthetic laboratory",unknown:"Location unknown",private:"Private address",reserved:"Reserved address",public_unknown:"Public IP · Location unknown",laboratory:"Laboratory · Not geographic",
@@ -12,5 +14,5 @@ export const orbitalEn={orbital:{
   controls:"Drag to orbit · Scroll to zoom · Right-drag to pan. For keyboard access, use the buttons and host list below.",legend:"Legend",neutral:"No signal context",connection:"Observed communication",selected:"Selected host / relationship",evidence:"Source evidence",select:"Select a host or relationship",selectHint:"Select in the 3D scene or use the accessible host list. Layout distances do not represent location or proximity.",nodeList:"Accessible host list",edgeList:"Relationship list",timeline:"Event time / UTC",signals:"Supporting signals",incidents:"Related incidents",intelligence:"Observation-linked intelligence",intelNote:"Reputation context, not proof of compromise. Active / withdrawn status is preserved.",openIncident:"Investigate incident",risk:"Heuristic risk",openEvidence:"Open observation",run:"Run",origin:"Origin",count:"Observations",source:"Source",destination:"Destination",noData:"No observations in this scope",loading:"Loading evidence…",error:"View data could not be loaded. Check the scope and try again.",invalid:"Check the UTC range (maximum 366 days).",emptyContext:"No related context on the loaded page.",active:"Active",withdrawn:"Withdrawn",runNote:"The same IP in different capture runs is a separate host. Counts are engine observations, not unique sessions.",
   masked:"Masked endpoint · Not geographic",packetEvidence:"Packet header sample · in the incident evidence",
   liveScope:"This incident's evidence comes from the alert's packet header samples. Endpoints are masked per session; no real address or location is shown.",
-  originLabels:{derived:"Real recording",lab_simulation:"Synthetic laboratory",live:"Live IDS (physical)",lab_live:"Virtual lab (isolated, not physical)",offline_replay:"Offline replay"},
+  originLabels: sourceNames.en,
 }};

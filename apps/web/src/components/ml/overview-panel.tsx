@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 
 import { useSession } from "@/components/auth/session-provider";
@@ -11,7 +11,7 @@ import { Chip, Notice } from "../ui/primitives";
 import { MetricCard } from "../ui/soc";
 import { DriftChip, Eyebrow, labelFor, LoadGate, useLoad, type MlLabels } from "./shared";
 
-function Stat({ label, value, note, testId }: { label: string; value: string; note: string; testId: string }) {
+function Stat({ label, value, note, testId }: { label: string; value: string; note: ReactNode; testId: string }) {
   return <MetricCard label={label} value={value} note={note} testId={testId} />;
 }
 
@@ -36,16 +36,16 @@ export function OverviewPanel({ labels, locale, models, onShowModels }: { labels
             )}
 
             <section aria-label={t.label} className="space-y-4" data-testid="ml-summary">
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              <div className="soc-metric-grid">
                 <Stat
                   label={t.operational}
                   value={h.operational_inference === "enabled" ? t.enabled : t.disabled}
-                  note={h.operational_detail ? labelFor(t.details, h.operational_detail) : t.operationalNote}
+                  note={h.operational_detail ? <span data-code={h.operational_detail}>{labelFor(t.details, h.operational_detail, labels.unknownValue)}</span> : t.operationalNote}
                   testId="summary-operational"
                 />
                 <Stat label={t.activeModel} value={h.active_model ?? t.noActiveModel} note={t.operationalNote} testId="summary-active-model" />
-                <Stat label={t.researchRows} value={String(h.research_inference_rows)} note={t.researchRowsNote} testId="summary-research-rows" />
-                <Stat label={t.abstained} value={String(h.abstained_rows)} note={t.abstainedNote} testId="summary-abstained" />
+                <Stat label={t.researchRows} value={process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1" ? "—" : String(h.research_inference_rows)} note={t.researchRowsNote} testId="summary-research-rows" />
+                <Stat label={t.abstained} value={process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1" ? "—" : String(h.abstained_rows)} note={t.abstainedNote} testId="summary-abstained" />
               </div>
 
               <div className="grid gap-4 lg:grid-cols-3">
@@ -100,7 +100,7 @@ export function OverviewPanel({ labels, locale, models, onShowModels }: { labels
                       {hostEntries.map(([k, n]) => (
                         <li key={k} data-key={k} data-count={n}>
                           <Chip tone={k === "anomalous" ? "warning" : "muted"}>
-                            {labelFor(t.hostWindowLabels, k)} {n}
+                            {labelFor(t.hostWindowLabels, k, labels.unknownValue)} {n}
                           </Chip>
                         </li>
                       ))}

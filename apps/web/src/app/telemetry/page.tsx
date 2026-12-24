@@ -21,7 +21,7 @@ export default async function TelemetryPage({ searchParams }: {searchParams: Pro
 
   return (
     <ProtectedFrame path={`/telemetry${query}`}>
-      <PageHeading eyebrowIndex="T.01" eyebrow={t.telemetry.eyebrow} title={t.telemetry.title} lead={t.telemetry.lead} />
+      <PageHeading title={t.telemetry.title} lead={t.telemetry.lead} />
       <div className="mt-10">
         <TelemetryView key={query} labels={t.telemetry} locale={locale} initialFilters={initialFilters} initialEvent={initialEvent} />
       </div>

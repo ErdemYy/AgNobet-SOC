@@ -1,0 +1,358 @@
+{
+ "mode": "stability",
+ "label": "TEST / OFFLINE, no capture",
+ "version": "2.0.0-rc.5",
+ "startSeconds": 3.12,
+ "minutesMeasured": 33.5,
+ "phases": {
+  "idle": {
+   "samples": 48,
+   "launcher": {
+    "corePercent": {
+     "first": 6.84,
+     "last": 0.16,
+     "p50": 0.62,
+     "max": 6.84
+    },
+    "machinePercent": {
+     "first": 0.43,
+     "last": 0.01,
+     "p50": 0.04,
+     "max": 0.43
+    },
+    "workingMiB": {
+     "first": 36.2,
+     "last": 36.9,
+     "p50": 36.8,
+     "max": 36.9
+    },
+    "privateMiB": {
+     "first": 23.2,
+     "last": 24.0,
+     "p50": 24.0,
+     "max": 24.1
+    },
+    "handles": {
+     "first": 261,
+     "last": 262,
+     "p50": 262,
+     "max": 272
+    },
+    "threads": {
+     "first": 12,
+     "last": 10,
+     "p50": 11,
+     "max": 14
+    }
+   },
+   "web": {
+    "corePercent": {
+     "first": 8.4,
+     "last": 0.31,
+     "p50": 0.62,
+     "max": 8.4
+    },
+    "machinePercent": {
+     "first": 0.52,
+     "last": 0.02,
+     "p50": 0.04,
+     "max": 0.52
+    },
+    "workingMiB": {
+     "first": 116.1,
+     "last": 98.7,
+     "p50": 97.9,
+     "max": 116.4
+    },
+    "privateMiB": {
+     "first": 122.4,
+     "last": 103.6,
+     "p50": 102.3,
+     "max": 122.7
+    },
+    "handles": {
+     "first": 237,
+     "last": 236,
+     "p50": 235,
+     "max": 238
+    },
+    "threads": {
+     "first": 16,
+     "last": 12,
+     "p50": 12,
+     "max": 16
+    }
+   },
+   "machineCpuPercent": 15.3,
+   "answersMs": {
+    "/api/v1/live/snapshot?view=runtime-v2": {
+     "n": 48,
+     "p50": 6.62,
+     "p95": 30.35,
+     "max": 687.14
+    },
+    "/api/v1/windows/ids": {
+     "n": 48,
+     "p50": 4.77,
+     "p95": 28.05,
+     "max": 29.31
+    },
+    "/api/v1/windows/live": {
+     "n": 48,
+     "p50": 4.29,
+     "p95": 22.74,
+     "max": 28.23
+    },
+    "/api/v1/windows/ids/alerts?source=lab_live": {
+     "n": 48,
+     "p50": 11.06,
+     "p95": 23.14,
+     "max": 25.81
+    }
+   }
+  },
+  "load": {
+   "samples": 101,
+   "launcher": {
+    "corePercent": {
+     "first": 1.36,
+     "last": 1.24,
+     "p50": 1.86,
+     "max": 4.23
+    },
+    "machinePercent": {
+     "first": 0.08,
+     "last": 0.08,
+     "p50": 0.12,
+     "max": 0.26
+    },
+    "workingMiB": {
+     "first": 37.1,
+     "last": 38.6,
+     "p50": 37.7,
+     "max": 38.9
+    },
+    "privateMiB": {
+     "first": 24.2,
+     "last": 30.1,
+     "p50": 28.3,
+     "max": 30.2
+    },
+    "handles": {
+     "first": 277,
+     "last": 277,
+     "p50": 277,
+     "max": 289
+    },
+    "threads": {
+     "first": 13,
+     "last": 13,
+     "p50": 13,
+     "max": 15
+    }
+   },
+   "web": {
+    "corePercent": {
+     "first": 0.6,
+     "last": 0.31,
+     "p50": 0.75,
+     "max": 1.89
+    },
+    "machinePercent": {
+     "first": 0.04,
+     "last": 0.02,
+     "p50": 0.05,
+     "max": 0.12
+    },
+    "workingMiB": {
+     "first": 98.3,
+     "last": 84.5,
+     "p50": 85.6,
+     "max": 98.9
+    },
+    "privateMiB": {
+     "first": 102.9,
+     "last": 100.4,
+     "p50": 102.3,
+     "max": 105.3
+    },
+    "handles": {
+     "first": 236,
+     "last": 236,
+     "p50": 236,
+     "max": 237
+    },
+    "threads": {
+     "first": 12,
+     "last": 12,
+     "p50": 12,
+     "max": 14
+    }
+   },
+   "machineCpuPercent": 13.1,
+   "answersMs": {
+    "/api/v1/live/snapshot?view=runtime-v2": {
+     "n": 101,
+     "p50": 28.36,
+     "p95": 640.76,
+     "max": 693.95
+    },
+    "/api/v1/windows/ids": {
+     "n": 101,
+     "p50": 14.1,
+     "p95": 28.04,
+     "max": 29.08
+    },
+    "/api/v1/windows/live": {
+     "n": 101,
+     "p50": 16.2,
+     "p95": 25.44,
+     "max": 29.39
+    },
+    "/api/v1/windows/ids/alerts?source=lab_live": {
+     "n": 101,
+     "p50": 12.67,
+     "p95": 27.86,
+     "max": 28.6
+    }
+   }
+  },
+  "rest": {
+   "samples": 48,
+   "launcher": {
+    "corePercent": {
+     "first": 0.31,
+     "last": 0.0,
+     "p50": 0.47,
+     "max": 1.4
+    },
+    "machinePercent": {
+     "first": 0.02,
+     "last": 0.0,
+     "p50": 0.03,
+     "max": 0.09
+    },
+    "workingMiB": {
+     "first": 38.0,
+     "last": 38.1,
+     "p50": 38.1,
+     "max": 38.1
+    },
+    "privateMiB": {
+     "first": 28.9,
+     "last": 29.2,
+     "p50": 29.2,
+     "max": 29.3
+    },
+    "handles": {
+     "first": 265,
+     "last": 267,
+     "p50": 267,
+     "max": 279
+    },
+    "threads": {
+     "first": 10,
+     "last": 10,
+     "p50": 10,
+     "max": 12
+    }
+   },
+   "web": {
+    "corePercent": {
+     "first": 0.47,
+     "last": 0.0,
+     "p50": 0.31,
+     "max": 1.24
+    },
+    "machinePercent": {
+     "first": 0.03,
+     "last": 0.0,
+     "p50": 0.02,
+     "max": 0.08
+    },
+    "workingMiB": {
+     "first": 85.3,
+     "last": 86.7,
+     "p50": 86.6,
+     "max": 87.8
+    },
+    "privateMiB": {
+     "first": 101.9,
+     "last": 103.1,
+     "p50": 103.0,
+     "max": 104.3
+    },
+    "handles": {
+     "first": 236,
+     "last": 235,
+     "p50": 236,
+     "max": 239
+    },
+    "threads": {
+     "first": 12,
+     "last": 12,
+     "p50": 12,
+     "max": 12
+    }
+   },
+   "machineCpuPercent": 8.6,
+   "answersMs": {
+    "/api/v1/live/snapshot?view=runtime-v2": {
+     "n": 48,
+     "p50": 23.74,
+     "p95": 327.18,
+     "max": 349.93
+    },
+    "/api/v1/windows/ids": {
+     "n": 48,
+     "p50": 14.65,
+     "p95": 16.68,
+     "max": 26.06
+    },
+    "/api/v1/windows/live": {
+     "n": 48,
+     "p50": 14.86,
+     "p95": 17.1,
+     "max": 25.61
+    },
+    "/api/v1/windows/ids/alerts?source=lab_live": {
+     "n": 48,
+     "p50": 15.06,
+     "p95": 17.72,
+     "max": 28.34
+    }
+   }
+  }
+ },
+ "packetsInLastSession": 2281,
+ "logicalProcessors": 16,
+ "shutdown": 204,
+ "stopSeconds": 0.56,
+ "ok": true,
+ "source": "d738469408a533fa84f766861f51f0804644d046",
+ "page": {
+  "stream": {
+   "opened": 7,
+   "events": 1959,
+   "errors": 0,
+   "maxGapMs": 1693,
+   "last": 2001261.1000000015
+  },
+  "errors": [],
+  "external": 0,
+  "memoryFirst": {
+   "minute": 0.1,
+   "heapMiB": 4.3,
+   "nodes": 1267,
+   "listeners": 367
+  },
+  "memoryLast": {
+   "minute": 33.4,
+   "heapMiB": 5.8,
+   "nodes": 1267,
+   "listeners": 367
+  },
+  "samples": 35
+ },
+ "note": "An earlier build of rc.5. Documents, one Android build and unit tests ran on the same computer meanwhile, so the answer times are those of a computer in use. The slow snapshot answers (p95 640 ms) came from an engine check every 30 s inside the request; it now runs in the background."
+}

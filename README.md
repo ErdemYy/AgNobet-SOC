@@ -1,169 +1,129 @@
-<div align="center">
+<p align="center"><img src="docs/assets/cover-tr.png" alt="AğNöbet: uyarının nedenini gösteren yerel ağ gözlemcisi" width="100%"></p>
 
-# AğNöbet
+<p align="center"><b>Türkçe</b> · <a href="README.en.md">English</a></p>
 
-### Ağ Tespit ve Müdahale Platformu · Network Detection & Response Platform
+AğNöbet, izinli bir ağın **paket başlıklarına** bakar, şüpheli davranışı bulur ve **nedenini** gösterir: hangi koşul, hangi sınır, hangi ölçüm, neyi bilmiyoruz. Bilgisayarında çalışır, buluta veri göndermez ve hiçbir şeyi kendiliğinden engellemez. Kararı insan verir.
 
-**Ağını izle. Tehditleri keşfet. Güvende kal.**
+> **2.0.0-rc.5 bir sürüm adayıdır.** Üretim kullanımı için onaylı değildir ve paket imzalı değildir. Tespit başarısı bağımsız etiketli veriyle ölçülmedi; bu yüzden burada başarı yüzdesi yoktur.
 
-Yerel bir SOC (Güvenlik Operasyon Merkezi): gerçek ağ trafiğini pasif olarak izler,
-saldırı davranışlarını canlı tespit eder ve bütün bunları kendi bilgisayarında,
-buluta hiçbir şey göndermeden yapar.
+## İçindekiler
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://python.org/)
-[![Suricata](https://img.shields.io/badge/Suricata-8.0-EF3B2D)](https://suricata.io/)
-[![Zeek](https://img.shields.io/badge/Zeek-9.0-4A90D9)](https://zeek.org/)
-[![Tests](https://img.shields.io/badge/tests-749%20backend%20%2B%20719%20web-brightgreen)]()
-[![Platform](https://img.shields.io/badge/platform-Windows%2011-0078D6?logo=windows)]()
-
-</div>
-
----
-
-![Genel Bakış](docs/screenshots/01-overview.jpg)
-
----
-
-## AğNöbet nedir?
-
-AğNöbet, kendi ağını izlemek isteyen bir kullanıcı için tasarlanmış, **yerel ve
-gizlilik öncelikli** bir ağ güvenliği izleme platformudur. Wi-Fi veya Ethernet
-bağdaştırıcısındaki trafiği pasif olarak dinler, yalnızca başlık metaverisini işler
-ve port taraması, kaba kuvvet, C2 beacon, veri sızdırma, DoS ve dağıtık DDoS gibi
-saldırı davranışlarını gerçek zamanlı yakalar.
-
-Öne çıkan tasarım ilkeleri:
-
-- **Her şey yerel.** Arka uç yalnızca `127.0.0.1` üzerinde çalışır. Hiçbir veri buluta gitmez.
-- **Yalnız pasif metaveri.** Paket içeriği, DNS adları, parolalar ve mesajlar toplanmaz; ham PCAP yazılmaz. Uç noktalar HMAC ile maskelenir.
-- **Otomatik engelleme yok.** Sistem yalnızca alarm üretir; trafiği kesmez.
-- **Dürüst etiketleme.** Gerçek ağda doğrulanmamış dedektörlerin alarmları açıkça "Doğrulanmamış" etiketi taşır.
-
----
+[Ekranlar](#ekranlar) · [Neyi görür, neyi göremez?](#neyi-görür-neyi-göremez) · [Hızlı başlangıç](#hızlı-başlangıç) · [Nasıl çalışır?](#nasıl-çalışır) · [Yapay zekâ](#yapay-zekâ-denendi-ve-elendi) · [Gizlilik ve güvenlik](#gizlilik-ve-güvenlik) · [Geliştirme](#geliştirme) · [Sınırlar](#sınırlar)
 
 ## Ekranlar
 
-### Canlı Ağ İzleme Stüdyosu
-Pasif trafik özeti, protokol dağılımı, ağ cihazları ve kaynak→hedef bağlantıları — hepsi gerçek zamanlı.
+Görüntülerdeki veri kurgulanmıştır; gerçek bir ağdan alınmadı.
 
-![Canlı Ağ İzleme](docs/screenshots/02-live-monitoring.jpg)
-
-### Saldırı Test Laboratuvarı
-Tek tıkla 9 saldırı senaryosu, bilgisayarın içindeki izole loopback ağında (`127.77.0.0/24`) çalışır; gerçek ağa paket çıkmaz. Gerçek Npcap yakalaması ve canlı dedektörler sonucu değerlendirir — tespitin çalıştığının tekrarlanabilir kanıtı.
-
-![Saldırı Test Laboratuvarı](docs/screenshots/03-attack-lab.jpg)
-
-### Tespit Sinyalleri
-Suricata ve Zeek gözlemlerinden üretilen, açıklanabilir tespit hipotezleri. Her sinyal, önem derecesi ve dedektörüyle filtrelenebilir.
-
-![Tespitler](docs/screenshots/04-detections.jpg)
-
-### Makine Öğrenmesi (araştırma / gölge)
-Araştırma modelleri trafiği gölgede izler ama **asla sinyal, olay oluşturmaz veya engelleme yapmaz**. Değerlendirme metrikleri ve model kayıtları şeffaf biçimde listelenir.
-
-![Makine Öğrenmesi](docs/screenshots/05-machine-learning.jpg)
-
-### Tehdit İstihbaratı
-Göstergeler ve ağ gözlemleriyle eşleşmeler; her kayıt sağlayıcısını, lisansını ve gözlem kaynağını taşır.
-
-![Tehdit İstihbaratı](docs/screenshots/06-threat-intel.jpg)
-
----
-
-## Canlı dedektörler
-
-Alarm üretebilen sekiz davranışsal dedektör, tumbling pencere modeliyle çalışır:
-
-| Dedektör | Yakaladığı davranış |
+| | |
 |---|---|
-| `portscan_behavior` | Tek kaynaktan çok porta tarama |
-| `auth_abuse_rate` | Yoğun kimlik doğrulama / bağlantı denemeleri |
-| `beacon_periodicity` | Periyodik C2 beacon bağlantıları |
-| `dns_anomaly` | DNS tünelleme / DGA benzeri sorgular |
-| `outbound_volume` | Dışa doğru büyük veri sızdırma |
-| `single_source_flood` | Tek kaynak flood (DoS) |
-| `udp_icmp_flood` | UDP / ICMP flood |
-| `distributed_flood` | Dağıtık flood (DDoS) — en az 20 kaynak |
+| ![Komuta Merkezi](docs/assets/gallery/03-komuta-tr.png) **Komuta Merkezi.** Çalışıyor mu, bakmam gereken bir şey var mı, kurallar sağlıklı mı? | ![Canlı trafik](docs/assets/gallery/04-canli-tr.png) **Canlı trafik.** Ölçülmeyen saniye boş kalır, sıfır çizilmez. |
+| ![Alarm ayrıntısı](docs/assets/gallery/07-alarm-tr.png) **Alarm ayrıntısı.** Koşul, sınır ve ölçülen değer yan yana. | ![13 tehdit sınıfı](docs/assets/gallery/10-kapsam-tr.png) **13 tehdit sınıfı.** Hangisi doğrudan aranır, hangisinde yalnız gösterge var, hangisi desteklenmez. |
+| ![Kayıtlı sensörler](docs/assets/gallery/08-sensorler-tr.png) **Sensörler.** Suricata ve Zeek yalnız kayıtlı dosyada; canlı kapısı kapalı. | ![AI Analisti](docs/assets/gallery/09-ai-tr.png) **AI Analisti.** Hangi modeller denendi, neden elendi? |
 
-Laboratuvar ölçümünde 8 saldırının 8'i tespit edildi, normal trafikte 0 yanlış alarm.
+<details><summary>Giriş, tanıtım, telefon ve tablet ölçüsü</summary>
 
----
+| | |
+|---|---|
+| ![Giriş](docs/assets/gallery/01-giris-tr.png) Giriş | ![Tanıtım](docs/assets/gallery/02-tanitim-tr.png) İlk giriş tanıtımı |
+| ![Telefon](docs/assets/gallery/11-mobil-tr.png) Telefon ölçüsü (taklit edildi) | ![Tablet](docs/assets/gallery/12-tablet-tr.png) Tablet ölçüsü (taklit edildi) |
 
-## Mimari
+</details>
 
-Monorepo (pnpm) birden fazla uygulama ve ortak paket içerir:
+## Neyi görür, neyi göremez?
 
+13 tehdit sınıfının **1'i** doğrudan aranır, **7'sinde** kısmi gösterge vardır, **2'si** araştırmadadır, **3'ü** desteklenmez. Aynı tablo uygulamanın içinde de yazar.
+
+| Durum | Sınıflar | Ne demek? |
+|---|---|---|
+| Destekleniyor | Hızlı TCP port taraması | Kural bu davranışı doğrudan arar. Yakalama oranı bildirmez |
+| Kısmi gösterge | DoS, DDoS, kimlik doğrulama suistimali, DNS tünelleme, DGA, C2 beaconing, veri sızdırma | Davranışın bir izi görülür, adı kesin konamaz |
+| Araştırma | Yanal hareket, olağandışı davranış | Yalnız çevrimdışı deney |
+| Desteklenmiyor | Botnet, ARP sahteciliği, şüpheli MITM | Gereken ölçüm yok |
+
+Ayrıntı ve kanıt: [tespit kapsam matrisi](docs/v2/DETECTION_COVERAGE_MATRIX_FINAL.md). Uygulama yalnız **bu bilgisayarın gördüğü** trafiği görür; aynı modemdeki diğer cihazları görmez.
+
+## Hızlı başlangıç
+
+### Windows uygulaması
+
+Gerekenler: Windows 11 (64 bit), başlangıçta en az 3,5 GB boş bellek. Canlı izleme için ayrıca [Npcap](https://npcap.com) ve [Wireshark](https://www.wireshark.org) gerekir; bunlar pakette yoktur. Docker ve internet gerekmez.
+
+1. [Sürümler](https://github.com/ErdemYy/AgNobet-SOC/releases) sayfasından ZIP dosyasını ve `SHA256SUMS` dosyasını indir.
+2. Özeti karşılaştır: `Get-FileHash .\Agnobet-2.0.0-rc.5-Windows.zip`
+3. ZIP'i kalıcı bir klasöre çıkar ve `Agnobet-Professional-SOC.cmd` dosyasını aç. Paket imzasız olduğu için Windows yayımcıyı "bilinmiyor" diye gösterir.
+4. İlk açılışta `admin` ve `analyst` parolaları pencerede **bir kez** yazar. Kaydet.
+5. Tarayıcıda açılan sayfadan gir. İzleme kapalı gelir; kendi ağın için izni sen verip başlatırsın.
+
+Masaüstü simgesi istersen: `.\Agnobet-Professional-SOC.cmd --install-shortcut`. Ayrıntı: [kullanım kılavuzu](docs/WINDOWS_KULLANIM_TR_EN.md).
+
+**Tabletten izlemek istersen** sürüm sayfasındaki `AgNobet-Tablet-v2.0.0-rc.5.apk` dosyasını kur. Tablet, bilgisayardaki sayfaları kendi özel ağın üzerinden **salt okunur** gösterir. [Adımlar](docs/WINDOWS_KULLANIM_TR_EN.md#tablet-ile-takip-isteğe-bağlı).
+
+### Docker ana sistemi
+
+Ayrı bir kurulumdur; Windows uygulamasına **bağlı değildir**. PostgreSQL ve Redis kullanır, Suricata ile Zeek'in çözümlediği yetkili kayıtları işler. Yapılandırma örnektir, üretim onaylı değildir: [`deploy/production-example`](deploy/production-example). Farklar: [yetenek tablosu](docs/v2/EDITIONS_CAPABILITY_TABLE.md).
+
+### 1.6.0'dan geçiş
+
+- **Windows uygulaması:** yeni bir klasöre çıkar, eskisini silme. İlk açılıştan önce eski sürümü kapat ve profil klasörünü (`%LOCALAPPDATA%\AgNobet\ProfessionalLive`) kopyala. `.cmd` dosyası aynı profili kullanır; hesaplar ve alarmlar taşınır, 1.6.0'a dönünce de okunur.
+- **Docker ana sistemi:** önce yedek al. Üç yeni geçiş (`0010`–`0012`) `alembic -c apps/api/alembic.ini upgrade head` ile kurulur; yalnız tablo, sütun ve bir dizin ekler.
+
+## Nasıl çalışır?
+
+```mermaid
+flowchart LR
+  A["Yakalama<br/>ilk 128 bayt"] --> B["Maskeleme<br/>adres → etiket"] --> C["Pencere<br/>10 veya 60 sn"] --> D{"Ölçüm<br/>sağlam mı?"}
+  D -- hayır --> X["Çekimser<br/>nedeni yazılır"]
+  D -- evet --> E["8 kural"] --> F["Alarm<br/>300 sn içinde birleşir"] --> G["Olay"] --> H["Analist kararı"]
 ```
-apps/
-  web/            Next.js 16 · React 19 · TypeScript · Tailwind (SOC arayüzü)
-  api/            Python arka uç · PostgreSQL · Alembic migration
-  detector/       Davranışsal tespit servisleri
-  correlator/     Sinyal → olay korelasyonu
-  ingest/         Akış alımı
-  intel/          Tehdit istihbaratı eşleştirme
-  ml/             Araştırma / gölge ML modelleri
-  tablet-android/ Salt-okunur tablet izleyici
-deploy/
-  professional-live/   Paketlenmiş Windows canlı SOC motoru (Python · Suricata · Zeek · Npcap)
-packages/
-  schema/         Ortak tip ve şema tanımları
-  config/         Ortak yapılandırma
+
+- **Sinyal, saldırı demek değildir.** Kural bir belirti bulur; doğrulamayı insan yapar.
+- **Ölçülmeyen saklanmaz.** Sıfır, boş ve bilinmeyen ekranda ayrı görünür.
+- **Veri kaynakları karışmaz.** Canlı ağ, laboratuvar, kayıt ve araştırma ayrı etiketlenir.
+
+| Bölüm | İçerik |
+|---|---|
+| `apps/web` | Next.js arayüzü (Türkçe ve İngilizce) |
+| `deploy/professional-live` | Windows uygulaması: başlatıcı, yakalama, sekiz kural, alarmlar |
+| `apps/{api,ingest,detector,correlator,intel,ml}` | Docker ana sistemi |
+| `research/{ai,detection,coverage,validation}` | Çevrimdışı deneyler; pakete girmez |
+| `docs/v2`, `docs/evidence` | Tasarım, raporlar ve sayıların okunduğu kayıtlar |
+
+## Yapay zekâ: denendi ve elendi
+
+Üründe çalışan bir model yoktur; bütün canlı uyarıları açık kurallar üretir. Random Forest ve LightGBM, yayımlanmış kayıtlarla eğitildi. Yavaş taramada yalın sayımdan **daha çok** pencere buldular, ama normal cihazları da işaretlediler: 933 ve 114 olay. Eğitimden önce yazılan sınır 0'dı, bu yüzden ikisi de elendi. Kişisel trafik kullanılmadı. Bunlar geliştirme verisi sonucudur, başarı oranı değildir: [model kararı](docs/v2/MODEL_DECISION_FINAL.md).
+
+## Gizlilik ve güvenlik
+
+- Paketin en çok ilk 128 baytı okunur; ham paket diske yazılmaz.
+- Adresler maskeli etikete çevrilir. Etiketin anahtarı her açılışta değişir.
+- Sunucu yalnız `127.0.0.1` adresini dinler. İsteğe bağlı tablet köprüsü salt okunurdur, her açılışta kapalı gelir ve yalnız özel ağda, HTTPS ve eşleştirme koduyla açılır.
+- Yönetici ve analist rolleri, CSRF ve kaynak denetimi vardır.
+- Otomatik engelleme yoktur.
+
+Yalnız kendi ağında veya yazılı izin aldığın ağda kullan. Açık bildirmek için: [SECURITY.md](SECURITY.md).
+
+## Geliştirme
+
+Python 3.12, [uv](https://docs.astral.sh/uv/), Node 24+ ve pnpm 12 gerekir.
+
+```bash
+uv sync --all-packages --frozen
+pnpm install --frozen-lockfile
+
+pnpm typecheck && pnpm lint && pnpm test                         # web
+cd deploy/professional-live && python -m pytest . -o addopts="--import-mode=prepend"   # Windows uygulaması
+uv run pytest -m "not engines"                                   # ana sistem (PostgreSQL ve Redis ister)
 ```
 
-**Canlı yakalama yığını:** Npcap (AdminOnly) · Suricata 8.0 · Zeek 9.0 · pasif başlık
-analizi. Büyük PCAP'ler bellek güvenlik kapısıyla parça parça analiz edilir.
+Koşulan, atlanan ve engellenen testler ayrı yazılır: [test matrisi](docs/v2/TEST_MATRIX_FINAL.md). Katkı kuralları: [CONTRIBUTING.md](CONTRIBUTING.md). Değişiklikler: [CHANGELOG.md](CHANGELOG.md).
 
-**Tablet köprüsü:** İsteğe bağlı, salt-okunur HTTPS köprüsü; yalnız Windows ağı
-*Private* iken, TLS ve tek kullanımlık eşleştirme koduyla çalışır. Tablet hiçbir şey
-başlatamaz veya ayar değiştiremez.
+## Sınırlar
 
----
+- Bağımsız etiketli doğrulama yok; kesinlik ve duyarlılık bildirilmez.
+- 53 numaralı porta giden yoğun TCP trafiği için bir yanlış alarm adayı açık (B14).
+- 24 saatlik fiziksel gözlem yapılmadı. Telefon ve tablet ölçüleri yalnız taklit edildi.
+- Şifreli trafiğin içeriği görülmez; yalnız zamanlama, hacim ve bağlantı düzeni kullanılır.
 
-## Güvenlik ve gizlilik
+## Katkı ve lisans
 
-- Arka uç yalnızca `127.0.0.1`'e bağlanır; dışarıdan erişilemez.
-- Pasif metaveri dışında hiçbir şey saklanmaz — ham paket, içerik, DNS adı, parola yok.
-- Uç noktalar (IP/MAC) raporlarda HMAC ile anonimleştirilir.
-- İlk açılışta yönetici ve analist parolaları bir kez gösterilir; şifrelenmiş olarak saklanır.
-- Oturum çerezi tarayıcı betiklerinden okunamaz; CSRF ve Origin kuralları uygulanır.
-- Bağımlılık taramaları temiz (`pnpm audit`: bilinen açık yok).
-
----
-
-## Durum ve sınırlamalar
-
-Bu proje bir **araştırma ve eğitim** platformudur. Dürüstlük adına açıkça belirtilir:
-
-- **Dedektörler gerçek ağda doğrulanmamıştır.** Laboratuvarda kanıtlanmıştır, ancak etiketli gerçek ağ verisiyle henüz doğrulanmamıştır; alarmlar "Doğrulanmamış" etiketi taşır.
-- **ML yalnız araştırma/gölge amaçlıdır.** Operasyonel çıkarım kapalıdır; model asla alarm veya olay üretmez.
-- **Üretim dağıtımı onaylanmaz.** Fazları kabul eden kullanıcının kendisidir.
-
-> **Yalnızca kendi ağında ve izlemeye yetkili olduğun ağlarda kullan.** Başkasının
-> ağını izlemek veya ona test trafiği göndermek yasal sorun doğurabilir.
-
----
-
-## Teknoloji yığını
-
-**Önyüz:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Vitest
-**Arka uç:** Python 3.12 · PostgreSQL · Alembic
-**Ağ motorları:** Suricata 8.0 · Zeek 9.0 · Npcap
-**Tablet:** Android (salt-okunur izleyici)
-**Araçlar:** pnpm monorepo · 749 backend + 719 web testi
-
----
-
-## Geçmiş
-
-Faz faz geliştirme günlüğü ve teknik kararlar için: [docs/PHASE_HISTORY_TR.md](docs/PHASE_HISTORY_TR.md).
-
----
-
-<div align="center">
-
-**AğNöbet** · Ağ Tespit ve Müdahale Platformu
-
-</div>
+Bu bir eğitim ve araştırma projesidir. Kodun, testlerin ve belgelerin büyük bölümü yapay zekâ kod asistanlarıyla üretildi; commit kayıtlarında belirtilir. Kod [MIT](LICENSE) lisanslıdır. Üçüncü taraf varlıklar kendi lisanslarındadır: [NOTICE](NOTICE). Windows paketindeki bileşenlerin lisans metinleri paketin içindedir.

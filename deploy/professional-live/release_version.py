@@ -5,7 +5,7 @@ reads it at build time (``src/lib/env.ts``); the packaged Next standalone keeps 
 API reads the version from the very package.json the shipped UI was built from. Everything else is derived:
 
 * package label   ``v1.3.0-rc3``                                  (``-rc.N`` -> ``-rcN``)
-* archive name    ``Agnobet-SOC-Delivery-v1.3.0-rc3-Windows.zip``
+* archive name    ``Agnobet-1.3.0-rc.3-Windows.zip`` (``Agnobet-SOC-Delivery-v…`` before 2.0.0-rc.1)
 * ``RELEASE.json`` at the package root, hashed in WINDOWS_LIVE_MANIFEST.json like every other file
 
 ``build.py`` refuses a release whose archive name, standalone package.json or label disagree (fail-closed).
@@ -21,7 +21,7 @@ SCHEMA = "agnobet-release-v1"
 PRODUCT = "AgNobet SOC Delivery"
 RELEASE_FILE = "RELEASE.json"
 SEMVER = re.compile(r"(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})(?:-rc\.([1-9]\d{0,2}))?")
-ARCHIVE_VERSION = re.compile(r"-v\d+\.\d+\.\d+", re.I)
+ARCHIVE_VERSION = re.compile(r"-v?\d+\.\d+\.\d+", re.I)
 WEB_PACKAGE = Path("apps") / "web" / "package.json"
 
 
@@ -53,7 +53,7 @@ def package_label(version: str) -> str:
 
 
 def archive_name(version: str) -> str:
-    return f"Agnobet-SOC-Delivery-{package_label(version)}-Windows.zip"
+    return f"Agnobet-{parse(version)}-Windows.zip"
 
 
 def check_archive_name(name: str, version: str) -> None:

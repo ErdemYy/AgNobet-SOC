@@ -2,6 +2,8 @@
 @import "./landing.css";
 @import "./soc.css";
 @import "./orbital.css";
+@import "./v2.css";
+@import "./entry.css";
 
 /*
  * AğNöbet design tokens. Canonical reference: docs/design/design-tokens.md.
@@ -9,19 +11,19 @@
  * (e.g. bg-surface, text-muted, font-display).
  */
 @theme {
-  --color-bg: #000000;
-  --color-surface: #151515;
-  --color-surface-2: #1b1b1b;
-  --color-fg: #e4e8ec;
-  --color-muted: #9a9aa6;
-  --color-primary: #5b78ff;
-  --color-cyan: #3a9bff;
-  --color-violet: #9b54ff;
-  --color-success: #37e0a6;
-  --color-danger: #ff6b81;
-  --color-warning: #ffc062;
-  --color-line: rgb(228 232 236 / 0.09);
-  --color-line-strong: rgb(228 232 236 / 0.2);
+  --color-bg: #070c14;
+  --color-surface: #0c1520;
+  --color-surface-2: #111c2a;
+  --color-fg: #eef3f8;
+  --color-muted: #93a1b5;
+  --color-primary: #37c6df;
+  --color-cyan: #37c6df;
+  --color-violet: #5d8fe6;
+  --color-success: #36ba88;
+  --color-danger: #e75665;
+  --color-warning: #e8ad53;
+  --color-line: rgb(148 170 200 / 0.12);
+  --color-line-strong: rgb(148 170 200 / 0.24);
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), var(--font-poppins), ui-sans-serif, sans-serif;
@@ -64,7 +66,7 @@
   }
 
   ::selection {
-    background: rgb(91 120 255 / 0.35);
+    background: rgb(55 198 223 / 0.3);
   }
 
   :focus-visible {
@@ -96,60 +98,6 @@
     mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
   }
 
-  .text-gradient {
-    background: linear-gradient(100deg, var(--color-fg) 20%, var(--color-cyan) 60%, var(--color-violet));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-@keyframes orbit-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-pulse {
-  50% {
-    stroke-opacity: 0.25;
-  }
-}
-
-.orbit-spin,
-.orbit-spin-slow {
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-  animation: orbit-spin 24s linear infinite;
-}
-
-.orbit-spin-slow {
-  animation-duration: 140s;
-}
-
-.orbit-pulse {
-  animation: orbit-pulse 6s ease-in-out infinite;
-}
-
-@keyframes net-flow {
-  to {
-    stroke-dashoffset: -72;
-  }
-}
-
-@keyframes net-twinkle {
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.net-flow {
-  stroke-dasharray: 3 15;
-  animation: net-flow 9s linear infinite;
-}
-
-.net-twinkle {
-  animation: net-twinkle 5.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

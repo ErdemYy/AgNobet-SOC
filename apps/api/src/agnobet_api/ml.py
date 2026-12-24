@@ -458,6 +458,27 @@ async def health(request: Request, principal: CurrentUser) -> Health:
     )
 
 
+class ShadowCapability(BaseModel):
+    """AI-03. The same read-only address as on the Windows edition; here it only says why not."""
+
+    contract: Literal["agnobet-shadow-v1"] = Field(
+        "agnobet-shadow-v1", serialization_alias="schema"
+    )
+    supported: Literal[False] = False
+    edition: Literal["server"] = "server"
+    enabled: Literal[False] = False
+    default: Literal["off"] = "off"
+    effects: Literal["none"] = "none"
+    state: Literal["unsupported"] = "unsupported"
+    reason: Literal["no_local_capture"] = "no_local_capture"
+    session: None = None
+
+
+@router.get("/shadow", response_model=ShadowCapability)
+async def shadow(_: CurrentUser) -> ShadowCapability:
+    return ShadowCapability()
+
+
 @router.get("/models", response_model=ModelList)
 async def models(request: Request, _: CurrentUser) -> ModelList:
     try:

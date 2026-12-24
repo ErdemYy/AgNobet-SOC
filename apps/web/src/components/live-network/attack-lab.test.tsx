@@ -37,7 +37,7 @@ describe("Attack Test Lab", () => {
   it("shows expected vs detected, the false-alarm control and the isolation note to analysts without run buttons", async () => {
     renderWithSession(<AttackLab locale="tr" />, "analyst", stubFetch({ "GET /api/v1/windows/live/attack-lab": () => json(200, lab()) }));
     const panel = await screen.findByTestId("attack-lab");
-    expect(within(panel).getByText("İzole lab · ağa paket çıkmaz")).toBeInTheDocument();
+    expect(within(panel).getByText("İzole laboratuvar · ağa paket çıkmaz")).toBeInTheDocument();
     expect(screen.getByTestId("attack-result-ddos")).toHaveTextContent("Tespit edildi · 2.9 sn içinde tespit");
     expect(screen.getByTestId("attack-result-normal")).toHaveTextContent("Alarm yok ✓");
     expect(screen.getByTestId("attack-result-udp_flood")).toHaveTextContent("Çalıştırılmadı");
@@ -62,6 +62,40 @@ describe("Attack Test Lab", () => {
     await waitFor(() => expect(body).toEqual({ scenarios: ["udp_flood"] }));
     expect(await screen.findByTestId("attack-lab-running")).toHaveTextContent("EN udp_flood · Sending attack traffic (~60 s)");
     expect(screen.getByTestId("attack-lab-stop")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["tr", "normal", "Normal test trafiği oluşturuluyor", "Saldırı trafiği gönderiliyor"],
+    ["en", "normal", "Generating normal test traffic", "Sending attack traffic"],
+    ["tr", "ddos", "Saldırı trafiği gönderiliyor", "Normal test trafiği oluşturuluyor"],
+    ["en", "ddos", "Sending attack traffic", "Generating normal test traffic"],
+  ] as const)("names the traffic of the running scenario (%s, %s)", async (locale, id, shown, hidden) => {
+    const state = lab({ running: { scenario: id, phase: "attacking", expectedSeconds: 25 } });
+    renderWithSession(<AttackLab locale={locale} />, "admin", stubFetch({ "GET /api/v1/windows/live/attack-lab": () => json(200, state) }));
+    expect(await screen.findByTestId("attack-lab-running")).toHaveTextContent(shown);
+    expect(screen.getByTestId(`attack-result-${id}`)).toHaveTextContent(shown);
+    expect(screen.getByTestId("attack-lab")).not.toHaveTextContent(hidden);
+  });
+
+  it("does not present the normal scenario as an attack", async () => {
+    const only = lab({ summary: { scenarios: 3, run: 1, attacksDetected: 0, attacksRun: 0, falsePositives: 0, extraDetections: 0 } });
+    renderWithSession(<AttackLab locale="tr" />, "admin", stubFetch({ "GET /api/v1/windows/live/attack-lab": () => json(200, only) }));
+    const panel = await screen.findByTestId("attack-lab");
+    expect(panel).toHaveTextContent("Normal trafik senaryosu yalnız olağan istekler üretir; saldırı içermez");
+    expect(panel).not.toHaveTextContent("Her düğme gerçek saldırı");
+    expect(screen.getByTestId("attack-lab-summary")).toHaveTextContent("Saldırı senaryosu çalıştırılmadı");
+  });
+
+  it("folds the scenarios away, opens them while one runs and never folds the stop button", async () => {
+    const quiet = renderWithSession(<AttackLab locale="tr" />, "admin", stubFetch({ "GET /api/v1/windows/live/attack-lab": () => json(200, lab()) }));
+    expect(await screen.findByTestId("attack-lab-scenarios")).not.toHaveAttribute("open");
+    quiet.unmount();
+    const state = lab({ running: { scenario: "normal", phase: "attacking", expectedSeconds: 25 } });
+    renderWithSession(<AttackLab locale="tr" />, "admin", stubFetch({ "GET /api/v1/windows/live/attack-lab": () => json(200, state) }));
+    const fold = await screen.findByTestId("attack-lab-scenarios");
+    expect(fold).toHaveAttribute("open");
+    expect(fold).not.toContainElement(screen.getByTestId("attack-lab-stop"));
+    expect(fold).not.toContainElement(screen.getByTestId("attack-lab-running"));
   });
 
   it("explains a refused run", async () => {

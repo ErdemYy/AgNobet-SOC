@@ -109,7 +109,7 @@ export function LandingHeader({
 
   const cta = signedIn
     ? {
-        href: "/telemetry",
+        href: "/command-center",
         label: labels.dashboard,
         testId: "landing-dashboard",
       }

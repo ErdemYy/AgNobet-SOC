@@ -1,0 +1,69 @@
+{
+ "mode": "restart",
+ "starts": [
+  {
+   "passwordsPrinted": 2,
+   "capture": "idle",
+   "alerts": 1,
+   "alertIds": 1,
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "abstentionReasons": {
+    "general_data_quality": 0,
+    "detector_capacity": 0,
+    "insufficient_evidence": 0,
+    "unattributed": 0
+   },
+   "analystShutdown": 403,
+   "shutdown": 204,
+   "exit": 0
+  },
+  {
+   "passwordsPrinted": 0,
+   "capture": "idle",
+   "alerts": 1,
+   "alertIds": 1,
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "abstentionReasons": {
+    "general_data_quality": 0,
+    "detector_capacity": 0,
+    "insufficient_evidence": 0,
+    "unattributed": 0
+   },
+   "analystShutdown": 403,
+   "shutdown": 204,
+   "exit": 0
+  }
+ ],
+ "kept": {
+  "alerts": true,
+  "alertIds": true,
+  "decisions": true,
+  "abstentionReasons": true
+ },
+ "olderFile": {
+  "alerts": 1,
+  "hadReasons": false,
+  "abstained": 0
+ },
+ "ok": true
+}

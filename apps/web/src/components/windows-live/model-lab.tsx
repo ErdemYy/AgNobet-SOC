@@ -7,8 +7,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useSession } from "@/components/auth/session-provider";
 import { Button, CONTROL, Notice } from "@/components/ui/primitives";
 import type { Locale } from "@/i18n/config";
-import { windowsLiveLabels, windowsState } from "@/i18n/windows-live";
+import { windowsLiveLabels, windowsState, windowsStates } from "@/i18n/windows-live";
 import { apiFailureCode } from "@/lib/api";
+import { plainError } from "@/lib/error-messages";
+import { formatDateTime } from "@/lib/format";
 import { isRec } from "@/lib/validate";
 
 const PATH = "/api/v1/windows/models";
@@ -123,7 +125,7 @@ export function ModelLab({locale}: {locale: Locale}) {
       : worker ? windowsState(locale, worker.state) : labels.loading;
   return <div className="mt-6 space-y-6">
     <Notice tone="warning" live={false}>{t.blocked}</Notice>
-    {error && <Notice tone="warning">{windowsState(locale, error)}</Notice>}
+    {error && <Notice tone="warning">{plainError(locale, error, windowsStates(locale))}</Notice>}
     {!data && !error && <p role="status">{labels.loading}</p>}
     {data && <>
       <Panel title={t.registry}>
@@ -134,14 +136,14 @@ export function ModelLab({locale}: {locale: Locale}) {
               <p className="mt-2 text-sm text-muted">{row.type} · {row.format} · {row.version}</p>
               <p className="mt-1 text-sm text-success">{t.verified}</p>
               <dl className="mt-2 text-sm">
-                <Detail label={t.verifiedAt}>{row.verifiedAt}</Detail>
+                <Detail label={t.verifiedAt}><time dateTime={row.verifiedAt}>{formatDateTime(row.verifiedAt)}</time></Detail>
                 <Detail label={t.readiness}>{t.runtimeReady}</Detail>
                 <Detail label={t.hash}>{row.artifact}</Detail>
               </dl>
               <details className="mt-3 text-sm"><summary>{t.modelHash} · 4 {locale === "tr" ? "dosya" : "files"}</summary>
                 <dl>{Object.entries(row.files).map(([key, sha]) => <Detail key={key} label={`models/${row.id}/${key}`}>{sha}</Detail>)}</dl>
               </details>
-            </> : <><p className="text-warning">{row.integrity} · {windowsState(locale, row.error)}</p><p>{t.unavailableTraining}</p></>}
+            </> : <><p className="text-warning"><span data-code={row.integrity}>{locale === "tr" ? "Doğrulanmadı" : "Unverified"}</span> · {windowsState(locale, row.error)}</p><p>{t.unavailableTraining}</p></>}
           </article>)}
         </div>
         <dl className="mt-4 text-sm">
@@ -170,7 +172,7 @@ export function ModelLab({locale}: {locale: Locale}) {
           {model.recomputed && <Evaluation title={t.clean} metrics={model.recomputed.unique_unseen_features} locale={locale} />}
           <details className="mt-4 text-sm"><summary>{t.importance} · {n(model.explanations.rows)}</summary>
             <dl>{Object.entries(model.explanations.mean_abs_shap).sort((a, b) => b[1] - a[1]).map(([key, v]) =>
-              <Detail key={key} label={key}>{n(v)}</Detail>)}</dl>
+              <Detail key={key} code label={key}>{n(v)}</Detail>)}</dl>
           </details>
         </Panel>
       </>}
@@ -192,7 +194,7 @@ export function ModelLab({locale}: {locale: Locale}) {
         </div>
         {data.examples[sample] && <details className="mt-4 text-sm" open><summary>{t.preview} · {data.schema}</summary>
           <dl className="mt-2 grid gap-x-5 sm:grid-cols-2">{Object.entries(data.examples[sample]).map(([key, value]) =>
-            <Detail key={key} label={key}>{value !== null && data.categories[key] ? data.categories[key][value] : n(value)}</Detail>)}</dl>
+            <Detail key={key} code label={key}>{value !== null && data.categories[key] ? data.categories[key][value] : n(value)}</Detail>)}</dl>
         </details>}
         <Button variant="primary" className="mt-4" loading={busy} disabled={!model || !sample} onClick={() => void infer()}>{t.inference}</Button>
         {result && <div className="mt-5 space-y-3" data-testid="model-result">
@@ -215,7 +217,7 @@ export function ModelLab({locale}: {locale: Locale}) {
           </dl>
           <h3 className="text-base font-semibold">{t.explanation} · {result.explanation.method}</h3>
           <dl className="text-sm"><Detail label={locale === "tr" ? "Ham marj taban değeri" : "Raw-margin base value"}>{n(result.explanation.base)}</Detail>
-            {result.explanation.top.map(entry => <Detail key={entry.feature} label={entry.feature}>{t.contribution} {n(entry.value)}</Detail>)}</dl>
+            {result.explanation.top.map(entry => <Detail key={entry.feature} code label={entry.feature}>{t.contribution} {n(entry.value)}</Detail>)}</dl>
         </div>}
       </Panel>
       <Panel title={l ? "Tehdit Doğrulama Laboratuvarı" : "Threat Validation Lab"}>
@@ -288,7 +290,7 @@ export function ModelLab({locale}: {locale: Locale}) {
           <dl className="text-sm">{Object.entries(model.dataset.splits).map(([split, s]) =>
             <Detail key={split} label={split}>{n(s.rows)} · benign {n(s.benign)} · attack {n(s.attack)}</Detail>)}</dl>
           <details className="mt-4 text-sm"><summary>{t.params}</summary>
-            <dl>{Object.entries(model.training.params).map(([key, v]) => <Detail key={key} label={key}>{String(v)}</Detail>)}</dl>
+            <dl>{Object.entries(model.training.params).map(([key, v]) => <Detail key={key} code label={key}>{String(v)}</Detail>)}</dl>
           </details>
         </Panel>
       </>}
@@ -309,8 +311,9 @@ function Panel({title, children}: {title: string; children: ReactNode}) {
   return <section className="soc-panel card-surface"><div className="soc-panel-heading"><h2>{title}</h2></div>{children}</section>;
 }
 
-function Detail({label, children}: {label: string; children: ReactNode}) {
-  return <div className="soc-system-row flex-wrap"><dt className="break-all">{label}</dt><dd className="min-w-0 break-all font-mono">{children}</dd></div>;
+/** `code`: the label is a dataset column or a training setting, the name that a reader looks up. */
+function Detail({label, code, children}: {label: string; code?: boolean; children: ReactNode}) {
+  return <div className="soc-system-row flex-wrap"><dt className="break-all">{code ? <code>{label}</code> : label}</dt><dd className="min-w-0 break-all font-mono">{children}</dd></div>;
 }
 
 function Evaluation({title, metrics, locale}: {title: string; metrics: Metrics; locale: Locale}) {

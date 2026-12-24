@@ -14,7 +14,7 @@ export default async function TabletPage() {
   const t = tabletLabels[await getLocale()];
   return (
     <ProtectedFrame path="/admin/tablet" role="admin">
-      <PageHeading eyebrowIndex={t.eyebrow} eyebrow={t.eyebrowLabel} title={t.title} lead={t.lead} />
+      <PageHeading title={t.title} lead={t.lead} />
       <div className="mt-10">
         <TabletView labels={t} />
       </div>

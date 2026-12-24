@@ -1,0 +1,2754 @@
+{
+ "schema": "agnobet-scan-rule-results-v1",
+ "use": "development_only",
+ "preregistrationSha256": "01ef6c8f0b0b8368569d964b58d6d13caa1e587231a340e3db34918ad69b7d69",
+ "verdict": {
+  "status": "REJECTED",
+  "failedRules": [
+   "1",
+   "3"
+  ],
+  "gain": {
+   "spread_rule": {
+    "hide_and_seek": 4468,
+    "muhstik": 328
+   },
+   "count_only": {
+    "hide_and_seek": -130,
+    "muhstik": 711
+   },
+   "repeat_only": {
+    "hide_and_seek": 154880,
+    "muhstik": 21680
+   }
+  },
+  "methods": {
+   "both": {
+    "normalWindows": 21292,
+    "normalFlagged": 1,
+    "normalEpisodes": 1,
+    "normalNoAnswer": 38,
+    "scanWindows": {
+     "hide_and_seek": 155044,
+     "muhstik": 44040
+    },
+    "scanFound": {
+     "hide_and_seek": 154880,
+     "muhstik": 21680
+    },
+    "scanNoAnswer": {
+     "hide_and_seek": 0,
+     "muhstik": 0
+    }
+   },
+   "count_only": {
+    "normalWindows": 21292,
+    "normalFlagged": 126,
+    "normalEpisodes": 6,
+    "normalNoAnswer": 0,
+    "scanWindows": {
+     "hide_and_seek": 155044,
+     "muhstik": 44040
+    },
+    "scanFound": {
+     "hide_and_seek": 155010,
+     "muhstik": 20969
+    },
+    "scanNoAnswer": {
+     "hide_and_seek": 0,
+     "muhstik": 0
+    }
+   },
+   "repeat_only": {
+    "normalWindows": 21292,
+    "normalFlagged": 0,
+    "normalEpisodes": 0,
+    "normalNoAnswer": 0,
+    "scanWindows": {
+     "hide_and_seek": 155044,
+     "muhstik": 44040
+    },
+    "scanFound": {
+     "hide_and_seek": 0,
+     "muhstik": 0
+    },
+    "scanNoAnswer": {
+     "hide_and_seek": 0,
+     "muhstik": 0
+    }
+   },
+   "spread_rule": {
+    "normalWindows": 21292,
+    "normalFlagged": 0,
+    "normalEpisodes": 0,
+    "normalNoAnswer": 0,
+    "scanWindows": {
+     "hide_and_seek": 155044,
+     "muhstik": 44040
+    },
+    "scanFound": {
+     "hide_and_seek": 150412,
+     "muhstik": 21352
+    },
+    "scanNoAnswer": {
+     "hide_and_seek": 0,
+     "muhstik": 0
+    }
+   },
+   "v1_scan_rule": {
+    "normalWindows": 21292,
+    "normalFlagged": 0,
+    "normalEpisodes": 0,
+    "normalNoAnswer": 0,
+    "scanWindows": {
+     "hide_and_seek": 155044,
+     "muhstik": 44040
+    },
+    "scanFound": {
+     "hide_and_seek": 0,
+     "muhstik": 0
+    },
+    "scanNoAnswer": {
+     "hide_and_seek": 0,
+     "muhstik": 0
+    }
+   }
+  }
+ },
+ "folds": {
+  "hide_and_seek|2018-02-21": {
+   "limits": {
+    "both": [
+     86.0,
+     0.4
+    ],
+    "count_only": [
+     86.0,
+     null
+    ],
+    "repeat_only": [
+     null,
+     null
+    ]
+   },
+   "selection": {
+    "both": {
+     "usablePairs": 42,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 5420,
+     "normalWindows": 7083
+    },
+    "count_only": {
+     "usablePairs": 4,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 5420,
+     "normalWindows": 7083
+    },
+    "repeat_only": {
+     "usablePairs": 0,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 0,
+     "normalWindows": 7083
+    }
+   },
+   "methods": {
+    "both": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 38720,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 1117,
+      "ruleOnly": 0,
+      "notByV1": 34829,
+      "v1Only": 2
+     },
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 0,
+      "abstained": 3,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 478
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 0,
+      "abstained": 16,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 739
+     }
+    },
+    "count_only": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 38760,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 1157,
+      "ruleOnly": 0,
+      "notByV1": 34867,
+      "v1Only": 0
+     },
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 14,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 14,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 464
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 49,
+      "abstained": 0,
+      "episodes": 2,
+      "notByRule": 49,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 690
+     }
+    },
+    "repeat_only": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 37603,
+      "notByV1": 0,
+      "v1Only": 3893
+     },
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 478
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 739
+     }
+    },
+    "spread_rule": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 37603,
+      "abstained": 0,
+      "episodes": 50,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 34251,
+      "v1Only": 541
+     },
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 478
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 739
+     }
+    },
+    "v1_scan_rule": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 37603,
+      "notByV1": 0,
+      "v1Only": 3893
+     },
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 478
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 739
+     }
+    }
+   },
+   "gain": {
+    "spread_rule": 1117,
+    "count_only": -40,
+    "repeat_only": 38720
+   }
+  },
+  "hide_and_seek|2018-03-02": {
+   "limits": {
+    "both": [
+     86.0,
+     0.4
+    ],
+    "count_only": [
+     150.0,
+     null
+    ],
+    "repeat_only": [
+     null,
+     null
+    ]
+   },
+   "selection": {
+    "both": {
+     "usablePairs": 40,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 5420,
+     "normalWindows": 7448
+    },
+    "count_only": {
+     "usablePairs": 3,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 5183,
+     "normalWindows": 7448
+    },
+    "repeat_only": {
+     "usablePairs": 0,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 0,
+     "normalWindows": 7448
+    }
+   },
+   "methods": {
+    "both": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 38720,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 1117,
+      "ruleOnly": 0,
+      "notByV1": 34829,
+      "v1Only": 2
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "count_only": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 38750,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 1157,
+      "ruleOnly": 10,
+      "notByV1": 34857,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "repeat_only": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 37603,
+      "notByV1": 0,
+      "v1Only": 3893
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "spread_rule": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 37603,
+      "abstained": 0,
+      "episodes": 50,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 34251,
+      "v1Only": 541
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "v1_scan_rule": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 37603,
+      "notByV1": 0,
+      "v1Only": 3893
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    }
+   },
+   "gain": {
+    "spread_rule": 1117,
+    "count_only": -30,
+    "repeat_only": 38720
+   }
+  },
+  "hide_and_seek|hue_bridge": {
+   "limits": {
+    "both": [
+     86.0,
+     0.4
+    ],
+    "count_only": [
+     150.0,
+     null
+    ],
+    "repeat_only": [
+     null,
+     null
+    ]
+   },
+   "selection": {
+    "both": {
+     "usablePairs": 40,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 5420,
+     "normalWindows": 6195
+    },
+    "count_only": {
+     "usablePairs": 3,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 5183,
+     "normalWindows": 6195
+    },
+    "repeat_only": {
+     "usablePairs": 0,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 0,
+     "normalWindows": 6195
+    }
+   },
+   "methods": {
+    "both": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 38720,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 1117,
+      "ruleOnly": 0,
+      "notByV1": 34829,
+      "v1Only": 2
+     },
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "count_only": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 38750,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 1157,
+      "ruleOnly": 10,
+      "notByV1": 34857,
+      "v1Only": 0
+     },
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "repeat_only": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 37603,
+      "notByV1": 0,
+      "v1Only": 3893
+     },
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "spread_rule": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 37603,
+      "abstained": 0,
+      "episodes": 50,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 34251,
+      "v1Only": 541
+     },
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "v1_scan_rule": {
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 37603,
+      "notByV1": 0,
+      "v1Only": 3893
+     },
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    }
+   },
+   "gain": {
+    "spread_rule": 1117,
+    "count_only": -30,
+    "repeat_only": 38720
+   }
+  },
+  "hide_and_seek|echo_dot": {
+   "limits": {
+    "both": [
+     86.0,
+     0.4
+    ],
+    "count_only": [
+     150.0,
+     null
+    ],
+    "repeat_only": [
+     null,
+     null
+    ]
+   },
+   "selection": {
+    "both": {
+     "usablePairs": 40,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 5420,
+     "normalWindows": 9094
+    },
+    "count_only": {
+     "usablePairs": 3,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 5183,
+     "normalWindows": 9094
+    },
+    "repeat_only": {
+     "usablePairs": 0,
+     "developmentScanWindows": 11010,
+     "developmentScanFound": 0,
+     "normalWindows": 9094
+    }
+   },
+   "methods": {
+    "both": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 38720,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 1117,
+      "ruleOnly": 0,
+      "notByV1": 34829,
+      "v1Only": 2
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "count_only": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 38750,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 1157,
+      "ruleOnly": 10,
+      "notByV1": 34857,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "repeat_only": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 37603,
+      "notByV1": 0,
+      "v1Only": 3893
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "spread_rule": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 37603,
+      "abstained": 0,
+      "episodes": 50,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 34251,
+      "v1Only": 541
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    },
+    "v1_scan_rule": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "hide_and_seek:scan": {
+      "windows": 38761,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 37603,
+      "notByV1": 0,
+      "v1Only": 3893
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     }
+    }
+   },
+   "gain": {
+    "spread_rule": 1117,
+    "count_only": -30,
+    "repeat_only": 38720
+   }
+  },
+  "muhstik|2018-02-21": {
+   "limits": {
+    "both": [
+     86.0,
+     0.1
+    ],
+    "count_only": [
+     86.0,
+     null
+    ],
+    "repeat_only": [
+     null,
+     null
+    ]
+   },
+   "selection": {
+    "both": {
+     "usablePairs": 42,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 38760,
+     "normalWindows": 7083
+    },
+    "count_only": {
+     "usablePairs": 4,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 38760,
+     "normalWindows": 7083
+    },
+    "repeat_only": {
+     "usablePairs": 0,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 0,
+     "normalWindows": 7083
+    }
+   },
+   "methods": {
+    "both": {
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5420,
+      "abstained": 0,
+      "episodes": 85,
+      "notByRule": 82,
+      "ruleOnly": 0,
+      "notByV1": 4,
+      "v1Only": 5581
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 0,
+      "abstained": 3,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 478
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 1,
+      "abstained": 16,
+      "episodes": 1,
+      "notByRule": 1,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 738
+     }
+    },
+    "count_only": {
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5420,
+      "abstained": 0,
+      "episodes": 85,
+      "notByRule": 82,
+      "ruleOnly": 0,
+      "notByV1": 4,
+      "v1Only": 5581
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 14,
+      "abstained": 0,
+      "episodes": 1,
+      "notByRule": 14,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 464
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 49,
+      "abstained": 0,
+      "episodes": 2,
+      "notByRule": 49,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 690
+     }
+    },
+    "repeat_only": {
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 5338,
+      "notByV1": 0,
+      "v1Only": 10997
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 478
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 739
+     }
+    },
+    "spread_rule": {
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5338,
+      "abstained": 0,
+      "episodes": 85,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 4,
+      "v1Only": 5663
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 478
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 739
+     }
+    },
+    "v1_scan_rule": {
+     "hoic:benign": {
+      "windows": 565,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 437
+     },
+     "loic_udp:benign": {
+      "windows": 422,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 5338,
+      "notByV1": 0,
+      "v1Only": 10997
+     },
+     "quiet_1:benign": {
+      "windows": 494,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 478
+     },
+     "quiet_2:benign": {
+      "windows": 517,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 507
+     },
+     "quiet_3:benign": {
+      "windows": 435,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 430
+     },
+     "quiet_4:benign": {
+      "windows": 741,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 739
+     }
+    }
+   },
+   "gain": {
+    "spread_rule": 82,
+    "count_only": 0,
+    "repeat_only": 5420
+   }
+  },
+  "muhstik|2018-03-02": {
+   "limits": {
+    "both": [
+     86.0,
+     0.1
+    ],
+    "count_only": [
+     150.0,
+     null
+    ],
+    "repeat_only": [
+     null,
+     null
+    ]
+   },
+   "selection": {
+    "both": {
+     "usablePairs": 40,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 38760,
+     "normalWindows": 7448
+    },
+    "count_only": {
+     "usablePairs": 3,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 38750,
+     "normalWindows": 7448
+    },
+    "repeat_only": {
+     "usablePairs": 0,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 0,
+     "normalWindows": 7448
+    }
+   },
+   "methods": {
+    "both": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5420,
+      "abstained": 0,
+      "episodes": 85,
+      "notByRule": 82,
+      "ruleOnly": 0,
+      "notByV1": 4,
+      "v1Only": 5581
+     }
+    },
+    "count_only": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5183,
+      "abstained": 0,
+      "episodes": 83,
+      "notByRule": 82,
+      "ruleOnly": 237,
+      "notByV1": 4,
+      "v1Only": 5818
+     }
+    },
+    "repeat_only": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 5338,
+      "notByV1": 0,
+      "v1Only": 10997
+     }
+    },
+    "spread_rule": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5338,
+      "abstained": 0,
+      "episodes": 85,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 4,
+      "v1Only": 5663
+     }
+    },
+    "v1_scan_rule": {
+     "bot_am_h26:benign": {
+      "windows": 477,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 477
+     },
+     "bot_am_h29:benign": {
+      "windows": 458,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 455
+     },
+     "bot_am_h30:benign": {
+      "windows": 465,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 465
+     },
+     "bot_pm_h26:benign": {
+      "windows": 353,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 294
+     },
+     "bot_pm_h29:benign": {
+      "windows": 541,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 541
+     },
+     "bot_pm_h30:benign": {
+      "windows": 520,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 520
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 5338,
+      "notByV1": 0,
+      "v1Only": 10997
+     }
+    }
+   },
+   "gain": {
+    "spread_rule": 82,
+    "count_only": 237,
+    "repeat_only": 5420
+   }
+  },
+  "muhstik|hue_bridge": {
+   "limits": {
+    "both": [
+     86.0,
+     0.1
+    ],
+    "count_only": [
+     150.0,
+     null
+    ],
+    "repeat_only": [
+     null,
+     null
+    ]
+   },
+   "selection": {
+    "both": {
+     "usablePairs": 40,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 38760,
+     "normalWindows": 6195
+    },
+    "count_only": {
+     "usablePairs": 3,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 38750,
+     "normalWindows": 6195
+    },
+    "repeat_only": {
+     "usablePairs": 0,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 0,
+     "normalWindows": 6195
+    }
+   },
+   "methods": {
+    "both": {
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5420,
+      "abstained": 0,
+      "episodes": 85,
+      "notByRule": 82,
+      "ruleOnly": 0,
+      "notByV1": 4,
+      "v1Only": 5581
+     }
+    },
+    "count_only": {
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5183,
+      "abstained": 0,
+      "episodes": 83,
+      "notByRule": 82,
+      "ruleOnly": 237,
+      "notByV1": 4,
+      "v1Only": 5818
+     }
+    },
+    "repeat_only": {
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 5338,
+      "notByV1": 0,
+      "v1Only": 10997
+     }
+    },
+    "spread_rule": {
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5338,
+      "abstained": 0,
+      "episodes": 85,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 4,
+      "v1Only": 5663
+     }
+    },
+    "v1_scan_rule": {
+     "hue_bridge:benign": {
+      "windows": 3777,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 2586
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 5338,
+      "notByV1": 0,
+      "v1Only": 10997
+     }
+    }
+   },
+   "gain": {
+    "spread_rule": 82,
+    "count_only": 237,
+    "repeat_only": 5420
+   }
+  },
+  "muhstik|echo_dot": {
+   "limits": {
+    "both": [
+     86.0,
+     0.1
+    ],
+    "count_only": [
+     150.0,
+     null
+    ],
+    "repeat_only": [
+     null,
+     null
+    ]
+   },
+   "selection": {
+    "both": {
+     "usablePairs": 40,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 38760,
+     "normalWindows": 9094
+    },
+    "count_only": {
+     "usablePairs": 3,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 38750,
+     "normalWindows": 9094
+    },
+    "repeat_only": {
+     "usablePairs": 0,
+     "developmentScanWindows": 38761,
+     "developmentScanFound": 0,
+     "normalWindows": 9094
+    }
+   },
+   "methods": {
+    "both": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5420,
+      "abstained": 0,
+      "episodes": 85,
+      "notByRule": 82,
+      "ruleOnly": 0,
+      "notByV1": 4,
+      "v1Only": 5581
+     }
+    },
+    "count_only": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5183,
+      "abstained": 0,
+      "episodes": 83,
+      "notByRule": 82,
+      "ruleOnly": 237,
+      "notByV1": 4,
+      "v1Only": 5818
+     }
+    },
+    "repeat_only": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 5338,
+      "notByV1": 0,
+      "v1Only": 10997
+     }
+    },
+    "spread_rule": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 5338,
+      "abstained": 0,
+      "episodes": 85,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 4,
+      "v1Only": 5663
+     }
+    },
+    "v1_scan_rule": {
+     "echo_dot:benign": {
+      "windows": 881,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 0
+     },
+     "mirai:scan": {
+      "windows": 3,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 0,
+      "notByV1": 0,
+      "v1Only": 3
+     },
+     "muhstik:scan": {
+      "windows": 11010,
+      "flagged": 0,
+      "abstained": 0,
+      "episodes": 0,
+      "notByRule": 0,
+      "ruleOnly": 5338,
+      "notByV1": 0,
+      "v1Only": 10997
+     }
+    }
+   },
+   "gain": {
+    "spread_rule": 82,
+    "count_only": 237,
+    "repeat_only": 5420
+   }
+  }
+ },
+ "metrics": {
+  "precision": null,
+  "recall": null,
+  "f1": null,
+  "prAuc": null,
+  "rocAuc": null
+ },
+ "whyNoMetrics": "labels are the publisher's, not independent; the metric gate is not met",
+ "reservedRecordingsOpened": false,
+ "activation": "BLOCKED"
+}

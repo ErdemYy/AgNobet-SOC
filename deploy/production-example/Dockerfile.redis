@@ -1,4 +1,4 @@
 # Isolated candidate. Retain the upstream Redis entrypoint, user and configuration.
 FROM redis:8.2-alpine@sha256:da23c2478319ceb4903857d77a2fd7aa5137d9e9d4c8165dafbacedac6403e95
-# Alpine v3.22 backport for CVE-2026-124709.
-RUN apk add --no-cache libssl3=3.5.9-r2 libcrypto3=3.5.9-r2
+# Alpine v3.22 backport for CVE-2026-124709 or later (lowest allowed version; see Dockerfile.api).
+RUN apk add --no-cache "libssl3>=3.5.10-r0" "libcrypto3>=3.5.10-r0"

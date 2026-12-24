@@ -14,7 +14,7 @@ export default async function SensorDetailPage({ params }: { params: Promise<{ i
   const t = getDictionary(await getLocale()).sensors;
   return (
     <ProtectedFrame path={`/sensors/${encodeURIComponent(id)}`}>
-      <PageHeading eyebrowIndex={t.eyebrow} eyebrow={t.eyebrowLabel} title={t.title} lead={t.lead} />
+      <PageHeading title={t.title} lead={t.lead} />
       <div className="mt-10">
         <SensorDetail id={id} labels={t} />
       </div>

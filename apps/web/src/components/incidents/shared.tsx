@@ -4,6 +4,7 @@ import { useEffect, useId, useState, type ComponentProps, type ReactNode } from 
 
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 import type { ApiFailure } from "@/lib/api";
+import { endpointName } from "@/lib/command-center";
 import type { SignalOrigin } from "@/lib/detections";
 import type { Severity, Status } from "@/lib/incidents";
 
@@ -95,12 +96,12 @@ export function CardSection({
 }) {
   const heading = useId();
   return (
-    <section aria-labelledby={heading} className="card-surface min-w-0 p-5 sm:p-6" data-testid={testId} id={id}>
-      <h2 id={heading} className="font-display text-xl font-semibold text-fg">
-        {title}
-      </h2>
-      {lead && <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted">{lead}</p>}
-      <div className="mt-4">{children}</div>
+    <section aria-labelledby={heading} className="cc-panel" data-testid={testId} id={id}>
+      <div className="cc-panel-head"><h2 id={heading}>{title}</h2></div>
+      <div className="cc-section-body">
+        {lead && <p className="cc-section-lead">{lead}</p>}
+        {children}
+      </div>
     </section>
   );
 }
@@ -181,7 +182,7 @@ export const LINK_BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-md border border-line-strong px-3 py-1.5 font-mono text-xs tracking-wide text-fg uppercase transition-colors hover:border-primary hover:text-primary";
 
 /** Flow description "src → dst:port" used in tables. */
-export function flowText(s: { src_ip: string; dst_ip: string | null; dst_port: number | null; domain: string | null }): string {
-  const target = s.domain ?? (s.dst_ip ? (s.dst_port !== null ? `${s.dst_ip}:${s.dst_port}` : s.dst_ip) : s.dst_port !== null ? `*:${s.dst_port}` : "—");
-  return `${s.src_ip} → ${target}`;
+export function flowText(s: { src_ip: string; dst_ip: string | null; dst_port: number | null; domain: string | null }, locale: string): string {
+  const target = s.domain ?? (s.dst_ip ? `${endpointName(s.dst_ip, locale)}${s.dst_port !== null ? `:${s.dst_port}` : ""}` : s.dst_port !== null ? `*:${s.dst_port}` : "—");
+  return `${endpointName(s.src_ip, locale)} → ${target}`;
 }

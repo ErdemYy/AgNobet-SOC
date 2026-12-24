@@ -123,9 +123,12 @@ describe("IndicatorDetailView", () => {
     expect(entries[3]).not.toHaveTextContent("kaynak:");
   });
 
-  it("shows an unknown timeline kind as its raw text rather than dropping it", async () => {
+  it("keeps an unknown timeline kind as a plain entry rather than dropping it", async () => {
     ui(route(IND_IP, () => json(200, { ...DETAIL, timeline: [{ time: "2026-11-01T00:00:00Z", kind: "something_new", provider_id: null }] })));
-    expect(await screen.findByTestId("timeline-entry")).toHaveTextContent("something_new");
+    const entry = await screen.findByTestId("timeline-entry");
+    expect(entry).toHaveTextContent(tr.intelligence.unknownValue);
+    expect(entry).not.toHaveTextContent("something_new");
+    expect(entry).toHaveAttribute("data-kind", "something_new");
   });
 
   it("shows an empty timeline note", async () => {

@@ -1,6 +1,7 @@
 import { Notice } from "@/components/ui/primitives";
 import type { Locale } from "@/i18n/config";
 import { ddosShadowLabels } from "@/i18n/ddos-shadow";
+import { codeText } from "@/lib/code-text";
 import type { CapacityTelemetry, DdosShadow, TargetWindow } from "@/lib/ddos-shadow";
 import { CapabilityBadge } from "./capability-badge";
 import { EvidenceReferences } from "./evidence-references";
@@ -48,17 +49,17 @@ export function DdosShadowCard({ data, locale, capacity }: {
       <div className="flex flex-wrap gap-2 font-mono text-xs">
         <span className="rounded border border-line px-2 py-1">{tr ? "ARAŞTIRMA" : "RESEARCH"}</span>
         {data.source === "live"
-          ? <span className="rounded border border-primary/40 bg-primary/10 px-2 py-1 text-primary">{tr ? "CANLI WI-FI" : "LIVE WI-FI"}</span>
+          ? <span className="rounded border border-primary/40 bg-primary/10 px-2 py-1 text-primary">{tr ? "Canlı ağ" : "Live network"}</span>
           : data.source === "lab_live"
-            ? <span className="rounded border border-line-strong bg-surface px-2 py-1" data-testid="ddos-shadow-lab">{tr ? "SANAL LAB · FİZİKSEL DEĞİL" : "VIRTUAL LAB · NOT PHYSICAL"}</span>
-            : <span className="rounded border border-line-strong bg-surface px-2 py-1">OFFLINE REPLAY</span>}
+            ? <span className="rounded border border-line-strong bg-surface px-2 py-1" data-testid="ddos-shadow-lab">{tr ? "İzole laboratuvar" : "Isolated lab"}</span>
+            : <span className="rounded border border-line-strong bg-surface px-2 py-1">{tr ? "Çevrimdışı kayıt" : "Offline recording"}</span>}
       </div>
     </div>
     <CapabilityBadge value={data.capability} locale={locale} />
     <div role="status" aria-atomic="true" data-testid={data.source === "live" ? "live-observation-status" : undefined}>
-      <Notice live={false} tone={candidate ? "warning" : "info"} testId="ddos-shadow-status">
-        <span className="block break-words font-mono text-xs">{data.status}</span>
-        {data.evaluationState && <code className="block wrap-anywhere text-xs text-muted">{data.evaluationState}</code>}
+      <Notice live={false} tone={candidate ? "warning" : "info"} testId="ddos-shadow-status" code={data.status}>
+        <strong className="block">{codeText(t.states, data.status, t.unknown)}</strong>
+        {data.evaluationState && <span className="block text-xs text-muted" data-code={data.evaluationState}>{codeText(t.states, data.evaluationState, t.unknown)}</span>}
         {explanation}
       </Notice>
     </div>
@@ -77,10 +78,9 @@ export function DdosShadowCard({ data, locale, capacity }: {
         ? <ul className="space-y-2">{data.baselines.map(baseline => <li key={baseline.target} className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="break-all font-mono">{baseline.target}</span>
           <span>{baseline.ready ? (tr ? "Hazır" : "Ready") : (tr ? "Isınıyor" : "Warming up")}</span>
-          {baseline.ready && <code className="text-xs text-muted">READY</code>}
           <span className="text-muted">{n(baseline.count)} / {n(data.minWarmupWindows)}</span>
           {baseline.frozen && <span className="text-muted">{tr ? "Sabitlendi" : "Frozen"}</span>}
-          {baseline.reliability && <code className="break-all text-xs text-muted">{baseline.reliability}</code>}
+          {baseline.reliability && <span className="text-xs text-muted" data-code={baseline.reliability}>{codeText(t.reliability, baseline.reliability, t.unknown)}</span>}
         </li>)}</ul>
         : <p className="text-muted">{tr ? "İlk hedef penceresi bekleniyor." : "Waiting for the first target window."}</p>}
       {data.baselines.some(baseline => baseline.ready) && <p className="text-muted">{t.ready}</p>}
@@ -91,13 +91,13 @@ export function DdosShadowCard({ data, locale, capacity }: {
       <dl className="flex flex-wrap gap-x-5 gap-y-2">
         {capacityMetrics.map(([label, value]) => <div key={label}><dt className="text-xs text-muted">{label}</dt><dd className="font-mono">{n(value)}</dd></div>)}
       </dl>
-      <p className="text-muted">{tr ? "Gözlem politikası" : "Observation policy"} · <code className="wrap-anywhere">{capacity.observationPolicy}</code></p>
+      <p className="text-muted">{tr ? "Gözlem politikası" : "Observation policy"} · <span data-code={capacity.observationPolicy}>{codeText(t.policy, capacity.observationPolicy, t.unknown)}</span></p>
       {capacity.observationPolicy === "strict_complete_flows_only" && <p className="text-muted">{t.completeFlows}</p>}
-      {capacity.natSourceCountUncertain && <p className="text-muted"><code className="wrap-anywhere text-xs">natSourceCountUncertain</code> · {t.natUncertain}</p>}
+      {capacity.natSourceCountUncertain && <p className="text-muted">{t.natUncertain}</p>}
     </div>}
-    <p className="wrap-anywhere text-xs text-muted">
+    <p className="wrap-anywhere text-xs text-muted" data-testid="ddos-shadow-model" data-validation={data.validation ?? undefined} data-calibration={data.calibrationStatus ?? undefined}>
       {[data.detectorName, data.modelVersion && `${tr ? "Model sürümü" : "Model version"} ${data.modelVersion}`,
-        data.validation, data.calibrationStatus].filter(Boolean).join(" · ")}
+        data.validation && codeText(t.validation, data.validation, t.unknown), data.calibrationStatus && codeText(t.validation, data.calibrationStatus, t.unknown)].filter(Boolean).join(" · ")}
     </p>
     {data.validation === "research_shadow_only" && <p className="text-sm text-muted">{t.researchOnly}</p>}
     {data.transitions.length > 0 && <details className="space-y-3 border-t border-line pt-3 text-sm" data-testid="shadow-transitions">
@@ -106,9 +106,9 @@ export function DdosShadowCard({ data, locale, capacity }: {
         {data.transitions.map(row => <li key={row.milestone} className="min-w-0 space-y-1 rounded-md border border-line p-3" data-milestone={row.milestone}>
           <p className="font-medium">{t.milestones[row.milestone]}</p>
           <p className="wrap-anywhere text-xs text-muted"><time dateTime={row.timestamp}>{row.timestamp}</time> · {row.target}</p>
-          {row.baselineCount !== null && <p className="text-xs">{n(row.baselineCount)} / {n(data.minWarmupWindows)} · {row.ready ? "READY" : (tr ? "Isınıyor" : "Warming up")}</p>}
+          {row.baselineCount !== null && <p className="text-xs">{n(row.baselineCount)} / {n(data.minWarmupWindows)} · {row.ready ? (tr ? "Hazır" : "Ready") : (tr ? "Isınıyor" : "Warming up")}</p>}
           <p className="text-xs">{tr ? "Araştırma skoru / eşik" : "Research score / threshold"} · {n(row.score, 4)} / {n(row.threshold, 4)}</p>
-          {row.abstentionReason && <code className="block wrap-anywhere text-xs">{row.abstentionReason}</code>}
+          {row.abstentionReason && <p className="text-xs text-muted" data-code={row.abstentionReason}>{codeText(t.states, row.abstentionReason, t.unknown)}</p>}
           {row.candidate && <p className="text-xs text-warning">{t.candidate}</p>}
           <EvidenceReferences locale={locale} fields={[
             { label: t.evidenceId, value: row.evidenceId },
@@ -126,7 +126,7 @@ export function DdosShadowCard({ data, locale, capacity }: {
         {data.observations.map(row => <li key={row.eventId} className="space-y-1 rounded-md border border-line p-3">
           <p className="wrap-anywhere"><time dateTime={row.timestamp}>{row.timestamp}</time> · {row.targets.join(", ") || "—"}</p>
           {row.score !== null && <p>{tr ? "Araştırma skoru" : "Research score"} · {n(row.score, 4)}</p>}
-          {row.abstentionReason && <code className="block wrap-anywhere text-xs">{row.abstentionReason}</code>}
+          {row.abstentionReason && <p className="text-xs text-muted" data-code={row.abstentionReason}>{codeText(t.states, row.abstentionReason, t.unknown)}</p>}
           {row.incomplete && <p className="text-xs text-warning">{tr ? "Eksik gözlem" : "Incomplete observation"}</p>}
           <EvidenceReferences locale={locale} fields={[
             { label: t.observationId, value: row.eventId },
@@ -138,7 +138,7 @@ export function DdosShadowCard({ data, locale, capacity }: {
       </ul> : <p className="text-muted">{tr ? "Pencere kanıtı henüz yok." : "No window evidence yet."}</p>}
     </details>
     {!capacity?.natSourceCountUncertain && data.observations.some(row => row.natUncertain) &&
-      <p className="text-xs text-muted"><code className="wrap-anywhere">natSourceCountUncertain</code> · {t.natUncertain}</p>}
+      <p className="text-xs text-muted">{t.natUncertain}</p>}
   </section>;
 }
 

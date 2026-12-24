@@ -26,7 +26,7 @@ export function StatusPill({ labels }: { labels: StatusLabels }) {
   return (
     <Link
       href="/#durum"
-      className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5 font-mono text-[11px] tracking-wide text-fg uppercase transition-colors hover:border-line-strong"
+      className="touch-target group inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5 font-mono text-[11px] tracking-wide text-fg uppercase transition-colors hover:border-line-strong"
       aria-label={`${labels.indicatorLabel}: ${text}`}
       data-testid="status-pill"
       data-state={health.state}

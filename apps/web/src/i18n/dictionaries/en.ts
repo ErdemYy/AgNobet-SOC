@@ -93,12 +93,14 @@ export const en: Dictionary = {
       mismatch: "Interface and server versions differ: the installation may be mixed or incomplete. Extract the package again.",
     },
     restrictionsTitle: "Capabilities off by design",
+    unknownRestriction: "Unrecognized restriction",
+    unknownWarning: "Unrecognized security warning",
     restrictions: {
       suricata_live_engine_blocked: "Live Suricata engine off (verified offline output only)",
       zeek_live_engine_blocked: "Live Zeek engine off (verified offline output only)",
       production_ids_blocked: "Production IDS readiness blocked (disk quota, isolation and RAM gates)",
-      offline_replay_catalog_unavailable: "Offline replay catalogue not present in this installation",
-      offline_replay_catalog_invalid: "Offline replay catalogue failed its integrity check",
+      offline_replay_catalog_unavailable: "Offline recording catalogue not present in this installation",
+      offline_replay_catalog_invalid: "Offline recording catalogue failed its integrity check",
       flow_features_unavailable: "No flow feature counters; DDoS Shadow Mode windows are not produced",
     },
     warningsTitle: "Security warnings",
@@ -120,10 +122,10 @@ export const en: Dictionary = {
     noTraffic: "No traffic stream: Phase 0 shows neither real nor simulated event feeds.",
   },
   telemetry: {
+    unknownValue: "Unrecognized value",
     metaTitle: "Telemetry — AğNöbet",
     metaDescription:
       "Normalised network observations produced by offline Suricata and Zeek analysis of PCAP recordings.",
-    eyebrow: "Phase 1 · Offline PCAP analysis",
     title: "Telemetry",
     lead: "This page shows normalised observations produced by analysing a PCAP recording offline with Suricata and Zeek. It is not a live network feed; every value shown comes from a real API response.",
     scopeNote:
@@ -334,7 +336,7 @@ export const en: Dictionary = {
     },
   },
   footer: {
-    tagline: "Watch your network. Discover threats. Stay secure.",
+    tagline: "Watch your network and review threats.",
     build: "Build",
     notice: "Local development build · Not ready for production use.",
   },

@@ -1,0 +1,58 @@
+{
+ "schema": "agnobet-shortcut-trial-v1",
+ "date": "2026-12-24",
+ "zipSha256": "935edabdbf599d372f73dc78c26ceb7464434a9320733a158b1f98b59625a904",
+ "foundByThisTrial": "With the first package of the day (0722b53f...) the window closed at once: cmd.exe /C dropped the outer quotes. Fixed in ac0a153.",
+ "label": "temporary desktop and profile; UAC prompt not covered",
+ "steps": {
+  "written": {
+   "file": "AğNöbet 2.0.lnk",
+   "runAsAdministrator": true,
+   "targetIsPackage": true,
+   "profileInArguments": true,
+   "icon": true
+  },
+  "firstStart": {
+   "version": "2.0.0-rc.5",
+   "seconds": 10.8,
+   "processes": [
+    "cmd.exe",
+    "node.exe",
+    "python.exe"
+   ],
+   "profileCreated": true
+  },
+  "secondClick": {
+   "stillAnswers": true,
+   "processes": [
+    "cmd.exe",
+    "node.exe",
+    "python.exe"
+   ]
+  },
+  "ctrlC": {
+   "portsFree": true,
+   "seconds": 4.1
+  },
+  "reopened": {
+   "seconds": 1.9,
+   "signedIn": true,
+   "monitoring": "idle"
+  },
+  "closedFromInterface": {
+   "status": 204,
+   "seconds": 4.8,
+   "processesLeft": []
+  },
+  "portTaken": {
+   "nothingStarted": true,
+   "windowWaits": true,
+   "otherProgramKept": true
+  },
+  "afterConflict": {
+   "samePasswordWorks": true,
+   "status": 204
+  }
+ },
+ "personalFilesUnchanged": true
+}

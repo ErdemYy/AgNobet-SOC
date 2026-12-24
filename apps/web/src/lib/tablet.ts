@@ -1,6 +1,10 @@
 import type { RequestFn } from "./api";
 import { bool, isRec, num, str } from "./validate";
 
+/** `PORT` in deploy/professional-live/tablet_bridge.py. The PC itself is always on loopback, so this address means a paired tablet. */
+export const TABLET_PORT = "47643";
+export const isTabletAddress = ({ protocol, port }: Pick<Location, "protocol" | "port">): boolean => protocol === "https:" && port === TABLET_PORT;
+
 /** Status of the read-only tablet bridge (GET /api/v1/admin/tablet). */
 export interface TabletStatus {
   running: boolean;

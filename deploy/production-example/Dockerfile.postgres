@@ -3,5 +3,5 @@ FROM postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072
 # gosu is used only by the upstream root-to-postgres entrypoint branch.
 # This image requires an already provisioned UID-70 data directory instead.
 RUN rm /usr/local/bin/gosu \
-    && apk add --no-cache libxml2=2.13.9-r5
+    && apk add --no-cache "libxml2>=2.13.9-r5"
 USER 70:70

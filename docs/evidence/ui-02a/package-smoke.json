@@ -1,0 +1,94 @@
+{
+  "mode": "smoke",
+  "starterIntegrity": "0x3000",
+  "productProcesses": [
+    {
+      "name": "conhost.exe",
+      "integrity": "0x3000"
+    },
+    {
+      "name": "node.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "python.exe",
+      "integrity": "0x3000"
+    }
+  ],
+  "driverProcesses": [
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "conhost.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "node.exe",
+      "integrity": "0x2000"
+    }
+  ],
+  "driver": {
+    "ok": true,
+    "checks": {
+      "integrity": "medium",
+      "externalRequests": 0,
+      "preregistration": {
+        "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+        "id": "agnobet-lab-preregistration-v1/final-2",
+        "status": "final",
+        "sealed": true
+      },
+      "archive": {
+        "ok": true,
+        "runs": 0
+      },
+      "labIdle": true,
+      "capture": "idle",
+      "physicalEnabled": false,
+      "autoStart": false,
+      "clockSource": "perf_counter",
+      "alerts": 0,
+      "stopWhileIdle": 200,
+      "analyst": {
+        "role": "analyst",
+        "rest": 200,
+        "adminUsers": 403,
+        "physicalSetting": 403,
+        "labStop": 403,
+        "shutdown": 403
+      },
+      "sseAnalyst": 2,
+      "sseAdmin": 2,
+      "adminUsers": 2,
+      "models": [
+        {
+          "id": "flow-bro-2026.11.1",
+          "integrity": "verified"
+        },
+        {
+          "id": "flow-csv-2026.11.1",
+          "integrity": "verified"
+        }
+      ]
+    },
+    "shutdown": 204
+  },
+  "driverExit": 0,
+  "productExit": 0,
+  "separated": true,
+  "ok": true
+}

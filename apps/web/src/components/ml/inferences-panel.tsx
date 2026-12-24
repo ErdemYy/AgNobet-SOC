@@ -59,7 +59,7 @@ function columns(labels: MlLabels): Column<InferenceItem>[] {
           <OutcomeChip outcome={r.outcome} labels={labels} />
           {r.reason && (
             <span className="max-w-xs text-right text-[11px] leading-snug text-muted md:text-left" data-testid="inference-reason">
-              {labelFor(labels.reasons, r.reason)}
+              {labelFor(labels.reasons, r.reason, labels.unknownValue)}
             </span>
           )}
         </span>

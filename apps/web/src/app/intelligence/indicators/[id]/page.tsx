@@ -15,7 +15,7 @@ export default async function IndicatorDetailPage({ params }: { params: Promise<
   const t = getDictionary(locale).intelligence;
   return (
     <ProtectedFrame path={`/intelligence/indicators/${encodeURIComponent(id)}`}>
-      <PageHeading eyebrowIndex={t.detail.eyebrow} eyebrow={t.detail.eyebrowLabel} title={t.detail.pageTitle} lead={t.detail.pageLead} />
+      <PageHeading title={t.detail.pageTitle} lead={t.detail.pageLead} />
       <div className="mt-10">
         <IndicatorDetailView id={id} labels={t} locale={locale} />
       </div>

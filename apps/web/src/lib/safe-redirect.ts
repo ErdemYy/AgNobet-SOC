@@ -7,10 +7,10 @@
 /** Name of the session cookie set by the API (`__Host-` prefix: Secure, Path=/, no Domain). */
 export const SESSION_COOKIE = "__Host-agnobet_session";
 
-export const DEFAULT_AFTER_LOGIN = "/telemetry";
+export const DEFAULT_AFTER_LOGIN = "/command-center";
 
 /** Routes that require a session (the proxy redirects anonymous visitors from these). */
-export const PROTECTED_PREFIXES = ["/orbital", "/overview", "/telemetry", "/detections", "/incidents", "/intelligence", "/ml", "/sensors", "/admin", "/live", "/model-lab", "/demo"] as const;
+export const PROTECTED_PREFIXES = ["/command-center", "/welcome", "/orbital", "/overview", "/telemetry", "/detections", "/incidents", "/intelligence", "/ml", "/sensors", "/admin", "/live", "/model-lab", "/demo"] as const;
 
 export function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));

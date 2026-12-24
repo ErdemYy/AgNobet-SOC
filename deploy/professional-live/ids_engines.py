@@ -112,6 +112,14 @@ def zeek_health() -> dict:
     return base | {"state": "ready", "reason": None}
 
 
+def zeek_installed() -> bool:
+    """Only the registry entry; ``zeek_health`` also asks about Docker Desktop, which is slower."""
+    try:
+        return wz is not None and wz.installed() is not None
+    except OSError:
+        return False
+
+
 def health() -> dict:
     return {"engines": {"suricata": suricata_health(), "zeek": zeek_health()},
             "checked_at": soc_engine.datetime.now(soc_engine.UTC).isoformat().replace("+00:00", "Z"),

@@ -4,34 +4,35 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
+import { codeText } from "@/lib/code-text";
 import { errorMessage } from "@/lib/error-messages";
 import { format, formatDateTime } from "@/lib/format";
 import { getIncident, isNotFound, isUnavailable, isUuid, summaryOf, titleOf, type IncidentDetail, type UserRef } from "@/lib/incidents";
 
+import { Icon } from "@/components/shell/icons";
+
 import { Skeleton } from "../telemetry/shared";
-import { Notice } from "../ui/primitives";
+import { SeverityPill, StatePanel } from "../ui/cc-module";
 import { ActionsPanel } from "./actions-panel";
 import { EntitiesSection, MitreSection, SignalsSection } from "./detail-sections";
 import { EvidenceSection } from "./evidence-panel";
 import { RiskBreakdown } from "./risk-breakdown";
-import { FailurePanel, LINK_BUTTON, OriginBadge, riskText, SeverityChip, StatusChip, type IncidentLabels, type Load } from "./shared";
+import { OriginBadge, StatusChip, type IncidentLabels, type Load } from "./shared";
 import { TimelineSection } from "./timeline";
 
 function Fact({ label, children, testId }: { label: string; children: ReactNode; testId?: string }) {
   return (
-    <div className="min-w-0">
-      <dt className="font-mono text-[10px] tracking-widest text-muted uppercase">{label}</dt>
-      <dd className="mt-1 text-sm break-words text-fg" data-testid={testId}>
-        {children}
-      </dd>
+    <div>
+      <dt>{label}</dt>
+      <dd data-testid={testId}>{children}</dd>
     </div>
   );
 }
 
 function BackLink({ labels, href }: { labels: IncidentLabels; href: string }) {
   return (
-    <Link href={href} className={LINK_BUTTON} data-testid="incident-back">
-      <span aria-hidden>←</span> {labels.detail.back}
+    <Link href={href} className="cc-button" data-size="sm" data-testid="incident-back">
+      <Icon name="chevron" size={14} className="cc-flip" />{labels.detail.back}
     </Link>
   );
 }
@@ -39,107 +40,84 @@ function BackLink({ labels, href }: { labels: IncidentLabels; href: string }) {
 function NotFound({ labels, backHref }: { labels: IncidentLabels; backHref: string }) {
   const t = labels.detail;
   return (
-    <div className="space-y-6" data-testid="incident-state" data-state="not_found">
-      <div className="card-surface p-6 sm:p-8" role="status" data-testid="incident-not-found">
-        <p className="font-display text-xl font-semibold text-fg">{t.notFoundTitle}</p>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{t.notFoundBody}</p>
-      </div>
-      <BackLink labels={labels} href={backHref} />
+    <div className="cc-module" data-testid="incident-state" data-state="not_found">
+      <StatePanel tone="empty" icon="search" testId="incident-not-found" title={t.notFoundTitle} body={t.notFoundBody}
+        action={<BackLink labels={labels} href={backHref} />} />
     </div>
   );
 }
 
+/** Case header, most important first: what it is, then status, risk and evidence side by side, then the dates. */
 function Header({ detail, labels, locale }: { detail: IncidentDetail; labels: IncidentLabels; locale: string }) {
   const t = labels.detail;
-  const rules = labels.rules as Record<string, string>;
   return (
-    <header className="card-surface p-5 sm:p-6" data-testid="incident-header">
-      <div className="flex flex-wrap items-center gap-2">
-        <StatusChip status={detail.status} labels={labels} />
-        <SeverityChip severity={detail.severity} labels={labels} />
-        {detail.severity_overridden && (
-          <span className="font-mono text-[11px] text-warning" data-testid="incident-overridden">
-            {labels.overriddenBadge} · {format(t.computedSeverity, { severity: labels.severity[detail.computed_severity] })}
-          </span>
-        )}
-        <OriginBadge origin={detail.origin} labels={labels} />
-        <span className="ml-auto font-mono text-[10px] text-muted" data-testid="incident-version" title="expected_version">
-          {format(t.version, { n: detail.version })}
-        </span>
+    <header className="cc-panel cc-case" data-testid="incident-header">
+      <div className="cc-case-main">
+        <div className="cc-case-tags">
+          <SeverityPill severity={detail.severity} label={labels.severity[detail.severity]} testId="incident-severity" />
+          <span className="cc-chip" data-code={detail.rule_id}>{codeText(labels.rules, detail.rule_id, labels.unknownValue)}</span>
+          <OriginBadge origin={detail.origin} labels={labels} />
+          {detail.severity_overridden && (
+            <span className="cc-case-override" data-testid="incident-overridden">
+              {labels.overriddenBadge} · {format(t.computedSeverity, { severity: labels.severity[detail.computed_severity] })}
+            </span>
+          )}
+        </div>
+        <h2 data-testid="incident-title">{titleOf(detail, locale)}</h2>
+        <p className="cc-case-summary" data-testid="incident-summary">{summaryOf(detail, locale)}</p>
       </div>
 
-      <h2 className="mt-4 font-display text-2xl leading-snug font-semibold tracking-tight text-balance text-fg sm:text-3xl [overflow-wrap:anywhere]" data-testid="incident-title">
-        {titleOf(detail, locale)}
-      </h2>
-      <p className="mt-1.5 font-mono text-xs text-muted [overflow-wrap:anywhere]">{rules[detail.rule_id] ?? detail.rule_id}</p>
-
-      <p className="mt-4 max-w-4xl text-sm leading-relaxed text-fg [overflow-wrap:anywhere]" data-testid="incident-summary">
-        {summaryOf(detail, locale)}
-      </p>
-      <p className="mt-2 font-mono text-[11px] text-muted [overflow-wrap:anywhere]" data-testid="incident-basis">
-        {t.basisLabel}: {format(t.basis, { rule: detail.rule_id, ruleVersion: detail.rule_version, config: detail.config_version })}
-      </p>
-
-      <dl className="mt-6 grid gap-x-6 gap-y-4 border-t border-line pt-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Fact label={t.riskScore} testId="incident-risk">
-          <span className="font-display text-2xl font-semibold">{riskText(detail.risk_score, labels)}</span>
+      <dl className="cc-case-key">
+        <Fact label={t.statusLabel}>
+          <StatusChip status={detail.status} labels={labels} />
+          <span className="cc-cell-note" data-testid="incident-assignee">{detail.assignee ? detail.assignee.display_name : labels.unassigned}</span>
         </Fact>
-        <Fact label={t.evidenceStrength} testId="incident-evidence-strength">
-          <span className="font-mono">
-            {detail.evidence_strength.toFixed(2)} · {labels.heuristic}
-          </span>
+        <Fact label={t.riskScore}>
+          <span className="cc-case-value" data-severity={detail.severity} data-testid="incident-risk">{detail.risk_score.toFixed(1)}<small> · {labels.heuristic}</small></span>
         </Fact>
-        <Fact label={t.anchor} testId="incident-anchor">
-          <span className="font-mono text-xs break-all">{detail.anchor_ip}</span>
+        <Fact label={t.evidenceStrength}>
+          <span className="cc-case-value" data-testid="incident-evidence-strength">{detail.evidence_strength.toFixed(2)}<small> · {labels.heuristic}</small></span>
         </Fact>
-        <Fact label={t.assignee} testId="incident-assignee">
-          {detail.assignee ? detail.assignee.display_name : <span className="text-muted">{labels.unassigned}</span>}
-        </Fact>
-        <Fact label={t.observed}>
-          <span className="font-mono text-xs">
-            {formatDateTime(detail.first_observed_at)}
-            <br />→ {formatDateTime(detail.last_observed_at)}
-          </span>
-        </Fact>
-        <Fact label={t.created}>
-          <span className="font-mono text-xs">{formatDateTime(detail.created_at)}</span>
-        </Fact>
-        <Fact label={t.updated}>
-          <span className="font-mono text-xs">{formatDateTime(detail.updated_at)}</span>
-        </Fact>
+        <Fact label={t.anchor} testId="incident-anchor"><span className="font-mono">{detail.anchor_ip}</span></Fact>
         <Fact label={t.disposition} testId="incident-disposition">
           {detail.disposition ? (
             <>
               {labels.dispositions[detail.disposition]}
               {detail.disposition_by && detail.disposition_at && (
-                <span className="mt-0.5 block text-xs text-muted">
+                <span className="cc-cell-note">
                   {format(t.dispositionBy, { who: detail.disposition_by.display_name, when: formatDateTime(detail.disposition_at) })}
                 </span>
               )}
             </>
-          ) : (
-            <span className="text-muted">{t.dispositionNone}</span>
-          )}
+          ) : <span className="text-muted">{t.dispositionNone}</span>}
         </Fact>
-        {detail.resolved_at && (
-          <Fact label={t.resolvedAt}>
-            <span className="font-mono text-xs">{formatDateTime(detail.resolved_at)}</span>
-          </Fact>
-        )}
-        {detail.closed_at && (
-          <Fact label={t.closedAt}>
-            <span className="font-mono text-xs">{formatDateTime(detail.closed_at)}</span>
-          </Fact>
-        )}
+      </dl>
+
+      <dl className="cc-case-times" aria-label={t.times}>
+        <Fact label={t.observed}>{formatDateTime(detail.first_observed_at)} → {formatDateTime(detail.last_observed_at)}</Fact>
+        <Fact label={t.created}>{formatDateTime(detail.created_at)}</Fact>
+        <Fact label={t.updated}>{formatDateTime(detail.updated_at)}</Fact>
+        {detail.resolved_at && <Fact label={t.resolvedAt}>{formatDateTime(detail.resolved_at)}</Fact>}
+        {detail.closed_at && <Fact label={t.closedAt}>{formatDateTime(detail.closed_at)}</Fact>}
         {detail.closure_reason && (
-          <Fact label={t.closureReason} testId="incident-closure-reason">
-            <span className="whitespace-pre-wrap">{detail.closure_reason}</span>
-          </Fact>
+          <Fact label={t.closureReason} testId="incident-closure-reason"><span className="whitespace-pre-wrap">{detail.closure_reason}</span></Fact>
         )}
       </dl>
-      {detail.disposition && <p className="mt-4 text-xs leading-relaxed text-muted">{t.dispositionNote}</p>}
+      <p className="cc-case-foot">
+        <span data-testid="incident-basis" data-code={detail.rule_id}>{t.basisLabel}: {format(t.basis, { rule: codeText(labels.rules, detail.rule_id, labels.unknownValue), ruleVersion: detail.rule_version, config: detail.config_version })}</span>
+        <span data-testid="incident-version">{format(t.version, { n: detail.version })}</span>
+        {detail.disposition && <span>{t.dispositionNote}</span>}
+      </p>
     </header>
   );
+}
+
+/** Jump links in investigation order; the targets keep clear of the fixed top bar through scroll-padding. */
+function SectionNav({ labels }: { labels: IncidentLabels }) {
+  const items = [["risk", labels.risk.title], ["signals", labels.signals.title], ["evidence", labels.evidence.title], ["timeline", labels.timeline.title]] as const;
+  return <nav className="cc-section-nav" aria-label={labels.detail.sections} data-testid="incident-sections">
+    {items.map(([id, label]) => <a key={id} href={`#incident-${id}`}>{label}</a>)}
+  </nav>;
 }
 
 type DetailProps = { id: string; labels: IncidentLabels; locale: string; backHref?: string };
@@ -197,16 +175,12 @@ function Loaded({ id, labels, locale, backHref }: DetailProps & { backHref: stri
     if (isNotFound(f)) return <NotFound labels={labels} backHref={backHref} />;
     const unavailable = isUnavailable(f);
     return (
-      <div className="space-y-6" data-testid="incident-state" data-state="error">
-        <FailurePanel
-          testId={unavailable ? "incident-unavailable" : "incident-error"}
+      <div className="cc-module" data-testid="incident-state" data-state="error">
+        <StatePanel tone="error" icon="alert" testId={unavailable ? "incident-unavailable" : "incident-error"}
           title={unavailable ? t.unavailableTitle : t.errorTitle}
           body={unavailable ? t.unavailableBody : errorMessage(labels.errors, f)}
-          retryLabel={t.retry}
-          retryTestId="incident-retry"
-          onRetry={retry}
-        />
-        <BackLink labels={labels} href={backHref} />
+          action={<button type="button" className="cc-button" onClick={retry} data-testid="incident-retry"><Icon name="refresh" size={14} />{t.retry}</button>} />
+        <div><BackLink labels={labels} href={backHref} /></div>
       </div>
     );
   }
@@ -215,45 +189,45 @@ function Loaded({ id, labels, locale, backHref }: DetailProps & { backHref: stri
   const known: UserRef[] = [detail.assignee, detail.disposition_by].filter((u): u is UserRef => u !== null);
 
   return (
-    <div className="space-y-6" data-testid="incident-state" data-state="ready" data-version={detail.version}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="cc-module" data-testid="incident-state" data-state="ready" data-version={detail.version}>
+      <div className="cc-case-bar">
         <BackLink labels={labels} href={backHref} />
+        <SectionNav labels={labels} />
+        <Link href={`/orbital?incident=${detail.id}`} className="cc-button" data-size="sm" data-testid="incident-orbital-link"><Icon name="orbit" size={14} />{t.orbital}</Link>
       </div>
 
-      <Notice tone="info" testId="incident-not-compromise" live={false}>
-        {t.notCompromise}
-      </Notice>
+      <div className="cc-banner">
+        <Icon name="info" size={20} /><div className="min-w-0"><p data-testid="incident-not-compromise">{t.notCompromise}</p></div>
+      </div>
       {detail.is_synthetic && (
-        <Notice tone="warning" testId="incident-lab-note" live={false}>
-          {labels.labNote}
-        </Notice>
+        <div className="cc-banner" data-tone="lab" data-testid="incident-lab-note">
+          <Icon name="flask" size={20} /><div className="min-w-0"><p>{labels.labNote}</p></div>
+        </div>
       )}
 
       <Header detail={detail} labels={labels} locale={locale} />
-      <Link href={`/orbital?incident=${detail.id}`} className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 text-sm text-primary" data-testid="incident-orbital-link">{t.orbital} ↗</Link>
 
       {detail.related_incident_id && (
-        <Notice tone="info" testId="incident-related" live={false}>
-          <span className="font-medium">{t.relatedIncident}.</span> {t.relatedIncidentBody}{" "}
-          <Link href={`/incidents/${detail.related_incident_id}`} className="text-primary underline underline-offset-2" data-testid="incident-related-link">
-            {t.relatedOpen}
-          </Link>
-        </Notice>
+        <div className="cc-banner" data-testid="incident-related">
+          <Icon name="history" size={20} />
+          <div className="min-w-0"><p><span className="text-fg">{t.relatedIncident}.</span> {t.relatedIncidentBody}{" "}
+            <Link href={`/incidents/${detail.related_incident_id}`} className="cc-link" data-testid="incident-related-link">{t.relatedOpen}</Link></p></div>
+        </div>
       )}
 
-      <div className="soc-investigation grid gap-6 xl:grid-cols-[minmax(0,1fr)_23rem] xl:items-start">
-        <aside className="min-w-0 xl:col-start-2 xl:row-start-1">
+      <div className="soc-investigation grid gap-3 min-[1440px]:grid-cols-[minmax(0,1fr)_22rem] min-[1440px]:items-start">
+        <aside className="min-w-0 min-[1440px]:col-start-2 min-[1440px]:row-start-1">
           <ActionsPanel detail={detail} labels={labels} conflict={conflict} onReload={reload} onUpdated={onUpdated} onConflict={onConflict} onNoteAdded={onNoteAdded} />
         </aside>
-        <div className="min-w-0 space-y-6 xl:col-start-1 xl:row-start-1">
+        <div className="grid min-w-0 gap-3 min-[1440px]:col-start-1 min-[1440px]:row-start-1">
           <RiskBreakdown detail={detail} labels={labels} locale={locale} />
           <SignalsSection detail={detail} labels={labels} locale={locale} />
-          <div className="grid gap-6 lg:grid-cols-2">
+          <EvidenceSection id={id} reloadKey={reloadKey} labels={labels} locale={locale} />
+          <TimelineSection id={id} reloadKey={timelineKey} labels={labels} locale={locale} known={known} />
+          <div className="grid gap-3 lg:grid-cols-2">
             <EntitiesSection detail={detail} labels={labels} />
             <MitreSection detail={detail} labels={labels} />
           </div>
-          <TimelineSection id={id} reloadKey={timelineKey} labels={labels} locale={locale} known={known} />
-          <EvidenceSection id={id} reloadKey={reloadKey} labels={labels} locale={locale} />
         </div>
       </div>
     </div>

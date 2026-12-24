@@ -5,7 +5,7 @@ import { isRec } from "@/lib/validate";
 const labels = {
   verified_live: ["Doğrulanmış canlı tespit", "Verified live detection"],
   live_research_shadow: ["Canlı araştırma · Gölge mod", "Live research · Shadow mode"],
-  lab_research_shadow: ["Sanal lab araştırması · Gölge mod · Fiziksel değil", "Virtual lab research · Shadow mode · Not physical"],
+  lab_research_shadow: ["İzole laboratuvar araştırması · Gölge mod", "Isolated lab research · Shadow mode"],
   offline_verified: ["Çevrimdışı doğrulanmış bulgu", "Verified offline finding"],
   offline_research: ["Çevrimdışı araştırma", "Offline research"],
   ids_signature: ["IDS imzası", "IDS signature"],

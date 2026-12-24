@@ -1,0 +1,809 @@
+{
+ "schema": "agnobet-ui02b2-engine-parity-v1",
+ "oldEngine": "3ee89d5",
+ "note": "No independent labels. Equal behaviour, not detection success.",
+ "inputs": {
+  "hide_and_seek": {
+   "packets": 1686291,
+   "signals": 286,
+   "decisions": {
+    "alerted": 44,
+    "merged": 242
+   },
+   "capacityEvents": 294,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  },
+  "muhstik": {
+   "packets": 496959,
+   "signals": 1435,
+   "decisions": {
+    "alerted": 93,
+    "merged": 1342
+   },
+   "capacityEvents": 0,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  },
+  "hakai": {
+   "packets": 23623,
+   "signals": 256,
+   "decisions": {
+    "alerted": 2,
+    "merged": 254
+   },
+   "capacityEvents": 0,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  },
+  "torii": {
+   "packets": 50156,
+   "signals": 0,
+   "decisions": {},
+   "capacityEvents": 0,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  },
+  "mirai": {
+   "packets": 233865,
+   "signals": 27,
+   "decisions": {
+    "alerted": 18,
+    "merged": 9
+   },
+   "capacityEvents": 0,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  },
+  "hue_bridge": {
+   "packets": 21664,
+   "signals": 3,
+   "decisions": {
+    "alerted": 2,
+    "merged": 1
+   },
+   "capacityEvents": 0,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  },
+  "echo_dot": {
+   "packets": 398312,
+   "signals": 0,
+   "decisions": {},
+   "capacityEvents": 0,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  },
+  "connection_spray": {
+   "packets": 390000,
+   "signals": 3,
+   "decisions": {
+    "abstained": 3
+   },
+   "capacityEvents": 2389442,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  },
+  "spoofed_udp": {
+   "packets": 400000,
+   "signals": 4,
+   "decisions": {
+    "alerted": 4
+   },
+   "capacityEvents": 960157,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  },
+  "pressure_then_quiet": {
+   "packets": 428000,
+   "signals": 40,
+   "decisions": {
+    "abstained": 6,
+    "alerted": 1,
+    "merged": 33
+   },
+   "capacityEvents": 1910980,
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   },
+   "rowsEqual": true
+  }
+ },
+ "constructedLabInputs": {
+  "inputs": 23,
+  "signals": 10,
+  "withCapacityLoss": 0,
+  "different": []
+ },
+ "cost": {
+  "note": "Offline, one process at a time, one computer. Not a live capture capacity.",
+  "inputs": {
+   "muhstik": {
+    "old": [
+     {
+      "packetsPerSecondInEngine": 18453,
+      "microsecondsPerPacket": 54.19,
+      "cpuSeconds": 28.4,
+      "wallSeconds": 28.5,
+      "p50us": 49,
+      "p95us": 66,
+      "p99us": 128,
+      "longestMs": 66.4,
+      "rssStartMiB": 39,
+      "rssMeanMiB": 65,
+      "rssPeakMiB": 83,
+      "rssEndMiB": 83,
+      "rssByTenthMiB": [
+       39,
+       47,
+       52,
+       57,
+       61,
+       66,
+       70,
+       75,
+       78,
+       82,
+       83
+      ],
+      "largestTables": {
+       "payload_memory": 6038,
+       "portscan_behavior": 136,
+       "auth_abuse_rate": 339,
+       "beacon_periodicity": 62,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 286,
+       "single_source_flood": 70,
+       "udp_icmp_flood": 276,
+       "udp_icmp_flood.initiator": 6,
+       "distributed_flood": 167,
+       "distributed_flood.contacted": 50000
+      }
+     },
+     {
+      "packetsPerSecondInEngine": 18760,
+      "microsecondsPerPacket": 53.3,
+      "cpuSeconds": 27.9,
+      "wallSeconds": 28.0,
+      "p50us": 48,
+      "p95us": 65,
+      "p99us": 125,
+      "longestMs": 65.8,
+      "rssStartMiB": 38,
+      "rssMeanMiB": 65,
+      "rssPeakMiB": 83,
+      "rssEndMiB": 83,
+      "rssByTenthMiB": [
+       38,
+       47,
+       52,
+       57,
+       61,
+       65,
+       69,
+       75,
+       78,
+       81,
+       83
+      ],
+      "largestTables": {
+       "payload_memory": 6038,
+       "portscan_behavior": 136,
+       "auth_abuse_rate": 339,
+       "beacon_periodicity": 62,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 286,
+       "single_source_flood": 70,
+       "udp_icmp_flood": 276,
+       "udp_icmp_flood.initiator": 6,
+       "distributed_flood": 167,
+       "distributed_flood.contacted": 50000
+      }
+     }
+    ],
+    "new": [
+     {
+      "packetsPerSecondInEngine": 18635,
+      "microsecondsPerPacket": 53.66,
+      "cpuSeconds": 28.1,
+      "wallSeconds": 28.2,
+      "p50us": 49,
+      "p95us": 66,
+      "p99us": 127,
+      "longestMs": 65.0,
+      "rssStartMiB": 36,
+      "rssMeanMiB": 64,
+      "rssPeakMiB": 82,
+      "rssEndMiB": 82,
+      "rssByTenthMiB": [
+       36,
+       46,
+       51,
+       56,
+       60,
+       64,
+       68,
+       74,
+       77,
+       81,
+       82
+      ],
+      "largestTables": {
+       "payload_memory": 6038,
+       "portscan_behavior": 136,
+       "auth_abuse_rate": 339,
+       "beacon_periodicity": 62,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 286,
+       "single_source_flood": 70,
+       "udp_icmp_flood": 276,
+       "udp_icmp_flood.initiator": 6,
+       "distributed_flood": 167,
+       "distributed_flood.contacted": 50000
+      }
+     },
+     {
+      "packetsPerSecondInEngine": 18768,
+      "microsecondsPerPacket": 53.28,
+      "cpuSeconds": 27.9,
+      "wallSeconds": 28.0,
+      "p50us": 48,
+      "p95us": 65,
+      "p99us": 126,
+      "longestMs": 66.4,
+      "rssStartMiB": 36,
+      "rssMeanMiB": 64,
+      "rssPeakMiB": 82,
+      "rssEndMiB": 82,
+      "rssByTenthMiB": [
+       36,
+       46,
+       51,
+       56,
+       60,
+       65,
+       68,
+       74,
+       77,
+       81,
+       82
+      ],
+      "largestTables": {
+       "payload_memory": 6038,
+       "portscan_behavior": 136,
+       "auth_abuse_rate": 339,
+       "beacon_periodicity": 62,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 286,
+       "single_source_flood": 70,
+       "udp_icmp_flood": 276,
+       "udp_icmp_flood.initiator": 6,
+       "distributed_flood": 167,
+       "distributed_flood.contacted": 50000
+      }
+     }
+    ]
+   },
+   "connection_spray": {
+    "old": [
+     {
+      "packetsPerSecondInEngine": 18820,
+      "microsecondsPerPacket": 53.13,
+      "cpuSeconds": 23.8,
+      "wallSeconds": 23.9,
+      "p50us": 48,
+      "p95us": 60,
+      "p99us": 77,
+      "longestMs": 135.7,
+      "rssStartMiB": 38,
+      "rssMeanMiB": 118,
+      "rssPeakMiB": 123,
+      "rssEndMiB": 113,
+      "rssByTenthMiB": [
+       38,
+       109,
+       119,
+       123,
+       122,
+       122,
+       122,
+       123,
+       123,
+       123,
+       113
+      ],
+      "largestTables": {
+       "portscan_behavior": 60181,
+       "auth_abuse_rate": 74781,
+       "beacon_periodicity": 4097,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 74770,
+       "single_source_flood": 56079,
+       "udp_icmp_flood": 242999,
+       "distributed_flood": 149539,
+       "distributed_flood.contacted": 50000
+      }
+     },
+     {
+      "packetsPerSecondInEngine": 10306,
+      "microsecondsPerPacket": 97.03,
+      "cpuSeconds": 43.3,
+      "wallSeconds": 43.5,
+      "p50us": 87,
+      "p95us": 135,
+      "p99us": 179,
+      "longestMs": 225.0,
+      "rssStartMiB": 38,
+      "rssMeanMiB": 118,
+      "rssPeakMiB": 124,
+      "rssEndMiB": 113,
+      "rssByTenthMiB": [
+       38,
+       109,
+       120,
+       123,
+       122,
+       122,
+       122,
+       123,
+       123,
+       123,
+       113
+      ],
+      "largestTables": {
+       "portscan_behavior": 60181,
+       "auth_abuse_rate": 74781,
+       "beacon_periodicity": 4097,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 74770,
+       "single_source_flood": 56079,
+       "udp_icmp_flood": 242999,
+       "distributed_flood": 149539,
+       "distributed_flood.contacted": 50000
+      }
+     }
+    ],
+    "new": [
+     {
+      "packetsPerSecondInEngine": 10241,
+      "microsecondsPerPacket": 97.65,
+      "cpuSeconds": 43.5,
+      "wallSeconds": 43.8,
+      "p50us": 87,
+      "p95us": 148,
+      "p99us": 186,
+      "longestMs": 213.4,
+      "rssStartMiB": 36,
+      "rssMeanMiB": 117,
+      "rssPeakMiB": 122,
+      "rssEndMiB": 112,
+      "rssByTenthMiB": [
+       36,
+       108,
+       118,
+       122,
+       122,
+       122,
+       122,
+       122,
+       122,
+       122,
+       112
+      ],
+      "largestTables": {
+       "portscan_behavior": 60181,
+       "auth_abuse_rate": 74781,
+       "beacon_periodicity": 4097,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 74770,
+       "single_source_flood": 56079,
+       "udp_icmp_flood": 242999,
+       "distributed_flood": 149539,
+       "distributed_flood.contacted": 50000
+      }
+     },
+     {
+      "packetsPerSecondInEngine": 10366,
+      "microsecondsPerPacket": 96.47,
+      "cpuSeconds": 43.0,
+      "wallSeconds": 43.3,
+      "p50us": 87,
+      "p95us": 129,
+      "p99us": 174,
+      "longestMs": 214.7,
+      "rssStartMiB": 37,
+      "rssMeanMiB": 118,
+      "rssPeakMiB": 123,
+      "rssEndMiB": 112,
+      "rssByTenthMiB": [
+       37,
+       109,
+       119,
+       122,
+       123,
+       123,
+       123,
+       122,
+       122,
+       122,
+       112
+      ],
+      "largestTables": {
+       "portscan_behavior": 60181,
+       "auth_abuse_rate": 74781,
+       "beacon_periodicity": 4097,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 74770,
+       "single_source_flood": 56079,
+       "udp_icmp_flood": 242999,
+       "distributed_flood": 149539,
+       "distributed_flood.contacted": 50000
+      }
+     }
+    ]
+   },
+   "spoofed_udp": {
+    "old": [
+     {
+      "packetsPerSecondInEngine": 14108,
+      "microsecondsPerPacket": 70.88,
+      "cpuSeconds": 31.0,
+      "wallSeconds": 31.2,
+      "p50us": 69,
+      "p95us": 110,
+      "p99us": 142,
+      "longestMs": 183.3,
+      "rssStartMiB": 38,
+      "rssMeanMiB": 123,
+      "rssPeakMiB": 140,
+      "rssEndMiB": 129,
+      "rssByTenthMiB": [
+       38,
+       89,
+       113,
+       122,
+       127,
+       130,
+       136,
+       139,
+       138,
+       140,
+       129
+      ],
+      "largestTables": {
+       "outbound_volume": 379690,
+       "single_source_flood": 101253,
+       "udp_icmp_flood": 8208,
+       "udp_icmp_flood.initiator": 50000,
+       "distributed_flood": 4106,
+       "distributed_flood.contacted": 50000
+      }
+     },
+     {
+      "packetsPerSecondInEngine": 22285,
+      "microsecondsPerPacket": 44.87,
+      "cpuSeconds": 19.6,
+      "wallSeconds": 19.7,
+      "p50us": 40,
+      "p95us": 46,
+      "p99us": 58,
+      "longestMs": 175.6,
+      "rssStartMiB": 38,
+      "rssMeanMiB": 123,
+      "rssPeakMiB": 140,
+      "rssEndMiB": 128,
+      "rssByTenthMiB": [
+       38,
+       89,
+       113,
+       122,
+       127,
+       131,
+       136,
+       139,
+       138,
+       140,
+       128
+      ],
+      "largestTables": {
+       "outbound_volume": 379690,
+       "single_source_flood": 101253,
+       "udp_icmp_flood": 8208,
+       "udp_icmp_flood.initiator": 50000,
+       "distributed_flood": 4106,
+       "distributed_flood.contacted": 50000
+      }
+     }
+    ],
+    "new": [
+     {
+      "packetsPerSecondInEngine": 12276,
+      "microsecondsPerPacket": 81.46,
+      "cpuSeconds": 35.6,
+      "wallSeconds": 35.7,
+      "p50us": 73,
+      "p95us": 113,
+      "p99us": 156,
+      "longestMs": 211.8,
+      "rssStartMiB": 36,
+      "rssMeanMiB": 123,
+      "rssPeakMiB": 139,
+      "rssEndMiB": 128,
+      "rssByTenthMiB": [
+       36,
+       89,
+       112,
+       122,
+       127,
+       130,
+       135,
+       138,
+       138,
+       139,
+       128
+      ],
+      "largestTables": {
+       "outbound_volume": 379690,
+       "single_source_flood": 101253,
+       "udp_icmp_flood": 8208,
+       "udp_icmp_flood.initiator": 50000,
+       "distributed_flood": 4106,
+       "distributed_flood.contacted": 50000
+      }
+     },
+     {
+      "packetsPerSecondInEngine": 19856,
+      "microsecondsPerPacket": 50.36,
+      "cpuSeconds": 22.0,
+      "wallSeconds": 22.1,
+      "p50us": 41,
+      "p95us": 74,
+      "p99us": 110,
+      "longestMs": 169.9,
+      "rssStartMiB": 36,
+      "rssMeanMiB": 123,
+      "rssPeakMiB": 139,
+      "rssEndMiB": 128,
+      "rssByTenthMiB": [
+       36,
+       88,
+       112,
+       122,
+       126,
+       129,
+       135,
+       138,
+       138,
+       139,
+       128
+      ],
+      "largestTables": {
+       "outbound_volume": 379690,
+       "single_source_flood": 101253,
+       "udp_icmp_flood": 8208,
+       "udp_icmp_flood.initiator": 50000,
+       "distributed_flood": 4106,
+       "distributed_flood.contacted": 50000
+      }
+     }
+    ]
+   },
+   "pressure_then_quiet": {
+    "old": [
+     {
+      "packetsPerSecondInEngine": 16145,
+      "microsecondsPerPacket": 61.94,
+      "cpuSeconds": 29.6,
+      "wallSeconds": 29.6,
+      "p50us": 49,
+      "p95us": 64,
+      "p99us": 93,
+      "longestMs": 138.2,
+      "rssStartMiB": 38,
+      "rssMeanMiB": 116,
+      "rssPeakMiB": 122,
+      "rssEndMiB": 112,
+      "rssByTenthMiB": [
+       38,
+       110,
+       118,
+       114,
+       122,
+       122,
+       122,
+       122,
+       122,
+       112,
+       112
+      ],
+      "largestTables": {
+       "portscan_behavior": 60181,
+       "auth_abuse_rate": 74781,
+       "beacon_periodicity": 4097,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 74770,
+       "single_source_flood": 56079,
+       "udp_icmp_flood": 242999,
+       "distributed_flood": 149539,
+       "distributed_flood.contacted": 50000
+      }
+     },
+     {
+      "packetsPerSecondInEngine": 11943,
+      "microsecondsPerPacket": 83.73,
+      "cpuSeconds": 39.8,
+      "wallSeconds": 40.0,
+      "p50us": 60,
+      "p95us": 120,
+      "p99us": 195,
+      "longestMs": 225.5,
+      "rssStartMiB": 38,
+      "rssMeanMiB": 116,
+      "rssPeakMiB": 122,
+      "rssEndMiB": 111,
+      "rssByTenthMiB": [
+       38,
+       109,
+       118,
+       114,
+       122,
+       122,
+       122,
+       122,
+       122,
+       112,
+       111
+      ],
+      "largestTables": {
+       "portscan_behavior": 60181,
+       "auth_abuse_rate": 74781,
+       "beacon_periodicity": 4097,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 74770,
+       "single_source_flood": 56079,
+       "udp_icmp_flood": 242999,
+       "distributed_flood": 149539,
+       "distributed_flood.contacted": 50000
+      }
+     }
+    ],
+    "new": [
+     {
+      "packetsPerSecondInEngine": 16290,
+      "microsecondsPerPacket": 61.39,
+      "cpuSeconds": 29.3,
+      "wallSeconds": 29.4,
+      "p50us": 49,
+      "p95us": 63,
+      "p99us": 90,
+      "longestMs": 139.9,
+      "rssStartMiB": 37,
+      "rssMeanMiB": 115,
+      "rssPeakMiB": 122,
+      "rssEndMiB": 111,
+      "rssByTenthMiB": [
+       37,
+       111,
+       118,
+       114,
+       121,
+       121,
+       121,
+       121,
+       122,
+       112,
+       111
+      ],
+      "largestTables": {
+       "portscan_behavior": 60181,
+       "auth_abuse_rate": 74781,
+       "beacon_periodicity": 4097,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 74770,
+       "single_source_flood": 56079,
+       "udp_icmp_flood": 242999,
+       "distributed_flood": 149539,
+       "distributed_flood.contacted": 50000
+      }
+     },
+     {
+      "packetsPerSecondInEngine": 16135,
+      "microsecondsPerPacket": 61.98,
+      "cpuSeconds": 29.5,
+      "wallSeconds": 29.7,
+      "p50us": 49,
+      "p95us": 64,
+      "p99us": 93,
+      "longestMs": 146.1,
+      "rssStartMiB": 37,
+      "rssMeanMiB": 115,
+      "rssPeakMiB": 122,
+      "rssEndMiB": 111,
+      "rssByTenthMiB": [
+       37,
+       110,
+       118,
+       114,
+       121,
+       122,
+       120,
+       120,
+       121,
+       111,
+       111
+      ],
+      "largestTables": {
+       "portscan_behavior": 60181,
+       "auth_abuse_rate": 74781,
+       "beacon_periodicity": 4097,
+       "beacon_periodicity.history": 4096,
+       "outbound_volume": 74770,
+       "single_source_flood": 56079,
+       "udp_icmp_flood": 242999,
+       "distributed_flood": 149539,
+       "distributed_flood.contacted": 50000
+      }
+     }
+    ]
+   }
+  }
+ }
+}

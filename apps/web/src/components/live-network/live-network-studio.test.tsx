@@ -1,7 +1,9 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { json, renderWithSession, stubFetch } from "@/test-utils";
-import { parseSnapshot, subscribeLive, type LiveSnapshot } from "@/lib/live-network";
+import { bucketLabel, orderedSnapshot, parseFeed, parseSnapshot, staleSample, subscribeLive, type LiveSnapshot } from "@/lib/live-network";
+import { QualityPanel } from "./runtime-panels";
+import { render } from "@testing-library/react";
 import { LiveNetworkStudio } from "./live-network-studio";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/live" }));
@@ -132,47 +134,63 @@ describe("agnobet.live.v1 parser", () => {
 });
 
 describe("Live Network Studio (Phase 4K)", () => {
-  it.each([["tr", "İZLEME BAŞLATILMADI", "İzleme başlatılmadı · Arayüz seçilmedi"], ["en", "MONITORING NOT STARTED", "Monitoring not started · No interface selected"]] as const)(
-    "%s: idle shows truthful empty states, zero values and never discovers or starts anything", async (locale, badge, empty) => {
+  it.each([["tr", "İzleme kapalı", "Uygulama açıldığından beri izleme oturumu yok"], ["en", "Monitoring is off", "No monitoring session since the application started"]] as const)(
+    "%s: idle shows truthful empty states, unmeasured rates and never discovers or starts anything", async (locale, badge, empty) => {
       const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, idle()) });
       renderWithSession(<LiveNetworkStudio locale={locale} />, "admin", fetch);
       expect(await screen.findByTestId("idle-state")).toHaveTextContent(empty);
       expect(screen.getByTestId("mode-badge")).toHaveTextContent(badge);
-      expect(screen.getByTestId("kpi-pps")).toHaveTextContent("0");
-      expect(screen.getByTestId("chart-pps")).toHaveAttribute("data-points", "0");
-      expect(screen.getByTestId("chart-pps-empty")).toBeInTheDocument();
+      for (const id of ["kpi-pps", "chart-pps", "protocols", "pairs", "connections"]) expect(screen.queryByTestId(id)).toBeNull();
       expect(screen.getByTestId("no-adapter")).toBeInTheDocument();
       expect(screen.getByTestId("stream-state")).toHaveAttribute("data-state", "polling");     // jsdom: no EventSource
       expect(posts(fetch)).toEqual([]);
     });
 
+  // B11: the total is a number only while it is known; an unknown one is said to be unknown, never 256 devices.
+  it.each([["few", 14, 0, "14", "14"], ["exactly full", 256, 0, "256", "256"], ["over the limit", 256, 1, "256+", "Bilinmiyor"]])("endpoints: %s", async (_name, count, evicted, shown, unique) => {
+    const devices = { ...lab().devices, count, evicted, local: 1, peer: count - 1, capacity: 256, peerByClass: { private: 3, public: count - 6 } };
+    const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, { ...lab(), devices }) });
+    renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", fetch);
+    expect(await screen.findByTestId("kpi-devices")).toHaveTextContent(new RegExp(`^${shown.replace("+", "\\+")}$`));
+    const box = screen.getByTestId("endpoint-summary");
+    expect(box).toHaveAttribute("data-capped", String(evicted > 0));
+    expect([...box.querySelectorAll("dd")].map(e => e.textContent)).toEqual(["1", "3", (count - 6).toLocaleString("tr"), "2", unique]);
+    expect(screen.queryByTestId("endpoint-capacity") !== null).toBe(evicted > 0);
+    expect(box.textContent).not.toMatch(/256 cihaz/);
+  });
+
   it("renders real lab telemetry, breaks the line at a missing second and exposes a table view", async () => {
     const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, lab()) });
     const { container } = renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", fetch);
-    expect(await screen.findByTestId("mode-badge")).toHaveTextContent("İZOLE LAB");
+    expect(await screen.findByTestId("mode-badge")).toHaveTextContent("İzole laboratuvar");
     const chart = screen.getByTestId("chart-pps");
     expect(chart).toHaveAttribute("data-points", "9");
-    expect(chart.querySelectorAll("path[stroke]")).toHaveLength(2);                           // gap -> two segments
+    expect(chart.querySelectorAll("path.ts-line")).toHaveLength(2);                           // gap -> two segments
     expect(screen.getByTestId("kpi-packets")).toHaveTextContent("60");
     expect(within(screen.getByTestId("protocols")).getByText("TCP")).toBeInTheDocument();
-    expect(within(screen.getByTestId("connections")).getByText(/IPv4 peer · aa11bb22/)).toBeInTheDocument();
-    expect(screen.getByTestId("no-events")).toHaveTextContent("Gerçek bir saldırı yoksa alarm üretilmez");
-    const svg = chart.querySelector("svg")!;
-    fireEvent.keyDown(svg, { key: "ArrowLeft" });
-    expect(chart.querySelector(".lns-tip-value")).toHaveTextContent("19");
-    fireEvent.click(within(chart).getByRole("button", { name: "Tablo görünümü" }));
+    expect(within(screen.getByTestId("connections")).getByText(/aa11bb22/)).toBeInTheDocument();
+    expect(screen.getByTestId("security-events")).toHaveTextContent("Alarmlar şüpheli davranışları bildirir. Yanlış pozitifler olabilir ve analist incelemesi gerekebilir.");
+    expect(container).not.toHaveTextContent("saldırı yoksa alarm üretilmez");
+    const plot = within(chart).getByRole("img");
+    fireEvent.keyDown(plot, { key: "ArrowLeft" });
+    expect(chart.querySelector(".ts-tip-value")).toHaveTextContent("19");
+    // Touch reads a second and keeps it; a second without a record says so.
+    plot.getBoundingClientRect = () => ({ left: 0, width: 119, top: 0, height: 100, right: 119, bottom: 100, x: 0, y: 0, toJSON: () => ({}) });
+    fireEvent.pointerDown(plot, { clientX: 119 - 5, pointerType: "touch" });
+    expect(chart.querySelector(".ts-tip-value")).toHaveTextContent("Kayıt yok");
+    fireEvent.click(within(chart).getByRole("button", { name: "Tablo" }));
     expect(within(chart).getByRole("table")).toBeInTheDocument();
     // A lab view never uses the words of a real live view.
     const text = container.querySelector("[data-testid=live-network-studio] .lns-main")!.textContent ?? "";
     expect(text).not.toMatch(/canlı/i);
-    expect(text).toMatch(/Lab paket\/s/);
+    expect(text).toMatch(/Laboratuvar paket\/sn/);
   });
 
   it("titles only a real physical capture as live", async () => {
     const l = lab();
     const real = { ...l, mode: "real_live" as const, session: { ...l.session, captureSource: "live" as const } };
     renderWithSession(<LiveNetworkStudio locale="en" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, real) }));
-    expect(await screen.findByTestId("mode-badge")).toHaveTextContent("REAL LIVE NETWORK");
+    expect(await screen.findByTestId("mode-badge")).toHaveTextContent("Live network");
     expect(screen.getByRole("heading", { name: "Live packets/s" })).toBeInTheDocument();
   });
 
@@ -225,7 +243,7 @@ describe("Live Network Studio (Phase 4K)", () => {
 
   it("names the stop reason when a physical capture ends because its network changed or its authorization ran out", async () => {
     const base = idle();
-    for (const [reason, text] of [["network_changed", "yetki verilen ağda değil"], ["authorization_expired", "süresi doldu"],
+    for (const [reason, text] of [["network_changed", "Ağ değiştiği için durduruldu"], ["authorization_expired", "süresi doldu"],
       ["adapter_unavailable", "bağlantısı kesildi"]] as const) {
       const snap = idle({ session: { ...base.session, state: "stopped", reason, captureSource: "live", packets: 10 } });
       const view = renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) }));
@@ -263,7 +281,7 @@ describe("Live Network Studio (Phase 4K)", () => {
     renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", fetch);
     const panel = await screen.findByTestId("physical-setting");
     expect(panel).toHaveAttribute("data-enabled", "false");
-    expect(within(panel).getByText("KAPALI · BLOCKED")).toBeInTheDocument();
+    expect(within(panel).getByText("Kapalı")).toBeInTheDocument();
     expect(panel).toHaveTextContent("Bu ayarı açmak yakalama başlatmaz");
     const enable = screen.getByTestId("physical-enable");
     expect(enable).toBeDisabled();
@@ -331,7 +349,7 @@ describe("Live Network Studio (Phase 4K)", () => {
     const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap),
       "POST /api/v1/live/authorizations/auth-1/revoke": () => json(200, { id: "auth-1", state: "revoked" }) });
     renderWithSession(<LiveNetworkStudio locale="en" />, "admin", fetch);
-    expect(await screen.findByTestId("data-source")).toHaveAttribute("data-source", "real_live");
+    expect(await screen.findByTestId("mode-badge")).toHaveAttribute("data-mode", "real_live");
     expect(screen.getByTestId("authorization-row")).toHaveTextContent("used by a session");
     expect(screen.getByTestId("stop-capture")).toBeEnabled();
     fireEvent.click(screen.getByTestId("revoke-authorization"));
@@ -352,8 +370,8 @@ describe("Live Network Studio (Phase 4K)", () => {
   });
   it("names every fail-closed stop reason of a physical session", async () => {
     const base = idle();
-    for (const [reason, text] of [["npcap_unavailable", "Npcap hazır değil"], ["network_category_not_private", "profilini okuyamadı"],
-      ["physical_live_not_accepted", "ürün ayarında kapalı"], ["administrator_required", "Yönetici yetkisi gerekli"]] as const) {
+    for (const [reason, text] of [["npcap_unavailable", "Npcap hazır değil"], ["network_category_not_private", "Ağ profili okunamadığı için durduruldu"],
+      ["physical_live_not_accepted", "Fiziksel izleme ayarı kapatıldı"], ["administrator_required", "Yönetici yetkisi koşulu sağlanmadı"]] as const) {
       const snap = idle({ session: { ...base.session, state: "stopped", reason, captureSource: "live", packets: 3 } });
       const view = renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) }));
       await waitFor(() => expect(document.body.textContent).toContain(text));
@@ -364,7 +382,7 @@ describe("Live Network Studio (Phase 4K)", () => {
   it("gives analysts no setting, wizard or revoke controls", async () => {
     const snap = idle({ adapters: [{ id: PHYSICAL_ID, name: "Wi-Fi", kind: "physical", ready: true }] });
     renderWithSession(<LiveNetworkStudio locale="en" />, "analyst", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) }));
-    await screen.findByTestId("data-source");
+    await screen.findByTestId("mode-badge");
     for (const id of ["physical-setting", "physical-enable", "attestations", "revoke-authorization", "start-capture"]) {
       expect(screen.queryByTestId(id)).toBeNull();
     }
@@ -376,15 +394,15 @@ describe("Live Network Studio (Phase 4K)", () => {
       session: { ...base.session, state: "running", captureSource: "live", packets: 9, bytes: 900 },
       events: { ...base.events, liveDetectors: [{ id: "portscan_behavior", gate: "live_candidate", liveAlert: true },
         { id: "dns_anomaly", gate: "shadow_ready", liveAlert: false }, { id: "beacon_periodicity", gate: "shadow_ready", liveAlert: false }],
-        shadow: [{ id: "s1", source: "live", detector: "dns_anomaly", gate: "shadow_ready", attackType: "DNS anomaly",
+        shadow: [{ id: "s1", source: "live", detector: "dns_anomaly", gate: "shadow_ready", attackType: "dns_anomaly",
           severity: "low", confidence: 0.61, firstSeen: "2026-12-13T12:00:00Z", lastSeen: "2026-12-13T12:00:05Z", occurrences: 3,
           sourceEndpoint: null }] } });
     renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, snap) }));
     const panel = await screen.findByTestId("shadow-observations");
     expect(panel).toHaveTextContent("Gölge gözlemler (alarm değil)");
-    expect(screen.getByTestId("detector-gates")).toHaveTextContent("portscan_behavior");
+    expect(screen.getByTestId("detector-gates")).toHaveTextContent("Port tarama");
     expect(screen.getByTestId("detector-gates")).toHaveTextContent("Yalnız gölge: 2");
-    expect(within(panel).getByTestId("shadow-row")).toHaveTextContent("DNS anomaly");
+    expect(within(panel).getByTestId("shadow-row")).toHaveTextContent("DNS anomalisi");
     expect(within(panel).getByTestId("shadow-row")).toHaveTextContent("×3");
     expect(screen.getByTestId("no-events")).toBeInTheDocument();                 // a shadow row is never an alert
   });
@@ -393,14 +411,100 @@ describe("Live Network Studio (Phase 4K)", () => {
     const bad = { ...idle(), events: { ...idle().events, shadow: [{ id: "x", source: "offline_replay", detector: "d" }] } };
     renderWithSession(<LiveNetworkStudio locale="en" />, "admin", stubFetch({ "GET /api/v1/live/snapshot": () => json(200, bad) }));
     await waitFor(() => expect(screen.queryByTestId("shadow-observations")).toBeNull());
-    await waitFor(() => expect(document.body.textContent).toMatch(/unavailable|not available|could not/i));
+    await waitFor(() => expect(document.body.textContent).toMatch(/server is unreachable/i));
   });
 
   it("reports an unavailable API instead of rendering numbers", async () => {
     const fetch = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, { ...idle(), contract: "other" }) });
     renderWithSession(<LiveNetworkStudio locale="en" />, "admin", fetch);
     await waitFor(() => expect(screen.getByTestId("stream-state")).toHaveAttribute("data-state", "unavailable"));
-    expect(screen.getAllByText("Data unavailable").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Server connection lost").length).toBeGreaterThan(0);
     expect(screen.queryByTestId("kpi-pps")).toBeNull();
+  });
+});
+
+describe("runtime-v2", () => {
+  const snapshot = lab();
+  const measuredAt = snapshot.generatedAt;
+  const sample = {schema:"agnobet-capture-quality-v1", measuredAt, lastDataAt:null, dataAgeSeconds:null,
+    intervalSeconds:null, counters:{kernelDropped:null, interfaceDropped:null, idsErrors:0, parseErrors:null,
+      idsCapacityEvents:0, featureCapacityDrops:0, flowTableEvicted:1}};
+  const quality = {schema:"agnobet-runtime-quality-v1", source:"lab_live", phase:"running", health:"stale",
+    coverageUncertain:true, providerFailures:0, physicalVerification:"not_verified", sample,
+    captureLoss:{kernelDropped:null, interfaceDropped:null, featureCapacityDrops:0, flowTableEvicted:1, measuredAt}};
+  const view = {contract:"agnobet.runtime.v2", schemaVersion:2, role:"admin", startedAt:measuredAt, snapshot, quality};
+
+  it("uses UTC packet time in the local timezone, never monotonic seconds or response time", () => {
+    const point = { t: 1861, offset: 1, measuredAt: "2026-12-21T12:05:13.125000+00:00", packets: 825, bytes: 674372 };
+    expect(bucketLabel(point, "tr", "Europe/Istanbul")).toBe("15:05:13");
+    expect(bucketLabel(point, "en", "UTC")).toBe("12:05:13");
+    expect(bucketLabel({ t: 1861, offset: 1, packets: 825, bytes: 674372 }, "tr")).toBe("+1 sn");
+    const feed = (points: unknown[]) => parseFeed({ ...view, snapshot: { ...snapshot,
+      traffic: { ...snapshot.traffic, series: points } } });
+    expect(feed([{...point, measuredAt: 1797854713125}])).toBeNull();
+    expect(feed([{...point, measuredAt: "12:05:13"}])).toBeNull();
+    expect(feed([{...point, t: 1864}, point, point])?.traffic.series.map(p => p.t)).toEqual([1861,1864]);
+  });
+
+  it("rejects late frames on reconnect and permits a new session to start at zero", () => {
+    const current = parseFeed(view)!;
+    const reset = {...current, session: {...current.session, packets: 0}};
+    expect(orderedSnapshot(current, reset)).toBe(current);
+    const next = {...reset, runtime: {...current.runtime!, startedAt: "2026-12-13T10:00:00Z"}};
+    expect(orderedSnapshot(current, next)).toBe(next);
+    expect(orderedSnapshot(next, current)).toBe(next);
+    expect(staleSample({...current, generatedAt:"2026-12-12T10:00:05Z"})).toBe(false);
+    expect(staleSample({...current, generatedAt:"2026-12-12T10:00:05.001Z"})).toBe(true);
+  });
+
+  it("distinguishes unsupported, unknown, reset and measured zero in both locales", () => {
+    const snap = parseFeed({...view, quality:{...quality,sample:{...sample,resets:["idsErrors"]}},
+      snapshot:{...snapshot,traffic:{...snapshot.traffic,accounting:{physicalDropCounters:"unsupported",
+        recordsObserved:61,packetsProcessed:60,telemetrySamplesLost:null}}}})!;
+    const panel = render(<QualityPanel snap={snap} locale="tr" />);
+    expect(screen.getAllByText("Desteklenmiyor")).toHaveLength(2);
+    expect(screen.getByText("Sıfırlanan sayaçlar").nextSibling).toHaveTextContent("1");
+    expect(screen.getByText("IDS hatası").nextSibling).toHaveTextContent("0");
+    panel.rerender(<QualityPanel snap={snap} locale="en" />);
+    expect(screen.getByText("Telemetry samples lost").nextSibling).toHaveTextContent("Unknown");
+    expect(screen.getAllByText("Unsupported")).toHaveLength(2);
+  });
+
+  it("keeps unmeasured drops, measured zero, stale data and gaps distinct", () => {
+    const q = parseFeed(view)?.runtime;
+    expect(q?.sample?.counters.kernelDropped).toBeNull();
+    expect(q?.sample?.counters.featureCapacityDrops).toBe(0);
+    expect(q?.health).toBe("stale");
+    expect(q?.coverageUncertain).toBe(true);
+  });
+  it("rejects unsupported versions, wrong session and source, inconsistent role and DEMO", () => {
+    for (const invalid of [{...view,schemaVersion:3}, {...view,role:"analyst"}, {...view,quality:null},
+      {...view,startedAt:"2027-01-01T00:00:00Z"}, {...view,quality:{...quality,source:"live"}},
+      {...view,quality:{...quality,phase:"stopped"}}, {...view,quality:{...quality,sample:{...sample,schema:"unknown"}}},
+      {...view,quality:{...quality,captureLoss:null}}, {...snapshot,fixture:"AGNOBET_TEST_FIXTURE"}]) {
+      expect(parseFeed(invalid)).toBeNull();
+    }
+  });
+  it("rejects a stale stream frame following revocation and clears the watchdog", async () => {
+    vi.useFakeTimers();
+    const listeners: Record<string,(e: MessageEvent)=>void> = {};
+    class Source {
+      addEventListener(name:string, callback:(e:MessageEvent)=>void) { listeners[name]=callback; }
+      close() {}
+    }
+    try {
+      const poll = vi.fn(async()=>null);
+      const onSnapshot = vi.fn();
+      const onState = vi.fn();
+      const stop = subscribeLive({onSnapshot, onState, poll, eventSource:Source as unknown as typeof EventSource});
+      listeners.snapshot!(new MessageEvent("snapshot",{data:JSON.stringify(view)}));
+      listeners.end!(new MessageEvent("end",{data:JSON.stringify({reason:"session_ended"})}));
+      listeners.snapshot!(new MessageEvent("snapshot",{data:JSON.stringify(view)}));
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(onSnapshot).toHaveBeenCalledTimes(1);
+      expect(onState).toHaveBeenLastCalledWith("ended");
+      expect(poll).not.toHaveBeenCalled();
+      stop();
+    } finally { vi.useRealTimers(); }
   });
 });

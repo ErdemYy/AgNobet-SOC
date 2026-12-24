@@ -1,0 +1,591 @@
+{
+ "schema": "agnobet-ui-02a-acceptance-metrics-v1",
+ "date": "2026-12-22",
+ "source": "lab_live",
+ "scenario": "normal",
+ "startedRuns": 3,
+ "package": {
+  "file": "Agnobet-UI-02A-Windows.zip",
+  "sha256": "84dbf5534b11c8d208478e9689a4999597e8848cb3242b1a9f6cd2212328c27c"
+ },
+ "startHead": "1494643",
+ "preregistration": {
+  "id": "agnobet-lab-preregistration-v1/final-2",
+  "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+  "sealProblems": []
+ },
+ "limits": [
+  "Isolated loopback only; not physical network data.",
+  "No detection performance is measured; no precision, recall or false-alarm rate.",
+  "Normal traffic creates no capacity pressure.",
+  "These records are not part of the DETECT-02B sample."
+ ],
+ "records": [
+  {
+   "session": "A",
+   "status": "completed",
+   "startedAt": "2026-12-22T15:01:39.527653+00:00",
+   "durationSeconds": 33.3,
+   "capturedPackets": 282,
+   "generator": {
+    "dnsQueries": 10,
+    "sinkBytes": 200000,
+    "uploadBytes": 200000,
+    "webRequests": 20
+   },
+   "signals": 0,
+   "verdict": "pass",
+   "unexpected": [],
+   "isolation": true,
+   "cancellation": null
+  },
+  {
+   "session": "B",
+   "status": "completed",
+   "startedAt": "2026-12-22T15:02:47.124620+00:00",
+   "durationSeconds": 30.0,
+   "capturedPackets": 281,
+   "generator": {
+    "dnsQueries": 10,
+    "sinkBytes": 200000,
+    "uploadBytes": 200000,
+    "webRequests": 20
+   },
+   "signals": 0,
+   "verdict": "pass",
+   "unexpected": [],
+   "isolation": true,
+   "cancellation": null
+  },
+  {
+   "session": "B",
+   "status": "cancelled",
+   "startedAt": "2026-12-22T15:03:28.004391+00:00",
+   "durationSeconds": 16.3,
+   "capturedPackets": 95,
+   "generator": {
+    "dnsQueries": 4,
+    "sinkBytes": 0,
+    "webRequests": 7
+   },
+   "signals": 0,
+   "verdict": "cancelled",
+   "unexpected": [],
+   "isolation": true,
+   "cancellation": {
+    "generatorStarted": true,
+    "operations": {
+     "completedBeforeStop": {
+      "dnsQuery": 4,
+      "webRequest": 7
+     },
+     "inFlightAtStop": {},
+     "startedAfterStop": {}
+    },
+    "phase": "attacking",
+    "reason": "user_stopped",
+    "requestedUtc": "2026-12-22T15:03:42.619962Z"
+   }
+  }
+ ],
+ "stop": {
+  "requestedUtc": "2026-12-22T15:03:42.619962Z",
+  "generatorEndedUtc": "2026-12-22T15:03:42.834632Z",
+  "milliseconds": 215,
+  "packetsAtEndAndSixSecondsLater": [
+   95,
+   95
+  ],
+  "inFlightAtStop": "NOT_OBSERVED"
+ },
+ "recordChecks": {
+  "referenceChain": true,
+  "archiveChain": true,
+  "readerAccepted": 2,
+  "readerRejected": {
+   "run_cancelled": 1
+  },
+  "wrongDigestAccepted": 0,
+  "wrongDigestRejected": 3,
+  "sealedStudyVerdict": "NOT_EVALUABLE",
+  "evaluatedUnits": 0
+ },
+ "sessions": [
+  {
+   "label": "A",
+   "viewport": "1440x900",
+   "rightsSeparated": true,
+   "shutdown": 204,
+   "exitCode": 0,
+   "freeRamBeforeGiB": 6.2,
+   "resources": {
+    "samples": 91,
+    "memoryMiBMedian": 181,
+    "memoryMiBMax": 308,
+    "cpuPercentOfOneCoreMedian": 6.1,
+    "cpuPercentOfOneCoreMax": 136,
+    "freeRamGiBMin": 5.58,
+    "diskMiB": 0.2
+   },
+   "captureSamples": 44,
+   "captureSamplesNotLoopback": 0,
+   "externalRequests": 0,
+   "pageErrors": [],
+   "alerts": 0,
+   "streams": [
+    {
+     "page": "live",
+     "made": 4,
+     "max": 1,
+     "polled": 4
+    },
+    {
+     "page": "command-center",
+     "made": 4,
+     "max": 1,
+     "polled": 4
+    }
+   ],
+   "runs": [
+    {
+     "n": 1,
+     "first": [
+      "starting",
+      0,
+      0,
+      0,
+      0
+     ],
+     "lastPackets": 282,
+     "maxStateItems": 30,
+     "warmupObservedSeconds": 19,
+     "tableChecks": [
+      {
+       "when": "running",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "waiting",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "ok",
+        "dns_anomaly": "ok",
+        "outbound_volume": "ok",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "ok",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "ok",
+        "dns_anomaly": "ok",
+        "outbound_volume": "ok",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      }
+     ],
+     "commandCenter": [
+      {
+       "when": "running",
+       "matchesStream": {
+        "throughput": true,
+        "devices": true,
+        "chart": true
+       },
+       "topologyNodes": 2
+      },
+      {
+       "when": "running-2",
+       "matchesStream": {
+        "throughput": true,
+        "devices": true,
+        "chart": true
+       },
+       "topologyNodes": 2
+      }
+     ],
+     "detectorsAfter": {
+      "portscan_behavior": {
+       "windows": 3,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "auth_abuse_rate": {
+       "windows": 0,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "beacon_periodicity": {
+       "windows": 2,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "dns_anomaly": {
+       "windows": 2,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "outbound_volume": {
+       "windows": 2,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "single_source_flood": {
+       "windows": 3,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "udp_icmp_flood": {
+       "windows": 3,
+       "degradedWindows": 3,
+       "degradedReasons": {
+        "conversation_history_warmup": 3
+       },
+       "capacityEvents": 0,
+       "warmup": {
+        "requiredSeconds": 30,
+        "observedSeconds": 19
+       }
+      },
+      "distributed_flood": {
+       "windows": 3,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      }
+     },
+     "alertDecisions": {
+      "live": 0,
+      "lab_live": 0
+     },
+     "shadow": 0
+    }
+   ],
+   "afterShutdown": {
+    "throughput": "Bilinmiyor",
+    "threats": "Bilinmiyor",
+    "incidents": "Bilinmiyor",
+    "devices": "Bilinmiyor",
+    "capture": "Bilinmiyor",
+    "registered": "Suricata/Zeek kaydı: bilinmiyor",
+    "detectorTable": "unknown"
+   }
+  },
+  {
+   "label": "B",
+   "viewport": "1920x1080",
+   "rightsSeparated": true,
+   "shutdown": 204,
+   "exitCode": 0,
+   "freeRamBeforeGiB": 6.16,
+   "resources": {
+    "samples": 151,
+    "memoryMiBMedian": 161,
+    "memoryMiBMax": 307,
+    "cpuPercentOfOneCoreMedian": 6.1,
+    "cpuPercentOfOneCoreMax": 141,
+    "freeRamGiBMin": 5.52,
+    "diskMiB": 3.0
+   },
+   "captureSamples": 62,
+   "captureSamplesNotLoopback": 0,
+   "externalRequests": 0,
+   "pageErrors": [],
+   "alerts": 0,
+   "streams": [
+    {
+     "page": "command-center (closed)",
+     "made": 1,
+     "max": 1,
+     "polled": 2
+    },
+    {
+     "page": "live",
+     "made": 2,
+     "max": 1,
+     "polled": 1
+    },
+    {
+     "page": "command-center",
+     "made": 4,
+     "max": 1,
+     "polled": 19
+    }
+   ],
+   "runs": [
+    {
+     "n": 1,
+     "first": [
+      "starting",
+      0,
+      0,
+      0,
+      0
+     ],
+     "lastPackets": 281,
+     "maxStateItems": 37,
+     "warmupObservedSeconds": 19.3,
+     "tableChecks": [
+      {
+       "when": "running",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "ok",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "ok",
+        "dns_anomaly": "ok",
+        "outbound_volume": "ok",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "ok",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "ok",
+        "dns_anomaly": "ok",
+        "outbound_volume": "ok",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      }
+     ],
+     "commandCenter": [
+      {
+       "when": "running",
+       "matchesStream": {
+        "throughput": true,
+        "devices": true,
+        "chart": true
+       },
+       "topologyNodes": 2
+      }
+     ],
+     "httpFallback": {
+      "pollingAfterMs": 595,
+      "pollSnapshots": 5,
+      "streamBackAfterMs": 15135
+     },
+     "detectorsAfter": {
+      "portscan_behavior": {
+       "windows": 3,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "auth_abuse_rate": {
+       "windows": 0,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "beacon_periodicity": {
+       "windows": 2,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "dns_anomaly": {
+       "windows": 2,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "outbound_volume": {
+       "windows": 2,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "single_source_flood": {
+       "windows": 3,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "udp_icmp_flood": {
+       "windows": 3,
+       "degradedWindows": 3,
+       "degradedReasons": {
+        "conversation_history_warmup": 3
+       },
+       "capacityEvents": 0,
+       "warmup": {
+        "requiredSeconds": 30,
+        "observedSeconds": 19.3
+       }
+      },
+      "distributed_flood": {
+       "windows": 3,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      }
+     },
+     "alertDecisions": {
+      "live": 0,
+      "lab_live": 0
+     },
+     "shadow": 0
+    },
+    {
+     "n": 2,
+     "first": [
+      "starting",
+      0,
+      0,
+      0,
+      0
+     ],
+     "lastPackets": 95,
+     "maxStateItems": 22,
+     "warmupObservedSeconds": 6.3,
+     "tableChecks": [
+      {
+       "when": "second run",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "waiting",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "waiting",
+        "dns_anomaly": "waiting",
+        "outbound_volume": "waiting",
+        "single_source_flood": "waiting",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "waiting"
+       }
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "ok",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "ok",
+        "dns_anomaly": "ok",
+        "outbound_volume": "ok",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      }
+     ],
+     "commandCenter": [],
+     "detectorsAfter": {
+      "portscan_behavior": {
+       "windows": 2,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "auth_abuse_rate": {
+       "windows": 0,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "beacon_periodicity": {
+       "windows": 1,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "dns_anomaly": {
+       "windows": 1,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "outbound_volume": {
+       "windows": 1,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "single_source_flood": {
+       "windows": 2,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      },
+      "udp_icmp_flood": {
+       "windows": 2,
+       "degradedWindows": 2,
+       "degradedReasons": {
+        "conversation_history_warmup": 2
+       },
+       "capacityEvents": 0,
+       "warmup": {
+        "requiredSeconds": 30,
+        "observedSeconds": 6.3
+       }
+      },
+      "distributed_flood": {
+       "windows": 2,
+       "degradedWindows": 0,
+       "degradedReasons": {},
+       "capacityEvents": 0,
+       "warmup": null
+      }
+     },
+     "alertDecisions": {
+      "live": 0,
+      "lab_live": 0
+     },
+     "shadow": 0
+    }
+   ],
+   "afterShutdown": {
+    "throughput": "Bilinmiyor",
+    "threats": "Bilinmiyor",
+    "incidents": "Bilinmiyor",
+    "devices": "Bilinmiyor",
+    "capture": "Bilinmiyor",
+    "registered": "Suricata/Zeek kaydı: bilinmiyor",
+    "detectorTable": "unknown"
+   }
+  }
+ ]
+}

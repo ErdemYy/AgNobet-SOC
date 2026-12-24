@@ -1,0 +1,355 @@
+{
+ "schema": "agnobet-rc4-acceptance-metrics-v1",
+ "label": "TEST / LAB",
+ "date": "2026-12-23",
+ "source": "lab_live",
+ "scenario": "normal",
+ "startedRuns": 3,
+ "budget": 3,
+ "ledger": [
+  {
+   "n": 1,
+   "session": "A",
+   "at": "2026-12-23T16:42:08+0300"
+  },
+  {
+   "n": 2,
+   "session": "B",
+   "at": "2026-12-23T16:43:46+0300"
+  },
+  {
+   "n": 3,
+   "session": "B",
+   "at": "2026-12-23T16:44:29+0300"
+  }
+ ],
+ "package": {
+  "zipSha256": "7489fe905da9784848110a7c1c6771e96a1e35ebd82d41217639d0c1227cc3b0",
+  "source": "1963c244dea2b8e87d4e19c6e45ce9ad0a258979",
+  "filesUnchangedAfterRuns": "3526/3526"
+ },
+ "preregistration": {
+  "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+  "sealed": true
+ },
+ "limits": [
+  "Isolated loopback only; not physical network data.",
+  "No detection performance is measured.",
+  "These records are not part of the DETECT-02B sample.",
+  "Phone and tablet sizes are emulated in a desktop browser."
+ ],
+ "freeRamLowest30sGiB": [
+  6.1,
+  7.32
+ ],
+ "isolation": {
+  "captureOnlyOnLoopback": true,
+  "rawPcapFiles": 0,
+  "externalRequests": 0,
+  "firewallRules": 575,
+  "physicalEnabled": false
+ },
+ "archive": {
+  "records": 3,
+  "chainsValid": [
+   true,
+   true
+  ]
+ },
+ "onboarding": {
+  "firstSignInOpened": true,
+  "reloadKeepsStep": true,
+  "secondSessionOpened": false
+ },
+ "shadow": {
+  "states": [
+   "off"
+  ],
+  "workerProcessesSeen": 0
+ },
+ "runs": [
+  {
+   "session": "A",
+   "status": "completed",
+   "durationSeconds": 33.5,
+   "captureSeconds": 22.5,
+   "packets": 284,
+   "signals": 0,
+   "endReason": "attack_lab_completed",
+   "lastRead": {
+    "outbound": 124,
+    "inbound": 160,
+    "internal": 0
+   },
+   "directionSumEqualsTotal": true,
+   "endpoints": {
+    "count": 2,
+    "local": 1,
+    "peer": 1,
+    "by": {
+     "loopback": 1
+    },
+    "unique": 2,
+    "capacity": 256
+   },
+   "pageMatchesApi": {
+    "counters": [
+     true,
+     true
+    ],
+    "charts": [
+     true,
+     true
+    ],
+    "topology": [
+     true,
+     true
+    ],
+    "detectorRows": [
+     [
+      "early",
+      8,
+      0
+     ],
+     [
+      "running",
+      8,
+      0
+     ],
+     [
+      "ended",
+      8,
+      0
+     ]
+    ]
+   },
+   "sensorReadFailures": 0,
+   "clockAhead": {
+    "readings": 0,
+    "maxMs": 0
+   }
+  },
+  {
+   "session": "B",
+   "status": "completed",
+   "durationSeconds": 29.6,
+   "captureSeconds": 22.5,
+   "packets": 286,
+   "signals": 0,
+   "endReason": "attack_lab_completed",
+   "lastRead": {
+    "outbound": 128,
+    "inbound": 158,
+    "internal": 0
+   },
+   "directionSumEqualsTotal": true,
+   "endpoints": {
+    "count": 2,
+    "local": 1,
+    "peer": 1,
+    "by": {
+     "loopback": 1
+    },
+    "unique": 2,
+    "capacity": 256
+   },
+   "pageMatchesApi": {
+    "counters": [
+     true,
+     true
+    ],
+    "charts": [
+     true
+    ],
+    "topology": [
+     true
+    ],
+    "detectorRows": [
+     [
+      "early",
+      8,
+      0
+     ],
+     [
+      "running",
+      8,
+      0
+     ],
+     [
+      "ended",
+      8,
+      0
+     ]
+    ]
+   },
+   "sensorReadFailures": 0,
+   "clockAhead": {
+    "readings": 0,
+    "maxMs": 0
+   }
+  },
+  {
+   "session": "B",
+   "status": "cancelled",
+   "durationSeconds": 19.5,
+   "captureSeconds": 12.6,
+   "packets": 133,
+   "signals": 0,
+   "endReason": "user_stopped",
+   "lastRead": {
+    "outbound": 58,
+    "inbound": 75,
+    "internal": 0
+   },
+   "directionSumEqualsTotal": true,
+   "endpoints": {
+    "count": 2,
+    "local": 1,
+    "peer": 1,
+    "by": {
+     "loopback": 1
+    },
+    "unique": 2,
+    "capacity": 256
+   },
+   "pageMatchesApi": {
+    "counters": [
+     true
+    ],
+    "charts": [
+     true
+    ],
+    "topology": [],
+    "detectorRows": [
+     [
+      "second run",
+      8,
+      0
+     ],
+     [
+      "ended",
+      8,
+      0
+     ]
+    ]
+   },
+   "sensorReadFailures": 0,
+   "clockAhead": {
+    "readings": 0,
+    "maxMs": 0
+   }
+  }
+ ],
+ "stop": {
+  "presses": 3,
+  "requests": 1,
+  "msAfterClick": {
+   "request": 0,
+   "answer": 25,
+   "cardSaysStopping": 1,
+   "barSaysStopping": 1,
+   "serverConfirmedTest": 2085,
+   "serverConfirmedCapture": 2568,
+   "lastRunRecorded": 2085,
+   "cardGone": 2087,
+   "barGone": "NOT_OBSERVED",
+   "lastSessionShown": 2573
+  },
+  "falseMonitoring": [],
+  "saidStoppedEarly": false,
+  "operations": {
+   "completedBeforeStop": {
+    "dnsQuery": 5,
+    "webRequest": 10
+   },
+   "inFlightAtStop": {},
+   "startedAfterStop": {}
+  },
+  "packetsAtStopAnd6sLater": [
+   133,
+   133
+  ]
+ },
+ "pageHeights": {
+  "A-komuta-merkezi-390": 1712,
+  "A-canli-trafik-390": 4758,
+  "A-kosu1-sonrasi-komuta-390": 1452,
+  "B-komuta-merkezi-820": 1679,
+  "B-canli-trafik-820": 4861,
+  "B-kosu1-sonrasi-komuta-820": 1299
+ },
+ "alerts": 0,
+ "layoutFaults": 0,
+ "resources": [
+  {
+   "label": "A",
+   "start": 1.98,
+   "shutdown": 0.07,
+   "memMean": 184,
+   "memMedian": 165,
+   "memMax": 313,
+   "cpuMean": 14.3,
+   "cpuMedian": 6.0,
+   "cpuMax": 112,
+   "cpuTrafficMean": 8.3,
+   "cpuTrafficMedian": 6.1,
+   "cpuTrafficMax": 24,
+   "freeRamGiBMin": 6.59,
+   "uiLag": {
+    "n": 44,
+    "median": 13,
+    "p95": 25,
+    "max": 33
+   },
+   "observer": {
+    "cpuMean": 18.2,
+    "cpuMax": 82,
+    "memMax": 936,
+    "pictures": 29,
+    "cpuDuringPictures": 41.7,
+    "cpuOtherwise": 13.1
+   },
+   "productCpuDuringPictures": 8.7,
+   "productCpuOtherwise": 8.2,
+   "samples": [
+    8,
+    33
+   ]
+  },
+  {
+   "label": "B",
+   "start": 1.81,
+   "shutdown": 0.56,
+   "memMean": 175,
+   "memMedian": 160,
+   "memMax": 309,
+   "cpuMean": 11.1,
+   "cpuMedian": 3.0,
+   "cpuMax": 142,
+   "cpuTrafficMean": 7.2,
+   "cpuTrafficMedian": 6.0,
+   "cpuTrafficMax": 30,
+   "freeRamGiBMin": 6.45,
+   "uiLag": {
+    "n": 61,
+    "median": 15,
+    "p95": 28,
+    "max": 33
+   },
+   "observer": {
+    "cpuMean": 18.6,
+    "cpuMax": 164,
+    "memMax": 1141,
+    "pictures": 34,
+    "cpuDuringPictures": 53.4,
+    "cpuOtherwise": 16.6
+   },
+   "productCpuDuringPictures": 7.5,
+   "productCpuOtherwise": 7.1,
+   "samples": [
+    13,
+    50
+   ]
+  }
+ ]
+}

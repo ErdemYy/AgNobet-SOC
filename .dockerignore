@@ -1,19 +1,13 @@
 # Deny by default: environment, data, keys, evidence and browser artifacts never enter build context.
+# Never re-include a bare folder such as "!apps/*/": Docker then sends everything below it.
 **
 !pyproject.toml
 !uv.lock
-!apps/
-!apps/*/
 !apps/*/pyproject.toml
-!apps/api/src/
 !apps/api/src/**
 !apps/api/alembic.ini
-!apps/api/migrations/
 !apps/api/migrations/**
-!packages/
-!packages/*/
 !packages/*/pyproject.toml
-!packages/schema/src/
 !packages/schema/src/**
 **/__pycache__/
 **/*.pyc

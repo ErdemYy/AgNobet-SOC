@@ -101,6 +101,14 @@ class AccountStore:
     def save(self) -> None:
         with self.lock:
             rows = [{**{k: self.users[n].get(k) for k in USER_FIELDS}, "hash": self.hashes[n]} for n in self.users]
+            # On disk before the old file is replaced: after a power cut the accounts are the old or the new ones,
+            # never an empty file that would lock everybody out.
             tmp = self.path.with_suffix(".tmp")
-            tmp.write_text(json.dumps({"schema": SCHEMA, "users": rows}, indent=1), encoding="utf-8")
-            os.replace(tmp, self.path)
+            try:
+                with tmp.open("w", encoding="utf-8") as f:
+                    json.dump({"schema": SCHEMA, "users": rows}, f, indent=1)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(tmp, self.path)
+            finally:
+                tmp.unlink(missing_ok=True)

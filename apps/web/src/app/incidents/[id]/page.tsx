@@ -20,7 +20,7 @@ export default async function IncidentDetailPage({ params, searchParams }: {
   const t = getDictionary(locale).incidents;
   return (
     <ProtectedFrame path={incidentPath(filters, id)}>
-      <PageHeading eyebrowIndex={t.detail.eyebrow} eyebrow={t.detail.eyebrowLabel} title={t.detail.pageTitle} lead={t.detail.pageLead} />
+      <PageHeading title={t.detail.pageTitle} lead={t.detail.pageLead} />
       <div className="mt-10">
         <IncidentDetailView id={id} labels={t} locale={locale} backHref={incidentPath(filters)} />
       </div>

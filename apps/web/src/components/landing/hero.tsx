@@ -17,7 +17,7 @@ function OrbitTraces() {
         <circle cx="30" cy="500" r="3" fill="var(--color-cyan)" transform="rotate(-18 500 500)" />
       </svg>
       <svg viewBox="0 0 1000 1000" className="lp-orbit lp-orbit-reverse absolute inset-0 size-full">
-        <ellipse cx="500" cy="500" rx="380" ry="96" fill="none" stroke="rgb(91 120 255 / 0.22)" strokeWidth="1" strokeDasharray="2 7" transform="rotate(-24 500 500)" />
+        <ellipse cx="500" cy="500" rx="380" ry="96" fill="none" stroke="rgb(55 198 223 / 0.22)" strokeWidth="1" strokeDasharray="2 7" transform="rotate(-24 500 500)" />
         <circle cx="880" cy="500" r="2.5" fill="var(--color-fg-strong)" transform="rotate(-24 500 500)" />
       </svg>
       <span className="lp-blink absolute top-[44%] left-[61%] block size-[18px] -translate-1/2 rounded-full border border-cyan/50">
@@ -80,7 +80,7 @@ export function Hero({ t, delay }: { t: HeroLabels; /** seconds; the intro durat
 
         <div className="mt-12 flex items-center justify-between gap-6 border-t border-line pt-4 text-[11px]">
           <p className="lp-mono text-[10px] text-muted">{t.visualNote}</p>
-          <a href="#platform" className="lp-focus lp-mono hidden items-center gap-2 rounded-sm text-[10px] text-muted hover:text-fg sm:inline-flex">
+          <a href="#platform" className="lp-focus lp-mono hidden items-center gap-2 rounded-sm text-[10px] text-muted hover:text-fg max-lg:min-h-11 sm:inline-flex pointer-coarse:min-h-11">
             {t.scroll}
             <span className="lp-blink inline-block h-3 w-px bg-cyan" aria-hidden />
           </a>

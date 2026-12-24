@@ -1,0 +1,22 @@
+{
+ "observed": {
+  "start": 0,
+  "end": 3600
+ },
+ "events": [],
+ "normal": [
+  {
+   "start": 0,
+   "end": 3600
+  }
+ ],
+ "signals": [],
+ "alerts": [],
+ "visibility": [
+  {
+   "start": 0,
+   "end": 3600,
+   "state": "ok"
+  }
+ ]
+}

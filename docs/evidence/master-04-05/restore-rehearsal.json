@@ -1,0 +1,42 @@
+{
+ "label": "TEST / OFFLINE",
+ "date": "2026-12-23",
+ "command": "python -m scripts.v1_local_rehearsal",
+ "status": "passed",
+ "scope": "synthetic data, empty separate servers, removed afterwards",
+ "full_copy": {
+  "audit_checkpoint_match": true,
+  "audit_events": 5,
+  "evidence_file_match": true,
+  "refused_before_restore": {
+   "changed_byte": true,
+   "truncated": true,
+   "wrong_key": true
+  },
+  "separate_servers": true
+ },
+ "lifecycle": {
+  "api_ready": true,
+  "existing_session_survived": true,
+  "postgres_restart": true,
+  "redis_restart": true,
+  "web_ready": true
+ },
+ "versions": {
+  "postgres": "17.6",
+  "redis": "8.4.8",
+  "suricata": "8.0.8",
+  "zeek": "9.0.1"
+ },
+ "models_sha256": {
+  "data/ml/models/flow-bro-2026.11.1/calibration.json": "6ca8fa2c39864c13045918e2b7ec937e84aec296c42aaa5f8a74d34bbbc15b61",
+  "data/ml/models/flow-bro-2026.11.1/manifest.json": "fbf8a32295222be5f1b83ff0c3a748f13cf8577430b5ac5c85f65dc96c2a8e94",
+  "data/ml/models/flow-bro-2026.11.1/model.txt": "dd4e2234ce131ffd2e7e1504ef93e1b8b529d3321f62772b8f0afdd75c3fdee8",
+  "data/ml/models/flow-bro-2026.11.1/report.json": "a656359627101c6e18d3132e9f78cdd872b1599e3ec678afa3e741954903f50d",
+  "data/ml/models/flow-csv-2026.11.1/calibration.json": "dd31e41a14c9721d0f486a657b79e56f8f0274470c4e9a60ae26d9f2358b10b3",
+  "data/ml/models/flow-csv-2026.11.1/manifest.json": "d5aa7f5a6d1f1bf6403fb721b4770e728ceb0f5a12bc4ffe1c00d336be079668",
+  "data/ml/models/flow-csv-2026.11.1/model.txt": "6baa257d46e166548b708a2365fbb64fd2fab7e505bf358edc068287e20f92b8",
+  "data/ml/models/flow-csv-2026.11.1/report.json": "6b8bb8e3196e38a1629fdb8dda5b951a425098da051ecf516c834d106ea52d1b"
+ },
+ "pytest": "BLOCKED: test_encrypted_synthetic_database_and_evidence_restore starts Docker, which the test guard refuses"
+}

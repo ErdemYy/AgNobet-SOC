@@ -1,0 +1,1612 @@
+{
+ "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+ "use": "development; choices made here are not validation",
+ "rule": {
+  "usesAttackLabels": false,
+  "dropIfBenignNetworksSeparateAtLeast": 0.9,
+  "dropIfAbsoluteSpearmanWithAnotherFeatureAtLeast": 0.95,
+  "unprovenIfMeasuredInFewerBenignWindowsOfEitherNetworkThan": 100
+ },
+ "dropped": {
+  "flow_age_mean_s": "grows with the recording; replaced by long_flow_share",
+  "flow_age_max_s": "grows with the recording; replaced by long_flow_share",
+  "local_ports_targeted": "shows whether the device is reachable from outside, not behaviour"
+ },
+ "added": {
+  "contact_interval_cv_min": {
+   "verdict": "accepted",
+   "benign": {
+    "2018": {
+     "windows": 5988,
+     "measured": 3072,
+     "rankSeparation": null,
+     "quantiles": [
+      0.00033,
+      0.01232,
+      0.18498,
+      0.44876,
+      2.81468
+     ]
+    },
+    "hue_bridge": {
+     "windows": 3777,
+     "measured": 3721,
+     "rankSeparation": 0.7404003285127206,
+     "quantiles": [
+      0.00223,
+      0.00284,
+      0.00975,
+      0.0256,
+      0.06003
+     ]
+    },
+    "echo_dot": {
+     "windows": 881,
+     "measured": 762,
+     "rankSeparation": 0.5043556567147857,
+     "quantiles": [
+      0.00026,
+      0.00274,
+      0.18975,
+      0.50261,
+      0.97344
+     ]
+    }
+   },
+   "closestFeature": "udp_packet_share",
+   "spearman": 0.351
+  },
+  "targets_per_port_max": {
+   "verdict": "rejected_redundant",
+   "benign": {
+    "2018": {
+     "windows": 5988,
+     "measured": 5988,
+     "rankSeparation": null,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "hue_bridge": {
+     "windows": 3777,
+     "measured": 3777,
+     "rankSeparation": 0.5186275162627788,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "windows": 881,
+     "measured": 881,
+     "rankSeparation": 0.4468205233774397,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.0
+     ]
+    }
+   },
+   "closestFeature": "tcp_attempts_out",
+   "spearman": 0.959
+  },
+  "attempt_targets_1m": {
+   "verdict": "accepted",
+   "benign": {
+    "2018": {
+     "windows": 5988,
+     "measured": 5988,
+     "rankSeparation": null,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      18.65
+     ]
+    },
+    "hue_bridge": {
+     "windows": 3777,
+     "measured": 3777,
+     "rankSeparation": 0.5889557996939957,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "windows": 881,
+     "measured": 881,
+     "rankSeparation": 0.41077254774399347,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      2.0,
+      3.0
+     ]
+    }
+   },
+   "closestFeature": "tcp_attempts_out",
+   "spearman": 0.888
+  },
+  "attempt_targets_10m": {
+   "verdict": "accepted",
+   "benign": {
+    "2018": {
+     "windows": 5988,
+     "measured": 5988,
+     "rankSeparation": null,
+     "quantiles": [
+      0.0,
+      0.0,
+      15.0,
+      36.0,
+      68.0
+     ]
+    },
+    "hue_bridge": {
+     "windows": 3777,
+     "measured": 3777,
+     "rankSeparation": 0.7180441546759568,
+     "quantiles": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      3.0
+     ]
+    },
+    "echo_dot": {
+     "windows": 881,
+     "measured": 881,
+     "rankSeparation": 0.5707364407210183,
+     "quantiles": [
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      19.0
+     ]
+    }
+   },
+   "closestFeature": "attempt_targets_1m",
+   "spearman": 0.929
+  },
+  "new_target_share": {
+   "verdict": "accepted",
+   "benign": {
+    "2018": {
+     "windows": 5988,
+     "measured": 395,
+     "rankSeparation": null,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.82609,
+      1.0,
+      1.0
+     ]
+    },
+    "hue_bridge": {
+     "windows": 3777,
+     "measured": 111,
+     "rankSeparation": 0.18572243129205154,
+     "quantiles": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "windows": 881,
+     "measured": 154,
+     "rankSeparation": 0.32576853526220617,
+     "quantiles": [
+      0.0,
+      0.5,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "closestFeature": "remote_host_entropy_bits",
+   "spearman": 0.826
+  },
+  "attempts_answered_share_1m": {
+   "verdict": "accepted",
+   "benign": {
+    "2018": {
+     "windows": 5988,
+     "measured": 1535,
+     "rankSeparation": null,
+     "quantiles": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "hue_bridge": {
+     "windows": 3777,
+     "measured": 346,
+     "rankSeparation": 0.4452768729641694,
+     "quantiles": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "windows": 881,
+     "measured": 409,
+     "rankSeparation": 0.4452768729641694,
+     "quantiles": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "closestFeature": "attempts_out_unanswered_share",
+   "spearman": -0.642
+  },
+  "one_way_peer_share": {
+   "verdict": "accepted",
+   "benign": {
+    "2018": {
+     "windows": 5988,
+     "measured": 5988,
+     "rankSeparation": null,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5
+     ]
+    },
+    "hue_bridge": {
+     "windows": 3777,
+     "measured": 3777,
+     "rankSeparation": 0.3774174197835261,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "windows": 881,
+     "measured": 881,
+     "rankSeparation": 0.5078284643445043,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "closestFeature": "inbound_packet_share",
+   "spearman": -0.939
+  },
+  "long_flow_share": {
+   "verdict": "accepted",
+   "benign": {
+    "2018": {
+     "windows": 5988,
+     "measured": 5986,
+     "rankSeparation": null,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.33333,
+      0.89327
+     ]
+    },
+    "hue_bridge": {
+     "windows": 3777,
+     "measured": 3777,
+     "rankSeparation": 0.7020857554751573,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "windows": 881,
+     "measured": 881,
+     "rankSeparation": 0.6478515135391585,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "closestFeature": "one_way_peer_share",
+   "spearman": -0.532
+  },
+  "log_packets_1m_vs_10m": {
+   "verdict": "accepted",
+   "benign": {
+    "2018": {
+     "windows": 5988,
+     "measured": 5988,
+     "rankSeparation": null,
+     "quantiles": [
+      -1.60899,
+      -0.7221,
+      -0.2415,
+      0.11285,
+      1.10387
+     ]
+    },
+    "hue_bridge": {
+     "windows": 3777,
+     "measured": 3777,
+     "rankSeparation": 0.3300214187089208,
+     "quantiles": [
+      -0.29041,
+      -0.11221,
+      -0.04035,
+      0.19513,
+      0.35667
+     ]
+    },
+    "echo_dot": {
+     "windows": 881,
+     "measured": 881,
+     "rankSeparation": 0.5614115101182312,
+     "quantiles": [
+      -3.58577,
+      -1.14475,
+      -0.74937,
+      0.59127,
+      1.44952
+     ]
+    }
+   },
+   "closestFeature": "z_packets",
+   "spearman": 0.382
+  }
+ },
+ "byWindowKind": {
+  "contact_interval_cv_min": {
+   "benign_2018": {
+    "windows": 5988,
+    "measured": 3072,
+    "median": 0.185,
+    "quantiles": [
+     0.00033,
+     0.01232,
+     0.18498,
+     0.44876,
+     2.81468
+    ]
+   },
+   "benign_hue_bridge": {
+    "windows": 3777,
+    "measured": 3721,
+    "median": 0.0097,
+    "quantiles": [
+     0.00223,
+     0.00284,
+     0.00975,
+     0.0256,
+     0.06003
+    ]
+   },
+   "benign_echo_dot": {
+    "windows": 881,
+    "measured": 762,
+    "median": 0.1898,
+    "quantiles": [
+     0.00026,
+     0.00274,
+     0.18975,
+     0.50261,
+     0.97344
+    ]
+   },
+   "hide_and_seek:PartOfAHorizontalPortScan": {
+    "windows": 38761,
+    "measured": 11417,
+    "median": 0.2057,
+    "quantiles": [
+     0.0032,
+     0.01726,
+     0.20566,
+     0.44913,
+     1.18031
+    ]
+   },
+   "muhstik:PartOfAHorizontalPortScan": {
+    "windows": 11010,
+    "measured": 10071,
+    "median": 0.0002,
+    "quantiles": [
+     2e-05,
+     0.0001,
+     0.00016,
+     0.0002,
+     0.00025
+    ]
+   },
+   "muhstik:C&C": {
+    "windows": 16,
+    "measured": 13,
+    "median": 0.0001,
+    "quantiles": [
+     4e-05,
+     0.00011,
+     0.00013,
+     0.00017,
+     1.32981
+    ]
+   },
+   "muhstik:Attack": {
+    "windows": 1762,
+    "measured": 1751,
+    "median": 0.0002,
+    "quantiles": [
+     6e-05,
+     0.00013,
+     0.00017,
+     0.00022,
+     0.13155
+    ]
+   },
+   "hakai:C&C": {
+    "windows": 5697,
+    "measured": 2201,
+    "median": 0.0001,
+    "quantiles": [
+     1e-05,
+     6e-05,
+     9e-05,
+     0.00011,
+     0.01752
+    ]
+   },
+   "torii:C&C-Torii": {
+    "windows": 8367,
+    "measured": 8364,
+    "median": 0.0601,
+    "quantiles": [
+     0.00573,
+     0.0154,
+     0.06009,
+     0.07594,
+     0.09288
+    ]
+   },
+   "mirai:C&C": {
+    "windows": 4015,
+    "measured": 3361,
+    "median": 0.5796,
+    "quantiles": [
+     0.01453,
+     0.38009,
+     0.57959,
+     0.66701,
+     0.94109
+    ]
+   },
+   "mirai:DDoS": {
+    "windows": 7,
+    "measured": 5,
+    "median": 0.4697,
+    "quantiles": [
+     0.01629,
+     0.02285,
+     0.46967,
+     0.46968,
+     0.58751
+    ]
+   }
+  },
+  "targets_per_port_max": {
+   "benign_2018": {
+    "windows": 5988,
+    "measured": 5988,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "benign_hue_bridge": {
+    "windows": 3777,
+    "measured": 3777,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "benign_echo_dot": {
+    "windows": 881,
+    "measured": 881,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.0
+    ]
+   },
+   "hide_and_seek:PartOfAHorizontalPortScan": {
+    "windows": 38761,
+    "measured": 38761,
+    "median": 3.0,
+    "quantiles": [
+     1.0,
+     2.0,
+     3.0,
+     3.0,
+     5.0
+    ]
+   },
+   "muhstik:PartOfAHorizontalPortScan": {
+    "windows": 11010,
+    "measured": 11010,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     1.0,
+     1.0,
+     10.0,
+     10.0
+    ]
+   },
+   "muhstik:C&C": {
+    "windows": 16,
+    "measured": 16,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     2.0
+    ]
+   },
+   "muhstik:Attack": {
+    "windows": 1762,
+    "measured": 1762,
+    "median": 11.0,
+    "quantiles": [
+     1.0,
+     11.0,
+     11.0,
+     11.0,
+     12.0
+    ]
+   },
+   "hakai:C&C": {
+    "windows": 5697,
+    "measured": 5697,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "torii:C&C-Torii": {
+    "windows": 8367,
+    "measured": 8367,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mirai:C&C": {
+    "windows": 4015,
+    "measured": 4015,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "mirai:DDoS": {
+    "windows": 7,
+    "measured": 7,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "attempt_targets_1m": {
+   "benign_2018": {
+    "windows": 5988,
+    "measured": 5988,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     18.65
+    ]
+   },
+   "benign_hue_bridge": {
+    "windows": 3777,
+    "measured": 3777,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "benign_echo_dot": {
+    "windows": 881,
+    "measured": 881,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     3.0
+    ]
+   },
+   "hide_and_seek:PartOfAHorizontalPortScan": {
+    "windows": 38761,
+    "measured": 38761,
+    "median": 30.0,
+    "quantiles": [
+     25.0,
+     27.0,
+     30.0,
+     32.0,
+     35.0
+    ]
+   },
+   "muhstik:PartOfAHorizontalPortScan": {
+    "windows": 11010,
+    "measured": 11010,
+    "median": 1.0,
+    "quantiles": [
+     1.0,
+     1.0,
+     1.0,
+     61.0,
+     61.0
+    ]
+   },
+   "muhstik:C&C": {
+    "windows": 16,
+    "measured": 16,
+    "median": 1.0,
+    "quantiles": [
+     1.0,
+     1.0,
+     1.0,
+     3.0,
+     13.0
+    ]
+   },
+   "muhstik:Attack": {
+    "windows": 1762,
+    "measured": 1762,
+    "median": 62.0,
+    "quantiles": [
+     2.0,
+     61.0,
+     62.0,
+     62.0,
+     63.0
+    ]
+   },
+   "hakai:C&C": {
+    "windows": 5697,
+    "measured": 5697,
+    "median": 2.0,
+    "quantiles": [
+     1.0,
+     1.0,
+     2.0,
+     2.0,
+     2.0
+    ]
+   },
+   "torii:C&C-Torii": {
+    "windows": 8367,
+    "measured": 8367,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mirai:C&C": {
+    "windows": 4015,
+    "measured": 4015,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "mirai:DDoS": {
+    "windows": 7,
+    "measured": 7,
+    "median": 1.0,
+    "quantiles": [
+     1.0,
+     1.0,
+     1.0,
+     2.0,
+     2.0
+    ]
+   }
+  },
+  "attempt_targets_10m": {
+   "benign_2018": {
+    "windows": 5988,
+    "measured": 5988,
+    "median": 15.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     15.0,
+     36.0,
+     68.0
+    ]
+   },
+   "benign_hue_bridge": {
+    "windows": 3777,
+    "measured": 3777,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     3.0
+    ]
+   },
+   "benign_echo_dot": {
+    "windows": 881,
+    "measured": 881,
+    "median": 7.0,
+    "quantiles": [
+     5.0,
+     6.0,
+     7.0,
+     8.0,
+     19.0
+    ]
+   },
+   "hide_and_seek:PartOfAHorizontalPortScan": {
+    "windows": 38761,
+    "measured": 38761,
+    "median": 300.0,
+    "quantiles": [
+     262.0,
+     265.0,
+     300.0,
+     319.0,
+     331.0
+    ]
+   },
+   "muhstik:PartOfAHorizontalPortScan": {
+    "windows": 11010,
+    "measured": 11010,
+    "median": 62.0,
+    "quantiles": [
+     1.0,
+     1.0,
+     62.0,
+     600.0,
+     601.0
+    ]
+   },
+   "muhstik:C&C": {
+    "windows": 16,
+    "measured": 16,
+    "median": 3.0,
+    "quantiles": [
+     1.0,
+     2.75,
+     3.0,
+     401.0,
+     498.75
+    ]
+   },
+   "muhstik:Attack": {
+    "windows": 1762,
+    "measured": 1762,
+    "median": 600.0,
+    "quantiles": [
+     340.05,
+     600.0,
+     600.0,
+     601.0,
+     602.0
+    ]
+   },
+   "hakai:C&C": {
+    "windows": 5697,
+    "measured": 5697,
+    "median": 2.0,
+    "quantiles": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ]
+   },
+   "torii:C&C-Torii": {
+    "windows": 8367,
+    "measured": 8367,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mirai:C&C": {
+    "windows": 4015,
+    "measured": 4015,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "mirai:DDoS": {
+    "windows": 7,
+    "measured": 7,
+    "median": 1.0,
+    "quantiles": [
+     1.0,
+     1.0,
+     1.0,
+     2.0,
+     2.0
+    ]
+   }
+  },
+  "new_target_share": {
+   "benign_2018": {
+    "windows": 5988,
+    "measured": 395,
+    "median": 0.8261,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.82609,
+     1.0,
+     1.0
+    ]
+   },
+   "benign_hue_bridge": {
+    "windows": 3777,
+    "measured": 111,
+    "median": 1.0,
+    "quantiles": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "benign_echo_dot": {
+    "windows": 881,
+    "measured": 154,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "hide_and_seek:PartOfAHorizontalPortScan": {
+    "windows": 38761,
+    "measured": 38739,
+    "median": 1.0,
+    "quantiles": [
+     0.83333,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "muhstik:PartOfAHorizontalPortScan": {
+    "windows": 11010,
+    "measured": 10442,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.90909,
+     0.90909
+    ]
+   },
+   "muhstik:C&C": {
+    "windows": 16,
+    "measured": 13,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.8
+    ]
+   },
+   "muhstik:Attack": {
+    "windows": 1762,
+    "measured": 1762,
+    "median": 0.8333,
+    "quantiles": [
+     0.0,
+     0.76923,
+     0.83333,
+     0.83333,
+     0.90909
+    ]
+   },
+   "hakai:C&C": {
+    "windows": 5697,
+    "measured": 2001,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "torii:C&C-Torii": {
+    "windows": 8367,
+    "measured": 4,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.25,
+     0.85
+    ]
+   },
+   "mirai:C&C": {
+    "windows": 4015,
+    "measured": 3193,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mirai:DDoS": {
+    "windows": 7,
+    "measured": 5,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4
+    ]
+   }
+  },
+  "attempts_answered_share_1m": {
+   "benign_2018": {
+    "windows": 5988,
+    "measured": 1535,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "benign_hue_bridge": {
+    "windows": 3777,
+    "measured": 346,
+    "median": 1.0,
+    "quantiles": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "benign_echo_dot": {
+    "windows": 881,
+    "measured": 409,
+    "median": 1.0,
+    "quantiles": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "hide_and_seek:PartOfAHorizontalPortScan": {
+    "windows": 38761,
+    "measured": 38761,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.15152
+    ]
+   },
+   "muhstik:PartOfAHorizontalPortScan": {
+    "windows": 11010,
+    "measured": 11010,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0303
+    ]
+   },
+   "muhstik:C&C": {
+    "windows": 16,
+    "measured": 16,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.16964,
+     0.50962
+    ]
+   },
+   "muhstik:Attack": {
+    "windows": 1762,
+    "measured": 1762,
+    "median": 0.2,
+    "quantiles": [
+     0.08571,
+     0.15584,
+     0.2,
+     0.27273,
+     0.64196
+    ]
+   },
+   "hakai:C&C": {
+    "windows": 5697,
+    "measured": 5697,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "torii:C&C-Torii": {
+    "windows": 8367,
+    "measured": 15,
+    "median": 1.0,
+    "quantiles": [
+     0.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "mirai:C&C": {
+    "windows": 4015,
+    "measured": 3546,
+    "median": 0.3333,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.33333,
+     0.5,
+     1.0
+    ]
+   },
+   "mirai:DDoS": {
+    "windows": 7,
+    "measured": 7,
+    "median": 0.2,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.2,
+     0.25,
+     0.25
+    ]
+   }
+  },
+  "one_way_peer_share": {
+   "benign_2018": {
+    "windows": 5988,
+    "measured": 5988,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5
+    ]
+   },
+   "benign_hue_bridge": {
+    "windows": 3777,
+    "measured": 3777,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "benign_echo_dot": {
+    "windows": 881,
+    "measured": 881,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "hide_and_seek:PartOfAHorizontalPortScan": {
+    "windows": 38761,
+    "measured": 38761,
+    "median": 1.0,
+    "quantiles": [
+     0.89655,
+     0.95652,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "muhstik:PartOfAHorizontalPortScan": {
+    "windows": 11010,
+    "measured": 11010,
+    "median": 1.0,
+    "quantiles": [
+     0.5,
+     0.89474,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "muhstik:C&C": {
+    "windows": 16,
+    "measured": 16,
+    "median": 0.5,
+    "quantiles": [
+     0.29167,
+     0.45833,
+     0.5,
+     0.5,
+     0.5625
+    ]
+   },
+   "muhstik:Attack": {
+    "windows": 1762,
+    "measured": 1762,
+    "median": 0.8947,
+    "quantiles": [
+     0.5,
+     0.84211,
+     0.89474,
+     0.94444,
+     0.95
+    ]
+   },
+   "hakai:C&C": {
+    "windows": 5697,
+    "measured": 5697,
+    "median": 1.0,
+    "quantiles": [
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "torii:C&C-Torii": {
+    "windows": 8367,
+    "measured": 8367,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5
+    ]
+   },
+   "mirai:C&C": {
+    "windows": 4015,
+    "measured": 4015,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "mirai:DDoS": {
+    "windows": 7,
+    "measured": 7,
+    "median": 0.5,
+    "quantiles": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.85
+    ]
+   }
+  },
+  "long_flow_share": {
+   "benign_2018": {
+    "windows": 5988,
+    "measured": 5986,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.33333,
+     0.89327
+    ]
+   },
+   "benign_hue_bridge": {
+    "windows": 3777,
+    "measured": 3777,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "benign_echo_dot": {
+    "windows": 881,
+    "measured": 881,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "hide_and_seek:PartOfAHorizontalPortScan": {
+    "windows": 38761,
+    "measured": 38761,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "muhstik:PartOfAHorizontalPortScan": {
+    "windows": 11010,
+    "measured": 11010,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "muhstik:C&C": {
+    "windows": 16,
+    "measured": 16,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "muhstik:Attack": {
+    "windows": 1762,
+    "measured": 1762,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "hakai:C&C": {
+    "windows": 5697,
+    "measured": 5697,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "torii:C&C-Torii": {
+    "windows": 8367,
+    "measured": 8367,
+    "median": 1.0,
+    "quantiles": [
+     0.5,
+     0.5,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "mirai:C&C": {
+    "windows": 4015,
+    "measured": 4015,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mirai:DDoS": {
+    "windows": 7,
+    "measured": 7,
+    "median": 0.0,
+    "quantiles": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "log_packets_1m_vs_10m": {
+   "benign_2018": {
+    "windows": 5988,
+    "measured": 5988,
+    "median": -0.2415,
+    "quantiles": [
+     -1.60899,
+     -0.7221,
+     -0.2415,
+     0.11285,
+     1.10387
+    ]
+   },
+   "benign_hue_bridge": {
+    "windows": 3777,
+    "measured": 3777,
+    "median": -0.0404,
+    "quantiles": [
+     -0.29041,
+     -0.11221,
+     -0.04035,
+     0.19513,
+     0.35667
+    ]
+   },
+   "benign_echo_dot": {
+    "windows": 881,
+    "measured": 881,
+    "median": -0.7494,
+    "quantiles": [
+     -3.58577,
+     -1.14475,
+     -0.74937,
+     0.59127,
+     1.44952
+    ]
+   },
+   "hide_and_seek:PartOfAHorizontalPortScan": {
+    "windows": 38761,
+    "measured": 38761,
+    "median": -0.002,
+    "quantiles": [
+     -0.34868,
+     -0.01943,
+     -0.00202,
+     0.01496,
+     0.13285
+    ]
+   },
+   "muhstik:PartOfAHorizontalPortScan": {
+    "windows": 11010,
+    "measured": 11010,
+    "median": -0.0125,
+    "quantiles": [
+     -1.55921,
+     -0.13206,
+     -0.01251,
+     0.0202,
+     0.57636
+    ]
+   },
+   "muhstik:C&C": {
+    "windows": 16,
+    "measured": 16,
+    "median": 0.0179,
+    "quantiles": [
+     -1.65904,
+     -0.91696,
+     0.01792,
+     0.18592,
+     0.64467
+    ]
+   },
+   "muhstik:Attack": {
+    "windows": 1762,
+    "measured": 1762,
+    "median": 0.4205,
+    "quantiles": [
+     -0.30571,
+     0.09484,
+     0.42046,
+     0.67307,
+     1.09935
+    ]
+   },
+   "hakai:C&C": {
+    "windows": 5697,
+    "measured": 5697,
+    "median": 0.0267,
+    "quantiles": [
+     -0.16127,
+     -0.0627,
+     0.02667,
+     0.08883,
+     0.18913
+    ]
+   },
+   "torii:C&C-Torii": {
+    "windows": 8367,
+    "measured": 8367,
+    "median": -0.003,
+    "quantiles": [
+     -0.13103,
+     -0.05033,
+     -0.00303,
+     0.033,
+     0.10265
+    ]
+   },
+   "mirai:C&C": {
+    "windows": 4015,
+    "measured": 4015,
+    "median": 0.0122,
+    "quantiles": [
+     -1.40075,
+     -0.17934,
+     0.0122,
+     0.15728,
+     0.53802
+    ]
+   },
+   "mirai:DDoS": {
+    "windows": 7,
+    "measured": 7,
+    "median": 2.286,
+    "quantiles": [
+     2.06935,
+     2.26189,
+     2.28604,
+     2.29085,
+     2.29408
+    ]
+   }
+  }
+ }
+}

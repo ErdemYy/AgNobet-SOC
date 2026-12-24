@@ -9,13 +9,13 @@ const scenariosTr: Record<string, ScenarioText> = {
   portscan: {
     title: "PortScan (dikey)", summary: "Tek bir kaynağın aynı hedefte çok sayıda farklı porta bağlantı denemesi.",
     prerequisites: "Sentetik lab senaryo kaydı; Zeek conn kayıtları ve AğNöbet davranış kuralı.",
-    expected: "port_scan.vertical_port_scan sinyali ve ilişkili olay kaydı.",
+    expected: "Dikey port taraması sinyali ve ilişkili olay kaydı.",
     falsePositive: "Zafiyet tarayıcıları ve yönetim araçları da benzer desen üretir; yalnız izinli lab trafiğiyle gösterilir.",
   },
   horizontal_portscan: {
     title: "Yatay PortScan", summary: "Bir kaynağın aynı portu çok sayıda hedefte denemesi (ağ keşfi).",
     prerequisites: "Sentetik lab senaryo kaydı; Zeek conn kayıtları.",
-    expected: "port_scan.horizontal_port_scan sinyali; mevcut kaynak olayına bağlanır.",
+    expected: "Yatay port taraması sinyali; mevcut kaynak olayına bağlanır.",
     falsePositive: "Ağ envanter araçları ve servis keşfi yatay desen üretebilir. Bu kural çevrimdışı SOC kuralıdır, fiziksel canlı kabul değildir.",
   },
   dns: {
@@ -40,12 +40,12 @@ const scenariosTr: Record<string, ScenarioText> = {
     title: "HTTP Beaconing", summary: "Düzenli aralıklarla tekrarlanan HTTP istekleri.",
     prerequisites: "Sentetik lab senaryo kaydı; Zeek http ve conn kayıtları.",
     expected: "beaconing.periodic_http_beacon sinyali (çevrimdışı).",
-    falsePositive: "Güncelleme denetimleri ve izleme ajanları da periyodiktir. Canlı beaconing dedektörü Shadow Mode'dadır.",
+    falsePositive: "Güncelleme denetimleri ve izleme ajanları da periyodiktir. Canlı kural ayrıdır: alarm üretir, gerçek ağda doğrulanmadı.",
   },
   udp_icmp_flood: {
-    title: "UDP/ICMP Flood araştırması", summary: "Yüksek paket oranlı UDP/ICMP pencerelerinin Shadow Mode değerlendirmesi.",
+    title: "UDP/ICMP Flood araştırması", summary: "Yüksek paket oranlı UDP/ICMP pencerelerinin çevrimdışı değerlendirmesi.",
     prerequisites: "CSE-CIC-IDS2018 pencere kanıtı; kitte PCAP yok.",
-    expected: "Shadow Mode adayı; canlı alarm üretmez.",
+    expected: "Bu kayıtlı kanıt alarm üretmez. Canlı kural ayrıdır: alarm üretir, gerçek ağda doğrulanmadı.",
     falsePositive: "Yalnız hacim ve protokol payı değerlendirildi; yanıt oranı ve konuşma geçmişi ölçülemedi. ICMP duyarlılığı ölçülmedi.",
   },
   normal: {
@@ -72,13 +72,13 @@ const scenariosEn: Record<string, ScenarioText> = {
   portscan: {
     title: "PortScan (vertical)", summary: "One source trying many different ports on the same target.",
     prerequisites: "Synthetic lab scenario recording; Zeek conn records and the AğNöbet behaviour rule.",
-    expected: "port_scan.vertical_port_scan signal and its incident.",
+    expected: "A vertical port scan signal and its incident.",
     falsePositive: "Vulnerability scanners and management tools produce similar patterns; shown with authorised lab traffic only.",
   },
   horizontal_portscan: {
     title: "Horizontal PortScan", summary: "One source trying the same port on many targets (network discovery).",
     prerequisites: "Synthetic lab scenario recording; Zeek conn records.",
-    expected: "port_scan.horizontal_port_scan signal; joins the existing source incident.",
+    expected: "A horizontal port scan signal; joins the existing source incident.",
     falsePositive: "Inventory and service-discovery tools can look horizontal. This is an offline SOC rule, not a physical live acceptance.",
   },
   dns: {
@@ -103,12 +103,12 @@ const scenariosEn: Record<string, ScenarioText> = {
     title: "HTTP beaconing", summary: "HTTP requests repeated at regular intervals.",
     prerequisites: "Synthetic lab scenario recording; Zeek http and conn records.",
     expected: "beaconing.periodic_http_beacon signal (offline).",
-    falsePositive: "Update checks and monitoring agents are periodic too. The live beaconing detector stays in Shadow Mode.",
+    falsePositive: "Update checks and monitoring agents are periodic too. The live rule is separate: it raises alerts and is not verified on a real network.",
   },
   udp_icmp_flood: {
-    title: "UDP/ICMP flood research", summary: "Shadow Mode evaluation of high-rate UDP/ICMP windows.",
+    title: "UDP/ICMP flood research", summary: "Offline evaluation of high-rate UDP/ICMP windows.",
     prerequisites: "CSE-CIC-IDS2018 window evidence; no PCAP in the kit.",
-    expected: "Shadow Mode candidate; no live alert.",
+    expected: "This recorded evidence raises no alert. The live rule is separate: it raises alerts and is not verified on a real network.",
     falsePositive: "Only volume and protocol share were evaluated; reply ratio and conversation history were not measurable. ICMP recall was not measured.",
   },
   normal: {
@@ -140,7 +140,7 @@ const stepsTr: Step[] = [
   { title: "SOC olay incelemesi", body: "Olay kaydında önem, kaynak türü, sinyal ilişkileri ve zaman çizelgesi görülür. Atama, not ve kapatma gerçek API ile yapılır." },
   { title: "Kanıt ve audit", body: "Her olay, PCAP SHA-256'sı ve motor kayıtlarıyla izlenebilir. Her yönetici işlemi audit günlüğüne yazılır; token'lar asla yazılmaz." },
   { title: "İzole canlı laboratuvar", body: "Canlı lab yalnız tüm koşullar sağlandığında ve ayrı açık izinle başlar. Bu kurulumda kabul edilmediyse bu adım atlanır." },
-  { title: "Sonuçlar ve sınırlamalar", body: "Gösterilen sonuçlar gerçek motor analizinden gelir. Sentetik lab kayıtları sentetik olarak etiketlenir. DDoS ve beaconing canlı dedektörleri Shadow Mode'dadır; Botnet modeli engellidir." },
+  { title: "Sonuçlar ve sınırlamalar", body: "Gösterilen sonuçlar gerçek motor analizinden gelir. Sentetik lab kayıtları sentetik olarak etiketlenir. Canlı kurallar alarm üretir, ama hiçbiri gerçek ağda doğrulanmadı. Hiçbir yapay zekâ modeli etkin değildir." },
 ];
 
 const stepsEn: Step[] = [
@@ -152,7 +152,7 @@ const stepsEn: Step[] = [
   { title: "SOC incident review", body: "The incident shows severity, source type, related signals and its timeline. Assignment, notes and closure use the real API." },
   { title: "Evidence and audit", body: "Every incident traces back to the PCAP SHA-256 and the engine records. Every administrative action is audited; tokens are never written." },
   { title: "Isolated live lab", body: "The live lab starts only when every condition holds and with separate explicit consent. If it is not accepted on this installation, this step is skipped." },
-  { title: "Results and limitations", body: "Results shown come from real engine analysis. Synthetic lab recordings are labelled synthetic. The live DDoS and beaconing detectors are in Shadow Mode; the botnet model is blocked." },
+  { title: "Results and limitations", body: "Results shown come from real engine analysis. Synthetic lab recordings are labelled synthetic. The live rules raise alerts, but none is verified on a real network. No AI model is active." },
 ];
 
 export const demoStudioLabels = {
@@ -160,8 +160,6 @@ export const demoStudioLabels = {
     lang: "tr" as "tr" | "en",
     severity: { high: "Yüksek", medium: "Orta", low: "Düşük", critical: "Kritik", info: "Bilgi" } as Record<string, string>,
     reasons: {
-      live_detector_shadow_only: "Çevrimdışı sinyal doğrulandı; canlı dedektör yalnız Shadow Mode'da çalışır.",
-      shadow_mode_only: "Dedektör yalnız Shadow Mode'da çalışır; canlı alarm üretmez.",
       no_pcap_in_kit: "Bu senaryo için kitte PCAP kaydı yok; yalnız pencere değerlendirme kanıtı var.",
       evidence_missing: "Değerlendirme kanıt dosyası bulunamadı.",
       baseline_run_missing: "Normal temel kaydın analizi SOC'de bulunamadı.",
@@ -177,15 +175,15 @@ export const demoStudioLabels = {
     } as Record<string, string>,
     licenseOwn: "Proje içi deterministik üreteç",
     licenseCic: "UNB CIC: CIC-IDS2017 veri setine ve Sharafaldin, Lashkari, Ghorbani (ICISSP 2018) makalesine atıf zorunludur; yayıncı yeniden dağıtım şartı belirtmiyor.",
-    eyebrow: "Windows · Sunum Laboratuvarı", title: "Demo Studio", lead: "Gerçek motorlar, gerçek analiz ve SOC zinciri üzerinde kurulu sunum alanı. Doğrulanmamış hiçbir senaryo hazır gösterilmez.",
+    title: "Demo Studio", lead: "Gerçek motorlar, gerçek analiz ve SOC zinciri üzerinde kurulu sunum alanı. Doğrulanmamış hiçbir senaryo hazır gösterilmez.",
     sections: { library: "Senaryo Kütüphanesi", pcap: "PCAP Analiz Merkezi", normal: "Normal Trafik Karşılaştırması", live: "İzole Canlı Laboratuvar", soc: "SOC Olay İncelemesi", presentation: "Sunum Akışı", health: "Demo Sağlık Kontrolü" },
     sectionNav: "Demo Studio bölümleri",
     status: { ready: "Hazır", limited: "Kısıtlı", blocked: "Engelli", not_run: "Henüz çalıştırılmadı", needs_memory: "Zeek için bellek yetersiz" },
     loading: "Yükleniyor…", unavailable: "Demo Studio verisi alınamadı. Yerel servis yanıt vermiyor olabilir.",
     fields: { category: "Tehdit kategorisi", source: "Veri kaynağı", engine: "Motor", prerequisites: "Ön koşullar", expected: "Beklenen tespit", verified: "Gerçekte doğrulanmış sonuç", mitre: "MITRE ATT&CK", falsePositive: "Yanlış pozitif sınırlaması", reasons: "Durum gerekçesi", noMitre: "Kanıtlı teknik yok" },
-    categories: { reconnaissance: "Keşif", command_and_control: "Komuta-kontrol", credential_access: "Kimlik erişimi", signature: "İmza", impact: "Etki (Shadow)", baseline: "Temel davranış", response: "Müdahale" } as Record<string, string>,
+    categories: { reconnaissance: "Keşif", command_and_control: "Komuta-kontrol", credential_access: "Kimlik erişimi", signature: "İmza", impact: "Etki", baseline: "Temel davranış", response: "Müdahale" } as Record<string, string>,
     sources: { lab_simulation: "Sentetik lab kaydı", pcap_replay: "PCAP kaydı", soc: "SOC kayıtları", lab_live: "İzole canlı lab" } as Record<string, string>,
-    engines: { "zeek+behaviour": "Zeek + davranış kuralı", suricata: "Suricata imzası", live_ids_shadow: "Canlı IDS · Shadow", "suricata+zeek+behaviour": "Suricata + Zeek + davranış", soc: "SOC", "dumpcap+suricata+zeek": "dumpcap + Suricata + Zeek" } as Record<string, string>,
+    engines: { "zeek+behaviour": "Zeek + davranış kuralı", suricata: "Suricata imzası", live_ids_shadow: "Kayıtlı pencere değerlendirmesi", "suricata+zeek+behaviour": "Suricata + Zeek + davranış", soc: "SOC", "dumpcap+suricata+zeek": "dumpcap + Suricata + Zeek" } as Record<string, string>,
     verified: { signals: "sinyal", incidents: "olay kaydı", events: "gözlem", behavioural: "davranış sinyali", canary: "imza kanaryası", detectedAt: "ilk tespit", tp: "TP", fp: "FP", tn: "TN", fn: "FN" },
     open: "Senaryoyu aç", analyse: "Gerçek analiz çalıştır", openSoc: "SOC'de görüntüle", select: "Senaryo seç",
     pages: { "/detections": "Tespitler", "/incidents": "Olaylar", "/admin/audit": "Denetim kaydı", "/live": "Canlı Ağ İzleme", "/telemetry": "Telemetri" } as Record<string, string>,
@@ -215,8 +213,6 @@ export const demoStudioLabels = {
     lang: "en" as "tr" | "en",
     severity: { high: "High", medium: "Medium", low: "Low", critical: "Critical", info: "Info" } as Record<string, string>,
     reasons: {
-      live_detector_shadow_only: "Offline signal verified; the live detector runs in Shadow Mode only.",
-      shadow_mode_only: "The detector runs in Shadow Mode only and raises no live alert.",
       no_pcap_in_kit: "The kit holds no PCAP for this scenario, only window evaluation evidence.",
       evidence_missing: "The evaluation evidence file was not found.",
       baseline_run_missing: "The normal baseline analysis was not found in the SOC.",
@@ -232,15 +228,15 @@ export const demoStudioLabels = {
     } as Record<string, string>,
     licenseOwn: "Deterministic generator in this project",
     licenseCic: "UNB CIC: citation of the CIC-IDS2017 dataset and Sharafaldin, Lashkari, Ghorbani (ICISSP 2018) required; the publisher states no redistribution terms.",
-    eyebrow: "Windows · Presentation Lab", title: "Demo Studio", lead: "A presentation space built on the real engines, real analysis and the SOC chain. No unverified scenario is shown as ready.",
+    title: "Demo Studio", lead: "A presentation space built on the real engines, real analysis and the SOC chain. No unverified scenario is shown as ready.",
     sections: { library: "Scenario Library", pcap: "PCAP Analysis Centre", normal: "Normal Traffic Comparison", live: "Isolated Live Lab", soc: "SOC Incident Review", presentation: "Presentation Flow", health: "Demo Health Check" },
     sectionNav: "Demo Studio sections",
     status: { ready: "Ready", limited: "Limited", blocked: "Blocked", not_run: "Not run yet", needs_memory: "Not enough memory for Zeek" },
     loading: "Loading…", unavailable: "Demo Studio data could not be loaded. The local service may not be responding.",
     fields: { category: "Threat category", source: "Data source", engine: "Engine", prerequisites: "Prerequisites", expected: "Expected detection", verified: "Actually verified result", mitre: "MITRE ATT&CK", falsePositive: "False-positive limits", reasons: "Status reasons", noMitre: "No evidenced technique" },
-    categories: { reconnaissance: "Reconnaissance", command_and_control: "Command and control", credential_access: "Credential access", signature: "Signature", impact: "Impact (Shadow)", baseline: "Baseline behaviour", response: "Response" } as Record<string, string>,
+    categories: { reconnaissance: "Reconnaissance", command_and_control: "Command and control", credential_access: "Credential access", signature: "Signature", impact: "Impact", baseline: "Baseline behaviour", response: "Response" } as Record<string, string>,
     sources: { lab_simulation: "Synthetic lab recording", pcap_replay: "PCAP recording", soc: "SOC records", lab_live: "Isolated live lab" } as Record<string, string>,
-    engines: { "zeek+behaviour": "Zeek + behaviour rule", suricata: "Suricata signature", live_ids_shadow: "Live IDS · Shadow", "suricata+zeek+behaviour": "Suricata + Zeek + behaviour", soc: "SOC", "dumpcap+suricata+zeek": "dumpcap + Suricata + Zeek" } as Record<string, string>,
+    engines: { "zeek+behaviour": "Zeek + behaviour rule", suricata: "Suricata signature", live_ids_shadow: "Recorded window evaluation", "suricata+zeek+behaviour": "Suricata + Zeek + behaviour", soc: "SOC", "dumpcap+suricata+zeek": "dumpcap + Suricata + Zeek" } as Record<string, string>,
     verified: { signals: "signals", incidents: "incidents", events: "observations", behavioural: "behavioural signals", canary: "signature canary", detectedAt: "first detection", tp: "TP", fp: "FP", tn: "TN", fn: "FN" },
     open: "Open scenario", analyse: "Run real analysis", openSoc: "View in SOC", select: "Select scenario",
     pages: { "/detections": "Detections", "/incidents": "Incidents", "/admin/audit": "Audit log", "/live": "Live network monitoring", "/telemetry": "Telemetry" } as Record<string, string>,

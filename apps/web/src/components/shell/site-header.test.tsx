@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HealthProvider } from "@/components/health/health-provider";
+import { commandLabels } from "@/i18n/command-center";
 import { en } from "@/i18n/dictionaries/en";
 import { tr } from "@/i18n/dictionaries/tr";
 import { headerOf, json, renderWithSession, stubFetch } from "@/test-utils";
@@ -37,10 +38,9 @@ describe("SiteHeader: role-gated navigation", () => {
     vi.unstubAllGlobals();
   });
 
-  it("anonymous visitors only see the public anchors and a sign-in link", () => {
+  it("without a session only the sign-in link is left", () => {
     ui(null);
     expect(navIds()).toEqual([]);
-    expect(screen.getAllByTestId("nav-platform").length).toBeGreaterThan(0);
     expect(screen.getAllByTestId("login-link")[0]).toHaveTextContent(tr.auth.header.signIn);
     expect(screen.getAllByTestId("login-link")[0]).toHaveAttribute("href", "/login");
     expect(screen.queryByTestId("user-menu")).toBeNull();
@@ -76,14 +76,14 @@ describe("SiteHeader: role-gated navigation", () => {
     expect(screen.getAllByTestId("role-badge")[0]).toHaveTextContent("Analyst");
     expect(screen.getAllByTestId("nav-sensors")[0]).toHaveTextContent("Sensors");
     expect(screen.getAllByTestId("nav-incidents")[0]).toHaveTextContent("Incidents");
-    expect(screen.getAllByTestId("nav-intelligence")[0]).toHaveTextContent("Intelligence");
+    expect(screen.getAllByTestId("nav-intelligence")[0]).toHaveTextContent("Threat Intelligence");
   });
 
   it("offers the intelligence link to every signed-in role, in Turkish by default", () => {
     for (const role of ["analyst", "admin"] as const) {
       const view = ui(role);
       expect(screen.getAllByTestId("nav-intelligence")[0]).toHaveAttribute("href", "/intelligence");
-      expect(screen.getAllByTestId("nav-intelligence")[0]).toHaveTextContent(tr.nav.intelligence);
+      expect(screen.getAllByTestId("nav-intelligence")[0]).toHaveTextContent(commandLabels.tr.modules.threatIntel);
       view.unmount();
     }
   });
@@ -92,7 +92,7 @@ describe("SiteHeader: role-gated navigation", () => {
     for (const role of ["analyst", "admin"] as const) {
       const view = ui(role);
       expect(screen.getAllByTestId("nav-ml")[0]).toHaveAttribute("href", "/ml");
-      expect(screen.getAllByTestId("nav-ml")[0]).toHaveTextContent(tr.nav.ml);
+      expect(screen.getAllByTestId("nav-ml")[0]).toHaveTextContent(commandLabels.tr.modules.mlCenter);
       view.unmount();
     }
     const en_ = ui("analyst", undefined, en);
@@ -110,7 +110,7 @@ describe("SiteHeader: role-gated navigation", () => {
   it("offers the incidents link to every signed-in role, in Turkish by default", () => {
     ui("analyst");
     expect(screen.getAllByTestId("nav-incidents")[0]).toHaveAttribute("href", "/incidents");
-    expect(screen.getAllByTestId("nav-incidents")[0]).toHaveTextContent(tr.nav.incidents);
+    expect(screen.getAllByTestId("nav-incidents")[0]).toHaveTextContent(commandLabels.tr.modules.incidents);
   });
 
   it("the mobile menu button toggles the drawer", () => {
@@ -139,7 +139,8 @@ describe("SiteHeader: sign out", () => {
     ui("analyst", f as unknown as typeof fetch);
     fireEvent.click(screen.getAllByRole("button", { name: tr.auth.header.signOut })[0]!);
     await waitFor(() => expect(window.location.assign).toHaveBeenCalledWith("/login"));
-    const [url, init] = f.mock.calls[0]!;
+    // The shell also issues read-only GETs (notification count); find the logout call itself.
+    const [url, init] = f.mock.calls.find(([u]) => u === "/api/v1/auth/logout")!;
     expect(url).toBe("/api/v1/auth/logout");
     expect(init?.method).toBe("POST");
     expect(headerOf(init, "X-CSRF-Token")).toBe("csrf-analyst");

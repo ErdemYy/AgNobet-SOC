@@ -9,6 +9,7 @@ import sys
 import time
 from pathlib import Path
 from types import ModuleType
+from typing import Any
 from uuid import UUID
 
 
@@ -25,7 +26,7 @@ def _worker(root: Path, channel: str) -> int:
             os.fsdecode(value)
         ).absolute().is_relative_to(root)
 
-    def audit(event: str, args: tuple) -> None:
+    def audit(event: str, args: tuple[Any, ...]) -> None:
         if event.startswith("socket."):
             denied["network"] += 1
             raise PermissionError("worker socket denied")
@@ -116,7 +117,8 @@ def _worker(root: Path, channel: str) -> int:
                         record.run_id, record.nonce, record.engine, record.container_id, True, True
                     )
                 )
-                context.__exit__(None, None, None)
+                if context is not None:
+                    context.__exit__(None, None, None)
                 lease = context = None
                 report(name, "RELEASED")
             elif command == "crash" and channel == "A" and lease is not None:

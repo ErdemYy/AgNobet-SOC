@@ -1,6 +1,7 @@
 /** Phase 3B strings (Machine Learning), Turkish. `ml-en.ts` mirrors this shape exactly. */
 export const mlTr = {
   ml: {
+    unknownValue: "Tanımlanmamış durum",
     workbench: {
       algorithm: "Algoritma",
       calibratedProbability: "Kalibre olasılık",
@@ -41,8 +42,6 @@ export const mlTr = {
     metaTitle: "Makine öğrenmesi",
     metaDescription:
       "Araştırma/gölge modundaki makine öğrenmesi modelleri: kayıt defteri, değerlendirme metrikleri, çıkarımlar, ana makine anomalileri ve kayma izleme.",
-    eyebrow: "07",
-    eyebrowLabel: "Makine öğrenmesi",
     title: "Makine Öğrenmesi",
     lead: "Modellerin kaydı, ölçülen başarımı, çıkarım satırları, ana makine anomalileri ve veri kayması. Gösterilen her değer API'den gelir; arayüz hiçbir sayı üretmez.",
     researchBanner: "Yalnızca araştırma/gölge: ML asla sinyal, olay oluşturmaz veya engelleme yapmaz.",
@@ -124,7 +123,7 @@ export const mlTr = {
       operational: "Operasyonel çıkarım",
       enabled: "Etkin",
       disabled: "Kapalı",
-      details: { no_active_model: "Etkin model yok" },
+      details: { no_active_model: "Etkin model yok", research_shadow_only: "Yalnızca araştırma amaçlı gölge analiz" },
       operationalNote: "Operasyonel çıkarım yalnızca açıkça etkinleştirilmiş bir model varsa açıktır.",
       activeModel: "Etkin model",
       noActiveModel: "yok",
@@ -178,8 +177,6 @@ export const mlTr = {
     },
     detail: {
       metaTitle: "Model ayrıntısı",
-      eyebrow: "07",
-      eyebrowLabel: "Makine öğrenmesi",
       pageTitle: "Model ayrıntısı",
       pageLead: "Modelin ölçülen başarımı, kalibrasyonu, kapıları, açıklanabilirliği ve durum geçmişi.",
       back: "Tüm modeller",
@@ -361,8 +358,6 @@ export const mlTr = {
     },
     inferenceDetail: {
       metaTitle: "Çıkarım ayrıntısı",
-      eyebrow: "07",
-      eyebrowLabel: "Makine öğrenmesi",
       pageTitle: "Çıkarım ayrıntısı",
       pageLead: "Tek bir akış için skor, kullanılan özellikler ve özellik katkıları.",
       back: "Tüm çıkarımlar",

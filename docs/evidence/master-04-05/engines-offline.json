@@ -1,0 +1,210 @@
+{
+ "label": "TEST / OFFLINE",
+ "scope": "synthetic captures, containers without network",
+ "versions": {
+  "suricata": "8.0.8",
+  "zeek": "9.0.1"
+ },
+ "images": {
+  "suricata": "sha256:d5a3a1785299ab40918d465e54fedf8e3afeeedba76bb64b0cc74dbc20bda2c3",
+  "zeek": "sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0"
+ },
+ "damaged_capture": "refused before any engine: not_a_capture",
+ "fixture": {
+  "pcap_sha256": "4ee8ebddc4a1c0d9377aea1f504997a4d24a733e1f74078e7e34c7e86d6cf88c",
+  "packets": 36,
+  "engines": {
+   "suricata": {
+    "process": {
+     "status": "succeeded",
+     "exit_code": 0,
+     "seconds": 0.672,
+     "network": "none"
+    },
+    "output_lines": {
+     "eve.json": 13
+    },
+    "parsing": {
+     "records": 13,
+     "events": 13,
+     "duplicates": 0,
+     "skipped": {},
+     "rejected": 0
+    },
+    "sensor_identity": true,
+    "time": {
+     "first": "2026-01-15T10:00:00.002000+00:00",
+     "last": "2026-01-15T10:00:00.322003+00:00"
+    }
+   },
+   "zeek": {
+    "process": {
+     "status": "succeeded",
+     "exit_code": 0,
+     "seconds": 1.406,
+     "network": "none"
+    },
+    "output_lines": {
+     "conn.log": 6,
+     "dns.log": 2,
+     "files.log": 1,
+     "http.log": 1,
+     "packet_filter.log": 1,
+     "ssh.log": 1,
+     "ssl.log": 1
+    },
+    "parsing": {
+     "records": 13,
+     "events": 11,
+     "duplicates": 0,
+     "skipped": {
+      "zeek.files": 1,
+      "zeek.packet_filter": 1
+     },
+     "rejected": 0
+    },
+    "sensor_identity": true,
+    "time": {
+     "first": "2026-01-15T10:00:00.002000+00:00",
+     "last": "2026-01-15T10:00:00.320003+00:00"
+    }
+   }
+  }
+ },
+ "scenario": {
+  "pcap_sha256": "c143271d65557502c896e52d9fb604efb24536084a4b9f76d37f5456045d02aa",
+  "packets": 19259,
+  "engines": {
+   "suricata": {
+    "process": {
+     "status": "succeeded",
+     "exit_code": 0,
+     "seconds": 0.984,
+     "network": "none"
+    },
+    "output_lines": {
+     "eve.json": 711
+    },
+    "parsing": {
+     "records": 711,
+     "events": 711,
+     "duplicates": 0,
+     "skipped": {},
+     "rejected": 0
+    },
+    "sensor_identity": true,
+    "time": {
+     "first": "2026-03-01T09:00:15.010000+00:00",
+     "last": "2026-03-01T12:41:00.720001+00:00"
+    },
+    "damage": {
+     "repeated_lines": {
+      "lines_repeated": 711,
+      "new_events": 0,
+      "same_events": true
+     },
+     "damaged_lines": {
+      "added": 3,
+      "rejected": 3,
+      "reasons": [
+       "invalid_json",
+       "not_an_object"
+      ],
+      "same_events": true
+     },
+     "lines_out_of_order": {
+      "rejected": 0,
+      "same_events": true
+     },
+     "missing_file": "stops with an error; no empty result"
+    }
+   },
+   "zeek": {
+    "process": {
+     "status": "succeeded",
+     "exit_code": 0,
+     "seconds": 1.516,
+     "network": "none"
+    },
+    "output_lines": {
+     "conn.log": 390,
+     "dns.log": 81,
+     "http.log": 48,
+     "packet_filter.log": 1,
+     "ssh.log": 100
+    },
+    "parsing": {
+     "records": 620,
+     "events": 619,
+     "duplicates": 0,
+     "skipped": {
+      "zeek.packet_filter": 1
+     },
+     "rejected": 0
+    },
+    "sensor_identity": true,
+    "time": {
+     "first": "2026-03-01T09:00:01.002000+00:00",
+     "last": "2026-03-01T12:41:00.708000+00:00"
+    },
+    "damage": {
+     "repeated_lines": {
+      "lines_repeated": 390,
+      "new_events": 0,
+      "same_events": true
+     },
+     "damaged_lines": {
+      "added": 3,
+      "rejected": 3,
+      "reasons": [
+       "invalid_json",
+       "not_an_object"
+      ],
+      "same_events": true
+     },
+     "lines_out_of_order": {
+      "rejected": 0,
+      "same_events": true
+     },
+     "missing_conn_log": {
+      "events_lost": 390,
+      "conn_events": 390,
+      "rejected": 0,
+      "loss_named_in_result": false,
+      "others_without_transport": 148
+     }
+    }
+   }
+  },
+  "detector": {
+   "signals": 16,
+   "rules": {
+    "beaconing.periodic": 4,
+    "dga.dga_like_burst": 2,
+    "dns_tunneling.encoded_queries": 1,
+    "outbound_transfer.unusual_upload": 1,
+    "port_scan.horizontal": 1,
+    "port_scan.vertical": 3,
+    "ssh_bruteforce.connection_burst": 4
+   },
+   "same_signals_out_of_order": true,
+   "same_signals_when_repeated": true,
+   "events_after_the_end": {
+    "late_answers": {
+     "late": 50
+    },
+    "late_records": 98,
+    "late_reasons": [
+     "partition_closed"
+    ]
+   }
+  }
+ },
+ "command": "python -m scripts.engine_offline_check --work <new> --result <new>",
+ "repeated": "same result in a second run; only seconds and late_records (98, 102) differ",
+ "late_records_meaning": "one record per detector that reads the event; all 50 late events were recorded",
+ "limits": [
+  "Synthetic captures built by the repository; not detection performance.",
+  "A lost conn.log is not reported by the normaliser."
+ ]
+}
