@@ -17,6 +17,7 @@ Sürüm numarası [SemVer](https://semver.org/lang/tr/) biçimindedir. `rc` sür
 **Değişti**
 - Komuta Merkezi, canlı trafik sayfası, kapsam tablosu ve eski sayfalar yeniden düzenlendi. Grafiklerde oturum başlangıcı ve ölçüm boşluğu ayrı görünür.
 - Dokunmatik ekranda bütün hedefler en az 44 piksel.
+- Saldırı laboratuvarı, disk yetersizse en az 10 GB gerektiğini söyler.
 - Tehdit sayfası, alarm üreten kuralları artık "yalnız gölge" diye göstermiyor.
 
 **Değişmedi**

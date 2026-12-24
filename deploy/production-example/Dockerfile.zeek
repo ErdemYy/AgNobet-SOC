@@ -4,6 +4,7 @@ FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f0
 # Only shared-library dependencies of the offline engine; no Python Git tooling
 # or OS build toolchain. libnode's required JS packages remain visible to scans.
 RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends \
        libpcap0.8t64 libssl3t64 zlib1g libmaxminddb0 libkrb5-3 libzmq5 \
        libnode115 libuv1t64 libstdc++6 \

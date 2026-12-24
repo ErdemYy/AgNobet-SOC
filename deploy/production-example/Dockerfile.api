@@ -14,7 +14,9 @@ FROM python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b87
 RUN apk add --no-cache "krb5-libs>=1.22.5-r0"
 # Vendor fixes confirmed against the runtime package inventory. pip is a build
 # tool, unused by the application virtualenv; do not ship it in the runtime.
-RUN apk add --no-cache "libssl3>=3.5.10-r0" "libcrypto3>=3.5.10-r0" "zlib>=1.4-r0" \
+# "upgrade" also takes fixes for packages of the base image itself (busybox, sqlite).
+RUN apk upgrade --no-cache \
+    && apk add --no-cache "libssl3>=3.5.10-r0" "libcrypto3>=3.5.10-r0" "zlib>=1.4-r0" \
     && python -m pip uninstall -y pip
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/opt/agnobet/.venv/bin:$PATH"
 WORKDIR /opt/agnobet

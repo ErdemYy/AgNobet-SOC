@@ -107,6 +107,16 @@ describe("Attack Test Lab", () => {
     expect(await screen.findByText("Stop the running live monitoring first.")).toBeInTheDocument();
   });
 
+  it.each([["tr", "en az 10 GB boş disk gerekir"], ["en", "at least 10 GB of free disk space"]] as const)(
+    "says how much free disk a run needs (%s)", async (locale, text) => {
+      renderWithSession(<AttackLab locale={locale} />, "admin", stubFetch({
+        "GET /api/v1/windows/live/attack-lab": () => json(200, lab()),
+        "POST /api/v1/windows/live/attack-lab/run": () => json(409, { error: "lab_budget_exceeded" }),
+      }));
+      fireEvent.click(await screen.findByTestId("attack-run-ddos"));
+      expect(await screen.findByText(new RegExp(text))).toBeInTheDocument();
+    });
+
   it("writes a readable validation report", () => {
     const md = reportMarkdown(parseAttackLab(lab())!, "tr", DETECTOR_NAMES.tr, new Date("2026-12-14T16:00:00Z"));
     expect(md).toContain("Tespit edilen saldırı: 1/1 · Normal trafikte yanlış alarm: 0");

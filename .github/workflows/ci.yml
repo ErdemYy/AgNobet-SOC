@@ -61,8 +61,9 @@ jobs:
       - run: uv run mypy
       - run: uv run alembic -c apps/api/alembic.ini upgrade head
       - name: Tests of the main system, without those that start Docker
+        # The platform provider refuses paths below a folder that everyone can write to, such as /tmp.
         run: >-
-          uv run pytest -m "not engines"
+          uv run pytest -m "not engines" --basetemp="$HOME/agnobet-pytest"
           --deselect apps/api/tests/test_phase5c_hardening.py::test_encrypted_synthetic_database_and_evidence_restore
       - name: Coverage research contracts (no data set needed)
         run: uv run --with numpy pytest research/coverage -q
@@ -106,8 +107,9 @@ jobs:
         run: docker compose -f deploy/production-example/compose.yml --profile reviewed-example config --quiet
       - name: Build API image without runtime secrets
         run: docker build -f deploy/production-example/Dockerfile.api -t agnobet-api:prepared .
-      - name: Build non-root PostgreSQL and offline engine candidates
+      - name: Build Redis, non-root PostgreSQL and offline engine candidates
         run: |
+          docker build -f deploy/production-example/Dockerfile.redis -t agnobet-redis:8.2-runtime .
           docker build -f deploy/production-example/Dockerfile.postgres -t agnobet-postgres:17.12-runtime .
           docker build -f deploy/production-example/Dockerfile.zeek -t agnobet-zeek:9.0.1-runtime .
           docker build -f deploy/production-example/Dockerfile.suricata -t agnobet-suricata:8.0.8-runtime .

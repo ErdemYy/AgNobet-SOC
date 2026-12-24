@@ -424,6 +424,7 @@ def test_plat11_12_13_14_resource_snapshots() -> None:
     assert decision.runtime_enabled is False
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="the host probe exists only on Windows")
 def test_plat11_windows_counter_units(workspace: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     ticks = iter(((500, 900, 100), (550, 1000, 150)))
 
