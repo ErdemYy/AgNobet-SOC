@@ -157,6 +157,8 @@ jobs:
           context: .
           file: deploy/production-example/Dockerfile.zeek-ubuntu
           target: runtime-minimal
+          # Without this line the compiled stage is not found here and Zeek is compiled again.
+          cache-from: type=gha,scope=zeek-build
           no-cache-filters: runtime,runtime-minimal
           load: true
           tags: agnobet-zeek:9.0.1-runtime
