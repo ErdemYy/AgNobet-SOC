@@ -33,7 +33,7 @@ import time
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 PORT = 47643
 DEVICE_COOKIE = "__Host-agnobet_tablet"
@@ -41,6 +41,8 @@ DEVICE_DAYS = 30
 MAX_DEVICES = 3
 CODE_SECONDS = 300
 CODE_TRIES = 5
+HOME = "/command-center"  # what a tablet opens first; the menu leads to every other page
+OLD_HOME = "/overview"  # the installed v1.4.0 viewer still asks for this page when it starts
 RECHECK_SECONDS = 5
 POST_ALLOWED = frozenset({"/api/v1/auth/login", "/api/v1/auth/logout"})
 HOP = frozenset({"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "te", "trailer",
@@ -341,14 +343,14 @@ class _BridgeServer(ThreadingHTTPServer):
 
 PAIR_PAGE = """<!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>AgNobet tablet</title>
-<style>body{{background:#05070d;color:#e8eaf2;font:16px system-ui,sans-serif;display:grid;place-items:center;
-min-height:100vh;margin:0}}form{{background:#0d111c;border:1px solid #1f2637;border-radius:12px;padding:28px;
-width:min(360px,90vw)}}h1{{font-size:20px;margin:0 0 6px}}p{{color:#9aa3b8;font-size:14px}}input{{width:100%;
+<style>body{{background:#070c14;color:#eef3f8;font:16px system-ui,sans-serif;display:grid;place-items:center;
+min-height:100vh;margin:0}}form{{background:#0d1720;border:1px solid #24404d;border-radius:12px;padding:28px;
+width:min(360px,90vw)}}h1{{font-size:20px;margin:0 0 6px}}p{{color:#a9c4cf;font-size:14px}}input{{width:100%;
 box-sizing:border-box;font-size:28px;letter-spacing:6px;text-align:center;padding:10px;border-radius:8px;
-border:1px solid #2b3550;background:#05070d;color:#fff}}button{{margin-top:14px;width:100%;padding:12px;
-border:0;border-radius:8px;background:#5b78ff;color:#fff;font-size:16px}}.e{{color:#ff8a8a}}</style></head>
+border:1px solid #3b5a68;background:#070c14;color:#fff}}button{{margin-top:14px;width:100%;padding:12px;
+border:0;border-radius:8px;background:#37c6df;color:#06141b;font-size:16px;font-weight:600}}.e{{color:#ff8a8a}}</style></head>
 <body><form method="post" action="/__tablet/pair"><h1>AğNöbet tablet eşleştirme</h1>
-<p>Bilgisayarda <b>Tablet ile takip → Eşleştirme kodu</b> ekranındaki 8 haneli kodu girin.</p>{error}
+<p>Bilgisayarda <b>Ayarlar → Tablet ile takip</b> sayfasındaki 8 haneli kodu girin.</p>{error}
 <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{{8}}" maxlength="8" required>
 <button type="submit">Eşleştir</button></form></body></html>"""
 
@@ -379,7 +381,10 @@ class _Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def _refuse(self, status, code):
-        self._plain(status, json.dumps({"error": code}).encode(), "application/json")
+        # The body of a refused request is not read. On a kept connection it would be taken for the
+        # next request, so the connection ends here and the browser opens a new one.
+        self._plain(status, json.dumps({"error": code}).encode(), "application/json",
+                    extra=(("Connection", "close"),))
 
     def _device_token(self):
         jar = SimpleCookie()
@@ -415,6 +420,13 @@ class _Handler(BaseHTTPRequestHandler):
             return
         if path == "/__tablet/pair":
             return self._plain(200, PAIR_PAGE.format(error="").encode())
+        # Only the viewer's own first request: a menu link carries another Sec-Fetch-Site and is left alone.
+        if self.path == OLD_HOME and self.headers.get("Sec-Fetch-Site") == "none":
+            self.send_response(303)
+            self.send_header("Location", HOME)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         self._forward()
 
     def do_POST(self):
@@ -444,7 +456,7 @@ class _Handler(BaseHTTPRequestHandler):
         cookie = f"{DEVICE_COOKIE}={token}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age={DEVICE_DAYS * 86400}"
         self.send_response(303)
         self.send_header("Set-Cookie", cookie)
-        self.send_header("Location", "/login?next=%2Foverview")
+        self.send_header("Location", "/login?next=" + quote(HOME, safe=""))
         self.send_header("Content-Length", "0")
         self.end_headers()
 

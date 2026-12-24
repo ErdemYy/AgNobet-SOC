@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 SCHEMA = "agnobet-flow-v1"
@@ -170,12 +171,35 @@ ML_LIMITATIONS = {
 ML_BLOCKERS = ["research_only", "live_feature_schema_mismatch"]
 
 
+# Standalone distribution has no agnobet_ml dependency. Compare with registry.evaluate_gates
+# and flow-classifier.toml in the cross-profile regression test when a pin changes.
+LIVE_PARITY = "live_feature_schema_mismatch"
+
+
+def research_checks(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    test = report["test"]
+    op = test["at"]["operating"]
+
+    def check(value: Any, bound: str, threshold: float) -> dict[str, Any]:
+        valid = type(value) in (int, float) and 0 <= value <= 1
+        passed = valid and (value >= threshold if bound == "min" else value <= threshold)
+        return {"value": value if valid else None, bound: threshold, "pass": passed}
+
+    return {
+        "test_pr_auc": check(test.get("pr_auc"), "min", 0.80),
+        "test_recall_at_operating": check(op["per_class"]["attack"].get("recall"), "min", 0.50),
+        "test_fpr_at_operating": check(op.get("fpr"), "max", 0.01),
+        "feature_parity": {"value": LIVE_PARITY, "pass": False},
+    }
+
+
 def _ml_item(model_id, report, artifact):
     test, op = report["test"], report["test"]["at"]["operating"]
     attack = op["per_class"]["attack"]
     return {
         "id": model_id, "kind": "lightgbm_flow_classifier", "name": f"LightGBM flow · {report['source']}",
-        "version": report["config_version"], "status": "validated", "status_reason": "research_only",
+        "version": report["config_version"], "status": "experimental",
+        "status_reason": "research_only",
         "research_only": True, "feature_schema": SCHEMA,
         "dataset_source": f"UNSW-NB15 · {report['source']}", "trained_at": report["trained_at"],
         "registered_at": report["trained_at"], "activated_at": None, "artifact_sha256": artifact,
@@ -185,17 +209,19 @@ def _ml_item(model_id, report, artifact):
                     "recall": attack["recall"], "f1": attack["f1"], "fpr": op["fpr"], "fnr": op["fnr"],
                     "macro_f1": op["macro_f1"], "bootstrap_95": test.get("bootstrap_95", {}),
                     "seed_pr_auc": report.get("seed_variation_test_pr_auc"), "latency": report.get("latency", {})},
-        "parity_status": "live_feature_schema_mismatch", "dataset_gates_passed": True, "version_lock": 1,
+        "parity_status": LIVE_PARITY,
+        "dataset_gates_passed": all(c["pass"] for c in research_checks(report).values()),
+        "version_lock": 1,
     }
 
 
-def ml_models(model_root=ROOT / "models"):
+def ml_models(model_root: Path = ROOT / "models") -> dict[str, Any]:
     items = []
     for model_id in PINS:
         try:
             _, report, _, artifact = verified(model_id, model_root)
         except ModelError:
-            continue                      # an unverified model is never listed as validated
+            continue
         items.append(_ml_item(model_id, report, artifact))
     return {"items": items}
 
@@ -211,7 +237,8 @@ def ml_model_detail(model_id, model_root=ROOT / "models"):
     return _ml_item(model_id, report, artifact) | {
         "dataset_sha256": report["dataset"]["manifest_sha256"], "config_version": report["config_version"],
         "calibration": {"chosen": report["calibration"].get("chosen")}, "thresholds": thresholds,
-        "gates": {"checks": {}}, "explanations": {"method": report["explanations"].get("method"),
+        "gates": {"checks": research_checks(report)},
+        "explanations": {"method": report["explanations"].get("method"),
                                                   "mean_abs_shap": report["explanations"].get("mean_abs_shap", {})},
         "activation_blockers": ML_BLOCKERS, "artifact_verified": True, "has_visible_inferences": False,
         "artifact_files": pins, "events": [], "limitations": ML_LIMITATIONS,

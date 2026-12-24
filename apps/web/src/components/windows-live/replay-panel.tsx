@@ -95,7 +95,7 @@ export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
   const stamp = (seconds: number) => new Date(seconds * 1000).toISOString();
   const [negative, positive] = published?.confusion_matrix ?? [];
   return <section className="soc-panel card-surface space-y-3" data-testid="showcase-replay">
-    <div className="soc-panel-heading"><h2>OFFLINE REPLAY</h2></div>
+    <div className="soc-panel-heading"><h2>{tr ? "Çevrimdışı kayıt" : "Offline recording"}</h2></div>
     <p>{tr ? "CICIDS2017 kayıt kesitlerini ve katalogdaki hedef pencere kanıtlarını çevrimdışı değerlendirin. Sonuçlar oturumun inceleme kaydına eklenir."
       : "Evaluate CICIDS2017 excerpts and catalogued target window evidence offline. Results appear in the session evidence."}</p>
     <div className="flex flex-wrap gap-2">
@@ -108,10 +108,10 @@ export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
       : "These recordings are not distributed: the CIC-IDS2017 excerpts are not in this package (the publisher states no redistribution terms). The catalogue, hashes and past research results are kept; those replays cannot run here."}</Notice>}
     {catalogLoading && <Notice>{tr ? "Önceki kanıt yükleniyor." : "Loading previous evidence."}</Notice>}
     {catalogMissing && <Notice tone="warning">{tr
-      ? "Bu kurulumda offline replay kataloğu yok; replay çalıştırılamaz. Doğrulanmış paketten bütünlük kontrolüyle eklenebilir (stage_showcase.py)."
-      : "This installation has no offline replay catalogue, so replay cannot run. It can be added from a verified package with integrity checks (stage_showcase.py)."}</Notice>}
+      ? "Bu kurulumda çevrimdışı kayıt kataloğu yok; inceleme çalıştırılamaz. Doğrulanmış paketten bütünlük kontrolüyle eklenebilir (stage_showcase.py)."
+      : "This installation has no offline recording catalogue, so none can be analysed. It can be added from a verified package with integrity checks (stage_showcase.py)."}</Notice>}
     {catalogFailed && <Notice tone="warning">{tr ? "Önceki replay kanıtı yüklenemedi." : "Previous replay evidence could not be loaded."}</Notice>}
-    {busy && <Notice>{tr ? "Çevrimdışı replay çalışıyor." : "Offline replay in progress."}</Notice>}
+    {busy && <Notice>{tr ? "Çevrimdışı kayıt inceleniyor." : "Analysing the offline recording."}</Notice>}
     {pressure && <Notice tone="warning">{tr
       ? "Replay başlatılmadı: Windows bellek rezervi yetersiz (güvenlik kapısı). Diğer uygulamaları kapatıp yeniden deneyin."
       : "Replay not started: the Windows memory reserve is too low (safety gate). Close other applications and retry."}</Notice>}

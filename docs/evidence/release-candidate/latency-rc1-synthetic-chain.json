@@ -1,0 +1,181 @@
+{
+  "mode": "synthetic",
+  "starterIntegrity": "0x3000",
+  "productProcesses": [
+    {
+      "name": "conhost.exe",
+      "integrity": "0x3000"
+    },
+    {
+      "name": "conhost.exe",
+      "integrity": null
+    },
+    {
+      "name": "conhost.exe",
+      "integrity": null
+    },
+    {
+      "name": "node.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "python.exe",
+      "integrity": "0x3000"
+    },
+    {
+      "name": "tasklist.exe",
+      "integrity": null
+    },
+    {
+      "name": "tasklist.exe",
+      "integrity": null
+    }
+  ],
+  "driverProcesses": [
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "conhost.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "node.exe",
+      "integrity": "0x2000"
+    }
+  ],
+  "driver": {
+    "ok": true,
+    "checks": {
+      "integrity": "medium",
+      "externalRequests": 0,
+      "preregistration": {
+        "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+        "id": "agnobet-lab-preregistration-v1/final-2",
+        "status": "final",
+        "sealed": true
+      },
+      "archive": {
+        "ok": true,
+        "runs": 0
+      },
+      "labIdle": true,
+      "capture": "idle",
+      "physicalEnabled": false,
+      "autoStart": false,
+      "clockSource": "perf_counter",
+      "alerts": 0,
+      "stopWhileIdle": 200,
+      "realLiveAlerts": 0,
+      "captureScope": "synthetic_fixture"
+    },
+    "shutdown": 204
+  },
+  "driverExit": 0,
+  "productExit": 0,
+  "separated": true,
+  "ok": true,
+  "chain": {
+    "chainsValid": true,
+    "segments": {
+      "detection": {
+        "seconds": 0.008242,
+        "uncertainty": 0.0,
+        "status": "measured",
+        "clock": "monotonic",
+        "kind": "detection_latency"
+      },
+      "persistence": {
+        "seconds": 0.008616,
+        "uncertainty": 0.0,
+        "status": "measured",
+        "clock": "monotonic",
+        "kind": "detection_latency"
+      },
+      "presentation": {
+        "seconds": 2.768963,
+        "uncertainty": 0.02,
+        "status": "measured",
+        "clock": "utc",
+        "kind": "detection_latency"
+      },
+      "onset_to_decision": {
+        "seconds": 0.195501,
+        "uncertainty": 0.0,
+        "status": "measured",
+        "clock": "monotonic",
+        "kind": "detection_latency"
+      },
+      "end_to_end": {
+        "seconds": 2.969247,
+        "uncertainty": 0.02,
+        "status": "measured",
+        "clock": "utc",
+        "kind": "detection_latency"
+      }
+    },
+    "transport": {
+      "stored_to_served": {
+        "seconds": 2.757078,
+        "uncertainty": 0.0,
+        "status": "measured"
+      },
+      "served_to_visible": {
+        "seconds": 0.017765,
+        "uncertainty": 0.02,
+        "status": "measured"
+      }
+    },
+    "conditions": {
+      "sameHost": true,
+      "visibilityState": "visible",
+      "visibleSinceUtc": "2026-12-22T09:45:20.286Z",
+      "persistedUtc": "2026-12-22T09:45:22.034298Z",
+      "clockStep": false,
+      "utcMonotonicDisagreementSeconds": 0.009889
+    },
+    "check": {
+      "consistent": true,
+      "usable": false,
+      "problems": [],
+      "coverage": {
+        "runs": 2,
+        "measured": 1,
+        "coveragePercent": 50.0,
+        "unmeasured": {
+          "merged_into_open_alert": 1
+        },
+        "byScenario": {
+          "ddos": {
+            "runs": 2,
+            "measured": 1,
+            "coveragePercent": 50.0,
+            "unmeasured": {
+              "merged_into_open_alert": 1
+            }
+          }
+        },
+        "represents": "measured_runs_only",
+        "statement": "Latency describes 1 of 2 completed attack runs. The other runs have no latency and are not assumed to be similar."
+      }
+    },
+    "asRecordedData": [
+      "synthetic_and_recorded_data_mixed:399dbcaab6934b18bfe12395627de4a5"
+    ],
+    "sealedStudyVerdict": "NOT_EVALUABLE",
+    "ok": true
+  }
+}

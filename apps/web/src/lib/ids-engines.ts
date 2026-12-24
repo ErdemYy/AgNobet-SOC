@@ -7,6 +7,7 @@
  * Malformed payloads, or any live origin, are rejected instead of being displayed.
  */
 import type { RequestFn } from "./api";
+import { parseSourceHealth, type SourceHealth } from "./sensors";
 import { isRec, num, oneOf, str, strOrNull } from "./validate";
 
 export const ENGINE_STATES = ["ready", "unavailable", "blocked"] as const;
@@ -43,6 +44,7 @@ export interface EngineSensor {
   engineVersion: string | null;
   observationCount: number;
   lastRun: EngineRun | null;
+  sourceHealth: SourceHealth | null;
 }
 export interface EnginesStatus {
   engines: Record<EngineName, EngineHealth>;
@@ -119,8 +121,9 @@ export function parseEnginesStatus(v: unknown): EnginesStatus | null {
     const engineVersion = strOrNull(s.engine_version);
     const observationCount = num(s.observation_count);
     const lastRun = parseRun(s.last_run ?? null);
-    if (!kind || !sensorId || !name || engineVersion === undefined || observationCount === null || lastRun === undefined) return null;
-    sensors.push({ sensorId, name, kind, engineVersion, observationCount, lastRun });
+    const sourceHealth = parseSourceHealth(s.source_health);
+    if (!kind || !sensorId || !name || engineVersion === undefined || observationCount === null || lastRun === undefined || sourceHealth === undefined) return null;
+    sensors.push({ sensorId, name, kind, engineVersion, observationCount, lastRun, sourceHealth });
   }
   return { engines: { suricata, zeek }, sensors, checkedAt: v.checked_at };
 }

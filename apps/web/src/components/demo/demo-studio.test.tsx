@@ -275,3 +275,14 @@ describe("Demo Studio SOC review", () => {
     expect(screen.getByText(t.severity.high!)).toBeVisible();
   });
 });
+
+describe("Demo Studio wording", () => {
+  // The live beacon, UDP/ICMP and distributed flood rules raise alerts (live_ids.DETECTORS, liveAlert).
+  it.each(["tr", "en"] as const)("never calls a live rule shadow only (%s)", locale => {
+    const texts = (value: unknown): string[] => typeof value === "string" ? [value]
+      : value && typeof value === "object" ? Object.values(value).flatMap(texts) : [];
+    const all = texts(demoStudioLabels[locale]);
+    expect(all.length).toBeGreaterThan(80);
+    expect(all.filter(text => /shadow|gölge/i.test(text))).toEqual([]);
+  });
+});

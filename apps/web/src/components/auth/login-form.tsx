@@ -1,16 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 import { login, type LoginError } from "@/lib/auth";
 import { format } from "@/lib/format";
-import { sanitizeNext } from "@/lib/safe-redirect";
+import { afterLogin } from "@/lib/onboarding";
 
 import { Button, Notice, PasswordField, TextField } from "../ui/primitives";
 
 export type LoginLabels = Dictionary["auth"]["login"];
+
+/** Checking a password is slow on purpose; after this long the form says that it is still working. */
+export const SLOW_MS = 4_000;
+const never = () => () => {};
 
 export function loginErrorText(error: LoginError, labels: LoginLabels, remaining: number | null): string {
   const e = labels.errors;
@@ -38,6 +42,10 @@ export function LoginForm({ labels, next, expired }: { labels: LoginLabels; next
   const [password, setPassword] = useState("");
   const [missing, setMissing] = useState<{ username: boolean; password: boolean }>({ username: false, password: false });
   const [busy, setBusy] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const sending = useRef(false);   // two submits in one tick would both see `busy` false
+  // Until the script runs the browser would submit the form by itself: the button waits for it.
+  const ready = useSyncExternalStore(never, () => true, () => false);
   const [error, setError] = useState<LoginError | null>(null);
   const [until, setUntil] = useState<number | null>(null);
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -57,11 +65,17 @@ export function LoginForm({ labels, next, expired }: { labels: LoginLabels; next
     return () => window.clearInterval(timer);
   }, [until]);
 
+  useEffect(() => {
+    if (!busy) return;
+    const timer = window.setTimeout(() => setSlow(true), SLOW_MS);
+    return () => { window.clearTimeout(timer); setSlow(false); };
+  }, [busy]);
+
   const waiting = remaining !== null && remaining > 0 && until !== null;
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (busy || waiting) return;
+    if (sending.current || waiting) return;
     const miss = { username: username.trim() === "", password: password === "" };
     setMissing(miss);
     if (miss.username || miss.password) {
@@ -69,20 +83,23 @@ export function LoginForm({ labels, next, expired }: { labels: LoginLabels; next
       return;
     }
 
+    sending.current = true;
     setBusy(true);
     setError(null);
     const result = await login(username, password);
+    sending.current = false;
     // The password never stays in component state after the request.
     setPassword("");
     setBusy(false);
 
     if (result.ok) {
-      // `next` was validated on the server; sanitize again before navigating.
-      router.replace(sanitizeNext(next));
+      // `next` was validated on the server; afterLogin sanitizes it again before navigating.
+      router.replace(afterLogin(result.session.user, result.session.first_login === true, next));
       router.refresh();
       return;
     }
     setError(result.error);
+    passRef.current?.focus();
     if (result.error.kind === "rate_limited" && result.error.retryAfter !== null) {
       setUntil(Date.now() + result.error.retryAfter * 1000);
       setRemaining(result.error.retryAfter);
@@ -90,7 +107,8 @@ export function LoginForm({ labels, next, expired }: { labels: LoginLabels; next
   }
 
   return (
-    <form onSubmit={(e) => void onSubmit(e)} noValidate className="space-y-5" data-testid="login-form">
+    // POST: should the browser ever submit this form itself, the password cannot end up in the address.
+    <form method="post" onSubmit={(e) => void onSubmit(e)} noValidate className="auth-form" data-testid="login-form">
       {expired && !error && (
         <Notice tone="warning" testId="login-expired">
           {labels.expired}
@@ -134,9 +152,10 @@ export function LoginForm({ labels, next, expired }: { labels: LoginLabels; next
         </div>
       )}
 
-      <Button type="submit" variant="primary" loading={busy} disabled={waiting} className="w-full" data-testid="login-submit">
+      <Button type="submit" variant="primary" loading={busy} disabled={waiting || !ready} className="auth-submit" data-testid="login-submit">
         {busy ? labels.submitting : waiting ? format(labels.waiting, { seconds: remaining ?? 0 }) : labels.submit}
       </Button>
+      <p className="auth-slow" role="status" data-testid="login-slow">{busy && slow ? labels.slow : ""}</p>
     </form>
   );
 }

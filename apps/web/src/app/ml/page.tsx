@@ -17,7 +17,7 @@ export default async function MlPage({ searchParams }: { searchParams: Promise<{
   const initialModel = typeof model === "string" && isModelId(model) ? model : "";
   return (
     <ProtectedFrame path={initialModel ? `/ml?model=${encodeURIComponent(initialModel)}` : "/ml"}>
-      <PageHeading eyebrowIndex={t.eyebrow} eyebrow={t.eyebrowLabel} title={t.title} lead={t.lead} />
+      <PageHeading title={t.title} lead={t.lead} />
       <div className="mt-10">
         <MlView key={initialModel} labels={t} locale={locale} initialModel={initialModel} />
       </div>

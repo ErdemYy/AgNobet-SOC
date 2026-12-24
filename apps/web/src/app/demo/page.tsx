@@ -15,7 +15,7 @@ export default async function DemoPage() {
   const locale = await getLocale();
   const t = demoStudioLabels[locale];
   return <ProtectedFrame path="/demo">
-    <PageHeading eyebrowIndex="D.01" eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+    <PageHeading title={t.title} lead={t.lead} />
     <DemoStudio locale={locale} />
   </ProtectedFrame>;
 }

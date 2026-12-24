@@ -37,7 +37,7 @@ export function PreviewTabs({ t, locale }: { t: T; locale: Locale }) {
       <div className="lp-preview-glow pointer-events-none absolute -inset-x-[10%] -top-24 -bottom-10 -z-10" aria-hidden />
 
       <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${tab.id}`}>
-        <figure className="overflow-hidden rounded-lg border border-line-strong bg-ink shadow-[0_50px_140px_-50px_rgb(58_155_255/0.45)]">
+        <figure className="overflow-hidden rounded-lg border border-line-strong bg-ink shadow-[0_50px_140px_-50px_rgb(55_198_223/0.45)]">
           <div className="flex items-center gap-2 border-b border-line px-4 py-3" aria-hidden>
             <span className="size-2.5 rounded-full bg-line-strong" />
             <span className="size-2.5 rounded-full bg-line-strong" />

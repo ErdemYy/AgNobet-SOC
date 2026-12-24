@@ -56,9 +56,9 @@ export function EventsTable({
             </div>
             <div role="cell" data-label={t.columns.engine} className={CELL}>
               <span className="min-w-0 text-right text-sm md:text-left">
-                <span className="text-fg">{labelOf(labels.engines, event.engine)}</span>
+                <span className="text-fg">{labelOf(labels.engines, event.engine, labels.unknownValue)}</span>
                 <span className="text-muted"> · </span>
-                <span className={event.kind === "ids_alert" ? "text-warning" : "text-fg"}>{labelOf(labels.kinds, event.kind)}</span>
+                <span className={event.kind === "ids_alert" ? "text-warning" : "text-fg"}>{labelOf(labels.kinds, event.kind, labels.unknownValue)}</span>
                 {event.alert_signature && (
                   <span className="mt-1 block text-xs text-muted" data-testid="event-alert-signature">
                     {event.alert_signature}
@@ -88,7 +88,7 @@ export function EventsTable({
                 data-testid="event-open"
                 onClick={() => onOpen(event.id)}
                 aria-haspopup="dialog"
-                aria-label={`${t.open}: ${labelOf(labels.engines, event.engine)} ${labelOf(labels.kinds, event.kind)}, ${formatTimestamp(event.observed_at)}`}
+                aria-label={`${t.open}: ${labelOf(labels.engines, event.engine, labels.unknownValue)} ${labelOf(labels.kinds, event.kind, labels.unknownValue)}, ${formatTimestamp(event.observed_at)}`}
                 className="w-full rounded-md border border-line px-3 py-1.5 font-mono text-xs tracking-wide text-fg uppercase transition-colors hover:border-primary hover:text-primary md:w-auto"
               >
                 {t.open}

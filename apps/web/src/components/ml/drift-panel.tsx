@@ -24,7 +24,7 @@ function columns(labels: MlLabels): Column<DriftItem>[] {
         </span>
       ),
     },
-    { key: "metric", header: t.columns.metric, className: "text-xs", cell: (d) => <span data-testid="drift-metric">{labelFor(t.metrics, d.metric)}</span> },
+    { key: "metric", header: t.columns.metric, className: "text-xs", cell: (d) => <span data-testid="drift-metric">{labelFor(t.metrics, d.metric, labels.unknownValue)}</span> },
     { key: "feature", header: t.columns.feature, className: "font-mono text-xs", cell: (d) => <span className="break-all">{d.feature ?? "—"}</span> },
     { key: "value", header: t.columns.value, className: "font-mono text-xs", cell: (d) => <span data-testid="drift-value">{fmtNum(d.value, 4)}</span> },
     { key: "warn", header: t.columns.warn, className: "font-mono text-xs", cell: (d) => <span>{fmtNum(d.warn, 2)}</span> },

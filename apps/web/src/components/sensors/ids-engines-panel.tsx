@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+import { codeText } from "@/lib/code-text";
 import { useSession } from "@/components/auth/session-provider";
 import { apiFailureCode } from "@/lib/api";
 import { format, formatDateTime } from "@/lib/format";
@@ -12,7 +13,7 @@ import {
 
 import { Button, Chip, Notice } from "../ui/primitives";
 import { MetricCard } from "../ui/soc";
-import type { SensorLabels } from "./sensor-status";
+import { SourceHealthNote, type SensorLabels } from "./sensor-status";
 
 type Labels = SensorLabels["engines"];
 type State =
@@ -28,9 +29,9 @@ function reasonLabel(t: Labels, reason: string | null): string | null {
   return Object.hasOwn(map, reason) ? map[reason]! : t.reasons.unknown;
 }
 
-function EngineCard({ t, health, sensor, never }: { t: Labels; health: EngineHealth; sensor: EngineSensor | undefined; never: string }) {
+function EngineCard({ t, source, health, sensor, never }: { t: Labels; source: SensorLabels["sourceHealth"]; health: EngineHealth; sensor: EngineSensor | undefined; never: string }) {
   const run = sensor?.lastRun ?? null;
-  const runStatus = run ? (t.runStatus as Record<string, string>)[run.status] ?? run.status : null;
+  const runStatus = run ? codeText(t.runStatus, run.status, t.reasons.unknown) : null;
   return (
     <div className="card-surface min-w-0 space-y-3 p-4" data-testid={`engine-${health.engine}`} data-state={health.state}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -44,15 +45,16 @@ function EngineCard({ t, health, sensor, never }: { t: Labels; health: EngineHea
         <dd className="font-mono" data-testid={`engine-${health.engine}-verified`}>{sensor?.engineVersion ?? t.notVerified}</dd>
         <dt className="text-muted">{t.limits}</dt><dd className="font-mono">{health.memoryMib} MiB · {health.timeoutS} s · {health.platform}</dd>
         <dt className="text-muted">{t.lastRun}</dt>
-        <dd data-testid={`engine-${health.engine}-last-run`}>
-          {run ? `${formatDateTime(run.analyzedAt, never)} · ${runStatus}${run.errorCode ? ` (${run.errorCode})` : ""}` : t.noRun}
+        <dd data-testid={`engine-${health.engine}-last-run`} data-code={run?.errorCode ?? undefined}>
+          {run ? `${formatDateTime(run.analyzedAt, never)} · ${runStatus}` : t.noRun}
         </dd>
       </dl>
+      {sensor?.sourceHealth && <SourceHealthNote health={sensor.sourceHealth} labels={source} never={never} />}
     </div>
   );
 }
 
-export function IdsEnginesPanel({ labels, never }: { labels: Labels; never: string }) {
+export function IdsEnginesPanel({ labels, source, never }: { labels: Labels; source: SensorLabels["sourceHealth"]; never: string }) {
   const t = labels;
   const { request, isAdmin } = useSession();
   const [state, setState] = useState<State>({ status: "loading" });
@@ -101,7 +103,7 @@ export function IdsEnginesPanel({ labels, never }: { labels: Labels; never: stri
         <p className="max-w-3xl text-xs leading-relaxed text-muted">{t.lead}</p>
       </div>
       <div className="grid min-w-0 gap-3 md:grid-cols-2">
-        {ENGINE_NAMES.map((name) => <EngineCard key={name} t={t} health={engines.engines[name]} sensor={sensorFor(name)} never={never} />)}
+        {ENGINE_NAMES.map((name) => <EngineCard key={name} t={t} source={source} health={engines.engines[name]} sensor={sensorFor(name)} never={never} />)}
       </div>
       <div className="space-y-2" data-testid="ids-unified">
         <h3 className="text-sm font-medium text-fg">{t.counters}</h3>

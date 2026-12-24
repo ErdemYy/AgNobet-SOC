@@ -24,6 +24,11 @@ import tempfile
 import threading
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
+try:  # source tree and Docker image
+    from agnobet_ingest import zeek_source
+except ImportError:  # the Windows package ships the same file next to this one (build.py)
+    import zeek_source
+
 SOURCE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SOURCE_DIR.parents[1]
 # Pinned engine configuration: next to the runtime in the Windows package, under the repository otherwise.
@@ -399,14 +404,24 @@ def _parse_run_events(run_dir: Path, *, allow_lab_live: bool = False):
         ("ssl.log", "tls", "ssl", "tls"),
     )
     for fname, kind, ev_type, default_app in zeek_files:
-        fpath = zeek_dir / fname
-        if not fpath.is_file():
-            continue
-        with fpath.open("rb") as fh:
-            for line_no, raw_line in enumerate(fh, 1):
+        pieces = zeek_source.parts(zeek_dir, ev_type)
+        before, seen_before = 0, set()  # lines and records of earlier rotated pieces
+        for fpath in pieces:
+            try:
+                raw_lines = fpath.read_bytes().splitlines()
+            except OSError:
+                # source_health reports it; line numbers of later pieces would not be reliable.
+                break
+            several = len(pieces) > 1
+            digests = [hashlib.sha256(raw.strip()).digest() for raw in raw_lines] if several else []
+            for piece_line, raw_line in enumerate(raw_lines, 1):
+                # As in the file before it was rotated: ids stay the same.
+                line_no = before + piece_line
                 line = raw_line.strip()
                 if not line or line.startswith(b"#"):
                     continue
+                if seen_before and digests[piece_line - 1] in seen_before:
+                    continue  # the same record, kept in two pieces
                 rec = json.loads(line)
                 src_ip = str(rec.get("id.orig_h") or "0.0.0.0")
                 dst_ip = str(rec.get("id.resp_h") or "0.0.0.0")
@@ -460,11 +475,11 @@ def _parse_run_events(run_dir: Path, *, allow_lab_live: bool = False):
                         "engine_event_type": ev_type,
                         "engine_record_id": str(rec.get("uid") or line_no),
                         "run_id": run_id,
-                        "log_file": f"zeek/{fname}",
-                        "line_number": line_no,
+                        "log_file": f"zeek/{fpath.name}",
+                        "line_number": piece_line,
                         "record_sha256": rec_sha,
                         "ruleset": None,
-                        "evidence_path": f"{run_id}/zeek/{fname}:{line_no}",
+                        "evidence_path": f"{run_id}/zeek/{fpath.name}:{piece_line}",
                     },
                     "provenance": {
                         "origin": origin,
@@ -478,6 +493,8 @@ def _parse_run_events(run_dir: Path, *, allow_lab_live: bool = False):
                     "pcap_name": pcap.get("display_name"),
                     "pcap_sha256": pcap.get("sha256"),
                 })
+            before += len(raw_lines)
+            seen_before.update(digests)
 
     run_item = {
         "id": run_id,
@@ -1230,9 +1247,16 @@ class LocalSocStore:
         self.engine_runs_dir = profile / "engine_runs"
         run_dirs = _discover_run_dirs(root, (self.engine_runs_dir,)) if recorded else _discover_run_dirs(
             self.profile / ".no-recorded-runs", (self.engine_runs_dir,), bundled=False)
+        self.run_dirs = {}  # run id -> folder; never leaves this process
+        # (sensor, run) -> the state of that run's connection log over time
+        self.source_watches = {}
+        self.source_readers = {}
+        self.source_clock = lambda: datetime.now(UTC)
+        self.zeek_installed = lambda: None  # the server knows; None: not known here
         for run_dir in run_dirs:
             run_item, run_events = _parse_run_events(run_dir)
             self.runs[run_item["id"]] = run_item
+            self.run_dirs[run_item["id"]] = run_dir
             self.events.extend(run_events)
         # Isolated loopback lab engine runs live apart from offline runs; they are read only with the switch on,
         # and a run that fails a check is withheld (counted with its reason), never loaded half-way.
@@ -1249,6 +1273,7 @@ class LocalSocStore:
                     self.lab_live_withheld.append({"run": run_dir.name, "reason": str(exc)[:200]})
                     continue
                 self.runs[run_item["id"]] = run_item
+                self.run_dirs[run_item["id"]] = run_dir
                 self.events.extend(run_events)
         self.events.sort(key=lambda e: (e["observed_at"], e["id"]), reverse=True)
         self.events_by_id = {e["id"]: e for e in self.events}
@@ -1391,6 +1416,56 @@ class LocalSocStore:
                         current["status"], current["status_reason"] = "inactive", "offline_pcap_verified_live_engine_blocked"
                     else:
                         current["status"], current["status_reason"] = "registered", "registered_offline_pcap"
+
+    def source_health(self, sensor_id: str) -> dict | None:
+        """Whether the connection log of this Zeek sensor's newest run can still be read (B18).
+
+        Separate from the sensor's status and from alarms. Records of a log that comes back are
+        loaded once: event ids depend on the run, the log and the line, so nothing already shown is
+        added again."""
+        with self.lock:
+            sensor = self.sensors_by_id.get(sensor_id)
+            kind = (sensor or {}).get("kind"), (sensor or {}).get("mode")
+            if kind != ("zeek", "offline_pcap"):
+                return None
+            mine = [r for r in self.runs.values()
+                    if r.get("zeek_sensor_id") == sensor_id and r.get("zeek_status") == "succeeded"
+                    and r["id"] in self.run_dirs]
+            run = max(mine, key=lambda r: r.get("analyzed_at") or "", default=None)
+            enabled = bool(sensor.get("enabled", True))
+            key = (sensor_id, run["id"] if run else None)
+            watch = self.source_watches.get(key)
+            if watch is None:
+                watch = zeek_source.SourceWatch(lambda: self.source_clock())
+                # The engine counted these lines when the run ended: the last read known before now.
+                if run and zeek_source.written(self._recorded_lines(run["id"]), "conn"):
+                    analyzed = run["analyzed_at"].replace("Z", "+00:00")
+                    watch.last_ok_at = datetime.fromisoformat(analyzed)
+                others = {k: w for k, w in self.source_watches.items() if k[0] != sensor_id}
+                self.source_watches = others
+                self.source_watches[key] = watch
+                if run:
+                    self.source_readers[run["id"]] = zeek_source.Reader(
+                        self.run_dirs[run["id"]] / "zeek", self._recorded_lines(run["id"]))
+            if run is None:
+                installed = self.zeek_installed() if sensor_id == SENSOR_ZEEK_902_ID else None
+                return watch.observe(None, installed=installed is not False, enabled=enabled)
+            reading = self.source_readers[run["id"]].look()
+            if enabled and reading.kind == "ok" and watch.state != "ok":
+                shown = sum(1 for e in self.events
+                            if e["run_id"] == run["id"]
+                            and (e["engine"], e["kind"]) == ("zeek", "flow"))
+                if shown < reading.records:
+                    lab_live = run["origin"] == "lab_live"
+                    self.add_run(self.run_dirs[run["id"]], allow_lab_live=lab_live)
+            return watch.observe(reading, enabled=enabled)
+
+    def _recorded_lines(self, run_id: str) -> dict:
+        try:
+            manifest = json.loads((self.run_dirs[run_id] / "manifest.json").read_bytes())
+        except (OSError, ValueError):
+            return {}
+        return ((manifest.get("engines") or {}).get("zeek") or {}).get("log_files") or {}
 
     def _load_persisted(self):
         self.state_load_error = False
@@ -1686,7 +1761,9 @@ class LocalSocStore:
             },
         }
 
-    def detections_catalog(self):
+    def detections_catalog(self, *, admin=False):
+        """The rules this profile runs over recorded engine runs. They never see live traffic, so none is
+        called "enabled"; the live detectors are a separate list (``live_ids.DETECTORS``)."""
         meta = {
             "port_scan": ("Port Scan", "Port Taraması", "Detects vertical multi-port and horizontal multi-host TCP probing.", "Dikey çoklu port ve yatay çoklu ana makine TCP taramasını tespit eder.", ["zeek.conn"], ["vertical_port_scan", "horizontal_port_scan"], ["T1046"]),
             "ssh_bruteforce": ("SSH Brute Force", "SSH Kaba Kuvvet", "Failed SSH logins inferred by Zeek; connection bursts with unobservable outcome are reported as low-severity suspicion only.", "Zeek'in çıkardığı başarısız SSH girişleri; sonucu gözlenemeyen bağlantı patlamaları yalnız düşük önemli şüphe olarak raporlanır.", ["zeek.ssh", "suricata.ssh"], ["ssh_failed_authentication", "ssh_connection_burst"], ["T1110"]),
@@ -1708,9 +1785,9 @@ class LocalSocStore:
                 "telemetry": tel,
                 "rules": rules,
                 "techniques": techs,
-                "status": "enabled",
+                "status": "recorded_only" if st["windows"] else "not_deployed",
                 "config_version": "local-soc-v1",
-                "config": {"mode": "offline_verified_ids"},
+                "config": {"mode": "offline_verified_ids"} if admin else None,
                 "windows_evaluated": st["windows"],
                 "signals_emitted": st["emitted"],
                 "late_observations": 0,
@@ -1719,6 +1796,7 @@ class LocalSocStore:
                 "last_signal_at": max((s["detected_at"] for s in sigs), default=None),
             })
         return {
+            "scope": "recorded_runs",
             "detectors": detectors,
             "worker": {
                 "state": "idle" if self.signals else "never_run",
@@ -2004,6 +2082,7 @@ class LocalSocStore:
         item, run_events = _parse_run_events(Path(run_dir), allow_lab_live=allow_lab_live)
         with self.lock:
             fresh = [e for e in run_events if e["id"] not in self.events_by_id]
+            self.run_dirs[item["id"]] = Path(run_dir)
             if item["id"] in self.runs and not fresh:
                 return {"run_id": item["id"], "added_events": 0, "duplicate": True}
             self.runs[item["id"]] = item
@@ -2725,10 +2804,15 @@ class LocalSocStore:
         }
 
     # ------------------------------------------------------------------ Sensors
+    def _sensor_view(self, sensor: dict) -> dict:
+        """One shape for list, sensor and update; only a Zeek source adds ``source_health``."""
+        health = self.source_health(sensor["id"])
+        return dict(sensor) | ({"source_health": health} if health else {})
+
     def sensors_list(self, user: dict):
         with self.lock:
             items = [
-                dict(s) for s in self.sensors_by_id.values()
+                self._sensor_view(s) for s in self.sensors_by_id.values()
                 if user["role"] == "admin" or s.get("analyst_visible", True)
             ]
             items.sort(key=lambda s: s["name"])
@@ -2739,7 +2823,7 @@ class LocalSocStore:
             s = self.sensors_by_id.get(sensor_id)
             if not s or (user["role"] != "admin" and not s.get("analyst_visible", True)):
                 return None
-            return dict(s)
+            return self._sensor_view(s)
 
     @staticmethod
     def _sensor_fields(body: dict, *, partial: bool):
@@ -2848,7 +2932,7 @@ class LocalSocStore:
             self.record_audit(actor_type=user["role"], actor_id=user["id"], action="sensor.register",
                               outcome="success", target_type="sensor", target_id=sid,
                               details={"name": name, "kind": kind, "mode": mode})
-            return 201, dict(sensor)
+            return 201, self._sensor_view(sensor)
 
     def sensor_patch(self, sensor_id: str, body: dict, user: dict):
         """Validate everything first, then apply and persist as one step.
@@ -2901,7 +2985,7 @@ class LocalSocStore:
             self.record_audit(actor_type=user["role"], actor_id=user["id"], action="sensor.update",
                               outcome="success", target_type="sensor", target_id=sensor_id,
                               details={"changed": sorted(fields), "enabled": updated["enabled"], "name": updated["name"]})
-            return 200, dict(updated)
+            return 200, self._sensor_view(updated)
 
     # ------------------------------------------------------------------ Audit
     def audit_list(self, params: dict):
@@ -2930,7 +3014,7 @@ class LocalSocStore:
     # ------------------------------------------------------------------ ML Summary
     def ml_health(self, models_count: int):
         return {
-            "models": {"validated": models_count, "active": 0},
+            "models": {"experimental": models_count, "validated": 0, "active": 0},
             "active_model": None,
             "operational_inference": "disabled",
             "operational_detail": "research_shadow_only",

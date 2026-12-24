@@ -1,0 +1,284 @@
+{
+ "history": [
+  {
+   "durationSeconds": 40,
+   "scenario": "normal",
+   "startedAt": "2026-12-01T10:00:00.000000+00:00",
+   "verdict": "pass"
+  },
+  {
+   "durationSeconds": 12,
+   "scenario": "portscan",
+   "startedAt": "2026-12-01T10:01:40.000000+00:00",
+   "verdict": "pass"
+  },
+  {
+   "durationSeconds": 20,
+   "scenario": "syn_flood",
+   "startedAt": "2026-12-01T10:03:20.000000+00:00",
+   "verdict": "pass_with_extra"
+  },
+  {
+   "durationSeconds": 60,
+   "scenario": "udp_flood",
+   "startedAt": "2026-12-01T10:05:00.000000+00:00",
+   "verdict": "pass"
+  },
+  {
+   "durationSeconds": 20,
+   "scenario": "ddos",
+   "startedAt": "2026-12-01T10:06:40.000000+00:00",
+   "verdict": "fail"
+  },
+  {
+   "durationSeconds": 13,
+   "scenario": "dns_tunnel",
+   "startedAt": "2026-12-01T10:08:20.000000+00:00",
+   "verdict": "error"
+  },
+  {
+   "durationSeconds": 15,
+   "scenario": "beacon",
+   "startedAt": "2026-12-01T10:10:00.000000+00:00",
+   "verdict": "error"
+  },
+  {
+   "durationSeconds": 25,
+   "scenario": "ssh_bruteforce",
+   "startedAt": "2026-12-01T10:13:20.000000+00:00",
+   "verdict": "pass"
+  }
+ ],
+ "results": {
+  "beacon": {
+   "capturedPackets": 0,
+   "detected": [],
+   "durationSeconds": 15,
+   "error": "lab_not_isolated",
+   "expected": [
+    "beacon_periodicity"
+   ],
+   "generator": {
+    "syntheticCounter": 1
+   },
+   "isolation": false,
+   "missed": [
+    "beacon_periodicity"
+   ],
+   "scenario": "beacon",
+   "startedAt": "2026-12-01T10:10:00.000000+00:00",
+   "unexpected": [],
+   "verdict": "error"
+  },
+  "ddos": {
+   "capturedPackets": 500,
+   "detected": [],
+   "durationSeconds": 20,
+   "error": null,
+   "expected": [
+    "distributed_flood"
+   ],
+   "generator": {
+    "syntheticCounter": 1
+   },
+   "isolation": true,
+   "missed": [
+    "distributed_flood"
+   ],
+   "scenario": "ddos",
+   "startedAt": "2026-12-01T10:06:40.000000+00:00",
+   "unexpected": [],
+   "verdict": "fail"
+  },
+  "dns_tunnel": {
+   "capturedPackets": 0,
+   "detected": [],
+   "durationSeconds": 13,
+   "error": "lab_capture_not_running",
+   "expected": [
+    "dns_anomaly"
+   ],
+   "generator": {
+    "syntheticCounter": 1
+   },
+   "isolation": true,
+   "missed": [
+    "dns_anomaly"
+   ],
+   "scenario": "dns_tunnel",
+   "startedAt": "2026-12-01T10:08:20.000000+00:00",
+   "unexpected": [],
+   "verdict": "error"
+  },
+  "exfil_upload": {
+   "detected": [],
+   "durationSeconds": 15,
+   "error": null,
+   "expected": [
+    "outbound_volume"
+   ],
+   "generator": {
+    "syntheticCounter": 1
+   },
+   "isolation": true,
+   "missed": [],
+   "scenario": "exfil_upload",
+   "startedAt": "2026-12-01T10:11:40.000000+00:00",
+   "unexpected": [],
+   "verdict": "pass"
+  },
+  "normal": {
+   "capturedPackets": 500,
+   "detected": [],
+   "durationSeconds": 40,
+   "error": null,
+   "expected": [],
+   "generator": {
+    "syntheticCounter": 1
+   },
+   "isolation": true,
+   "missed": [],
+   "scenario": "normal",
+   "startedAt": "2026-12-01T10:00:00.000000+00:00",
+   "unexpected": [],
+   "verdict": "pass"
+  },
+  "portscan": {
+   "capturedPackets": 500,
+   "detected": [
+    {
+     "alerts": 1,
+     "detectedAfterSeconds": null,
+     "detector": "portscan_behavior",
+     "firstWindowEnd": "2026-12-01T10:01:50.000000+00:00",
+     "metrics": {},
+     "rules": [
+      "portscan_behavior_rule"
+     ],
+     "severity": "high",
+     "signals": 1
+    }
+   ],
+   "durationSeconds": 12,
+   "error": null,
+   "expected": [
+    "portscan_behavior"
+   ],
+   "generator": {
+    "syntheticCounter": 1
+   },
+   "isolation": true,
+   "missed": [],
+   "scenario": "portscan",
+   "startedAt": "2026-12-01T10:01:40.000000+00:00",
+   "unexpected": [],
+   "verdict": "pass"
+  },
+  "ssh_bruteforce": {
+   "capturedPackets": 500,
+   "detected": [
+    {
+     "alerts": 1,
+     "detectedAfterSeconds": null,
+     "detector": "auth_abuse_rate",
+     "firstWindowEnd": "2026-12-01T10:13:40.000000+00:00",
+     "metrics": {},
+     "rules": [
+      "auth_abuse_rate_rule"
+     ],
+     "severity": "high",
+     "signals": 1
+    }
+   ],
+   "durationSeconds": 25,
+   "error": null,
+   "expected": [
+    "auth_abuse_rate"
+   ],
+   "generator": {
+    "syntheticCounter": 1
+   },
+   "isolation": true,
+   "missed": [],
+   "scenario": "ssh_bruteforce",
+   "startedAt": "2026-12-01T10:13:20.000000+00:00",
+   "unexpected": [],
+   "verdict": "pass"
+  },
+  "syn_flood": {
+   "capturedPackets": 500,
+   "detected": [
+    {
+     "alerts": 1,
+     "detectedAfterSeconds": null,
+     "detector": "single_source_flood",
+     "firstWindowEnd": "2026-12-01T10:03:34.000000+00:00",
+     "metrics": {},
+     "rules": [
+      "single_source_flood_rule"
+     ],
+     "severity": "high",
+     "signals": 1
+    }
+   ],
+   "durationSeconds": 20,
+   "error": null,
+   "expected": [
+    "single_source_flood"
+   ],
+   "generator": {
+    "syntheticCounter": 1
+   },
+   "isolation": true,
+   "missed": [],
+   "scenario": "syn_flood",
+   "startedAt": "2026-12-01T10:03:20.000000+00:00",
+   "unexpected": [
+    {
+     "alerts": 1,
+     "detectedAfterSeconds": null,
+     "detector": "portscan_behavior",
+     "firstWindowEnd": "2026-12-01T10:03:32.000000+00:00",
+     "metrics": {},
+     "rules": [
+      "portscan_behavior_rule"
+     ],
+     "severity": "high",
+     "signals": 1
+    }
+   ],
+   "verdict": "pass_with_extra"
+  },
+  "udp_flood": {
+   "capturedPackets": 500,
+   "detected": [
+    {
+     "alerts": 1,
+     "detectedAfterSeconds": null,
+     "detector": "udp_icmp_flood",
+     "firstWindowEnd": "2026-12-01T10:05:45.000000+00:00",
+     "metrics": {},
+     "rules": [
+      "udp_icmp_flood_rule"
+     ],
+     "severity": "high",
+     "signals": 1
+    }
+   ],
+   "durationSeconds": 60,
+   "error": null,
+   "expected": [
+    "udp_icmp_flood"
+   ],
+   "generator": {
+    "syntheticCounter": 1
+   },
+   "isolation": true,
+   "missed": [],
+   "scenario": "udp_flood",
+   "startedAt": "2026-12-01T10:05:00.000000+00:00",
+   "unexpected": [],
+   "verdict": "pass"
+  }
+ }
+}

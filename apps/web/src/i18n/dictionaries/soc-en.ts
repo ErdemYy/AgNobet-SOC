@@ -1,6 +1,6 @@
 export const socEn = {
   soc: {
-    title: "Overview", eyebrow: "Security operations",
+    title: "Overview",
     lead: "From recorded observations to investigation: telemetry, signals and cases in one workspace.",
     scope: "Offline PCAP analysis. Counts cover historical records; there is no live network monitoring or automated blocking. Laboratory records are synthetic.",
     refresh: "Refresh", loading: "Loading data…", unavailable: "This section could not load. Select Refresh to try again.", retry: "Try again",

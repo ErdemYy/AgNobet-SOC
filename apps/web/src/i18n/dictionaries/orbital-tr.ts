@@ -1,7 +1,9 @@
+import { sourceNames } from "../source-names";
+
 export const orbitalTr={orbital:{
   fit:"Ağı kadraja sığdır",focus:"Seçime odaklan",direction:"Gözlenen yön",connected:"Bağlı uçlar",engine:"Kaynak motor",openTelemetry:"Telemetride aç",
   navigation:"Yakınlaştırma ve başlangıç",rotation:"Döndürme",pan:"Kaydırma",homeCamera:"Başlangıç",moreCamera:"Kamera seçenekleri",quickSelect:"Uç veya ilişki seçin",inspect:"Kanıtı incele",connections:"Bağlantıları belirginleştir",disclosure:"Seçim, ilgili bağlantıları öne çıkarır. Tüm uçlar ve ilişkiler listelerde erişilebilir.",contextLimit:"Bağlam sınırlı",
-  title:"Yörünge",eyebrow:"Kanıta dayalı ağ görünümü",lead:"Gözlemden ilişkiye. Tarihsel ağ kayıtlarını, sinyalleri ve inceleme vakalarını aynı uzayda araştırın.",
+  title:"Yörünge",lead:"Gözlemden ilişkiye. Tarihsel ağ kayıtlarını, sinyalleri ve inceleme vakalarını aynı uzayda araştırın.",
   topology:"Ağ topolojisi",globe:"İllüstratif küre",incident:"Olay incelemesi",scope:"Tarihsel / çevrimdışı gözlemler · Canlı akış değil. Çizgiler gözlenen iletişimi gösterir; doğrulanmış saldırı anlamına gelmez.",
   abstract:"SOYUT YERLEŞİM / COĞRAFİ DEĞİL",illustrative:"İLLÜSTRATİF GEZEGEN / KONUM VERİSİ YOK",geo:"Coğrafi konum verisi yok. Özel ve laboratuvar adresleri dünya üzerinde konumlandırılmaz. Kürede uç veya saldırı rotası çizilmez.",
   lab:"Sentetik laboratuvar",unknown:"Konum bilinmiyor",private:"Özel adres",reserved:"Ayrılmış adres",public_unknown:"Genel IP · Konum bilinmiyor",laboratory:"Laboratuvar · Coğrafi değil",
@@ -12,5 +14,5 @@ export const orbitalTr={orbital:{
   controls:"Sürükle: döndür · Tekerlek: yakınlaş · Sağ sürükle: kaydır. Klavye için aşağıdaki düğmeleri ve uç listesini kullanın.",legend:"Gösterge",neutral:"Sinyal bağlamı yok",connection:"Gözlenen iletişim",selected:"Seçili uç / ilişki",evidence:"Kaynak kanıtlar",select:"Bir uç veya ilişki seçin",selectHint:"3B sahneden seçin veya erişilebilir uç listesini kullanın. Yerleşim mesafe ya da konum ifade etmez.",nodeList:"Erişilebilir uç listesi",edgeList:"İlişki listesi",timeline:"Olay zamanı / UTC",signals:"Destekleyen sinyaller",incidents:"İlişkili olaylar",intelligence:"Gözleme bağlı istihbarat",intelNote:"İtibar bağlamıdır; ihlal kanıtı değildir. Aktif veya geri çekilmiş durumu korunur.",openIncident:"Olayı incele",risk:"Sezgisel risk",openEvidence:"Gözlemi aç",run:"Çalışma",origin:"Köken",count:"Gözlem",source:"Kaynak",destination:"Hedef",noData:"Bu kapsamda gözlem yok",loading:"Kanıtlar yükleniyor…",error:"Görünüm verisi alınamadı. Kapsamı kontrol edip yeniden deneyin.",invalid:"UTC aralığını kontrol edin (en fazla 366 gün).",emptyContext:"Yüklü sayfada ilişkili bağlam yok.",active:"Aktif",withdrawn:"Geri çekilmiş",runNote:"Aynı IP farklı kayıt çalışmalarında ayrı uç olarak gösterilir. Sayılar motor gözlemleridir; benzersiz oturum sayısı değildir.",
   masked:"Maskeli uç · Coğrafi değil",packetEvidence:"Paket başlığı örneği · olay kanıtında",
   liveScope:"Bu olayın kanıtı alarmın paket başlığı örneklerinden gelir. Uçlar oturuma özgü maskelidir; gerçek adres veya konum gösterilmez.",
-  originLabels:{derived:"Gerçek kayıt",lab_simulation:"Sentetik laboratuvar",live:"Canlı IDS (fiziksel)",lab_live:"Sanal lab (izole, fiziksel değil)",offline_replay:"Offline replay"},
+  originLabels: sourceNames.tr,
 }};

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { codeText } from "@/lib/code-text";
 import { useSession } from "@/components/auth/session-provider";
 import type { TabletLabels } from "@/i18n/tablet";
 import { apiFailureCode } from "@/lib/api";
@@ -51,7 +52,7 @@ export function TabletView({ labels: t }: { labels: TabletLabels }) {
     setBusy(null);
     if (!result.ok) {
       const reason = apiFailureCode(result.failure);
-      setProblem(t.reasons[reason] ?? reason);
+      setProblem(codeText(t.reasons, reason, t.otherReason));
       return;
     }
     setState({ status: "ready", data: result.data });

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { en } from "@/i18n/dictionaries/en";
 import { tr } from "@/i18n/dictionaries/tr";
 import { CATALOG_ADMIN, CATALOG_ANALYST, DETAIL, DETAIL_SIGNATURE, EMPTY_SUMMARY, SIGNAL_LAB, SIGNAL_REAL, SIGNAL_SIGNATURE, SUMMARY } from "@/lib/detections.fixtures";
-import { detectionKind, signatureId } from "@/lib/detections";
+import { detectionKind, signatureId, type SignalFilters } from "@/lib/detections";
 import { json, renderWithSession, stubFetch, type Route } from "@/test-utils";
 
 import { DetectionsView, looksLikeIp } from "./detections-view";
@@ -228,5 +228,44 @@ describe("DetectionsView", () => {
     expect(within(real!).queryByTestId("signal-origin")).toBeNull();
     expect(screen.getByTestId("summary-origin-lab_live")).toHaveTextContent("1");
     expect(screen.queryByTestId("summary-origin-live")).toBeNull();           // no physical live alert was produced
+  });
+});
+
+describe("DetectionsView filter bar (V2-01C)", () => {
+  const more = () => screen.getByTestId("filter-more");
+  const view = ({ origin = "", severity = "", since = "" }: Partial<SignalFilters>) => {
+    const f = stubFetch(routes());
+    renderWithSession(<DetectionsView labels={tr.detections} locale="tr" initialOrigin={origin} initialSeverity={severity} initialSince={since} />, "admin", f as unknown as typeof fetch);
+  };
+
+  it("keeps the rarely used filters closed until one is set", async () => {
+    view({});
+    await screen.findAllByTestId("signal-row");
+    expect(more()).not.toHaveAttribute("open");
+    expect(within(more()).getByTestId("filter-origin")).toBeInTheDocument();
+    for (const id of ["filter-severity", "filter-detector", "filter-source", "filter-apply"]) expect(more()).not.toContainElement(screen.getByTestId(id));
+  });
+
+  it("opens them and counts them when a deep link sets one", async () => {
+    view({ origin: "live", since: "2026-12-20T10:00" });
+    expect(more()).toHaveAttribute("open");
+    expect(screen.getByTestId("filter-more-count")).toHaveTextContent("2");
+  });
+
+  it("keeps the address bar in step with applied and reset filters", async () => {
+    window.history.replaceState(null, "", "/detections?severity=high&origin=live");
+    view({ severity: "high", origin: "live" });
+    fireEvent.change(screen.getByTestId("filter-severity"), { target: { value: "critical" } });
+    fireEvent.click(screen.getByTestId("filter-apply"));
+    expect(window.location.search).toBe("?severity=critical&origin=live");
+    fireEvent.click(screen.getByTestId("filter-reset"));
+    expect(window.location.search).toBe("");
+  });
+
+  it("says the catalogue is rule-based, not AI", async () => {
+    view({});
+    const catalog = await screen.findByTestId("detector-catalog");
+    expect(within(catalog).getByTestId("analysis-method")).toHaveTextContent(tr.detections.catalog.method);
+    expect(catalog).toHaveTextContent(tr.detections.catalog.methodNote);
   });
 });

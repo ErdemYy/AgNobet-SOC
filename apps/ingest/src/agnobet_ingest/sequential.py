@@ -7,6 +7,7 @@ import json
 import os
 import re
 import stat
+import sys
 import time
 from collections.abc import Iterator
 from contextlib import AbstractContextManager, contextmanager
@@ -129,7 +130,7 @@ def _local_path(path: Path) -> Path:
     if ".." in path.parts or (path.drive and not path.is_absolute()):
         raise _reject("unsafe_local_path")
     path = path.absolute()
-    if os.name == "nt":
+    if sys.platform == "win32":  # this form, not os.name, lets mypy skip ctypes.windll on Linux
         import ctypes
 
         # Only fixed local drives. UNC, device namespaces and mapped SMB are excluded.

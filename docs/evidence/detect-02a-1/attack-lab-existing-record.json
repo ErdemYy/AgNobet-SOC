@@ -1,0 +1,131 @@
+{
+  "accepted": 1,
+  "ledger": [
+    {
+      "hash": "621a7767e51d7bcd725b08cbf565b19c5142252521ce122d91894c64ea5e0c63",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record": {
+        "input_sha256": "ce7aa9094f102af4fc109b158221aec10bba3431664778f57e9af86c3f5f7b49",
+        "latency": [
+          {
+            "basis": "no_reference_onset_or_no_decision",
+            "kind": "packet_time",
+            "seconds": null
+          },
+          {
+            "basis": "not_measured",
+            "kind": "live_wallclock",
+            "seconds": null
+          }
+        ],
+        "mechanism": "v1_lab_live",
+        "observation": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "first_decision_time": null,
+          "observed_class": null,
+          "processing_seconds": null
+        },
+        "reference": {
+          "capture_group": "attack-lab-report/2026-12-15",
+          "label_class": null,
+          "onset": null,
+          "reference_sha256": "072e72767f7dae8cda06b9d0b675efc90b7e78a3c4f84605040aeca40a557066",
+          "source": "schedule_context"
+        },
+        "scenario_id": "attack_lab/normal",
+        "scenario_version": 1,
+        "session_id": "6a4927c9-99e0-5cb0-b96e-56fa7e7b36b7",
+        "visibility": {
+          "coverage": "unknown",
+          "dropped_packets": null,
+          "health": "unknown",
+          "snaplen": 128
+        }
+      }
+    }
+  ],
+  "referencesWithoutRun": [],
+  "rejected": [
+    {
+      "reason": "run_lab_capture_not_running",
+      "scenario": "beacon"
+    },
+    {
+      "reason": "run_lab_capture_not_running",
+      "scenario": "ddos"
+    },
+    {
+      "reason": "run_lab_capture_not_running",
+      "scenario": "dns_tunnel"
+    },
+    {
+      "reason": "run_lab_capture_not_running",
+      "scenario": "exfil_upload"
+    },
+    {
+      "reason": "run_lab_capture_not_running",
+      "scenario": "portscan"
+    },
+    {
+      "reason": "run_lab_capture_not_running",
+      "scenario": "ssh_bruteforce"
+    },
+    {
+      "reason": "run_lab_capture_not_running",
+      "scenario": "syn_flood"
+    },
+    {
+      "reason": "run_lab_capture_not_running",
+      "scenario": "udp_flood"
+    }
+  ],
+  "rejectedByReason": {
+    "run_lab_capture_not_running": 8
+  },
+  "report": {
+    "ledgerHead": "621a7767e51d7bcd725b08cbf565b19c5142252521ce122d91894c64ea5e0c63",
+    "metricGate": {
+      "label_source": "independent",
+      "min_independent_captures": 2,
+      "min_negative_units": 30,
+      "min_positive_units": 30
+    },
+    "registrySha256": "229e4f06da05958307fc4088843fbcdce1646c8ceddce6fa034136040f75d61d",
+    "results": {
+      "v1_lab_live": {
+        "captureGroups": 1,
+        "labelSources": [
+          "schedule_context"
+        ],
+        "latency": {
+          "liveWallclock": "not_measured",
+          "packetTimeSeconds": {
+            "max": null,
+            "n": 0
+          }
+        },
+        "mechanism": "v1_lab_live",
+        "negativeControls": {
+          "abstain": 0,
+          "falseAlarmRate": null,
+          "falseCandidates": 0,
+          "units": 1
+        },
+        "perClass": {},
+        "schema": "agnobet-validation-lab-v1",
+        "units": 1
+      }
+    },
+    "schema": "agnobet-validation-lab-v1",
+    "sessions": 1
+  },
+  "schema": "agnobet-attack-lab-adapter-v1",
+  "source": {
+    "historySummaryOnly": 9,
+    "name": "attack_lab_2026-12-15_state.json",
+    "referenceRecords": 0,
+    "results": 9,
+    "sha256": "db153ced2b51c7913f0365b043a67cafbb2722ef584ff5715d38f87776d35053"
+  }
+}

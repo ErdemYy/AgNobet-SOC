@@ -2,10 +2,10 @@
 const tr = {
     nav: "Tablet ile takip",
     metaTitle: "Tablet ile takip",
-    eyebrow: "T.09",
-    eyebrowLabel: "Yönetim · tablet",
     title: "Tablet ile takip",
     lead: "Eşleştirilmiş bir tablet bu arayüzün aynısını kendi Özel Wi-Fi ağınız üzerinden şifreli bağlantıyla, yalnız izleme amaçlı gösterir.",
+    noticeTitle: "Tablet görünümü: salt okunur",
+    noticeBody: "Buradan izleme başlatılamaz ve ayar değiştirilemez. İşlem yapmak için bilgisayarı kullanın.",
     windowsOnly: "Tablet ile takip yalnız Windows SOC sürümünde kullanılabilir.",
     status: "Köprü durumu",
     running: "Açık",
@@ -39,6 +39,7 @@ const tr = {
       bridge_not_running: "Önce köprüyü açın.",
       tablet_bridge_unavailable: "Köprü başlatılamadı (port kullanımda olabilir).",
     } as Record<string, string>,
+    otherReason: "İşlem tamamlanamadı. Yeniden deneyin.",
     loadError: "Köprü durumu alınamadı.",
 };
 
@@ -47,10 +48,10 @@ export type TabletLabels = typeof tr;
 const en: TabletLabels = {
     nav: "Tablet viewer",
     metaTitle: "Tablet viewer",
-    eyebrow: "T.09",
-    eyebrowLabel: "Administration · tablet",
     title: "Tablet viewer",
     lead: "A paired tablet shows this same interface over your own Private Wi-Fi through an encrypted, read-only connection.",
+    noticeTitle: "Tablet view: read-only",
+    noticeBody: "You cannot start monitoring or change settings here. Use the computer for that.",
     windowsOnly: "The tablet viewer is available only in the Windows SOC build.",
     status: "Bridge status",
     running: "On",
@@ -84,6 +85,7 @@ const en: TabletLabels = {
       bridge_not_running: "Turn the bridge on first.",
       tablet_bridge_unavailable: "The bridge could not start (the port may be in use).",
     } as Record<string, string>,
+    otherReason: "The action could not be completed. Try again.",
     loadError: "Could not read the bridge status.",
 };
 

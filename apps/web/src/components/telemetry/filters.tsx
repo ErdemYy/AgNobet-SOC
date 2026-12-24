@@ -67,7 +67,7 @@ export function EventFiltersForm({
           <option value="">{t.all}</option>
           {ENGINES.map((engine) => (
             <option key={engine} value={engine}>
-              {labelOf(labels.engines, engine)}
+              {labelOf(labels.engines, engine, labels.unknownValue)}
             </option>
           ))}
         </select>
@@ -99,7 +99,7 @@ export function EventFiltersForm({
           <option value="">{t.all}</option>
           {EVENT_KINDS.map((kind) => (
             <option key={kind} value={kind}>
-              {labelOf(labels.kinds, kind)}
+              {labelOf(labels.kinds, kind, labels.unknownValue)}
             </option>
           ))}
         </select>

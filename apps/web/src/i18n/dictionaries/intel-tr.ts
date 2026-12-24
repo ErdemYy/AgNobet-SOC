@@ -5,16 +5,17 @@
  * AğNöbet blocks nothing. A vulnerability catalog is not a network indicator.
  */
 /** The local Windows profile has no feed refresh command; do not suggest one there. */
+import { sourceNames } from "../source-names";
+
 const refreshHint = (prefix: string) => process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1"
   ? "Bu Windows profilinde tehdit istihbaratı kaynak yenilemesi desteklenmiyor." : `${prefix}uv run agnobet-intel refresh --all`;
 
 export const intelTr = {
   intelligence: {
+    unknownValue: "Tanımlanmamış değer",
     metaTitle: "Tehdit istihbaratı",
     metaDescription:
       "Genel tehdit kaynaklarından gelen göstergeler, ağ gözlemleriyle eşleşmeler ve CISA KEV zafiyet kataloğu: sağlayıcı, lisans ve köken bilgisiyle.",
-    eyebrow: "06",
-    eyebrowLabel: "Tehdit istihbaratı",
     title: "Tehdit istihbaratı merkezi",
     lead: "Genel tehdit kaynaklarındaki göstergeler ve bunların ağ gözlemlerinizle eşleşmeleri. Her kayıt sağlayıcısını, lisansını ve gözlem kaynağını taşır.",
     notProof:
@@ -212,7 +213,7 @@ export const intelTr = {
         status: "Durum",
         statuses: { active: "Etkin", withdrawn: "Geri çekildi", any: "Tümü" },
         origin: "Kaynak türü",
-        origins: { derived: "Gerçek kayıt", lab_simulation: "Laboratuvar", live: "Canlı IDS", lab_live: "Sanal lab (izole)", offline_replay: "Offline replay" },
+        origins: sourceNames.tr,
         provider: "Sağlayıcı",
         indicatorType: "Gösterge türü",
         any: "Tümü",
@@ -341,8 +342,6 @@ export const intelTr = {
     },
     detail: {
       metaTitle: "Gösterge ayrıntısı",
-      eyebrow: "06",
-      eyebrowLabel: "Tehdit istihbaratı",
       pageTitle: "Gösterge ayrıntısı",
       pageLead: "Göstergenin kaynakları, köken bilgisi, zaman çizelgesi, sınırlamaları ve eşleşmeleri.",
       back: "Tüm istihbarat",

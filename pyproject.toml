@@ -49,6 +49,8 @@ known-first-party = ["agnobet_api", "agnobet_correlator", "agnobet_intel", "agno
 "apps/intel/src/agnobet_intel/signals.py" = ["RUF001", "E501"]
 "apps/api/src/agnobet_api/intelligence.py" = ["RUF001"]
 "apps/api/src/agnobet_api/ml.py" = ["RUF001"]
+"research/coverage/registry.py" = ["RUF001"]
+"research/coverage/tests/test_scan_rule.py" = ["RUF001", "S101"]
 # SQL is composed only from module constants; every value is a bound parameter.
 "apps/intel/src/agnobet_intel/matcher.py" = ["S608"]
 

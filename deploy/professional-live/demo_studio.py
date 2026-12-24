@@ -111,7 +111,7 @@ SCENARIOS = (
      "recording": "lab-fixture", "engine": "suricata", "category": "signature", "links": ["/detections"]},
     {"id": "06", "key": "beaconing", "kind": "signals", "rules": ["beaconing.periodic_http_beacon"],
      "recording": "detection-scenarios", "engine": "zeek+behaviour", "category": "command_and_control",
-     "links": ["/detections"], "liveShadow": True},
+     "links": ["/detections"]},
     {"id": "07", "key": "udp_icmp_flood", "kind": "shadow", "rules": [], "recording": None,
      "engine": "live_ids_shadow", "category": "impact",
      "evidence": "docs/evidence/threat-detection-phase5b/udp-icmp-shadow-eval.json"},
@@ -327,8 +327,6 @@ class DemoStudio:
                     runs = [r for r in self.soc.runs.values() if r["pcap_sha256"] == rec["sha256"]]
                     if runs and all(r.get("zeek_error_code") == "insufficient_memory" for r in runs):
                         status, reasons = "needs_memory", ["zeek_insufficient_memory"]
-                if sc.get("liveShadow") and status == "ready":
-                    status, reasons = "limited", [*reasons, "live_detector_shadow_only"]
             elif sc["kind"] == "normal":
                 fixture = [r for r in self.soc.runs.values() if r["pcap_sha256"] == ie.FIXTURE_SHA256]
                 ids = {r["id"] for r in fixture}
@@ -355,7 +353,7 @@ class DemoStudio:
             elif sc["kind"] == "shadow":
                 evidence = REPO / sc["evidence"]
                 status = "limited" if evidence.is_file() else "blocked"
-                reasons = ["shadow_mode_only", "no_pcap_in_kit"] if evidence.is_file() else ["evidence_missing"]
+                reasons = ["no_pcap_in_kit"] if evidence.is_file() else ["evidence_missing"]
                 if evidence.is_file():
                     verified = json.loads(evidence.read_bytes())["cse_cic_ids2018_windows"]["total"]
             else:  # live

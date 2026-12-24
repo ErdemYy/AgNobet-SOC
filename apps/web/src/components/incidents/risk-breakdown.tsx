@@ -1,3 +1,4 @@
+import { codeText } from "@/lib/code-text";
 import { format } from "@/lib/format";
 import { titleOf, type IncidentDetail } from "@/lib/incidents";
 
@@ -14,12 +15,21 @@ export function RiskBreakdown({ detail, labels, locale }: { detail: IncidentDeta
   const comps = t.components as Record<string, { label: string; hint: string }>;
   const roles = labels.signals.roles as Record<string, string>;
 
+  // Names for the recorded inputs; numbers are shown as recorded.
+  const value = (key: string, v: unknown) => {
+    const s = String(v);
+    if (key.endsWith("severity")) return codeText(labels.severity, s, labels.unknownValue);
+    if (key === "rule") return codeText(labels.rules, s, labels.unknownValue);
+    if (key === "detectors") return s.split(",").map((d) => codeText(labels.detectors, d, labels.unknownValue)).join(", ");
+    return key === "basis" && s === "heuristic" ? labels.heuristic : s;
+  };
+
   return (
-    <CardSection title={t.title} lead={t.lead} testId="risk-breakdown">
-      <ul className="space-y-4">
+    <CardSection title={t.title} lead={t.lead} testId="risk-breakdown" id="incident-risk">
+      <ul className="cc-risk">
         {b.components.map((c) => {
           const meta = comps[c.id];
-          const label = meta?.label ?? c.id;
+          const label = meta?.label ?? labels.unknownValue;
           const pct = c.max > 0 ? Math.min(100, Math.max(0, (c.points / c.max) * 100)) : 0;
           const inputs = Object.entries(c.inputs);
           return (
@@ -36,12 +46,12 @@ export function RiskBreakdown({ detail, labels, locale }: { detail: IncidentDeta
                 aria-valuenow={c.points}
                 className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line"
               >
-                <div className="h-full rounded-full bg-gradient-to-r from-primary to-violet motion-safe:transition-[width]" style={{ width: `${pct}%` }} />
+                <div className="h-full rounded-full bg-primary motion-safe:transition-[width]" style={{ width: `${pct}%` }} />
               </div>
               {meta && <p className="mt-1.5 text-xs leading-relaxed text-muted">{meta.hint}</p>}
               {inputs.length > 0 && (
                 <p className="mt-1 font-mono text-[11px] leading-relaxed text-muted [overflow-wrap:anywhere]">
-                  {inputs.map(([k, v]) => `${k}: ${String(v)}`).join(" · ")}
+                  {inputs.map(([k, v]) => `${codeText(t.inputs, k, t.otherInput)}: ${value(k, v)}`).join(" · ")}
                 </p>
               )}
             </li>

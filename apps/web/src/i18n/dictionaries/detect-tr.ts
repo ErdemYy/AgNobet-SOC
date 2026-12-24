@@ -3,22 +3,25 @@
  * Spread into `tr`; `detect-en.ts` must mirror this shape exactly (enforced by types).
  * Wording rule: a signal is a hypothesis. Never "incident", "attack confirmed" or "compromise".
  */
+import { sourceNames } from "../source-names";
+import { DETECTOR_NAMES } from "../detector-names";
+
 export const detectTr = {
   detections: {
     metaTitle: "Tespitler",
     metaDescription: "Davranışsal tespit sinyalleri: kanıt, eşikler ve açıklamalar.",
-    eyebrow: "04",
-    eyebrowLabel: "Davranışsal tespit",
     title: "Tespit sinyalleri",
     lead:
       "Normalleştirilmiş Suricata ve Zeek gözlemlerinden üretilen açıklanabilir hipotezler. Bir sinyal doğrulanmış bir olay değildir; analist incelemesi için bir başlangıç noktasıdır.",
-    notTelemetry: "Sinyaller, dedektörlerin kayıtlı Suricata ve Zeek telemetrisi üzerinden ürettiği tespitlerdir. Telemetri kayıtlarının her biri tespit değildir; kayıtlar Telemetri ekranındadır.",
-    notIncident: "Sinyaller olay (incident) değildir. Bu aşamada otomatik engelleme veya olay oluşturma yoktur.",
+    leadWindows: "Canlı kuralların ve kayıtlı motor çalışmalarının ürettiği açıklanabilir işaretler. Bir sinyal doğrulanmış bir olay değildir; inceleme için başlangıç noktasıdır.",
+    openTelemetry: "Telemetriyi aç",
+    notTelemetry: "Telemetri kayıtlarının her biri tespit değildir; kayıtlar Telemetri ekranındadır.",
+    notIncident: "Sinyal, doğrulanmış olay değildir. Otomatik engelleme yoktur; sinyaller analistin incelemesi için olay açabilir.",
     summary: {
       label: "Sinyal özeti",
       total: "Toplam sinyal",
       lab: "Laboratuvar kaynaklı",
-      derived: "Gerçek kayıtlardan",
+      derived: sourceNames.tr.derived,
       range: "Olay zamanı aralığı",
       lastDetected: "Son tespit",
       recent: "Son 24 saatte etkin dedektörler",
@@ -26,15 +29,16 @@ export const detectTr = {
       bySeverity: "Önem derecesine göre",
     },
     severity: { info: "Bilgi", low: "Düşük", medium: "Orta", high: "Yüksek", critical: "Kritik" },
-    origin: { derived: "Gerçek kayıt", lab_simulation: "Laboratuvar", live: "Canlı IDS", lab_live: "Sanal lab (izole)", offline_replay: "Offline replay" },
+    origin: sourceNames.tr,
     labBadge: "Laboratuvar / sentetik",
     labNote:
       "Laboratuvar sinyalleri sentetik test trafiğinden üretilmiştir; gerçek dünya tespit başarısının kanıtı değildir.",
     originNote: {
       live: "Yetkili fiziksel ağ yakalamasından üretilen canlı IDS alarmı.",
-      lab_live: "İzole sanal laboratuvarın gerçek paketlerinden (Npcap loopback) üretildi. Fiziksel ağ değildir; canlı tespit sayılmaz.",
+      lab_live: "İzole laboratuvardaki gerçek paketlerden üretildi. Gerçek ağ değildir; canlı tespit sayılmaz.",
       offline_replay: "Sabit, kayıtlı trafiğin yeniden oynatımından üretildi. Canlı tespit sayılmaz.",
     },
+    otherDetector: "Diğer dedektör",
     detectors: {
       port_scan: "Port taraması",
       ssh_bruteforce: "SSH kaba kuvvet",
@@ -42,6 +46,7 @@ export const detectTr = {
       dns_tunneling: "DNS tünelleme",
       dga: "DGA benzeri DNS",
       outbound_transfer: "Olağandışı dışa aktarım",
+      ...DETECTOR_NAMES.tr,
       ids_signature: "Suricata imza eşleşmesi",
     },
     kind: {
@@ -52,6 +57,7 @@ export const detectTr = {
     },
     filters: {
       label: "Sinyal filtreleri",
+      more: "Diğer filtreler",
       detector: "Dedektör",
       severity: "Önem",
       origin: "Kaynak türü",
@@ -160,7 +166,13 @@ export const detectTr = {
       late: "Geç gözlem",
       overflow: "Sınır aşımı",
       thresholds: "Eşikler (yalnızca yönetici)",
-      status: { enabled: "Etkin", disabled: "Devre dışı", not_deployed: "Henüz çalışmadı" },
+      status: { enabled: "Etkin", disabled: "Devre dışı", not_deployed: "Henüz çalışmadı", recorded_only: "Yalnız kayıtlı analiz" },
+      method: "Kural tabanlı analiz",
+      methodNote: "Bu dedektörler belgelenmiş kural ve eşiklerle çalışır. Araştırma modelleri gölge modda kalır ve sinyal üretmez; AI analizi burada kullanılmaz.",
+      details: "Teknik ayrıntılar",
+      recordedTitle: "Kayıtlı analiz kuralları",
+      recordedLead: "Bu kurallar yalnız kaydedilmiş Suricata ve Zeek çalışmalarını okur; canlı trafiği izlemez ve canlı alarm üretmez. Canlı dedektörler yukarıdaki kapsam tablosundadır.",
+      recordedRuns: "Okunan kayıt",
       worker: "Tespit çalışanı",
       workerState: { active: "Çalışıyor", idle: "Beklemede", never_run: "Hiç çalışmadı" },
       lastCheckpoint: "Son kontrol noktası",

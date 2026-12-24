@@ -1,0 +1,742 @@
+{
+ "schema": "agnobet-rc2-acceptance-metrics-v1",
+ "date": "2026-12-23",
+ "source": "lab_live",
+ "scenario": "normal",
+ "startedRuns": 3,
+ "package": {
+  "file": "Agnobet-2.0.0-rc.2-Windows.zip",
+  "sha256": "6f7188c6c3faadfa7360d4b74365b8a6c59946bd2af7dd48fbf78a6d53910d7f",
+  "manifestFiles": "3491/3491"
+ },
+ "startHead": "b00a347",
+ "preregistration": {
+  "id": "agnobet-lab-preregistration-v1/final-2",
+  "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+  "sealProblems": []
+ },
+ "limits": [
+  "Isolated loopback only; not physical network data.",
+  "No detection performance is measured.",
+  "These records are not part of the DETECT-02B sample.",
+  "Phone and tablet sizes are emulated in a desktop browser.",
+  "rc.1 and rc.2 lab sessions ran on different days; session B of rc.2 had extra phone steps."
+ ],
+ "records": [
+  {
+   "session": "A",
+   "status": "completed",
+   "durationSeconds": 31.6,
+   "capturedPackets": 287,
+   "captureSeconds": 22.5,
+   "meanPacketsPerSecond": 12.8,
+   "signals": 0
+  },
+  {
+   "session": "B",
+   "status": "completed",
+   "durationSeconds": 29.8,
+   "capturedPackets": 283,
+   "captureSeconds": 22.5,
+   "meanPacketsPerSecond": 12.6,
+   "signals": 0
+  },
+  {
+   "session": "B",
+   "status": "cancelled",
+   "durationSeconds": 17.6,
+   "capturedPackets": 102,
+   "captureSeconds": 10.7,
+   "meanPacketsPerSecond": 9.5,
+   "signals": 0
+  }
+ ],
+ "stop": {
+  "pointerPresses": 3,
+  "stopRequests": 1,
+  "requestedUtc": "2026-12-23T07:34:26.358893Z",
+  "generatorEndedUtc": "2026-12-23T07:34:26.538250Z",
+  "generatorEndedAfterMs": 179,
+  "screenFramesMsAfterFirstPress": [
+   {
+    "ms": 1,
+    "barButton": "Durdur",
+    "bar": "Test sürüyor · İzole laboratuvar",
+    "labNote": null
+   },
+   {
+    "ms": 5,
+    "barButton": "Durduruluyor…",
+    "bar": "Durduruluyor… · İzole laboratuvar",
+    "labNote": "Durduruluyor… Sunucunun onayı bekleniyor."
+   },
+   {
+    "ms": 2169,
+    "barButton": "Durdur",
+    "bar": "İzleme sürüyor · İzole laboratuvar",
+    "labNote": "Durduruldu."
+   },
+   {
+    "ms": 2439,
+    "barButton": null,
+    "bar": "Oturum bitti · İzole laboratuvar",
+    "labNote": "Durduruldu."
+   }
+  ],
+  "packetsAtEndAndSixSecondsLater": [
+   102,
+   102
+  ],
+  "startedAfterStop": {},
+  "inFlightAtStop": "NOT_OBSERVED",
+  "reach": [
+   {
+    "width": 820,
+    "part": 0,
+    "ok": true,
+    "pageHeight": 6886
+   },
+   {
+    "width": 820,
+    "part": 0.5,
+    "ok": true,
+    "pageHeight": 6886
+   },
+   {
+    "width": 820,
+    "part": 1,
+    "ok": true,
+    "pageHeight": 6886
+   },
+   {
+    "width": 360,
+    "part": 0,
+    "ok": true,
+    "pageHeight": 6982
+   },
+   {
+    "width": 360,
+    "part": 0.5,
+    "ok": true,
+    "pageHeight": 6982
+   },
+   {
+    "width": 360,
+    "part": 1,
+    "ok": true,
+    "pageHeight": 6982
+   },
+   {
+    "width": 390,
+    "part": 0,
+    "ok": true,
+    "pageHeight": 6761
+   },
+   {
+    "width": 390,
+    "part": 0.5,
+    "ok": true,
+    "pageHeight": 6761
+   },
+   {
+    "width": 390,
+    "part": 1,
+    "ok": true,
+    "pageHeight": 6761
+   }
+  ]
+ },
+ "performance": {
+  "labSessions": {
+   "rc.1": [
+    {
+     "label": "A",
+     "start": 2.71,
+     "shutdown": 0.21,
+     "memMean": 183,
+     "memMedian": 163,
+     "memMax": 317,
+     "cpuMean": 19.7,
+     "cpuMedian": 7.6,
+     "cpuMax": 192,
+     "cpuTrafficMean": 9.6,
+     "cpuTrafficMedian": 9.1,
+     "cpuTrafficMax": 30,
+     "freeRamGiBMin": 6.32,
+     "uiLag": {
+      "n": 44,
+      "median": 20,
+      "p95": 38,
+      "max": 47
+     }
+    },
+    {
+     "label": "B",
+     "start": 2.42,
+     "shutdown": 0.28,
+     "memMean": 178,
+     "memMedian": 162,
+     "memMax": 311,
+     "cpuMean": 18.1,
+     "cpuMedian": 6.0,
+     "cpuMax": 146,
+     "cpuTrafficMean": 10.7,
+     "cpuTrafficMedian": 9.1,
+     "cpuTrafficMax": 47,
+     "freeRamGiBMin": 6.43,
+     "uiLag": {
+      "n": 54,
+      "median": 19,
+      "p95": 35,
+      "max": 55
+     }
+    }
+   ],
+   "rc.2": [
+    {
+     "label": "A",
+     "start": 1.94,
+     "shutdown": 0.1,
+     "memMean": 181,
+     "memMedian": 173,
+     "memMax": 307,
+     "cpuMean": 13.7,
+     "cpuMedian": 3.0,
+     "cpuMax": 116,
+     "cpuTrafficMean": 6.7,
+     "cpuTrafficMedian": 6.0,
+     "cpuTrafficMax": 27,
+     "freeRamGiBMin": 6.74,
+     "uiLag": {
+      "n": 44,
+      "median": 14,
+      "p95": 21,
+      "max": 28
+     },
+     "observer": {
+      "cpuMean": 18.1,
+      "cpuMax": 228,
+      "memMax": 814,
+      "pictures": 19,
+      "cpuDuringPictures": 43.4,
+      "cpuOtherwise": 13.0
+     },
+     "productCpuDuringPictures": 5.2,
+     "productCpuOtherwise": 7.0,
+     "samples": [
+      7,
+      35
+     ]
+    },
+    {
+     "label": "B",
+     "start": 1.82,
+     "shutdown": 0.07,
+     "memMean": 172,
+     "memMedian": 159,
+     "memMax": 305,
+     "cpuMean": 11.0,
+     "cpuMedian": 3.0,
+     "cpuMax": 109,
+     "cpuTrafficMean": 6.0,
+     "cpuTrafficMedian": 3.0,
+     "cpuTrafficMax": 55,
+     "freeRamGiBMin": 6.59,
+     "uiLag": {
+      "n": 58,
+      "median": 15,
+      "p95": 30,
+      "max": 47
+     },
+     "observer": {
+      "cpuMean": 16.9,
+      "cpuMax": 109,
+      "memMax": 997,
+      "pictures": 31,
+      "cpuDuringPictures": 46.8,
+      "cpuOtherwise": 15.6
+     },
+     "productCpuDuringPictures": 10.2,
+     "productCpuOtherwise": 5.1,
+     "samples": [
+      11,
+      49
+     ]
+    }
+   ]
+  },
+  "equalConditionsConstructedRecords": {
+   "note": "Percent of one core over 30 s, same two open pages, no capture, no pictures; alternating order.",
+   "rc.1 vs rc.2": [
+    {
+     "kit": "RC1",
+     "cpuPct": 3.51,
+     "byProcess": {
+      "python.exe": 2.12,
+      "conhost.exe": 0.05,
+      "node.exe": 1.34
+     },
+     "rssMiB": 158
+    },
+    {
+     "kit": "RC2",
+     "cpuPct": 3.41,
+     "byProcess": {
+      "python.exe": 1.86,
+      "conhost.exe": 0.0,
+      "node.exe": 1.55
+     },
+     "rssMiB": 159
+    },
+    {
+     "kit": "RC2",
+     "cpuPct": 3.51,
+     "byProcess": {
+      "python.exe": 1.86,
+      "conhost.exe": 0.0,
+      "node.exe": 1.65
+     },
+     "rssMiB": 159
+    },
+    {
+     "kit": "RC1",
+     "cpuPct": 3.2,
+     "byProcess": {
+      "python.exe": 2.17,
+      "conhost.exe": 0.0,
+      "node.exe": 1.03
+     },
+     "rssMiB": 158
+    },
+    {
+     "kit": "RC1",
+     "cpuPct": 3.1,
+     "byProcess": {
+      "python.exe": 2.02,
+      "conhost.exe": 0.0,
+      "node.exe": 1.09
+     },
+     "rssMiB": 166
+    },
+    {
+     "kit": "RC2",
+     "cpuPct": 3.93,
+     "byProcess": {
+      "python.exe": 2.27,
+      "conhost.exe": 0.0,
+      "node.exe": 1.65
+     },
+     "rssMiB": 161
+    }
+   ],
+   "UI-02B.1 vs rc.1": [
+    {
+     "kit": "UI-02B1",
+     "cpuPct": 3.31,
+     "byProcess": {
+      "python.exe": 2.17,
+      "conhost.exe": 0.0,
+      "node.exe": 1.14
+     },
+     "rssMiB": 154
+    },
+    {
+     "kit": "RC1",
+     "cpuPct": 3.15,
+     "byProcess": {
+      "python.exe": 2.01,
+      "conhost.exe": 0.0,
+      "node.exe": 1.14
+     },
+     "rssMiB": 161
+    },
+    {
+     "kit": "RC1",
+     "cpuPct": 2.43,
+     "byProcess": {
+      "python.exe": 1.55,
+      "conhost.exe": 0.0,
+      "node.exe": 0.88
+     },
+     "rssMiB": 160
+    },
+    {
+     "kit": "UI-02B1",
+     "cpuPct": 3.0,
+     "byProcess": {
+      "python.exe": 1.6,
+      "conhost.exe": 0.05,
+      "node.exe": 1.34
+     },
+     "rssMiB": 158
+    },
+    {
+     "kit": "UI-02B1",
+     "cpuPct": 3.56,
+     "byProcess": {
+      "python.exe": 2.22,
+      "conhost.exe": 0.0,
+      "node.exe": 1.34
+     },
+     "rssMiB": 158
+    },
+    {
+     "kit": "RC1",
+     "cpuPct": 2.12,
+     "byProcess": {
+      "python.exe": 1.39,
+      "conhost.exe": 0.0,
+      "node.exe": 0.72
+     },
+     "rssMiB": 160
+    }
+   ]
+  },
+  "startAndShutdownWithoutCapture": {
+   "RC2": [
+    {
+     "ready": 1.9,
+     "shutdown": 0.55,
+     "status": 204,
+     "exit": 0,
+     "idleMiB": 133
+    },
+    {
+     "ready": 1.78,
+     "shutdown": 0.55,
+     "status": 204,
+     "exit": 0,
+     "idleMiB": 131
+    },
+    {
+     "ready": 1.79,
+     "shutdown": 0.55,
+     "status": 204,
+     "exit": 0,
+     "idleMiB": 132
+    }
+   ],
+   "RC1": [
+    {
+     "ready": 1.94,
+     "shutdown": 0.54,
+     "status": 204,
+     "exit": 0,
+     "idleMiB": 136
+    },
+    {
+     "ready": 1.79,
+     "shutdown": 0.56,
+     "status": 204,
+     "exit": 0,
+     "idleMiB": 136
+    },
+    {
+     "ready": 1.78,
+     "shutdown": 0.56,
+     "status": 204,
+     "exit": 0,
+     "idleMiB": 133
+    }
+   ]
+  }
+ },
+ "recordChecks": {
+  "referenceChain": true,
+  "archiveChain": true,
+  "readerAccepted": 2,
+  "readerRejected": {
+   "run_cancelled": 1
+  },
+  "wrongDigestAccepted": 0,
+  "wrongDigestRejected": 3,
+  "sealedStudyVerdict": "NOT_EVALUABLE",
+  "evaluatedUnits": 0
+ },
+ "protected": {
+  "earlierPackagesAndProfiles": "53/53",
+  "acceptanceProfiles": "23/23",
+  "professionalLive": "39/39",
+  "firewallRulesBeforeAfter": [
+   575,
+   575
+  ],
+  "pcapFiles": 0
+ },
+ "comparedWith": "docs/v2/RC1_RUNTIME_METRICS.json",
+ "sessions": [
+  {
+   "label": "A",
+   "freeRamBeforeGiB": 7.39,
+   "rightsSeparated": true,
+   "exitCode": 0,
+   "shutdown": 204,
+   "pageErrors": [],
+   "externalRequests": 0,
+   "alerts": 0,
+   "version": "2.0.0-rc.2",
+   "analyst": {
+    "role": "analyst",
+    "snapshot": 200,
+    "adminUsers": 403,
+    "labStop": 403,
+    "runButtons": 0,
+    "startButtons": 0
+   },
+   "pageHeights": {
+    "A-komuta-merkezi-390": 1703,
+    "A-canli-trafik-390": 6615,
+    "A-kosu1-sonrasi-komuta-390": 1452
+   },
+   "layoutPictures": 16,
+   "layoutFindings": 0,
+   "detectorSync": {
+    "bothRunningMs": 22602,
+    "disagreements": 3,
+    "longestMs": 16,
+    "totalMs": 19
+   },
+   "readings": {
+    "live": {
+     "n": 13,
+     "medianGapMs": 1998.0,
+     "maxGapMs": 2011,
+     "drawMedianMs": 73,
+     "drawMaxMs": 82,
+     "stale": 0
+    },
+    "commandCenter": {
+     "n": 13,
+     "medianGapMs": 1997.0,
+     "maxGapMs": 2007,
+     "drawMedianMs": 69,
+     "drawMaxMs": 81,
+     "stale": 0
+    }
+   },
+   "streams": [
+    {
+     "page": "live",
+     "made": 2,
+     "max": 1,
+     "polled": 1
+    },
+    {
+     "page": "command-center",
+     "made": 2,
+     "max": 1,
+     "polled": 2
+    }
+   ],
+   "runs": [
+    {
+     "n": 1,
+     "stopped": false,
+     "apiReason": "attack_lab_completed",
+     "shownEnd": [
+      [
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ]
+      ],
+      [
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ],
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ]
+      ]
+     ],
+     "chart": [
+      true,
+      true
+     ],
+     "topology": [
+      true,
+      true
+     ],
+     "bitsMatch": true,
+     "tableChecks": [
+      {
+       "when": "early",
+       "rows": 8,
+       "mismatches": 0
+      },
+      {
+       "when": "running",
+       "rows": 8,
+       "mismatches": 0
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0
+      }
+     ],
+     "fallback": null
+    }
+   ]
+  },
+  {
+   "label": "B",
+   "freeRamBeforeGiB": 7.39,
+   "rightsSeparated": true,
+   "exitCode": 0,
+   "shutdown": 204,
+   "pageErrors": [],
+   "externalRequests": 0,
+   "alerts": 0,
+   "version": "2.0.0-rc.2",
+   "analyst": null,
+   "pageHeights": {
+    "B-komuta-merkezi-820": 1703,
+    "B-canli-trafik-820": 6886,
+    "B-kosu1-sonrasi-komuta-820": 1299
+   },
+   "layoutPictures": 28,
+   "layoutFindings": 0,
+   "detectorSync": {
+    "bothRunningMs": 23998,
+    "disagreements": 4,
+    "longestMs": 38,
+    "totalMs": 92
+   },
+   "readings": {
+    "live": {
+     "n": 21,
+     "medianGapMs": 1995,
+     "maxGapMs": 2378,
+     "drawMedianMs": 63,
+     "drawMaxMs": 98,
+     "stale": 0
+    },
+    "commandCenter": {
+     "n": 15,
+     "medianGapMs": 1997,
+     "maxGapMs": 2010,
+     "drawMedianMs": 79,
+     "drawMaxMs": 104,
+     "stale": 0
+    }
+   },
+   "streams": [
+    {
+     "page": "command-center (closed)",
+     "made": 1,
+     "max": 1,
+     "polled": 2
+    },
+    {
+     "page": "live",
+     "made": 2,
+     "max": 1,
+     "polled": 1
+    },
+    {
+     "page": "command-center",
+     "made": 4,
+     "max": 1,
+     "polled": 19
+    }
+   ],
+   "runs": [
+    {
+     "n": 1,
+     "stopped": false,
+     "apiReason": "attack_lab_completed",
+     "shownEnd": [
+      [
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ]
+      ],
+      [
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ],
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ]
+      ]
+     ],
+     "chart": [
+      true
+     ],
+     "topology": [
+      true
+     ],
+     "bitsMatch": true,
+     "tableChecks": [
+      {
+       "when": "early",
+       "rows": 8,
+       "mismatches": 0
+      },
+      {
+       "when": "running",
+       "rows": 8,
+       "mismatches": 0
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0
+      }
+     ],
+     "fallback": {
+      "pollingAfterMs": 496,
+      "streamBackAfterMs": 15092
+     }
+    },
+    {
+     "n": 2,
+     "stopped": true,
+     "apiReason": "user_stopped",
+     "shownEnd": [
+      [
+       [
+        "user",
+        "Kullanıcı durdurdu"
+       ]
+      ],
+      [
+       [
+        "user",
+        "Kullanıcı durdurdu"
+       ],
+       [
+        "user",
+        "Kullanıcı durdurdu"
+       ]
+      ]
+     ],
+     "chart": [
+      true
+     ],
+     "topology": [],
+     "bitsMatch": null,
+     "tableChecks": [
+      {
+       "when": "second run",
+       "rows": 8,
+       "mismatches": 0
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0
+      }
+     ],
+     "fallback": null
+    }
+   ]
+  }
+ ]
+}

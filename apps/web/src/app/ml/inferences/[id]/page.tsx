@@ -15,7 +15,7 @@ export default async function InferenceDetailPage({ params }: { params: Promise<
   const t = getDictionary(locale).ml;
   return (
     <ProtectedFrame path={`/ml/inferences/${encodeURIComponent(id)}`}>
-      <PageHeading eyebrowIndex={t.inferenceDetail.eyebrow} eyebrow={t.inferenceDetail.eyebrowLabel} title={t.inferenceDetail.pageTitle} lead={t.inferenceDetail.pageLead} />
+      <PageHeading title={t.inferenceDetail.pageTitle} lead={t.inferenceDetail.pageLead} />
       <div className="mt-10">
         <InferenceDetailView id={id} labels={t} />
       </div>

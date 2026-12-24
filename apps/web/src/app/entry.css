@@ -1,0 +1,103 @@
+/*
+ * UI-03 — screens around the application: sign-in, introduction, not found, error. They use the V2 tokens (.cc-app in
+ * v2.css) and add no colour of their own. Nothing here moves by itself.
+ */
+.auth-screen { display: grid; min-height: 100dvh; grid-template-rows: auto minmax(0, 1fr); color: var(--color-fg); background: var(--color-bg); }
+.auth-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 8px 24px; border-bottom: 1px solid var(--color-line); }
+.auth-bar > a { display: inline-flex; align-items: center; min-height: 44px; }
+.auth-bar [role=group] { border-radius: 8px; border-color: var(--color-line-strong); }
+.auth-bar [role=group] button { min-width: 44px; min-height: 36px; border-radius: 6px; }
+.auth-main { display: grid; min-width: 0; }
+.auth-main > * { min-width: 0; }
+
+.auth-brand { display: none; position: relative; overflow: hidden; border-right: 1px solid var(--color-line); background: #09111b; }
+.auth-net { position: absolute; inset: 0; width: 100%; height: 100%; }
+.auth-net line { stroke: rgb(148 170 200 / .13); stroke-width: 1; }
+.auth-net line[data-main] { stroke: rgb(55 198 223 / .34); }
+.auth-net circle { fill: #22405a; }
+.auth-net circle[data-main] { fill: var(--color-primary); }
+.auth-brand-text { position: relative; max-width: 460px; }
+.auth-brand-text h2 { font: 600 34px/1.2 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.auth-brand-text ul { display: grid; gap: 12px; margin-top: 24px; }
+.auth-brand-text li { display: flex; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--cc-text-2); }
+.auth-brand-text svg { flex-shrink: 0; margin-top: 2px; color: var(--color-primary); }
+
+.auth-panel { display: grid; align-content: center; justify-items: center; padding: 32px 20px 40px; }
+.auth-card { width: 100%; max-width: 400px; }
+.auth-card h1 { font: 600 28px/1.25 var(--font-display); letter-spacing: -.02em; }
+.auth-lead { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--cc-text-2); }
+.auth-form { display: grid; gap: 18px; margin-top: 28px; }
+.auth-form input { min-height: 46px; font-size: 16px; border-color: var(--soc-field-line); background: var(--soc-field-bg); border-radius: 8px; }
+.auth-form label { font-weight: 500; }
+.auth-form button.auth-submit { width: 100%; min-height: 48px; border-radius: 8px; font-size: 15px; background: var(--soc-button); color: var(--soc-button-fg); transform: none; transition: background var(--cc-fast); }
+.auth-form button.auth-submit:hover:not(:disabled) { background: #5ad3e8; }
+.auth-slow { min-height: 20px; margin-top: -8px; font-size: 13px; color: var(--cc-text-2); }
+.auth-notes { display: grid; gap: 8px; margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--color-line); font-size: 13px; line-height: 1.55; color: var(--color-muted); }
+
+.auth-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 1px solid transparent; border-radius: 8px; background: var(--color-primary); color: #04141a; font-size: 14px; font-weight: 600; cursor: pointer; }
+.auth-button:hover { background: #5ad3e8; }
+.auth-button[data-kind=quiet] { border-color: var(--color-line-strong); background: transparent; color: var(--color-fg); }
+.auth-button[data-kind=quiet]:hover { background: var(--cc-hover, #132030); }
+.state-title { font: 600 24px/1.3 var(--font-display); color: var(--color-fg); }
+.state-title[data-tone]::before { content: ""; display: block; width: 36px; height: 3px; margin-bottom: 16px; border-radius: 2px; background: var(--color-warning); }
+.state-title[data-tone=danger]::before { background: var(--color-danger); }
+.state-page { width: 100%; max-width: 520px; }
+.state-page > p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--cc-text-2); overflow-wrap: anywhere; }
+.state-code { font: 13px var(--font-mono); color: var(--color-muted); }
+.state-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* ---------- Introduction (/welcome), inside the application shell ---------- */
+.wl { max-width: 860px; }
+.wl-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wl-steps li { padding-top: 10px; border-top: 3px solid var(--color-line-strong); font-size: 13px; color: var(--color-muted); }
+.wl-steps li[data-state=done] { border-color: var(--cc-primary-line); color: var(--cc-text-2); }
+.wl-steps li[aria-current] { border-color: var(--color-primary); color: var(--color-fg); font-weight: 600; }
+.wl-count { margin-top: 18px; font-size: 13px; color: var(--color-muted); }
+.wl-body { margin-top: 6px; }
+.wl-body h1 { font: 600 clamp(24px, 3vw, 30px)/1.25 var(--font-display); letter-spacing: -.02em; }
+.wl-body h1:focus { outline: none; }
+.wl-body > p { margin-top: 10px; max-width: 65ch; font-size: 15px; line-height: 1.6; color: var(--cc-text-2); }
+.wl-rows { margin-top: 20px; border: 1px solid var(--color-line); border-radius: var(--cc-radius); background: var(--color-surface); }
+.wl-rows > div { display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); gap: 4px 20px; padding: 14px 18px; }
+.wl-rows > div + div { border-top: 1px solid var(--color-line); }
+.wl-rows dt { font-size: 14px; font-weight: 600; }
+.wl-rows dd { font-size: 14px; line-height: 1.55; color: var(--cc-text-2); overflow-wrap: anywhere; }
+.wl-state { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--color-fg); }
+.wl-state::before { content: ""; width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; background: var(--color-muted); }
+.wl-state[data-state=ready]::before { background: var(--color-success); }
+.wl-state[data-state=missing]::before { background: var(--color-warning); }
+.wl-state[data-state=unreachable]::before { background: var(--color-danger); }
+.wl-state[data-state=unsupported]::before, .wl-state[data-state=off]::before { background: none; border: 2px solid var(--color-muted); }
+.wl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.wl-actions > :last-child:not(:first-child) { margin-left: auto; }
+.wl-guide { margin-top: 20px; border: 1px solid var(--color-line); border-radius: var(--cc-radius); }
+.wl-guide summary { min-height: 48px; padding: 13px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.wl-guide ol { display: grid; gap: 14px; padding: 4px 18px 18px; }
+.wl-guide li { font-size: 14px; line-height: 1.55; color: var(--cc-text-2); }
+.wl-guide a { font-weight: 600; }
+
+@media (min-width: 1024px) {
+  .auth-main[data-split] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .auth-brand { display: grid; align-content: end; padding: 56px; }
+  .auth-panel { padding: 40px 48px; }
+}
+@media (max-width: 639px) {
+  .auth-bar { padding: 6px 16px; min-height: 56px; }
+  .auth-panel { align-content: start; padding: 28px 16px 32px; }
+  .auth-card h1 { font-size: 26px; }
+  .wl-steps span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .wl-rows > div { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .wl-actions { display: grid; }
+  .wl-actions > :last-child:not(:first-child) { margin-left: 0; }
+}
+@media (forced-colors: active) {
+  .wl-steps li[aria-current] { border-color: Highlight; }
+  .wl-state::before { forced-color-adjust: none; }
+}
+.wl-refresh { margin-top: 14px; }
+.wl-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; }
+.auth-bar-tools { display: flex; align-items: center; gap: 12px; }
+.cc-app .auth-button { min-height: 44px; }
+.auth-net { mask-image: linear-gradient(#000 45%, transparent 72%); }
+.wl-rows [role=group] { border-radius: 8px; border-color: var(--color-line-strong); font-family: var(--font-mono); text-transform: uppercase; }
+.wl-rows [role=group] button { min-width: 44px; min-height: 36px; border-radius: 6px; text-transform: uppercase; }

@@ -26,6 +26,19 @@ export async function signIn(page: Page, role: E2ERole, next = "/telemetry") {
   await expect(page).toHaveURL(new RegExp(`${next.replace(/[/]/g, "\\/")}$`), { timeout: 20_000 });
 }
 
+/** The mobile language control is inside the navigation drawer. */
+export async function switchToEnglish(page: Page) {
+  const toggle = page.locator(".soc-topbar .soc-menu-toggle");
+  const mobile = await page.evaluate(() => matchMedia("(max-width: 639px)").matches);
+  if (mobile) await toggle.click();
+  await page.getByRole("button", { name: "English (EN)" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  if (mobile && await toggle.getAttribute("aria-expanded") === "true") {
+    await page.keyboard.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  }
+}
+
 /** Collects Content-Security-Policy violations reported to the console / as page errors. */
 export function watchCsp(page: Page): string[] {
   const violations: string[] = [];

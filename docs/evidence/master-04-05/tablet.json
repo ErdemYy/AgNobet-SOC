@@ -1,0 +1,207 @@
+{
+ "label": "TEST / OFFLINE, constructed records in the packaged application",
+ "pageHeights": {
+  "tr-360x800 izleme": {
+   "rc3": 4660,
+   "rc4": 4660,
+   "changePercent": 0.0
+  },
+  "tr-360x800": {
+   "rc3": 4766,
+   "rc4": 4766,
+   "changePercent": 0.0
+  },
+  "tr-360x800 yeniden açık": {
+   "rc3": 6839,
+   "rc4": 6839,
+   "changePercent": 0.0
+  },
+  "tr-390x844 izleme": {
+   "rc3": 4439,
+   "rc4": 4439,
+   "changePercent": 0.0
+  },
+  "tr-390x844": {
+   "rc3": 4526,
+   "rc4": 4545,
+   "changePercent": 0.4
+  },
+  "tr-390x844 yeniden açık": {
+   "rc3": 6599,
+   "rc4": 6468,
+   "changePercent": -2.0
+  },
+  "tr-768x1024 izleme": {
+   "rc3": 6283,
+   "rc4": 4906,
+   "changePercent": -21.9
+  },
+  "tr-768x1024": {
+   "rc3": 6366,
+   "rc4": 4989,
+   "changePercent": -21.6
+  },
+  "tr-768x1024 yeniden açık": {
+   "rc3": 7227,
+   "rc4": 5850,
+   "changePercent": -19.1
+  },
+  "tr-820x1180 izleme": {
+   "rc3": 6253,
+   "rc4": 4856,
+   "changePercent": -22.3
+  },
+  "tr-820x1180": {
+   "rc3": 6336,
+   "rc4": 4939,
+   "changePercent": -22.0
+  },
+  "tr-820x1180 yeniden açık": {
+   "rc3": 7170,
+   "rc4": 5779,
+   "changePercent": -19.4
+  },
+  "tr-1024x768 izleme": {
+   "rc3": 5809,
+   "rc4": 4738,
+   "changePercent": -18.4
+  },
+  "tr-1024x768": {
+   "rc3": 6752,
+   "rc4": 5682,
+   "changePercent": -15.8
+  },
+  "tr-1366x768 izleme": {
+   "rc3": 4005,
+   "rc4": 4005,
+   "changePercent": 0.0
+  },
+  "tr-1366x768": {
+   "rc3": 4769,
+   "rc4": 4769,
+   "changePercent": 0.0
+  },
+  "tr-1440x900 izleme": {
+   "rc3": 3989,
+   "rc4": 3989,
+   "changePercent": 0.0
+  },
+  "tr-1440x900": {
+   "rc3": 4752,
+   "rc4": 4752,
+   "changePercent": 0.0
+  },
+  "tr-1920x1080 izleme": {
+   "rc3": 3298,
+   "rc4": 3298,
+   "changePercent": 0.0
+  },
+  "tr-1920x1080": {
+   "rc3": 4061,
+   "rc4": 4061,
+   "changePercent": 0.0
+  },
+  "tr-820x1180-125 izleme": {
+   "rc3": 3804,
+   "rc4": 3804,
+   "changePercent": 0.0
+  },
+  "tr-820x1180-125": {
+   "rc3": 3887,
+   "rc4": 3887,
+   "changePercent": 0.0
+  },
+  "tr-820x1180-125 yeniden açık": {
+   "rc3": 4820,
+   "rc4": 4820,
+   "changePercent": 0.0
+  },
+  "tr-820x1180-150 izleme": {
+   "rc3": 3836,
+   "rc4": 3836,
+   "changePercent": 0.0
+  },
+  "tr-820x1180-150": {
+   "rc3": 3972,
+   "rc4": 3972,
+   "changePercent": 0.0
+  },
+  "tr-820x1180-150 yeniden açık": {
+   "rc3": 5097,
+   "rc4": 5097,
+   "changePercent": 0.0
+  },
+  "tr-1366x768-125 izleme": {
+   "rc3": 5452,
+   "rc4": 4394,
+   "changePercent": -19.4
+  },
+  "tr-1366x768-125": {
+   "rc3": 6315,
+   "rc4": 5257,
+   "changePercent": -16.8
+  },
+  "tr-1366x768-150 izleme": {
+   "rc3": 5858,
+   "rc4": 4832,
+   "changePercent": -17.5
+  },
+  "tr-1366x768-150": {
+   "rc3": 5940,
+   "rc4": 4914,
+   "changePercent": -17.3
+  },
+  "tr-1366x768-150 yeniden açık": {
+   "rc3": 6753,
+   "rc4": 5727,
+   "changePercent": -15.2
+  },
+  "en-390x844 izleme": {
+   "rc3": 4289,
+   "rc4": 4289,
+   "changePercent": 0.0
+  },
+  "en-390x844": {
+   "rc3": 4395,
+   "rc4": 4395,
+   "changePercent": 0.0
+  },
+  "en-390x844 yeniden açık": {
+   "rc3": 6368,
+   "rc4": 6368,
+   "changePercent": 0.0
+  },
+  "en-820x1180 izleme": {
+   "rc3": 6167,
+   "rc4": 4876,
+   "changePercent": -20.9
+  },
+  "en-820x1180": {
+   "rc3": 6249,
+   "rc4": 4959,
+   "changePercent": -20.6
+  },
+  "en-820x1180 yeniden açık": {
+   "rc3": 7098,
+   "rc4": 5808,
+   "changePercent": -18.2
+  },
+  "en-1440x900 izleme": {
+   "rc3": 4027,
+   "rc4": 4027,
+   "changePercent": 0.0
+  },
+  "en-1440x900": {
+   "rc3": 4810,
+   "rc4": 4810,
+   "changePercent": 0.0
+  }
+ },
+ "rc4": {
+  "overflow": [],
+  "clipped": {},
+  "covered": [],
+  "small": {},
+  "errors": []
+ }
+}

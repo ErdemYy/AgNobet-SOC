@@ -1,10 +1,13 @@
+import { codeText } from "@/lib/code-text";
+
 export const windowsLiveLabels = {
   tr: {
     local: "Windows · Yerel SOC", unavailable: "Yerel servis yanıt vermedi.", loading: "Yükleniyor…", unknown: "N/A",
     overviewScope: "Bu panodaki sayaçlar kalıcı SOC kayıtlarını gösterir. Wi-Fi gözlemleri Canlı Ağ İzleme bölümünde yer alır.",
     overviewEmpty: "Bu Windows profilinde kayıtlı PCAP analizi yok. Wi-Fi bağdaştırıcınızı Canlı Ağ İzleme bölümünde açabilirsiniz.",
+    noIntel: "Tehdit göstergeleri bu Windows sürümünde yok.",
     live: {
-      title: "Canlı Ağ İzleme", lead: "Bu bilgisayarın Wi-Fi arayüzündeki IP trafiği veya izinli izole sanal laboratuvar paketleri. Kaynak her yakalamada ayrıca belirtilir; paketler analiz edilmemiş bağlantı gözlemi olarak gösterilir.",
+      title: "Canlı Ağ İzleme", lead: "Bu bilgisayarın Wi-Fi arayüzündeki IP trafiği veya izinli izole laboratuvar paketleri. Kaynak her yakalamada ayrıca belirtilir; paketler analiz edilmemiş bağlantı gözlemi olarak gösterilir.",
       adapter: "Wi-Fi bağdaştırıcısı", select: "Bağdaştırıcı seç", refresh: "Bağdaştırıcıları yenile", start: "Yakalamayı Başlat",
       stop: "Yakalamayı Durdur", shutdown: "Windows adayını kapat", status: "Yakalama durumu", dependency: "TShark / Npcap",
       consent: "Bu bilgisayarda ve yetkili olduğum ağda yakalamaya izin veriyorum.",
@@ -23,7 +26,7 @@ export const windowsLiveLabels = {
     },
     lab: {
       title: "Yapay Zekâ Laboratuvarı", lead: "Yerel LightGBM modelleri, kayıtlı eğitim kanıtları ve tek örnekli araştırma tahmini.",
-      registry: "Model kaydı", tools: "Modeli dene, offline replay ve eğitim kanıtı", training: "Eğitim kanıtı", evaluation: "Model değerlendirmesi", inference: "Tahmin çalıştır",
+      registry: "Model kaydı", tools: "Modeli dene, çevrimdışı kayıt ve eğitim kanıtı", training: "Eğitim kanıtı", evaluation: "Model değerlendirmesi", inference: "Tahmin çalıştır",
       explanation: "Tahmin açıklaması", feature: "Özellik", contribution: "Ham marja katkı", value: "Değer",
       model: "Model seç", sample: "Veri örneği seç", preview: "Girdi önizlemesi", evidence: "Tahmin kanıtı",
       history: "Son kaydedilen tahminler", provenance: "Veri kaynağı", hash: "Artefakt SHA-256",
@@ -49,8 +52,9 @@ export const windowsLiveLabels = {
     local: "Windows · Local SOC", unavailable: "The local service did not respond.", loading: "Loading…", unknown: "N/A",
     overviewScope: "This dashboard counts persisted SOC records. Live Network Monitoring shows the Wi-Fi observations.",
     overviewEmpty: "This Windows profile has no recorded PCAP analyses. Open Live Network Monitoring to use your Wi-Fi adapter.",
+    noIntel: "Threat indicators are not part of this Windows edition.",
     live: {
-      title: "Live Network Monitoring", lead: "IP traffic on this computer’s Wi-Fi interface, or consented isolated virtual lab packets. Every capture states its source; packets appear as unanalysed connection observations.",
+      title: "Live Network Monitoring", lead: "IP traffic on this computer’s Wi-Fi interface, or authorised isolated lab packets. Every capture states its source; packets appear as unanalysed connection observations.",
       adapter: "Wi-Fi adapter", select: "Select adapter", refresh: "Refresh adapters", start: "Start capture",
       stop: "Stop capture", shutdown: "Shut down Windows candidate", status: "Capture status", dependency: "TShark / Npcap",
       consent: "I authorize capture on this computer and on a network I have permission to monitor.",
@@ -69,7 +73,7 @@ export const windowsLiveLabels = {
     },
     lab: {
       title: "AI Model Lab", lead: "Local LightGBM models, archived training evidence and single-sample research inference.",
-      registry: "Model registry", tools: "Try a model, offline replay and training evidence", training: "Training evidence", evaluation: "Model evaluation", inference: "Run inference",
+      registry: "Model registry", tools: "Try a model, offline recording and training evidence", training: "Training evidence", evaluation: "Model evaluation", inference: "Run inference",
       explanation: "Prediction explanation", feature: "Feature", contribution: "Raw-margin contribution", value: "Value",
       model: "Select model", sample: "Select input sample", preview: "Input preview", evidence: "Inference evidence",
       history: "Recent saved predictions", provenance: "Data provenance", hash: "Artifact SHA-256",
@@ -120,6 +124,9 @@ const states = {
     feature_flow_capacity: "Akış kapasitesi doldu. Özellik çıkarımı durduruldu.",
     unkeyed_transport_packet: "TCP/UDP uçları eksik. Özellik çıkarımı durduruldu.",
     unsupported_ipv6_fragment: "IPv6 parçası görüldü. Özellik çıkarımı durduruldu.",
+    tcp_rst_observed: "Bağlantı sıfırlanarak kapandı", tcp_fin_ack_observed: "Bağlantı normal kapandı", idle_timeout: "Akış sessiz kaldı",
+    capture_boundary: "Yakalama akış bitmeden sona erdi", tcp_open_not_observed: "TCP açılışı görülmedi",
+    missing_transport_or_ip_length: "Paket uzunluğu bilgisi eksik", outside_capture_duration: "Akış izin verilen süreden uzun",
   },
   en: {
     checking: "Checking", not_scanned: "Not scanned yet · use Refresh to scan", ready: "Driver and adapter ready", idle: "Idle", starting: "Starting",
@@ -147,9 +154,14 @@ const states = {
     feature_flow_capacity: "Flow capacity reached. Feature extraction stopped.",
     unkeyed_transport_packet: "TCP/UDP endpoints are missing. Feature extraction stopped.",
     unsupported_ipv6_fragment: "IPv6 fragment observed. Feature extraction stopped.",
+    tcp_rst_observed: "Connection closed by a reset", tcp_fin_ack_observed: "Connection closed normally", idle_timeout: "The flow went quiet",
+    capture_boundary: "The capture ended before the flow did", tcp_open_not_observed: "The TCP opening was not seen",
+    missing_transport_or_ip_length: "Packet length information is missing", outside_capture_duration: "The flow is longer than allowed",
   },
 };
 
+/** The texts of one language, for `plainError`. */
+export const windowsStates = (locale: keyof typeof states): Record<string, string> => states[locale];
 export function windowsState(locale: keyof typeof states, code: string) {
-  return (states[locale] as Record<string, string>)[code] ?? code;
+  return codeText(states[locale], code, locale === "tr" ? "Bilinmeyen durum" : "Unknown state");
 }

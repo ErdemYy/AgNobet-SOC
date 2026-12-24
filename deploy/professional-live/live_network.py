@@ -62,6 +62,8 @@ MAX_SCOPE = 200
 TIMELINE_ITEMS = 64
 # Engine health reads pins and (for Zeek) one ``tasklist`` to detect Docker Desktop. A once-per-second stream must
 # not spawn a process per event: the studio caches the read-only health for this long.
+# The check takes up to 0.7 s, so an open page gets the last answer while a new one is made. An
+# answer older than twice this time is never served.
 ENGINE_HEALTH_TTL_S = 30.0
 # Stream (SSE) limits.
 STREAM_INTERVAL_S = 1.0
@@ -522,12 +524,27 @@ class LiveNetworkStudio:
         self.streams = StreamSlots()
         self.rate = RateLimiter()
         self._engines = (None, -1e18)
+        self._engines_busy = threading.Lock()
 
     def engines(self) -> dict:
         cached, at = self._engines
-        now = time.monotonic()
-        if cached is not None and now - at < ENGINE_HEALTH_TTL_S:
+        age = time.monotonic() - at
+        if cached is not None and age < ENGINE_HEALTH_TTL_S:
             return cached
+        if cached is not None and age < 2 * ENGINE_HEALTH_TTL_S:
+            if self._engines_busy.acquire(blocking=False):
+                threading.Thread(target=self._refresh_engines, daemon=True).start()
+            return cached
+        return self._read_engines()
+
+    def _refresh_engines(self):
+        try:
+            self._read_engines()
+        finally:
+            self._engines_busy.release()
+
+    def _read_engines(self) -> dict:
+        now = time.monotonic()
         try:
             value = self.engines_health().get("engines", {})
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
@@ -558,9 +575,61 @@ class LiveNetworkStudio:
             return "idle"
         return "isolated_lab" if status.get("captureSource") == "lab_live" else "real_live"
 
-    def snapshot(self, role: str) -> dict:
-        status = self.capture.status()
-        telemetry = self.capture.telemetry(admin=role == "admin")
+    def snapshot(self, role: str, *, runtime=False) -> dict:
+        if not runtime:
+            return self._render(role, self.capture.status(), self.capture.telemetry(admin=role == "admin"))
+        # Only lock capture reads. Adapter decisions, disk reads and engine checks can block.
+        with self.capture.lock:
+            status = self.capture.status()
+            telemetry = self.capture.telemetry(admin=role == "admin")
+            quality = self.capture.quality_snapshot()
+            diagnostics = self.capture.quality.diagnostics()
+            started = self.capture.quality.started
+        # Start/stop can precede the next monitor tick. Keep the original sample time.
+        if status["state"] in ("starting", "stopping"):
+            quality["phase"] = status["state"]
+        if quality["source"] != status["captureSource"] or quality["phase"] != status["state"]:
+            raise ValueError("inconsistent_source")
+        view = self._render(role, status, telemetry)
+        # runtime-v2 only. Timestamp is the first captured packet in the processing bucket.
+        if "bucketTimes" in telemetry:
+            times = telemetry["bucketTimes"]
+            view["traffic"]["series"] = [row | {"measuredAt": times[row["t"]]}
+                                         for row in telemetry["series"] if row["t"] in times]
+            # Last completed second. The capture ran through every second up to it, so a second without a row is a
+            # measured zero (no packet reached the sensor), not a missing reading.
+            view["traffic"]["seriesThrough"] = telemetry["seriesThrough"]
+            view["traffic"]["direction"] = telemetry["direction"]
+            view["traffic"]["accounting"] = {
+                "recordsObserved": telemetry["recordsObserved"] if started else None,
+                "packetsProcessed": status["packets"] if started else None,
+                "physicalDropCounters": "unsupported", "telemetrySamplesLost": None,
+            }
+        active = status["state"] in ("starting", "running", "stopping")
+        if not active:
+            view["mode"] = "idle"
+        elif not quality["source"]:
+            raise ValueError("missing_source")
+        # The event store outlives capture. Never combine lab and physical activity.
+        source = quality["source"] if active else None
+        events = view["events"]
+        def current(row, field):
+            if not started or not source or row.get("source") != source:
+                return False
+            try:
+                return datetime.fromisoformat(row[field]) >= started
+            except (KeyError, ValueError, TypeError):
+                return False
+
+        for key in ("items", "shadow"):
+            events[key] = [row for row in events[key] if current(row, "lastSeen")]
+        events["counts"] = {key: len(events["items"]) if key == source else 0 for key in events["counts"]}
+        view["timeline"] = [row for row in view["timeline"] if current(row, "at")]
+        return {"contract": "agnobet.runtime.v2", "schemaVersion": 2, "role": role,
+                "startedAt": started.isoformat() if started else None, "quality": quality,
+                "qualityDiagnostics": diagnostics, "snapshot": view}
+
+    def _render(self, role, status, telemetry):
         mode = self.mode(status)
         source = status.get("captureSource")
         npcap = self.npcap_gate()

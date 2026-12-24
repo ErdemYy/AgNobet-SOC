@@ -1,12 +1,14 @@
+import { sourceNames } from "../source-names";
 import type { incidentTr } from "./incident-tr";
 
 /** Phase 2C strings (incident case management), English. Mirrors `incident-tr.ts`. */
+import { DETECTOR_NAMES } from "../detector-names";
+
 export const incidentEn: typeof incidentTr = {
   incidents: {
+    unknownValue: "Another entry",
     metaTitle: "Incidents",
     metaDescription: "Investigation cases built from correlated detection signals: score, evidence, timeline and analyst actions.",
-    eyebrow: "05",
-    eyebrowLabel: "Incident management",
     title: "Incidents",
     lead: "Investigation cases built from related detection signals. Every incident carries an explainable risk score, an evidence chain and an analyst workflow.",
     notCompromise:
@@ -28,7 +30,7 @@ export const incidentEn: typeof incidentTr = {
       bySeverity: "By severity",
       byStatus: "By status",
       lab: "From the lab",
-      derived: "From real recordings",
+      derived: sourceNames.en.derived,
       recent: "Recent changes",
       recentNone: "No changes recorded yet.",
       actorSystem: "system",
@@ -50,7 +52,7 @@ export const incidentEn: typeof incidentTr = {
       resolved: "Resolved",
       closed: "Closed",
     },
-    origin: { derived: "Real recording", lab_simulation: "Laboratory", live: "Live IDS", lab_live: "Virtual lab (isolated)", offline_replay: "Offline replay" },
+    origin: sourceNames.en,
     dispositions: {
       true_positive: "True positive",
       false_positive: "False positive",
@@ -64,9 +66,11 @@ export const incidentEn: typeof incidentTr = {
       dns_tunneling: "DNS tunneling",
       dga: "DGA-like DNS",
       outbound_transfer: "Unusual outbound transfer",
+      ...DETECTOR_NAMES.en,
       ids_signature: "Suricata signature match",
     },
     rules: {
+      live_alert_escalation: "Case opened from an alert",
       recon_to_ssh: "Recon → SSH attempts",
       recon_to_suspicious_comm: "Recon → suspicious communication",
       ssh_to_beacon: "SSH → beaconing",
@@ -76,6 +80,7 @@ export const incidentEn: typeof incidentTr = {
       signature_with_behavior: "Signature match + behavior",
     },
     relations: {
+      same_actor_window: "Same source, same time window",
       scan_target_match: "Scan and access to the same target",
       same_internal_host: "Same internal host",
       target_becomes_source: "Target later became a source",
@@ -103,6 +108,7 @@ export const incidentEn: typeof incidentTr = {
     },
     filters: {
       label: "Incident filters",
+      more: "More filters",
       status: "Status",
       statusOpen: "Open (new, triaged, investigating)",
       severity: "Severity",
@@ -183,8 +189,6 @@ export const incidentEn: typeof incidentTr = {
     detail: {
       orbital: "Explore in Orbit",
       metaTitle: "Incident details",
-      eyebrow: "05",
-      eyebrowLabel: "Incident management",
       pageTitle: "Incident details",
       pageLead: "Score, related signals, evidence chain, timeline and analyst actions for this investigation case.",
       back: "All incidents",
@@ -199,6 +203,9 @@ export const incidentEn: typeof incidentTr = {
       summary: "Summary",
       basisLabel: "Basis",
       basis: "Rule {rule} (version {ruleVersion}) · configuration {config}",
+      sections: "Incident sections",
+      statusLabel: "Status",
+      times: "Record times",
       riskScore: "Risk score",
       evidenceStrength: "Evidence strength",
       computedSeverity: "Computed: {severity}",
@@ -234,7 +241,28 @@ export const incidentEn: typeof incidentTr = {
       band: "Severity band",
       bands: "Band lower bounds",
       model: "Model",
+      inputs: {
+        highest_severity: "highest severity",
+        max_severity: "highest severity",
+        alerts: "alerts",
+        distinct_detectors: "distinct detectors",
+        evidence_events: "evidence records",
+        weighted_mean_confidence: "weighted mean confidence",
+        basis: "basis",
+        effective_signals: "effective signals",
+        signals: "signals",
+        duplicates: "duplicates",
+        detectors: "detectors",
+        rule: "rule",
+        best_closeness: "closest match",
+        repeated_windows: "repeated windows",
+      },
+      otherInput: "other input",
       components: {
+        max_signal_severity: { label: "Highest severity", hint: "Points for the highest severity among the case's signals." },
+        repeated_alerts: { label: "Repeated alerts", hint: "A bounded bonus for each further alert added to the same case." },
+        multi_stage_diversity: { label: "Stage diversity", hint: "A bounded bonus for signals from distinct detectors." },
+        evidence_volume: { label: "Amount of evidence", hint: "A bounded bonus for the number of evidence records." },
         impact: { label: "Impact", hint: "Points for the highest severity among the counted signals." },
         confidence: { label: "Confidence", hint: "Independence-weighted mean of detector confidences (heuristic)." },
         independent: {
@@ -334,9 +362,9 @@ export const incidentEn: typeof incidentTr = {
         packet_header: "Packet header",
         live_signal: "Live signal",
         live_alert: "Live alert",
-        virtual_lab_capture: "Isolated virtual lab capture",
-        lab_live_signal: "Virtual lab signal",
-        lab_live_alert: "Virtual lab alert",
+        virtual_lab_capture: "Isolated lab capture",
+        lab_live_signal: "Isolated lab signal",
+        lab_live_alert: "Isolated lab alert",
         incident: "Incident",
       },
       runs: "Analysis runs",

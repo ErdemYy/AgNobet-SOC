@@ -1,95 +1,100 @@
 "use client";
 
-import { useId, useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
-import type { SeriesPoint } from "@/lib/live-network";
+import { useId, useMemo, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import type { Locale } from "@/i18n/config";
+import { axisTicks, niceMax } from "@/lib/command-center";
+import { bucketLabel, type SeriesPoint } from "@/lib/live-network";
+import { trafficWindow } from "@/lib/traffic-window";
+
+const L = {
+  tr: { table: "Tablo", chart: "Grafik", time: "Yerel saat", value: "Değer", none: "Kayıt yok", began: "Oturum başı", s: "sn", ago: (n: number) => `−${n} sn`,
+    now: "son", second: "son saniye", desc: (name: string, n: number) => `${name}, son ${n} saniye`, gap: (n: number) => `${n} saniyenin ölçümü sunucudan gelmedi; o saniyelerin trafiği bilinmiyor.`, quiet: (n: number) => `Son ${n} saniyede paket görülmedi` },
+  en: { table: "Table", chart: "Chart", time: "Local time", value: "Value", none: "No record", began: "Session start", s: "s", ago: (n: number) => `−${n} s`,
+    now: "latest", second: "latest second", desc: (name: string, n: number) => `${name}, last ${n} seconds`, gap: (n: number) => `${n} second${n === 1 ? "" : "s"} without a reading from the server; the traffic then is unknown.`, quiet: (n: number) => `No packet seen in the last ${n} seconds` },
+};
+const W = 1000, H = 200, STEP = 30;
 
 /**
- * One measure over the last N seconds (single series, single axis). Only completed seconds received from the API
- * are drawn; missing seconds inside the window are real zeros only if the API reported them, otherwise gaps are
- * left as they are (no interpolation, no invented points). Hover/focus shows a crosshair and the exact value; a
- * table view exposes the same numbers.
+ * One measure per second over a fixed window (single series, single axis), shared by the Command Center and the live
+ * page so that the same data always looks the same. A second without a packet is drawn as zero only when the server says
+ * that it observed it; one that it did not explain stays a gap. Pointer, touch and arrow
+ * keys read one second at a time; the table shows the same numbers.
  */
-export function SeriesChart({ points, value, color, label, format, empty, labels, windowSeconds = 120, testId }: {
-  points: SeriesPoint[]; value: (p: SeriesPoint) => number; color: string; label: string; format: (n: number) => string;
-  empty: string; windowSeconds?: number; testId: string;
-  labels: { now: string; tableView: string; chartView: string; time: string; value: string; ago: (s: number) => string; desc: (l: string, n: number) => string };
+export function SeriesChart({ locale, points, now, through, value, format, label, empty, windowSeconds = 120, testId, valueTestId, tone = "primary", head, cursor: shared, onCursor }: {
+  locale: Locale; points: SeriesPoint[]; now?: string | undefined; through?: number | null | undefined; value: (p: SeriesPoint) => number; format: (n: number) => string;
+  label: string; empty: string; windowSeconds?: number; testId: string; valueTestId?: string; tone?: "primary" | "blue"; head?: ReactNode;
+  /** Charts of the same window share the second that is being read: pass one state to all of them. */
+  cursor?: number | null; onCursor?: (second: number | null) => void;
 }) {
+  const t = L[locale];
   const id = useId();
-  const [hover, setHover] = useState<number | null>(null);
+  const [own, setOwn] = useState<number | null>(null);
+  const at = onCursor ? shared ?? null : own;
+  const setAt = (second: number | null) => { setOwn(second); onCursor?.(second); };
   const [table, setTable] = useState(false);
-  const W = 640, H = 180, L = 52, R = 12, T = 12, B = 26;
-  const last = points.length ? points[points.length - 1]!.t : 0;
-  const view = useMemo(() => points.filter(p => p.t > last - windowSeconds), [points, last, windowSeconds]);
-  const max = Math.max(1, ...view.map(value));
-  const nice = niceMax(max);
-  const x = (t: number) => L + ((t - (last - windowSeconds + 1)) / Math.max(1, windowSeconds - 1)) * (W - L - R);
-  const y = (v: number) => T + (1 - v / nice) * (H - T - B);
-  // Break the line where seconds are missing instead of joining across a gap.
-  const segments: SeriesPoint[][] = [];
-  for (const p of view) {
-    const seg = segments[segments.length - 1];
-    if (seg && p.t - seg[seg.length - 1]!.t === 1) seg.push(p);
-    else segments.push([p]);
-  }
-  const path = (seg: SeriesPoint[]) => seg.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(value(p)).toFixed(1)}`).join("");
-  const area = (seg: SeriesPoint[]) => `${path(seg)}L${x(seg[seg.length - 1]!.t).toFixed(1)},${y(0)}L${x(seg[0]!.t).toFixed(1)},${y(0)}Z`;
-  const active = hover === null ? null : view[hover] ?? null;
+  const view = useMemo(() => trafficWindow(points, windowSeconds, now, through), [points, windowSeconds, now, through]);
+  const shown = view?.points ?? [];
+  const last = shown.at(-1);
+  const max = niceMax(Math.max(0, ...shown.map(value)));
+  const span = view ? view.end - view.start : 1;
+  const fx = (s: number) => view ? (s - view.start) / span : 0;
+  const x = (s: number) => (fx(s) * W).toFixed(1);
+  const y = (p: SeriesPoint) => (H * (1 - value(p) / max)).toFixed(1);
+  const line = (run: SeriesPoint[]) => run.length === 1 ? `M${x(run[0]!.t)},${y(run[0]!)}h0`   // a round cap draws the dot
+    : run.map((p, i) => `${i ? "L" : "M"}${x(p.t)},${y(p)}`).join("");
+  const cursor = at !== null && view && at >= view.start && at <= view.end ? at : null;
+  const active = cursor === null ? undefined : shown.find(p => p.t === cursor);
+  const when = (p: SeriesPoint) => p.measuredAt || !view ? bucketLabel(p, locale) : t.ago(view.end - p.t);
+  const ticks = Array.from({ length: Math.floor(windowSeconds / STEP) }, (_, i) => windowSeconds - i * STEP);
 
-  function pick(e: PointerEvent<SVGSVGElement>) {
+  function pick(e: PointerEvent<HTMLDivElement>) {
+    if (!view) return;
     const box = e.currentTarget.getBoundingClientRect();
-    const px = ((e.clientX - box.left) / box.width) * W;
-    let best = -1, dist = Infinity;
-    view.forEach((p, i) => { const d = Math.abs(x(p.t) - px); if (d < dist) { dist = d; best = i; } });
-    setHover(best >= 0 ? best : null);
+    if (box.width) setAt(view.start + Math.round(Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)) * span));
   }
-  function key(e: KeyboardEvent<SVGSVGElement>) {
-    if (!view.length) return;
-    if (e.key === "ArrowLeft") { setHover(h => Math.max(0, (h ?? view.length) - 1)); e.preventDefault(); }
-    if (e.key === "ArrowRight") { setHover(h => Math.min(view.length - 1, (h ?? -1) + 1)); e.preventDefault(); }
-    if (e.key === "Escape") setHover(null);
+  function key(e: KeyboardEvent) {
+    if (e.key === "Escape") return setAt(null);
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const i = shown.findIndex(p => p.t === cursor);
+    const next = e.key === "ArrowLeft" ? (i < 0 ? shown.length - 1 : Math.max(0, i - 1)) : (i < 0 ? 0 : Math.min(shown.length - 1, i + 1));
+    setAt(shown[next]!.t);
   }
 
-  return <div className="lns-chart" data-testid={testId} data-points={view.length}>
-    <div className="lns-chart-head">
-      <p className="lns-chart-value" aria-live="off">{view.length ? format(value(view[view.length - 1]!)) : "—"}</p>
-      {view.length > 0 && <button type="button" className="lns-link" onClick={() => setTable(t => !t)} aria-controls={id}>
-        {table ? labels.chartView : labels.tableView}</button>}
+  return <div className="ts" data-testid={testId} data-points={shown.length} data-zeros={view?.zeros} data-missing={view?.missing} data-tone={tone}>
+    <div className="ts-head">
+      {head}
+      <p className="ts-now"><b data-testid={valueTestId}>{last ? format(value(last)) : "—"}</b>
+        {last && view && <span>{view.end - last.t > 1 ? when(last) : t.second}</span>}</p>
+      {shown.length > 0 && <button type="button" className="ts-toggle" onClick={() => setTable(v => !v)} aria-controls={id} aria-pressed={table}>
+        {table ? t.chart : t.table}</button>}
     </div>
-    {!view.length ? <p className="lns-empty" data-testid={`${testId}-empty`}>{empty}</p> : table ?
-      <div id={id} className="lns-table-wrap" tabIndex={0}><table className="lns-table">
-        <caption className="sr-only">{labels.desc(label, windowSeconds)}</caption>
-        <thead><tr><th scope="col">{labels.time}</th><th scope="col">{labels.value}</th></tr></thead>
-        <tbody>{[...view].reverse().slice(0, 30).map(p => <tr key={p.t}><td>{labels.ago(last - p.t)}</td><td className="num">{format(value(p))}</td></tr>)}</tbody>
-      </table></div> :
-      <svg id={id} viewBox={`0 0 ${W} ${H}`} className="lns-svg" role="img" tabIndex={0}
-        aria-label={`${labels.desc(label, windowSeconds)}: ${format(value(view[view.length - 1]!))}`}
-        onPointerMove={pick} onPointerLeave={() => setHover(null)} onKeyDown={key} onBlur={() => setHover(null)}>
-        {[0, 0.5, 1].map(f => <g key={f}>
-          <line x1={L} x2={W - R} y1={y(nice * f)} y2={y(nice * f)} className="lns-grid" />
-          <text x={L - 8} y={y(nice * f) + 4} textAnchor="end" className="lns-axis">{format(nice * f)}</text>
-        </g>)}
-        <text x={L} y={H - 6} className="lns-axis">{labels.ago(windowSeconds)}</text>
-        <text x={W - R} y={H - 6} textAnchor="end" className="lns-axis">{labels.now}</text>
-        {segments.map((seg, i) => <g key={i}>
-          <path d={area(seg)} fill={color} opacity={0.12} />
-          {seg.length > 1 ? <path d={path(seg)} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-            : <circle cx={x(seg[0]!.t)} cy={y(value(seg[0]!))} r={4} fill={color} />}
-        </g>)}
-        {active && <g pointerEvents="none">
-          <line x1={x(active.t)} x2={x(active.t)} y1={T} y2={H - B} className="lns-crosshair" />
-          <circle cx={x(active.t)} cy={y(value(active))} r={5} fill={color} stroke="var(--lns-surface)" strokeWidth={2} />
-          <g transform={`translate(${Math.min(x(active.t) + 10, W - R - 150)},${T + 4})`}>
-            <rect width={150} height={40} rx={6} className="lns-tip" />
-            <text x={10} y={17} className="lns-tip-label">{labels.ago(last - active.t)}</text>
-            <text x={10} y={33} className="lns-tip-value">{format(value(active))}</text>
-          </g>
-        </g>}
-      </svg>}
+    {!view || !shown.length ? <p className="ts-empty" data-testid={`${testId}-empty`}>{view ? t.quiet(windowSeconds) : empty}</p>
+      : table ? <div id={id} className="ts-table" tabIndex={0} role="region" aria-label={t.desc(label, windowSeconds)}><table className="lns-table">
+          <thead><tr><th scope="col">{t.time}</th><th scope="col" className="num">{label}</th></tr></thead>
+          <tbody>{[...shown].reverse().map(p => <tr key={p.t}><td><time dateTime={p.measuredAt}>{when(p)}</time></td><td className="num">{format(value(p))}</td></tr>)}</tbody>
+        </table></div>
+      : <div id={id} className="ts-plot">
+          <div className="ts-y" aria-hidden>{axisTicks(max).reverse().map(v => <span key={v}>{format(v)}</span>)}</div>
+          <div className="ts-area" role="img" tabIndex={0} aria-label={`${t.desc(label, windowSeconds)}: ${last ? format(value(last)) : t.none}`}
+            onPointerDown={pick} onPointerMove={pick} onPointerLeave={e => { if (e.pointerType !== "touch") setAt(null); }} onKeyDown={key} onBlur={() => setAt(null)}>
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
+              {view.sessionStart !== null && <rect className="ts-before" x="0" y="0" width={x(view.sessionStart)} height={H} />}
+              {axisTicks(H).map(v => <line key={v} className="ts-gridline" x1="0" x2={W} y1={v} y2={v} vectorEffect="non-scaling-stroke" />)}
+              {view.segments.map(run => <g key={run[0]!.t}>
+                <path className="ts-fill" d={`${line(run)}L${x(run.at(-1)!.t)},${H}L${x(run[0]!.t)},${H}Z`} />
+                <path className="ts-line" data-single={run.length === 1 || undefined} d={line(run)} vectorEffect="non-scaling-stroke" /></g>)}
+              {view.sessionStart !== null && <line className="ts-start" x1={x(view.sessionStart)} x2={x(view.sessionStart)} y1="0" y2={H} vectorEffect="non-scaling-stroke" />}
+              {cursor !== null && <line className="ts-cursor" x1={x(cursor)} x2={x(cursor)} y1="0" y2={H} vectorEffect="non-scaling-stroke" />}
+            </svg>
+            {view.sessionStart !== null && fx(view.sessionStart) > 0.2 && <span className="ts-start-label" style={{ right: `${(1 - fx(view.sessionStart)) * 100}%` }}>{t.began}</span>}
+            {active && <span className="ts-dot" style={{ left: `${fx(active.t) * 100}%`, top: `${100 - value(active) / max * 100}%` }} aria-hidden />}
+            {cursor !== null && <span className="ts-tip" role={own !== null ? "status" : undefined} style={fx(cursor) > 0.5 ? { right: `${(1 - fx(cursor)) * 100}%` } : { left: `${fx(cursor) * 100}%` }}>
+              <b className="ts-tip-value">{active ? format(value(active)) : t.none}</b><span>{active ? when(active) : t.ago(view.end - cursor)}</span></span>}
+          </div>
+          <div className="ts-x" aria-hidden>{ticks.map((n, i) => <span key={n} data-minor={i % 2 === 1 || undefined} style={{ left: `${(i * STEP) / windowSeconds * 100}%` }}>{t.ago(n)}</span>)}
+            <span className="ts-x-end">{view.endAt ? bucketLabel({ t: view.end, measuredAt: view.endAt.toISOString(), packets: 0, bytes: 0 }, locale) : t.now}</span></div>
+        </div>}
+    {view && shown.length > 0 && !table && view.missing > 0 && <p className="ts-note">{t.gap(view.missing)}</p>}
   </div>;
-}
-
-function niceMax(v: number) {
-  const exp = 10 ** Math.floor(Math.log10(v));
-  const f = v / exp;
-  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * exp;
 }

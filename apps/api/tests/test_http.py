@@ -203,6 +203,7 @@ async def test_docs_available_in_development(dev_client: AsyncClient) -> None:
         "/api/v1/intelligence/vulnerabilities",
         # Phase 3B: machine learning (reads; activate/retire are admin-only, no upload).
         "/api/v1/ml/health",
+        "/api/v1/ml/shadow",
         "/api/v1/ml/models",
         "/api/v1/ml/models/{model_id}",
         "/api/v1/ml/models/{model_id}/activate",

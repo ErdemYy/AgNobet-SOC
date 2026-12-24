@@ -1,0 +1,706 @@
+{
+ "note": "offline replay of local development recordings; not a live capture's capacity",
+ "runs": [
+  {
+   "recording": "loic_udp",
+   "packets": 60000,
+   "repeats": 3,
+   "v1PacketsPerSecond": {
+    "off": 21938,
+    "on": 19914
+   },
+   "v1RunsPacketsPerSecond": {
+    "off": [
+     21867,
+     21938,
+     22096
+    ],
+    "on": [
+     19848,
+     20062,
+     19914
+    ]
+   },
+   "addedWallShare": 0.1016,
+   "addedCpuMicrosecondsPerPacket": 3.91,
+   "batchMs": {
+    "batch": 256,
+    "off": {
+     "p50": 11.432,
+     "p95": 12.661,
+     "p99": 14.067,
+     "max": 14.976
+    },
+    "on": {
+     "p50": 12.806,
+     "p95": 13.77,
+     "p99": 14.683,
+     "max": 14.894
+    }
+   },
+   "v1SameSignals": true,
+   "v1SawEveryPacket": true,
+   "v1Signals": 0,
+   "shadow": [
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 3496,
+     "windows": 1,
+     "workerPeakCommitMiB": 13.1
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 4508,
+     "windows": 1,
+     "workerPeakCommitMiB": 13.0
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 4541,
+     "windows": 1,
+     "workerPeakCommitMiB": 13.1
+    }
+   ],
+   "evaluationMs": null
+  },
+  {
+   "recording": "hoic",
+   "packets": 60000,
+   "repeats": 3,
+   "v1PacketsPerSecond": {
+    "off": 23404,
+    "on": 20889
+   },
+   "v1RunsPacketsPerSecond": {
+    "off": [
+     23404,
+     23500,
+     23221
+    ],
+    "on": [
+     20889,
+     20111,
+     21031
+    ]
+   },
+   "addedWallShare": 0.1204,
+   "addedCpuMicrosecondsPerPacket": 5.47,
+   "batchMs": {
+    "batch": 256,
+    "off": {
+     "p50": 10.773,
+     "p95": 11.997,
+     "p99": 13.268,
+     "max": 39.756
+    },
+    "on": {
+     "p50": 12.078,
+     "p95": 13.48,
+     "p99": 14.396,
+     "max": 19.752
+    }
+   },
+   "v1SameSignals": true,
+   "v1SawEveryPacket": true,
+   "v1Signals": 5,
+   "shadow": [
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 3418,
+     "windows": 2,
+     "workerPeakCommitMiB": 24.5
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 5419,
+     "windows": 2,
+     "workerPeakCommitMiB": 24.8
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 2683,
+     "windows": 2,
+     "workerPeakCommitMiB": 24.7
+    }
+   ],
+   "evaluationMs": {
+    "p50": 0.016,
+    "p95": 0.016,
+    "p99": 0.016,
+    "max": 0.016
+   }
+  },
+  {
+   "recording": "hide_and_seek",
+   "packets": 60000,
+   "repeats": 3,
+   "v1PacketsPerSecond": {
+    "off": 17412,
+    "on": 14582
+   },
+   "v1RunsPacketsPerSecond": {
+    "off": [
+     17412,
+     17125,
+     17465
+    ],
+    "on": [
+     14832,
+     14582,
+     14223
+    ]
+   },
+   "addedWallShare": 0.1941,
+   "addedCpuMicrosecondsPerPacket": 10.68,
+   "batchMs": {
+    "batch": 256,
+    "off": {
+     "p50": 14.222,
+     "p95": 15.572,
+     "p99": 18.147,
+     "max": 112.525
+    },
+    "on": {
+     "p50": 17.093,
+     "p95": 20.007,
+     "p99": 31.368,
+     "max": 99.678
+    }
+   },
+   "v1SameSignals": true,
+   "v1SawEveryPacket": true,
+   "v1Signals": 7,
+   "shadow": [
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 15968,
+     "windows": 1382,
+     "workerPeakCommitMiB": 15.9
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 15759,
+     "windows": 1382,
+     "workerPeakCommitMiB": 16.3
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 19223,
+     "windows": 1382,
+     "workerPeakCommitMiB": 16.1
+    }
+   ],
+   "evaluationMs": {
+    "p50": 0.007,
+    "p95": 0.014,
+    "p99": 0.018,
+    "max": 0.047
+   }
+  },
+  {
+   "recording": "muhstik",
+   "packets": 60000,
+   "repeats": 3,
+   "v1PacketsPerSecond": {
+    "off": 17541,
+    "on": 15911
+   },
+   "v1RunsPacketsPerSecond": {
+    "off": [
+     18093,
+     17541,
+     17316
+    ],
+    "on": [
+     15747,
+     15911,
+     16044
+    ]
+   },
+   "addedWallShare": 0.1025,
+   "addedCpuMicrosecondsPerPacket": 5.21,
+   "batchMs": {
+    "batch": 256,
+    "off": {
+     "p50": 14.498,
+     "p95": 18.401,
+     "p99": 26.736,
+     "max": 66.765
+    },
+    "on": {
+     "p50": 16.116,
+     "p95": 19.035,
+     "p99": 20.585,
+     "max": 22.351
+    }
+   },
+   "v1SameSignals": true,
+   "v1SawEveryPacket": true,
+   "v1Signals": 164,
+   "shadow": [
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 56352,
+     "skipped": {
+      "queue_full": 3648,
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 20000,
+     "windows": 1415,
+     "workerPeakCommitMiB": 14.3
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 19225,
+     "windows": 1445,
+     "workerPeakCommitMiB": 14.3
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 17974,
+     "windows": 1445,
+     "workerPeakCommitMiB": 14.8
+    }
+   ],
+   "evaluationMs": {
+    "p50": 0.007,
+    "p95": 0.014,
+    "p99": 0.015,
+    "max": 0.07
+   }
+  },
+  {
+   "recording": "mirai",
+   "packets": 60000,
+   "repeats": 3,
+   "v1PacketsPerSecond": {
+    "off": 20265,
+    "on": 19254
+   },
+   "v1RunsPacketsPerSecond": {
+    "off": [
+     20527,
+     20074,
+     20265
+    ],
+    "on": [
+     19254,
+     19329,
+     19076
+    ]
+   },
+   "addedWallShare": 0.0525,
+   "addedCpuMicrosecondsPerPacket": 2.34,
+   "batchMs": {
+    "batch": 256,
+    "off": {
+     "p50": 12.528,
+     "p95": 14.43,
+     "p99": 15.604,
+     "max": 31.101
+    },
+    "on": {
+     "p50": 13.4,
+     "p95": 14.871,
+     "p99": 15.726,
+     "max": 16.769
+    }
+   },
+   "v1SameSignals": true,
+   "v1SawEveryPacket": true,
+   "v1Signals": 10,
+   "shadow": [
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 28704,
+     "skipped": {
+      "queue_full": 31296,
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 20000,
+     "windows": 1732,
+     "workerPeakCommitMiB": 12.9
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 29728,
+     "skipped": {
+      "queue_full": 30272,
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 20000,
+     "windows": 1732,
+     "workerPeakCommitMiB": 12.8
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 29728,
+     "skipped": {
+      "queue_full": 30272,
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 20000,
+     "windows": 1732,
+     "workerPeakCommitMiB": 12.7
+    }
+   ],
+   "evaluationMs": {
+    "p50": 0.006,
+    "p95": 0.014,
+    "p99": 0.018,
+    "max": 0.065
+   }
+  },
+  {
+   "recording": "echo_dot",
+   "packets": 60000,
+   "repeats": 3,
+   "v1PacketsPerSecond": {
+    "off": 24396,
+    "on": 22188
+   },
+   "v1RunsPacketsPerSecond": {
+    "off": [
+     24396,
+     25117,
+     24070
+    ],
+    "on": [
+     21669,
+     22288,
+     22188
+    ]
+   },
+   "addedWallShare": 0.0995,
+   "addedCpuMicrosecondsPerPacket": 3.91,
+   "batchMs": {
+    "batch": 256,
+    "off": {
+     "p50": 10.273,
+     "p95": 12.572,
+     "p99": 17.935,
+     "max": 19.151
+    },
+    "on": {
+     "p50": 11.499,
+     "p95": 12.481,
+     "p99": 12.814,
+     "max": 13.962
+    }
+   },
+   "v1SameSignals": true,
+   "v1SawEveryPacket": true,
+   "v1Signals": 0,
+   "shadow": [
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 9175,
+     "windows": 5,
+     "workerPeakCommitMiB": 13.4
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 15834,
+     "windows": 5,
+     "workerPeakCommitMiB": 13.1
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 8374,
+     "windows": 5,
+     "workerPeakCommitMiB": 13.1
+    }
+   ],
+   "evaluationMs": {
+    "p50": 0.012,
+    "p95": 0.014,
+    "p99": 0.014,
+    "max": 0.014
+   }
+  },
+  {
+   "recording": "quiet_1",
+   "packets": 60000,
+   "repeats": 3,
+   "v1PacketsPerSecond": {
+    "off": 23197,
+    "on": 20414
+   },
+   "v1RunsPacketsPerSecond": {
+    "off": [
+     23160,
+     23262,
+     23197
+    ],
+    "on": [
+     21396,
+     20386,
+     20414
+    ]
+   },
+   "addedWallShare": 0.1363,
+   "addedCpuMicrosecondsPerPacket": 4.43,
+   "batchMs": {
+    "batch": 256,
+    "off": {
+     "p50": 11.011,
+     "p95": 12.23,
+     "p99": 13.252,
+     "max": 14.84
+    },
+    "on": {
+     "p50": 12.244,
+     "p95": 15.202,
+     "p99": 19.571,
+     "max": 46.424
+    }
+   },
+   "v1SameSignals": true,
+   "v1SawEveryPacket": true,
+   "v1Signals": 17,
+   "shadow": [
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 51744,
+     "skipped": {
+      "queue_full": 8256,
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 20000,
+     "windows": 531,
+     "workerPeakCommitMiB": 14.5
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 56352,
+     "skipped": {
+      "queue_full": 3648,
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 20000,
+     "windows": 606,
+     "workerPeakCommitMiB": 14.5
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 45088,
+     "skipped": {
+      "queue_full": 14912,
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 20000,
+     "windows": 450,
+     "workerPeakCommitMiB": 14.6
+    }
+   ],
+   "evaluationMs": {
+    "p50": 0.007,
+    "p95": 0.013,
+    "p99": 0.016,
+    "max": 0.047
+   }
+  },
+  {
+   "recording": "many_flows",
+   "packets": 60000,
+   "repeats": 3,
+   "v1PacketsPerSecond": {
+    "off": 20344,
+    "on": 17633
+   },
+   "v1RunsPacketsPerSecond": {
+    "off": [
+     20253,
+     20344,
+     20370
+    ],
+    "on": [
+     18041,
+     17633,
+     17477
+    ]
+   },
+   "addedWallShare": 0.1538,
+   "addedCpuMicrosecondsPerPacket": 7.55,
+   "batchMs": {
+    "batch": 256,
+    "off": {
+     "p50": 12.343,
+     "p95": 13.451,
+     "p99": 15.368,
+     "max": 25.499
+    },
+    "on": {
+     "p50": 14.161,
+     "p95": 16.927,
+     "p99": 26.984,
+     "max": 30.768
+    }
+   },
+   "v1SameSignals": true,
+   "v1SawEveryPacket": true,
+   "v1Signals": 1,
+   "shadow": [
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 5003,
+     "windows": 1,
+     "workerPeakCommitMiB": 118.0
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 4598,
+     "windows": 1,
+     "workerPeakCommitMiB": 116.9
+    },
+    {
+     "state": "finished",
+     "reason": null,
+     "offered": 60000,
+     "accepted": 60000,
+     "skipped": {
+      "not_judged_after_failure": 0
+     },
+     "gaps": {},
+     "queueHigh": 3091,
+     "windows": 1,
+     "workerPeakCommitMiB": 117.8
+    }
+   ],
+   "evaluationMs": null
+  }
+ ]
+}

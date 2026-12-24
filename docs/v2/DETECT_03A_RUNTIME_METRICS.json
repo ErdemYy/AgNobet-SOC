@@ -1,0 +1,1134 @@
+{
+ "schema": "agnobet-detect-03a-acceptance-metrics-v1",
+ "date": "2026-12-22",
+ "source": "lab_live",
+ "scenario": "normal",
+ "startedRuns": 3,
+ "package": "Agnobet-DETECT-03A-Windows.zip",
+ "logicalCpus": 16,
+ "limits": [
+  "Normal traffic creates no capacity pressure: capacity isolation under load is not verified here.",
+  "No detection performance is measured; no precision, recall or false-alarm rate.",
+  "These records are not part of the DETECT-02B sample."
+ ],
+ "records": [
+  {
+   "session": "A",
+   "status": "completed",
+   "startedAt": "2026-12-22T13:48:15.370392+00:00",
+   "durationSeconds": 33.4,
+   "capturedPackets": 284,
+   "generator": {
+    "dnsQueries": 10,
+    "sinkBytes": 200000,
+    "uploadBytes": 200000,
+    "webRequests": 20
+   },
+   "signals": 0,
+   "verdict": "pass",
+   "isolation": true,
+   "captureStopReason": null,
+   "cancellation": null,
+   "preregistrationSha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+   "sealed": true
+  },
+  {
+   "session": "B",
+   "status": "completed",
+   "startedAt": "2026-12-22T13:49:22.289169+00:00",
+   "durationSeconds": 29.4,
+   "capturedPackets": 284,
+   "generator": {
+    "dnsQueries": 10,
+    "sinkBytes": 200000,
+    "uploadBytes": 200000,
+    "webRequests": 20
+   },
+   "signals": 0,
+   "verdict": "pass",
+   "isolation": true,
+   "captureStopReason": null,
+   "cancellation": null,
+   "preregistrationSha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+   "sealed": true
+  },
+  {
+   "session": "B",
+   "status": "cancelled",
+   "startedAt": "2026-12-22T13:50:03.030315+00:00",
+   "durationSeconds": 16.0,
+   "capturedPackets": 94,
+   "generator": {
+    "dnsQueries": 4,
+    "sinkBytes": 0,
+    "webRequests": 7
+   },
+   "signals": 0,
+   "verdict": "cancelled",
+   "isolation": true,
+   "captureStopReason": null,
+   "cancellation": {
+    "generatorStarted": true,
+    "operations": {
+     "completedBeforeStop": {
+      "dnsQuery": 4,
+      "webRequest": 7
+     },
+     "inFlightAtStop": {},
+     "startedAfterStop": {}
+    },
+    "phase": "attacking",
+    "reason": "user_stopped",
+    "requestedUtc": "2026-12-22T13:50:17.395979Z"
+   },
+   "preregistrationSha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+   "sealed": true
+  }
+ ],
+ "stopRequestToTrafficEndMs": 137,
+ "integrity": {
+  "referenceChain": true,
+  "archiveChain": true,
+  "referenceHead": "225f78ae5ae8e51c73276c322c30023f232b18856b5f60799dacc2139bf6e777",
+  "archiveHead": "26fbea29368e2ce2080d4873a59bbbff89702d40afd99b1a65a33fb3cfdca56d",
+  "readerAccepted": 2,
+  "readerRejected": {
+   "run_cancelled": 1
+  },
+  "wrongDigestAccepted": 0,
+  "wrongDigestRejected": {
+   "preregistration_mismatch": 3
+  },
+  "study": {
+   "verdict": "NOT_EVALUABLE",
+   "evaluatedUnits": 0,
+   "slotsNotRun": 180,
+   "outsideTheOrder": {
+    "correct": 2,
+    "generator_cancelled": 1
+   }
+  }
+ },
+ "sessions": [
+  {
+   "label": "A",
+   "freeRamBeforeGiB": 7.02,
+   "passwordsPrinted": true,
+   "rights": {
+    "product": [
+     [
+      "conhost.exe",
+      "0x3000"
+     ],
+     [
+      "node.exe",
+      "0x2000"
+     ],
+     [
+      "python.exe",
+      "0x3000"
+     ]
+    ],
+    "driverAndBrowser": [
+     "0x2000"
+    ]
+   },
+   "gates": {
+    "labIdle": true,
+    "capture": "idle",
+    "liveIds": null,
+    "physicalEnabled": false,
+    "autoStart": false,
+    "authorizations": 0,
+    "models": [
+     [
+      "flow-bro-2026.11.1",
+      "verified"
+     ],
+     [
+      "flow-csv-2026.11.1",
+      "verified"
+     ]
+    ],
+    "archiveOk": true,
+    "runsBefore": 0,
+    "sealed": true
+   },
+   "countersBeforeFirstRun": null,
+   "runs": [
+    {
+     "run": 1,
+     "uiText": "Normal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn)",
+     "oldAttackTextShown": false,
+     "captureStates": [
+      [
+       "idle",
+       null,
+       null
+      ],
+      [
+       "starting",
+       "lab_live",
+       null
+      ],
+      [
+       "running",
+       "lab_live",
+       null
+      ],
+      [
+       "stopped",
+       "lab_live",
+       "attack_lab_done"
+      ]
+     ],
+     "phases": [
+      [
+       "2026-12-22T13:48:15.781Z",
+       "isolation"
+      ],
+      [
+       "2026-12-22T13:48:23.644Z",
+       "starting_capture"
+      ],
+      [
+       "2026-12-22T13:48:27.526Z",
+       "attacking"
+      ],
+      [
+       "2026-12-22T13:48:48.866Z",
+       "idle"
+      ]
+     ],
+     "maxStateItems": 42,
+     "firstPacketCount": 0,
+     "afterStop": null,
+     "during": {
+      "pipeline": {
+       "source": "lab_live",
+       "packets": 79,
+       "parsed": 79,
+       "nonIp": 0,
+       "incompleteTransportHeaders": 0,
+       "timestampRegressions": 0,
+       "capacityEvents": 0,
+       "stateItems": 20,
+       "stateBudget": 120000,
+       "ringSize": 79,
+       "ringCapacity": 2048,
+       "signals": 0,
+       "detectors": {
+        "schema": "agnobet-detector-capacity-v1",
+        "items": {
+         "portscan_behavior": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 4,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "auth_abuse_rate": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "beacon_periodicity": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": null,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "dns_anomaly": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 1,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "outbound_volume": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 9,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "single_source_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 2,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "udp_icmp_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 2,
+          "windows": 1,
+          "degradedWindows": 1,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "distributed_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 2,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         }
+        }
+       },
+       "firstPacketAt": "2026-12-22T13:48:27.483341Z",
+       "lastPacketAt": "2026-12-22T13:48:32.473930Z",
+       "errors": 0
+      },
+      "labAlerts": {
+       "total": 0,
+       "decisions": {
+        "alerted": 0,
+        "merged": 0,
+        "duplicate_evidence": 0,
+        "shadow": 0,
+        "abstained": 0,
+        "rate_limited": 0,
+        "suppressed_false_positive": 0,
+        "suppressed_cooldown": 0,
+        "rejected_source": 0
+       },
+       "abstentionReasons": {
+        "general_data_quality": 0,
+        "detector_capacity": 0,
+        "insufficient_evidence": 0,
+        "unattributed": 0
+       }
+      },
+      "physicalAlerts": 0,
+      "shadowObservations": 0
+     },
+     "after": {
+      "pipeline": {
+       "source": "lab_live",
+       "packets": 284,
+       "parsed": 284,
+       "nonIp": 0,
+       "incompleteTransportHeaders": 0,
+       "timestampRegressions": 0,
+       "capacityEvents": 0,
+       "stateItems": 0,
+       "stateBudget": 120000,
+       "ringSize": 284,
+       "ringCapacity": 2048,
+       "signals": 0,
+       "detectors": {
+        "schema": "agnobet-detector-capacity-v1",
+        "items": {
+         "portscan_behavior": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 3,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "auth_abuse_rate": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "beacon_periodicity": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": null,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "dns_anomaly": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "outbound_volume": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "single_source_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 3,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "udp_icmp_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 3,
+          "degradedWindows": 3,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "distributed_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 3,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         }
+        }
+       },
+       "firstPacketAt": "2026-12-22T13:48:27.483341Z",
+       "lastPacketAt": "2026-12-22T13:48:46.780921Z",
+       "errors": 0
+      },
+      "labAlerts": {
+       "total": 0,
+       "decisions": {
+        "alerted": 0,
+        "merged": 0,
+        "duplicate_evidence": 0,
+        "shadow": 0,
+        "abstained": 0,
+        "rate_limited": 0,
+        "suppressed_false_positive": 0,
+        "suppressed_cooldown": 0,
+        "rejected_source": 0
+       },
+       "abstentionReasons": {
+        "general_data_quality": 0,
+        "detector_capacity": 0,
+        "insufficient_evidence": 0,
+        "unattributed": 0
+       }
+      },
+      "physicalAlerts": 0,
+      "shadowObservations": 0
+     },
+     "sensorHealth": {
+      "health": "partial",
+      "coverageUncertain": false,
+      "providerFailures": 0,
+      "counters": {
+       "kernelDropped": null,
+       "interfaceDropped": null,
+       "queueDropped": null,
+       "normalizationRejected": null,
+       "parseErrors": 0,
+       "featureCapacityDrops": null,
+       "flowTableEvicted": null,
+       "idsCapacityEvents": 0,
+       "duplicateRecords": null,
+       "idsErrors": 0
+      }
+     }
+    }
+   ],
+   "sse": {
+    "events": 39,
+    "distinctPacketValues": 20,
+    "carriesDetectorCounters": false
+   },
+   "alertsTotal": 0,
+   "externalRequests": 0,
+   "shutdownStatus": 204,
+   "productExit": 0,
+   "resources": {
+    "samples": 98,
+    "memoryMiB": {
+     "median": 173,
+     "max": 305,
+     "last": 140
+    },
+    "cpuPercentOfOneCore": {
+     "median": 3.1,
+     "max": 108
+    },
+    "minFreeRamGiB": 6.45,
+    "diskUsedMiB": 0.91,
+    "captureSamples": 44,
+    "nonLoopbackCaptureSamples": 0
+   }
+  },
+  {
+   "label": "B",
+   "freeRamBeforeGiB": 7.03,
+   "passwordsPrinted": false,
+   "rights": {
+    "product": [
+     [
+      "conhost.exe",
+      "0x3000"
+     ],
+     [
+      "node.exe",
+      "0x2000"
+     ],
+     [
+      "python.exe",
+      "0x3000"
+     ]
+    ],
+    "driverAndBrowser": [
+     "0x2000"
+    ]
+   },
+   "gates": {
+    "labIdle": true,
+    "capture": "idle",
+    "liveIds": null,
+    "physicalEnabled": false,
+    "autoStart": false,
+    "authorizations": 0,
+    "models": [
+     [
+      "flow-bro-2026.11.1",
+      "verified"
+     ],
+     [
+      "flow-csv-2026.11.1",
+      "verified"
+     ]
+    ],
+    "archiveOk": true,
+    "runsBefore": 1,
+    "sealed": true
+   },
+   "countersBeforeFirstRun": null,
+   "runs": [
+    {
+     "run": 1,
+     "uiText": "Normal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn)",
+     "oldAttackTextShown": false,
+     "captureStates": [
+      [
+       "idle",
+       null,
+       null
+      ],
+      [
+       "starting",
+       "lab_live",
+       null
+      ],
+      [
+       "running",
+       "lab_live",
+       null
+      ],
+      [
+       "stopped",
+       "lab_live",
+       "attack_lab_done"
+      ]
+     ],
+     "phases": [
+      [
+       "2026-12-22T13:49:22.700Z",
+       "isolation"
+      ],
+      [
+       "2026-12-22T13:49:26.625Z",
+       "starting_capture"
+      ],
+      [
+       "2026-12-22T13:49:30.488Z",
+       "attacking"
+      ],
+      [
+       "2026-12-22T13:49:51.862Z",
+       "idle"
+      ]
+     ],
+     "maxStateItems": 42,
+     "firstPacketCount": 0,
+     "afterStop": null,
+     "during": {
+      "pipeline": {
+       "source": "lab_live",
+       "packets": 77,
+       "parsed": 77,
+       "nonIp": 0,
+       "incompleteTransportHeaders": 0,
+       "timestampRegressions": 0,
+       "capacityEvents": 0,
+       "stateItems": 18,
+       "stateBudget": 120000,
+       "ringSize": 77,
+       "ringCapacity": 2048,
+       "signals": 0,
+       "detectors": {
+        "schema": "agnobet-detector-capacity-v1",
+        "items": {
+         "portscan_behavior": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 2,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "auth_abuse_rate": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "beacon_periodicity": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": null,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "dns_anomaly": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 1,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "outbound_volume": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 9,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "single_source_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 2,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "udp_icmp_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 2,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "distributed_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 2,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         }
+        }
+       },
+       "firstPacketAt": "2026-12-22T13:49:30.446584Z",
+       "lastPacketAt": "2026-12-22T13:49:35.438875Z",
+       "errors": 0
+      },
+      "labAlerts": {
+       "total": 0,
+       "decisions": {
+        "alerted": 0,
+        "merged": 0,
+        "duplicate_evidence": 0,
+        "shadow": 0,
+        "abstained": 0,
+        "rate_limited": 0,
+        "suppressed_false_positive": 0,
+        "suppressed_cooldown": 0,
+        "rejected_source": 0
+       },
+       "abstentionReasons": {
+        "general_data_quality": 0,
+        "detector_capacity": 0,
+        "insufficient_evidence": 0,
+        "unattributed": 0
+       }
+      },
+      "physicalAlerts": 0,
+      "shadowObservations": 0
+     },
+     "after": {
+      "pipeline": {
+       "source": "lab_live",
+       "packets": 284,
+       "parsed": 284,
+       "nonIp": 0,
+       "incompleteTransportHeaders": 0,
+       "timestampRegressions": 0,
+       "capacityEvents": 0,
+       "stateItems": 0,
+       "stateBudget": 120000,
+       "ringSize": 284,
+       "ringCapacity": 2048,
+       "signals": 0,
+       "detectors": {
+        "schema": "agnobet-detector-capacity-v1",
+        "items": {
+         "portscan_behavior": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 2,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "auth_abuse_rate": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "beacon_periodicity": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": null,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "dns_anomaly": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "outbound_volume": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "single_source_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 2,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "udp_icmp_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 2,
+          "degradedWindows": 2,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "distributed_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 2,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         }
+        }
+       },
+       "firstPacketAt": "2026-12-22T13:49:30.446584Z",
+       "lastPacketAt": "2026-12-22T13:49:49.762937Z",
+       "errors": 0
+      },
+      "labAlerts": {
+       "total": 0,
+       "decisions": {
+        "alerted": 0,
+        "merged": 0,
+        "duplicate_evidence": 0,
+        "shadow": 0,
+        "abstained": 0,
+        "rate_limited": 0,
+        "suppressed_false_positive": 0,
+        "suppressed_cooldown": 0,
+        "rejected_source": 0
+       },
+       "abstentionReasons": {
+        "general_data_quality": 0,
+        "detector_capacity": 0,
+        "insufficient_evidence": 0,
+        "unattributed": 0
+       }
+      },
+      "physicalAlerts": 0,
+      "shadowObservations": 0
+     },
+     "sensorHealth": {
+      "health": "partial",
+      "coverageUncertain": false,
+      "providerFailures": 0,
+      "counters": {
+       "kernelDropped": null,
+       "interfaceDropped": null,
+       "queueDropped": null,
+       "normalizationRejected": null,
+       "parseErrors": 0,
+       "featureCapacityDrops": null,
+       "flowTableEvicted": null,
+       "idsCapacityEvents": 0,
+       "duplicateRecords": null,
+       "idsErrors": 0
+      }
+     }
+    },
+    {
+     "run": 2,
+     "uiText": "Normal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn)",
+     "oldAttackTextShown": false,
+     "captureStates": [
+      [
+       "stopped",
+       "lab_live",
+       "attack_lab_done"
+      ],
+      [
+       "starting",
+       "lab_live",
+       null
+      ],
+      [
+       "running",
+       "lab_live",
+       null
+      ],
+      [
+       "stopped",
+       "lab_live",
+       "attack_lab_done"
+      ]
+     ],
+     "phases": [
+      [
+       "2026-12-22T13:50:03.446Z",
+       "isolation"
+      ],
+      [
+       "2026-12-22T13:50:07.144Z",
+       "starting_capture"
+      ],
+      [
+       "2026-12-22T13:50:11.019Z",
+       "attacking"
+      ],
+      [
+       "2026-12-22T13:50:19.325Z",
+       "idle"
+      ]
+     ],
+     "maxStateItems": 20,
+     "firstPacketCount": 284,
+     "afterStop": {
+      "running": null,
+      "queue": 0,
+      "runs": 3,
+      "packets": [
+       94,
+       94
+      ],
+      "capture": "stopped"
+     },
+     "after": {
+      "pipeline": {
+       "source": "lab_live",
+       "packets": 94,
+       "parsed": 94,
+       "nonIp": 0,
+       "incompleteTransportHeaders": 0,
+       "timestampRegressions": 0,
+       "capacityEvents": 0,
+       "stateItems": 0,
+       "stateBudget": 120000,
+       "ringSize": 94,
+       "ringCapacity": 2048,
+       "signals": 0,
+       "detectors": {
+        "schema": "agnobet-detector-capacity-v1",
+        "items": {
+         "portscan_behavior": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "auth_abuse_rate": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 0,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "beacon_periodicity": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": null,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "dns_anomaly": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "outbound_volume": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "single_source_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "udp_icmp_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 1,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         },
+         "distributed_flood": {
+          "capacityEvents": 0,
+          "losses": {},
+          "detailLimits": {},
+          "stateItems": 0,
+          "windows": 1,
+          "degradedWindows": 0,
+          "signals": 0,
+          "degradedSignals": 0,
+          "withheld": {}
+         }
+        }
+       },
+       "firstPacketAt": "2026-12-22T13:50:10.975255Z",
+       "lastPacketAt": "2026-12-22T13:50:17.292993Z",
+       "errors": 0
+      },
+      "labAlerts": {
+       "total": 0,
+       "decisions": {
+        "alerted": 0,
+        "merged": 0,
+        "duplicate_evidence": 0,
+        "shadow": 0,
+        "abstained": 0,
+        "rate_limited": 0,
+        "suppressed_false_positive": 0,
+        "suppressed_cooldown": 0,
+        "rejected_source": 0
+       },
+       "abstentionReasons": {
+        "general_data_quality": 0,
+        "detector_capacity": 0,
+        "insufficient_evidence": 0,
+        "unattributed": 0
+       }
+      },
+      "physicalAlerts": 0,
+      "shadowObservations": 0
+     },
+     "sensorHealth": {
+      "health": "partial",
+      "coverageUncertain": false,
+      "providerFailures": 0,
+      "counters": {
+       "kernelDropped": null,
+       "interfaceDropped": null,
+       "queueDropped": null,
+       "normalizationRejected": null,
+       "parseErrors": 0,
+       "featureCapacityDrops": null,
+       "flowTableEvicted": null,
+       "idsCapacityEvents": 0,
+       "duplicateRecords": null,
+       "idsErrors": 0
+      }
+     }
+    }
+   ],
+   "sse": {
+    "events": 68,
+    "distinctPacketValues": 26,
+    "carriesDetectorCounters": false
+   },
+   "alertsTotal": 0,
+   "externalRequests": 0,
+   "shutdownStatus": 204,
+   "productExit": 0,
+   "resources": {
+    "samples": 155,
+    "memoryMiB": {
+     "median": 159,
+     "max": 311,
+     "last": 141
+    },
+    "cpuPercentOfOneCore": {
+     "median": 3.1,
+     "max": 151
+    },
+    "minFreeRamGiB": 6.43,
+    "diskUsedMiB": 2.17,
+    "captureSamples": 63,
+    "nonLoopbackCaptureSamples": 0
+   }
+  }
+ ]
+}

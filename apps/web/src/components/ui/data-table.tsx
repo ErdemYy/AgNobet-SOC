@@ -58,6 +58,7 @@ export function DataTable<T>({
               <div
                 key={c.key}
                 role="cell"
+                data-col={c.key}
                 {...(c.unlabeled ? {} : { "data-label": c.header })}
                 className={`${CELL} ${c.unlabeled ? "max-md:pt-2" : ""} ${c.className ?? ""}`}
               >

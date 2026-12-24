@@ -1,0 +1,26 @@
+{
+  "measuredOn": "2026-12-22",
+  "host": "lab host (Windows 11, same machine as the server)",
+  "server": {
+    "time.time": {"implementation": "GetSystemTimeAsFileTime()", "adjustable": true, "observedStepSeconds": 0.001},
+    "time.monotonic": {"implementation": "GetTickCount64()", "declaredResolutionSeconds": 0.015625, "observedStepSeconds": 0.016},
+    "time.perf_counter": {"implementation": "QueryPerformanceCounter()", "declaredResolutionSeconds": 1e-07},
+    "utcMinusMonotonicOver2s": 0.00052
+  },
+  "browser": {
+    "engine": "in-app Chromium 156 (Claude desktop browser pane), page served from 127.0.0.1, not cross-origin isolated",
+    "Date.now": {"observedStepMs": 1},
+    "performance.now": {"observedStepMs": 0.1},
+    "notMeasured": ["hidden-tab timer throttling", "the user's own browser", "paint after React commit"]
+  },
+  "resources": {
+    "freeRamGbSamples": [5.36, 5.28, 5.28, 5.31, 5.30, 5.31],
+    "sampleIntervalSeconds": 5,
+    "totalRamGb": 15.25,
+    "freeCommitGb": 12.15,
+    "freeDiskCGb": 24.68,
+    "agnobetProfileMb": 45701.5,
+    "professionalLiveProfileMb": 0.71,
+    "captureWritesRawPcap": false
+  }
+}

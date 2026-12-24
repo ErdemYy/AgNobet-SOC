@@ -121,7 +121,7 @@ function MountedEventDetailDrawer({
             <p className="section-index">{t.title}</p>
             <h2 id={titleId} className="mt-1 font-display text-xl font-semibold break-words text-fg">
               {state.status === "ready"
-                ? `${labelOf(labels.engines, state.detail.engine)} · ${labelOf(labels.kinds, state.detail.kind)}`
+                ? `${labelOf(labels.engines, state.detail.engine, labels.unknownValue)} · ${labelOf(labels.kinds, state.detail.kind, labels.unknownValue)}`
                 : t.title}
             </h2>
             {state.status === "ready" && telemetryLinkLabel && <Link className="mt-2 inline-block text-sm text-primary underline" data-testid="event-telemetry-link" href={`/telemetry?event=${encodeURIComponent(state.detail.id)}`}>{telemetryLinkLabel}</Link>}
@@ -307,7 +307,7 @@ function DetailBody({ detail, labels, dash, related }: {
             {logPointer ?? dash}
           </Field>
           <Field label={t.engineVersion}>
-            {labelOf(labels.engines, source.engine)} {source.engine_version ?? ""}
+            {labelOf(labels.engines, source.engine, labels.unknownValue)} {source.engine_version ?? ""}
           </Field>
           <div className="sm:col-span-2">
             <Field label={t.recordSha} mono>

@@ -1,0 +1,59 @@
+{
+ "schema": "agnobet-offline-events-v1",
+ "sources": [
+  {
+   "id": "example-everyday",
+   "version": "1",
+   "file": "example-everyday.json",
+   "sha256": "a558d832f3be30f8d3e594ca669def2a6e776b2fd266609f243028a03dda4df0",
+   "license": "project",
+   "origin": "invented by hand",
+   "environment": "none-example-everyday",
+   "unit": "event",
+   "timezone": "UTC",
+   "labelMethod": "constructed",
+   "labelledBy": [],
+   "classMap": {
+    "scan": "port_scan",
+    "flood": "dos",
+    "tunnel": "dns_tunnel",
+    "bot": "botnet",
+    "other": null
+   },
+   "groupId": "example-everyday",
+   "captureId": "example-everyday",
+   "seenIn": [],
+   "chosenByLooking": [],
+   "use": "development",
+   "synthetic": true,
+   "permission": null
+  },
+  {
+   "id": "example-quiet",
+   "version": "1",
+   "file": "example-quiet.json",
+   "sha256": "b1a8807ad2d917cd6cadc5f857eccd303e97c4e888de2305ae3cdcafc0711fe4",
+   "license": "project",
+   "origin": "invented by hand",
+   "environment": "none-example-quiet",
+   "unit": "event",
+   "timezone": "UTC",
+   "labelMethod": "constructed",
+   "labelledBy": [],
+   "classMap": {
+    "scan": "port_scan",
+    "flood": "dos",
+    "tunnel": "dns_tunnel",
+    "bot": "botnet",
+    "other": null
+   },
+   "groupId": "example-quiet",
+   "captureId": "example-quiet",
+   "seenIn": [],
+   "chosenByLooking": [],
+   "use": "development",
+   "synthetic": true,
+   "permission": null
+  }
+ ]
+}

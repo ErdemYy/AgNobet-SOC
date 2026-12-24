@@ -11,6 +11,7 @@ import threading
 import time
 
 from capture import OPTIONS
+import least_privilege
 from model_lab import ModelError, ROOT
 from windows_job import API, assign, create
 
@@ -70,8 +71,8 @@ class ModelRuntime:
         try:
             options = OPTIONS | {"stdin": subprocess.PIPE}
             env = os.environ | {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
-            self.process = subprocess.Popen([sys.executable, "-B", str(ROOT / "model_worker.py")], cwd=ROOT,
-                                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, **options)
+            self.process = least_privilege.Popen([sys.executable, "-B", str(ROOT / "model_worker.py")], cwd=ROOT,
+                                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, **options)
         except OSError as exc:
             raise RuntimeFailure("model_spawn_failed", "spawn") from exc
         try:
@@ -81,17 +82,21 @@ class ModelRuntime:
         self.messages = Queue(maxsize=16)
         threading.Thread(target=read_messages, args=(self.process.stdout, self.messages), daemon=True).start()
 
-    def _discard(self):
+    def _discard(self) -> None:
         process, job = self.process, self.job
         self.process = self.job = self.messages = None
         if job is not None:
             API.CloseHandle(job)
         if process is not None:
-            if process.poll() is None:
-                process.kill()
-            process.wait(timeout=2)
-            process.stdin.close()
-            process.stdout.close()
+            try:
+                if process.poll() is None:
+                    process.kill()
+                process.wait(timeout=2)
+            finally:
+                try:
+                    process.stdin.close()
+                finally:
+                    process.stdout.close()
 
     def expire_idle(self):
         if self.lock.acquire(blocking=False):
@@ -102,7 +107,7 @@ class ModelRuntime:
             finally:
                 self.lock.release()
 
-    def close(self):
+    def close(self) -> None:
         self.closed = True
         with self.lock:
             self._discard()

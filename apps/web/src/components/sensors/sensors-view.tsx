@@ -17,7 +17,7 @@ import { OperationsHealthPanel } from "./sensor-operations";
 import { IdsEnginesPanel } from "./ids-engines-panel";
 import { CaptureSpoolPanel } from "./capture-spool-panel";
 import {MetricCard} from "../ui/soc";
-import { reasonText, SensorCapabilities, SensorStatusChip, type SensorLabels } from "./sensor-status";
+import { reasonText, SensorCapabilities, SensorStatusChip, SourceHealthNote, type SensorLabels } from "./sensor-status";
 
 const PAGE_SIZE = 25;
 
@@ -26,7 +26,7 @@ type State =
   | { status: "ready"; list: SensorList }
   | { status: "error"; failure: ApiFailure };
 
-export function SensorsView({ labels }: { labels: SensorLabels }) {
+export function SensorsView({ labels, locale }: { labels: SensorLabels; locale: string }) {
   const { request, isAdmin } = useSession();
   const [state, setState] = useState<State>({ status: "loading" });
   const [reload, setReload] = useState(0);
@@ -105,7 +105,7 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
       header: t.columns.name,
       cell: (s) => (
         <div className="min-w-0 space-y-2 break-words text-right md:text-left">
-          <Link href={`/sensors/${s.id}`} className="inline-flex min-h-8 items-center font-medium text-fg underline-offset-4 hover:text-primary hover:underline" data-testid="sensor-name-link">
+          <Link href={`/sensors/${s.id}`} className="touch-target inline-flex min-h-8 items-center font-medium text-fg underline-offset-4 hover:text-primary hover:underline" data-testid="sensor-name-link">
             {s.name}
           </Link>
           <span className="mt-1 block font-mono text-[11px] text-muted">
@@ -119,12 +119,13 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
       key: "status",
       header: t.columns.status,
       cell: (s) => (
-        <span className="min-w-0 text-right md:text-left">
+        <div className="min-w-0 text-right md:text-left">
           <SensorStatusChip sensor={s} labels={t} />
           <span className="mt-2 block max-w-xs text-xs leading-relaxed text-muted" data-testid="sensor-reason">
             {reasonText(s.status_reason, t, windowMinutes)}
           </span>
-        </span>
+          {s.source_health && <div className="mt-2"><SourceHealthNote health={s.source_health} labels={t.sourceHealth} never={t.never} /></div>}
+        </div>
       ),
     },
     {
@@ -193,10 +194,10 @@ export function SensorsView({ labels }: { labels: SensorLabels }) {
 
   return (
     <div className="space-y-6" data-testid="sensors-state" data-state={state.status}>
-      <p className="max-w-3xl border-l border-line-strong pl-4 font-mono text-xs leading-relaxed text-muted">{t.evidenceNote}</p>
-      {state.status==="ready"&&<div className="grid min-w-0 gap-3 sm:grid-cols-3"><MetricCard label={t.operations.inventory} value={state.list.items.length} note={t.operations.lead}/><MetricCard label={t.operations.offline} value={state.list.items.filter(s=>s.mode==="offline_pcap").length} note={t.operations.heartbeatNote}/><MetricCard label={t.operations.remote} value={state.list.items.filter(s=>s.mode==="remote").length} note={t.operations.disabled}/></div>}
-      <IdsEnginesPanel labels={t.engines} never={t.never} />
-      <CaptureSpoolPanel labels={t} never={t.never} />
+      <p className="max-w-3xl text-sm leading-relaxed text-muted">{t.evidenceNote}</p>
+      {state.status==="ready"&&<div className="soc-metric-grid"><MetricCard label={t.operations.inventory} value={state.list.items.length} note={t.operations.lead}/><MetricCard label={t.operations.offline} value={state.list.items.filter(s=>s.mode==="offline_pcap").length} note={t.operations.heartbeatNote}/><MetricCard label={t.operations.remote} value={state.list.items.filter(s=>s.mode==="remote").length} note={t.operations.disabled}/></div>}
+      <IdsEnginesPanel labels={t.engines} source={t.sourceHealth} never={t.never} />
+      <CaptureSpoolPanel labels={t} never={t.never} locale={locale} />
 
       {state.status === "loading" && (
         <div role="status" data-testid="sensors-loading" className="space-y-2">

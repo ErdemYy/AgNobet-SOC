@@ -16,7 +16,7 @@ def test_source_is_the_web_package_and_labels_are_derived():
     version = rv.source_version(REPO)
     assert version == json.loads((REPO / "apps/web/package.json").read_text(encoding="utf-8"))["version"]
     assert rv.package_label("1.3.0-rc.3") == "v1.3.0-rc3" and rv.package_label("1.3.0") == "v1.3.0"
-    assert rv.archive_name("1.3.0-rc.3") == "Agnobet-SOC-Delivery-v1.3.0-rc3-Windows.zip"
+    assert rv.archive_name("1.3.0-rc.3") == "Agnobet-1.3.0-rc.3-Windows.zip"
     record = rv.release_record(version)
     assert record["version"] == version and record["archiveName"] == rv.archive_name(version)
 
@@ -28,9 +28,10 @@ def test_malformed_versions_are_refused(bad):
 
 
 def test_archive_names_must_carry_exactly_the_release_version():
-    rv.check_archive_name("Agnobet-SOC-Delivery-v1.3.0-rc3-Windows.zip", "1.3.0-rc.3")
+    rv.check_archive_name("Agnobet-1.3.0-rc.3-Windows.zip", "1.3.0-rc.3")
     rv.check_archive_name("Agnobet-Professional-SOC-Showcase-v1-Windows.zip", "1.3.0-rc.3")   # no semver: legacy name
-    for name in ("Agnobet-SOC-Delivery-v1.3.0-rc2-Windows.zip",      # rc2 already exists and is immutable
+    for name in ("Agnobet-1.3.0-rc.2-Windows.zip", "Agnobet-1.3.0-Windows.zip",
+                 "Agnobet-SOC-Delivery-v1.3.0-rc2-Windows.zip",      # rc2 already exists and is immutable
                  "Agnobet-SOC-Delivery-v1.0.0-rc2-Windows.zip", "Agnobet-SOC-Delivery-Windows.zip",
                  "Agnobet-Other-v1.3.0-Windows.zip"):
         with pytest.raises(rv.ReleaseVersionError):

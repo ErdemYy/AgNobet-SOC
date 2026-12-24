@@ -1,0 +1,104 @@
+{
+ "schema": "agnobet-rc3-package-check-v1",
+ "note": "Constructed data, no capture. Not a loopback or physical acceptance.",
+ "source": "b8579af",
+ "zipSha256": "cacd03fe4ba0a2a88dfb67599d81319c3640c082141793c09a23892e8693cf6c",
+ "manifestSha256": "79fe7ea97e63c5af944791d9eb0f85d1e7a61a880ee12e653158ab2c7ed308b6",
+ "files": 3525,
+ "version": {
+  "health": "2.0.0-rc.3",
+  "release": "2.0.0-rc.3",
+  "webPackage": [
+   "2.0.0-rc.3"
+  ]
+ },
+ "smoke": {
+  "ok": true,
+  "separatedRights": true,
+  "checks": {
+   "integrity": "medium",
+   "externalRequests": 0,
+   "preregistration": {
+    "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+    "id": "agnobet-lab-preregistration-v1/final-2",
+    "status": "final",
+    "sealed": true
+   },
+   "archive": {
+    "ok": true,
+    "runs": 0
+   },
+   "labIdle": true,
+   "capture": "idle",
+   "physicalEnabled": false,
+   "autoStart": false,
+   "clockSource": "perf_counter",
+   "alerts": 0,
+   "stopWhileIdle": 200,
+   "analyst": {
+    "role": "analyst",
+    "rest": 200,
+    "adminUsers": 403,
+    "physicalSetting": 403,
+    "labStop": 403,
+    "shutdown": 403
+   },
+   "sseAnalyst": 2,
+   "sseAdmin": 2,
+   "adminUsers": 2,
+   "models": [
+    {
+     "id": "flow-bro-2026.11.1",
+     "integrity": "verified"
+    },
+    {
+     "id": "flow-csv-2026.11.1",
+     "integrity": "verified"
+    }
+   ]
+  }
+ },
+ "syntheticChainOk": true,
+ "restart": {
+  "ok": true,
+  "kept": {
+   "alerts": true,
+   "alertIds": true,
+   "decisions": true,
+   "abstentionReasons": true
+  }
+ },
+ "streamsPerSession": 2,
+ "rollback": {
+  "order": [
+   "rc.3",
+   "rc.2",
+   "rc.3"
+  ],
+  "alerts": [
+   4,
+   4,
+   4
+  ],
+  "users": [
+   2,
+   2,
+   2
+  ]
+ },
+ "loopback": {
+  "starts": 0,
+  "budget": 3,
+  "status": "BLOCKED",
+  "freeRamGiB": [
+   5.28,
+   5.28,
+   5.29,
+   5.28,
+   5.3,
+   5.28
+  ],
+  "limitGiB": 6,
+  "freeDiskGiB": 25.9
+ }
+}

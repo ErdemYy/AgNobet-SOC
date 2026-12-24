@@ -1,0 +1,151 @@
+{
+ "schema": "agnobet-source-states-v1",
+ "label": "TEST / OFFLINE",
+ "rc4": {
+  "missing 1440 tr": {
+   "count": 0,
+   "text": null,
+   "over": 0
+  },
+  "missing 390 tr": {
+   "count": 0,
+   "text": null,
+   "over": 0
+  },
+  "missing 820 tr": {
+   "count": 0,
+   "text": null,
+   "over": 0
+  },
+  "missing 1440 en": {
+   "count": 0,
+   "text": null,
+   "over": 0
+  }
+ },
+ "after": {
+  "ok 1440 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Okunuyor Son analizin bağlantı kayıtları okunabiliyor.",
+   "over": 0
+  },
+  "waiting 1440 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Kayıt yok Son analizde bağlantı kaydı yok. Sessiz bir ağda bu normaldir.",
+   "over": 0
+  },
+  "interrupted 1440 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Kısa kesinti Günlük az önce okunuyordu, şu anda okunamıyor. Kısa süreli olabilir.",
+   "over": 0
+  },
+  "missing 1440 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Kayıp Zeek bağlantı günlüğü yazmış ama dosya artık yerinde değil. Bağlantı kayıtları eksik görünür; diğer kayıtlar okunuyor. Bu bir güvenlik alarmı değildir. Başlangıç: 2026-12-23 14:50:51 UTC · Son başarılı okuma: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "unreadable 1440 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Okunamıyor Günlük yerinde ama uygulama okuyamıyor. Dosya izinlerini denetleyin. Bu bir güvenlik alarmı değildir. Başlangıç: 2026-12-23 14:50:51 UTC · Son başarılı okuma: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "incomplete 1440 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Eksik Günlükte Zeek'in yazdığından az kayıt var. Bağlantı kayıtları eksik görünür. Bu bir güvenlik alarmı değildir. Başlangıç: 2026-12-23 14:50:51 UTC · Son başarılı okuma: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "ok 390 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Okunuyor Son analizin bağlantı kayıtları okunabiliyor.",
+   "over": 0
+  },
+  "waiting 390 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Kayıt yok Son analizde bağlantı kaydı yok. Sessiz bir ağda bu normaldir.",
+   "over": 0
+  },
+  "interrupted 390 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Kısa kesinti Günlük az önce okunuyordu, şu anda okunamıyor. Kısa süreli olabilir.",
+   "over": 0
+  },
+  "missing 390 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Kayıp Zeek bağlantı günlüğü yazmış ama dosya artık yerinde değil. Bağlantı kayıtları eksik görünür; diğer kayıtlar okunuyor. Bu bir güvenlik alarmı değildir. Başlangıç: 2026-12-23 14:50:51 UTC · Son başarılı okuma: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "unreadable 390 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Okunamıyor Günlük yerinde ama uygulama okuyamıyor. Dosya izinlerini denetleyin. Bu bir güvenlik alarmı değildir. Başlangıç: 2026-12-23 14:50:51 UTC · Son başarılı okuma: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "incomplete 390 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Eksik Günlükte Zeek'in yazdığından az kayıt var. Bağlantı kayıtları eksik görünür. Bu bir güvenlik alarmı değildir. Başlangıç: 2026-12-23 14:50:51 UTC · Son başarılı okuma: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "ok 820 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Okunuyor Son analizin bağlantı kayıtları okunabiliyor.",
+   "over": 0
+  },
+  "waiting 820 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Kayıt yok Son analizde bağlantı kaydı yok. Sessiz bir ağda bu normaldir.",
+   "over": 0
+  },
+  "interrupted 820 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Kısa kesinti Günlük az önce okunuyordu, şu anda okunamıyor. Kısa süreli olabilir.",
+   "over": 0
+  },
+  "missing 820 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Kayıp Zeek bağlantı günlüğü yazmış ama dosya artık yerinde değil. Bağlantı kayıtları eksik görünür; diğer kayıtlar okunuyor. Bu bir güvenlik alarmı değildir. Başlangıç: 2026-12-23 14:50:51 UTC · Son başarılı okuma: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "unreadable 820 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Okunamıyor Günlük yerinde ama uygulama okuyamıyor. Dosya izinlerini denetleyin. Bu bir güvenlik alarmı değildir. Başlangıç: 2026-12-23 14:50:51 UTC · Son başarılı okuma: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "incomplete 820 tr": {
+   "count": 3,
+   "text": "Bağlantı günlüğü: Eksik Günlükte Zeek'in yazdığından az kayıt var. Bağlantı kayıtları eksik görünür. Bu bir güvenlik alarmı değildir. Başlangıç: 2026-12-23 14:50:51 UTC · Son başarılı okuma: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "ok 1440 en": {
+   "count": 3,
+   "text": "Connection log: Readable The connection records of the last analysis can be read.",
+   "over": 0
+  },
+  "waiting 1440 en": {
+   "count": 3,
+   "text": "Connection log: No records The last analysis has no connection records. This is normal on a quiet network.",
+   "over": 0
+  },
+  "interrupted 1440 en": {
+   "count": 3,
+   "text": "Connection log: Short interruption The log was readable a moment ago and is not readable now. This may be brief.",
+   "over": 0
+  },
+  "missing 1440 en": {
+   "count": 3,
+   "text": "Connection log: Missing Zeek wrote a connection log, but the file is no longer there. Connection records are incomplete; other records are still read. This is not a security alarm. Since: 2026-12-23 14:50:51 UTC · Last successful read: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "unreadable 1440 en": {
+   "count": 3,
+   "text": "Connection log: Unreadable The log is there, but the application cannot read it. Check the file permissions. This is not a security alarm. Since: 2026-12-23 14:50:51 UTC · Last successful read: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  },
+  "incomplete 1440 en": {
+   "count": 3,
+   "text": "Connection log: Incomplete The log has fewer records than Zeek wrote. Connection records are incomplete. This is not a security alarm. Since: 2026-12-23 14:50:51 UTC · Last successful read: 2026-12-23 14:49:51 UTC",
+   "over": 0
+  }
+ },
+ "alarmSummary": "unchanged",
+ "errors": [],
+ "external": 0
+}

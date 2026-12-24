@@ -297,27 +297,43 @@ def test_offline_normaliser_refuses_live_or_external_labels(origin: Origin) -> N
 def test_engines_seeing_the_same_flow_stay_separate_records() -> None:
     # Suricata and Zeek describe the same 6 flows: they share community ids (the correlation
     # key) but must remain distinct events from distinct sensors, never merged or overwritten.
-    sur = [e for e in normalize_suricata(GOLDEN / "suricata" / "eve.json", ctx()).events
-           if e.kind is NetworkEventKind.FLOW]
-    zk = [e for e in normalize_zeek(GOLDEN / "zeek", ctx(version="9.0.1")).events
-          if e.kind is NetworkEventKind.FLOW]
+    sur = [
+        e
+        for e in normalize_suricata(GOLDEN / "suricata" / "eve.json", ctx()).events
+        if e.kind is NetworkEventKind.FLOW
+    ]
+    zk = [
+        e
+        for e in normalize_zeek(GOLDEN / "zeek", ctx(version="9.0.1")).events
+        if e.kind is NetworkEventKind.FLOW
+    ]
     assert {e.community_id for e in sur} == {e.community_id for e in zk}
     assert not {e.id for e in sur} & {e.id for e in zk}
     assert {e.sensor_id for e in sur} == {sensor_id(SensorKind.SURICATA)}
     assert {e.sensor_id for e in zk} == {sensor_id(SensorKind.ZEEK)}
     assert sensor_id(SensorKind.SURICATA) != sensor_id(SensorKind.ZEEK)
-    assert {e.source.engine for e in sur} == {SensorKind.SURICATA}
-    assert {e.source.engine for e in zk} == {SensorKind.ZEEK}
+    assert {e.source and e.source.engine for e in sur} == {SensorKind.SURICATA}
+    assert {e.source and e.source.engine for e in zk} == {SensorKind.ZEEK}
 
 
 def test_zeek_9_streams_outside_the_contract_are_skipped_not_rejected(tmp_path: Path) -> None:
     # Zeek 9.0 adds NTP logs; streams the contract does not map are counted as skipped.
     d = tmp_path / "zeek"
     shutil.copytree(GOLDEN / "zeek", d)
-    (d / "ntp.log").write_text(json.dumps({"ts": 1768471200.5, "uid": "Cntp1",
-                                           "id.orig_h": "10.0.0.1", "id.orig_p": 123,
-                                           "id.resp_h": "10.0.0.2", "id.resp_p": 123}) + "\n",
-                               encoding="utf-8")
+    (d / "ntp.log").write_text(
+        json.dumps(
+            {
+                "ts": 1768471200.5,
+                "uid": "Cntp1",
+                "id.orig_h": "10.0.0.1",
+                "id.orig_p": 123,
+                "id.resp_h": "10.0.0.2",
+                "id.resp_p": 123,
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     base = normalize_zeek(GOLDEN / "zeek", ctx(version="9.0.1"))
     res = normalize_zeek(d, ctx(version="9.0.1"))
     assert res.skipped["zeek.ntp"] == 1

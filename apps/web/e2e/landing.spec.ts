@@ -197,7 +197,7 @@ test("English landing mirrors the structure", async ({ page }) => {
 test("signed-in visitors get the dashboard entry point, and no user data is rendered", async ({ page }) => {
   await signIn(page, "analyst");
   await page.goto("/");
-  await expect(page.getByTestId("landing-dashboard")).toHaveAttribute("href", "/telemetry");
+  await expect(page.getByTestId("landing-dashboard")).toHaveAttribute("href", "/command-center");
   await expect(page.getByTestId("landing-signin")).toHaveCount(0);
   await expect(page.getByTestId("user-menu")).toHaveCount(0);
   expect(await page.locator("body").innerText()).not.toMatch(/e2e-/);

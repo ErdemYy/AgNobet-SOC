@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, type Locale } from "./config";
+import { profileDictionary } from "./demo-profile";
 import { en } from "./dictionaries/en";
 import { tr, type Dictionary } from "./dictionaries/tr";
 
@@ -12,5 +13,5 @@ export async function getLocale(): Promise<Locale> {
 }
 
 export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[locale];
+  return profileDictionary(dictionaries[locale], locale);
 }

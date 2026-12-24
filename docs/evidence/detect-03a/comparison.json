@@ -1,0 +1,2174 @@
+{
+ "schema": "agnobet-detect03a-comparison-v1",
+ "oldEngine": "ab8a4ce",
+ "note": "No independent labels. Counts of engine behaviour, not of detection success.",
+ "inputs": {
+  "hide_and_seek": {
+   "old": {
+    "engine": "old",
+    "input": "hide_and_seek",
+    "packets": 1686291,
+    "readStopped": null,
+    "windows": {
+     "auth_abuse_rate": {
+      "closed": 6715,
+      "degraded": 6595
+     },
+     "beacon_periodicity": {
+      "closed": 6715,
+      "degraded": 6595
+     },
+     "distributed_flood": {
+      "closed": 40286,
+      "degraded": 39523
+     },
+     "dns_anomaly": {
+      "closed": 1,
+      "degraded": 1
+     },
+     "outbound_volume": {
+      "closed": 6715,
+      "degraded": 6595
+     },
+     "portscan_behavior": {
+      "closed": 40286,
+      "degraded": 39568
+     },
+     "single_source_flood": {
+      "closed": 40286,
+      "degraded": 39523
+     },
+     "udp_icmp_flood": {
+      "closed": 40286,
+      "degraded": 39572
+     }
+    },
+    "signals": 286,
+    "decisions": {
+     "abstained": 286
+    },
+    "byDetector": {
+     "auth_abuse_rate": {
+      "abstained": 75
+     },
+     "beacon_periodicity": {
+      "abstained": 211
+     }
+    },
+    "abstainedFlags": {
+     "capacity_exceeded": 286
+    },
+    "abstentionReasons": null,
+    "capacityEvents": 193430,
+    "stateItemsAtEnd": 0,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "hide_and_seek",
+    "packets": 1686291,
+    "readStopped": null,
+    "windows": {
+     "auth_abuse_rate": {
+      "closed": 6715,
+      "degraded": 0
+     },
+     "beacon_periodicity": {
+      "closed": 6715,
+      "degraded": 48
+     },
+     "distributed_flood": {
+      "closed": 40286,
+      "degraded": 0
+     },
+     "dns_anomaly": {
+      "closed": 1,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 6715,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 40286,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 40286,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 40286,
+      "degraded": 4
+     }
+    },
+    "signals": 286,
+    "decisions": {
+     "alerted": 44,
+     "merged": 242
+    },
+    "byDetector": {
+     "auth_abuse_rate": {
+      "alerted": 15,
+      "merged": 60
+     },
+     "beacon_periodicity": {
+      "alerted": 29,
+      "merged": 182
+     }
+    },
+    "abstainedFlags": {},
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 0,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 294,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 40286,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 6715,
+      "degradedWindows": 0,
+      "signals": 75,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 294,
+      "losses": {
+       "connection_history": 294
+      },
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 6715,
+      "degradedWindows": 48,
+      "signals": 211,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 1,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 6715,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 40286,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 40286,
+      "degradedWindows": 4,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "distributed_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 40286,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {
+     "auth_abuse_rate: abstained [capacity_exceeded] -> alerted [ok]": 15,
+     "auth_abuse_rate: abstained [capacity_exceeded] -> merged [ok]": 60,
+     "beacon_periodicity: abstained [capacity_exceeded] -> alerted [ok]": 29,
+     "beacon_periodicity: abstained [capacity_exceeded] -> merged [ok]": 182
+    },
+    "identical": false,
+    "sameOrder": true
+   }
+  },
+  "muhstik": {
+   "old": {
+    "engine": "old",
+    "input": "muhstik",
+    "packets": 496959,
+    "readStopped": null,
+    "windows": {
+     "auth_abuse_rate": {
+      "closed": 1110,
+      "degraded": 1021
+     },
+     "beacon_periodicity": {
+      "closed": 2140,
+      "degraded": 1011
+     },
+     "distributed_flood": {
+      "closed": 12829,
+      "degraded": 6040
+     },
+     "outbound_volume": {
+      "closed": 2140,
+      "degraded": 1023
+     },
+     "portscan_behavior": {
+      "closed": 12826,
+      "degraded": 6057
+     },
+     "single_source_flood": {
+      "closed": 12829,
+      "degraded": 6040
+     },
+     "udp_icmp_flood": {
+      "closed": 12829,
+      "degraded": 6044
+     }
+    },
+    "signals": 1435,
+    "decisions": {
+     "alerted": 32,
+     "merged": 562,
+     "abstained": 841
+    },
+    "byDetector": {
+     "auth_abuse_rate": {
+      "alerted": 12,
+      "merged": 21,
+      "abstained": 293
+     },
+     "beacon_periodicity": {
+      "alerted": 19,
+      "merged": 540,
+      "abstained": 516
+     },
+     "portscan_behavior": {
+      "alerted": 1,
+      "merged": 1,
+      "abstained": 32
+     }
+    },
+    "abstainedFlags": {
+     "capacity_exceeded": 841
+    },
+    "abstentionReasons": null,
+    "capacityEvents": 60094,
+    "stateItemsAtEnd": 0,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "muhstik",
+    "packets": 496959,
+    "readStopped": null,
+    "windows": {
+     "auth_abuse_rate": {
+      "closed": 1110,
+      "degraded": 0
+     },
+     "beacon_periodicity": {
+      "closed": 2140,
+      "degraded": 0
+     },
+     "distributed_flood": {
+      "closed": 12829,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 2140,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 12826,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 12829,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 12829,
+      "degraded": 4
+     }
+    },
+    "signals": 1435,
+    "decisions": {
+     "alerted": 93,
+     "merged": 1342
+    },
+    "byDetector": {
+     "auth_abuse_rate": {
+      "alerted": 86,
+      "merged": 240
+     },
+     "beacon_periodicity": {
+      "alerted": 4,
+      "merged": 1071
+     },
+     "portscan_behavior": {
+      "alerted": 3,
+      "merged": 31
+     }
+    },
+    "abstainedFlags": {},
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 0,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 12826,
+      "degradedWindows": 0,
+      "signals": 34,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 1110,
+      "degradedWindows": 0,
+      "signals": 326,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 2140,
+      "degradedWindows": 0,
+      "signals": 1075,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 2140,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 12829,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 12829,
+      "degradedWindows": 4,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "distributed_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 12829,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {
+     "auth_abuse_rate: abstained [capacity_exceeded] -> alerted [ok]": 79,
+     "auth_abuse_rate: abstained [capacity_exceeded] -> merged [ok]": 214,
+     "auth_abuse_rate: alerted [ok] -> merged [ok]": 5,
+     "beacon_periodicity: abstained [capacity_exceeded] -> alerted [ok]": 2,
+     "beacon_periodicity: abstained [capacity_exceeded] -> merged [ok]": 514,
+     "beacon_periodicity: alerted [ok] -> merged [ok]": 17,
+     "portscan_behavior: abstained [capacity_exceeded] -> alerted [ok]": 2,
+     "portscan_behavior: abstained [capacity_exceeded] -> merged [ok]": 30
+    },
+    "identical": false,
+    "sameOrder": false
+   }
+  },
+  "hakai": {
+   "old": {
+    "engine": "old",
+    "input": "hakai",
+    "packets": 23623,
+    "readStopped": null,
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 1371,
+      "degraded": 0
+     },
+     "distributed_flood": {
+      "closed": 7045,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 1438,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 6583,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 7045,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 7045,
+      "degraded": 3
+     }
+    },
+    "signals": 256,
+    "decisions": {
+     "alerted": 2,
+     "merged": 254
+    },
+    "byDetector": {
+     "beacon_periodicity": {
+      "alerted": 2,
+      "merged": 254
+     }
+    },
+    "abstainedFlags": {},
+    "abstentionReasons": null,
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "hakai",
+    "packets": 23623,
+    "readStopped": null,
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 1371,
+      "degraded": 0
+     },
+     "distributed_flood": {
+      "closed": 7045,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 1438,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 6583,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 7045,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 7045,
+      "degraded": 3
+     }
+    },
+    "signals": 256,
+    "decisions": {
+     "alerted": 2,
+     "merged": 254
+    },
+    "byDetector": {
+     "beacon_periodicity": {
+      "alerted": 2,
+      "merged": 254
+     }
+    },
+    "abstainedFlags": {},
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 0,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 6583,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 1371,
+      "degradedWindows": 0,
+      "signals": 256,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 1438,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 7045,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 7045,
+      "degradedWindows": 3,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "distributed_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 7045,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   }
+  },
+  "torii": {
+   "old": {
+    "engine": "old",
+    "input": "torii",
+    "packets": 50156,
+    "readStopped": null,
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 5,
+      "degraded": 0
+     },
+     "distributed_flood": {
+      "closed": 8626,
+      "degraded": 0
+     },
+     "dns_anomaly": {
+      "closed": 83,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 1438,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 13,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 8626,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 8626,
+      "degraded": 4
+     }
+    },
+    "signals": 0,
+    "decisions": {},
+    "byDetector": {},
+    "abstainedFlags": {},
+    "abstentionReasons": null,
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 145,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "torii",
+    "packets": 50156,
+    "readStopped": null,
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 5,
+      "degraded": 0
+     },
+     "distributed_flood": {
+      "closed": 8626,
+      "degraded": 0
+     },
+     "dns_anomaly": {
+      "closed": 83,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 1438,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 13,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 8626,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 8626,
+      "degraded": 4
+     }
+    },
+    "signals": 0,
+    "decisions": {},
+    "byDetector": {},
+    "abstainedFlags": {},
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 0,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 13,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 5,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 83,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 1438,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 8626,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 8626,
+      "degradedWindows": 4,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "distributed_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 8626,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   }
+  },
+  "mirai": {
+   "old": {
+    "engine": "old",
+    "input": "mirai",
+    "packets": 233865,
+    "readStopped": null,
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 769,
+      "degraded": 1
+     },
+     "distributed_flood": {
+      "closed": 4890,
+      "degraded": 4
+     },
+     "dns_anomaly": {
+      "closed": 44,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 1411,
+      "degraded": 2
+     },
+     "portscan_behavior": {
+      "closed": 3403,
+      "degraded": 2
+     },
+     "single_source_flood": {
+      "closed": 4890,
+      "degraded": 4
+     },
+     "udp_icmp_flood": {
+      "closed": 4890,
+      "degraded": 8
+     }
+    },
+    "signals": 27,
+    "decisions": {
+     "alerted": 18,
+     "merged": 9
+    },
+    "byDetector": {
+     "beacon_periodicity": {
+      "alerted": 13,
+      "merged": 4
+     },
+     "outbound_volume": {
+      "alerted": 1,
+      "merged": 1
+     },
+     "single_source_flood": {
+      "alerted": 4,
+      "merged": 4
+     }
+    },
+    "abstainedFlags": {},
+    "abstentionReasons": null,
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "mirai",
+    "packets": 233865,
+    "readStopped": null,
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 769,
+      "degraded": 1
+     },
+     "distributed_flood": {
+      "closed": 4890,
+      "degraded": 4
+     },
+     "dns_anomaly": {
+      "closed": 44,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 1411,
+      "degraded": 2
+     },
+     "portscan_behavior": {
+      "closed": 3403,
+      "degraded": 2
+     },
+     "single_source_flood": {
+      "closed": 4890,
+      "degraded": 4
+     },
+     "udp_icmp_flood": {
+      "closed": 4890,
+      "degraded": 8
+     }
+    },
+    "signals": 27,
+    "decisions": {
+     "alerted": 18,
+     "merged": 9
+    },
+    "byDetector": {
+     "beacon_periodicity": {
+      "alerted": 13,
+      "merged": 4
+     },
+     "outbound_volume": {
+      "alerted": 1,
+      "merged": 1
+     },
+     "single_source_flood": {
+      "alerted": 4,
+      "merged": 4
+     }
+    },
+    "abstainedFlags": {},
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 0,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 3403,
+      "degradedWindows": 2,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 769,
+      "degradedWindows": 1,
+      "signals": 17,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 44,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 1411,
+      "degradedWindows": 2,
+      "signals": 2,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 4890,
+      "degradedWindows": 4,
+      "signals": 8,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 4890,
+      "degradedWindows": 8,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "distributed_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 4890,
+      "degradedWindows": 4,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   }
+  },
+  "hue_bridge": {
+   "old": {
+    "engine": "old",
+    "input": "hue_bridge",
+    "packets": 21664,
+    "readStopped": null,
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 89,
+      "degraded": 0
+     },
+     "distributed_flood": {
+      "closed": 2794,
+      "degraded": 0
+     },
+     "dns_anomaly": {
+      "closed": 89,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 1315,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 111,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 3786,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 3786,
+      "degraded": 2
+     }
+    },
+    "signals": 3,
+    "decisions": {
+     "alerted": 2,
+     "merged": 1
+    },
+    "byDetector": {
+     "beacon_periodicity": {
+      "alerted": 2,
+      "merged": 1
+     }
+    },
+    "abstainedFlags": {},
+    "abstentionReasons": null,
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "hue_bridge",
+    "packets": 21664,
+    "readStopped": null,
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 89,
+      "degraded": 0
+     },
+     "distributed_flood": {
+      "closed": 2794,
+      "degraded": 0
+     },
+     "dns_anomaly": {
+      "closed": 89,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 1315,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 111,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 3786,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 3786,
+      "degraded": 2
+     }
+    },
+    "signals": 3,
+    "decisions": {
+     "alerted": 2,
+     "merged": 1
+    },
+    "byDetector": {
+     "beacon_periodicity": {
+      "alerted": 2,
+      "merged": 1
+     }
+    },
+    "abstainedFlags": {},
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 0,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 111,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 89,
+      "degradedWindows": 0,
+      "signals": 3,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 89,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 1315,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 3786,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 3786,
+      "degradedWindows": 2,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "distributed_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 2794,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   }
+  },
+  "echo_dot": {
+   "old": {
+    "engine": "old",
+    "input": "echo_dot",
+    "packets": 398312,
+    "readStopped": "CaptureError",
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 97,
+      "degraded": 0
+     },
+     "distributed_flood": {
+      "closed": 893,
+      "degraded": 0
+     },
+     "dns_anomaly": {
+      "closed": 97,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 304,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 159,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 893,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 893,
+      "degraded": 0
+     }
+    },
+    "signals": 0,
+    "decisions": {},
+    "byDetector": {},
+    "abstainedFlags": {},
+    "abstentionReasons": null,
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "echo_dot",
+    "packets": 398312,
+    "readStopped": "CaptureError",
+    "windows": {
+     "beacon_periodicity": {
+      "closed": 97,
+      "degraded": 0
+     },
+     "distributed_flood": {
+      "closed": 893,
+      "degraded": 0
+     },
+     "dns_anomaly": {
+      "closed": 97,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 304,
+      "degraded": 0
+     },
+     "portscan_behavior": {
+      "closed": 159,
+      "degraded": 0
+     },
+     "single_source_flood": {
+      "closed": 893,
+      "degraded": 0
+     },
+     "udp_icmp_flood": {
+      "closed": 893,
+      "degraded": 0
+     }
+    },
+    "signals": 0,
+    "decisions": {},
+    "byDetector": {},
+    "abstainedFlags": {},
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 0,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 0,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 159,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 97,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 97,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 304,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 893,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 893,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "distributed_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 893,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": true,
+    "sameOrder": true
+   }
+  },
+  "connection_spray": {
+   "old": {
+    "engine": "old",
+    "input": "connection_spray",
+    "packets": 390000,
+    "readStopped": null,
+    "windows": {
+     "auth_abuse_rate": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "beacon_periodicity": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "distributed_flood": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "outbound_volume": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "portscan_behavior": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "single_source_flood": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "udp_icmp_flood": {
+      "closed": 3,
+      "degraded": 3
+     }
+    },
+    "signals": 3,
+    "decisions": {
+     "abstained": 3
+    },
+    "byDetector": {
+     "portscan_behavior": {
+      "abstained": 3
+     }
+    },
+    "abstainedFlags": {
+     "capacity_exceeded": 3
+    },
+    "abstentionReasons": null,
+    "capacityEvents": 2378192,
+    "stateItemsAtEnd": 0,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "connection_spray",
+    "packets": 390000,
+    "readStopped": null,
+    "windows": {
+     "auth_abuse_rate": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "beacon_periodicity": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "distributed_flood": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "outbound_volume": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "portscan_behavior": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "single_source_flood": {
+      "closed": 3,
+      "degraded": 3
+     },
+     "udp_icmp_flood": {
+      "closed": 3,
+      "degraded": 3
+     }
+    },
+    "signals": 3,
+    "decisions": {
+     "abstained": 3
+    },
+    "byDetector": {
+     "portscan_behavior": {
+      "abstained": 3
+     }
+    },
+    "abstainedFlags": {
+     "capacity_exceeded": 3
+    },
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 3,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 2389442,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 333921,
+      "losses": {
+       "state_budget": 333921
+      },
+      "detailLimits": {
+       "probed_values": 377712
+      },
+      "stateItems": 0,
+      "windows": 3,
+      "degradedWindows": 3,
+      "signals": 3,
+      "degradedSignals": 3,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 333921,
+      "losses": {
+       "state_budget": 333921
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 3,
+      "degradedWindows": 3,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 385904,
+      "losses": {
+       "connection_history": 385904
+      },
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 3,
+      "degradedWindows": 3,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 333924,
+      "losses": {
+       "state_budget": 333924
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 3,
+      "degradedWindows": 3,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 333924,
+      "losses": {
+       "state_budget": 333924
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 3,
+      "degradedWindows": 3,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 333924,
+      "losses": {
+       "state_budget": 333924
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 3,
+      "degradedWindows": 3,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "distributed_flood": {
+      "capacityEvents": 333924,
+      "losses": {
+       "state_budget": 333924
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 3,
+      "degradedWindows": 3,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {},
+    "identical": false,
+    "sameOrder": true
+   }
+  },
+  "spoofed_udp": {
+   "old": {
+    "engine": "old",
+    "input": "spoofed_udp",
+    "packets": 400000,
+    "readStopped": null,
+    "windows": {
+     "distributed_flood": {
+      "closed": 4,
+      "degraded": 4
+     },
+     "outbound_volume": {
+      "closed": 1,
+      "degraded": 1
+     },
+     "single_source_flood": {
+      "closed": 4,
+      "degraded": 4
+     },
+     "udp_icmp_flood": {
+      "closed": 4,
+      "degraded": 4
+     }
+    },
+    "signals": 4,
+    "decisions": {
+     "abstained": 4
+    },
+    "byDetector": {
+     "distributed_flood": {
+      "abstained": 4
+     }
+    },
+    "abstainedFlags": {
+     "capacity_exceeded": 4
+    },
+    "abstentionReasons": null,
+    "capacityEvents": 575005,
+    "stateItemsAtEnd": 0,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "spoofed_udp",
+    "packets": 400000,
+    "readStopped": null,
+    "windows": {
+     "distributed_flood": {
+      "closed": 4,
+      "degraded": 0
+     },
+     "outbound_volume": {
+      "closed": 1,
+      "degraded": 1
+     },
+     "single_source_flood": {
+      "closed": 4,
+      "degraded": 4
+     },
+     "udp_icmp_flood": {
+      "closed": 4,
+      "degraded": 4
+     }
+    },
+    "signals": 4,
+    "decisions": {
+     "alerted": 4
+    },
+    "byDetector": {
+     "distributed_flood": {
+      "alerted": 4
+     }
+    },
+    "abstainedFlags": {},
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 0,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 960157,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 305078,
+      "losses": {
+       "state_budget": 305078
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 1,
+      "degradedWindows": 1,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 305079,
+      "losses": {
+       "state_budget": 305079
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 4,
+      "degradedWindows": 4,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 350000,
+      "losses": {
+       "conversation_table": 350000
+      },
+      "detailLimits": {
+       "peers": 383616,
+       "source_tuples": 383616
+      },
+      "stateItems": 0,
+      "windows": 4,
+      "degradedWindows": 4,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {
+       "detector_capacity": 4
+      }
+     },
+     "distributed_flood": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {
+       "sources": 383616
+      },
+      "stateItems": 0,
+      "windows": 4,
+      "degradedWindows": 0,
+      "signals": 4,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {
+     "distributed_flood: abstained [capacity_exceeded] -> alerted [ok]": 4
+    },
+    "identical": false,
+    "sameOrder": true
+   }
+  },
+  "pressure_then_quiet": {
+   "old": {
+    "engine": "old",
+    "input": "pressure_then_quiet",
+    "packets": 428000,
+    "readStopped": null,
+    "windows": {
+     "auth_abuse_rate": {
+      "closed": 40,
+      "degraded": 40
+     },
+     "beacon_periodicity": {
+      "closed": 40,
+      "degraded": 40
+     },
+     "distributed_flood": {
+      "closed": 40,
+      "degraded": 40
+     },
+     "outbound_volume": {
+      "closed": 40,
+      "degraded": 40
+     },
+     "portscan_behavior": {
+      "closed": 40,
+      "degraded": 40
+     },
+     "single_source_flood": {
+      "closed": 40,
+      "degraded": 40
+     },
+     "udp_icmp_flood": {
+      "closed": 40,
+      "degraded": 40
+     }
+    },
+    "signals": 40,
+    "decisions": {
+     "abstained": 40
+    },
+    "byDetector": {
+     "portscan_behavior": {
+      "abstained": 40
+     }
+    },
+    "abstainedFlags": {
+     "capacity_exceeded": 40
+    },
+    "abstentionReasons": null,
+    "capacityEvents": 1888480,
+    "stateItemsAtEnd": 0,
+    "detectors": null
+   },
+   "new": {
+    "engine": "new",
+    "input": "pressure_then_quiet",
+    "packets": 428000,
+    "readStopped": null,
+    "windows": {
+     "auth_abuse_rate": {
+      "closed": 40,
+      "degraded": 6
+     },
+     "beacon_periodicity": {
+      "closed": 40,
+      "degraded": 40
+     },
+     "distributed_flood": {
+      "closed": 40,
+      "degraded": 6
+     },
+     "outbound_volume": {
+      "closed": 40,
+      "degraded": 6
+     },
+     "portscan_behavior": {
+      "closed": 40,
+      "degraded": 6
+     },
+     "single_source_flood": {
+      "closed": 40,
+      "degraded": 6
+     },
+     "udp_icmp_flood": {
+      "closed": 40,
+      "degraded": 6
+     }
+    },
+    "signals": 40,
+    "decisions": {
+     "abstained": 6,
+     "alerted": 1,
+     "merged": 33
+    },
+    "byDetector": {
+     "portscan_behavior": {
+      "abstained": 6,
+      "alerted": 1,
+      "merged": 33
+     }
+    },
+    "abstainedFlags": {
+     "capacity_exceeded": 6
+    },
+    "abstentionReasons": {
+     "general_data_quality": 0,
+     "detector_capacity": 6,
+     "insufficient_evidence": 0,
+     "unattributed": 0
+    },
+    "capacityEvents": 1910980,
+    "stateItemsAtEnd": 0,
+    "detectors": {
+     "portscan_behavior": {
+      "capacityEvents": 247842,
+      "losses": {
+       "state_budget": 247842
+      },
+      "detailLimits": {
+       "probed_values": 335424
+      },
+      "stateItems": 0,
+      "windows": 40,
+      "degradedWindows": 6,
+      "signals": 40,
+      "degradedSignals": 6,
+      "withheld": {}
+     },
+     "auth_abuse_rate": {
+      "capacityEvents": 247842,
+      "losses": {
+       "state_budget": 247842
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 40,
+      "degradedWindows": 6,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "beacon_periodicity": {
+      "capacityEvents": 423904,
+      "losses": {
+       "connection_history": 423904
+      },
+      "detailLimits": {},
+      "stateItems": null,
+      "windows": 40,
+      "degradedWindows": 40,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "dns_anomaly": {
+      "capacityEvents": 0,
+      "losses": {},
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 0,
+      "degradedWindows": 0,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "outbound_volume": {
+      "capacityEvents": 247848,
+      "losses": {
+       "state_budget": 247848
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 40,
+      "degradedWindows": 6,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "single_source_flood": {
+      "capacityEvents": 247848,
+      "losses": {
+       "state_budget": 247848
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 40,
+      "degradedWindows": 6,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "udp_icmp_flood": {
+      "capacityEvents": 247848,
+      "losses": {
+       "state_budget": 247848
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 40,
+      "degradedWindows": 6,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     },
+     "distributed_flood": {
+      "capacityEvents": 247848,
+      "losses": {
+       "state_budget": 247848
+      },
+      "detailLimits": {},
+      "stateItems": 0,
+      "windows": 40,
+      "degradedWindows": 6,
+      "signals": 0,
+      "degradedSignals": 0,
+      "withheld": {}
+     }
+    }
+   },
+   "difference": {
+    "onlyOld": {},
+    "onlyNew": {},
+    "changed": {
+     "portscan_behavior: abstained [capacity_exceeded] -> alerted [ok]": 1,
+     "portscan_behavior: abstained [capacity_exceeded] -> merged [ok]": 33
+    },
+    "identical": false,
+    "sameOrder": true
+   }
+  }
+ },
+ "muhstikPortScan": {
+  "old": {
+   "signals": 34,
+   "decisions": {
+    "alerted": 1,
+    "merged": 1,
+    "abstained": 32
+   },
+   "rules": {
+    "horizontal_tcp_sweep": 34
+   },
+   "distinctKeys": 1,
+   "sameWindowPairs": 0,
+   "flags": {
+    "ok": 2,
+    "capacity_exceeded": 32
+   }
+  },
+  "new": {
+   "signals": 34,
+   "decisions": {
+    "alerted": 3,
+    "merged": 31
+   },
+   "rules": {
+    "horizontal_tcp_sweep": 34
+   },
+   "distinctKeys": 1,
+   "sameWindowPairs": 0,
+   "flags": {
+    "ok": 34
+   }
+  }
+ },
+ "constructedLabInputs": {
+  "inputs": 23,
+  "signals": 10,
+  "withCapacityLoss": 0,
+  "different": []
+ }
+}

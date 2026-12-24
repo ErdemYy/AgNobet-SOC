@@ -56,6 +56,9 @@ async def test_successful_login_sets_hardened_cookie(kit: AuthKit) -> None:
     assert body["user"]["username"] == name
     assert body["user"]["role"] == "analyst"
     assert len(body["csrf_token"]) == 64
+    assert body["first_login"] is True
+    again = await kit.client().post(LOGIN, json={"username": name, "password": pw})
+    assert again.json()["first_login"] is False
     assert "password_hash" not in r.text
     assert "$argon2" not in r.text
     assert pw not in r.text

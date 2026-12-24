@@ -9,6 +9,6 @@ export async function generateMetadata() {
 
 export default async function OverviewPage() {
   const locale = await getLocale(); const t = getDictionary(locale);
-  return <ProtectedFrame path="/overview"><PageHeading eyebrowIndex="SOC.01" eyebrow={t.soc.eyebrow} title={t.soc.title} lead={t.soc.lead} />
+  return <ProtectedFrame path="/overview"><PageHeading title={t.soc.title} lead={t.soc.lead} />
     <div className="mt-6"><OverviewView labels={t} locale={locale} /></div></ProtectedFrame>;
 }

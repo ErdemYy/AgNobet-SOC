@@ -1,0 +1,113 @@
+{
+ "schema": "agnobet-restore-rehearsal-v1",
+ "scope": "isolated_loopback_synthetic",
+ "status": "passed",
+ "offlineEngines": {
+  "observed": {
+   "events": 1330,
+   "incidents": 3,
+   "packets": 19259,
+   "signals": 16,
+   "suricata": 711,
+   "zeek": 619
+  },
+  "reference": {
+   "events": 1330,
+   "incidents": 3,
+   "packets": 19259,
+   "signals": 16,
+   "suricata": 711,
+   "zeek": 619
+  },
+  "duplicatePersisted": 0,
+  "replayInserted": 0
+ },
+ "postgres": {
+  "api_observations": 1330,
+  "duplicate_index_failure_preserved_revision_and_rows": true,
+  "encrypted_backup_sha256": "f5c1000f2c1848f94dfdffbf40832eb0e565335fcc033cc620aac572a21e96c7",
+  "gin": "ix_detection_signals_event_ids",
+  "new_revision": "0012",
+  "old_revision": "0011",
+  "rollback_matches_old_schema": true,
+  "snapshot_sha256": "96a937cdafb103e8777aba0aad80ebcd267181a8da378d102f3e1ab62e874ef4",
+  "source_matches_migrated_after_restart": true,
+  "tables": 40,
+  "tables_with_counts": {
+   "alembic_version": 1,
+   "analysis_runs": 1,
+   "audit_events": 5,
+   "correlation_processed": 16,
+   "correlation_state": 1,
+   "detection_checkpoints": 1,
+   "detection_late_observations": 0,
+   "detection_signals": 16,
+   "detectors": 6,
+   "incident_entities": 9,
+   "incident_history": 16,
+   "incident_notes": 0,
+   "incident_signals": 8,
+   "incidents": 3,
+   "ingestion_failures": 0,
+   "intel_indicator_sources": 0,
+   "intel_indicators": 0,
+   "intel_matches": 0,
+   "intel_providers": 0,
+   "intel_refreshes": 0,
+   "intel_state": 0,
+   "intel_vulnerabilities": 0,
+   "ml_drift": 0,
+   "ml_evaluations": 10,
+   "ml_host_anomalies": 0,
+   "ml_host_windows": 0,
+   "ml_inferences": 390,
+   "ml_model_events": 2,
+   "ml_models": 2,
+   "network_observations": 1330,
+   "sensor_batch_receipts": 0,
+   "sensor_credentials": 0,
+   "sensor_enrollments": 0,
+   "sensor_event_keys": 0,
+   "sensor_heartbeats": 0,
+   "sensor_ingestion_counters": 0,
+   "sensor_run_grants": 0,
+   "sensors": 2,
+   "user_sessions": 4,
+   "users": 2
+  }
+ },
+ "fullCopy": {
+  "audit_checkpoint_match": true,
+  "audit_events": 5,
+  "evidence_file_match": true,
+  "refused_before_restore": {
+   "changed_byte": true,
+   "truncated": true,
+   "wrong_key": true
+  },
+  "separate_servers": true
+ },
+ "redis": {
+  "aof": true,
+  "rdb": true,
+  "restart": true,
+  "rows": 1331
+ },
+ "lifecycle": {
+  "api_ready": true,
+  "existing_session_survived": true,
+  "postgres_restart": true,
+  "redis_restart": true,
+  "web_ready": true
+ },
+ "readinessRecovery": {
+  "postgres": [
+   503,
+   200
+  ],
+  "redis": [
+   503,
+   200
+  ]
+ }
+}

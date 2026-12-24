@@ -22,7 +22,7 @@ import json
 import math
 import re
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -32,6 +32,7 @@ from uuid import UUID, uuid5
 from pydantic import ValidationError
 
 from agnobet_api.sensor_ids import NAMESPACE, offline_sensor_id
+from agnobet_ingest import zeek_source
 from agnobet_schema import NetworkEvent, Origin, Provenance
 from agnobet_schema.models import NetworkEventKind, SensorKind, SourceRecord, TransportProtocol
 
@@ -103,6 +104,8 @@ class NormalizationResult:
     skipped: Counter[str] = field(default_factory=Counter)
     """Records of an event type outside the supported set (not errors)."""
     rejections: list[Rejection] = field(default_factory=list)
+    source_gaps: dict[str, str] = field(default_factory=dict)
+    """Streams whose log is gone, unreadable or shorter than the engine left it (B18)."""
 
     def merge(self, other: NormalizationResult) -> None:
         self.events += other.events
@@ -110,6 +113,7 @@ class NormalizationResult:
         self.duplicates += other.duplicates
         self.skipped.update(other.skipped)
         self.rejections += other.rejections
+        self.source_gaps.update(other.source_gaps)
 
 
 class _Reject(Exception):
@@ -258,6 +262,8 @@ def _build(
     event_type: str,
     record_id: str | None,
     fields: dict[str, Any],
+    *,
+    identity: str | None = None,
 ) -> NetworkEvent:
     source = SourceRecord(
         engine=engine,
@@ -278,7 +284,7 @@ def _build(
         produced_at=ctx.ingested_at,
     )
     return NetworkEvent(
-        id=_event_id(ctx, engine, log_file, digest),
+        id=_event_id(ctx, engine, identity or log_file, digest),
         sensor_id=sensor_id(engine),
         ingested_at=ctx.ingested_at,
         provenance=provenance,
@@ -292,9 +298,14 @@ def _normalize_file(
     ctx: NormalizeContext,
     engine: SensorKind,
     convert: Any,
+    *,
+    seen: set[str] | None = None,
+    identity: str | None = None,
 ) -> NormalizationResult:
+    """``seen`` and ``identity`` let the rotated pieces of one log count as that one log: the same
+    record keeps its id and is emitted once, whichever piece it is found in."""
     result = NormalizationResult()
-    seen: set[str] = set()
+    seen = set() if seen is None else seen
     for number, line in _lines(path):
         result.records += 1
         digest = hashlib.sha256(line).hexdigest()
@@ -309,7 +320,17 @@ def _normalize_file(
                 continue
             event_type, record_id, fields = converted
             result.events.append(
-                _build(ctx, engine, path.name, number, digest, event_type, record_id, fields)
+                _build(
+                    ctx,
+                    engine,
+                    path.name,
+                    number,
+                    digest,
+                    event_type,
+                    record_id,
+                    fields,
+                    identity=identity,
+                )
             )
         except _Reject as rej:
             if rej.code.startswith("unsupported:"):
@@ -416,11 +437,9 @@ def _zeek_converter(stream: str, uid_transport: dict[str, TransportProtocol]) ->
     return convert
 
 
-def _conn_transports(conn_log: Path) -> dict[str, TransportProtocol]:
+def _conn_transports(conn_logs: list[Path]) -> dict[str, TransportProtocol]:
     mapping: dict[str, TransportProtocol] = {}
-    if not conn_log.is_file():
-        return mapping
-    for _, line in _lines(conn_log):
+    for _, line in (row for path in conn_logs for row in _lines(path)):
         try:
             rec = _parse_line(line)
         except _Reject:
@@ -431,19 +450,47 @@ def _conn_transports(conn_log: Path) -> dict[str, TransportProtocol]:
     return mapping
 
 
-def normalize_zeek(log_dir: Path, ctx: NormalizeContext) -> NormalizationResult:
+def normalize_zeek(
+    log_dir: Path, ctx: NormalizeContext, recorded: Mapping[str, int] | None = None
+) -> NormalizationResult:
     """Normalise every supported Zeek log present in ``log_dir``. Logs Zeek did
-    not write (because the traffic had no such protocol) are simply absent."""
+    not write (because the traffic had no such protocol) are simply absent.
+
+    ``recorded`` is the engine's own line count per file. A log that is gone, unreadable or shorter
+    than that is named in ``source_gaps``; what can still be read is normalised as before."""
     total = NormalizationResult()
-    uid_transport = _conn_transports(log_dir / "conn.log")
+    files = {s: zeek_source.parts(log_dir, s) for s in zeek_source.STREAMS}
+    known = {p for paths in files.values() for p in paths}
     for path in sorted(log_dir.glob("*.log")):
-        stream = path.stem
-        if stream not in ZEEK_KINDS:
+        if path not in known:
             lines = sum(1 for _ in _lines(path))
             total.records += lines
-            total.skipped[f"zeek.{stream}"] += lines
-            continue
-        total.merge(
-            _normalize_file(path, ctx, SensorKind.ZEEK, _zeek_converter(stream, uid_transport))
+            total.skipped[f"zeek.{path.stem}"] += lines
+    try:
+        uid_transport = _conn_transports(files["conn"])
+    except OSError:
+        uid_transport = {}
+    read: dict[str, int | None] = {}
+    for stream, paths in files.items():
+        part, seen = NormalizationResult(), set[str]()
+        convert = _zeek_converter(stream, uid_transport)
+        try:
+            for path in paths:
+                part.merge(
+                    _normalize_file(
+                        path, ctx, SensorKind.ZEEK, convert, seen=seen, identity=f"{stream}.log"
+                    )
+                )
+        except OSError:
+            read[stream] = None
+        else:
+            read[stream] = part.records
+        total.merge(part)
+    for stream, paths in files.items():
+        others = sum(n or 0 for s, n in read.items() if s != stream)
+        found = zeek_source.judge(
+            stream, read[stream], files=len(paths), recorded=recorded, others=others
         )
+        if found.kind in zeek_source.FAULTS:
+            total.source_gaps[stream] = found.kind
     return total

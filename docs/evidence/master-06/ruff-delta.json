@@ -1,0 +1,345 @@
+{
+ "old": 9149,
+ "new": 9199,
+ "added": 50,
+ "removed": 0,
+ "addedByRule": {
+  "S101": 42,
+  "E501": 8
+ },
+ "addedByFile": {
+  "deploy/professional-live/test_zeek_source_health.py": 48,
+  "deploy/professional-live/test_build_runtime_modules.py": 2
+ },
+ "findings": [
+  {
+   "file": "deploy/professional-live/test_build_runtime_modules.py",
+   "rule": "S101",
+   "symbol": "test_the_package_carries_the_log_check_of_the_main_system",
+   "line": "assert \"agnobet\" not in {n.split(\".\")[0] for n in local_imports(ZEEK_SOURCE)}",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_build_runtime_modules.py",
+   "rule": "S101",
+   "symbol": "test_the_package_carries_the_log_check_of_the_main_system",
+   "line": "assert (tmp_path / \"zeek_source.py\").read_bytes() == ZEEK_SOURCE.read_bytes()",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "E501",
+   "symbol": "",
+   "line": "\"\"\"B18 in the Windows store: a lost Zeek connection log is reported beside the sensor's status, never as an alarm.",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "E501",
+   "symbol": "",
+   "line": "Recorded Zeek 9.0.2 output, temporary folders and a fake clock. No engine, WSL distribution or adapter is started.",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "E501",
+   "symbol": "Rig.analyse",
+   "line": "classification=\"lab_fixture\", suricata=recorded_suricata, zeek=recorded_zeek,",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "E501",
+   "symbol": "Rig.analyse",
+   "line": "out = ie.analyze_offline(_pcap(tmp_path), self.profile / \"engine_runs\", origin=\"lab_simulation\",",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "E501",
+   "symbol": "Rig.facts",
+   "line": "return ([e[\"id\"] for e in s.events], [g[\"id\"] for g in s.signals], sorted(s.incidents_by_id),",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "E501",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert (health[\"status\"], health[\"status_reason\"]) == (sensor[\"status\"], sensor[\"status_reason\"])",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "E501",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert (source[\"state\"], source[\"warning\"], source[\"outages\"], source[\"records\"]) == (\"missing\", True, 1, 0)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "E501",
+   "symbol": "test_an_update_answers_with_the_same_sensor_as_a_read",
+   "line": "SENSOR_ZEEK_902_ID, {\"expected_updated_at\": sensor[\"updated_at\"], \"description\": \"x\"}, ADMIN)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_locked_log_does_not_stop_the_start",
+   "line": "assert any(e[\"kind\"] == \"flow\" and e[\"engine\"] == \"zeek\" for e in rig.store.events)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_locked_log_does_not_stop_the_start",
+   "line": "assert rig.state() == \"ok\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_locked_log_does_not_stop_the_start",
+   "line": "assert rig.state() == \"unreadable\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_locked_log_does_not_stop_the_start",
+   "line": "assert rig.store.events",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert (health[\"status\"], health[\"status_reason\"]) == (sensor[\"status\"], sensor[\"status_reason\"])",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert (source[\"state\"], source[\"warning\"]) == (\"ok\", False)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert (source[\"state\"], source[\"warning\"], source[\"outages\"], source[\"records\"]) == (\"missing\", True, 1, 0)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert rig.facts() == before",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert rig.facts() == before  # nothing is loaded twice",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert rig.state() == \"interrupted\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert sensor[\"source_health\"][\"state\"] == \"ok\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert source[\"expected_records\"] == len(kept.splitlines())",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert source[\"last_ok_at\"] == \"2026-12-23T12:00:00Z\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_lost_log_is_reported_once_and_changes_nothing_else",
+   "line": "assert source[\"since\"] == \"2026-12-23T12:00:05Z\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_a_quiet_capture_is_waiting_not_missing",
+   "line": "assert (source[\"state\"], source[\"warning\"], source[\"last_ok_at\"]) == (\"waiting\", False, None)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_after_a_restart_the_loss_is_known_and_the_returning_log_is_loaded_once",
+   "line": "assert (source[\"state\"], source[\"warning\"]) == (\"missing\", True)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_after_a_restart_the_loss_is_known_and_the_returning_log_is_loaded_once",
+   "line": "assert len(rig.store.events) == len(whole[0]) - len(kept.splitlines())",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_after_a_restart_the_loss_is_known_and_the_returning_log_is_loaded_once",
+   "line": "assert rig.state() == \"ok\"",
+   "count": 2
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_after_a_restart_the_loss_is_known_and_the_returning_log_is_loaded_once",
+   "line": "assert sorted(e[\"id\"] for e in rig.store.events) == sorted(whole[0])",
+   "count": 2
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_after_a_restart_the_loss_is_known_and_the_returning_log_is_loaded_once",
+   "line": "assert source[\"last_ok_at\"] == \"2026-12-09T19:43:37Z\"  # when the engine ended",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_an_update_answers_with_the_same_sensor_as_a_read",
+   "line": "assert code == 200",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_an_update_answers_with_the_same_sensor_as_a_read",
+   "line": "assert updated == rig.store.sensor_get(SENSOR_ZEEK_902_ID, ADMIN)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_an_update_answers_with_the_same_sensor_as_a_read",
+   "line": "assert updated[\"source_health\"][\"state\"] == \"ok\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_no_zeek_or_no_run_or_disabled_is_not_a_fault",
+   "line": "assert \"source_health\" not in others[0]",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_no_zeek_or_no_run_or_disabled_is_not_a_fault",
+   "line": "assert (health[\"state\"], health[\"warning\"]) == (\"disabled\", False)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_no_zeek_or_no_run_or_disabled_is_not_a_fault",
+   "line": "assert others",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_no_zeek_or_no_run_or_disabled_is_not_a_fault",
+   "line": "assert rig.state() == \"not_configured\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_no_zeek_or_no_run_or_disabled_is_not_a_fault",
+   "line": "assert rig.state() == \"not_installed\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_roles_see_the_same_state_and_no_path",
+   "line": "assert \"engine_runs\" not in text",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_roles_see_the_same_state_and_no_path",
+   "line": "assert admin == analyst",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_roles_see_the_same_state_and_no_path",
+   "line": "assert admin[\"state\"] == \"missing\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_roles_see_the_same_state_and_no_path",
+   "line": "assert rig.store.sensor_get(SENSOR_ZEEK_902_ID, ADMIN)[\"source_health\"][\"state\"] == \"missing\"",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_roles_see_the_same_state_and_no_path",
+   "line": "assert rig.store.sensor_get(SENSOR_ZEEK_902_ID, ANALYST) is None",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_roles_see_the_same_state_and_no_path",
+   "line": "assert str(rig.profile) not in text",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_rotation_keeps_records_and_ids",
+   "line": "assert len(rig.store.events) == len(whole)",
+   "count": 1
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_rotation_keeps_records_and_ids",
+   "line": "assert rig.state() == \"ok\"",
+   "count": 2
+  },
+  {
+   "file": "deploy/professional-live/test_zeek_source_health.py",
+   "rule": "S101",
+   "symbol": "test_rotation_keeps_records_and_ids",
+   "line": "assert sorted(e[\"id\"] for e in rig.store.events) == whole",
+   "count": 1
+  }
+ ]
+}

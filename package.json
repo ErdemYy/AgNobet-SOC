@@ -2,7 +2,7 @@
   "name": "agnobet",
   "private": true,
   "description": "AğNöbet — Network Detection & Response platform (monorepo root).",
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=24"
   },

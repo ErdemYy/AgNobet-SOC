@@ -41,11 +41,12 @@ import java.util.regex.Pattern;
 public class MainActivity extends Activity {
     private static final String PREFS = "agnobet";
     private static final int DEFAULT_PORT = 47643;
+    private static final String HOME = "/command-center";
     private static final Pattern ADDRESS = Pattern.compile("^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})(?::(\\d{1,5}))?$");
-    private static final int BG = Color.rgb(5, 7, 13);
-    private static final int FG = Color.rgb(232, 234, 242);
-    private static final int MUTED = Color.rgb(154, 163, 184);
-    private static final int ACCENT = Color.rgb(91, 120, 255);
+    private static final int BG = Color.rgb(7, 12, 20);
+    private static final int FG = Color.rgb(238, 243, 248);
+    private static final int MUTED = Color.rgb(169, 196, 207);
+    private static final int ACCENT = Color.rgb(55, 198, 223);
 
     private WebView web;
     private String host;   // a.b.c.d:port
@@ -70,7 +71,7 @@ public class MainActivity extends Activity {
         destroyWeb();
         LinearLayout box = column();
         box.addView(text("AğNöbet tablet kurulumu", 26, FG, true));
-        box.addView(text("Bilgisayarda Yönetim → Tablet ile takip sayfasında köprüyü açın. Orada görünen adresi ve "
+        box.addView(text("Bilgisayarda Ayarlar → Tablet ile takip sayfasında köprüyü açın. Orada görünen adresi ve "
                 + "sertifika kodunu buraya girin. Tablet ve bilgisayar aynı Wi-Fi ağında olmalıdır.", 15, MUTED, false));
         if (problem != null) {
             box.addView(text(problem, 15, Color.rgb(255, 138, 138), false));
@@ -150,7 +151,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new Pinned());
         setContentView(web);
         hideSystemBars();
-        web.loadUrl("https://" + host + "/overview");
+        web.loadUrl("https://" + host + HOME);
     }
 
     private final class Pinned extends WebViewClient {
@@ -263,7 +264,7 @@ public class MainActivity extends Activity {
     private EditText field(String hint, int type) {
         EditText e = new EditText(this);
         e.setHint(hint);
-        e.setHintTextColor(Color.rgb(90, 98, 120));
+        e.setHintTextColor(Color.rgb(124, 150, 162));
         e.setTextColor(FG);
         e.setTextSize(20);
         e.setInputType(type);
@@ -276,7 +277,7 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(value);
         b.setAllCaps(false);
-        b.setTextColor(Color.WHITE);
+        b.setTextColor(Color.rgb(6, 20, 27));
         b.setBackgroundColor(ACCENT);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(420), ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(20);

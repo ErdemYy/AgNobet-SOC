@@ -1,22 +1,25 @@
+import { sourceNames } from "../source-names";
 import type { detectTr } from "./detect-tr";
 
 /** Phase 2B strings (behavioral detection signals), English. Mirrors `detect-tr.ts`. */
+import { DETECTOR_NAMES } from "../detector-names";
+
 export const detectEn: typeof detectTr = {
   detections: {
     metaTitle: "Detections",
     metaDescription: "Behavioral detection signals: evidence, thresholds and explanations.",
-    eyebrow: "04",
-    eyebrowLabel: "Behavioral detection",
     title: "Detection signals",
     lead:
       "Explainable hypotheses derived from normalized Suricata and Zeek observations. A signal is not a confirmed incident; it is a starting point for analyst review.",
-    notTelemetry: "Signals are detections that detectors derive from recorded Suricata and Zeek telemetry. Not every telemetry record is a detection; the records themselves are on the Telemetry screen.",
-    notIncident: "Signals are not incidents. There is no automatic blocking or incident creation in this phase.",
+    leadWindows: "Explainable signals from the live rules and from recorded engine runs. A signal is not a confirmed incident; it is a starting point for review.",
+    openTelemetry: "Open telemetry",
+    notTelemetry: "Not every telemetry record is a detection; the records themselves are on the Telemetry screen.",
+    notIncident: "A signal is not a confirmed incident. Nothing is blocked automatically; signals can open an incident for an analyst to review.",
     summary: {
       label: "Signal summary",
       total: "Total signals",
       lab: "From the lab",
-      derived: "From real recordings",
+      derived: sourceNames.en.derived,
       range: "Event-time range",
       lastDetected: "Last detection",
       recent: "Detectors active in the last 24 h",
@@ -24,14 +27,15 @@ export const detectEn: typeof detectTr = {
       bySeverity: "By severity",
     },
     severity: { info: "Info", low: "Low", medium: "Medium", high: "High", critical: "Critical" },
-    origin: { derived: "Real recording", lab_simulation: "Laboratory", live: "Live IDS", lab_live: "Virtual lab (isolated)", offline_replay: "Offline replay" },
+    origin: sourceNames.en,
     labBadge: "Laboratory / synthetic",
     labNote: "Laboratory signals come from synthetic test traffic; they are not evidence of real-world detection efficacy.",
     originNote: {
       live: "Live IDS alert from an authorised physical network capture.",
-      lab_live: "Raised from real packets in the isolated virtual lab (Npcap loopback). Not a physical network; never counted as a live detection.",
+      lab_live: "Raised from real packets in the isolated lab. Not a real network; never counted as a live detection.",
       offline_replay: "Raised from a replay of fixed recorded traffic. Never counted as a live detection.",
     },
+    otherDetector: "Other detector",
     detectors: {
       port_scan: "Port scanning",
       ssh_bruteforce: "SSH brute force",
@@ -39,6 +43,7 @@ export const detectEn: typeof detectTr = {
       dns_tunneling: "DNS tunneling",
       dga: "DGA-like DNS",
       outbound_transfer: "Unusual outbound transfer",
+      ...DETECTOR_NAMES.en,
       ids_signature: "Suricata signature match",
     },
     kind: {
@@ -49,6 +54,7 @@ export const detectEn: typeof detectTr = {
     },
     filters: {
       label: "Signal filters",
+      more: "More filters",
       detector: "Detector",
       severity: "Severity",
       origin: "Origin",
@@ -156,7 +162,13 @@ export const detectEn: typeof detectTr = {
       late: "Late observations",
       overflow: "Over cap",
       thresholds: "Thresholds (admins only)",
-      status: { enabled: "Enabled", disabled: "Disabled", not_deployed: "Not run yet" },
+      status: { enabled: "Enabled", disabled: "Disabled", not_deployed: "Not run yet", recorded_only: "Recorded runs only" },
+      method: "Rule-based analysis",
+      methodNote: "These detectors run documented rules and thresholds. Research models stay in shadow mode and raise no signals; no AI analysis is used here.",
+      details: "Technical details",
+      recordedTitle: "Rules for recorded runs",
+      recordedLead: "These rules only read stored Suricata and Zeek runs; they do not watch live traffic and raise no live alerts. The live detectors are in the coverage table above.",
+      recordedRuns: "Records read",
       worker: "Detection worker",
       workerState: { active: "Running", idle: "Idle", never_run: "Never run" },
       lastCheckpoint: "Last checkpoint",

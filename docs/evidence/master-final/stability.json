@@ -1,0 +1,4720 @@
+{
+ "mode": "stability",
+ "label": "TEST / OFFLINE, no capture",
+ "version": "2.0.0-rc.5",
+ "startSeconds": 2.01,
+ "minutes": [
+  8.0,
+  17.0,
+  8.0
+ ],
+ "phases": {
+  "idle": {
+   "samples": 48,
+   "launcher": {
+    "corePercent": {
+     "first": 4.03,
+     "last": 0.16,
+     "p50": 0.47,
+     "max": 4.03
+    },
+    "machinePercent": {
+     "first": 0.25,
+     "last": 0.01,
+     "p50": 0.03,
+     "max": 0.25
+    },
+    "workingMiB": {
+     "first": 36.7,
+     "last": 36.8,
+     "p50": 36.7,
+     "max": 37.1
+    },
+    "privateMiB": {
+     "first": 24.1,
+     "last": 24.5,
+     "p50": 24.5,
+     "max": 24.5
+    },
+    "handles": {
+     "first": 262,
+     "last": 263,
+     "p50": 263,
+     "max": 264
+    },
+    "threads": {
+     "first": 12,
+     "last": 10,
+     "p50": 11,
+     "max": 14
+    }
+   },
+   "web": {
+    "corePercent": {
+     "first": 6.98,
+     "last": 0.16,
+     "p50": 0.47,
+     "max": 6.98
+    },
+    "machinePercent": {
+     "first": 0.44,
+     "last": 0.01,
+     "p50": 0.03,
+     "max": 0.44
+    },
+    "workingMiB": {
+     "first": 116.9,
+     "last": 98.6,
+     "p50": 98.0,
+     "max": 117.2
+    },
+    "privateMiB": {
+     "first": 122.8,
+     "last": 103.6,
+     "p50": 102.9,
+     "max": 123.3
+    },
+    "handles": {
+     "first": 237,
+     "last": 236,
+     "p50": 235,
+     "max": 238
+    },
+    "threads": {
+     "first": 16,
+     "last": 12,
+     "p50": 12,
+     "max": 16
+    }
+   },
+   "machineCpuPercent": 9.1,
+   "answersMs": {
+    "/api/v1/live/snapshot?view=runtime-v2": {
+     "n": 48,
+     "p50": 20.29,
+     "p95": 28.23,
+     "max": 28.75
+    },
+    "/api/v1/windows/ids": {
+     "n": 48,
+     "p50": 15.05,
+     "p95": 16.48,
+     "max": 22.6
+    },
+    "/api/v1/windows/live": {
+     "n": 48,
+     "p50": 15.2,
+     "p95": 27.31,
+     "max": 28.33
+    },
+    "/api/v1/windows/ids/alerts?source=lab_live": {
+     "n": 48,
+     "p50": 15.51,
+     "p95": 16.93,
+     "max": 27.74
+    }
+   }
+  },
+  "load": {
+   "samples": 102,
+   "launcher": {
+    "corePercent": {
+     "first": 2.95,
+     "last": 1.71,
+     "p50": 2.49,
+     "max": 3.73
+    },
+    "machinePercent": {
+     "first": 0.18,
+     "last": 0.11,
+     "p50": 0.16,
+     "max": 0.23
+    },
+    "workingMiB": {
+     "first": 37.0,
+     "last": 38.9,
+     "p50": 37.9,
+     "max": 39.1
+    },
+    "privateMiB": {
+     "first": 24.9,
+     "last": 29.7,
+     "p50": 28.1,
+     "max": 29.7
+    },
+    "handles": {
+     "first": 278,
+     "last": 278,
+     "p50": 278,
+     "max": 280
+    },
+    "threads": {
+     "first": 13,
+     "last": 13,
+     "p50": 13,
+     "max": 13
+    }
+   },
+   "web": {
+    "corePercent": {
+     "first": 0.62,
+     "last": 0.62,
+     "p50": 1.09,
+     "max": 2.64
+    },
+    "machinePercent": {
+     "first": 0.04,
+     "last": 0.04,
+     "p50": 0.07,
+     "max": 0.16
+    },
+    "workingMiB": {
+     "first": 99.9,
+     "last": 86.1,
+     "p50": 88.3,
+     "max": 99.9
+    },
+    "privateMiB": {
+     "first": 104.8,
+     "last": 102.2,
+     "p50": 102.9,
+     "max": 105.1
+    },
+    "handles": {
+     "first": 236,
+     "last": 236,
+     "p50": 236,
+     "max": 237
+    },
+    "threads": {
+     "first": 12,
+     "last": 12,
+     "p50": 12,
+     "max": 14
+    }
+   },
+   "machineCpuPercent": 15.8,
+   "answersMs": {
+    "/api/v1/live/snapshot?view=runtime-v2": {
+     "n": 102,
+     "p50": 10.58,
+     "p95": 30.85,
+     "max": 39.08
+    },
+    "/api/v1/windows/ids": {
+     "n": 102,
+     "p50": 5.5,
+     "p95": 29.08,
+     "max": 36.7
+    },
+    "/api/v1/windows/live": {
+     "n": 102,
+     "p50": 10.4,
+     "p95": 29.72,
+     "max": 36.1
+    },
+    "/api/v1/windows/ids/alerts?source=lab_live": {
+     "n": 102,
+     "p50": 4.3,
+     "p95": 25.83,
+     "max": 28.94
+    }
+   }
+  },
+  "rest": {
+   "samples": 48,
+   "launcher": {
+    "corePercent": {
+     "first": 1.4,
+     "last": 0.78,
+     "p50": 0.47,
+     "max": 2.02
+    },
+    "machinePercent": {
+     "first": 0.09,
+     "last": 0.05,
+     "p50": 0.03,
+     "max": 0.13
+    },
+    "workingMiB": {
+     "first": 38.9,
+     "last": 38.5,
+     "p50": 38.4,
+     "max": 39.0
+    },
+    "privateMiB": {
+     "first": 29.6,
+     "last": 29.1,
+     "p50": 29.1,
+     "max": 29.6
+    },
+    "handles": {
+     "first": 266,
+     "last": 268,
+     "p50": 268,
+     "max": 268
+    },
+    "threads": {
+     "first": 10,
+     "last": 10,
+     "p50": 10,
+     "max": 10
+    }
+   },
+   "web": {
+    "corePercent": {
+     "first": 0.16,
+     "last": 0.16,
+     "p50": 0.31,
+     "max": 1.09
+    },
+    "machinePercent": {
+     "first": 0.01,
+     "last": 0.01,
+     "p50": 0.02,
+     "max": 0.07
+    },
+    "workingMiB": {
+     "first": 86.4,
+     "last": 86.0,
+     "p50": 86.4,
+     "max": 87.9
+    },
+    "privateMiB": {
+     "first": 102.3,
+     "last": 101.9,
+     "p50": 102.9,
+     "max": 105.3
+    },
+    "handles": {
+     "first": 236,
+     "last": 236,
+     "p50": 236,
+     "max": 237
+    },
+    "threads": {
+     "first": 12,
+     "last": 12,
+     "p50": 12,
+     "max": 12
+    }
+   },
+   "machineCpuPercent": 9.8,
+   "answersMs": {
+    "/api/v1/live/snapshot?view=runtime-v2": {
+     "n": 48,
+     "p50": 19.84,
+     "p95": 27.28,
+     "max": 27.99
+    },
+    "/api/v1/windows/ids": {
+     "n": 48,
+     "p50": 14.63,
+     "p95": 19.56,
+     "max": 24.54
+    },
+    "/api/v1/windows/live": {
+     "n": 48,
+     "p50": 15.12,
+     "p95": 25.35,
+     "max": 27.59
+    },
+    "/api/v1/windows/ids/alerts?source=lab_live": {
+     "n": 48,
+     "p50": 14.8,
+     "p95": 16.57,
+     "max": 25.99
+    }
+   }
+  }
+ },
+ "packetsInLastSession": 2244,
+ "logicalProcessors": 16,
+ "browserExit": 0,
+ "shutdown": 204,
+ "productExit": 0,
+ "stopSeconds": 0.56,
+ "page": {
+  "stream": {
+   "opened": 7,
+   "events": 1977,
+   "errors": 0,
+   "maxGapMs": 1051,
+   "last": 1994693.3999999985
+  },
+  "url": "/live",
+  "errors": [],
+  "external": 0,
+  "memory": [
+   {
+    "minute": 0.1,
+    "heapMiB": 4.4,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 1.1,
+    "heapMiB": 4.9,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 2.1,
+    "heapMiB": 5,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 3.1,
+    "heapMiB": 5,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 4.1,
+    "heapMiB": 5.1,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 5.1,
+    "heapMiB": 5.1,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 6.1,
+    "heapMiB": 5.2,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 7.1,
+    "heapMiB": 5.2,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 8.2,
+    "heapMiB": 5.9,
+    "nodes": 2326,
+    "listeners": 385
+   },
+   {
+    "minute": 9.2,
+    "heapMiB": 6.3,
+    "nodes": 2317,
+    "listeners": 385
+   },
+   {
+    "minute": 10.2,
+    "heapMiB": 6.4,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 11.2,
+    "heapMiB": 6.1,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 12.2,
+    "heapMiB": 6.2,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 13.2,
+    "heapMiB": 6.2,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 14.2,
+    "heapMiB": 6.2,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 15.2,
+    "heapMiB": 6.3,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 16.2,
+    "heapMiB": 6,
+    "nodes": 2326,
+    "listeners": 385
+   },
+   {
+    "minute": 17.2,
+    "heapMiB": 6.3,
+    "nodes": 2317,
+    "listeners": 385
+   },
+   {
+    "minute": 18.2,
+    "heapMiB": 6.4,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 19.2,
+    "heapMiB": 6.4,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 20.2,
+    "heapMiB": 6.5,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 21.2,
+    "heapMiB": 6.5,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 22.2,
+    "heapMiB": 6.5,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 23.2,
+    "heapMiB": 6.6,
+    "nodes": 2309,
+    "listeners": 385
+   },
+   {
+    "minute": 24.3,
+    "heapMiB": 6.3,
+    "nodes": 2327,
+    "listeners": 385
+   },
+   {
+    "minute": 25.3,
+    "heapMiB": 6.2,
+    "nodes": 1860,
+    "listeners": 375
+   },
+   {
+    "minute": 26.3,
+    "heapMiB": 6.2,
+    "nodes": 1860,
+    "listeners": 375
+   },
+   {
+    "minute": 27.3,
+    "heapMiB": 5.8,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 28.3,
+    "heapMiB": 5.8,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 29.3,
+    "heapMiB": 5.8,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 30.3,
+    "heapMiB": 5.8,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 31.3,
+    "heapMiB": 5.8,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 32.3,
+    "heapMiB": 5.8,
+    "nodes": 1267,
+    "listeners": 367
+   },
+   {
+    "minute": 33.2,
+    "heapMiB": 5.8,
+    "nodes": 1267,
+    "listeners": 367
+   }
+  ]
+ },
+ "minutesMeasured": 33.3,
+ "ok": true,
+ "series": [
+  {
+   "phase": "idle",
+   "minute": 0.2,
+   "launcher": {
+    "corePercent": 4.03,
+    "machinePercent": 0.25,
+    "workingMiB": 36.7,
+    "privateMiB": 24.1,
+    "handles": 262,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 6.98,
+    "machinePercent": 0.44,
+    "workingMiB": 116.9,
+    "privateMiB": 122.8,
+    "handles": 237,
+    "threads": 16
+   },
+   "machineCpuPercent": 14.6
+  },
+  {
+   "phase": "idle",
+   "minute": 0.37,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 36.7,
+    "privateMiB": 24.1,
+    "handles": 262,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 117.2,
+    "privateMiB": 123.3,
+    "handles": 237,
+    "threads": 16
+   },
+   "machineCpuPercent": 11.3
+  },
+  {
+   "phase": "idle",
+   "minute": 0.54,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 36.7,
+    "privateMiB": 24.1,
+    "handles": 263,
+    "threads": 14
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 91.3,
+    "privateMiB": 95.3,
+    "handles": 237,
+    "threads": 16
+   },
+   "machineCpuPercent": 12.5
+  },
+  {
+   "phase": "idle",
+   "minute": 0.71,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 36.7,
+    "privateMiB": 24.1,
+    "handles": 263,
+    "threads": 14
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 91.9,
+    "privateMiB": 96.6,
+    "handles": 237,
+    "threads": 16
+   },
+   "machineCpuPercent": 11.9
+  },
+  {
+   "phase": "idle",
+   "minute": 0.87,
+   "launcher": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 36.9,
+    "privateMiB": 24.4,
+    "handles": 263,
+    "threads": 14
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 92.4,
+    "privateMiB": 97.2,
+    "handles": 238,
+    "threads": 16
+   },
+   "machineCpuPercent": 17.7
+  },
+  {
+   "phase": "idle",
+   "minute": 1.04,
+   "launcher": {
+    "corePercent": 0.15,
+    "machinePercent": 0.01,
+    "workingMiB": 36.8,
+    "privateMiB": 24.3,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.46,
+    "machinePercent": 0.03,
+    "workingMiB": 92.7,
+    "privateMiB": 97.6,
+    "handles": 237,
+    "threads": 13
+   },
+   "machineCpuPercent": 10.4
+  },
+  {
+   "phase": "idle",
+   "minute": 1.21,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 36.9,
+    "privateMiB": 24.3,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 92.6,
+    "privateMiB": 97.0,
+    "handles": 237,
+    "threads": 13
+   },
+   "machineCpuPercent": 9.0
+  },
+  {
+   "phase": "idle",
+   "minute": 1.38,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 36.9,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 93.9,
+    "privateMiB": 99.0,
+    "handles": 237,
+    "threads": 13
+   },
+   "machineCpuPercent": 9.3
+  },
+  {
+   "phase": "idle",
+   "minute": 1.55,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 36.9,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 93.8,
+    "privateMiB": 98.2,
+    "handles": 237,
+    "threads": 13
+   },
+   "machineCpuPercent": 8.6
+  },
+  {
+   "phase": "idle",
+   "minute": 1.71,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 37.0,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 93.9,
+    "privateMiB": 98.0,
+    "handles": 237,
+    "threads": 13
+   },
+   "machineCpuPercent": 9.4
+  },
+  {
+   "phase": "idle",
+   "minute": 1.88,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 37.0,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 95.3,
+    "privateMiB": 99.7,
+    "handles": 237,
+    "threads": 13
+   },
+   "machineCpuPercent": 8.4
+  },
+  {
+   "phase": "idle",
+   "minute": 2.05,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 37.1,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 95.4,
+    "privateMiB": 100.1,
+    "handles": 237,
+    "threads": 13
+   },
+   "machineCpuPercent": 9.1
+  },
+  {
+   "phase": "idle",
+   "minute": 2.22,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 37.1,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 95.8,
+    "privateMiB": 100.1,
+    "handles": 237,
+    "threads": 13
+   },
+   "machineCpuPercent": 9.1
+  },
+  {
+   "phase": "idle",
+   "minute": 2.38,
+   "launcher": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 37.1,
+    "privateMiB": 24.5,
+    "handles": 262,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 96.4,
+    "privateMiB": 101.2,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.4
+  },
+  {
+   "phase": "idle",
+   "minute": 2.55,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 37.1,
+    "privateMiB": 24.5,
+    "handles": 262,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 96.9,
+    "privateMiB": 101.8,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.1
+  },
+  {
+   "phase": "idle",
+   "minute": 2.72,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 37.1,
+    "privateMiB": 24.5,
+    "handles": 262,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 97.0,
+    "privateMiB": 101.8,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.8
+  },
+  {
+   "phase": "idle",
+   "minute": 2.89,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 262,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 96.8,
+    "privateMiB": 102.8,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.0
+  },
+  {
+   "phase": "idle",
+   "minute": 3.05,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 97.3,
+    "privateMiB": 102.9,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.7
+  },
+  {
+   "phase": "idle",
+   "minute": 3.22,
+   "launcher": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 97.1,
+    "privateMiB": 101.6,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.0
+  },
+  {
+   "phase": "idle",
+   "minute": 3.39,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 97.1,
+    "privateMiB": 101.8,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.7
+  },
+  {
+   "phase": "idle",
+   "minute": 3.56,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 97.1,
+    "privateMiB": 101.4,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.7
+  },
+  {
+   "phase": "idle",
+   "minute": 3.73,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 97.7,
+    "privateMiB": 102.1,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.5
+  },
+  {
+   "phase": "idle",
+   "minute": 3.89,
+   "launcher": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 97.4,
+    "privateMiB": 102.3,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.3
+  },
+  {
+   "phase": "idle",
+   "minute": 4.06,
+   "launcher": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 98.1,
+    "privateMiB": 102.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.9
+  },
+  {
+   "phase": "idle",
+   "minute": 4.23,
+   "launcher": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 98.4,
+    "privateMiB": 103.4,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.2
+  },
+  {
+   "phase": "idle",
+   "minute": 4.4,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 264,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 97.8,
+    "privateMiB": 102.7,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.9
+  },
+  {
+   "phase": "idle",
+   "minute": 4.56,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 262,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 97.9,
+    "privateMiB": 102.5,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.6
+  },
+  {
+   "phase": "idle",
+   "minute": 4.73,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 262,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 98.5,
+    "privateMiB": 103.4,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.7
+  },
+  {
+   "phase": "idle",
+   "minute": 4.9,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 36.6,
+    "privateMiB": 24.5,
+    "handles": 262,
+    "threads": 11
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 98.1,
+    "privateMiB": 103.0,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.9
+  },
+  {
+   "phase": "idle",
+   "minute": 5.07,
+   "launcher": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 98.4,
+    "privateMiB": 103.6,
+    "handles": 235,
+    "threads": 15
+   },
+   "machineCpuPercent": 8.9
+  },
+  {
+   "phase": "idle",
+   "minute": 5.23,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 98.9,
+    "privateMiB": 104.0,
+    "handles": 235,
+    "threads": 15
+   },
+   "machineCpuPercent": 9.9
+  },
+  {
+   "phase": "idle",
+   "minute": 5.4,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 99.2,
+    "privateMiB": 104.6,
+    "handles": 236,
+    "threads": 15
+   },
+   "machineCpuPercent": 20.7
+  },
+  {
+   "phase": "idle",
+   "minute": 5.57,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 99.4,
+    "privateMiB": 104.6,
+    "handles": 235,
+    "threads": 15
+   },
+   "machineCpuPercent": 10.3
+  },
+  {
+   "phase": "idle",
+   "minute": 5.74,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 99.4,
+    "privateMiB": 104.5,
+    "handles": 235,
+    "threads": 15
+   },
+   "machineCpuPercent": 9.0
+  },
+  {
+   "phase": "idle",
+   "minute": 5.9,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 98.1,
+    "privateMiB": 102.8,
+    "handles": 235,
+    "threads": 15
+   },
+   "machineCpuPercent": 8.9
+  },
+  {
+   "phase": "idle",
+   "minute": 6.07,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 98.0,
+    "privateMiB": 102.9,
+    "handles": 235,
+    "threads": 15
+   },
+   "machineCpuPercent": 10.7
+  },
+  {
+   "phase": "idle",
+   "minute": 6.24,
+   "launcher": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 98.1,
+    "privateMiB": 102.9,
+    "handles": 235,
+    "threads": 15
+   },
+   "machineCpuPercent": 8.9
+  },
+  {
+   "phase": "idle",
+   "minute": 6.41,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 98.5,
+    "privateMiB": 103.4,
+    "handles": 235,
+    "threads": 15
+   },
+   "machineCpuPercent": 8.8
+  },
+  {
+   "phase": "idle",
+   "minute": 6.58,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 98.0,
+    "privateMiB": 102.8,
+    "handles": 235,
+    "threads": 15
+   },
+   "machineCpuPercent": 8.5
+  },
+  {
+   "phase": "idle",
+   "minute": 6.74,
+   "launcher": {
+    "corePercent": 1.71,
+    "machinePercent": 0.11,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 261,
+    "threads": 9
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 98.1,
+    "privateMiB": 102.9,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.0
+  },
+  {
+   "phase": "idle",
+   "minute": 6.91,
+   "launcher": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 36.7,
+    "privateMiB": 24.5,
+    "handles": 261,
+    "threads": 9
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 98.2,
+    "privateMiB": 103.2,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.2
+  },
+  {
+   "phase": "idle",
+   "minute": 7.08,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 36.8,
+    "privateMiB": 24.5,
+    "handles": 261,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 97.9,
+    "privateMiB": 102.9,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.1
+  },
+  {
+   "phase": "idle",
+   "minute": 7.25,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 36.8,
+    "privateMiB": 24.5,
+    "handles": 261,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 98.6,
+    "privateMiB": 103.7,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.7
+  },
+  {
+   "phase": "idle",
+   "minute": 7.41,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 36.8,
+    "privateMiB": 24.5,
+    "handles": 261,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 98.3,
+    "privateMiB": 103.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.1
+  },
+  {
+   "phase": "idle",
+   "minute": 7.58,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 36.8,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 98.9,
+    "privateMiB": 104.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.2
+  },
+  {
+   "phase": "idle",
+   "minute": 7.75,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 36.8,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 98.8,
+    "privateMiB": 103.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.4
+  },
+  {
+   "phase": "idle",
+   "minute": 7.92,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 36.8,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 98.4,
+    "privateMiB": 103.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 13.6
+  },
+  {
+   "phase": "idle",
+   "minute": 8.09,
+   "launcher": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 36.8,
+    "privateMiB": 24.5,
+    "handles": 263,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 98.6,
+    "privateMiB": 103.6,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 22.9
+  },
+  {
+   "phase": "load",
+   "minute": 8.25,
+   "launcher": {
+    "corePercent": 2.95,
+    "machinePercent": 0.18,
+    "workingMiB": 37.0,
+    "privateMiB": 24.9,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 99.9,
+    "privateMiB": 104.8,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 13.5
+  },
+  {
+   "phase": "load",
+   "minute": 8.42,
+   "launcher": {
+    "corePercent": 1.87,
+    "machinePercent": 0.12,
+    "workingMiB": 37.3,
+    "privateMiB": 25.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 98.0,
+    "privateMiB": 102.6,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 33.8
+  },
+  {
+   "phase": "load",
+   "minute": 8.59,
+   "launcher": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 37.4,
+    "privateMiB": 25.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.56,
+    "machinePercent": 0.1,
+    "workingMiB": 98.3,
+    "privateMiB": 103.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 31.0
+  },
+  {
+   "phase": "load",
+   "minute": 8.76,
+   "launcher": {
+    "corePercent": 2.64,
+    "machinePercent": 0.17,
+    "workingMiB": 37.6,
+    "privateMiB": 26.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 98.2,
+    "privateMiB": 102.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 16.9
+  },
+  {
+   "phase": "load",
+   "minute": 8.92,
+   "launcher": {
+    "corePercent": 1.56,
+    "machinePercent": 0.1,
+    "workingMiB": 37.9,
+    "privateMiB": 26.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.87,
+    "machinePercent": 0.12,
+    "workingMiB": 99.0,
+    "privateMiB": 103.8,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 18.1
+  },
+  {
+   "phase": "load",
+   "minute": 9.09,
+   "launcher": {
+    "corePercent": 2.17,
+    "machinePercent": 0.14,
+    "workingMiB": 38.1,
+    "privateMiB": 26.7,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 98.9,
+    "privateMiB": 103.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.7
+  },
+  {
+   "phase": "load",
+   "minute": 9.26,
+   "launcher": {
+    "corePercent": 3.58,
+    "machinePercent": 0.22,
+    "workingMiB": 38.2,
+    "privateMiB": 26.7,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 99.2,
+    "privateMiB": 104.9,
+    "handles": 237,
+    "threads": 12
+   },
+   "machineCpuPercent": 19.4
+  },
+  {
+   "phase": "load",
+   "minute": 9.43,
+   "launcher": {
+    "corePercent": 3.42,
+    "machinePercent": 0.21,
+    "workingMiB": 38.3,
+    "privateMiB": 26.7,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 99.8,
+    "privateMiB": 105.1,
+    "handles": 237,
+    "threads": 12
+   },
+   "machineCpuPercent": 23.7
+  },
+  {
+   "phase": "load",
+   "minute": 9.59,
+   "launcher": {
+    "corePercent": 2.34,
+    "machinePercent": 0.15,
+    "workingMiB": 38.3,
+    "privateMiB": 26.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.25,
+    "machinePercent": 0.08,
+    "workingMiB": 98.4,
+    "privateMiB": 103.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 22.9
+  },
+  {
+   "phase": "load",
+   "minute": 9.76,
+   "launcher": {
+    "corePercent": 3.73,
+    "machinePercent": 0.23,
+    "workingMiB": 38.5,
+    "privateMiB": 26.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.71,
+    "machinePercent": 0.11,
+    "workingMiB": 96.7,
+    "privateMiB": 101.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 30.1
+  },
+  {
+   "phase": "load",
+   "minute": 9.93,
+   "launcher": {
+    "corePercent": 3.58,
+    "machinePercent": 0.22,
+    "workingMiB": 38.5,
+    "privateMiB": 26.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 96.3,
+    "privateMiB": 101.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 31.8
+  },
+  {
+   "phase": "load",
+   "minute": 10.1,
+   "launcher": {
+    "corePercent": 1.86,
+    "machinePercent": 0.12,
+    "workingMiB": 38.6,
+    "privateMiB": 26.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.55,
+    "machinePercent": 0.1,
+    "workingMiB": 97.0,
+    "privateMiB": 102.3,
+    "handles": 236,
+    "threads": 14
+   },
+   "machineCpuPercent": 29.7
+  },
+  {
+   "phase": "load",
+   "minute": 10.26,
+   "launcher": {
+    "corePercent": 2.65,
+    "machinePercent": 0.17,
+    "workingMiB": 38.1,
+    "privateMiB": 26.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 97.6,
+    "privateMiB": 103.1,
+    "handles": 236,
+    "threads": 14
+   },
+   "machineCpuPercent": 31.7
+  },
+  {
+   "phase": "load",
+   "minute": 10.43,
+   "launcher": {
+    "corePercent": 2.8,
+    "machinePercent": 0.17,
+    "workingMiB": 38.1,
+    "privateMiB": 26.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.71,
+    "machinePercent": 0.11,
+    "workingMiB": 97.1,
+    "privateMiB": 103.3,
+    "handles": 236,
+    "threads": 14
+   },
+   "machineCpuPercent": 37.7
+  },
+  {
+   "phase": "load",
+   "minute": 10.6,
+   "launcher": {
+    "corePercent": 2.49,
+    "machinePercent": 0.16,
+    "workingMiB": 38.3,
+    "privateMiB": 26.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 97.8,
+    "privateMiB": 103.0,
+    "handles": 236,
+    "threads": 14
+   },
+   "machineCpuPercent": 35.6
+  },
+  {
+   "phase": "load",
+   "minute": 10.76,
+   "launcher": {
+    "corePercent": 2.8,
+    "machinePercent": 0.18,
+    "workingMiB": 38.4,
+    "privateMiB": 26.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 98.1,
+    "privateMiB": 103.7,
+    "handles": 236,
+    "threads": 14
+   },
+   "machineCpuPercent": 35.3
+  },
+  {
+   "phase": "load",
+   "minute": 10.93,
+   "launcher": {
+    "corePercent": 3.42,
+    "machinePercent": 0.21,
+    "workingMiB": 38.6,
+    "privateMiB": 26.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 96.1,
+    "privateMiB": 100.7,
+    "handles": 236,
+    "threads": 14
+   },
+   "machineCpuPercent": 35.1
+  },
+  {
+   "phase": "load",
+   "minute": 11.1,
+   "launcher": {
+    "corePercent": 1.86,
+    "machinePercent": 0.12,
+    "workingMiB": 38.7,
+    "privateMiB": 26.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 97.0,
+    "privateMiB": 101.6,
+    "handles": 236,
+    "threads": 14
+   },
+   "machineCpuPercent": 34.2
+  },
+  {
+   "phase": "load",
+   "minute": 11.27,
+   "launcher": {
+    "corePercent": 2.8,
+    "machinePercent": 0.17,
+    "workingMiB": 38.4,
+    "privateMiB": 26.0,
+    "handles": 276,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 2.64,
+    "machinePercent": 0.16,
+    "workingMiB": 97.3,
+    "privateMiB": 101.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 32.3
+  },
+  {
+   "phase": "load",
+   "minute": 11.44,
+   "launcher": {
+    "corePercent": 2.79,
+    "machinePercent": 0.17,
+    "workingMiB": 38.8,
+    "privateMiB": 26.6,
+    "handles": 276,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 97.4,
+    "privateMiB": 102.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 25.5
+  },
+  {
+   "phase": "load",
+   "minute": 11.6,
+   "launcher": {
+    "corePercent": 2.64,
+    "machinePercent": 0.16,
+    "workingMiB": 38.7,
+    "privateMiB": 26.5,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 97.7,
+    "privateMiB": 102.6,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 13.4
+  },
+  {
+   "phase": "load",
+   "minute": 11.77,
+   "launcher": {
+    "corePercent": 3.26,
+    "machinePercent": 0.2,
+    "workingMiB": 38.8,
+    "privateMiB": 26.5,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 96.9,
+    "privateMiB": 101.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 18.2
+  },
+  {
+   "phase": "load",
+   "minute": 11.94,
+   "launcher": {
+    "corePercent": 1.55,
+    "machinePercent": 0.1,
+    "workingMiB": 39.0,
+    "privateMiB": 26.7,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 97.5,
+    "privateMiB": 102.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.2
+  },
+  {
+   "phase": "load",
+   "minute": 12.11,
+   "launcher": {
+    "corePercent": 2.95,
+    "machinePercent": 0.18,
+    "workingMiB": 39.0,
+    "privateMiB": 27.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 98.8,
+    "privateMiB": 104.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 16.5
+  },
+  {
+   "phase": "load",
+   "minute": 12.27,
+   "launcher": {
+    "corePercent": 2.94,
+    "machinePercent": 0.18,
+    "workingMiB": 39.1,
+    "privateMiB": 27.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 2.01,
+    "machinePercent": 0.13,
+    "workingMiB": 96.6,
+    "privateMiB": 101.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 19.9
+  },
+  {
+   "phase": "load",
+   "minute": 12.44,
+   "launcher": {
+    "corePercent": 3.42,
+    "machinePercent": 0.21,
+    "workingMiB": 39.0,
+    "privateMiB": 27.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 96.4,
+    "privateMiB": 101.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.1
+  },
+  {
+   "phase": "load",
+   "minute": 12.61,
+   "launcher": {
+    "corePercent": 2.95,
+    "machinePercent": 0.18,
+    "workingMiB": 39.1,
+    "privateMiB": 27.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 97.4,
+    "privateMiB": 102.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.7
+  },
+  {
+   "phase": "load",
+   "minute": 12.78,
+   "launcher": {
+    "corePercent": 2.64,
+    "machinePercent": 0.16,
+    "workingMiB": 39.0,
+    "privateMiB": 27.6,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 96.7,
+    "privateMiB": 101.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 12.8
+  },
+  {
+   "phase": "load",
+   "minute": 12.95,
+   "launcher": {
+    "corePercent": 2.02,
+    "machinePercent": 0.13,
+    "workingMiB": 39.1,
+    "privateMiB": 27.6,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.71,
+    "machinePercent": 0.11,
+    "workingMiB": 98.3,
+    "privateMiB": 103.3,
+    "handles": 237,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.0
+  },
+  {
+   "phase": "load",
+   "minute": 13.11,
+   "launcher": {
+    "corePercent": 1.56,
+    "machinePercent": 0.1,
+    "workingMiB": 39.1,
+    "privateMiB": 27.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 97.7,
+    "privateMiB": 102.6,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.2
+  },
+  {
+   "phase": "load",
+   "minute": 13.28,
+   "launcher": {
+    "corePercent": 2.95,
+    "machinePercent": 0.18,
+    "workingMiB": 39.1,
+    "privateMiB": 27.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 98.4,
+    "privateMiB": 103.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.2
+  },
+  {
+   "phase": "load",
+   "minute": 13.45,
+   "launcher": {
+    "corePercent": 2.33,
+    "machinePercent": 0.15,
+    "workingMiB": 36.1,
+    "privateMiB": 27.7,
+    "handles": 276,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 88.7,
+    "privateMiB": 103.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.9
+  },
+  {
+   "phase": "load",
+   "minute": 13.62,
+   "launcher": {
+    "corePercent": 3.26,
+    "machinePercent": 0.2,
+    "workingMiB": 36.2,
+    "privateMiB": 27.7,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 2.17,
+    "machinePercent": 0.14,
+    "workingMiB": 85.6,
+    "privateMiB": 100.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 20.8
+  },
+  {
+   "phase": "load",
+   "minute": 13.78,
+   "launcher": {
+    "corePercent": 2.02,
+    "machinePercent": 0.13,
+    "workingMiB": 36.3,
+    "privateMiB": 27.7,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 87.1,
+    "privateMiB": 102.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.5
+  },
+  {
+   "phase": "load",
+   "minute": 13.95,
+   "launcher": {
+    "corePercent": 2.33,
+    "machinePercent": 0.15,
+    "workingMiB": 36.2,
+    "privateMiB": 26.9,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 86.1,
+    "privateMiB": 101.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 13.1
+  },
+  {
+   "phase": "load",
+   "minute": 14.12,
+   "launcher": {
+    "corePercent": 3.26,
+    "machinePercent": 0.2,
+    "workingMiB": 36.4,
+    "privateMiB": 27.0,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 87.2,
+    "privateMiB": 102.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.8
+  },
+  {
+   "phase": "load",
+   "minute": 14.29,
+   "launcher": {
+    "corePercent": 3.27,
+    "machinePercent": 0.2,
+    "workingMiB": 36.6,
+    "privateMiB": 27.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 87.9,
+    "privateMiB": 102.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 23.3
+  },
+  {
+   "phase": "load",
+   "minute": 14.45,
+   "launcher": {
+    "corePercent": 3.27,
+    "machinePercent": 0.2,
+    "workingMiB": 36.7,
+    "privateMiB": 27.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 88.1,
+    "privateMiB": 103.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 21.1
+  },
+  {
+   "phase": "load",
+   "minute": 14.62,
+   "launcher": {
+    "corePercent": 2.33,
+    "machinePercent": 0.15,
+    "workingMiB": 36.6,
+    "privateMiB": 27.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 88.5,
+    "privateMiB": 103.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.6
+  },
+  {
+   "phase": "load",
+   "minute": 14.79,
+   "launcher": {
+    "corePercent": 3.42,
+    "machinePercent": 0.21,
+    "workingMiB": 36.8,
+    "privateMiB": 27.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 88.4,
+    "privateMiB": 103.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 21.6
+  },
+  {
+   "phase": "load",
+   "minute": 14.96,
+   "launcher": {
+    "corePercent": 2.02,
+    "machinePercent": 0.13,
+    "workingMiB": 36.8,
+    "privateMiB": 27.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 89.0,
+    "privateMiB": 104.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.3
+  },
+  {
+   "phase": "load",
+   "minute": 15.12,
+   "launcher": {
+    "corePercent": 2.49,
+    "machinePercent": 0.16,
+    "workingMiB": 36.5,
+    "privateMiB": 27.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 85.9,
+    "privateMiB": 100.4,
+    "handles": 235,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.3
+  },
+  {
+   "phase": "load",
+   "minute": 15.29,
+   "launcher": {
+    "corePercent": 2.64,
+    "machinePercent": 0.17,
+    "workingMiB": 36.5,
+    "privateMiB": 27.1,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.87,
+    "machinePercent": 0.12,
+    "workingMiB": 87.1,
+    "privateMiB": 101.8,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 20.9
+  },
+  {
+   "phase": "load",
+   "minute": 15.46,
+   "launcher": {
+    "corePercent": 2.96,
+    "machinePercent": 0.18,
+    "workingMiB": 36.6,
+    "privateMiB": 27.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 86.6,
+    "privateMiB": 101.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 19.4
+  },
+  {
+   "phase": "load",
+   "minute": 15.63,
+   "launcher": {
+    "corePercent": 3.1,
+    "machinePercent": 0.19,
+    "workingMiB": 36.7,
+    "privateMiB": 27.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 87.3,
+    "privateMiB": 102.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 18.1
+  },
+  {
+   "phase": "load",
+   "minute": 15.79,
+   "launcher": {
+    "corePercent": 2.49,
+    "machinePercent": 0.16,
+    "workingMiB": 36.6,
+    "privateMiB": 27.1,
+    "handles": 276,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 2.02,
+    "machinePercent": 0.13,
+    "workingMiB": 88.0,
+    "privateMiB": 102.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 22.1
+  },
+  {
+   "phase": "load",
+   "minute": 15.96,
+   "launcher": {
+    "corePercent": 2.02,
+    "machinePercent": 0.13,
+    "workingMiB": 36.8,
+    "privateMiB": 27.2,
+    "handles": 276,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 87.5,
+    "privateMiB": 102.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 13.6
+  },
+  {
+   "phase": "load",
+   "minute": 16.13,
+   "launcher": {
+    "corePercent": 1.86,
+    "machinePercent": 0.12,
+    "workingMiB": 36.4,
+    "privateMiB": 26.8,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.55,
+    "machinePercent": 0.1,
+    "workingMiB": 88.7,
+    "privateMiB": 103.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.9
+  },
+  {
+   "phase": "load",
+   "minute": 16.3,
+   "launcher": {
+    "corePercent": 2.79,
+    "machinePercent": 0.17,
+    "workingMiB": 36.7,
+    "privateMiB": 27.1,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 88.4,
+    "privateMiB": 104.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.8
+  },
+  {
+   "phase": "load",
+   "minute": 16.46,
+   "launcher": {
+    "corePercent": 3.27,
+    "machinePercent": 0.2,
+    "workingMiB": 37.1,
+    "privateMiB": 28.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.56,
+    "machinePercent": 0.1,
+    "workingMiB": 85.8,
+    "privateMiB": 100.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.3
+  },
+  {
+   "phase": "load",
+   "minute": 16.63,
+   "launcher": {
+    "corePercent": 2.48,
+    "machinePercent": 0.16,
+    "workingMiB": 37.4,
+    "privateMiB": 28.2,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 2.02,
+    "machinePercent": 0.13,
+    "workingMiB": 87.0,
+    "privateMiB": 102.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.6
+  },
+  {
+   "phase": "load",
+   "minute": 16.8,
+   "launcher": {
+    "corePercent": 3.57,
+    "machinePercent": 0.22,
+    "workingMiB": 37.6,
+    "privateMiB": 28.4,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 86.5,
+    "privateMiB": 101.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 16.2
+  },
+  {
+   "phase": "load",
+   "minute": 16.97,
+   "launcher": {
+    "corePercent": 2.95,
+    "machinePercent": 0.18,
+    "workingMiB": 38.0,
+    "privateMiB": 28.6,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 87.5,
+    "privateMiB": 102.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.1
+  },
+  {
+   "phase": "load",
+   "minute": 17.13,
+   "launcher": {
+    "corePercent": 1.86,
+    "machinePercent": 0.12,
+    "workingMiB": 38.3,
+    "privateMiB": 28.7,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 88.2,
+    "privateMiB": 102.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.7
+  },
+  {
+   "phase": "load",
+   "minute": 17.3,
+   "launcher": {
+    "corePercent": 3.26,
+    "machinePercent": 0.2,
+    "workingMiB": 37.8,
+    "privateMiB": 28.1,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 88.7,
+    "privateMiB": 103.4,
+    "handles": 237,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.9
+  },
+  {
+   "phase": "load",
+   "minute": 17.47,
+   "launcher": {
+    "corePercent": 2.65,
+    "machinePercent": 0.17,
+    "workingMiB": 37.9,
+    "privateMiB": 28.1,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 88.8,
+    "privateMiB": 103.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.1
+  },
+  {
+   "phase": "load",
+   "minute": 17.64,
+   "launcher": {
+    "corePercent": 2.48,
+    "machinePercent": 0.16,
+    "workingMiB": 37.8,
+    "privateMiB": 28.0,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 89.1,
+    "privateMiB": 104.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.6
+  },
+  {
+   "phase": "load",
+   "minute": 17.81,
+   "launcher": {
+    "corePercent": 3.1,
+    "machinePercent": 0.19,
+    "workingMiB": 38.0,
+    "privateMiB": 28.2,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.55,
+    "machinePercent": 0.1,
+    "workingMiB": 89.4,
+    "privateMiB": 104.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.0
+  },
+  {
+   "phase": "load",
+   "minute": 17.97,
+   "launcher": {
+    "corePercent": 2.95,
+    "machinePercent": 0.18,
+    "workingMiB": 38.0,
+    "privateMiB": 28.2,
+    "handles": 278,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 86.8,
+    "privateMiB": 101.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.7
+  },
+  {
+   "phase": "load",
+   "minute": 18.14,
+   "launcher": {
+    "corePercent": 2.49,
+    "machinePercent": 0.16,
+    "workingMiB": 38.0,
+    "privateMiB": 28.1,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 87.5,
+    "privateMiB": 102.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.6
+  },
+  {
+   "phase": "load",
+   "minute": 18.31,
+   "launcher": {
+    "corePercent": 3.26,
+    "machinePercent": 0.2,
+    "workingMiB": 38.2,
+    "privateMiB": 28.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 87.8,
+    "privateMiB": 102.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.6
+  },
+  {
+   "phase": "load",
+   "minute": 18.48,
+   "launcher": {
+    "corePercent": 2.49,
+    "machinePercent": 0.16,
+    "workingMiB": 32.3,
+    "privateMiB": 29.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 87.5,
+    "privateMiB": 102.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 16.6
+  },
+  {
+   "phase": "load",
+   "minute": 18.64,
+   "launcher": {
+    "corePercent": 2.18,
+    "machinePercent": 0.14,
+    "workingMiB": 32.3,
+    "privateMiB": 29.2,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 87.8,
+    "privateMiB": 103.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 12.9
+  },
+  {
+   "phase": "load",
+   "minute": 18.81,
+   "launcher": {
+    "corePercent": 2.8,
+    "machinePercent": 0.17,
+    "workingMiB": 32.1,
+    "privateMiB": 29.2,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 87.3,
+    "privateMiB": 103.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 20.6
+  },
+  {
+   "phase": "load",
+   "minute": 18.98,
+   "launcher": {
+    "corePercent": 1.71,
+    "machinePercent": 0.11,
+    "workingMiB": 32.0,
+    "privateMiB": 28.8,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 88.4,
+    "privateMiB": 104.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 20.0
+  },
+  {
+   "phase": "load",
+   "minute": 19.15,
+   "launcher": {
+    "corePercent": 2.33,
+    "machinePercent": 0.15,
+    "workingMiB": 32.3,
+    "privateMiB": 29.1,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 89.0,
+    "privateMiB": 104.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 12.8
+  },
+  {
+   "phase": "load",
+   "minute": 19.31,
+   "launcher": {
+    "corePercent": 2.64,
+    "machinePercent": 0.16,
+    "workingMiB": 32.5,
+    "privateMiB": 29.2,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 86.3,
+    "privateMiB": 102.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.1
+  },
+  {
+   "phase": "load",
+   "minute": 19.48,
+   "launcher": {
+    "corePercent": 1.56,
+    "machinePercent": 0.1,
+    "workingMiB": 32.1,
+    "privateMiB": 28.9,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 87.5,
+    "privateMiB": 103.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.7
+  },
+  {
+   "phase": "load",
+   "minute": 19.65,
+   "launcher": {
+    "corePercent": 1.86,
+    "machinePercent": 0.12,
+    "workingMiB": 32.5,
+    "privateMiB": 29.2,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.39,
+    "machinePercent": 0.09,
+    "workingMiB": 85.9,
+    "privateMiB": 100.8,
+    "handles": 237,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.3
+  },
+  {
+   "phase": "load",
+   "minute": 19.82,
+   "launcher": {
+    "corePercent": 3.11,
+    "machinePercent": 0.19,
+    "workingMiB": 32.6,
+    "privateMiB": 29.6,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 87.4,
+    "privateMiB": 102.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 13.5
+  },
+  {
+   "phase": "load",
+   "minute": 19.99,
+   "launcher": {
+    "corePercent": 1.7,
+    "machinePercent": 0.11,
+    "workingMiB": 32.9,
+    "privateMiB": 29.7,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 87.2,
+    "privateMiB": 101.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.6
+  },
+  {
+   "phase": "load",
+   "minute": 20.15,
+   "launcher": {
+    "corePercent": 1.86,
+    "machinePercent": 0.12,
+    "workingMiB": 32.4,
+    "privateMiB": 29.0,
+    "handles": 278,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 88.0,
+    "privateMiB": 103.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.6
+  },
+  {
+   "phase": "load",
+   "minute": 20.32,
+   "launcher": {
+    "corePercent": 3.11,
+    "machinePercent": 0.19,
+    "workingMiB": 32.7,
+    "privateMiB": 29.3,
+    "handles": 278,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 88.6,
+    "privateMiB": 104.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 16.8
+  },
+  {
+   "phase": "load",
+   "minute": 20.49,
+   "launcher": {
+    "corePercent": 1.86,
+    "machinePercent": 0.12,
+    "workingMiB": 32.6,
+    "privateMiB": 29.3,
+    "handles": 278,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 88.4,
+    "privateMiB": 103.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.7
+  },
+  {
+   "phase": "load",
+   "minute": 20.66,
+   "launcher": {
+    "corePercent": 2.48,
+    "machinePercent": 0.15,
+    "workingMiB": 33.1,
+    "privateMiB": 29.6,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 88.9,
+    "privateMiB": 104.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.5
+  },
+  {
+   "phase": "load",
+   "minute": 20.82,
+   "launcher": {
+    "corePercent": 2.95,
+    "machinePercent": 0.18,
+    "workingMiB": 32.7,
+    "privateMiB": 29.4,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 87.0,
+    "privateMiB": 103.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 19.5
+  },
+  {
+   "phase": "load",
+   "minute": 20.99,
+   "launcher": {
+    "corePercent": 3.27,
+    "machinePercent": 0.2,
+    "workingMiB": 33.0,
+    "privateMiB": 29.6,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 87.6,
+    "privateMiB": 103.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.4
+  },
+  {
+   "phase": "load",
+   "minute": 21.16,
+   "launcher": {
+    "corePercent": 1.7,
+    "machinePercent": 0.11,
+    "workingMiB": 32.9,
+    "privateMiB": 29.6,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.39,
+    "machinePercent": 0.09,
+    "workingMiB": 87.9,
+    "privateMiB": 104.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.8
+  },
+  {
+   "phase": "load",
+   "minute": 21.33,
+   "launcher": {
+    "corePercent": 2.18,
+    "machinePercent": 0.14,
+    "workingMiB": 33.1,
+    "privateMiB": 29.7,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.87,
+    "machinePercent": 0.12,
+    "workingMiB": 86.5,
+    "privateMiB": 101.4,
+    "handles": 237,
+    "threads": 12
+   },
+   "machineCpuPercent": 15.8
+  },
+  {
+   "phase": "load",
+   "minute": 21.5,
+   "launcher": {
+    "corePercent": 2.02,
+    "machinePercent": 0.13,
+    "workingMiB": 33.3,
+    "privateMiB": 29.7,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 88.3,
+    "privateMiB": 103.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 19.4
+  },
+  {
+   "phase": "load",
+   "minute": 21.66,
+   "launcher": {
+    "corePercent": 2.79,
+    "machinePercent": 0.17,
+    "workingMiB": 33.2,
+    "privateMiB": 29.7,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 88.6,
+    "privateMiB": 103.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.6
+  },
+  {
+   "phase": "load",
+   "minute": 21.83,
+   "launcher": {
+    "corePercent": 2.48,
+    "machinePercent": 0.16,
+    "workingMiB": 32.9,
+    "privateMiB": 29.3,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 88.9,
+    "privateMiB": 104.5,
+    "handles": 237,
+    "threads": 12
+   },
+   "machineCpuPercent": 18.0
+  },
+  {
+   "phase": "load",
+   "minute": 22.0,
+   "launcher": {
+    "corePercent": 1.71,
+    "machinePercent": 0.11,
+    "workingMiB": 33.3,
+    "privateMiB": 29.7,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 89.3,
+    "privateMiB": 104.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.8
+  },
+  {
+   "phase": "load",
+   "minute": 22.17,
+   "launcher": {
+    "corePercent": 2.17,
+    "machinePercent": 0.14,
+    "workingMiB": 32.6,
+    "privateMiB": 29.0,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 87.2,
+    "privateMiB": 103.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 18.6
+  },
+  {
+   "phase": "load",
+   "minute": 22.33,
+   "launcher": {
+    "corePercent": 2.17,
+    "machinePercent": 0.14,
+    "workingMiB": 38.8,
+    "privateMiB": 29.6,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.55,
+    "machinePercent": 0.1,
+    "workingMiB": 87.1,
+    "privateMiB": 102.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.6
+  },
+  {
+   "phase": "load",
+   "minute": 22.5,
+   "launcher": {
+    "corePercent": 3.57,
+    "machinePercent": 0.22,
+    "workingMiB": 38.2,
+    "privateMiB": 28.7,
+    "handles": 276,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 1.55,
+    "machinePercent": 0.1,
+    "workingMiB": 87.3,
+    "privateMiB": 102.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.8
+  },
+  {
+   "phase": "load",
+   "minute": 22.67,
+   "launcher": {
+    "corePercent": 2.33,
+    "machinePercent": 0.15,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 87.6,
+    "privateMiB": 102.6,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 13.6
+  },
+  {
+   "phase": "load",
+   "minute": 22.84,
+   "launcher": {
+    "corePercent": 3.42,
+    "machinePercent": 0.21,
+    "workingMiB": 38.0,
+    "privateMiB": 28.7,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 88.0,
+    "privateMiB": 102.8,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 19.7
+  },
+  {
+   "phase": "load",
+   "minute": 23.01,
+   "launcher": {
+    "corePercent": 2.32,
+    "machinePercent": 0.15,
+    "workingMiB": 38.5,
+    "privateMiB": 29.2,
+    "handles": 276,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.08,
+    "machinePercent": 0.07,
+    "workingMiB": 88.3,
+    "privateMiB": 103.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 19.7
+  },
+  {
+   "phase": "load",
+   "minute": 23.17,
+   "launcher": {
+    "corePercent": 1.72,
+    "machinePercent": 0.11,
+    "workingMiB": 38.6,
+    "privateMiB": 29.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 88.2,
+    "privateMiB": 103.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 20.5
+  },
+  {
+   "phase": "load",
+   "minute": 23.34,
+   "launcher": {
+    "corePercent": 2.02,
+    "machinePercent": 0.13,
+    "workingMiB": 38.4,
+    "privateMiB": 29.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.55,
+    "machinePercent": 0.1,
+    "workingMiB": 89.2,
+    "privateMiB": 104.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 22.3
+  },
+  {
+   "phase": "load",
+   "minute": 23.51,
+   "launcher": {
+    "corePercent": 2.48,
+    "machinePercent": 0.16,
+    "workingMiB": 38.1,
+    "privateMiB": 28.9,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 84.5,
+    "privateMiB": 100.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 19.8
+  },
+  {
+   "phase": "load",
+   "minute": 23.68,
+   "launcher": {
+    "corePercent": 2.32,
+    "machinePercent": 0.15,
+    "workingMiB": 38.4,
+    "privateMiB": 29.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 85.3,
+    "privateMiB": 102.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 12.2
+  },
+  {
+   "phase": "load",
+   "minute": 23.84,
+   "launcher": {
+    "corePercent": 1.55,
+    "machinePercent": 0.1,
+    "workingMiB": 38.2,
+    "privateMiB": 29.1,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 86.2,
+    "privateMiB": 103.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.0
+  },
+  {
+   "phase": "load",
+   "minute": 24.01,
+   "launcher": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 38.4,
+    "privateMiB": 29.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 86.3,
+    "privateMiB": 102.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.7
+  },
+  {
+   "phase": "load",
+   "minute": 24.18,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 38.4,
+    "privateMiB": 29.2,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 86.6,
+    "privateMiB": 102.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.1
+  },
+  {
+   "phase": "load",
+   "minute": 24.35,
+   "launcher": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 38.1,
+    "privateMiB": 28.7,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 86.8,
+    "privateMiB": 102.8,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.0
+  },
+  {
+   "phase": "load",
+   "minute": 24.51,
+   "launcher": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 38.4,
+    "privateMiB": 29.2,
+    "handles": 280,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 87.3,
+    "privateMiB": 103.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.5
+  },
+  {
+   "phase": "load",
+   "minute": 24.68,
+   "launcher": {
+    "corePercent": 1.71,
+    "machinePercent": 0.11,
+    "workingMiB": 38.6,
+    "privateMiB": 29.2,
+    "handles": 278,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 87.6,
+    "privateMiB": 104.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.4
+  },
+  {
+   "phase": "load",
+   "minute": 24.85,
+   "launcher": {
+    "corePercent": 1.7,
+    "machinePercent": 0.11,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 278,
+    "threads": 12
+   },
+   "web": {
+    "corePercent": 1.08,
+    "machinePercent": 0.07,
+    "workingMiB": 87.7,
+    "privateMiB": 103.8,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.1
+  },
+  {
+   "phase": "load",
+   "minute": 25.02,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 38.8,
+    "privateMiB": 29.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 84.9,
+    "privateMiB": 100.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.0
+  },
+  {
+   "phase": "load",
+   "minute": 25.19,
+   "launcher": {
+    "corePercent": 1.71,
+    "machinePercent": 0.11,
+    "workingMiB": 38.9,
+    "privateMiB": 29.7,
+    "handles": 278,
+    "threads": 13
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 86.1,
+    "privateMiB": 102.2,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.3
+  },
+  {
+   "phase": "rest",
+   "minute": 25.4,
+   "launcher": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 38.9,
+    "privateMiB": 29.6,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 86.4,
+    "privateMiB": 102.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.4
+  },
+  {
+   "phase": "rest",
+   "minute": 25.57,
+   "launcher": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 39.0,
+    "privateMiB": 29.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 85.7,
+    "privateMiB": 101.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.9
+  },
+  {
+   "phase": "rest",
+   "minute": 25.74,
+   "launcher": {
+    "corePercent": 0.46,
+    "machinePercent": 0.03,
+    "workingMiB": 39.0,
+    "privateMiB": 29.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 86.4,
+    "privateMiB": 102.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.5
+  },
+  {
+   "phase": "rest",
+   "minute": 25.91,
+   "launcher": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 39.0,
+    "privateMiB": 29.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 86.1,
+    "privateMiB": 102.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.8
+  },
+  {
+   "phase": "rest",
+   "minute": 26.08,
+   "launcher": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 39.0,
+    "privateMiB": 29.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 86.9,
+    "privateMiB": 103.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.8
+  },
+  {
+   "phase": "rest",
+   "minute": 26.24,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 39.0,
+    "privateMiB": 29.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 87.4,
+    "privateMiB": 104.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.8
+  },
+  {
+   "phase": "rest",
+   "minute": 26.41,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 39.0,
+    "privateMiB": 29.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 87.5,
+    "privateMiB": 104.0,
+    "handles": 237,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.3
+  },
+  {
+   "phase": "rest",
+   "minute": 26.58,
+   "launcher": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 39.0,
+    "privateMiB": 29.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 87.6,
+    "privateMiB": 104.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.9
+  },
+  {
+   "phase": "rest",
+   "minute": 26.75,
+   "launcher": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 39.0,
+    "privateMiB": 29.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 84.4,
+    "privateMiB": 100.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 15.8
+  },
+  {
+   "phase": "rest",
+   "minute": 26.91,
+   "launcher": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 38.0,
+    "privateMiB": 28.1,
+    "handles": 266,
+    "threads": 9
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 85.4,
+    "privateMiB": 102.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 28.0
+  },
+  {
+   "phase": "rest",
+   "minute": 27.08,
+   "launcher": {
+    "corePercent": 1.25,
+    "machinePercent": 0.08,
+    "workingMiB": 38.0,
+    "privateMiB": 28.2,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 85.8,
+    "privateMiB": 102.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 29.8
+  },
+  {
+   "phase": "rest",
+   "minute": 27.25,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 38.1,
+    "privateMiB": 28.4,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 85.5,
+    "privateMiB": 102.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 37.2
+  },
+  {
+   "phase": "rest",
+   "minute": 27.42,
+   "launcher": {
+    "corePercent": 1.25,
+    "machinePercent": 0.08,
+    "workingMiB": 38.2,
+    "privateMiB": 28.6,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 85.8,
+    "privateMiB": 102.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 11.5
+  },
+  {
+   "phase": "rest",
+   "minute": 27.58,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 38.2,
+    "privateMiB": 28.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 85.9,
+    "privateMiB": 102.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.7
+  },
+  {
+   "phase": "rest",
+   "minute": 27.75,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 38.2,
+    "privateMiB": 28.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 85.9,
+    "privateMiB": 102.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 10.2
+  },
+  {
+   "phase": "rest",
+   "minute": 27.92,
+   "launcher": {
+    "corePercent": 1.4,
+    "machinePercent": 0.09,
+    "workingMiB": 38.3,
+    "privateMiB": 28.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 86.3,
+    "privateMiB": 103.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.7
+  },
+  {
+   "phase": "rest",
+   "minute": 28.09,
+   "launcher": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 38.4,
+    "privateMiB": 28.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 86.4,
+    "privateMiB": 103.4,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 16.5
+  },
+  {
+   "phase": "rest",
+   "minute": 28.25,
+   "launcher": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 38.4,
+    "privateMiB": 28.6,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 86.5,
+    "privateMiB": 103.6,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 18.3
+  },
+  {
+   "phase": "rest",
+   "minute": 28.42,
+   "launcher": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 86.0,
+    "privateMiB": 102.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.3
+  },
+  {
+   "phase": "rest",
+   "minute": 28.59,
+   "launcher": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 86.7,
+    "privateMiB": 104.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 18.2
+  },
+  {
+   "phase": "rest",
+   "minute": 28.76,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 86.5,
+    "privateMiB": 103.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 18.0
+  },
+  {
+   "phase": "rest",
+   "minute": 28.92,
+   "launcher": {
+    "corePercent": 1.24,
+    "machinePercent": 0.08,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 86.8,
+    "privateMiB": 104.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 13.8
+  },
+  {
+   "phase": "rest",
+   "minute": 29.09,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 38.4,
+    "privateMiB": 29.0,
+    "handles": 266,
+    "threads": 9
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 86.9,
+    "privateMiB": 104.5,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.5
+  },
+  {
+   "phase": "rest",
+   "minute": 29.26,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 38.4,
+    "privateMiB": 29.0,
+    "handles": 266,
+    "threads": 9
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 87.9,
+    "privateMiB": 105.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 17.0
+  },
+  {
+   "phase": "rest",
+   "minute": 29.43,
+   "launcher": {
+    "corePercent": 2.02,
+    "machinePercent": 0.13,
+    "workingMiB": 38.4,
+    "privateMiB": 29.0,
+    "handles": 266,
+    "threads": 9
+   },
+   "web": {
+    "corePercent": 1.09,
+    "machinePercent": 0.07,
+    "workingMiB": 85.6,
+    "privateMiB": 101.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 15.0
+  },
+  {
+   "phase": "rest",
+   "minute": 29.59,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 86.3,
+    "privateMiB": 102.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 13.4
+  },
+  {
+   "phase": "rest",
+   "minute": 29.76,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 86.4,
+    "privateMiB": 103.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 14.6
+  },
+  {
+   "phase": "rest",
+   "minute": 29.93,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 86.4,
+    "privateMiB": 103.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 22.6
+  },
+  {
+   "phase": "rest",
+   "minute": 30.1,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 86.5,
+    "privateMiB": 103.1,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.8
+  },
+  {
+   "phase": "rest",
+   "minute": 30.26,
+   "launcher": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 86.1,
+    "privateMiB": 102.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 12.0
+  },
+  {
+   "phase": "rest",
+   "minute": 30.43,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 86.4,
+    "privateMiB": 102.7,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.9
+  },
+  {
+   "phase": "rest",
+   "minute": 30.6,
+   "launcher": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 87.0,
+    "privateMiB": 103.6,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.1
+  },
+  {
+   "phase": "rest",
+   "minute": 30.77,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 38.4,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 86.9,
+    "privateMiB": 103.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.4
+  },
+  {
+   "phase": "rest",
+   "minute": 30.94,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 86.7,
+    "privateMiB": 103.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.4
+  },
+  {
+   "phase": "rest",
+   "minute": 31.1,
+   "launcher": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 86.1,
+    "privateMiB": 102.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.7
+  },
+  {
+   "phase": "rest",
+   "minute": 31.27,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 38.4,
+    "privateMiB": 29.0,
+    "handles": 266,
+    "threads": 9
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 86.8,
+    "privateMiB": 103.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.0
+  },
+  {
+   "phase": "rest",
+   "minute": 31.44,
+   "launcher": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 38.5,
+    "privateMiB": 29.0,
+    "handles": 266,
+    "threads": 9
+   },
+   "web": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 87.3,
+    "privateMiB": 103.8,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.9
+  },
+  {
+   "phase": "rest",
+   "minute": 31.61,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 87.5,
+    "privateMiB": 103.8,
+    "handles": 237,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.0
+  },
+  {
+   "phase": "rest",
+   "minute": 31.77,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 87.0,
+    "privateMiB": 103.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.7
+  },
+  {
+   "phase": "rest",
+   "minute": 31.94,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 266,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.0,
+    "machinePercent": 0.0,
+    "workingMiB": 87.0,
+    "privateMiB": 103.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.8
+  },
+  {
+   "phase": "rest",
+   "minute": 32.11,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 86.3,
+    "privateMiB": 102.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 7.7
+  },
+  {
+   "phase": "rest",
+   "minute": 32.28,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.62,
+    "machinePercent": 0.04,
+    "workingMiB": 85.3,
+    "privateMiB": 101.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.3
+  },
+  {
+   "phase": "rest",
+   "minute": 32.45,
+   "launcher": {
+    "corePercent": 0.93,
+    "machinePercent": 0.06,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 86.1,
+    "privateMiB": 102.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.3
+  },
+  {
+   "phase": "rest",
+   "minute": 32.61,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 86.1,
+    "privateMiB": 102.3,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 7.3
+  },
+  {
+   "phase": "rest",
+   "minute": 32.78,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 85.9,
+    "privateMiB": 102.0,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.8
+  },
+  {
+   "phase": "rest",
+   "minute": 32.95,
+   "launcher": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.31,
+    "machinePercent": 0.02,
+    "workingMiB": 85.8,
+    "privateMiB": 101.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 8.4
+  },
+  {
+   "phase": "rest",
+   "minute": 33.12,
+   "launcher": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.47,
+    "machinePercent": 0.03,
+    "workingMiB": 86.0,
+    "privateMiB": 101.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 7.5
+  },
+  {
+   "phase": "rest",
+   "minute": 33.28,
+   "launcher": {
+    "corePercent": 0.78,
+    "machinePercent": 0.05,
+    "workingMiB": 38.5,
+    "privateMiB": 29.1,
+    "handles": 268,
+    "threads": 10
+   },
+   "web": {
+    "corePercent": 0.16,
+    "machinePercent": 0.01,
+    "workingMiB": 86.0,
+    "privateMiB": 101.9,
+    "handles": 236,
+    "threads": 12
+   },
+   "machineCpuPercent": 9.0
+  }
+ ],
+ "source": "a4401738035e02b0c1517f42f6871cb1a21f80fa",
+ "packageSha256": "b2b2a8f8ab998041920475426e6e480a7a0f26cd6ca74db31f56b6115c091d4b",
+ "note": "Nothing heavy ran beside the measurement."
+}

@@ -1,0 +1,198 @@
+{
+ "note": "offline replay of local development recordings; not a live capture's capacity",
+ "runs": [
+  {
+   "recording": "hue_bridge",
+   "packets": 21664,
+   "state": "finished",
+   "evaluators": [
+    "spread-rule",
+    "agnobet-research-random-forest",
+    "agnobet-research-lightgbm"
+   ],
+   "accepted": 21664,
+   "skipped": {
+    "not_judged_after_failure": 0
+   },
+   "windows": 3786,
+   "equalToDirectComputation": 3786,
+   "results": {
+    "spread-rule": {
+     "abstained:partial_window": 1,
+     "clear": 3785
+    },
+    "agnobet-research-random-forest": {
+     "abstained:partial_window": 1,
+     "clear": 3784,
+     "candidate": 1
+    },
+    "agnobet-research-lightgbm": {
+     "abstained:partial_window": 1,
+     "clear": 3785
+    }
+   },
+   "evaluationMs": {
+    "p50": 0.175,
+    "p95": 0.218,
+    "p99": 0.317,
+    "max": 0.493
+   },
+   "workerPeakCommitMiB": 46.1
+  },
+  {
+   "recording": "echo_dot",
+   "packets": 60000,
+   "state": "finished",
+   "evaluators": [
+    "spread-rule",
+    "agnobet-research-random-forest",
+    "agnobet-research-lightgbm"
+   ],
+   "accepted": 60000,
+   "skipped": {
+    "not_judged_after_failure": 0
+   },
+   "windows": 5,
+   "equalToDirectComputation": 5,
+   "results": {
+    "spread-rule": {
+     "clear": 4,
+     "abstained:partial_window": 1
+    },
+    "agnobet-research-random-forest": {
+     "clear": 4,
+     "abstained:partial_window": 1
+    },
+    "agnobet-research-lightgbm": {
+     "candidate": 3,
+     "clear": 1,
+     "abstained:partial_window": 1
+    }
+   },
+   "evaluationMs": {
+    "p50": 0.309,
+    "p95": 0.377,
+    "p99": 0.39,
+    "max": 0.393
+   },
+   "workerPeakCommitMiB": 45.8
+  },
+  {
+   "recording": "hakai",
+   "packets": 23623,
+   "state": "finished",
+   "evaluators": [
+    "spread-rule",
+    "agnobet-research-random-forest",
+    "agnobet-research-lightgbm"
+   ],
+   "accepted": 23623,
+   "skipped": {
+    "not_judged_after_failure": 0
+   },
+   "windows": 7045,
+   "equalToDirectComputation": 7045,
+   "results": {
+    "spread-rule": {
+     "abstained:partial_window": 2,
+     "clear": 7043
+    },
+    "agnobet-research-random-forest": {
+     "abstained:partial_window": 2,
+     "clear": 103,
+     "candidate": 6940
+    },
+    "agnobet-research-lightgbm": {
+     "abstained:partial_window": 2,
+     "clear": 897,
+     "candidate": 6146
+    }
+   },
+   "evaluationMs": {
+    "p50": 0.226,
+    "p95": 0.271,
+    "p99": 0.378,
+    "max": 0.808
+   },
+   "workerPeakCommitMiB": 45.9
+  },
+  {
+   "recording": "hide_and_seek",
+   "packets": 60000,
+   "state": "finished",
+   "evaluators": [
+    "spread-rule",
+    "agnobet-research-random-forest",
+    "agnobet-research-lightgbm"
+   ],
+   "accepted": 60000,
+   "skipped": {
+    "not_judged_after_failure": 0
+   },
+   "windows": 1382,
+   "equalToDirectComputation": 1382,
+   "results": {
+    "spread-rule": {
+     "abstained:partial_window": 2,
+     "clear": 93,
+     "candidate": 1287
+    },
+    "agnobet-research-random-forest": {
+     "abstained:partial_window": 2,
+     "candidate": 1380
+    },
+    "agnobet-research-lightgbm": {
+     "abstained:partial_window": 2,
+     "candidate": 1380
+    }
+   },
+   "evaluationMs": {
+    "p50": 0.232,
+    "p95": 0.302,
+    "p99": 0.42,
+    "max": 0.469
+   },
+   "workerPeakCommitMiB": 46.0
+  },
+  {
+   "recording": "muhstik",
+   "packets": 60000,
+   "state": "finished",
+   "evaluators": [
+    "spread-rule",
+    "agnobet-research-random-forest",
+    "agnobet-research-lightgbm"
+   ],
+   "accepted": 60000,
+   "skipped": {
+    "not_judged_after_failure": 0
+   },
+   "windows": 1445,
+   "equalToDirectComputation": 1445,
+   "results": {
+    "spread-rule": {
+     "abstained:partial_window": 2,
+     "clear": 725,
+     "candidate": 718
+    },
+    "agnobet-research-random-forest": {
+     "abstained:partial_window": 2,
+     "clear": 2,
+     "candidate": 1441
+    },
+    "agnobet-research-lightgbm": {
+     "abstained:partial_window": 2,
+     "clear": 4,
+     "candidate": 1439
+    }
+   },
+   "evaluationMs": {
+    "p50": 0.232,
+    "p95": 0.285,
+    "p99": 0.398,
+    "max": 0.713
+   },
+   "workerPeakCommitMiB": 46.2
+  }
+ ]
+}

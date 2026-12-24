@@ -466,9 +466,17 @@ def test_benign_session_stores_no_endpoint_tags_or_device_identifier(tmp_path):
         assert alert["evidence"]["endpointsRedacted"] is True
         assert all(s["source"] in ("IPv4 local", "IPv4 peer") for s in alert["evidence"]["samples"])
     report = json.loads(report_text)
-    assert report["schema"] == "agnobet-benign-ledger-v2" and "adapter" not in report
+    assert report["schema"] == "agnobet-benign-ledger-v3"
+    assert "adapter" not in report
+    for name in ("beacon_periodicity", "portscan_behavior"):
+        assert report["measurement"][name]["alertsCreated"] == 1
+        assert report["measurement"][name]["rawCandidates"] == 1
+    public = validation.public_report(report["id"])
+    assert public is not None
+    assert public["schema"] == "agnobet-benign-ledger-v2"
+    assert "measurement" not in public
     assert report["adapterBoundByConsent"] is True and report["containsEndpointTags"] is False
-    assert validation.get(report["id"]) is not None                       # v2 reports are listed and aggregated
+    assert validation.get(report["id"]) is not None
 
 
 def test_ddos_ledger_rows_keep_address_free_context_and_episodes():
@@ -595,6 +603,15 @@ def test_benign_ledger_v2_never_writes_identifiers_even_if_events_carry_them():
              "baselineReadiness": {"count": 24, "ppsMedian": 1.0, "interface": ADAPTER["id"]}}
     ledger.ddos_event(event)
     consent = {"id": "c1", "sessionId": "s1", "interface": ADAPTER["id"], "sessions": [{"id": "s1", "startedAt": "t"}]}
-    text = json.dumps(ledger.report(consent, stop_reason="r", packets=10))
-    for leaked in ("evt-123", "ab" * 32, "target-1", "1a2b3c4d", "443", HOST, ADAPTER["id"], "2027-01-15", "1800000000"):
+    # Validate the full timestamp separately. Its fractional seconds can contain "443".
+    with patch.object(lm, "time") as clock:
+        clock.time.return_value = 1_700_000_000.443
+        report = ledger.report(consent, stop_reason="r", packets=10)
+    if report.pop("endedAt") != "2023-11-14T22:13:20.443000Z":
+        pytest.fail("Unexpected ledger end time")
+    text = json.dumps(report)
+    for leaked in (
+        "evt-123", "ab" * 32, "target-1", "1a2b3c4d", "destinationPort", "443",
+        HOST, ADAPTER["id"], "2027-01-15", "1800000000",
+    ):
         assert leaked not in text

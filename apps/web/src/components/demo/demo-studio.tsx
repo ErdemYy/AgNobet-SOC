@@ -24,7 +24,7 @@ export function StatusChip({ status, t }: { status: Scenario["status"]; t: DemoL
 
 function errorText(t: DemoLabels, failure: ApiFailure) {
   const code = failure.kind === "network" ? "network" : apiFailureCode(failure);
-  return t.pcap.errors[code] ?? `${t.pcap.errors.generic} (${code})`;
+  return t.pcap.errors[code] ?? t.pcap.errors.generic!;
 }
 
 export function DemoStudio({ locale }: { locale: Locale }) {
@@ -138,7 +138,7 @@ function Library({ t, catalog, scenario, onSelect, isAdmin, busy, onAnalyse }: {
         <button type="button" onClick={() => onSelect(s.id)} aria-pressed={s.id === scenario.id} data-testid={`scenario-${s.id}`}
           className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors ${s.id === scenario.id ? "border-primary/60 bg-surface-2" : "border-line hover:border-line-strong"}`}>
           <span className="shrink-0 font-mono text-[11px] text-muted">{s.id}</span>
-          <span className="min-w-0 flex-1 truncate text-sm">{t.scenarios[s.key as keyof typeof t.scenarios]?.title ?? s.key}</span>
+          <span className="min-w-0 flex-1 text-sm">{t.scenarios[s.key as keyof typeof t.scenarios]?.title ?? s.key}</span>
           <span className="shrink-0"><StatusChip status={s.status} t={t} /></span>
         </button>
       </li>)}
@@ -162,7 +162,7 @@ function Library({ t, catalog, scenario, onSelect, isAdmin, busy, onAnalyse }: {
       <div className="flex flex-wrap gap-2">
         {rec && rec.engines.includes("suricata") && <Button variant="primary" disabled={!canAnalyse} loading={busy}
           onClick={() => onAnalyse(rec.id)} data-testid="scenario-analyse">{t.analyse}</Button>}
-        {scenario.links.map(href => <Link key={href} href={href} className="rounded-md border border-line-strong px-3 py-1.5 text-sm hover:border-primary">{t.openSoc}: {t.pages[href] ?? href}</Link>)}
+        {scenario.links.map(href => <Link key={href} href={href} className="touch-target rounded-md border border-line-strong px-3 py-1.5 text-sm hover:border-primary">{t.openSoc}: {t.pages[href] ?? href}</Link>)}
       </div>
       {rec && rec.engines.includes("suricata") && !isAdmin && <p className="text-xs text-muted">{t.pcap.adminOnly}</p>}
     </article>
@@ -179,7 +179,7 @@ function Verified({ t, scenario }: { t: DemoLabels; scenario: Scenario }) {
   const v = scenario.verified;
   const n = (k: string) => (typeof v[k] === "number" ? (v[k] as number) : null);
   const parts: string[] = [];
-  if (scenario.kind === "signals") parts.push(`${n("signals") ?? 0} ${t.verified.signals}`, ...(Array.isArray(v.severity) ? [(v.severity as string[]).join("/")] : []),
+  if (scenario.kind === "signals") parts.push(`${n("signals") ?? 0} ${t.verified.signals}`, ...(Array.isArray(v.severity) && v.severity.length > 0 ? [(v.severity as string[]).join("/")] : []),
     ...(typeof v.detectedAt === "string" ? [`${t.verified.detectedAt}: ${v.detectedAt}`] : []));
   if (scenario.kind === "normal") parts.push(`${n("events") ?? 0} ${t.verified.events}`, `${n("behaviouralSignals") ?? 0} ${t.verified.behavioural}`, `${n("signatureCanary") ?? 0} ${t.verified.canary}`);
   if (scenario.kind === "soc") parts.push(`${n("incidents") ?? 0} ${t.verified.incidents}`, `${n("signals") ?? 0} ${t.verified.signals}`, `${n("events") ?? 0} ${t.verified.events}`);

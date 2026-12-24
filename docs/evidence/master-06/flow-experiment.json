@@ -1,0 +1,214 @@
+{
+ "schema": "agnobet-flow-experiment-v1",
+ "plan": {
+  "runId": "m06-flow-1",
+  "scope": "FLOW_RESEARCH_ONLY",
+  "question": "does a model trained on flow starts of one AIT environment find windows of horizontal host discovery in the other that a plain count of targets misses, without flagging more benign episodes",
+  "use": "development; both environments count as seen from now on",
+  "notAsked": "vertical port scans, web scans, DoS, DDoS, real home networks, the packet model",
+  "unit": "one device inside the test network and one 10 s window with at least one flow start",
+  "target": {
+   "positive": "the device starts at least one flow labelled host_discover_local and no flow of the window has another malicious or unknown label",
+   "negative": "every flow of the window has a label that the publisher lists as benign",
+   "leftOut": "mixed, unknown, partial and other malicious windows; the last are only counted",
+   "notMerged": "host_discover_dmz and service_scan are other questions; they are not added to reach a sample size",
+   "labelConfidence": "publisher; assigned from the attack schedule and end points, not independent"
+  },
+  "features": "flow_contract.ORDER in that order; missing stays NaN with its reason",
+  "families": [
+   "logistic",
+   "lightgbm"
+  ],
+  "settings": {
+   "logistic": "signed log1p, median and missing flags, standard scaling, L2 with C=1, balanced classes; all learned on training windows",
+   "lightgbm": "models.SETTINGS unchanged"
+  },
+  "whyATree": "AI-02B rejected two tree models; the diagnosis found one column as good as the forest. The linear model is the first candidate, the tree the controlled comparison",
+  "search": "none",
+  "seeds": {
+   "main": 20261222,
+   "repeat": 20261222,
+   "other": 20261223
+  },
+  "directions": [
+   [
+    "russellmitchell",
+    "fox"
+   ],
+   [
+    "fox",
+    "russellmitchell"
+   ]
+  ],
+  "eligible": "at least 30 training windows per class and calibration windows (models.MIN_UNITS, unchanged); otherwise that direction is not fitted",
+  "calibration": {
+   "windows": "first 20% of each training device's benign windows, in time order",
+   "purgeSeconds": 620,
+   "threshold": "above the highest calibration score",
+   "alsoReported": "the 1% point of AI-02B; it decides nothing"
+  },
+  "identicalVectors": "a training vector equal to a held-out scan vector is dropped; equal benign vectors are counted and kept, because quiet windows of counts are equal everywhere",
+  "baselines": {
+   "start_spread": "more than 86 targets tried in 10 minutes (the frozen limit without its answer condition, which a flow table cannot give)",
+   "one_column": "targets in the window, above the highest calibration value",
+   "robust_behaviour": "distance from benign medians, above the highest calibration score; it abstains where too few features have a scale"
+  },
+  "notComparable": {
+   "v1": "needs packets and answer times",
+   "spread_rule": "its answered share is not known at the window's end",
+   "ai-02b models": "another schema"
+  },
+  "controls": [
+   "shuffled training labels",
+   "which values are missing, without the values"
+  ],
+  "failure": {
+   "1": "in an evaluated direction it does not find more scan windows that start_spread misses than it misses windows that start_spread finds",
+   "2": "it flags more held-out benign episodes than start_spread does",
+   "3": "of two evaluated directions, the gain of 1 exists in only one",
+   "4": "the same family on shuffled labels finds at least half as many scan windows",
+   "5": "a repeat with the same seed does not give the same scores",
+   "6": "one_column finds at least as many scan windows with no more benign episodes"
+  },
+  "decision": "any failure: REJECTED. Otherwise INSUFFICIENT_DATA if a direction could not be fitted or a test side has fewer than 30 scan windows. Otherwise RESEARCH_ONLY. No other status is possible in this run",
+  "metricGate": {
+   "label_source": "independent",
+   "min_positive_units": 30,
+   "min_negative_units": 30,
+   "min_independent_captures": 2
+  },
+  "withheld": [
+   "precision",
+   "recall",
+   "f1",
+   "prAuc",
+   "rocAuc"
+  ],
+  "budget": {
+   "fits": "per direction and family: main, repeat, other seed, shuffled, missing",
+   "wallMinutes": 60,
+   "ramGiB": 4,
+   "minFreeRamGiB": 1.5,
+   "threads": 4
+  },
+  "setAside": [
+   "harrison",
+   "santos",
+   "shaw",
+   "wardbeck",
+   "wheeler",
+   "wilson"
+  ]
+ },
+ "features": {
+  "schema": "agnobet-flow-start-v1",
+  "sha256": "570e3302d915aaf5e7eb8aff4a32be1d36d61201f7a9e46418e80a1b4891471f",
+  "order": [
+   "tcp_starts_out",
+   "udp_starts_out",
+   "tcp_starts_in",
+   "udp_starts_in",
+   "targets",
+   "target_ports",
+   "targets_per_port_max",
+   "ports_per_target_max",
+   "attempt_targets_1m",
+   "attempt_targets_10m",
+   "attempt_ports_10m",
+   "new_target_share",
+   "target_entropy_bits",
+   "peak_second_start_share",
+   "start_gap_mean_ms",
+   "start_gap_cv",
+   "log_starts_1m_vs_10m"
+  ]
+ },
+ "labels": {
+  "positive": "horizontal_host_discovery",
+  "map": {
+   "browsing/update": "benign",
+   "benign_share": "benign",
+   "broken flow - benign": "benign",
+   "mail": "benign",
+   "monitoring": "benign",
+   "HTTP(S) intra": "benign",
+   "HTTP(S) DMZ": "benign",
+   "HTTP": "benign",
+   "HTTPS": "benign",
+   "DNS": "benign",
+   "SSH": "benign",
+   "proxy": "benign",
+   "mDNSv6": "benign",
+   "mDNS": "benign",
+   "bootp": "benign",
+   "NTP": "benign",
+   "systemd-resolver (local)": "benign",
+   "benign DNS": "benign",
+   "OpenVPN": "benign",
+   "QUIC": "benign",
+   "STUN VoIP": "benign",
+   "NetBIOS": "benign",
+   "GoogleDNS": "benign",
+   "update/command on unassigned port": "unknown",
+   "benign DNS - attacker requesting updates": "unknown",
+   "service_scan": "other_malicious",
+   "online_cracking": "other_malicious",
+   "host_discover_dmz": "other_malicious",
+   "wpscan": "other_malicious",
+   "dirb_scan": "other_malicious",
+   "upload_rce_shell": "other_malicious",
+   "check_user_id": "other_malicious",
+   "check_netstat_t": "other_malicious",
+   "read_resolv": "other_malicious",
+   "check_network_config": "other_malicious",
+   "check_ps_a": "other_malicious",
+   "check_release": "other_malicious",
+   "read_group": "other_malicious",
+   "read_passwd": "other_malicious",
+   "check_date": "other_malicious",
+   "list_web_dir": "other_malicious",
+   "check_wp_config": "other_malicious",
+   "dump_wp_users": "other_malicious",
+   "read_profile": "other_malicious",
+   "dns_brute_force_start": "other_malicious",
+   "list_www": "other_malicious",
+   "check_who": "other_malicious",
+   "clear": "other_malicious",
+   "check_last": "other_malicious",
+   "check_id": "other_malicious",
+   "vpn_connect": "other_malicious",
+   "check_whoami": "other_malicious",
+   "check_uname_r": "other_malicious",
+   "check_meminfo": "other_malicious",
+   "check_uname_a": "other_malicious",
+   "check_df": "other_malicious",
+   "check_netstat_nat": "other_malicious",
+   "list_home": "other_malicious",
+   "check_netstat_l": "other_malicious",
+   "check_cpuinfo": "other_malicious",
+   "check_uptime": "other_malicious",
+   "check_pwd": "other_malicious",
+   "list_l": "other_malicious",
+   "data exfiltration": "other_malicious",
+   "host_discover_local": "horizontal_host_discovery"
+  }
+ },
+ "data": {
+  "record": "10.5281/zenodo.13168643",
+  "sha256": {
+   "russellmitchell": "760e37d2c862c72604920cc1334768d8e582056b6979a3b160923b73525b0186",
+   "fox": "e2bfacdfe9822109c807300f941d0a0c9fa1b370bcf2822fd12f27ed23928381"
+  }
+ },
+ "code": {
+  "flow_pilot.py": "dde048fb1ec23bf3884c7980eaadc6d80e211942096cbb19b79e4d7e74cfea3e",
+  "flow_source.py": "9e170ae73bd141f60cdd2ea3f4850cf92a575553a7e868399748fed83f1cdd6d",
+  "flow_contract.py": "ede47138bd87f7b7af78a1327ffc169541322c5c7fdf06327b54669c93f73d46",
+  "models.py": "bbe14d5bcede25da5bf7950138fb1fdcb3fb8cc2ce88ec9eb5990163d18df01a",
+  "compare2.py": "ff4e8888bca842631247ac942171077391db1a381553aaf3ba8e9ab6eecad172",
+  "train2.py": "c1313ac271f26167bbcb813c6ae2d0318912a445ed494465e99ee485a876dd9c",
+  "treetable.py": "0893cb71457a8d437e612eefe3dc1d78d97a099e8fe2a40758e0313234055555",
+  "resources.py": "4c4b053cf031be387260b9373146c3ef0d89f457427728a9381f4a22f71146cf"
+ },
+ "approval": "docs/v2/MASTER_06_EXPERIMENT_PLAN.md#onay"
+}

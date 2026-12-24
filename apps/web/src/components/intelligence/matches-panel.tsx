@@ -52,7 +52,7 @@ export function matchColumns(labels: IntelLabels, names: ReadonlyMap<string, str
           </span>
           <span className="mt-0.5 flex flex-wrap items-center justify-end gap-1.5 md:justify-start">
             <span className="font-mono text-[11px] text-muted" data-testid="match-field" data-value={m.field}>
-              {labelFor(t.fields, m.field)}
+              {labelFor(t.fields, m.field, labels.unknownValue)}
             </span>
             {m.is_synthetic && <LabBadge labels={labels} />}
           </span>

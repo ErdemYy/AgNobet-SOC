@@ -1,6 +1,6 @@
 export const socTr = {
   soc: {
-    title: "Genel Bakış", eyebrow: "Güvenlik operasyonları",
+    title: "Genel Bakış",
     lead: "Kayıtlı gözlemlerden araştırmaya: telemetri, sinyaller ve inceleme vakaları tek çalışma alanında.",
     scope: "Çevrimdışı PCAP analizi. Sayaçlar geçmiş kayıtları kapsar; canlı ağ izleme veya otomatik engelleme yapılmaz. Laboratuvar verileri sentetiktir.",
     refresh: "Yenile", loading: "Veriler yükleniyor…", unavailable: "Bu bölüm yüklenemedi. Yenile ile tekrar deneyin.", retry: "Yeniden dene",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
+import { codeText } from "@/lib/code-text";
 import { ALERT_ORIGINS } from "@/lib/detections";
 import { errorMessage, failureDiagnostic } from "@/lib/error-messages";
 import { format, formatDateTime } from "@/lib/format";
@@ -28,114 +29,82 @@ import {
   type Summary,
 } from "@/lib/incidents";
 
-import { Skeleton } from "../telemetry/shared";
+import { Icon } from "@/components/shell/icons";
+
+import { FilterBar, ListSkeleton, SeverityDistribution, SeverityPill, StatePanel, StripCell, StripSkeleton } from "../ui/cc-module";
 import { DataTable, type Column } from "../ui/data-table";
-import { Button, Chip, Notice, SelectField, TextField } from "../ui/primitives";
-import { FailurePanel, Eyebrow, OriginBadge, LINK_BUTTON, riskText, SeverityChip, StatusChip, useLoad, type IncidentLabels } from "./shared";
+import { SelectField, TextField } from "../ui/primitives";
+import { OriginBadge, riskText, StatusChip, useLoad, type IncidentLabels } from "./shared";
 
 const fmtAction = (labels: IncidentLabels, action: string) => (labels.history as Record<string, string>)[action] ?? action;
 
-function SummaryCards({ summary, labels, locale }: { summary: Summary; labels: IncidentLabels; locale: string }) {
+function SummaryStrip({ summary, labels, locale }: { summary: Summary; labels: IncidentLabels; locale: string }) {
   const t = labels.summary;
-  const maxSeverity = Math.max(1, ...SEVERITIES.map((k) => summary.by_severity[k]));
   const c = summary.correlator;
   return (
-    <section aria-label={t.label} className="space-y-4" data-testid="incidents-summary">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <div className="card-surface p-5">
-          <Eyebrow>{t.total}</Eyebrow>
-          <p className="mt-2 font-display text-4xl font-semibold text-fg" data-testid="summary-total">
-            {summary.total}
-          </p>
-          <p className="mt-2 font-mono text-xs text-muted">
-            <span data-testid="summary-open">{summary.open}</span> {t.open} ·{" "}
+    <section aria-label={t.label} className="cc-module-summary" data-testid="incidents-summary">
+      <div className="cc-strip">
+        <StripCell icon="clipboard" label={t.total}
+          note={<span className="cc-cell-note" data-wrap>
             <span data-testid="summary-lab">{summary.by_origin.lab_simulation}</span> {t.lab} ·{" "}
             <span data-testid="summary-derived">{summary.by_origin.derived}</span> {t.derived}
             {ALERT_ORIGINS.filter((o) => summary.by_origin[o] > 0).map((o) => (
               <span key={o} data-testid={`summary-origin-${o}`}>{" · "}{summary.by_origin[o]} {labels.origin[o]}</span>
             ))}
-          </p>
-        </div>
+          </span>}>
+          <span className="cc-cell-value" data-testid="summary-total">{summary.total}</span>
+        </StripCell>
 
-        <div className="card-surface p-5">
-          <Eyebrow>{t.open}</Eyebrow>
-          <dl className="mt-3 space-y-2.5">
-            <div className="flex items-baseline justify-between gap-3">
-              <dt className="text-sm text-muted">{t.assignedMe}</dt>
-              <dd className="font-display text-2xl font-semibold text-fg" data-testid="summary-assigned-me">
-                {summary.assigned_to_me}
-              </dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-3">
-              <dt className="text-sm text-muted">{t.unassigned}</dt>
-              <dd className="font-display text-2xl font-semibold text-fg" data-testid="summary-unassigned">
-                {summary.unassigned_open}
-              </dd>
-            </div>
+        <StripCell icon="case" label={t.open}>
+          <span className="cc-cell-value" data-testid="summary-open">{summary.open}</span>
+          <dl className="cc-cell-dl">
+            <div><dt>{t.assignedMe}</dt><dd data-testid="summary-assigned-me">{summary.assigned_to_me}</dd></div>
+            <div><dt>{t.unassigned}</dt><dd data-testid="summary-unassigned">{summary.unassigned_open}</dd></div>
           </dl>
-          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.byStatus} data-testid="summary-status">
+        </StripCell>
+
+        <StripCell icon="list" label={t.byStatus}>
+          <ul className="cc-legend-inline" aria-label={t.byStatus} data-testid="summary-status">
             {STATUSES.map((s) => (
-              <li key={s} data-status={s} data-count={summary.by_status[s]}>
-                <Chip tone="muted">
-                  {labels.status[s]} {summary.by_status[s]}
-                </Chip>
-              </li>
+              <li key={s} data-status={s} data-count={summary.by_status[s]}>{labels.status[s]} <b>{summary.by_status[s]}</b></li>
             ))}
           </ul>
-        </div>
+        </StripCell>
 
-        <div className="card-surface p-5">
-          <Eyebrow>{t.bySeverity}</Eyebrow>
-          <ul className="mt-3 space-y-1.5" data-testid="summary-severity">
-            {SEVERITIES.map((k) => (
-              <li
-                key={k}
-                className="grid grid-cols-[4.5rem_1fr_2rem] items-center gap-2 font-mono text-xs"
-                data-severity={k}
-                data-count={summary.by_severity[k]}
-                data-open={summary.open_by_severity[k]}
-              >
-                <span className="text-muted">{labels.severity[k]}</span>
-                <span className="h-1.5 rounded-full bg-line" aria-hidden>
-                  <span className="block h-1.5 rounded-full bg-primary motion-safe:transition-[width]" style={{ width: `${(summary.by_severity[k] / maxSeverity) * 100}%` }} />
-                </span>
-                <span className="text-right text-fg" title={format(t.openOf, { n: summary.open_by_severity[k] })}>
-                  {summary.by_severity[k]}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <StripCell icon="alert" label={t.bySeverity}>
+          <SeverityDistribution order={SEVERITIES} counts={summary.by_severity} labels={labels.severity} testId="summary-severity"
+            itemProps={(k) => ({ "data-open": summary.open_by_severity[k], title: format(t.openOf, { n: summary.open_by_severity[k] }) })} />
+        </StripCell>
 
-        <div className="card-surface p-5">
-          <Eyebrow>{t.correlator}</Eyebrow>
-          <div className="mt-3" data-testid="correlator-status" data-state={c.state}>
-            <Chip tone={c.state === "active" ? "success" : c.state === "idle" ? "muted" : "warning"}>{t.correlatorState[c.state]}</Chip>
-          </div>
-          <p className="mt-3 font-mono text-[11px] leading-relaxed text-muted">
+        <StripCell icon="cpu" label={t.correlator}
+          note={<span className="cc-cell-note" data-wrap>
             {t.lastHeartbeat}: {formatDateTime(c.last_heartbeat_at)}
             <br />
             {t.configVersion}: {c.config_version ?? "—"}
-          </p>
-        </div>
+          </span>}>
+          <span className="cc-state-line" data-testid="correlator-status" data-state={c.state}>
+            <span className="cc-source-dot" aria-hidden />{t.correlatorState[c.state]}
+          </span>
+        </StripCell>
       </div>
 
-      <details className="card-surface p-5" data-testid="incident-activity-disclosure">
-        <summary className="cursor-pointer font-mono text-xs text-muted">{t.recent} <span className="ml-2 text-fg">{summary.recent_changes.length}</span></summary>
+      <details className="cc-disclosure" data-testid="incident-activity-disclosure">
+        <summary><Icon name="history" size={16} />{t.recent} <span className="cc-chip">{summary.recent_changes.length}</span>
+          <Icon name="down" size={16} className="cc-disclosure-chevron" /></summary>
         {summary.recent_changes.length === 0 ? (
-          <p className="mt-2 text-sm text-muted" data-testid="recent-changes-empty">
+          <p className="cc-disclosure-empty" data-testid="recent-changes-empty">
             {t.recentNone}
           </p>
         ) : (
-          <ul className="mt-3 divide-y divide-line" data-testid="recent-changes">
+          <ul className="cc-activity" data-testid="recent-changes">
             {summary.recent_changes.map((r, i) => (
-              <li key={`${r.incident_id}-${r.occurred_at}-${i}`} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2 text-sm" data-testid="recent-change" data-action={r.action}>
-                <span className="font-mono text-[11px] whitespace-nowrap text-muted">{formatDateTime(r.occurred_at)}</span>
-                <span className="font-mono text-xs text-fg">{fmtAction(labels, r.action)}</span>
-                <Link href={`/incidents/${r.incident_id}`} className="min-w-0 text-primary underline-offset-2 [overflow-wrap:anywhere] hover:underline">
+              <li key={`${r.incident_id}-${r.occurred_at}-${i}`} data-testid="recent-change" data-action={r.action}>
+                <span className="cc-mono-muted">{formatDateTime(r.occurred_at)}</span>
+                <span className="cc-activity-action">{fmtAction(labels, r.action)}</span>
+                <Link href={`/incidents/${r.incident_id}`} className="cc-link">
                   {titleOf(r, locale)}
                 </Link>
-                <span className="font-mono text-[10px] tracking-wider text-muted uppercase">{r.actor_type === "user" ? t.actorUser : t.actorSystem}</span>
+                <span className="cc-activity-actor">{r.actor_type === "user" ? t.actorUser : t.actorSystem}</span>
               </li>
             ))}
           </ul>
@@ -186,7 +155,7 @@ export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }
             {titleOf(i, locale)}
           </span>
           <span className="mt-0.5 flex flex-wrap items-center justify-end gap-1.5 md:justify-start">
-            <span className="font-mono text-[11px] text-muted [overflow-wrap:anywhere]">{(t.rules as Record<string, string>)[i.rule_id] ?? i.rule_id}</span>
+            <span className="font-mono text-[11px] text-muted [overflow-wrap:anywhere]" data-code={i.rule_id}>{codeText(t.rules, i.rule_id, t.unknownValue)}</span>
             <OriginBadge origin={i.origin} labels={t} />
           </span>
         </span>
@@ -197,7 +166,7 @@ export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }
       header: t.columns.severityRisk,
       cell: (i) => (
         <span className="flex flex-col items-end gap-1 md:items-start">
-          <SeverityChip severity={i.severity} labels={t} />
+          <SeverityPill severity={i.severity} label={t.severity[i.severity]} testId="incident-severity" />
           <span className="font-mono text-[11px] text-muted" data-testid="incident-risk">
             {riskText(i.risk_score, t)}
           </span>
@@ -252,7 +221,7 @@ export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }
       header: t.columns.actions,
       unlabeled: true,
       cell: (i) => (
-        <Link href={incidentPath(filters, i.id)} className={LINK_BUTTON} data-testid="incident-open" aria-label={`${t.open}: ${titleOf(i, locale)}`}>
+        <Link href={incidentPath(filters, i.id)} className="cc-button" data-size="sm" data-testid="incident-open" aria-label={`${t.open}: ${titleOf(i, locale)}`}>
           {t.open}
         </Link>
       ),
@@ -267,27 +236,36 @@ export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }
   const set = <K extends keyof IncidentFilters>(key: K, value: string) => setDraft((d) => ({ ...d, [key]: value as IncidentFilters[K] }));
 
   const failed = page.status === "error";
+  const noMatch = filtered || offset > 0;
   return (
-    <div className="space-y-8" data-testid="incidents-state" data-state={page.status}>
-      <Notice tone="info" testId="incidents-not-compromise" live={false}>
-        {t.notCompromise}
-      </Notice>
+    <div className="cc-module" data-testid="incidents-state" data-state={page.status}>
+      <div className="cc-banner">
+        <Icon name="info" size={20} />
+        <div className="min-w-0"><p className="cc-banner-lead" data-testid="incidents-not-compromise">{t.notCompromise}</p></div>
+      </div>
 
-      {summary.status === "ready" && <SummaryCards summary={summary.data} labels={t} locale={locale} />}
+      {summary.status === "ready" ? <SummaryStrip summary={summary.data} labels={t} locale={locale} />
+        : summary.status === "loading" ? <StripSkeleton cells={5} label={t.summary.label} /> : null}
       {summary.status === "ready" && summary.data.by_origin.lab_simulation > 0 && (
-        <Notice tone="warning" testId="incidents-lab-note" live={false}>
-          {t.labNote}
-        </Notice>
+        <div className="cc-banner" data-tone="lab" data-testid="incidents-lab-note">
+          <Icon name="flask" size={20} /><div className="min-w-0"><p>{t.labNote}</p></div>
+        </div>
       )}
 
-      {filters.signal_id && <p className="text-sm text-muted">{t.signalScope}</p>}
-      <form
-        role="search"
-        aria-label={t.filters.label}
-        onSubmit={apply}
-        className="card-surface grid gap-4 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4"
-        data-testid="incidents-filters"
-      >
+      {filters.signal_id && <p className="cc-scope">{t.signalScope}</p>}
+      <FilterBar label={t.filters.label} testId="incidents-filters" onSubmit={apply} moreLabel={t.filters.more}
+        moreActive={[filters.origin, filters.rule, filters.detector, filters.since, filters.until].filter(Boolean).length}
+        actions={<>
+          <button type="submit" className="cc-button" data-variant="primary" data-testid="filter-apply">{t.filters.apply}</button>
+          <button type="button" className="cc-button" onClick={reset} data-testid="filter-reset">{t.filters.reset}</button>
+        </>}
+        more={<>
+        <SelectField label={t.filters.detector} value={draft.detector} options={options(DETECTOR_IDS, (d) => t.detectors[d])} onChange={(e) => set("detector", e.target.value)} data-testid="filter-detector" />
+        <SelectField label={t.filters.rule} value={draft.rule} options={options(RULE_IDS, (r) => t.rules[r])} onChange={(e) => set("rule", e.target.value)} data-testid="filter-rule" />
+        <SelectField label={t.filters.origin} value={draft.origin} options={options(SIGNAL_ORIGINS, (o) => t.origin[o])} onChange={(e) => set("origin", e.target.value)} data-testid="filter-origin" />
+        <TextField label={t.filters.since} type="datetime-local" value={draft.since} onChange={(e) => set("since", e.target.value)} data-testid="filter-since" />
+        <TextField label={t.filters.until} type="datetime-local" value={draft.until} onChange={(e) => set("until", e.target.value)} data-testid="filter-until" />
+        </>}>
         <SelectField
           label={t.filters.status}
           value={draft.status}
@@ -307,11 +285,6 @@ export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }
           onChange={(e) => set("assignee", e.target.value)}
           data-testid="filter-assignee"
         />
-        <SelectField label={t.filters.origin} value={draft.origin} options={options(SIGNAL_ORIGINS, (o) => t.origin[o])} onChange={(e) => set("origin", e.target.value)} data-testid="filter-origin" />
-        <SelectField label={t.filters.rule} value={draft.rule} options={options(RULE_IDS, (r) => t.rules[r])} onChange={(e) => set("rule", e.target.value)} data-testid="filter-rule" />
-        <SelectField label={t.filters.detector} value={draft.detector} options={options(DETECTOR_IDS, (d) => t.detectors[d])} onChange={(e) => set("detector", e.target.value)} data-testid="filter-detector" />
-        <TextField label={t.filters.since} type="datetime-local" value={draft.since} onChange={(e) => set("since", e.target.value)} data-testid="filter-since" />
-        <TextField label={t.filters.until} type="datetime-local" value={draft.until} onChange={(e) => set("until", e.target.value)} data-testid="filter-until" />
         <SelectField
           label={t.filters.sort}
           value={draft.sort}
@@ -319,46 +292,32 @@ export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }
           onChange={(e) => set("sort", e.target.value)}
           data-testid="filter-sort"
         />
-        <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-3 lg:justify-end">
-          <Button type="submit" variant="primary" data-testid="filter-apply">
-            {t.filters.apply}
-          </Button>
-          <Button onClick={reset} data-testid="filter-reset">
-            {t.filters.reset}
-          </Button>
-        </div>
-      </form>
+      </FilterBar>
 
-      {page.status === "loading" && (
-        <div role="status" data-testid="incidents-loading" className="space-y-2">
-          <p className="text-sm text-muted">{t.loading}</p>
-          <Skeleton className="h-14" />
-          <Skeleton className="h-14" />
-          <Skeleton className="h-14" />
-        </div>
-      )}
+      {page.status === "loading" && <ListSkeleton label={t.loading} testId="incidents-loading" />}
 
       {failed && (
-        <FailurePanel
+        <StatePanel tone="error" icon="alert"
           testId={isUnavailable(page.failure) ? "incidents-unavailable" : "incidents-error"}
           title={isUnavailable(page.failure) ? t.states.unavailableTitle : t.states.errorTitle}
           body={isUnavailable(page.failure) ? t.states.unavailableBody : errorMessage(t.errors, page.failure)}
-          diagnostic={{ label: t.states.diagnostic, code: failureDiagnostic(page.failure) }}
-          retryLabel={t.states.retry}
-          retryTestId="incidents-retry"
-          onRetry={() => setReload((n) => n + 1)}
-        />
+          action={<button type="button" className="cc-button" onClick={() => setReload((n) => n + 1)} data-testid="incidents-retry">
+            <Icon name="refresh" size={14} />{t.states.retry}</button>}>
+          <details className="cc-diagnostic" data-testid="incidents-diagnostic">
+            <summary>{t.states.diagnostic}</summary>
+            <code>{failureDiagnostic(page.failure)}</code>
+          </details>
+        </StatePanel>
       )}
 
       {page.status === "ready" && page.data.items.length === 0 && (
-        <div className="card-surface p-6 sm:p-8" role="status" data-testid={filtered || offset > 0 ? "incidents-no-match" : "incidents-empty"}>
-          <p className="font-display text-xl font-semibold text-fg">{filtered || offset > 0 ? t.states.noMatchTitle : t.states.emptyTitle}</p>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{filtered || offset > 0 ? t.states.noMatchBody : t.states.emptyBody}</p>
-        </div>
+        <StatePanel tone="empty" icon={noMatch ? "search" : "case"} testId={noMatch ? "incidents-no-match" : "incidents-empty"}
+          title={noMatch ? t.states.noMatchTitle : t.states.emptyTitle}
+          body={noMatch ? t.states.noMatchBody : t.states.emptyBody} />
       )}
 
       {page.status === "ready" && page.data.items.length > 0 && (
-        <section aria-label={t.title} className="space-y-4">
+        <section aria-label={t.title} className="cc-panel cc-datatable cc-records">
           <DataTable
             columns={columns}
             rows={page.data.items}
@@ -368,20 +327,20 @@ export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }
             testId="incidents-table"
             rowAttrs={(i) => ({ "data-id": i.id, "data-status": i.status, "data-severity": i.severity, "data-origin": i.origin })}
           />
-          <nav aria-label={t.paging} className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-xs text-muted" role="status" data-testid="incidents-page-summary">
+          <nav aria-label={t.paging} className="cc-panel-foot">
+            <p className="cc-mono-muted" role="status" data-testid="incidents-page-summary">
               {format(t.pageSummary, { from: page.data.offset + 1, to: page.data.offset + page.data.items.length, total: page.data.total })}
             </p>
-            <div className="flex gap-2">
-              <Button disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))} data-testid="incidents-prev">
+            <div className="cc-pager">
+              <button type="button" className="cc-button" data-size="sm" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))} data-testid="incidents-prev">
                 {t.prev}
-              </Button>
-              <Button disabled={offset + PAGE_SIZE >= page.data.total} onClick={() => setOffset(offset + PAGE_SIZE)} data-testid="incidents-next">
+              </button>
+              <button type="button" className="cc-button" data-size="sm" disabled={offset + PAGE_SIZE >= page.data.total} onClick={() => setOffset(offset + PAGE_SIZE)} data-testid="incidents-next">
                 {t.next}
-              </Button>
-              <Button onClick={() => setReload((n) => n + 1)} data-testid="incidents-refresh">
-                {t.refresh}
-              </Button>
+              </button>
+              <button type="button" className="cc-button" data-size="sm" onClick={() => setReload((n) => n + 1)} data-testid="incidents-refresh">
+                <Icon name="refresh" size={14} />{t.refresh}
+              </button>
             </div>
           </nav>
         </section>

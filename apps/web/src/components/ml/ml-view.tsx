@@ -5,13 +5,17 @@ import { useCallback, useRef, useState, useSyncExternalStore, type KeyboardEvent
 import { useSession } from "@/components/auth/session-provider";
 import { listModels } from "@/lib/ml";
 
+import { isDemoProfile } from "@/lib/data-profile";
+import { ResearchPanel } from "../live-network/runtime-panels";
 import { Notice } from "../ui/primitives";
 import { AnomaliesPanel } from "./anomalies-panel";
 import { DriftPanel } from "./drift-panel";
 import { InferencesPanel } from "./inferences-panel";
+import { ModelDecision } from "./model-decision";
 import { ModelsPanel } from "./models-panel";
 import { OverviewPanel } from "./overview-panel";
 import { useLoad, type MlLabels } from "./shared";
+import { ShadowPanel } from "./shadow-panel";
 
 export const TABS = ["overview", "models", "inferences", "anomalies", "drift"] as const;
 export type TabId = (typeof TABS)[number];
@@ -34,6 +38,7 @@ function writeHash(tab: TabId) {
 }
 
 export function MlView({ labels, locale, initialModel = "" }: { labels: MlLabels; locale: string; initialModel?: string }) {
+  const windows = process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1";
   const { request } = useSession();
   // The hash is only readable on the client (the server snapshot is empty); an explicit choice wins over it.
   const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
@@ -64,11 +69,14 @@ export function MlView({ labels, locale, initialModel = "" }: { labels: MlLabels
   }
 
   return (
-    <div className="space-y-8" data-testid="ml-root" data-tab={tab}>
+    <div className="space-y-4" data-testid="ml-root" data-tab={tab}>
       <Notice tone="warning" testId="ml-research-banner" live={false}>
         {labels.researchBanner}
       </Notice>
 
+      {!isDemoProfile() && <ShadowPanel locale={locale} />}
+      {windows && !isDemoProfile() && <ModelDecision locale={locale} />}
+      {windows && !isDemoProfile() && <ResearchPanel locale={locale} />}
       <div className="flex flex-wrap gap-2" role="tablist" aria-label={labels.tabs.label} onKeyDown={onKeyDown} data-testid="ml-tabs">
         {TABS.map((id) => {
           const selected = tab === id;
@@ -99,9 +107,10 @@ export function MlView({ labels, locale, initialModel = "" }: { labels: MlLabels
       <div role="tabpanel" id={`ml-panel-${tab}`} aria-labelledby={`ml-tab-${tab}`} tabIndex={0} data-testid="ml-panel" data-panel={tab} className="min-w-0 rounded-md focus-visible:outline-offset-4">
         {tab === "overview" && <OverviewPanel labels={labels} locale={locale} models={models.status === "ready" ? models.data : undefined} onShowModels={() => select("models", true)} />}
         {tab === "models" && <ModelsPanel labels={labels} models={models} onReload={() => setReloadModels((n) => n + 1)} />}
-        {tab === "inferences" && <InferencesPanel labels={labels} models={models} initialModel={initialModel} />}
-        {tab === "anomalies" && <AnomaliesPanel labels={labels} />}
-        {tab === "drift" && <DriftPanel labels={labels} />}
+        {windows && !["overview","models"].includes(tab) && <Notice tone="info">{locale === "tr" ? "Windows profilinde desteklenmiyor" : "Unsupported in the Windows profile"}</Notice>}
+        {!windows && tab === "inferences" && <InferencesPanel labels={labels} models={models} initialModel={initialModel} />}
+        {!windows && tab === "anomalies" && <AnomaliesPanel labels={labels} />}
+        {!windows && tab === "drift" && <DriftPanel labels={labels} />}
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ import { getSpoolStatus, type SpoolStatus } from "@/lib/capture-spool";
 import { format, formatDateTime } from "@/lib/format";
 import { getEnginesStatus, type EnginesStatus } from "@/lib/ids-engines";
 
+import { EndReason } from "../ui/end-reason";
 import { Chip, Notice } from "../ui/primitives";
 import { MetricCard } from "../ui/soc";
 import type { SensorLabels } from "./sensor-status";
@@ -15,7 +16,7 @@ type State = { status: "loading" } | { status: "ready"; spool: SpoolStatus; engi
 const ENGINE_TONE = { ready: "success", unavailable: "muted", blocked: "warning" } as const;
 
 /** Read-only status of the consented capture pipeline. It has no controls: nothing here starts a capture. */
-export function CaptureSpoolPanel({ labels, never }: { labels: SensorLabels; never: string }) {
+export function CaptureSpoolPanel({ labels, never, locale }: { labels: SensorLabels; never: string; locale: string }) {
   const t = labels.spool;
   const { request } = useSession();
   const [state, setState] = useState<State>({ status: "loading" });
@@ -45,7 +46,7 @@ export function CaptureSpoolPanel({ labels, never }: { labels: SensorLabels; nev
         <div><dt className="text-muted">{t.consent}</dt>
           <dd data-testid="spool-consent"><Chip tone={spool.consentGranted ? "warning" : "muted"}>{spool.consentGranted ? format(t.consentActive, { n: spool.activeConsents }) : t.consentNone}</Chip></dd></div>
         <div><dt className="text-muted">{t.producer}</dt>
-          <dd data-testid="spool-producer">{producer}{spool.stopReason ? ` · ${spool.stopReason}` : ""}</dd></div>
+          <dd data-testid="spool-producer">{producer}{spool.stopReason && <> · <EndReason code={spool.stopReason} locale={locale} /></>}</dd></div>
         <div><dt className="text-muted">{t.suricata}</dt>
           <dd data-testid="spool-suricata"><Chip tone={ENGINE_TONE[engines.engines.suricata.state]}>{labels.engines.states[engines.engines.suricata.state]}</Chip></dd></div>
         <div><dt className="text-muted">{t.zeek}</dt>

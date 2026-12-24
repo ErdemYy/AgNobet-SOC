@@ -6,7 +6,7 @@ import { ReplayPanel } from "./replay-panel";
 vi.mock("next/navigation", () => ({ usePathname: () => "/model-lab" }));
 
 describe("Offline replay catalogue availability", () => {
-  it.each([["tr", /offline replay kataloğu yok/], ["en", /no offline replay catalogue/]] as const)(
+  it.each([["tr", /çevrimdışı kayıt kataloğu yok/], ["en", /no offline recording catalogue/]] as const)(
     "disables replay and says why when the installation has no catalogue (%s)", async (locale, text) => {
       const post = vi.fn(() => json(200, {}));
       const fetch = stubFetch({
@@ -25,7 +25,7 @@ describe("Offline replay catalogue availability", () => {
     const fetch = stubFetch({ "GET /api/v1/windows/replay": () => json(503, { error: "local_evidence_unavailable" }) });
     renderWithSession(<ReplayPanel locale="en" />, "admin", fetch);
     expect(await screen.findByText("Previous replay evidence could not be loaded.")).toBeVisible();
-    expect(screen.queryByText(/no offline replay catalogue/)).toBeNull();
+    expect(screen.queryByText(/no offline recording catalogue/)).toBeNull();
   });
 });
 

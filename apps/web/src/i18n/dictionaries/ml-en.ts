@@ -3,6 +3,7 @@ import type { mlTr } from "./ml-tr";
 /** Phase 3B strings (Machine Learning), English. Mirrors `ml-tr.ts`. */
 export const mlEn: typeof mlTr = {
   ml: {
+    unknownValue: "Unrecognized state",
     workbench: {
       algorithm: "Algorithm",
       calibratedProbability: "Calibrated probability",
@@ -43,8 +44,6 @@ export const mlEn: typeof mlTr = {
     metaTitle: "Machine learning",
     metaDescription:
       "Research/shadow machine-learning models: registry, evaluation metrics, inferences, host anomalies and drift monitoring.",
-    eyebrow: "07",
-    eyebrowLabel: "Machine learning",
     title: "Machine Learning",
     lead: "Model registry, measured performance, inference rows, host anomalies and data drift. Every value shown comes from the API; the interface computes no numbers.",
     researchBanner: "Research/shadow only — ML never creates signals, incidents or blocks.",
@@ -126,7 +125,7 @@ export const mlEn: typeof mlTr = {
       operational: "Operational inference",
       enabled: "Enabled",
       disabled: "Disabled",
-      details: { no_active_model: "No active model" },
+      details: { no_active_model: "No active model", research_shadow_only: "Research-only shadow analysis" },
       operationalNote: "Operational inference is only on when a model has been explicitly activated.",
       activeModel: "Active model",
       noActiveModel: "none",
@@ -180,8 +179,6 @@ export const mlEn: typeof mlTr = {
     },
     detail: {
       metaTitle: "Model details",
-      eyebrow: "07",
-      eyebrowLabel: "Machine learning",
       pageTitle: "Model details",
       pageLead: "The model's measured performance, calibration, gates, explainability and status history.",
       back: "All models",
@@ -363,8 +360,6 @@ export const mlEn: typeof mlTr = {
     },
     inferenceDetail: {
       metaTitle: "Inference details",
-      eyebrow: "07",
-      eyebrowLabel: "Machine learning",
       pageTitle: "Inference details",
       pageLead: "The score for a single flow, the features used and their contributions.",
       back: "All inferences",

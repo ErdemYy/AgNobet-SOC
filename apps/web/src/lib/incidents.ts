@@ -11,6 +11,7 @@
  * CSRF token. Every state-changing call names the `expected_version` it was
  * based on; the server answers 409 `incident_conflict` when it is stale.
  */
+import { alertTitle, caseSummary } from "@/i18n/alert-names";
 import type { ApiFailure, RequestFn } from "./api";
 import { DETECTOR_IDS, OPTIONAL_ORIGINS, SEVERITIES, SIGNAL_ORIGINS, type DetectorId, type Severity, type SignalOrigin } from "./detections";
 import { bool, isRec, num, oneOf, str, type Rec } from "./validate";
@@ -756,8 +757,8 @@ export const addNote = (request: RequestFn, id: string, clientRequestId: string,
 
 // --------------------------------------------------------------------------- helpers
 
-export const titleOf = (i: { title_en: string; title_tr: string }, locale: string) => (locale === "en" ? i.title_en : i.title_tr);
-export const summaryOf = (i: { summary_en: string; summary_tr: string }, locale: string) => (locale === "en" ? i.summary_en : i.summary_tr);
+export const titleOf = (i: { title_en: string; title_tr: string }, locale: string) => alertTitle(locale === "en" ? i.title_en : i.title_tr, locale);
+export const summaryOf = (i: { summary_en: string; summary_tr: string }, locale: string) => caseSummary(locale === "en" ? i.summary_en : i.summary_tr, locale);
 
 export const isConflict = (f: ApiFailure): boolean => f.kind === "api" && f.status === 409 && f.code === "incident_conflict";
 export const isNotFound = (f: ApiFailure): boolean => f.kind === "api" && f.status === 404;

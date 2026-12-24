@@ -5,8 +5,8 @@
   is stored. A consent is bound to one adapter, expires, and is limited in how many capture sessions
   it may start. It never starts a capture by itself.
 - BenignLedger: during a benign measurement session, keeps one row per observation window and
-  detector: whether it was evaluated, whether the detector would have raised a signal (a false alarm
-  on benign traffic), and the packet count. DDoS rows also keep the score, the baseline state and
+  detector: whether it was evaluated, whether the detector emitted a candidate on assumed benign
+  traffic (legacy falseAlarm field), and packet count. DDoS rows include score, baseline and
   traffic shape as counts and protocol shares. No address, port, payload, masked endpoint or adapter
   identifier is kept.
 - ValidationStore: persists finished ledgers under the profile and aggregates them with
@@ -14,6 +14,7 @@
 """
 
 from collections import OrderedDict
+from collections.abc import Iterable
 import contextlib
 from datetime import UTC, datetime
 import hashlib
@@ -24,9 +25,10 @@ import re
 import secrets
 import threading
 import time
+from typing import Any
 from uuid import uuid4
 
-from live_validation import benign_summary, decide_gate
+from live_validation import benign_summary, candidate_metrics, decide_gate
 
 PURPOSES = {
     # Short 60 s sessions inside a supervised lab window (planned PortScan test).
@@ -82,8 +84,8 @@ def redact_ports(signal):
 
 
 MASK_TAG = re.compile(r"\s*·\s*[0-9a-f]{4,}$")
-LEDGER_SCHEMA = "agnobet-benign-ledger-v2"
-LEDGER_SCHEMAS = ("agnobet-benign-ledger-v1", LEDGER_SCHEMA)
+LEDGER_SCHEMA = "agnobet-benign-ledger-v3"
+LEDGER_SCHEMAS = ("agnobet-benign-ledger-v1", "agnobet-benign-ledger-v2", LEDGER_SCHEMA)
 
 
 def _role_only(label):
@@ -145,11 +147,11 @@ def utc(stamp):
     return datetime.fromtimestamp(stamp, UTC).isoformat().replace("+00:00", "Z")
 
 
-def parse_utc(value):
+def parse_utc(value: str) -> float:
     return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
 
 
-def _atomic_write(path, payload):
+def _atomic_write(path: Path, payload: dict[str, Any] | list[Any]) -> None:
     from soc_engine import _atomic_write_json
 
     _atomic_write_json(path, payload)
@@ -365,17 +367,24 @@ def ddos_window_features(event, origin=None):
 class BenignLedger:
     """Address-free per-window record of what each detector did on declared-benign traffic."""
 
-    def __init__(self, condition, max_rows=MAX_LEDGER_ROWS):
+    def __init__(self, condition: str, max_rows: int = MAX_LEDGER_ROWS, *,
+                 ids_enabled: bool = True, require_closed: bool = False) -> None:
         self.condition = condition
         self.max_rows = max_rows
         self.lock = threading.Lock()
-        self.ids = {name: OrderedDict() for name in IDS_WINDOWS}   # detector -> window start -> [packets, alarms]
-        self.ddos = []        # [evaluated, false alarm, packets, address-free window features]
+        self.ids: dict[str, OrderedDict[int, dict[str, Any]]] = (
+            {name: OrderedDict() for name in IDS_WINDOWS} if ids_enabled else {}
+        )
+        self.missing: set[str] = set()
+        self.interrupted = False
+        self.require_closed = require_closed
+        self.ddos: list[list[Any]] = []  # evaluated, candidate, packets, window features
         self.ddos_warmup = 0
-        self.ddos_origin = None   # startUtc of the first evaluated DDoS window; rows keep only offsets
+        self.ddos_origin: float | None = None  # Only relative offsets are persisted.
         self.rows = 0
         self.truncated = False
-        self.first = self.last = None
+        self.first: float | None = None
+        self.last: float | None = None
 
     def _room(self):
         if self.rows >= self.max_rows:
@@ -387,43 +396,79 @@ class BenignLedger:
         with self.lock:
             self.first = stamp if self.first is None else min(self.first, stamp)
             self.last = stamp if self.last is None else max(self.last, stamp)
-            for name, seconds in IDS_WINDOWS.items():
+            for name in self.ids:
+                seconds = IDS_WINDOWS[name]
                 start = int(stamp // seconds) * seconds
                 windows = self.ids[name]
                 if start not in windows:
                     if not self._room():
                         continue
-                    windows[start] = [0, 0]
+                    windows[start] = {"closed": not self.require_closed, "activity": 0,
+                                      "rawCandidates": 0, "decisions": 0,
+                                      "alerts": 0, "merges": 0, "incompleteObservation": False}
                     self.rows += 1
-                windows[start][0] += 1
+                windows[start]["activity"] += 1
 
-    def signal(self, signal):
+    def window_closed(self, name: str, start: int, quality_ok: bool) -> None:
+        """Window quality callback, including abstentions with no emitted signal."""
+        with self.lock:
+            windows = self.ids.get(name)
+            row = windows.get(start) if windows is not None else None
+            if row is not None:
+                row["closed"] = True
+                if not quality_ok:
+                    row["incompleteObservation"] = True
+
+    def interrupt(self) -> None:
+        """Unknown downtime invalidates exposure, not the counts already observed."""
+        with self.lock:
+            self.interrupted = True
+
+    def unavailable(self, names: Iterable[str]) -> None:
+        with self.lock:
+            self.missing.update(names)
+
+    def signal(self, signal: dict[str, Any], outcome: dict[str, Any] | None = None) -> None:
         name = signal.get("detector")
-        if name not in IDS_WINDOWS:
+        if name not in self.ids:
             return
         try:
-            start = int(parse_utc(signal["window"]["start"]) // IDS_WINDOWS[name]) * IDS_WINDOWS[name]
+            # A periodic run spans several minutes. Attribute it to the final connection.
+            key = "end" if name == "beacon_periodicity" else "start"
+            start = int(parse_utc(signal["window"][key]) // IDS_WINDOWS[name]) * IDS_WINDOWS[name]
         except (KeyError, TypeError, ValueError):
+            self.unavailable([name])
             return
         with self.lock:
-            windows = self.ids[name]
-            if start not in windows:
-                if not self._room():
-                    return
-                windows[start] = [0, 0]
-                self.rows += 1
-            windows[start][1] += 1
+            row = self.ids[name].get(start)
+            if row is None:
+                self.missing.add(name)
+                return
+            row["rawCandidates"] += 1
+            decision = outcome.get("decision") if isinstance(outcome, dict) else None
+            if decision in ("alerted", "merged", "abstained", "shadow", "rate_limited",
+                            "duplicate_evidence",
+                            "suppressed_cooldown", "suppressed_false_positive", "rejected_source"):
+                row["decisions"] += 1
+                row["alerts"] += decision == "alerted"
+                row["merges"] += decision == "merged"
+            if decision == "abstained" or (signal.get("dataQuality") or {}).get("status") != "ok":
+                row["incompleteObservation"] = True
 
     def ddos_event(self, event):
         if not isinstance(event, dict):
+            self.unavailable([DDOS])
             return
         with self.lock:
-            if event.get("abstentionReason") == "INSUFFICIENT_BASELINE" or event.get("score") is None:
+            if event.get("abstentionReason") == "INSUFFICIENT_BASELINE":
                 self.ddos_warmup += 1
                 return
             if not self._room():
                 return
             score, threshold = event.get("score"), event.get("threshold")
+            if score is None or threshold is None:
+                self.missing.add(DDOS)
+                return
             traffic = event.get("trafficSummary") or {}
             packets = traffic.get("packets", 0)
             if self.ddos_origin is None and isinstance(traffic.get("startUtc"), (int, float)):
@@ -433,24 +478,47 @@ class BenignLedger:
             self.rows += 1
 
     def detectors(self):
-        """Per detector: list of {evaluated, falseAlarm, activity} rows in time order."""
+        """Return address-free windows and disposable accounting fields for a finished session."""
         with self.lock:
-            out = {name: [{"evaluated": True, "falseAlarm": alarms > 0, "activity": packets}
-                          for _, (packets, alarms) in sorted(windows.items())]
-                   for name, windows in self.ids.items()}
-            out[DDOS] = [{"evaluated": e, "falseAlarm": fa, "activity": p, **extra} for e, fa, p, extra in self.ddos]
+            out = {}
+            for name, windows in self.ids.items():
+                origin = min(windows, default=0)
+                out[name] = [
+                    {**row, "evaluated": row["closed"] and not row["incompleteObservation"],
+                     "offsetSeconds": start - origin,
+                     "falseAlarm": row["rawCandidates"] > 0 and not row["incompleteObservation"]}
+                    for start, row in sorted(windows.items())
+                ]
+            out[DDOS] = [{"evaluated": e, "falseAlarm": fa, "activity": p, **extra,
+                          "rawCandidates": int(fa), "decisions": 0, "alerts": 0, "merges": 0}
+                         for e, fa, p, extra in self.ddos]
             return out
 
     def report(self, consent, *, stop_reason, packets):
         per = self.detectors()
-        duration = 0.0 if self.first is None else max(0.0, self.last - self.first)
-        summaries = {}
+        duration = 0.0
+        if self.last is not None and self.first is not None:
+            duration = round(max(0.0, self.last - self.first), 3)
+        summaries, measurements = {}, {}
         for name, rows in per.items():
             seconds = DDOS_WINDOW if name == DDOS else IDS_WINDOWS[name]
-            session = {"condition": self.condition, "windows": rows}
+            metrics = candidate_metrics(
+                rows, seconds, None if self.interrupted else duration, shadow=name == DDOS,
+                truncated=self.truncated or name in self.missing,
+            )
+            metrics["coverageInterrupted"] = self.interrupted
+            if self.interrupted:
+                metrics["candidateEpisodes"] = None
+            measurements[name] = metrics
+            # Preserve the existing address-free row shape. V3 keeps the new measures separately.
+            for row in rows:
+                for key in ("rawCandidates", "decisions", "alerts", "merges"):
+                    del row[key]
+                if name != DDOS:
+                    del row["offsetSeconds"], row["incompleteObservation"], row["closed"]
+            session = {"condition": self.condition, "windows": rows,
+                       "observedSeconds": metrics["observedSeconds"]}
             summaries[name] = benign_summary([session], window_seconds=seconds) | {"windowSeconds": seconds}
-            # Observation time is the session span, not the count of active windows.
-            summaries[name]["hours"] = round(duration / 3600, 4)
         return {
             # The adapter GUID stays in the consent record only; the measurement carries no device identifier.
             "schema": LEDGER_SCHEMA, "id": consent["sessionId"], "consentId": consent["id"],
@@ -461,7 +529,7 @@ class BenignLedger:
             "ddosEpisodes": ddos_episodes(per[DDOS]),
             "detectors": {name: {"windowSeconds": summaries[name]["windowSeconds"], "rows": rows}
                           for name, rows in per.items()},
-            "summary": summaries,
+            "summary": summaries, "measurement": measurements,
         }
 
 
@@ -477,7 +545,10 @@ class ValidationStore:
             existing = sorted(self.directory.glob("benign-*.json")) if self.directory.is_dir() else []
             if len(existing) >= MAX_REPORTS:
                 raise OSError("validation_store_full")
-            _atomic_write(self.directory / f"benign-{report['id']}.json", report)
+            path = self.directory / f"benign-{report['id']}.json"
+            if path.exists():
+                raise FileExistsError("ledger_already_exists")
+            _atomic_write(path, report)
 
     def reports(self):
         if not self.directory.is_dir():
@@ -492,30 +563,42 @@ class ValidationStore:
                 out.append(data)
         return out
 
-    def get(self, report_id):
+    def get(self, report_id: str) -> dict[str, Any] | None:
         return next((r for r in self.reports() if r["id"] == report_id), None)
+
+    def public_report(self, report_id: str) -> dict[str, Any] | None:
+        """Keep the existing Windows detail route on its V2 projection until negotiation."""
+        report = self.get(report_id)
+        if report and report["schema"] == LEDGER_SCHEMA:
+            public = {k: v for k, v in report.items() if k != "measurement"}
+            return public | {"schema": LEDGER_SCHEMAS[1]}
+        return report
 
     def aggregate(self):
         reports = self.reports()
         detectors = sorted({name for r in reports for name in r["detectors"]} | set(IDS_WINDOWS) | {DDOS})
         out = {}
         for name in detectors:
-            sessions = [{"condition": r["condition"], "windows": r["detectors"][name]["rows"]}
-                        for r in reports if name in r["detectors"]]
+            sessions = []
+            for report in reports:
+                block = report["detectors"].get(name)
+                if not block or not block.get("rows"):
+                    continue
+                duration = report.get("observedSeconds")
+                if report["schema"] == LEDGER_SCHEMA:
+                    duration = report.get("measurement", {}).get(name, {}).get("observedSeconds")
+                if report.get("truncated"):
+                    duration = None
+                sessions.append({"condition": report["condition"], "windows": block["rows"],
+                                 "observedSeconds": duration})
             seconds = DDOS_WINDOW if name == DDOS else IDS_WINDOWS.get(name, 60)
-            hours = sum(r["observedSeconds"] for r in reports) / 3600
-            summary = benign_summary(sessions, window_seconds=seconds) if sessions else \
-                {"sessions": 0, "evaluatedWindows": 0, "falseAlarms": 0}
-            if sessions and hours > 0:
-                from live_validation import poisson_rate_interval
-
-                summary["hours"] = round(hours, 4)
-                summary["falseAlarmsPerHour"] = round(summary["falseAlarms"] / hours, 4)
-                summary["falseAlarmsPerHourInterval95"] = [round(v, 4) for v in poisson_rate_interval(summary["falseAlarms"], hours)]
-            gate = decide_gate(name, {"benign": summary})
+            summary = benign_summary(sessions, window_seconds=seconds)
+            gate = decide_gate(name, {"benign": summary | {"label": "assumed_benign"}})
             out[name] = {"benign": summary, "gateDecision": gate}
         return {"sessions": len(reports), "ddosWarmupWindows": sum(r.get("ddosWarmupWindows", 0) for r in reports),
-                "detectors": out, "note": "benign evidence only; gates change only through a separate user-approved step"}
+                "detectors": out,
+                "note": "Assumed benign only. falseAlarms counts flagged windows. "
+                        "Independent labels and approval required."}
 
     def listing(self):
         return [{k: r[k] for k in ("id", "consentId", "condition", "startedAt", "endedAt", "observedSeconds", "packets",

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
+import { codeText } from "@/lib/code-text";
+import { endpointName } from "@/lib/command-center";
 import { errorMessage } from "@/lib/error-messages";
 import { format, formatDateTime } from "@/lib/format";
 import { getEvidence, titleOf, type EvidenceChain, type EvidenceSignal, type Observation } from "@/lib/incidents";
@@ -16,7 +18,8 @@ import { CardSection, FailurePanel, shortHash, useLoad, useRetry, type IncidentL
 
 const endpoint = (ip: string, port: number | null) => (port !== null ? `${ip}:${port}` : ip);
 
-function ObservationsTable({ signal, labels, copyLabels }: {
+function ObservationsTable({ signal, labels, copyLabels, locale }: {
+  locale: string;
   signal: EvidenceSignal; labels: IncidentLabels; copyLabels: {copy: string; copied: string; copyFailed: string};
 }) {
   const t = labels.evidence;
@@ -48,7 +51,7 @@ function ObservationsTable({ signal, labels, copyLabels }: {
       header: t.columns.hash,
       className: "font-mono text-xs",
       cell: (o) => (
-        <span className="min-w-0 text-right break-all md:text-left" title={o.record_sha256} data-testid="evidence-hash">
+        <span className="min-w-0 whitespace-nowrap" title={o.record_sha256} data-testid="evidence-hash">
           <CopyValue value={o.record_sha256} preview={shortHash(o.record_sha256)} labels={copyLabels} />
         </span>
       ),
@@ -57,7 +60,7 @@ function ObservationsTable({ signal, labels, copyLabels }: {
       key: "time",
       header: t.columns.time,
       className: "font-mono text-xs",
-      cell: (o) => <span className="text-right md:text-left lg:whitespace-nowrap">{formatDateTime(o.observed_at)}</span>,
+      cell: (o) => <span className="text-right md:text-left">{formatDateTime(o.observed_at)}</span>,
     },
     {
       key: "flow",
@@ -65,20 +68,21 @@ function ObservationsTable({ signal, labels, copyLabels }: {
       className: "font-mono text-xs",
       cell: (o) => (
         <span className="min-w-0 text-right break-all md:text-left">
-          {endpoint(o.src_ip, o.src_port)} → {endpoint(o.dst_ip, o.dst_port)}
+          <span className="block">{endpoint(endpointName(o.src_ip, locale), o.src_port)}</span>{" "}
+          <span className="block text-muted">→ {endpoint(endpointName(o.dst_ip, locale), o.dst_port)}</span>
         </span>
       ),
     },
   ];
   return (
-    <DataTable
+    <div className="cc-datatable"><DataTable
       columns={columns}
       rows={signal.observations}
       rowKey={(o) => o.id}
       rowTestId="evidence-observation-row"
-      label={`${t.observationsHeading}: ${signal.detector}.${signal.rule}`}
+      label={`${t.observationsHeading}: ${codeText(labels.detectors, signal.detector, labels.unknownValue)}`}
       testId="evidence-observations"
-    />
+    /></div>
   );
 }
 
@@ -176,7 +180,7 @@ function EvidenceBody({ data, labels, locale }: { data: EvidenceChain; labels: I
                 </p>
               )}
             </div>
-            {s.observations.length > 0 ? <ObservationsTable signal={s} labels={labels} copyLabels={copyLabels} /> : <p className="text-sm text-muted">{t.noObservations}</p>}
+            {s.observations.length > 0 ? <ObservationsTable locale={locale} signal={s} labels={labels} copyLabels={copyLabels} /> : <p className="text-sm text-muted">{t.noObservations}</p>}
           </div>
         ))}
       </div>
@@ -194,7 +198,7 @@ export function EvidenceSection({ id, reloadKey, labels, locale }: { id: string;
   const state = useLoad((s) => getEvidence(request, id, s), [request, id, reloadKey, retry]);
   const t = labels.evidence;
   return (
-    <CardSection title={t.title} lead={t.lead} testId="incident-evidence">
+    <CardSection title={t.title} lead={t.lead} testId="incident-evidence" id="incident-evidence">
       <div data-testid="incident-evidence-state" data-state={state.status}>
         {state.status === "loading" && (
           <div role="status" className="space-y-2" data-testid="evidence-loading">

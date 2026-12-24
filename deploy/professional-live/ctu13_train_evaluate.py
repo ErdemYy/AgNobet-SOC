@@ -1,6 +1,5 @@
 """Scenario-disjoint Botnet/Normal training and evaluation on CTU-13-Extended agnobet-pcap-flow-v1."""
 
-from collections import Counter
 import hashlib
 import json
 import math

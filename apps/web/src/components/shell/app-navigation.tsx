@@ -1,26 +1,65 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+
 import type { Locale } from "@/i18n/config";
+import { commandLabels } from "@/i18n/command-center";
+import { profileCommandLabels } from "@/i18n/demo-profile";
+import { isDemoProfile } from "@/lib/data-profile";
 import type { UserOut } from "@/lib/auth";
+import { buildNavigation, currentModule, routableModules, type NavSection } from "@/lib/navigation";
 import { StatusPill } from "../health/status-pill";
+import { Icon } from "./icons";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
+import { useShellState } from "./shell-state";
 import type { HeaderLabels } from "./site-header";
+import { DataSourceBadge, DemoBadge, ModuleSearch, NotificationBell, RangeSelect, SensorStatus, useDataSource } from "./topbar-tools";
 
-const ICONS = ["M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z", "M3 12h4l3-7 4 14 3-7h4", "M12 3l9 4v5c0 5-9 9-9 9s-9-4-9-9V7zM9 12l2 2 4-4", "M4 6h16v15H4zM8 3v6M16 3v6M8 13h8M8 17h5", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z", "M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4M7 7h10v10H7z", "M4 4h16v6H4zM4 14h16v6H4zM7 7h1M7 17h1", "M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M20 21v-2a4 4 0 0 0-3-4", "M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"];
+const COLLAPSE_KEY = "agnobet.sidebar.collapsed";
+const WINDOWS_LIVE = process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1";
 
-export function AppNavigation({ labels, locale, user, links, pathname, signOut, signOutError }: {
-  labels: HeaderLabels; locale: Locale; user: UserOut;
-  links: { href: string; label: string; testId: string; match: string }[];
-  pathname: string; signOut: ReactNode; signOutError: boolean;
+/**
+ * AğNöbet 2.0 application chrome: a compact sidebar of up to nine sections (a group discloses its routes) and the
+ * operations top bar.
+ * ≥1024 px: fixed sidebar, collapsible to an icon rail (remembered per browser).
+ * Below 1024 px: a modal drawer with a focus trap; the background is inert while it is open.
+ */
+export function AppNavigation({ labels, locale, user, pathname, signOut, signOutError }: {
+  labels: HeaderLabels; locale: Locale; user: UserOut; pathname: string; signOut: ReactNode; signOutError: boolean;
 }) {
+  const t = useMemo(() => profileCommandLabels(commandLabels[locale], locale), [locale]);
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const panel = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const id = useId();
-  const current = links.find((l) => pathname === l.match || pathname.startsWith(`${l.match}/`));
+  const sections = useMemo(() => buildNavigation({ role: user.role, windowsLive: WINDOWS_LIVE }), [user.role]);
+  const current = currentModule(sections, pathname);
+  const currentSection = sections.find(s => s.id === current?.section);
+  const sectionLabel = currentSection ? t.sections[currentSection.id] : "AğNöbet";
+  const moduleLabel = current && currentSection?.grouped ? t.modules[current.key] : null;
+  const searchItems = useMemo(() => routableModules(sections).map(m => ({ href: m.href, label: t.modules[m.key] })), [sections, t]);
+  const source = useDataSource(WINDOWS_LIVE);
+  const { range, setRange } = useShellState();
+  const showRange = pathname === "/command-center";
+  const demo = isDemoProfile();
+
+  useEffect(() => {
+    // The preference lives in localStorage, which the server cannot read: apply it after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCollapsed(window.localStorage.getItem(COLLAPSE_KEY) === "1");
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.sidebar = collapsed ? "collapsed" : "expanded";
+    return () => { delete document.documentElement.dataset.sidebar; };
+  }, [collapsed]);
+  const setCollapsedPersist = (value: boolean) => {
+    setCollapsed(value);
+    try { window.localStorage.setItem(COLLAPSE_KEY, value ? "1" : "0"); } catch { /* private mode: session only */ }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -29,8 +68,9 @@ export function AppNavigation({ labels, locale, user, links, pathname, signOut, 
     document.body.style.overflow = "hidden";
     const background = Array.from(document.querySelectorAll<HTMLElement>(".soc-content, .soc-footer, .soc-topbar, .soc-skip"))
       .map(element => ({ element, inert: element.inert }));
-    background.forEach(({element}) => { element.inert = true; });
-    const focusable = () => Array.from(panel.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled])') ?? []);
+    background.forEach(({ element }) => { element.inert = true; });
+    const focusable = () => Array.from(panel.current?.querySelectorAll<HTMLElement>("a[href],button:not([disabled])") ?? [])
+      .filter(e => e.getClientRects().length > 0);
     focusable()[0]?.focus();
     const keydown = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); setOpen(false); }
@@ -46,47 +86,99 @@ export function AppNavigation({ labels, locale, user, links, pathname, signOut, 
     window.addEventListener("resize", resize);
     return () => {
       document.body.style.overflow = previous;
-      background.forEach(({element,inert}) => { element.inert = inert; });
+      background.forEach(({ element, inert }) => { element.inert = inert; });
       document.removeEventListener("keydown", keydown);
       window.removeEventListener("resize", resize);
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, [open]);
 
+  // The rail shows icons only; the drawer (open) always shows labels and every group's routes.
+  const rail = collapsed && !open;
+  const isOpen = (s: NavSection) => open || (expanded[s.id] ?? s.id === currentSection?.id);
+  const close = () => setOpen(false);
+
   return <>
-    <header className="soc-topbar">
+    <header className="soc-topbar cc-topbar">
       <button ref={toggle} type="button" className="soc-menu-toggle" aria-expanded={open} aria-controls={id}
-        aria-label={labels.nav.openMenu} onClick={() => setOpen(true)}>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-      </button>
-      <div className="soc-breadcrumb" data-testid="current-module"><span>{labels.nav.workspace}</span><span aria-hidden>/</span><strong title={current?.label}>{current?.label ?? "AğNöbet"}</strong></div>
-      <div className="soc-topbar-tools"><StatusPill labels={labels.status} /><LanguageSwitcher current={locale} labels={labels.language} /></div>
+        aria-label={labels.nav.openMenu} onClick={() => setOpen(true)}><Icon name="menu" size={20} /></button>
+      <div className="soc-breadcrumb" data-testid="current-module">
+        <strong title={moduleLabel ?? sectionLabel}>{moduleLabel ?? sectionLabel}</strong>
+        {moduleLabel && <span className="cc-crumb-root">{sectionLabel}</span>}
+      </div>
+      <ModuleSearch items={searchItems} labels={t.search} />
+      <div className="soc-topbar-tools">
+        {showRange && <RangeSelect value={range} onChange={setRange} labels={t.range} />}
+        {demo && <DemoBadge label={t.demo} hint={t.demoHint} />}
+        <DataSourceBadge source={source} labels={t.source} />
+        <NotificationBell labels={t.notifications} locale={locale} />
+        <LanguageSwitcher current={locale} labels={labels.language} />
+      </div>
     </header>
-    {open && <div className="soc-menu-backdrop" aria-hidden onClick={() => setOpen(false)} />}
-    <aside ref={panel} id={id} className={`soc-sidebar ${open ? "is-open" : ""}`} role={open ? "dialog" : undefined}
-      aria-modal={open || undefined} aria-label={labels.nav.label} data-testid="app-navigation">
-      <div className="soc-brand"><Link href="/" aria-label="AğNöbet"><Logo /></Link>
+    {open && <div className="soc-menu-backdrop" aria-hidden onClick={close} />}
+    <aside ref={panel} id={id} className={`soc-sidebar cc-sidebar ${open ? "is-open" : ""}`} data-collapsed={rail || undefined}
+      role={open ? "dialog" : undefined} aria-modal={open || undefined} aria-label={labels.nav.label} data-testid="app-navigation">
+      <div className="soc-brand">
+        <Link href="/command-center" aria-label="AğNöbet" className="cc-brand-link">{rail ? <span className="cc-brand-mark"><Logo /></span> : <Logo />}</Link>
         <button type="button" className="soc-menu-toggle" aria-label={labels.nav.closeMenu} aria-expanded={open}
-          onClick={() => setOpen(false)}><span aria-hidden>✕</span></button></div>
-      <p className="soc-workspace-label"><span className="soc-workspace-dot" aria-hidden />{labels.nav.workspace}<span className="soc-workspace-tag">NDR</span></p>
-      <nav aria-label={labels.nav.label}>
-        <p className="soc-nav-group">{labels.nav.operations}</p>
-        <ul>{links.map((l, i) => <li key={l.href}>
-          {l.href === "/admin/users" && <p className="soc-nav-group">{labels.nav.administration}</p>}
-          <Link href={l.href} data-testid={l.testId} aria-current={current?.href === l.href ? "page" : undefined}
-            onClick={() => setOpen(false)} className="soc-nav-link">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICONS[({"/orbital": 4, "/live": 1, "/model-lab": 5, "/admin/users": 7, "/admin/audit": 8, "/admin/tablet": 6, "/demo": 3} as Record<string, number>)[l.href] ?? i]} /></svg>
-            <span>{l.label}</span><span className="soc-nav-active" aria-hidden />
-          </Link>
-        </li>)}</ul>
+          onClick={close}><Icon name="close" /></button>
+      </div>
+      <nav aria-label={labels.nav.label} className="cc-nav">
+        <ul>{sections.map(s => {
+          const label = t.sections[s.id];
+          const active = currentSection?.id === s.id;
+          if (!s.grouped || rail) {
+            const own = s.grouped ? undefined : s.modules[0];
+            return <li key={s.id}>
+              <Link href={s.href} data-testid={own ? own.testId : s.testId} onClick={close}
+                aria-current={own && current?.key === own.key ? "page" : undefined} data-active={active || undefined}
+                className="soc-nav-link" title={rail ? label : undefined} aria-label={rail ? label : undefined}>
+                <Icon name={s.icon} size={20} /><span className={rail ? "sr-only" : undefined}>{label}</span>
+              </Link>
+              {/* The rail keeps every route in the document; only the section icons are shown. */}
+              {rail && s.grouped && <ul hidden>{s.modules.map(m => <li key={m.key}>
+                <Link href={m.href} data-testid={m.testId} tabIndex={-1}>{t.modules[m.key]}</Link></li>)}</ul>}
+            </li>;
+          }
+          const listId = `${id}-${s.id}`;
+          const shown = isOpen(s);
+          return <li key={s.id} className="cc-nav-section">
+            <button type="button" className="soc-nav-link cc-nav-toggle" aria-expanded={shown} aria-controls={listId}
+              data-testid={s.testId} data-active={active || undefined} onClick={() => setExpanded(e => ({ ...e, [s.id]: !shown }))}>
+              <Icon name={s.icon} size={20} /><span>{label}</span>
+              <Icon name="down" size={16} className="cc-nav-chevron" />
+            </button>
+            <ul id={listId} className="cc-subnav" hidden={!shown}>
+              {s.modules.map(m => <li key={m.key}>
+                <Link href={m.href} data-testid={m.testId} onClick={close} className="soc-nav-link cc-subnav-link"
+                  aria-current={current?.key === m.key ? "page" : undefined}><span>{t.modules[m.key]}</span></Link>
+              </li>)}
+            </ul>
+          </li>;
+        })}</ul>
       </nav>
       <div className="soc-sidebar-foot">
-        <p className="soc-source-label" data-testid="source-label">{process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1" ? labels.nav.historicalWindows : labels.nav.historical}</p>
-        <div className="soc-user" data-testid={open ? "user-menu-mobile" : "user-menu"}><span className="soc-avatar" aria-hidden>{user.display_name.slice(0, 1).toLocaleUpperCase(locale)}</span>
-          <div className="min-w-0"><p data-testid="user-name" className="truncate text-sm text-fg" title={user.display_name}>{user.display_name}</p>
-            <span data-testid="role-badge" data-role={user.role} className="font-mono text-[10px] text-muted uppercase tracking-widest">{labels.auth.roles[user.role]}</span></div>
+        <div className="cc-foot-status">
+          <SensorStatus labels={t.sensorFoot} capture={WINDOWS_LIVE ? source : undefined} />
+          <StatusPill labels={labels.status} />
         </div>
-        {signOut}
+        <p className="sr-only" data-testid="source-label">{WINDOWS_LIVE ? labels.nav.historicalWindows : labels.nav.historical}</p>
+        <div className="soc-user" data-testid={open ? "user-menu-mobile" : "user-menu"}>
+          <span className="soc-avatar" aria-hidden><Icon name="user" size={18} /></span>
+          <div className={`min-w-0 ${rail ? "sr-only" : ""}`}>
+            <p data-testid="user-name" className="truncate text-sm text-fg" title={user.display_name}>{user.display_name}</p>
+            <span data-testid="role-badge" data-role={user.role} className="cc-role">{labels.auth.roles[user.role]}</span>
+          </div>
+        </div>
+        <div className="cc-mobile-only"><LanguageSwitcher current={locale} labels={labels.language} /></div>
+        <div className="cc-foot-actions">
+          {!rail && signOut}
+          <button type="button" className="cc-collapse" data-testid="sidebar-collapse" aria-pressed={collapsed}
+            aria-label={collapsed ? t.expand : t.collapseHint} title={collapsed ? t.expand : t.collapseHint}
+            onClick={() => setCollapsedPersist(!collapsed)}>
+            <Icon name="collapse" size={16} className={collapsed ? "cc-flip" : undefined} />
+          </button>
+        </div>
         {signOutError && <p role="alert" data-testid="logout-error" className="mt-2 text-xs text-danger">{labels.auth.header.signOutFailed}</p>}
       </div>
     </aside>

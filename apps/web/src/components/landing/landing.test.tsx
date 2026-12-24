@@ -30,7 +30,7 @@ describe("LandingHeader", () => {
     expect(screen.getByTestId("landing-signin")).toHaveAttribute("href", "/login");
     expect(screen.queryByTestId("landing-dashboard")).toBeNull();
     rerender(header(true));
-    expect(screen.getByTestId("landing-dashboard")).toHaveAttribute("href", "/telemetry");
+    expect(screen.getByTestId("landing-dashboard")).toHaveAttribute("href", "/command-center");
     expect(screen.queryByTestId("landing-signin")).toBeNull();
   });
 

@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import ipaddress
 from datetime import UTC, datetime, timedelta
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -55,6 +55,7 @@ Version = Annotated[
 ]
 Description = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
 ENGINE_FAILURES = ("failed", "timed_out", "unavailable")
+SOURCE_RUNS = 50  # newest analysed runs looked at for the start of a lost connection log
 
 
 class _Strict(BaseModel):
@@ -124,6 +125,17 @@ class SensorUpdate(_Strict):
         return value.strip().lower() if isinstance(value, str) else value
 
 
+class SourceHealth(BaseModel):
+    """Whether the connection log could be read. Not the sensor's own status, not an alarm."""
+
+    source: Literal["connection_log"] = "connection_log"
+    state: Literal["disabled", "not_configured", "waiting", "ok", "missing", "unreadable",
+                   "incomplete"]  # fmt: skip
+    warning: bool
+    since: datetime | None = None
+    last_ok_at: datetime | None = None
+
+
 class SensorOut(BaseModel):
     id: UUID
     name: str
@@ -153,6 +165,7 @@ class SensorOut(BaseModel):
     ]
     last_authenticated_heartbeat_at: datetime | None
     active_window_minutes: int
+    source_health: SourceHealth | None = None
 
 
 class SensorList(BaseModel):
@@ -190,6 +203,60 @@ async def _last_engine_failure(session: AsyncSession, kind: str) -> datetime | N
     return None
 
 
+def source_state(
+    engine_records: dict[str, Any] | None, normalization: dict[str, Any] | None
+) -> str:
+    """What one analysed run says about its Zeek connection log.
+
+    Runs stored before the normaliser named lost logs have no ``source_gaps``; for them the engine's
+    own line counts are the only witness: other protocols without any connection record mean a loss.
+    """
+    done = (normalization or {}).get("zeek") or {}
+    lines = (engine_records or {}).get("zeek") or {}
+    gap = (done.get("source_gaps") or {}).get("conn")
+    if gap in ("missing", "unreadable", "incomplete"):
+        return str(gap)
+    if lines.get("conn.log") or any(
+        n.startswith(("conn-", "conn.")) and c for n, c in lines.items()
+    ):
+        return "ok"
+    others = any(lines.get(f"{name}.log") for name in ("dns", "http", "ssh", "ssl"))
+    return "missing" if others else "waiting"
+
+
+async def _source_health(session: AsyncSession, enabled: bool) -> SourceHealth:
+    """From the newest analysed runs. Several bad runs in a row are one outage with one start."""
+    if not enabled:
+        return SourceHealth(state="disabled", warning=False)
+    rows = await session.execute(
+        select(AnalysisRun.analyzed_at, AnalysisRun.engine_records, AnalysisRun.normalization)
+        .where(AnalysisRun.zeek_status == "succeeded", AnalysisRun.analyzed_at.is_not(None),
+               AnalysisRun.normalization.has_key("zeek"))
+        .order_by(AnalysisRun.analyzed_at.desc())
+        .limit(SOURCE_RUNS)
+    )  # fmt: skip
+    return summarize_source([(at, source_state(lines, done)) for at, lines, done in rows])
+
+
+def summarize_source(runs: list[tuple[datetime, str]]) -> SourceHealth:
+    """``runs`` newest first."""
+    if not runs:
+        return SourceHealth(state="not_configured", warning=False)
+    state = runs[0][1]
+    faults = ("missing", "unreadable", "incomplete")
+    since = None
+    if state in faults:
+        for at, other in runs:
+            if other == "ok":
+                break
+            if other in faults:
+                since = at
+    return SourceHealth.model_validate(
+        {"state": state, "warning": state in faults, "since": since,
+         "last_ok_at": next((at for at, other in runs if other == "ok"), None)}
+    )  # fmt: skip
+
+
 def derive_status(
     record: SensorRecord,
     last_activity: datetime | None,
@@ -220,6 +287,8 @@ async def _render(
         kind: await _last_engine_failure(session, kind)
         for kind in {r.kind for r in records if r.mode == "offline_pcap"}
     }
+    zeek = next((r for r in records if r.mode == "offline_pcap" and r.kind == "zeek"), None)
+    source = await _source_health(session, zeek.enabled) if zeek else None
     remote_ids = [r.id for r in records if r.mode == "remote"]
     enrollments: dict[UUID, SensorEnrollment] = {}
     credentials: dict[UUID, SensorCredential] = {}
@@ -291,6 +360,7 @@ async def _render(
                 certificate_state=cert.state,
                 last_authenticated_heartbeat_at=heartbeat.received_at if heartbeat else None,
                 active_window_minutes=settings.sensor_active_window_minutes,
+                source_health=source if zeek is not None and r.id == zeek.id else None,
             )
         )
     return out

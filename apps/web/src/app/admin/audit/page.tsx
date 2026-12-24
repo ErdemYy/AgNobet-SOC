@@ -13,7 +13,7 @@ export default async function AuditPage() {
   const t = getDictionary(await getLocale()).admin.audit;
   return (
     <ProtectedFrame path="/admin/audit" role="admin">
-      <PageHeading eyebrowIndex={t.eyebrow} eyebrow={t.eyebrowLabel} title={t.title} lead={t.lead} />
+      <PageHeading title={t.title} lead={t.lead} />
       <div className="mt-10">
         <AuditView labels={t} />
       </div>
