@@ -4,9 +4,9 @@
 
 [Sonuç](docs/v2/MASTER_FINAL_REPORT.md) · [Test matrisi](docs/v2/TEST_MATRIX_FINAL.md) · [Sürüm notları](docs/v2/RC5_RELEASE_NOTES.md) · [13 sınıf](docs/v2/DETECTION_COVERAGE_MATRIX_FINAL.md) · [Model kararı](docs/v2/MODEL_DECISION_FINAL.md) · [Arayüz](docs/v2/UI_AUDIT_FINAL.md) · [İlerleme](docs/v2/MASTER_FINAL_PROGRESS.md)
 
-- Güncel aday `Agnobet-2.0.0-rc.5-Windows.zip` (`935edabd…`), kaynak `ac0a153`. Paket denemeleri **PASS**, bütün rotalar iki rolle. **Üretim onayı yok**; rc.4 ve rc.5 görsel kabulü kullanıcıda.
-- Normal loopback **PASS**, ama önceki derlemede (`0722b53f…`); bütçe 3 / 3 bitti. Tek fark `shortcut.py`.
-- 3.972 test: 3.944 geçti, 21 atlandı, 1 engelli, 6 motor testi koşmadı. Karar eşliği rc.4 ile 34 girdi, fark 0.
+- Güncel aday `Agnobet-2.0.0-rc.5-Windows.zip` (`b2b2a8f8…`), kaynak `a440173`. Paket denemeleri **PASS**, bütün rotalar iki rolle. **Üretim onayı yok**; rc.4 ve rc.5 görsel kabulü kullanıcıda.
+- Normal loopback **PASS**, ama önceki derlemede (`0722b53f…`); bütçe 3 / 3 bitti. İki fark: `shortcut.py` ve laboratuvarın disk uyarısı.
+- 3.974 test: 3.946 geçti, 21 atlandı, 1 engelli, 6 motor testi koşmadı. Karar eşliği rc.4 ile 34 girdi, fark 0.
 - 13 sınıf 1 / 7 / 2 / 3; destek artmadı. Bağımsız doğrulama yok. Beş aday (dört model, bir kural) elendi; ML **BLOCKED**, AI-02C **NOT_READY**.
 - B17 ve B18 pakette. B13 fiziksel ağda **NOT_STARTED**, B14 **UNRESOLVED**. `final-2` sağlam.
 

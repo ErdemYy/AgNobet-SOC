@@ -3,17 +3,18 @@
  "label": "TEST / OFFLINE, constructed records, no capture",
  "date": "2026-12-24",
  "zip": "Agnobet-2.0.0-rc.5-Windows.zip",
- "zipSha256": "935edabdbf599d372f73dc78c26ceb7464434a9320733a158b1f98b59625a904",
- "bytes": 107195793,
+ "zipSha256": "b2b2a8f8ab998041920475426e6e480a7a0f26cd6ca74db31f56b6115c091d4b",
+ "bytes": 107195713,
  "files": 3533,
- "unpackedBytes": 318235729,
- "sourceCommit": "ac0a153eb18fdc0ac3e19bdc9394fd569461a387",
- "manifestSha256": "2e956de2eaeefdc4b8069345840635a2ae8c392c0c88aced9976610665ee986b",
+ "unpackedBytes": 318235959,
+ "sourceCommit": "a4401738035e02b0c1517f42f6871cb1a21f80fa",
+ "manifestSha256": "83127474103444a33f7b287adb35287c0021c48691d12ae1bb7132d3b23916e6",
  "signed": false,
  "changedSinceLoopbackBuild": {
   "zipSha256": "0722b53ff98383bd9c092aab8d11ad24a3b6ab1cd26cdd037ebc1e64034a0766",
   "files": [
-   "app/shortcut.py"
+   "app/shortcut.py",
+   "app/web (new web build; only source difference: the lab disk message, attack-lab.tsx)"
   ]
  },
  "tabletApp": {
@@ -98,7 +99,7 @@
     "step": 1,
     "kit": "2.0.0-rc.4",
     "health": "2.0.0-rc.4",
-    "startSeconds": 3.33,
+    "startSeconds": 40.45,
     "passwordsPrinted": 2,
     "capture": "idle",
     "alerts": 1,
@@ -129,7 +130,7 @@
     "step": 2,
     "kit": "2.0.0-rc.5",
     "health": "2.0.0-rc.5",
-    "startSeconds": 1.89,
+    "startSeconds": 1.91,
     "passwordsPrinted": 0,
     "capture": "idle",
     "alerts": 1,
@@ -160,7 +161,7 @@
     "step": 3,
     "kit": "2.0.0-rc.4",
     "health": "2.0.0-rc.4",
-    "startSeconds": 1.83,
+    "startSeconds": 1.86,
     "passwordsPrinted": 0,
     "capture": "idle",
     "alerts": 1,
@@ -191,7 +192,7 @@
     "step": 4,
     "kit": "2.0.0-rc.5",
     "health": "2.0.0-rc.5",
-    "startSeconds": 1.84,
+    "startSeconds": 1.98,
     "passwordsPrinted": 0,
     "capture": "idle",
     "alerts": 1,
@@ -278,7 +279,14 @@
   }
  },
  "touchTargets": {
-  "360x800 tr": {
+  "390x844 en": {
+   "targets": 397,
+   "small": 0,
+   "covered": 0,
+   "overlap": 0,
+   "over": 0
+  },
+  "390x844 tr": {
    "targets": 397,
    "small": 0,
    "covered": 0,
@@ -292,14 +300,7 @@
    "overlap": 0,
    "over": 0
   },
-  "390x844 en": {
-   "targets": 397,
-   "small": 0,
-   "covered": 0,
-   "overlap": 0,
-   "over": 0
-  },
-  "390x844 tr": {
+  "360x800 tr": {
    "targets": 397,
    "small": 0,
    "covered": 0,
@@ -336,9 +337,9 @@
   ],
   "apiMs": {
    "calls": 40,
-   "p50": 3.6,
-   "p95": 4.5,
-   "max": 4.8
+   "p50": 3.9,
+   "p95": 5.4,
+   "max": 6
   },
   "shutdown": 204
  },
@@ -574,13 +575,13 @@
   "stream": {
    "analyst": {
     "status": 200,
-    "pieces": 8,
-    "spread": 5060
+    "pieces": 11,
+    "spread": 5050
    },
    "admin": {
     "status": 200,
     "pieces": 9,
-    "spread": 5057
+    "spread": 5054
    }
   },
   "oldViewer:analyst": "/command-center",
@@ -592,20 +593,20 @@
  "stops": {
   "ok": {
    "valid": true,
-   "startedBeforeClickMs": 2228,
+   "startedBeforeClickMs": 2227,
    "clicks": 1,
    "posts": 1,
    "ms": {
     "request": 0,
-    "answer": 520,
+    "answer": 507,
     "cardSaysStopping": 1,
     "barSaysStopping": 1,
-    "serverConfirmedTest": 2226,
-    "serverConfirmedCapture": 644,
-    "lastRunRecorded": 2226,
-    "cardGone": 2228,
+    "serverConfirmedTest": 2084,
+    "serverConfirmedCapture": 674,
+    "lastRunRecorded": 2084,
+    "cardGone": 2087,
     "barGone": "NOT_OBSERVED",
-    "lastSessionShown": 651
+    "lastSessionShown": 680
    },
    "answerStatus": 200,
    "falseMonitoring": [],
@@ -642,55 +643,55 @@
      "phase": null
     },
     {
-     "ms": 651,
+     "ms": 680,
      "place": "top",
      "text": "İzleme kapalı",
      "phase": null
     },
     {
-     "ms": 651,
+     "ms": 680,
      "place": "session",
      "text": "5,6 / 600 sn · Kullanıcı durdurdu",
      "phase": null
     },
     {
-     "ms": 651,
+     "ms": 680,
      "place": "lastSession",
-     "text": "Son oturumKaynakİzole laboratuvarBaşlangıç12:13:06Süre6 snPaket271Gözlenen uç12Bitiş nedeniKullanıcı durdurdu",
+     "text": "Son oturumKaynakİzole laboratuvarBaşlangıç13:14:45Süre6 snPaket271Gözlenen uç12Bitiş nedeniKullanıcı durdurdu",
      "phase": null
     },
     {
-     "ms": 2228,
+     "ms": 2087,
      "place": "bar",
      "text": "Oturum bitti · İzole laboratuvar",
      "phase": null
     },
     {
-     "ms": 2228,
+     "ms": 2087,
      "place": "barStop",
      "text": null,
      "phase": null
     },
     {
-     "ms": 2228,
+     "ms": 2087,
      "place": "barNote",
      "text": "Durduruldu.",
      "phase": "stopped"
     },
     {
-     "ms": 2228,
+     "ms": 2087,
      "place": "card",
      "text": null,
      "phase": null
     },
     {
-     "ms": 2228,
+     "ms": 2087,
      "place": "cardStop",
      "text": null,
      "phase": null
     },
     {
-     "ms": 2228,
+     "ms": 2087,
      "place": "lastRun",
      "text": "Durduruldu",
      "phase": null
@@ -699,20 +700,20 @@
   },
   "slow": {
    "valid": true,
-   "startedBeforeClickMs": 2244,
+   "startedBeforeClickMs": 2245,
    "clicks": 1,
    "posts": 1,
    "ms": {
     "request": 0,
-    "answer": 509,
+    "answer": 507,
     "cardSaysStopping": 1,
     "barSaysStopping": 1,
-    "serverConfirmedTest": 6903,
-    "serverConfirmedCapture": 943,
-    "lastRunRecorded": 6903,
-    "cardGone": 6904,
+    "serverConfirmedTest": 6756,
+    "serverConfirmedCapture": 931,
+    "lastRunRecorded": 6756,
+    "cardGone": 6758,
     "barGone": "NOT_OBSERVED",
-    "lastSessionShown": 950
+    "lastSessionShown": 937
    },
    "answerStatus": 200,
    "falseMonitoring": [],
@@ -749,55 +750,55 @@
      "phase": null
     },
     {
-     "ms": 950,
+     "ms": 937,
      "place": "top",
      "text": "İzleme kapalı",
      "phase": null
     },
     {
-     "ms": 950,
+     "ms": 937,
      "place": "session",
      "text": "4,8 / 600 sn · Kullanıcı durdurdu",
      "phase": null
     },
     {
-     "ms": 950,
+     "ms": 937,
      "place": "lastSession",
-     "text": "Son oturumKaynakİzole laboratuvarBaşlangıç12:13:17Süre5 snPaket244Gözlenen uç10Bitiş nedeniKullanıcı durdurdu",
+     "text": "Son oturumKaynakİzole laboratuvarBaşlangıç13:14:56Süre5 snPaket244Gözlenen uç10Bitiş nedeniKullanıcı durdurdu",
      "phase": null
     },
     {
-     "ms": 6904,
+     "ms": 6758,
      "place": "bar",
      "text": "Oturum bitti · İzole laboratuvar",
      "phase": null
     },
     {
-     "ms": 6904,
+     "ms": 6758,
      "place": "barStop",
      "text": null,
      "phase": null
     },
     {
-     "ms": 6904,
+     "ms": 6758,
      "place": "barNote",
      "text": "Durduruldu.",
      "phase": "stopped"
     },
     {
-     "ms": 6904,
+     "ms": 6758,
      "place": "card",
      "text": null,
      "phase": null
     },
     {
-     "ms": 6904,
+     "ms": 6758,
      "place": "cardStop",
      "text": null,
      "phase": null
     },
     {
-     "ms": 6904,
+     "ms": 6758,
      "place": "lastRun",
      "text": "Durduruldu",
      "phase": null
@@ -806,20 +807,20 @@
   },
   "old": {
    "valid": true,
-   "startedBeforeClickMs": 2230,
+   "startedBeforeClickMs": 2233,
    "clicks": 1,
    "posts": 1,
    "ms": {
     "request": 0,
-    "answer": 507,
+    "answer": 506,
     "cardSaysStopping": 1,
     "barSaysStopping": 1,
-    "serverConfirmedTest": 2616,
-    "serverConfirmedCapture": 964,
+    "serverConfirmedTest": 2475,
+    "serverConfirmedCapture": 965,
     "lastRunRecorded": "NOT_OBSERVED",
-    "cardGone": 2617,
+    "cardGone": 2477,
     "barGone": "NOT_OBSERVED",
-    "lastSessionShown": 970
+    "lastSessionShown": 972
    },
    "answerStatus": 200,
    "falseMonitoring": [],
@@ -856,55 +857,55 @@
      "phase": null
     },
     {
-     "ms": 970,
+     "ms": 972,
      "place": "top",
      "text": "İzleme kapalı",
      "phase": null
     },
     {
-     "ms": 970,
+     "ms": 972,
      "place": "session",
      "text": "4,8 / 600 sn · Kullanıcı durdurdu",
      "phase": null
     },
     {
-     "ms": 970,
+     "ms": 972,
      "place": "lastSession",
-     "text": "Son oturumKaynakİzole laboratuvarBaşlangıç12:13:30Süre5 snPaket244Gözlenen uç10Bitiş nedeniKullanıcı durdurdu",
+     "text": "Son oturumKaynakİzole laboratuvarBaşlangıç13:15:09Süre5 snPaket244Gözlenen uç10Bitiş nedeniKullanıcı durdurdu",
      "phase": null
     },
     {
-     "ms": 2617,
+     "ms": 2477,
      "place": "bar",
      "text": "Oturum bitti · İzole laboratuvar",
      "phase": null
     },
     {
-     "ms": 2617,
+     "ms": 2477,
      "place": "barStop",
      "text": null,
      "phase": null
     },
     {
-     "ms": 2617,
+     "ms": 2477,
      "place": "barNote",
      "text": "Durduruldu.",
      "phase": "stopped"
     },
     {
-     "ms": 2617,
+     "ms": 2477,
      "place": "card",
      "text": null,
      "phase": null
     },
     {
-     "ms": 2618,
+     "ms": 2477,
      "place": "cardStop",
      "text": null,
      "phase": null
     },
     {
-     "ms": 2618,
+     "ms": 2477,
      "place": "lastRun",
      "text": "Durduruldu",
      "phase": null
@@ -913,12 +914,12 @@
   },
   "refused": {
    "valid": true,
-   "startedBeforeClickMs": 2231,
+   "startedBeforeClickMs": 2248,
    "clicks": 1,
    "posts": 1,
    "ms": {
     "request": 0,
-    "answer": 509,
+    "answer": 519,
     "cardSaysStopping": 1,
     "barSaysStopping": 1,
     "serverConfirmedTest": "NOT_OBSERVED",
@@ -963,49 +964,49 @@
      "phase": null
     },
     {
-     "ms": 510,
+     "ms": 521,
      "place": "bar",
      "text": "Test sürüyor · İzole laboratuvar",
      "phase": null
     },
     {
-     "ms": 510,
+     "ms": 521,
      "place": "barStop",
      "text": "Durdur",
      "phase": "refused"
     },
     {
-     "ms": 510,
+     "ms": 521,
      "place": "barNote",
      "text": "Durdurulamadı: sunucu isteği kabul etmedi. İzleme sürüyor olabilir. Yeniden deneyin.",
      "phase": "refused"
     },
     {
-     "ms": 510,
+     "ms": 521,
      "place": "card",
      "text": "Normal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn)",
      "phase": null
     },
     {
-     "ms": 510,
+     "ms": 521,
      "place": "cardStop",
      "text": "Durdur",
      "phase": "refused"
     },
     {
-     "ms": 510,
+     "ms": 521,
      "place": "lastRun",
      "text": "Normal test trafiği oluşturuluyor",
      "phase": null
     },
     {
-     "ms": 970,
+     "ms": 979,
      "place": "session",
      "text": "İzole laboratuvar 5,3 / 600 sn",
      "phase": null
     },
     {
-     "ms": 1976,
+     "ms": 1982,
      "place": "session",
      "text": "İzole laboratuvar 6,3 / 600 sn",
      "phase": null
@@ -1016,12 +1017,12 @@
   },
   "lost": {
    "valid": true,
-   "startedBeforeClickMs": 2237,
+   "startedBeforeClickMs": 2239,
    "clicks": 1,
    "posts": 1,
    "ms": {
     "request": 0,
-    "answer": 519,
+    "answer": 516,
     "cardSaysStopping": 1,
     "barSaysStopping": 1,
     "serverConfirmedTest": "NOT_OBSERVED",
@@ -1072,67 +1073,67 @@
      "phase": null
     },
     {
-     "ms": 257,
+     "ms": 243,
      "place": "session",
      "text": "İzole laboratuvar 9,3 / 600 sn",
      "phase": null
     },
     {
-     "ms": 520,
+     "ms": 517,
      "place": "bar",
      "text": "Test sürüyor · İzole laboratuvar",
      "phase": null
     },
     {
-     "ms": 521,
+     "ms": 517,
      "place": "barStop",
      "text": "Durdur",
      "phase": "lost"
     },
     {
-     "ms": 521,
+     "ms": 517,
      "place": "barNote",
      "text": "Sunucuya ulaşılamıyor. İzlemenin durup durmadığı bilinmiyor. Bağlantı gelince yeniden deneyin.",
      "phase": "lost"
     },
     {
-     "ms": 521,
+     "ms": 517,
      "place": "card",
      "text": "Normal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn)",
      "phase": null
     },
     {
-     "ms": 521,
+     "ms": 517,
      "place": "cardStop",
      "text": "Durdur",
      "phase": "lost"
     },
     {
-     "ms": 521,
+     "ms": 517,
      "place": "lastRun",
      "text": "Normal test trafiği oluşturuluyor",
      "phase": null
     },
     {
-     "ms": 524,
+     "ms": 521,
      "place": "bar",
      "text": "Durum bilinmiyor · İzole laboratuvar",
      "phase": null
     },
     {
-     "ms": 1260,
+     "ms": 1254,
      "place": "session",
      "text": "İzole laboratuvar 10,3 / 600 sn",
      "phase": null
     },
     {
-     "ms": 2271,
+     "ms": 2267,
      "place": "session",
      "text": "İzole laboratuvar 11,3 / 600 sn",
      "phase": null
     },
     {
-     "ms": 3281,
+     "ms": 3268,
      "place": "session",
      "text": "İzole laboratuvar 12,3 / 600 sn",
      "phase": null
@@ -1142,12 +1143,12 @@
   },
   "timeout": {
    "valid": true,
-   "startedBeforeClickMs": 2229,
+   "startedBeforeClickMs": 2228,
    "clicks": 1,
    "posts": 1,
    "ms": {
     "request": 0,
-    "answer": 513,
+    "answer": 512,
     "cardSaysStopping": 1,
     "barSaysStopping": 1,
     "serverConfirmedTest": "NOT_OBSERVED",
@@ -1198,223 +1199,223 @@
      "phase": null
     },
     {
-     "ms": 601,
+     "ms": 598,
      "place": "session",
      "text": "İzole laboratuvar 21,4 / 600 sn",
      "phase": null
     },
     {
-     "ms": 1609,
+     "ms": 1606,
      "place": "session",
-     "text": "İzole laboratuvar 22,4 / 600 sn",
+     "text": "İzole laboratuvar 22,5 / 600 sn",
      "phase": null
     },
     {
      "ms": 2616,
      "place": "session",
-     "text": "İzole laboratuvar 23,4 / 600 sn",
+     "text": "İzole laboratuvar 23,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 3622,
+     "ms": 3625,
      "place": "session",
-     "text": "İzole laboratuvar 24,4 / 600 sn",
+     "text": "İzole laboratuvar 24,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 4624,
+     "ms": 4629,
      "place": "session",
-     "text": "İzole laboratuvar 25,4 / 600 sn",
+     "text": "İzole laboratuvar 25,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 5638,
+     "ms": 5636,
      "place": "session",
      "text": "İzole laboratuvar 26,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 6651,
+     "ms": 6645,
      "place": "session",
      "text": "İzole laboratuvar 27,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 7653,
+     "ms": 7654,
      "place": "session",
      "text": "İzole laboratuvar 28,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 8670,
+     "ms": 8661,
      "place": "session",
      "text": "İzole laboratuvar 29,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 9685,
+     "ms": 9670,
      "place": "session",
      "text": "İzole laboratuvar 30,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 10703,
+     "ms": 10675,
      "place": "session",
      "text": "İzole laboratuvar 31,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 11716,
+     "ms": 11687,
      "place": "session",
      "text": "İzole laboratuvar 32,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 12724,
+     "ms": 12691,
      "place": "session",
      "text": "İzole laboratuvar 33,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 13737,
+     "ms": 13696,
      "place": "session",
      "text": "İzole laboratuvar 34,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 14753,
+     "ms": 14702,
      "place": "session",
-     "text": "İzole laboratuvar 35,6 / 600 sn",
+     "text": "İzole laboratuvar 35,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 15764,
+     "ms": 15718,
      "place": "session",
-     "text": "İzole laboratuvar 36,6 / 600 sn",
+     "text": "İzole laboratuvar 36,5 / 600 sn",
      "phase": null
     },
     {
-     "ms": 16770,
+     "ms": 16721,
      "place": "session",
      "text": "İzole laboratuvar 37,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 17781,
+     "ms": 17730,
      "place": "session",
      "text": "İzole laboratuvar 38,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 18790,
+     "ms": 18739,
      "place": "session",
      "text": "İzole laboratuvar 39,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 19798,
+     "ms": 19747,
      "place": "session",
      "text": "İzole laboratuvar 40,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 20806,
+     "ms": 20754,
      "place": "session",
      "text": "İzole laboratuvar 41,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 21809,
+     "ms": 21765,
      "place": "session",
      "text": "İzole laboratuvar 42,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 22825,
+     "ms": 22767,
      "place": "session",
      "text": "İzole laboratuvar 43,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 23842,
+     "ms": 23786,
      "place": "session",
-     "text": "İzole laboratuvar 44,7 / 600 sn",
+     "text": "İzole laboratuvar 44,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 24856,
+     "ms": 24799,
      "place": "session",
-     "text": "İzole laboratuvar 45,7 / 600 sn",
+     "text": "İzole laboratuvar 45,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 25860,
+     "ms": 25801,
      "place": "session",
-     "text": "İzole laboratuvar 46,7 / 600 sn",
+     "text": "İzole laboratuvar 46,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 26873,
+     "ms": 26806,
      "place": "session",
-     "text": "İzole laboratuvar 47,7 / 600 sn",
+     "text": "İzole laboratuvar 47,6 / 600 sn",
      "phase": null
     },
     {
-     "ms": 27878,
+     "ms": 27823,
      "place": "session",
      "text": "İzole laboratuvar 48,7 / 600 sn",
      "phase": null
     },
     {
-     "ms": 28887,
+     "ms": 28834,
      "place": "session",
      "text": "İzole laboratuvar 49,7 / 600 sn",
      "phase": null
     },
     {
-     "ms": 29891,
+     "ms": 29850,
      "place": "session",
      "text": "İzole laboratuvar 50,7 / 600 sn",
      "phase": null
     },
     {
-     "ms": 30007,
+     "ms": 30004,
      "place": "bar",
      "text": "Test sürüyor · İzole laboratuvar",
      "phase": null
     },
     {
-     "ms": 30007,
+     "ms": 30004,
      "place": "barStop",
      "text": "Durdur",
      "phase": "timeout"
     },
     {
-     "ms": 30007,
+     "ms": 30004,
      "place": "barNote",
      "text": "Sunucu 30 saniyede durduğunu bildirmedi. İzleme sürüyor olabilir. Yeniden deneyin.",
      "phase": "timeout"
     },
     {
-     "ms": 30007,
+     "ms": 30004,
      "place": "card",
      "text": "Normal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn)",
      "phase": null
     },
     {
-     "ms": 30007,
+     "ms": 30004,
      "place": "cardStop",
      "text": "Durdur",
      "phase": "timeout"
     },
     {
-     "ms": 30007,
+     "ms": 30004,
      "place": "lastRun",
      "text": "Normal test trafiği oluşturuluyor",
      "phase": null
     },
     {
-     "ms": 30900,
+     "ms": 30866,
      "place": "session",
      "text": "İzole laboratuvar 51,7 / 600 sn",
      "phase": null
@@ -1432,7 +1433,7 @@
     "step": 1,
     "release": "1.6.0",
     "health": "1.6.0",
-    "startSeconds": 13.03,
+    "startSeconds": 24.64,
     "passwordsPrinted": 2,
     "ids": 200,
     "capture": "idle",
@@ -1446,7 +1447,7 @@
     "step": 2,
     "release": "2.0.0-rc.5",
     "health": "2.0.0-rc.5",
-    "startSeconds": 11.66,
+    "startSeconds": 2.77,
     "passwordsPrinted": 0,
     "ids": 200,
     "capture": "idle",
@@ -1460,7 +1461,7 @@
     "step": 3,
     "release": "1.6.0",
     "health": "1.6.0",
-    "startSeconds": 1.86,
+    "startSeconds": 2.7,
     "passwordsPrinted": 0,
     "ids": 200,
     "capture": "idle",
@@ -1474,7 +1475,7 @@
     "step": 4,
     "release": "2.0.0-rc.5",
     "health": "2.0.0-rc.5",
-    "startSeconds": 1.86,
+    "startSeconds": 3.2,
     "passwordsPrinted": 0,
     "ids": 200,
     "capture": "idle",

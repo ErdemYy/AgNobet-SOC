@@ -39,7 +39,7 @@ aynı erişim verilmemelidir.
 ## Phase 5C-R — 19 Kasım 2026
 
 Kabul hâlâ BLOCKED, production NO-GO. [Remediation raporu](../../docs/reports/phase-5c-remediation.md)
-ve [CVE/digest/SBOM envanteri](../../docs/reports/phase-5cr-image-findings.json)
+ve [Zeek CVE incelemesi](../../docs/reports/phase-5cr-zeek-cve-analysis.md)
 güncel kanıttır. Eski Phase 5C raporları tarihsel ilk taramayı korur.
 
 Repo kökünden yalnız image hazırlamak için:

@@ -13,12 +13,12 @@ Toplanan = geçti + başarısız + atlandı + engelli + koşmadı. Her takım bi
 | Windows sunucusu ve paketleme (3 parça) | 1.056 | 1.037 | 0 | 19 | 0 | 0 |
 | Ana API | 279 | 278 | 0 | 0 | 1 | 0 |
 | Diğer ana sistem servisleri | 735 | 727 | 0 | 2 | 0 | 6 |
-| Web arayüzü (Vitest) | 998 | 998 | 0 | 0 | 0 | 0 |
+| Web arayüzü (Vitest) | 1.000 | 1.000 | 0 | 0 | 0 | 0 |
 | Tarayıcı, gerçek API (Playwright) | 190 | 190 | 0 | 0 | 0 | 0 |
 | Araştırma | 645 | 645 | 0 | 0 | 0 | 0 |
 | Betikler | 64 | 64 | 0 | 0 | 0 | 0 |
 | Durdurma zaman çizelgesi (Node) | 5 | 5 | 0 | 0 | 0 | 0 |
-| **Toplam** | **3.972** | **3.944** | **0** | **21** | **1** | **6** |
+| **Toplam** | **3.974** | **3.946** | **0** | **21** | **1** | **6** |
 
 - **Engelli (1):** `test_encrypted_synthetic_database_and_evidence_restore`. Test koruması pytest içinden Docker'ı yasaklıyor; aşılmadı. Aynı işin [provası](../evidence/master-final/restore-rehearsal.json) ayrıca geçti.
 - **Koşmadı (6):** gerçek motor isteyen testler, aynı koruma. pytest bunları hata olarak yazar. Yerine geçmez ama ilgili sonuç: [çevrimdışı motor denetimi](../evidence/master-final/engine-offline.json).
@@ -43,7 +43,7 @@ Son satır gerçek bir ürün hatasıydı ve yalnız açılmış paketle bulundu
 | `overview-view.test.tsx`, `detections.spec.ts` | Eski metin | Yeni metin | Arayüz metni değişti |
 | `test_shortcut.py` | Hedef `.cmd` dosyası | Hedef `cmd.exe`, komutun içinde aynı dosya | Yukarıdaki hata |
 
-Hiçbir testin denetimi kaldırılmadı.
+Hiçbir testin denetimi kaldırılmadı. `test_plat11_windows_counter_units` yalnız Windows'ta var olan bir sayacı ölçtüğü için Linux'ta atlanır; Windows'ta koşar.
 
 ## Durağan denetimler
 
@@ -68,32 +68,34 @@ Kalan Ruff borcu:
 
 ## Açılmış paketle denenenler
 
-ZIP `935edabd…`. Kurgulanmış veri, yakalama yok; etiket **TEST / OFFLINE**. Yukarıdaki toplamda sayılmaz.
+ZIP `b2b2a8f8…`. Kurgulanmış veri, yakalama yok; etiket **TEST / OFFLINE**. Yukarıdaki toplamda sayılmaz.
 
 | Kip | Sonuç |
 |---|---|
 | Yetki ayrımı, REST, SSE, kapanış (`smoke`) | Geçti; web sunucusu ve tarayıcı standart yetkide |
 | Alarm gecikme zinciri (`synthetic`) | Geçti |
 | Yeniden başlatma, eski alarm dosyası | Geçti; alarm, karar ve çekimserlik sayıları aynı |
-| Geri dönüş rc.4 → rc.5 → rc.4 | Geçti; dört açılış (1,8–3,3 sn), hesap ve alarmlar aynı |
+| Geri dönüş rc.4 → rc.5 → rc.4 | Geçti; ilk soğuk açılış 40,5 sn, sonraki üçü en çok 2,0 sn, hesap ve alarmlar aynı |
 | Yeni sürüme geçiş ve dönüş 1.6.0 → rc.5 → 1.6.0 → rc.5 | Geçti; aynı parolalar, hesaplar ve alarm |
 | Ana ekranlar, iki dil, sekiz boyut, %125 ve %150 (`check`) | 99 görüntü; taşma, kesik metin, sayfa hatası, dış istek 0 |
 | Giriş, tanıtım, bütün rotalar, iki rol (`entry`) | 123 görüntü; taşma, kesik metin, sayfa hatası, dış istek 0 |
 | Dokunma hedefleri (`touch`) | 6 ekran ve dil; her birinde 397–401 hedef; 44 pikselden küçük, örtülü veya çakışan 0 |
 | Tablet köprüsü, iki rol (`bridge`) | 29 sayfa; salt okunur notu var, yazma istekleri reddedildi, canlı akış geliyor |
-| Canlı sayfanın tablet düzeni (`tablet`) | 39 ölçüm; taşma, kesik, örtme 0. 820×1180: 4.619 px (rc.4: 4.939) |
+| Canlı sayfanın tablet düzeni (`tablet`) | 39 ölçüm; taşma, kesik, örtme 0. 820×1180: 4.681 px (rc.4: 4.939) |
 | Durdurma, altı durum (`stops`) | Geçti; erken "durdu" ve yanlış "sürüyor" yok |
 | Ham kod taraması (`codes`) | 116 sayfa görünümü; ham kod 0 |
 | Zeek günlüğü kaybı (`source`) | Altı durum doğru adla görünüyor; yeni alarm üretmiyor |
 | Gölge analiz zinciri (`shadow`) | Geçti; kapalı gelir, kural sonuçları değişmez |
 | Önceki düzeltmeler (`fixes`) | Geçti |
-| Masaüstü simgesi, geçici masaüstü ve profille | Geçti: açılış 10,8 sn, ikinci tık, Ctrl+C, yeniden açma, arayüzden kapatma, dolu port. Windows'un yönetici onayı bu denemede yok |
+| Masaüstü simgesi, geçici masaüstü ve profille | Geçti: açılış 21,8 sn, ikinci tık, Ctrl+C, yeniden açma, arayüzden kapatma, dolu port. Windows'un yönetici onayı bu denemede yok |
 
-Kararlılık: bu paketle 30 dakikalık ölçüm henüz yapılmadı. Önceki derlemede (`d738469`) 33,5 dakika sorunsuz geçti ([ölçüm](../evidence/master-final/stability.json)).
+On denetim ilk turda tamamlanamadı: yedisinde aynı anda koşan test takımları boş belleği 2 GB'ın altına indirdi ve uygulama kendini kapattı; ikisinde (`smoke`, `synthetic`) boş disk 10 GB'ın altındaydı ve laboratuvar kapalı kaldı. Bunlar tasarlanan davranıştır. Aynı dakikalarda masaüstü simgesi denemesi de açılamadı; kaydında neden yazmıyor. Tablodaki sonuçlar, yanında ağır iş olmadan koşulan ikinci turdandır.
+
+Kararlılık (33,3 dakika, yakalamasız): başlatıcı belleği 36,7 → 38,5 MiB, tanıtıcı 262 → 268; yükte işlemci ortancası %2,5 (tek çekirdeğe göre); canlı özet yanıtı yükte p50 11 ms, p95 31 ms ([ölçüm](../evidence/master-final/stability.json))
 
 ## Normal loopback · TEST / LAB
 
-**Yayımlanan ZIP ile koşulmadı.** Üç başlatma hakkı aynı günkü önceki derlemede (`0722b53f…`) kullanıldı. İki derleme arasındaki tek farklı dosya masaüstü simgesini yazan `shortcut.py`; yakalama, dedektör ve arayüz dosyalarının özetleri aynı.
+**Yayımlanan ZIP ile koşulmadı.** Üç başlatma hakkı aynı günkü önceki derlemede (`0722b53f…`) kullanıldı. İki derleme arasında iki kaynak farkı var: masaüstü simgesini yazan `shortcut.py` ve saldırı laboratuvarının disk uyarısı. Sunucu, yakalama ve dedektör dosyalarının özetleri aynı.
 
 | Koşu (`0722b53f…`) | Paket | Alarm | Sonuç |
 |---|---:|---:|---|

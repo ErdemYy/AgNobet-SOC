@@ -1,11 +1,11 @@
 # MASTER FINAL Raporu · 2.0.0-rc.5
 
-24 Aralık 2026 · Başlangıç `ad014db` · Paket kaynağı `ac0a153eb1`
+24 Aralık 2026 · Başlangıç `ad014db` · Paket kaynağı `a440173803`
 
 ## Karar özeti
 
 - **Çalışan sürüm:** `2.0.0-rc.5`, sürüm adayı, imzasız. Masaüstü simgesi veya `Agnobet-Professional-SOC.cmd` ile açılır; Docker gerekmez.
-- **Testler:** 3.972 testin 3.944'i geçti, başarısız 0; 21 atlandı, 1 engelli, 6 koşmadı ([matris](TEST_MATRIX_FINAL.md)).
+- **Testler:** 3.974 testin 3.946'i geçti, başarısız 0; 21 atlandı, 1 engelli, 6 koşmadı ([matris](TEST_MATRIX_FINAL.md)).
 - **13 tehdit sınıfı:** 1 destekleniyor, 7 kısmi gösterge, 2 araştırma, 3 desteklenmiyor. Dağılım rc.4 ile aynı ([matris](DETECTION_COVERAGE_MATRIX_FINAL.md)).
 - **Bağımsız etiketli veriyle ölçülmüş tespit başarısı yok.** Bu yüzden başarı yüzdesi verilmiyor.
 - **Yapay zekâ:** üründe çalışan model yok; beş adayın beşi de elendi ([karar](MODEL_DECISION_FINAL.md)).
@@ -26,6 +26,11 @@
 | Eşleşen tablet eski genel bakış sayfasını açıyordu | Yeni arayüz görünmüyordu | `0d4ae81` |
 | Tablet köprüsü reddettiği isteğin gövdesini sonraki istek sanabiliyordu | Yanlış yanıt | `f249400` |
 | Masaüstü simgesi pencereyi açar açmaz kapatıyordu | Uygulama açılmıyordu | `ac0a153` |
+| Laboratuvar, disk yetmediğinde kaç GB gerektiğini söylemiyordu; kullanıcı denemesinde bulundu | Test neden başlamadı anlaşılmıyordu | `a440173` |
+| Tip denetimi ve 26 test Linux'ta geçmiyordu | GitHub denetimi kırmızıydı | `25f9ff2` |
+| Örnek Docker görüntülerinde bilinen açıklar vardı (Zeek'te 5'i kritik) | Örnek sunucu kurulumu eski paketlerle geliyordu; Windows uygulaması bunları kullanmaz. Taramada artık 0; eski `Dockerfile.zeek` yalnız karşılaştırma için duruyor | `25f9ff2`, `8d94fba` |
+
+Kısa kimlikler yerel geliştirme geçmişine aittir. GitHub'a bu geçmiş yerine özet commit'ler gönderildi, çünkü eski commit'lerde geliştirme bilgisayarının yolları var.
 
 ## Bağımsız durumlar
 
@@ -49,7 +54,7 @@
 | REAL_ENGINE_OFFLINE | PASS | Altı motor pytest'i koşmadı |
 | FINAL_2_INTEGRITY | PASS | Mühür sağlam, örneklem açılmadı |
 | WINDOWS_BUILD, PACKAGE_SMOKE | PASS | |
-| NORMAL_LOOPBACK | PASS, **önceki derlemede** | Yayımlanan ZIP ile koşulmadı; tek fark `shortcut.py` |
+| NORMAL_LOOPBACK | PASS, **önceki derlemede** | Yayımlanan ZIP ile koşulmadı; farklar: masaüstü simgesini yazan `shortcut.py` ve laboratuvarın disk uyarısı |
 | SHORTCUT | PASS | Test profilinde açıldı; kişisel simgenin hedefi doğrulandı |
 | ROLLBACK | PASS | rc.4 → rc.5 → rc.4 ve 1.6.0 → rc.5 → 1.6.0 |
 | PRODUCTION | **Hazır değil** | |

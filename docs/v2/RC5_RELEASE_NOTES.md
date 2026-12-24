@@ -6,10 +6,10 @@
 
 | Dosya | SHA-256 |
 |---|---|
-| `Agnobet-2.0.0-rc.5-Windows.zip` (107,2 MB, 3.533 dosya) | `935edabdbf599d372f73dc78c26ceb7464434a9320733a158b1f98b59625a904` |
+| `Agnobet-2.0.0-rc.5-Windows.zip` (107,2 MB, 3.533 dosya) | `b2b2a8f8ab998041920475426e6e480a7a0f26cd6ca74db31f56b6115c091d4b` |
 | `AgNobet-Tablet-v2.0.0-rc.5.apk` (isteğe bağlı) | `23911f604ca928e5505104dbfc8667a552dbe1d7738670473a3fe1f4a90a2aef` |
 
-Paketin kaynağı `ac0a153eb18fdc0ac3e19bdc9394fd569461a387`. İndirdikten sonra karşılaştırın: `Get-FileHash .\Agnobet-2.0.0-rc.5-Windows.zip`
+Paketin ürün dosyaları bu sürümün kaynağıyla aynıdır (yerel derleme commit'i `a4401738035e02b0c1517f42f6871cb1a21f80fa`). İndirdikten sonra karşılaştırın: `Get-FileHash .\Agnobet-2.0.0-rc.5-Windows.zip`
 
 ## İlk açılış
 
@@ -28,6 +28,7 @@ Ayrıntı: [kullanım kılavuzu](../WINDOWS_KULLANIM_TR_EN.md).
 - **Komuta Merkezi ve canlı trafik** daha kısa; grafikte ölçülmeyen süre boş, oturum öncesi ayrı görünür.
 - **Tablet:** eşleşen tablet Komuta Merkezi ile açılır ve "salt okunur" notu gösterir. Yeni Android uygulaması v1.4.0'ın üzerine kurulur.
 - **Dokunmatik ekranda** bütün hedefler en az 44 piksel.
+- **Saldırı laboratuvarı**, disk yetmezse en az 10 GB gerektiğini söyler.
 - Yönetici kendi son etkin hesabını kapatamaz; parola ve rol değişikliği açık oturumları bitirir.
 
 Sekiz canlı kuralın eşikleri ve önem düzeyleri değişmedi: rc.4 kaynağıyla 34 girdide bütün sinyal ve alarmlar aynı ([kanıt](../evidence/master-final/release-parity.json)).
