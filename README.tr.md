@@ -11,7 +11,7 @@ AğNöbet, izlemeye yetkili olduğunuz ağın **paket başlıklarını** okur, �
 
 **Çözdüğü sorun.** Güvenlik araçlarının çoğu bir şeyin yanlış olduğunu söyler, nedenini söylemez. AğNöbet ölçülen değeri sınırının yanına koyar, aynı görünen zararsız nedenleri yazar ve neyi göremediğini açıkça belirtir.
 
-> **2.0.0-rc.17 bir sürüm adayıdır, üretim sürümü değildir.** Paket imzalı değildir. Tespit başarısı bağımsız etiketli veriyle ölçülmedi; bu yüzden burada yakalama oranı yoktur.
+> **2.0.0-rc.17 bir sürüm adayıdır, üretim sürümü değildir.** Paket imzalı değildir. Bağımsız etiketli tek sınama bir sanal makineyi kapsar ve yakalama oranı vermeye yetmez; bu yüzden burada oran yoktur.
 
 ![Yerleşik güvenli deneme çalışırken ana ekran](docs/assets/gallery/03-home-tr.png)
 
@@ -198,14 +198,14 @@ rc.17 iki uyarı metnini, bir sürüm yazısını ve biçimi değiştirir; ilgil
 
 - Yalnız çalıştığı bilgisayarın trafiğini görür; diğer cihazların kendi arasındaki trafiği görmez.
 - Şifreli içerik görünmez; yalnız zaman, miktar ve bağlantı düzeni kullanılır.
-- Kurallar bağımsız etiketle doğrulanmadı; precision veya recall iddiası yoktur.
+- Kurallar bağımsız etiketle yalnız bir kayıtta sınandı (CTU-SME-11, tek sanal makine): 22 saldırı döneminin 2'sinde, saldırı sürerken ya da bir dakika sonrasına kadar uyarı çıktı. Genel bir precision veya recall iddiası yoktur.
 - TCP 53'e giden yoğun bir trafik (B14) açıklanamadı ve *çözülmedi* olarak durur.
 - Pencereler paket zamanıyla kapanır; sessiz ağda karar bir sonraki paketi bekler.
 - Saatler süren çalışma ölçülmedi. Paket imzalı değildir.
 
 ## Yol haritası
 
-1. Kuralları başkasının etiketlediği trafikle ölçmek.
+1. Kuralları başkasının etiketlediği daha çok trafikle ölçmek.
 2. Bir model yeniden düşünülmeden önce tek bilgisayarın normalini haftalarca öğrenmek.
 3. Ağın daha fazlasını gören bir noktaya sensör koymak.
 

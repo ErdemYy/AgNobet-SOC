@@ -11,7 +11,7 @@ AğNöbet (Turkish for *network watch*) reads the **packet headers** of a networ
 
 **The problem it addresses.** Most security tools say *that* something is wrong. A home user or a student is left with a red label and no reason. AğNöbet puts the measured value next to its limit, names harmless causes that look the same, and says plainly what it could not see.
 
-> **2.0.0-rc.17 is a release candidate, not a production release.** The package is unsigned. Detection quality has not been measured on independently labelled data, so this page states no detection rate.
+> **2.0.0-rc.17 is a release candidate, not a production release.** The package is unsigned. The only independently labelled check covers a single virtual machine, which is too little for a detection rate, so this page states none.
 
 ![Home screen while the built-in safe test runs](docs/assets/gallery/03-home-en.png)
 
@@ -198,14 +198,14 @@ rc.17 changes two alert texts, one version label and formatting; the related tes
 
 - It sees only the traffic of the computer it runs on, not what other devices say to each other.
 - Encrypted content is not visible; only timing, volume and connection patterns are used.
-- No validation with independent labels for the rules; no precision or recall is claimed.
+- The rules were checked against independent labels on one recording only (CTU-SME-11, one virtual machine): an alert came during, or within a minute after, 2 of its 22 attack periods. No general precision or recall is claimed.
 - One dense TCP 53 observation (B14) could not be explained and stays *unresolved*.
 - Windows are closed by packet time: on a silent network a decision waits for the next packet.
 - No run of many hours has been measured. The package is not signed.
 
 ## Roadmap
 
-1. Measure the rules on traffic labelled by someone else.
+1. Measure the rules on more traffic labelled by someone else.
 2. Learn the normal of one computer over weeks before a model is considered again.
 3. Place a sensor where more of the network is visible.
 

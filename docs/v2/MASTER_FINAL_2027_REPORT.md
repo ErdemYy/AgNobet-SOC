@@ -28,6 +28,6 @@
 ## Denenmeyenler ve bilinen sınırlar
 
 - Proje sahibi uygulamayı kendi bilgisayarında ve tabletinde kullandığını ve beğendiğini bildirdi (USER_ACCEPTED). Bu bir ölçüm ya da saldırı doğrulaması değildir.
-- Kurallar bağımsız etiketli trafikle ölçülmedi. B14 gözlemi (TCP 53'e yoğun trafik) çözülmedi.
+- Kurallar bağımsız etiketli yalnız bir kayıtta sınandı (22 saldırı döneminin 2'sinde zamanında uyarı); genel oran verilmez. B14 gözlemi (TCP 53'e yoğun trafik) çözülmedi.
 - Sessiz ağda kural penceresi bir sonraki paketle kapanır.
 - Saatler süren çalışma ölçülmedi. Paket imzalı değildir.
