@@ -67,7 +67,9 @@ describe("closed", () => {
     expect(screen.queryByTestId("model-rows")).toBeNull();
     expect(leaks(screen.getByTestId("lesson"))).toEqual([]);
   });
-  it.each([["tr", "7 Ocak 2027 23:59"], ["en", "January 7, 2027"]] as const)("permitted models: what each learned, and the day the permission ends (%s)", async (locale, day) => {
+  // The page tells the time in the clock of the computer that reads it, so the test does too.
+  const ends = new Date("2027-01-07T23:59:59+03:00"), clock = [ends.getHours(), ends.getMinutes()].map(n => String(n).padStart(2, "0")).join(":");
+  it.each([["tr", `${ends.getDate()} Ocak 2027 ${clock}`], ["en", `January ${ends.getDate()}, 2027`]] as const)("permitted models: what each learned, and the day the permission ends (%s)", async (locale, day) => {
     page({ ...HEAD, models: NAMES.map(n => model(n, null)) }, { locale });
     const box = await screen.findByTestId("lesson-models"), t = lessonTexts[locale];
     for (const row of within(box).getAllByRole("listitem")) expect(row).toHaveTextContent(t.ready);

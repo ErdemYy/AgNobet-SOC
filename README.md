@@ -120,7 +120,7 @@ Together they touch 8 of 13 threat classes: **1** is looked for directly (fast T
 
 All three read the same 22 numbers per 10 second window. On **120 artificial mixtures** (malicious recordings added to clean ones) the eight rules noticed 72; the models noticed 96 to 108, depending on model and random seed. They also marked clean traffic far too often. None met the acceptance conditions written down before the experiment, so **none is approved** and none may raise an alert. These are development results, not a detection rate: [model cards](docs/v2/MASTER_13_MODEL_KARTLARI.md), [independent recordings](docs/v2/MASTER_14D_MODEL_COMPARISON.md) (Turkish).
 
-> **The model files and the sample recordings are not in the repository or in the release package.** Without them the recorded and live model pages say so; monitoring and the eight rules work normally.
+> **The files of these three models and the sample recordings are not in the repository or in the release package.** Without them the recorded and live model pages say so; monitoring and the eight rules work normally. The package holds only two older models for uploaded connection logs, trained on UNSW-NB15 (free for academic research; commercial use needs its authors' agreement). They take no part in live monitoring.
 
 ## Experimental live analysis
 
@@ -146,11 +146,11 @@ Python 3.12 · TypeScript · Next.js 16 · React 19 · Npcap and dumpcap · Suri
 
 ## Datasets and research
 
-Training and tests used parts of **CICIDS2017** (normal office traffic) and **IoT-23** (malicious recordings); **CTU-SME-11** was used once as an independent check. The datasets are not redistributed here; their own terms apply. Experiment plans were written before the runs, and rejected models stay in the record. Start with [the data report](docs/v2/MASTER_14B_VERI_RAPORU.md) and [the replay experiment](docs/v2/MASTER_14D_REPLAY.md) (Turkish).
+Training and tests used parts of **CICIDS2017** (normal office traffic) and **IoT-23** (malicious recordings); **CTU-SME-11** was used once as an independent check. UNSW-NB15 trained the two older connection-log models. The datasets are not redistributed here; their own terms apply. Experiment plans were written before the runs, and rejected models stay in the record. Start with [the data report](docs/v2/MASTER_14B_VERI_RAPORU.md) and [the replay experiment](docs/v2/MASTER_14D_REPLAY.md) (Turkish).
 
 ## Installation
 
-**You need** Windows 11 (64-bit) and about 3 GB of free memory at start. Live monitoring also needs [Npcap](https://npcap.com) and [Wireshark](https://www.wireshark.org) (for `dumpcap`), and administrator rights.
+**You need** Windows 11 (64-bit) and about 3.5 GB of free memory at start. Live monitoring also needs [Npcap](https://npcap.com) and [Wireshark](https://www.wireshark.org) (for `dumpcap`), and administrator rights.
 
 1. Download the ZIP and `SHA256SUMS` from [Releases](https://github.com/ErdemYy/AgNobet-SOC/releases).
 2. Compare the digest: `Get-FileHash .\Agnobet-2.0.0-rc.17-Windows.zip`

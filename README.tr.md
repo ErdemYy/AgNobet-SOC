@@ -120,7 +120,7 @@ Birlikte 13 tehdit sınıfının 8'ine bakarlar: **1** sınıf doğrudan aranır
 
 Üçü de 10 saniyelik pencere başına aynı 22 sayıyı okur. **120 yapay karışımda** (temiz kayda eklenen zararlı kayıt) sekiz kural 72'sini, modeller modele ve tohuma göre 96–108'ini fark etti. Ama temiz trafiği de fazla sık işaretlediler. Deneyden önce yazılan kabul koşullarını hiçbiri karşılamadı; **hiçbiri onaylı değildir** ve uyarı üretemez. Bunlar geliştirme sonucudur, yakalama oranı değildir: [model kartları](docs/v2/MASTER_13_MODEL_KARTLARI.md), [bağımsız kayıtlar](docs/v2/MASTER_14D_MODEL_COMPARISON.md).
 
-> **Model dosyaları ve örnek kayıtlar depoda ve yayım paketinde yoktur.** Onlar olmadan kayıtlı ve canlı model sayfaları bunu yazar; izleme ve sekiz kural normal çalışır.
+> **Bu üç modelin dosyaları ve örnek kayıtlar depoda ve yayım paketinde yoktur.** Onlar olmadan kayıtlı ve canlı model sayfaları bunu yazar; izleme ve sekiz kural normal çalışır. Pakette yalnız yüklenen bağlantı günlükleri için UNSW-NB15 ile eğitilmiş iki eski model vardır (akademik araştırmada serbest, ticari kullanım yazarların iznini ister). Canlı izlemeye karışmazlar.
 
 ## Deneysel canlı analiz
 
@@ -146,11 +146,11 @@ Python 3.12 · TypeScript · Next.js 16 · React 19 · Npcap ve dumpcap · Suric
 
 ## Veri setleri ve araştırma
 
-Eğitim ve testte **CICIDS2017** (normal ofis trafiği) ve **IoT-23** (zararlı kayıtlar) bölümleri kullanıldı; **CTU-SME-11** bir kez bağımsız sınama için okundu. Veri setleri burada dağıtılmaz, kendi koşulları geçerlidir. Deney planları çalıştırmadan önce yazıldı, reddedilen modeller kayıtta durur. Başlangıç: [veri raporu](docs/v2/MASTER_14B_VERI_RAPORU.md), [kayıtlı analiz](docs/v2/MASTER_14D_REPLAY.md).
+Eğitim ve testte **CICIDS2017** (normal ofis trafiği) ve **IoT-23** (zararlı kayıtlar) bölümleri kullanıldı; **CTU-SME-11** bir kez bağımsız sınama için okundu. İki eski bağlantı günlüğü modeli UNSW-NB15 ile eğitildi. Veri setleri burada dağıtılmaz, kendi koşulları geçerlidir. Deney planları çalıştırmadan önce yazıldı, reddedilen modeller kayıtta durur. Başlangıç: [veri raporu](docs/v2/MASTER_14B_VERI_RAPORU.md), [kayıtlı analiz](docs/v2/MASTER_14D_REPLAY.md).
 
 ## Kurulum
 
-**Gerekenler:** Windows 11 (64 bit) ve açılışta yaklaşık 3 GB boş bellek. Canlı izleme için ayrıca [Npcap](https://npcap.com), [Wireshark](https://www.wireshark.org) (`dumpcap` için) ve yönetici izni.
+**Gerekenler:** Windows 11 (64 bit) ve açılışta yaklaşık 3,5 GB boş bellek. Canlı izleme için ayrıca [Npcap](https://npcap.com), [Wireshark](https://www.wireshark.org) (`dumpcap` için) ve yönetici izni.
 
 1. ZIP dosyasını ve `SHA256SUMS` dosyasını [Releases](https://github.com/ErdemYy/AgNobet-SOC/releases) sayfasından indirin.
 2. Özeti karşılaştırın: `Get-FileHash .\Agnobet-2.0.0-rc.17-Windows.zip`
