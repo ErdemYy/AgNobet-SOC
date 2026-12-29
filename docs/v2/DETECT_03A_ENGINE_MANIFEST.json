@@ -1,0 +1,165 @@
+{
+ "schema": "agnobet-engine-candidate-manifest-v1",
+ "date": "2026-12-22",
+ "status": "candidate",
+ "productionApproved": false,
+ "source": {
+  "applicationCommit": "56c449e",
+  "applicationCommitFull": "56c449ec9a56ad47e253fb28db5694d17621ac97",
+  "acceptanceStartHead": "28085da143c83bff4336859f79cb16197ca493a4"
+ },
+ "package": {
+  "file": "Agnobet-DETECT-03A-Windows.zip",
+  "sha256": "9fd93653a340b9ed226e6b2050306410f05470dd6774fd04c46b26cddf0e81a6",
+  "bytes": 106939490,
+  "manifestSha256": "a1fd06b8353e619805fb0ed6739618c1347b8799bb9de5122f6f438c32d5a2a2"
+ },
+ "engineFiles": {
+  "basis": "bytes as shipped in the package; content equals the source commit after line-ending normalisation",
+  "changedInDetect03a": [
+   "live_ids.py",
+   "live_alerts.py",
+   "server.py"
+  ],
+  "sha256": {
+   "live_ids.py": "1de300f1336c62e3ace32670c693deb1d9e5f3b79023a84e3ff47b9ac4d2f434",
+   "live_alerts.py": "ded9d3b1b6d466c248e640f55b7cef6196b76c976e05f52865504e9132d10157",
+   "server.py": "da46a1b058843d7ddddeb6b86ad30f9ed7c288fbd40c40050f361c3ba3edad45",
+   "capture.py": "2f1ea38ca947e2827ef0dd38096056289d90577eb9b11c43e74002df2895bce3",
+   "capture_pipeline.py": "8f2d569f8cb3b69b10f4f0fe47e1e910269418e612828d2833e9e4008ea46f66",
+   "capture_quality.py": "1612682ba330a420f6253b083385333c4083c495f81e55429d66f8a35597d9d8",
+   "ddos_relative_window.py": "03b45628eca555a589c92950c7e771cf88827058404d76d8bb9cbf6ab2311127",
+   "live_measurement.py": "4922a7f8698931ac3768f05923eeeb00561198854ffb4fd77283fb6e5820e404",
+   "live_network.py": "2eb1eaa217b15f4bfa2e2af1f20a9d313819eb9324f09307dc43dfecd32e8f90",
+   "attack_lab.py": "6fc74219e1b872456fda8cabfdcec96d3ba9c197b85afcf4b7410fbd31068287",
+   "virtual_lab.py": "4b26c27d02ecee5eae0dad6e87f198dc07848d070bc62a7196e23c9e5e23a78d",
+   "lab_preregistration.py": "1f23a52b05c08295e8029dc178d4127d2eb535c81386e5859be4bec9a3400438",
+   "lab_reference.py": "bcd7b2e0440fe5044ebd3bcb793bc66f3a142b8029f7f0071b115c689b400c57",
+   "lab_run_archive.py": "d96b77a766ecdfd37b7d089c5c646939450cf00c5fc46d07ced522a88160dc4b",
+   "lab_timing.py": "4bdd7e286d2412e0baefc6279eee54e1d9770e912c933df3f4fc38d33f264fea",
+   "least_privilege.py": "6ec566547b531b6964d76e55e8865036c4fb4317ae08dab8f1bb3517b36b9e37",
+   "launch.py": "d3ee63142e029ac3b2f79055e909581d3df3028fd6988d77e735343fc836feb4"
+  }
+ },
+ "detectors": {
+  "portscan_behavior": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "auth_abuse_rate": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "beacon_periodicity": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "dns_anomaly": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "outbound_volume": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "single_source_flood": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "udp_icmp_flood": {
+   "version": "0.1.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "distributed_flood": {
+   "version": "0.1.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "ddos_relative_window": {
+   "version": "1.0",
+   "gate": "shadow_ready",
+   "liveAlert": false
+  },
+  "cicids2017_portscan_model": {
+   "version": "research-v1",
+   "gate": "research_only",
+   "liveAlert": false
+  },
+  "ctu13_botnet_model": {
+   "version": "research-v1",
+   "gate": "blocked",
+   "liveAlert": false
+  },
+  "suricata_live_engine": {
+   "version": "8.0.8",
+   "gate": "blocked",
+   "liveAlert": false
+  },
+  "zeek_live_engine": {
+   "version": "9.0.1",
+   "gate": "blocked",
+   "liveAlert": false
+  }
+ },
+ "detectorVersionNote": "The version numbers did not change in DETECT-03A. Use the file digests, not the version numbers, to tell the engines apart.",
+ "capacity": {
+  "maxStateItems": 120000,
+  "guaranteeDivisor": 32,
+  "maxEstablished": 65536,
+  "maxBeaconKeys": 4096,
+  "budgetedDetectors": [
+   "portscan_behavior",
+   "auth_abuse_rate",
+   "dns_anomaly",
+   "outbound_volume",
+   "single_source_flood",
+   "udp_icmp_flood",
+   "distributed_flood"
+  ]
+ },
+ "alarmPolicy": {
+  "version": null,
+  "note": "The product has no policy version field. The values and their digest identify the policy.",
+  "values": {
+   "cooldownSeconds": 300.0,
+   "rateWindowSeconds": 60.0,
+   "ratePerDetector": 10,
+   "rateGlobal": 30,
+   "maxAlerts": 500,
+   "maxShadow": 200,
+   "maxFingerprints": 4096,
+   "maxEvidenceRefs": 10
+  },
+  "valuesSha256": "c0bd65f0881d1d0e79538eea9d02298fcc55a64d58c0d4905cce8512a0a2ce34"
+ },
+ "preregistration": {
+  "id": "agnobet-lab-preregistration-v1/final-2",
+  "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+  "sealed": true,
+  "sealProblems": [],
+  "compatibilityReview": "docs/v2/DETECT_02B_SEAL_IMPACT_REPORT.md",
+  "note": "This manifest does not replace the final-2 compatibility review."
+ },
+ "acceptance": {
+  "result": "PASS",
+  "scope": "normal traffic, isolated loopback, 3 runs in 2 sessions (2 completed, 1 cancelled)",
+  "report": "docs/v2/DETECT_03A_ACCEPTANCE_REPORT.md",
+  "metrics": "docs/v2/DETECT_03A_RUNTIME_METRICS.json",
+  "metricsSha256": "e8c11aabe0f43b49880dea5f85d926d87d1772be776d95ba554c16bb12a3a6b9",
+  "inDetect02bSample": false
+ },
+ "knownLimitations": [
+  "Capacity isolation was verified offline only, not under load in the running application.",
+  "A detector whose own budget is full still abstains; a very fast sweep can end without an alarm.",
+  "Kernel and interface packet loss is not measured and not part of window quality.",
+  "The per-detector counters are not shown in the interface.",
+  "No verification on a physical network; no detection performance measured."
+ ]
+}

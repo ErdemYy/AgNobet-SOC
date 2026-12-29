@@ -1,6 +1,6 @@
 # AğNöbet v1.0 — Phase 4M-B hedefli Python test matrisi
 
-3 Aralık 2026 · **56 PASS, 0 FAIL, 0 SKIP**, üç dış servis kabul grubu **BLOCKED**. Parametreli parser testinin her girdisi ayrı pytest sonucu olarak sayıldı. Test ID’si, aşama durumu ve süre [koşum kanıtında](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4mb-a052e1612237432184c6d9845b1da15b/completed-result.json) kayıtlıdır.
+3 Aralık 2026 · **56 PASS, 0 FAIL, 0 SKIP**, üç dış servis kabul grubu **BLOCKED**. Parametreli parser testinin her girdisi ayrı pytest sonucu olarak sayıldı. Test ID’si, aşama durumu ve süre koşum kanıtında (yerel dosya) kayıtlıdır.
 
 ## Parser · 20 PASS
 
@@ -35,7 +35,7 @@ Yedi idempotency testinde detector duplicate girdisi, sıra dışı olaylar, sab
 
 ## Güvenlik regresyonu · 6 PASS
 
-Farklı config checkpoint’inin reddi, tamamlanmış run’a sonradan gelen olay, lab/replay pencere ayrımı, desteklenmeyen EVE olayının atlanması ve yetkili capture kökeninin sentetik etiketlenmemesi geçti. Altıncı test, QA alanındaki `test_archived_http_and_ids_alert_do_not_enter_behavior_detector` düğümüdür. Arşivdeki HTTP ve `IDS_ALERT` kayıtlarının her ikisi ayrıştırıldı. Detector’ın her ikisi için davranış görünümü boştu. Genel HTTP anomali tespiti veya incident kabulü verilmedi. [HTTP regresyonu](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4mb-a052e1612237432184c6d9845b1da15b/test_http_scope.py)
+Farklı config checkpoint’inin reddi, tamamlanmış run’a sonradan gelen olay, lab/replay pencere ayrımı, desteklenmeyen EVE olayının atlanması ve yetkili capture kökeninin sentetik etiketlenmemesi geçti. Altıncı test, QA alanındaki `test_archived_http_and_ids_alert_do_not_enter_behavior_detector` düğümüdür. Arşivdeki HTTP ve `IDS_ALERT` kayıtlarının her ikisi ayrıştırıldı. Detector’ın her ikisi için davranış görünümü boştu. Genel HTTP anomali tespiti veya incident kabulü verilmedi. HTTP regresyonu (yerel dosya)
 
 ## Dış servis gerektiren kabul grupları
 

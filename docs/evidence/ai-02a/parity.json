@@ -1,0 +1,471 @@
+{
+ "recordings": [
+  {
+   "recording": "bot_am_h26",
+   "windows": 1333,
+   "v1VectorsEqual": 1333,
+   "packets": 130122,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 1.9,
+   "peakRssMiB": 38,
+   "missing": {
+    "contact_interval_cv_min:no_contact": 207,
+    "new_target_share:no_connection_attempt": 647,
+    "attempts_answered_share_1m:no_connection_attempt": 478,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "contact_interval_cv_min:too_few_contacts": 34,
+    "new_target_share:history_too_short": 1
+   },
+   "process": {
+    "seconds": 1.86,
+    "peakRssMiB": 38.1,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 7.0
+   }
+  },
+  {
+   "recording": "bot_am_h29",
+   "windows": 1314,
+   "v1VectorsEqual": 1314,
+   "packets": 134137,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 1.9,
+   "peakRssMiB": 38,
+   "missing": {
+    "contact_interval_cv_min:no_contact": 365,
+    "new_target_share:no_connection_attempt": 639,
+    "attempts_answered_share_1m:no_connection_attempt": 505,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "contact_interval_cv_min:too_few_contacts": 19,
+    "new_target_share:history_too_short": 1
+   },
+   "process": {
+    "seconds": 1.863,
+    "peakRssMiB": 38.0,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 6.98
+   }
+  },
+  {
+   "recording": "bot_am_h30",
+   "windows": 1321,
+   "v1VectorsEqual": 1321,
+   "packets": 152178,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 2.0,
+   "peakRssMiB": 38,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 30,
+    "new_target_share:history_too_short": 2,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "new_target_share:no_connection_attempt": 443,
+    "attempts_answered_share_1m:no_connection_attempt": 297,
+    "contact_interval_cv_min:no_contact": 181
+   },
+   "process": {
+    "seconds": 1.966,
+    "peakRssMiB": 37.7,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 6.95
+   }
+  },
+  {
+   "recording": "bot_pm_h26",
+   "windows": 1501,
+   "v1VectorsEqual": 1501,
+   "packets": 128844,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 2.0,
+   "peakRssMiB": 39,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 8,
+    "new_target_share:history_too_short": 6,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "new_target_share:no_connection_attempt": 367,
+    "contact_interval_cv_min:no_contact": 337,
+    "attempts_answered_share_1m:no_connection_attempt": 362
+   },
+   "process": {
+    "seconds": 2.034,
+    "peakRssMiB": 38.9,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 7.0
+   }
+  },
+  {
+   "recording": "bot_pm_h29",
+   "windows": 1694,
+   "v1VectorsEqual": 1694,
+   "packets": 181707,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 2.8,
+   "peakRssMiB": 41,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 8,
+    "new_target_share:history_too_short": 6,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "new_target_share:no_connection_attempt": 501,
+    "contact_interval_cv_min:no_contact": 77,
+    "attempts_answered_share_1m:no_connection_attempt": 330
+   },
+   "process": {
+    "seconds": 2.833,
+    "peakRssMiB": 41.5,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 6.97
+   }
+  },
+  {
+   "recording": "bot_pm_h30",
+   "windows": 1672,
+   "v1VectorsEqual": 1672,
+   "packets": 159086,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 2.5,
+   "peakRssMiB": 40,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 6,
+    "new_target_share:history_too_short": 6,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "contact_interval_cv_min:no_contact": 511,
+    "new_target_share:no_connection_attempt": 535,
+    "attempts_answered_share_1m:no_connection_attempt": 530,
+    "long_flow_share:no_tcp_or_udp_flow": 1
+   },
+   "process": {
+    "seconds": 2.461,
+    "peakRssMiB": 39.7,
+    "startRssMiB": 27.1,
+    "lowestFreeRamGiB": 6.87
+   }
+  },
+  {
+   "recording": "echo_dot",
+   "windows": 893,
+   "v1VectorsEqual": 893,
+   "packets": 398312,
+   "readStopped": "CaptureError:pcap_record",
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 2.3,
+   "peakRssMiB": 35,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 81,
+    "new_target_share:no_connection_attempt": 734,
+    "contact_interval_cv_min:no_contact": 48,
+    "attempts_answered_share_1m:no_connection_attempt": 473
+   },
+   "process": {
+    "seconds": 2.283,
+    "peakRssMiB": 35.4,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 6.99
+   }
+  },
+  {
+   "recording": "hakai",
+   "windows": 7045,
+   "v1VectorsEqual": 7045,
+   "packets": 23623,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 3.0,
+   "peakRssMiB": 86,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 48,
+    "new_target_share:no_connection_attempt": 4989,
+    "attempts_answered_share_1m:no_connection_attempt": 104,
+    "long_flow_share:history_too_short": 4,
+    "log_packets_1m_vs_10m:history_too_short": 6,
+    "contact_interval_cv_min:no_contact": 3486
+   },
+   "process": {
+    "seconds": 3.082,
+    "peakRssMiB": 86.0,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 6.86
+   }
+  },
+  {
+   "recording": "hide_and_seek",
+   "windows": 40286,
+   "v1VectorsEqual": 40286,
+   "packets": 1686291,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 51.9,
+   "peakRssMiB": 353,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 28446,
+    "new_target_share:history_too_short": 6,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "new_target_share:no_connection_attempt": 38
+   },
+   "process": {
+    "seconds": 52.142,
+    "peakRssMiB": 352.7,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 6.66
+   }
+  },
+  {
+   "recording": "hoic",
+   "windows": 955,
+   "v1VectorsEqual": 955,
+   "packets": 10838969,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 139.1,
+   "peakRssMiB": 81,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 13,
+    "new_target_share:no_connection_attempt": 955,
+    "attempts_answered_share_1m:no_connection_attempt": 955,
+    "long_flow_share:history_too_short": 6,
+    "log_packets_1m_vs_10m:history_too_short": 11,
+    "contact_interval_cv_min:no_contact": 942
+   },
+   "process": {
+    "seconds": 139.098,
+    "peakRssMiB": 80.7,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 6.66
+   }
+  },
+  {
+   "recording": "hue_bridge",
+   "windows": 3786,
+   "v1VectorsEqual": 3786,
+   "packets": 21664,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 1.9,
+   "peakRssMiB": 65,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 29,
+    "new_target_share:no_connection_attempt": 3675,
+    "attempts_answered_share_1m:no_connection_attempt": 3440,
+    "long_flow_share:history_too_short": 3,
+    "log_packets_1m_vs_10m:history_too_short": 5,
+    "contact_interval_cv_min:no_contact": 36
+   },
+   "process": {
+    "seconds": 1.884,
+    "peakRssMiB": 64.8,
+    "startRssMiB": 27.1,
+    "lowestFreeRamGiB": 6.91
+   }
+  },
+  {
+   "recording": "loic_udp",
+   "windows": 476,
+   "v1VectorsEqual": 476,
+   "packets": 31009296,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 150.4,
+   "peakRssMiB": 44,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 16,
+    "new_target_share:no_connection_attempt": 476,
+    "attempts_answered_share_1m:no_connection_attempt": 476,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 10,
+    "contact_interval_cv_min:no_contact": 459,
+    "long_flow_share:no_tcp_or_udp_flow": 1
+   },
+   "process": {
+    "seconds": 150.412,
+    "peakRssMiB": 44.4,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 6.66
+   }
+  },
+  {
+   "recording": "mirai",
+   "windows": 4890,
+   "v1VectorsEqual": 4890,
+   "packets": 233865,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 4.2,
+   "peakRssMiB": 68,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 21,
+    "new_target_share:history_too_short": 3,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 11,
+    "contact_interval_cv_min:no_contact": 681,
+    "new_target_share:no_connection_attempt": 1645,
+    "attempts_answered_share_1m:no_connection_attempt": 1161
+   },
+   "process": {
+    "seconds": 4.246,
+    "peakRssMiB": 67.5,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 6.87
+   }
+  },
+  {
+   "recording": "muhstik",
+   "windows": 12829,
+   "v1VectorsEqual": 12829,
+   "packets": 496959,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 12.2,
+   "peakRssMiB": 139,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 428,
+    "new_target_share:no_connection_attempt": 577,
+    "attempts_answered_share_1m:no_connection_attempt": 3,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "contact_interval_cv_min:no_contact": 536,
+    "new_target_share:history_too_short": 3
+   },
+   "process": {
+    "seconds": 12.283,
+    "peakRssMiB": 139.1,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 6.86
+   }
+  },
+  {
+   "recording": "quiet_1",
+   "windows": 508,
+   "v1VectorsEqual": 508,
+   "packets": 50089,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 0.8,
+   "peakRssMiB": 33,
+   "missing": {
+    "contact_interval_cv_min:no_contact": 62,
+    "new_target_share:no_connection_attempt": 420,
+    "attempts_answered_share_1m:no_connection_attempt": 218,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "contact_interval_cv_min:too_few_contacts": 14,
+    "new_target_share:history_too_short": 1
+   },
+   "process": {
+    "seconds": 0.824,
+    "peakRssMiB": 32.7,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 7.12
+   }
+  },
+  {
+   "recording": "quiet_2",
+   "windows": 531,
+   "v1VectorsEqual": 531,
+   "packets": 30701,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 0.7,
+   "peakRssMiB": 33,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 31,
+    "new_target_share:no_connection_attempt": 488,
+    "attempts_answered_share_1m:no_connection_attempt": 344,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "contact_interval_cv_min:no_contact": 78
+   },
+   "process": {
+    "seconds": 0.733,
+    "peakRssMiB": 32.7,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 7.12
+   }
+  },
+  {
+   "recording": "quiet_3",
+   "windows": 449,
+   "v1VectorsEqual": 449,
+   "packets": 19096,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 0.5,
+   "peakRssMiB": 32,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 24,
+    "new_target_share:history_too_short": 1,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 12,
+    "new_target_share:no_connection_attempt": 431,
+    "attempts_answered_share_1m:no_connection_attempt": 382,
+    "contact_interval_cv_min:no_contact": 202
+   },
+   "process": {
+    "seconds": 0.545,
+    "peakRssMiB": 31.7,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 7.03
+   }
+  },
+  {
+   "recording": "quiet_4",
+   "windows": 754,
+   "v1VectorsEqual": 754,
+   "packets": 47215,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 1.0,
+   "peakRssMiB": 34,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 16,
+    "new_target_share:no_connection_attempt": 702,
+    "attempts_answered_share_1m:no_connection_attempt": 507,
+    "long_flow_share:history_too_short": 7,
+    "log_packets_1m_vs_10m:history_too_short": 11,
+    "contact_interval_cv_min:no_contact": 174
+   },
+   "process": {
+    "seconds": 1.037,
+    "peakRssMiB": 34.5,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 7.03
+   }
+  },
+  {
+   "recording": "torii",
+   "windows": 8626,
+   "v1VectorsEqual": 8626,
+   "packets": 50156,
+   "readStopped": null,
+   "schema": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+   "seconds": 3.8,
+   "peakRssMiB": 98,
+   "missing": {
+    "contact_interval_cv_min:too_few_contacts": 5,
+    "new_target_share:no_connection_attempt": 8619,
+    "attempts_answered_share_1m:no_connection_attempt": 8594,
+    "long_flow_share:history_too_short": 5,
+    "log_packets_1m_vs_10m:history_too_short": 10,
+    "contact_interval_cv_min:no_contact": 3
+   },
+   "process": {
+    "seconds": 3.852,
+    "peakRssMiB": 97.6,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 6.86
+   }
+  }
+ ],
+ "vectorsCompared": 90863,
+ "different": 0
+}

@@ -1,0 +1,713 @@
+{
+ "echo_dot": {
+  "recording": "echo_dot",
+  "packets": 398312,
+  "readStopped": "CaptureError:pcap_record",
+  "capacityEvents": 0,
+  "fromBeaconHistory": 0,
+  "fromSharedStateBudget": 0,
+  "beaconKeyLimit": 4096,
+  "stateBudget": 120000,
+  "evictedByNumberOfStarts": {},
+  "evictedThenSeenAgain": 0,
+  "windowsByDetector": {
+   "beacon_periodicity": {
+    "ok": 97
+   },
+   "distributed_flood": {
+    "ok": 893
+   },
+   "dns_anomaly": {
+    "ok": 97
+   },
+   "outbound_volume": {
+    "ok": 304
+   },
+   "portscan_behavior": {
+    "ok": 159
+   },
+   "single_source_flood": {
+    "ok": 893
+   },
+   "udp_icmp_flood": {
+    "ok": 893
+   }
+  },
+  "signals": {},
+  "periodicSignals": []
+ },
+ "growth": {
+  "recording": "synthetic_in_memory",
+  "afterConnectionStarts": {
+   "40000": {
+    "stateItems": 120000,
+    "scanTableEntries": 80002,
+    "capacityEvents": 160000
+   },
+   "80000": {
+    "stateItems": 120000,
+    "scanTableEntries": 160002,
+    "capacityEvents": 440000
+   },
+   "120000": {
+    "stateItems": 120000,
+    "scanTableEntries": 240002,
+    "capacityEvents": 720000
+   },
+   "160000": {
+    "stateItems": 120000,
+    "scanTableEntries": 320002,
+    "capacityEvents": 1000000
+   },
+   "200000": {
+    "stateItems": 120000,
+    "scanTableEntries": 400002,
+    "capacityEvents": 1280000
+   }
+  }
+ },
+ "hakai": {
+  "recording": "hakai",
+  "packets": 23623,
+  "readStopped": null,
+  "capacityEvents": 0,
+  "fromBeaconHistory": 0,
+  "fromSharedStateBudget": 0,
+  "beaconKeyLimit": 4096,
+  "stateBudget": 120000,
+  "evictedByNumberOfStarts": {},
+  "evictedThenSeenAgain": 0,
+  "windowsByDetector": {
+   "beacon_periodicity": {
+    "ok": 1371
+   },
+   "distributed_flood": {
+    "ok": 7045
+   },
+   "outbound_volume": {
+    "ok": 1438
+   },
+   "portscan_behavior": {
+    "ok": 6583
+   },
+   "single_source_flood": {
+    "ok": 7045
+   },
+   "udp_icmp_flood": {
+    "degraded": 3,
+    "ok": 7045
+   }
+  },
+  "signals": {
+   "beacon_periodicity": {
+    "signals": 256,
+    "wouldAbstain": 0,
+    "onlyBecauseOfCapacity": 0
+   }
+  },
+  "periodicSignals": [
+   {
+    "connectionStarts": 8,
+    "meanIntervalSeconds": 80.06,
+    "intervalCv": 0.0,
+    "port": 50,
+    "quality": "ok",
+    "spanSeconds": 560.419,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 8,
+    "meanIntervalSeconds": 80.06,
+    "intervalCv": 0.0,
+    "port": 50,
+    "quality": "ok",
+    "spanSeconds": 560.419,
+    "destination": "peer-2"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 80.058,
+    "intervalCv": 0.0001,
+    "port": 50,
+    "quality": "ok",
+    "spanSeconds": 1200.876,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 80.058,
+    "intervalCv": 0.0001,
+    "port": 50,
+    "quality": "ok",
+    "spanSeconds": 1200.876,
+    "destination": "peer-2"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 80.057,
+    "intervalCv": 0.0001,
+    "port": 50,
+    "quality": "ok",
+    "spanSeconds": 1200.849,
+    "destination": "peer-2"
+   }
+  ]
+ },
+ "hide_and_seek": {
+  "recording": "hide_and_seek",
+  "packets": 1686291,
+  "readStopped": null,
+  "capacityEvents": 193430,
+  "fromBeaconHistory": 193430,
+  "fromSharedStateBudget": 0,
+  "beaconKeyLimit": 4096,
+  "stateBudget": 120000,
+  "evictedByNumberOfStarts": {
+   "1": 193339,
+   "2": 3,
+   "3": 3,
+   "4": 4,
+   "5": 1,
+   "6": 1,
+   "10": 1,
+   "12": 1,
+   "16": 77
+  },
+  "evictedThenSeenAgain": 1,
+  "windowsByDetector": {
+   "auth_abuse_rate": {
+    "ok": 120,
+    "degraded": 6595
+   },
+   "beacon_periodicity": {
+    "ok": 120,
+    "degraded": 6595
+   },
+   "distributed_flood": {
+    "ok": 763,
+    "degraded": 39523
+   },
+   "dns_anomaly": {
+    "degraded": 1
+   },
+   "outbound_volume": {
+    "ok": 120,
+    "degraded": 6595
+   },
+   "portscan_behavior": {
+    "ok": 718,
+    "degraded": 39568
+   },
+   "single_source_flood": {
+    "ok": 763,
+    "degraded": 39523
+   },
+   "udp_icmp_flood": {
+    "degraded": 79095,
+    "ok": 763
+   }
+  },
+  "signals": {
+   "auth_abuse_rate": {
+    "signals": 75,
+    "wouldAbstain": 75,
+    "onlyBecauseOfCapacity": 75
+   },
+   "beacon_periodicity": {
+    "signals": 211,
+    "wouldAbstain": 211,
+    "onlyBecauseOfCapacity": 211
+   }
+  },
+  "periodicSignals": [
+   {
+    "connectionStarts": 10,
+    "meanIntervalSeconds": 19.222,
+    "intervalCv": 0.0216,
+    "port": 23,
+    "quality": "degraded",
+    "spanSeconds": 173.0,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 19.266,
+    "intervalCv": 0.0229,
+    "port": 23,
+    "quality": "degraded",
+    "spanSeconds": 288.99,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 19.333,
+    "intervalCv": 0.0244,
+    "port": 23,
+    "quality": "degraded",
+    "spanSeconds": 289.998,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 19.533,
+    "intervalCv": 0.0317,
+    "port": 23,
+    "quality": "degraded",
+    "spanSeconds": 292.999,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 19.534,
+    "intervalCv": 0.0317,
+    "port": 23,
+    "quality": "degraded",
+    "spanSeconds": 293.01,
+    "destination": "peer-1"
+   }
+  ]
+ },
+ "hue_bridge": {
+  "recording": "hue_bridge",
+  "packets": 21664,
+  "readStopped": null,
+  "capacityEvents": 0,
+  "fromBeaconHistory": 0,
+  "fromSharedStateBudget": 0,
+  "beaconKeyLimit": 4096,
+  "stateBudget": 120000,
+  "evictedByNumberOfStarts": {},
+  "evictedThenSeenAgain": 0,
+  "windowsByDetector": {
+   "beacon_periodicity": {
+    "ok": 89
+   },
+   "distributed_flood": {
+    "ok": 2794
+   },
+   "dns_anomaly": {
+    "ok": 89
+   },
+   "outbound_volume": {
+    "ok": 1315
+   },
+   "portscan_behavior": {
+    "ok": 111
+   },
+   "single_source_flood": {
+    "ok": 3786
+   },
+   "udp_icmp_flood": {
+    "degraded": 2,
+    "ok": 3786
+   }
+  },
+  "signals": {
+   "beacon_periodicity": {
+    "signals": 3,
+    "wouldAbstain": 0,
+    "onlyBecauseOfCapacity": 0
+   }
+  },
+  "periodicSignals": [
+   {
+    "connectionStarts": 8,
+    "meanIntervalSeconds": 3599.99,
+    "intervalCv": 0.0,
+    "port": 80,
+    "quality": "ok",
+    "spanSeconds": 25199.927,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 13,
+    "meanIntervalSeconds": 3600.0,
+    "intervalCv": 0.0,
+    "port": 80,
+    "quality": "ok",
+    "spanSeconds": 43199.996,
+    "destination": "peer-2"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 3599.994,
+    "intervalCv": 0.0,
+    "port": 80,
+    "quality": "ok",
+    "spanSeconds": 53999.913,
+    "destination": "peer-1"
+   }
+  ]
+ },
+ "mirai": {
+  "recording": "mirai",
+  "packets": 233865,
+  "readStopped": null,
+  "capacityEvents": 0,
+  "fromBeaconHistory": 0,
+  "fromSharedStateBudget": 0,
+  "beaconKeyLimit": 4096,
+  "stateBudget": 120000,
+  "evictedByNumberOfStarts": {},
+  "evictedThenSeenAgain": 0,
+  "windowsByDetector": {
+   "beacon_periodicity": {
+    "ok": 768,
+    "degraded": 1
+   },
+   "distributed_flood": {
+    "ok": 4886,
+    "degraded": 4
+   },
+   "dns_anomaly": {
+    "ok": 44
+   },
+   "outbound_volume": {
+    "ok": 1409,
+    "degraded": 2
+   },
+   "portscan_behavior": {
+    "ok": 3401,
+    "degraded": 2
+   },
+   "single_source_flood": {
+    "ok": 4886,
+    "degraded": 4
+   },
+   "udp_icmp_flood": {
+    "degraded": 12,
+    "ok": 4886
+   }
+  },
+  "signals": {
+   "beacon_periodicity": {
+    "signals": 17,
+    "wouldAbstain": 0,
+    "onlyBecauseOfCapacity": 0
+   },
+   "outbound_volume": {
+    "signals": 2,
+    "wouldAbstain": 0,
+    "onlyBecauseOfCapacity": 0
+   },
+   "single_source_flood": {
+    "signals": 8,
+    "wouldAbstain": 0,
+    "onlyBecauseOfCapacity": 0
+   }
+  },
+  "periodicSignals": [
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.003,
+    "intervalCv": 0.0003,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.05,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.003,
+    "intervalCv": 0.0001,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.039,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.005,
+    "intervalCv": 0.0004,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.068,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.003,
+    "intervalCv": 0.0002,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.045,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.003,
+    "intervalCv": 0.0002,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.039,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.003,
+    "intervalCv": 0.0002,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.041,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.003,
+    "intervalCv": 0.0005,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.048,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.005,
+    "intervalCv": 0.0003,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.068,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.004,
+    "intervalCv": 0.0002,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.065,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.004,
+    "intervalCv": 0.0002,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.065,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.004,
+    "intervalCv": 0.0002,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.062,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.003,
+    "intervalCv": 0.0003,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.05,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.003,
+    "intervalCv": 0.0001,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.05,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.004,
+    "intervalCv": 0.0002,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.053,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.004,
+    "intervalCv": 0.0002,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.061,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.005,
+    "intervalCv": 0.0003,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.07,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 10.003,
+    "intervalCv": 0.0002,
+    "port": 6667,
+    "quality": "ok",
+    "spanSeconds": 150.052,
+    "destination": "peer-1"
+   }
+  ]
+ },
+ "muhstik": {
+  "recording": "muhstik",
+  "packets": 496959,
+  "readStopped": null,
+  "capacityEvents": 60094,
+  "fromBeaconHistory": 60094,
+  "fromSharedStateBudget": 0,
+  "beaconKeyLimit": 4096,
+  "stateBudget": 120000,
+  "evictedByNumberOfStarts": {
+   "1": 59972,
+   "2": 15,
+   "3": 6,
+   "4": 3,
+   "5": 8,
+   "7": 4,
+   "8": 1,
+   "9": 3,
+   "10": 2,
+   "11": 1,
+   "13": 2,
+   "14": 2,
+   "16": 75
+  },
+  "evictedThenSeenAgain": 3,
+  "windowsByDetector": {
+   "auth_abuse_rate": {
+    "ok": 89,
+    "degraded": 1021
+   },
+   "beacon_periodicity": {
+    "ok": 1129,
+    "degraded": 1011
+   },
+   "distributed_flood": {
+    "ok": 6789,
+    "degraded": 6040
+   },
+   "outbound_volume": {
+    "ok": 1117,
+    "degraded": 1023
+   },
+   "portscan_behavior": {
+    "ok": 6769,
+    "degraded": 6057
+   },
+   "single_source_flood": {
+    "ok": 6789,
+    "degraded": 6040
+   },
+   "udp_icmp_flood": {
+    "degraded": 12084,
+    "ok": 6789
+   }
+  },
+  "signals": {
+   "auth_abuse_rate": {
+    "signals": 326,
+    "wouldAbstain": 293,
+    "onlyBecauseOfCapacity": 293
+   },
+   "beacon_periodicity": {
+    "signals": 1075,
+    "wouldAbstain": 516,
+    "onlyBecauseOfCapacity": 516
+   },
+   "portscan_behavior": {
+    "signals": 34,
+    "wouldAbstain": 32,
+    "onlyBecauseOfCapacity": 32
+   }
+  },
+  "periodicSignals": [
+   {
+    "connectionStarts": 8,
+    "meanIntervalSeconds": 11.01,
+    "intervalCv": 0.0002,
+    "port": 59353,
+    "quality": "ok",
+    "spanSeconds": 77.07,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 11.011,
+    "intervalCv": 0.0001,
+    "port": 59353,
+    "quality": "ok",
+    "spanSeconds": 165.159,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 11.01,
+    "intervalCv": 0.0002,
+    "port": 59353,
+    "quality": "ok",
+    "spanSeconds": 165.156,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 11.01,
+    "intervalCv": 0.0002,
+    "port": 59353,
+    "quality": "ok",
+    "spanSeconds": 165.156,
+    "destination": "peer-1"
+   },
+   {
+    "connectionStarts": 16,
+    "meanIntervalSeconds": 11.011,
+    "intervalCv": 0.0002,
+    "port": 59353,
+    "quality": "ok",
+    "spanSeconds": 165.158,
+    "destination": "peer-1"
+   }
+  ]
+ },
+ "torii": {
+  "recording": "torii",
+  "packets": 50156,
+  "readStopped": null,
+  "capacityEvents": 0,
+  "fromBeaconHistory": 0,
+  "fromSharedStateBudget": 0,
+  "beaconKeyLimit": 4096,
+  "stateBudget": 120000,
+  "evictedByNumberOfStarts": {},
+  "evictedThenSeenAgain": 0,
+  "windowsByDetector": {
+   "beacon_periodicity": {
+    "ok": 5
+   },
+   "distributed_flood": {
+    "ok": 8626
+   },
+   "dns_anomaly": {
+    "ok": 83
+   },
+   "outbound_volume": {
+    "ok": 1438
+   },
+   "portscan_behavior": {
+    "ok": 13
+   },
+   "single_source_flood": {
+    "ok": 8626
+   },
+   "udp_icmp_flood": {
+    "degraded": 4,
+    "ok": 8626
+   }
+  },
+  "signals": {},
+  "periodicSignals": []
+ }
+}

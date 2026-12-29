@@ -43,6 +43,7 @@ export function KindBadge({ detector, labels }: { detector: string; labels: Labe
   );
 }
 
+/** `data-*` keeps the detector's own identity where support needs it. */
 export function detectorName(labels: Labels, id: string): string {
-  return (labels.detectors as Record<string, string>)[id] ?? id;
+  return (labels.detectors as Record<string, string>)[id] ?? labels.otherDetector;
 }

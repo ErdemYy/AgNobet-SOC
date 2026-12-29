@@ -5,23 +5,24 @@
  * AğNöbet blocks nothing. A vulnerability catalog is not a network indicator.
  */
 /** The local Windows profile has no feed refresh command; do not suggest one there. */
+import { sourceNames } from "../source-names";
+
 const refreshHint = (prefix: string) => process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1"
   ? "Bu Windows profilinde tehdit istihbaratı kaynak yenilemesi desteklenmiyor." : `${prefix}uv run agnobet-intel refresh --all`;
 
 export const intelTr = {
   intelligence: {
-    metaTitle: "Tehdit istihbaratı",
+    unknownValue: "Tanımlanmamış değer",
+    metaTitle: "Bilinen tehditler",
     metaDescription:
       "Genel tehdit kaynaklarından gelen göstergeler, ağ gözlemleriyle eşleşmeler ve CISA KEV zafiyet kataloğu: sağlayıcı, lisans ve köken bilgisiyle.",
-    eyebrow: "06",
-    eyebrowLabel: "Tehdit istihbaratı",
-    title: "Tehdit istihbaratı merkezi",
+    title: "Bilinen tehditler",
     lead: "Genel tehdit kaynaklarındaki göstergeler ve bunların ağ gözlemlerinizle eşleşmeleri. Her kayıt sağlayıcısını, lisansını ve gözlem kaynağını taşır.",
     notProof:
       "Bir eşleşme itibar bağlamıdır; doğrulanmış bir ele geçirilme değildir. Listelenen bir gösterge eski, paylaşılan (NAT, CDN, bulut) ya da hatalı olabilir. AğNöbet hiçbir şeyi engellemez; yalnızca gözlemleri ve analist kararlarını kaydeder.",
     labNote:
-      "Laboratuvar sağlayıcıları ve eşleşmeleri sentetik test verisidir; gerçek dünya tespit başarısının kanıtı değildir.",
-    labBadge: "Laboratuvar / sentetik",
+      "Deneme sağlayıcıları ve eşleşmeleri sentetik test verisidir; gerçek dünya tespit başarısının kanıtı değildir.",
+    labBadge: "Deneme / sentetik",
     notMatchable: "Eşleştirilemez",
     none: "—",
     never: "hiç",
@@ -52,7 +53,7 @@ export const intelTr = {
       threatfox: "IOC akışı",
       otx: "Topluluk pulse'ları",
       kev: "Zafiyet kataloğu",
-      lab_fixture: "Laboratuvar verisi (sentetik)",
+      lab_fixture: "Deneme verisi (sentetik)",
     },
     providerStatus: {
       unconfigured: "Yapılandırılmamış",
@@ -212,7 +213,7 @@ export const intelTr = {
         status: "Durum",
         statuses: { active: "Etkin", withdrawn: "Geri çekildi", any: "Tümü" },
         origin: "Kaynak türü",
-        origins: { derived: "Gerçek kayıt", lab_simulation: "Laboratuvar", live: "Canlı IDS", lab_live: "Sanal lab (izole)", offline_replay: "Offline replay" },
+        origins: sourceNames.tr,
         provider: "Sağlayıcı",
         indicatorType: "Gösterge türü",
         any: "Tümü",
@@ -240,7 +241,7 @@ export const intelTr = {
       methodNotes: {
         exact: "Gözlenen değer göstergeyle birebir aynı.",
         subdomain: "Gözlenen ad, göstergenin bir alt alanı; sağlayıcı alt alan anlamı tanımlıyor. Birebir eşleşme değildir.",
-        network: "Gözlenen adres, göstergenin CIDR aralığı içinde. Birebir eşleşme değildir.",
+        network: "Görülen adres, göstergenin CIDR aralığı içinde. Birebir eşleşme değildir.",
       },
       status: { active: "Etkin", withdrawn: "Geri çekildi" },
       withdrawnAt: "Geri çekilme: {when}",
@@ -251,7 +252,7 @@ export const intelTr = {
       logLine: "{file}:{line}",
       sha: "sha256 {hash}",
       run: "Çalıştırma {pcap}",
-      sensor: "Sensör {name}",
+      sensor: "Veri kaynağı {name}",
       flow: "{src} → {dst}",
       providers: "Sağlayıcılar",
       signalNone: "yok",
@@ -328,7 +329,7 @@ export const intelTr = {
       malformed_response: "Sunucudan beklenmeyen bir yanıt geldi.",
       not_found: "Kayıt bulunamadı ya da görüntüleme yetkiniz yok.",
       intelligence_unavailable: "İstihbarat verisine şu an ulaşılamıyor.",
-      telemetry_disabled: "Bu ortamda telemetri erişimi kapalı.",
+      telemetry_disabled: "Bu ortamda ağ kayıtlarına erişim kapalı.",
       local_access_only: "İstihbarat verisine yalnızca yerel olarak erişilebilir.",
       invalid_time_range: "Başlangıç, bitişten sonra olamaz.",
       validation_error: "Gönderilen değerler geçersiz.",
@@ -341,8 +342,6 @@ export const intelTr = {
     },
     detail: {
       metaTitle: "Gösterge ayrıntısı",
-      eyebrow: "06",
-      eyebrowLabel: "Tehdit istihbaratı",
       pageTitle: "Gösterge ayrıntısı",
       pageLead: "Göstergenin kaynakları, köken bilgisi, zaman çizelgesi, sınırlamaları ve eşleşmeleri.",
       back: "Tüm istihbarat",

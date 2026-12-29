@@ -1,0 +1,339 @@
+{
+  "adequacy": {
+    "atMinimumSample": {
+      "falseAlarmOneCi95": [
+        0.0059,
+        0.1667
+      ],
+      "falseAlarmZeroCi95": [
+        0.0,
+        0.1135
+      ],
+      "maxAlarmsForFalseAlarmPointTarget": 1,
+      "maxMissesForRecallPointTarget": 3,
+      "recallAllCorrectCi95": [
+        0.8865,
+        1.0
+      ],
+      "recallOneMissCi95": [
+        0.8333,
+        0.9941
+      ],
+      "recallThreeMissesCi95": [
+        0.7438,
+        0.9654
+      ]
+    },
+    "dependenceSensitivity": {
+      "2": {
+        "0.0": {
+          "negatives": 74,
+          "positivesPerClass": 36
+        },
+        "0.01": {
+          "negatives": 114,
+          "positivesPerClass": 42
+        },
+        "0.02": {
+          "negatives": 266,
+          "positivesPerClass": 54
+        },
+        "0.05": {
+          "negatives": null,
+          "positivesPerClass": 266
+        },
+        "0.1": {
+          "negatives": null,
+          "positivesPerClass": null
+        }
+      },
+      "3": {
+        "0.0": {
+          "negatives": 75,
+          "positivesPerClass": 36
+        },
+        "0.01": {
+          "negatives": 96,
+          "positivesPerClass": 42
+        },
+        "0.02": {
+          "negatives": 141,
+          "positivesPerClass": 45
+        },
+        "0.05": {
+          "negatives": null,
+          "positivesPerClass": 81
+        },
+        "0.1": {
+          "negatives": null,
+          "positivesPerClass": null
+        }
+      },
+      "4": {
+        "0.0": {
+          "negatives": 76,
+          "positivesPerClass": 36
+        },
+        "0.01": {
+          "negatives": 92,
+          "positivesPerClass": 40
+        },
+        "0.02": {
+          "negatives": 116,
+          "positivesPerClass": 44
+        },
+        "0.05": {
+          "negatives": 796,
+          "positivesPerClass": 60
+        },
+        "0.1": {
+          "negatives": null,
+          "positivesPerClass": 252
+        }
+      },
+      "6": {
+        "0.0": {
+          "negatives": 78,
+          "positivesPerClass": 36
+        },
+        "0.01": {
+          "negatives": 84,
+          "positivesPerClass": 42
+        },
+        "0.02": {
+          "negatives": 96,
+          "positivesPerClass": 42
+        },
+        "0.05": {
+          "negatives": 180,
+          "positivesPerClass": 48
+        },
+        "0.1": {
+          "negatives": null,
+          "positivesPerClass": 78
+        }
+      },
+      "8": {
+        "0.0": {
+          "negatives": 80,
+          "positivesPerClass": 40
+        },
+        "0.01": {
+          "negatives": 80,
+          "positivesPerClass": 40
+        },
+        "0.02": {
+          "negatives": 88,
+          "positivesPerClass": 40
+        },
+        "0.05": {
+          "negatives": 128,
+          "positivesPerClass": 48
+        },
+        "0.1": {
+          "negatives": 752,
+          "positivesPerClass": 56
+        }
+      }
+    },
+    "limitations": [
+      "units_inside_one_session_group_are_not_independent",
+      "two_session_groups_cannot_estimate_between_group_variance",
+      "wilson_intervals_assume_independent_units",
+      "icc_cannot_be_estimated_from_all_correct_outcomes",
+      "repeated_runs_of_one_generator_measure_repeatability_not_generalisation",
+      "f1_interval_is_a_conservative_bound_not_an_exact_interval",
+      "loopback_lab_is_not_a_physical_network",
+      "the_lab_scenarios_are_the_only_attack_variants"
+    ],
+    "unitsNeededByErrors": {
+      "falseAlarm": {
+        "0": 73,
+        "1": 110,
+        "2": 142,
+        "3": 173
+      },
+      "recall": {
+        "0": 35,
+        "1": 53,
+        "2": 69,
+        "3": 84
+      }
+    },
+    "unitsNeededForCiBound": {
+      "falseAlarmUpperBoundAtTargetWithZeroAlarms": 73,
+      "recallLowerBoundAtTargetWithZeroMisses": 35
+    },
+    "withGroupRule": {
+      "2": {
+        "negatives": {
+          "0": {
+            "minPerGroupShare": 25,
+            "pooledMinimum": 73,
+            "worstCaseAllErrorsInOneGroup": 73
+          },
+          "1": {
+            "minPerGroupShare": 37,
+            "pooledMinimum": 110,
+            "worstCaseAllErrorsInOneGroup": 110
+          },
+          "2": {
+            "minPerGroupShare": 48,
+            "pooledMinimum": 142,
+            "worstCaseAllErrorsInOneGroup": 142
+          },
+          "3": {
+            "minPerGroupShare": 58,
+            "pooledMinimum": 173,
+            "worstCaseAllErrorsInOneGroup": 173
+          }
+        },
+        "positivesPerClass": {
+          "0": {
+            "minPerGroupShare": 12,
+            "pooledMinimum": 35,
+            "worstCaseAllErrorsInOneGroup": 35
+          },
+          "1": {
+            "minPerGroupShare": 18,
+            "pooledMinimum": 53,
+            "worstCaseAllErrorsInOneGroup": 53
+          },
+          "2": {
+            "minPerGroupShare": 23,
+            "pooledMinimum": 69,
+            "worstCaseAllErrorsInOneGroup": 69
+          },
+          "3": {
+            "minPerGroupShare": 28,
+            "pooledMinimum": 84,
+            "worstCaseAllErrorsInOneGroup": 84
+          }
+        }
+      },
+      "3": {
+        "negatives": {
+          "0": {
+            "minPerGroupShare": 17,
+            "pooledMinimum": 73,
+            "worstCaseAllErrorsInOneGroup": 73
+          },
+          "1": {
+            "minPerGroupShare": 25,
+            "pooledMinimum": 110,
+            "worstCaseAllErrorsInOneGroup": 110
+          },
+          "2": {
+            "minPerGroupShare": 32,
+            "pooledMinimum": 142,
+            "worstCaseAllErrorsInOneGroup": 142
+          },
+          "3": {
+            "minPerGroupShare": 39,
+            "pooledMinimum": 173,
+            "worstCaseAllErrorsInOneGroup": 180
+          }
+        },
+        "positivesPerClass": {
+          "0": {
+            "minPerGroupShare": 8,
+            "pooledMinimum": 35,
+            "worstCaseAllErrorsInOneGroup": 35
+          },
+          "1": {
+            "minPerGroupShare": 12,
+            "pooledMinimum": 53,
+            "worstCaseAllErrorsInOneGroup": 53
+          },
+          "2": {
+            "minPerGroupShare": 16,
+            "pooledMinimum": 69,
+            "worstCaseAllErrorsInOneGroup": 69
+          },
+          "3": {
+            "minPerGroupShare": 19,
+            "pooledMinimum": 84,
+            "worstCaseAllErrorsInOneGroup": 90
+          }
+        }
+      },
+      "4": {
+        "negatives": {
+          "0": {
+            "minPerGroupShare": 13,
+            "pooledMinimum": 73,
+            "worstCaseAllErrorsInOneGroup": 73
+          },
+          "1": {
+            "minPerGroupShare": 19,
+            "pooledMinimum": 110,
+            "worstCaseAllErrorsInOneGroup": 110
+          },
+          "2": {
+            "minPerGroupShare": 24,
+            "pooledMinimum": 142,
+            "worstCaseAllErrorsInOneGroup": 160
+          },
+          "3": {
+            "minPerGroupShare": 29,
+            "pooledMinimum": 173,
+            "worstCaseAllErrorsInOneGroup": 240
+          }
+        },
+        "positivesPerClass": {
+          "0": {
+            "minPerGroupShare": 6,
+            "pooledMinimum": 35,
+            "worstCaseAllErrorsInOneGroup": 35
+          },
+          "1": {
+            "minPerGroupShare": 9,
+            "pooledMinimum": 53,
+            "worstCaseAllErrorsInOneGroup": 53
+          },
+          "2": {
+            "minPerGroupShare": 12,
+            "pooledMinimum": 69,
+            "worstCaseAllErrorsInOneGroup": 80
+          },
+          "3": {
+            "minPerGroupShare": 14,
+            "pooledMinimum": 84,
+            "worstCaseAllErrorsInOneGroup": 120
+          }
+        }
+      }
+    }
+  },
+  "decisionRule": "ci95_bound",
+  "dependenceIcc": null,
+  "draftVersion": 3,
+  "groupShareFactor": 0.666667,
+  "iccSensitivity": [
+    0.0,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "metricGate": {
+    "label_source": "independent",
+    "min_independent_captures": 2,
+    "min_negative_units": 30,
+    "min_positive_units": 30
+  },
+  "schema": "agnobet-lab-preregistration-v1",
+  "sha256": "9d97df3add392089746a662fd70abf7c11a88719a545aa2c1f38005b412340cf",
+  "status": "draft_rule_b_selected_unsealed",
+  "targets": {
+    "evidence_integrity": 1.0,
+    "f1_min": 0.9,
+    "median_end_to_end_latency_max_seconds": 15.0,
+    "min_independent_session_groups": 2,
+    "min_negative_units_per_class": 30,
+    "min_positive_units_per_class": 30,
+    "negative_control_false_alarm_max": 0.05,
+    "precision_min": 0.9,
+    "recall_min": 0.9
+  }
+}

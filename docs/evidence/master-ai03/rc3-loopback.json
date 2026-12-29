@@ -1,0 +1,457 @@
+{
+ "schema": "agnobet-rc3-acceptance-metrics-v1",
+ "date": "2026-12-23",
+ "source": "lab_live",
+ "scenario": "normal",
+ "startedRuns": 3,
+ "budget": 3,
+ "package": {
+  "sha256": "cacd03fe4ba0a2a88dfb67599d81319c3640c082141793c09a23892e8693cf6c",
+  "files": "3525/3525",
+  "source": "b8579af",
+  "laterRuntimeChange": "none (555e87b: two trailing spaces; same emitted code)"
+ },
+ "preregistration": {
+  "id": "agnobet-lab-preregistration-v1/final-2",
+  "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+  "sealProblems": []
+ },
+ "limits": [
+  "Isolated loopback only; not physical network data.",
+  "No detection performance is measured.",
+  "These records are not part of the DETECT-02B sample.",
+  "Phone and tablet sizes are emulated in a desktop browser.",
+  "The observer opened a third page and read more often than in the rc.2 acceptance, so session CPU is not comparable between versions."
+ ],
+ "freeRamBeforeGiB": [
+  6.35,
+  6.41
+ ],
+ "refusedStart": {
+  "session": "B",
+  "freeRamGiB": 5.92,
+  "runs": 0,
+  "cause": "memory used by the observer’s own file record"
+ },
+ "onboarding": {
+  "firstSignInOpened": true,
+  "reloadKeepsStep": true,
+  "secondSessionOpened": false
+ },
+ "shadow": {
+  "states": [
+   [
+    "A",
+    "idle",
+    "off",
+    0
+   ],
+   [
+    "A",
+    "run 1",
+    "off",
+    0
+   ],
+   [
+    "A",
+    "after run 1",
+    "off",
+    0
+   ],
+   [
+    "B",
+    "idle",
+    "off",
+    0
+   ],
+   [
+    "B",
+    "run 1",
+    "off",
+    0
+   ],
+   [
+    "B",
+    "after run 1",
+    "off",
+    0
+   ],
+   [
+    "B",
+    "after run 2",
+    "off",
+    0
+   ]
+  ],
+  "workerProcessesSeen": 0
+ },
+ "runs": [
+  {
+   "session": "A",
+   "status": "completed",
+   "durationSeconds": 33.9,
+   "packets": 280,
+   "captureSeconds": 22.5,
+   "signals": 0,
+   "endReason": "attack_lab_completed",
+   "direction": {
+    "outbound": 129,
+    "inbound": 151,
+    "internal": 0
+   },
+   "directionSumEqualsTotal": true,
+   "endpoints": {
+    "count": 2,
+    "local": 1,
+    "peer": 1,
+    "by": {
+     "loopback": 1
+    },
+    "unique": 2,
+    "capacity": 256
+   },
+   "pageMatchesApi": {
+    "counters": [
+     true,
+     true
+    ],
+    "charts": [
+     true,
+     true
+    ],
+    "topology": [
+     true,
+     true
+    ],
+    "detectorRows": [
+     [
+      "early",
+      8,
+      0
+     ],
+     [
+      "running",
+      8,
+      0
+     ],
+     [
+      "ended",
+      8,
+      0
+     ]
+    ]
+   },
+   "chart": [
+    {
+     "points": 7,
+     "zeros": 1,
+     "runs": 1,
+     "missing": 0
+    },
+    {
+     "points": 18,
+     "zeros": 1,
+     "runs": 1,
+     "missing": 0
+    }
+   ],
+   "sensorReadFailures": 0,
+   "clockAhead": {
+    "readings": 0,
+    "maxMs": 0
+   }
+  },
+  {
+   "session": "B",
+   "status": "completed",
+   "durationSeconds": 29.6,
+   "packets": 280,
+   "captureSeconds": 22.4,
+   "signals": 0,
+   "endReason": "attack_lab_completed",
+   "direction": {
+    "outbound": 127,
+    "inbound": 153,
+    "internal": 0
+   },
+   "directionSumEqualsTotal": true,
+   "endpoints": {
+    "count": 2,
+    "local": 1,
+    "peer": 1,
+    "by": {
+     "loopback": 1
+    },
+    "unique": 2,
+    "capacity": 256
+   },
+   "pageMatchesApi": {
+    "counters": [
+     true,
+     true
+    ],
+    "charts": [
+     true
+    ],
+    "topology": [
+     true
+    ],
+    "detectorRows": [
+     [
+      "early",
+      8,
+      0
+     ],
+     [
+      "running",
+      8,
+      0
+     ],
+     [
+      "ended",
+      8,
+      0
+     ]
+    ]
+   },
+   "chart": [
+    {
+     "points": 7,
+     "zeros": 1,
+     "runs": 1,
+     "missing": 0
+    }
+   ],
+   "sensorReadFailures": 0,
+   "clockAhead": {
+    "readings": 0,
+    "maxMs": 0
+   }
+  },
+  {
+   "session": "B",
+   "status": "cancelled",
+   "durationSeconds": 17.6,
+   "packets": 104,
+   "captureSeconds": 10.7,
+   "signals": 0,
+   "endReason": "user_stopped",
+   "direction": {
+    "outbound": 46,
+    "inbound": 58,
+    "internal": 0
+   },
+   "directionSumEqualsTotal": true,
+   "endpoints": {
+    "count": 2,
+    "local": 1,
+    "peer": 1,
+    "by": {
+     "loopback": 1
+    },
+    "unique": 2,
+    "capacity": 256
+   },
+   "pageMatchesApi": {
+    "counters": [
+     true
+    ],
+    "charts": [
+     true
+    ],
+    "topology": [],
+    "detectorRows": [
+     [
+      "second run",
+      8,
+      0
+     ],
+     [
+      "ended",
+      8,
+      0
+     ]
+    ]
+   },
+   "chart": [
+    {
+     "points": 5,
+     "zeros": 1,
+     "runs": 1,
+     "missing": 0
+    }
+   ],
+   "sensorReadFailures": 0,
+   "clockAhead": {
+    "readings": 0,
+    "maxMs": 0
+   }
+  }
+ ],
+ "stop": {
+  "presses": 3,
+  "requests": 1,
+  "requestedUtc": "2026-12-23T11:26:28.984Z",
+  "generatorEndedUtc": "2026-12-23T11:26:29.170Z",
+  "generatorEndedAfterMs": 186,
+  "packetsAtStopAnd6sLater": [
+   104,
+   104
+  ],
+  "startedAfterStop": 0,
+  "wordingFrames": {
+   "realRun": "NOT_RECORDED: the observer waited for a note that is only shown on wide screens",
+   "constructed": {
+    "note": "Same packages, constructed records, 390 px; the lab status was answered by the observer. Milliseconds from the press.",
+    "rc2": [
+     [
+      49,
+      "Durduruluyor"
+     ],
+     [
+      1883,
+      "İzleme sürüyor (wrong)"
+     ],
+     [
+      2976,
+      "Oturum bitti"
+     ]
+    ],
+    "rc3": [
+     [
+      [
+       48,
+       "Durduruluyor"
+      ],
+      [
+       2840,
+       "Oturum bitti"
+      ]
+     ],
+     [
+      [
+       40,
+       "Durduruluyor"
+      ],
+      [
+       2795,
+       "Oturum bitti"
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "pageHeights": {
+  "390": [
+   4663,
+   4786
+  ],
+  "360": [
+   5064
+  ],
+  "820": [
+   6158,
+   6239
+  ]
+ },
+ "resources": [
+  {
+   "label": "A",
+   "start": 1.94,
+   "shutdown": 0.29,
+   "memMean": 188,
+   "memMedian": 165,
+   "memMax": 329,
+   "cpuMean": 13.1,
+   "cpuMedian": 6.1,
+   "cpuMax": 106,
+   "cpuTrafficMean": 8.3,
+   "cpuTrafficMedian": 6.1,
+   "cpuTrafficMax": 33,
+   "freeRamGiBMin": 5.42,
+   "uiLag": {
+    "n": 44,
+    "median": 12,
+    "p95": 22,
+    "max": 30
+   },
+   "observer": {
+    "cpuMean": 20.7,
+    "cpuMax": 152,
+    "memMax": 940,
+    "pictures": 29,
+    "cpuDuringPictures": 57.0,
+    "cpuOtherwise": 12.5
+   },
+   "productCpuDuringPictures": 7.1,
+   "productCpuOtherwise": 8.5,
+   "samples": [
+    6,
+    35
+   ]
+  },
+  {
+   "label": "B",
+   "start": 1.82,
+   "shutdown": 0.17,
+   "memMean": 171,
+   "memMedian": 157,
+   "memMax": 307,
+   "cpuMean": 11.1,
+   "cpuMedian": 3.0,
+   "cpuMax": 142,
+   "cpuTrafficMean": 8.2,
+   "cpuTrafficMedian": 6.1,
+   "cpuTrafficMax": 39,
+   "freeRamGiBMin": 5.58,
+   "uiLag": {
+    "n": 58,
+    "median": 14,
+    "p95": 33,
+    "max": 46
+   },
+   "observer": {
+    "cpuMean": 16.6,
+    "cpuMax": 128,
+    "memMax": 1146,
+    "pictures": 34,
+    "cpuDuringPictures": 49.7,
+    "cpuOtherwise": 14.8
+   },
+   "productCpuDuringPictures": 8.1,
+   "productCpuOtherwise": 8.3,
+   "samples": [
+    13,
+    47
+   ]
+  }
+ ],
+ "equalConditions": {
+  "note": "Constructed records, two open pages, no capture, 30 s each, alternating.",
+  "rc2": {
+   "cpuPct": [
+    3.87,
+    3.51,
+    3.87
+   ],
+   "rssMiB": [
+    160,
+    161,
+    159
+   ]
+  },
+  "rc3": {
+   "cpuPct": [
+    3.77,
+    2.79,
+    3.57
+   ],
+   "rssMiB": [
+    151,
+    147,
+    145
+   ]
+  }
+ }
+}

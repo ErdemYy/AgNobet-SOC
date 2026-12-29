@@ -1,0 +1,48 @@
+{
+ "schema": "agnobet-three-again-v1",
+ "note": "One candidate each, fitted again with the kept recipe after the experiment (python -m research.ai.three_again); every number of the evidence without clocks, except the count beside the rules that three-after.json corrects.",
+ "runs": [
+  {
+   "method": "isolation_forest",
+   "computer": "H",
+   "seed": 20261224,
+   "verdict": "SAME",
+   "different": [],
+   "model": {
+    "name": "isolation_forest-H-20261224",
+    "sha256": "15af1cd6105b20f7c241294ed11277b528fa38bf0e1f3028e2f665203cb75982",
+    "bytes": 265383
+   },
+   "threshold": 0.5500793863952913,
+   "seconds": 8.9
+  },
+  {
+   "method": "autoencoder",
+   "computer": "H",
+   "seed": 20261224,
+   "verdict": "SAME",
+   "different": [],
+   "model": {
+    "name": "autoencoder-H-20261224",
+    "sha256": "411a79d9433d9b1c25c07b954a738a927080cbefd0398d7874db3d0c88d03c74",
+    "bytes": 16577
+   },
+   "threshold": 1.6500315427940844,
+   "seconds": 61.3
+  },
+  {
+   "method": "lightgbm",
+   "leftOutFamily": "hide_and_seek",
+   "seed": 20261224,
+   "verdict": "SAME",
+   "different": [],
+   "model": {
+    "name": "lightgbm-without-hide_and_seek-20261224",
+    "sha256": "d6e5754ecf76754f5a22b6bddd770df7ea3bd4849e5c6bfe2a92c8b496a20372",
+    "bytes": 358121
+   },
+   "threshold": 0.6324649610658055,
+   "seconds": 21.5
+  }
+ ]
+}

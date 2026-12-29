@@ -1,0 +1,362 @@
+{
+  "accepted": 5,
+  "ledger": [
+    {
+      "hash": "3fd57f340eb236e2ae7d2320e3cb8c5b848570706c47fb67e365ba0541dca8c2",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record": {
+        "input_sha256": "ac249834c99257700dce14862b3ac2b88943c9fdf8e55b9b7c14f75d302fc816",
+        "latency": [
+          {
+            "basis": "no_reference_onset_or_no_decision",
+            "kind": "packet_time",
+            "seconds": null
+          },
+          {
+            "basis": "not_measured",
+            "kind": "live_wallclock",
+            "seconds": null
+          }
+        ],
+        "mechanism": "v1_lab_live",
+        "observation": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "first_decision_time": null,
+          "observed_class": null,
+          "processing_seconds": null
+        },
+        "reference": {
+          "capture_group": "synthetic/group-a",
+          "label_class": "ddos",
+          "onset": 1796119602.0,
+          "reference_sha256": "3986cb70909a74a7b5d0510dd6b934f8c5c52131b2804a0f1597cd41ade1e9df",
+          "source": "constructed"
+        },
+        "scenario_id": "attack_lab/ddos",
+        "scenario_version": 1,
+        "session_id": "45dc5533-e9ef-5d46-a775-9338fd4867ee",
+        "visibility": {
+          "coverage": "unknown",
+          "dropped_packets": null,
+          "health": "ok",
+          "snaplen": 128
+        }
+      }
+    },
+    {
+      "hash": "3e7d29431c9f683578a686db01b3a15cf5aa54574e0df4c77a7a4da17cadb481",
+      "prev": "3fd57f340eb236e2ae7d2320e3cb8c5b848570706c47fb67e365ba0541dca8c2",
+      "record": {
+        "input_sha256": "04f86ef85ea47c16a454cf8ca3299a9c3daf6f9c057334dce6b9d2f83921c8a3",
+        "latency": [
+          {
+            "basis": "no_reference_onset_or_no_decision",
+            "kind": "packet_time",
+            "seconds": null
+          },
+          {
+            "basis": "not_measured",
+            "kind": "live_wallclock",
+            "seconds": null
+          }
+        ],
+        "mechanism": "v1_lab_live",
+        "observation": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "first_decision_time": null,
+          "observed_class": null,
+          "processing_seconds": null
+        },
+        "reference": {
+          "capture_group": "synthetic/group-a",
+          "label_class": null,
+          "onset": 1796119202.0,
+          "reference_sha256": "8fac259737d95999edd80c2ea5b838a7c3a9e17d23055856c272200ba8bceaa0",
+          "source": "constructed"
+        },
+        "scenario_id": "attack_lab/normal",
+        "scenario_version": 1,
+        "session_id": "60476b63-35e8-5c25-8f75-3cd6ca1c371a",
+        "visibility": {
+          "coverage": "unknown",
+          "dropped_packets": null,
+          "health": "ok",
+          "snaplen": 128
+        }
+      }
+    },
+    {
+      "hash": "2bd6bbd4ec3ad30d1df36844db7cfa27062f0b94e22c9cdbfb03b3208ad4a4ec",
+      "prev": "3e7d29431c9f683578a686db01b3a15cf5aa54574e0df4c77a7a4da17cadb481",
+      "record": {
+        "input_sha256": "b6a43ec442220829c84d264689ab7c31e7997c17c7bad0acc3855f01d62971cf",
+        "latency": [
+          {
+            "basis": "decision_window_end_minus_reference_onset",
+            "kind": "packet_time",
+            "seconds": 8.0
+          },
+          {
+            "basis": "not_measured",
+            "kind": "live_wallclock",
+            "seconds": null
+          }
+        ],
+        "mechanism": "v1_lab_live",
+        "observation": {
+          "detectors": [
+            "portscan_behavior"
+          ],
+          "disposition": "candidate",
+          "first_decision_time": 1796119310.0,
+          "observed_class": "portscan",
+          "processing_seconds": null
+        },
+        "reference": {
+          "capture_group": "synthetic/group-a",
+          "label_class": "portscan",
+          "onset": 1796119302.0,
+          "reference_sha256": "3b1452f8e009ff600b1276e4c55d49a55d3973fc0d05f7ee412ee07e19fd7f74",
+          "source": "constructed"
+        },
+        "scenario_id": "attack_lab/portscan",
+        "scenario_version": 1,
+        "session_id": "daf66639-c75e-56b3-89f3-0defdf61be70",
+        "visibility": {
+          "coverage": "unknown",
+          "dropped_packets": null,
+          "health": "ok",
+          "snaplen": 128
+        }
+      }
+    },
+    {
+      "hash": "74d062c70bbaa01b404dff10e6121f4d282e873bdbedd6e591f163ba0760d758",
+      "prev": "2bd6bbd4ec3ad30d1df36844db7cfa27062f0b94e22c9cdbfb03b3208ad4a4ec",
+      "record": {
+        "input_sha256": "bcf06ec8127d6ac3a531af3f308109a4fd2cbeb479519ec245edf5a8a30c0bf7",
+        "latency": [
+          {
+            "basis": "decision_window_end_minus_reference_onset",
+            "kind": "packet_time",
+            "seconds": 12.0
+          },
+          {
+            "basis": "not_measured",
+            "kind": "live_wallclock",
+            "seconds": null
+          }
+        ],
+        "mechanism": "v1_lab_live",
+        "observation": {
+          "detectors": [
+            "portscan_behavior",
+            "single_source_flood"
+          ],
+          "disposition": "candidate",
+          "first_decision_time": 1796119414.0,
+          "observed_class": "dos",
+          "processing_seconds": null
+        },
+        "reference": {
+          "capture_group": "synthetic/group-a",
+          "label_class": "dos",
+          "onset": 1796119402.0,
+          "reference_sha256": "d6cf481966e87b8e3f99433afb407ad314a3e1f5f8cf2a150ba19907191c3c2b",
+          "source": "constructed"
+        },
+        "scenario_id": "attack_lab/syn_flood",
+        "scenario_version": 1,
+        "session_id": "8548b3b4-c45f-5135-a6ea-290dc92d448e",
+        "visibility": {
+          "coverage": "unknown",
+          "dropped_packets": null,
+          "health": "ok",
+          "snaplen": 128
+        }
+      }
+    },
+    {
+      "hash": "e175a0fb32ae0be1a379382b05885bf6c7db2f19795e4b14941897b1a9aa704d",
+      "prev": "74d062c70bbaa01b404dff10e6121f4d282e873bdbedd6e591f163ba0760d758",
+      "record": {
+        "input_sha256": "8eb05f4938bc9229ea93be9b6e0c147a0743ec7f37bd6abfd496753078872e3c",
+        "latency": [
+          {
+            "basis": "decision_window_end_minus_reference_onset",
+            "kind": "packet_time",
+            "seconds": 43.0
+          },
+          {
+            "basis": "not_measured",
+            "kind": "live_wallclock",
+            "seconds": null
+          }
+        ],
+        "mechanism": "v1_lab_live",
+        "observation": {
+          "detectors": [
+            "udp_icmp_flood"
+          ],
+          "disposition": "candidate",
+          "first_decision_time": 1796119545.0,
+          "observed_class": "dos",
+          "processing_seconds": null
+        },
+        "reference": {
+          "capture_group": "synthetic/group-a",
+          "label_class": "dos",
+          "onset": 1796119502.0,
+          "reference_sha256": "d9eb81de6a9622409f912fd260bc5f0299a6b04393b49abe02f8941d41b8d1aa",
+          "source": "constructed"
+        },
+        "scenario_id": "attack_lab/udp_flood",
+        "scenario_version": 1,
+        "session_id": "a4f6faa8-831d-5757-8d62-cb0da1f550ce",
+        "visibility": {
+          "coverage": "both_directions",
+          "dropped_packets": null,
+          "health": "ok",
+          "snaplen": 128
+        }
+      }
+    }
+  ],
+  "referencesWithoutRun": [
+    "attack_lab/exfil_upload",
+    "attack_lab/ssh_bruteforce"
+  ],
+  "rejected": [
+    {
+      "reason": "isolation_not_verified",
+      "scenario": "beacon"
+    },
+    {
+      "reason": "run_lab_capture_not_running",
+      "scenario": "dns_tunnel"
+    },
+    {
+      "reason": "malformed_record",
+      "scenario": "exfil_upload"
+    },
+    {
+      "reason": "reference_run_aborted",
+      "scenario": "ssh_bruteforce"
+    }
+  ],
+  "rejectedByReason": {
+    "isolation_not_verified": 1,
+    "malformed_record": 1,
+    "reference_run_aborted": 1,
+    "run_lab_capture_not_running": 1
+  },
+  "report": {
+    "ledgerHead": "e175a0fb32ae0be1a379382b05885bf6c7db2f19795e4b14941897b1a9aa704d",
+    "metricGate": {
+      "label_source": "independent",
+      "min_independent_captures": 2,
+      "min_negative_units": 30,
+      "min_positive_units": 30
+    },
+    "registrySha256": "229e4f06da05958307fc4088843fbcdce1646c8ceddce6fa034136040f75d61d",
+    "results": {
+      "v1_lab_live": {
+        "captureGroups": 1,
+        "labelSources": [
+          "constructed"
+        ],
+        "latency": {
+          "liveWallclock": "not_measured",
+          "packetTimeSeconds": {
+            "max": 43.0,
+            "n": 3
+          }
+        },
+        "mechanism": "v1_lab_live",
+        "negativeControls": {
+          "abstain": 0,
+          "falseAlarmRate": null,
+          "falseCandidates": 0,
+          "units": 1
+        },
+        "perClass": {
+          "ddos": {
+            "abstain": 0,
+            "abstentionRate": 0.0,
+            "candidate": 0,
+            "classCorrect": 0,
+            "classUnattributed": 0,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_constructed",
+              "insufficient_independent_captures",
+              "insufficient_negative_units",
+              "insufficient_positive_units"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 1,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 1
+          },
+          "dos": {
+            "abstain": 0,
+            "abstentionRate": 0.0,
+            "candidate": 2,
+            "classCorrect": 2,
+            "classUnattributed": 0,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_constructed",
+              "insufficient_independent_captures",
+              "insufficient_negative_units",
+              "insufficient_positive_units"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 0,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 2
+          },
+          "portscan": {
+            "abstain": 0,
+            "abstentionRate": 0.0,
+            "candidate": 1,
+            "classCorrect": 1,
+            "classUnattributed": 0,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_constructed",
+              "insufficient_independent_captures",
+              "insufficient_negative_units",
+              "insufficient_positive_units"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 0,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 1
+          }
+        },
+        "schema": "agnobet-validation-lab-v1",
+        "units": 5
+      }
+    },
+    "schema": "agnobet-validation-lab-v1",
+    "sessions": 5
+  },
+  "schema": "agnobet-attack-lab-adapter-v1",
+  "source": {
+    "historySummaryOnly": 8,
+    "kind": "state_file",
+    "name": "attack_lab_synthetic_state.json",
+    "referenceRecords": 7,
+    "results": 9,
+    "sha256": "f7efe75ba58badd43d0d9d52910b101a97e02ff6f840459108fd1da57b53a52a"
+  }
+}

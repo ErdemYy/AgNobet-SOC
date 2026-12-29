@@ -50,11 +50,11 @@ Gerçek CLI girişinde olmayan bir dosya adı ile `--engine-mode sequential` se�
 
 ## Koruma ve izlenebilirlik
 
-Açılış 18:44:56–18:45:12 TRT, kapanış 18:50:30–18:50:36 TRT. `main` ve HEAD `899eb486c876b1bef73df699e1fc4a7079c294c5`, boş index ve Git kapsamındaki 1.028 dosyanın SHA-256 özeti eşleşti. Bunların 83’ü daha önce değişmiş veya izlenmeyen dosyaydı. A3.2-P tarihsel çalışma ağacı tabanındaki 74 dosya da eşleşti. Yalnız beş rapor eklendi. 25 tam container ID’si, 24 ağ kimliği, 48 volume katalog kimliği, iki servis container metadata kaydı, iki rollback volume, sekiz model ve iki şifreli yedek eşleşti. [Önce/sonra karşılaştırması](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma32r-readonly-20261203/comparison.json)
+Açılış 18:44:56–18:45:12 TRT, kapanış 18:50:30–18:50:36 TRT. `main` ve HEAD `899eb486c876b1bef73df699e1fc4a7079c294c5`, boş index ve Git kapsamındaki 1.028 dosyanın SHA-256 özeti eşleşti. Bunların 83’ü daha önce değişmiş veya izlenmeyen dosyaydı. A3.2-P tarihsel çalışma ağacı tabanındaki 74 dosya da eşleşti. Yalnız beş rapor eklendi. 25 tam container ID’si, 24 ağ kimliği, 48 volume katalog kimliği, iki servis container metadata kaydı, iki rollback volume, sekiz model ve iki şifreli yedek eşleşti. Önce/sonra karşılaştırması (yerel dosya)
 
 RC2 ZIP `3ae5ff93f9a407e233cb46ff2aa7abf9646484363e8ad3620ba5d8cb17ea6277` ve Golden PCAP `c143271d65557502c896e52d9fb604efb24536084a4b9f76d37f5456045d02aa`. PCAP yalnız hash için okundu. PostgreSQL 17.6 / Alembic `0011` ve Redis 8.4.8 / R9C geçmiş servis kanıtıdır. Bu fazda PostgreSQL ve Redis için seçili Docker container metadata okundu.
 
 Denetim komutları `Get-CimInstance`, `Get-Process`, `Get-FileHash`, `wsl --list --verbose`, `docker context show/inspect`, sabit named pipe üzerinden `docker version/info/ps`, `container/network/volume inspect`, `network/volume/image ls`, `image inspect` ve kapanmış bir zaman aralığıyla `docker events`. Geçmiş loglar allowlist alanlarıyla süzüldü. Git komutları `--no-optional-locks` ile `branch`, `rev-parse`, `diff` ve `ls-files`. İmaj ve container inspect çıktılarında gerekli alanlar seçildi. Tam inspect, credential ve secret kaydedilmedi.
 
-[Repo dışı QA dizini](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma32r-readonly-20261203) · [Gözlem matrisi](V1_REAL_PLATFORM_OBSERVATION_MATRIX.md) · [Kota](V1_QUOTA_CAPABILITY_AND_GAPS.md) · [Envanter](V1_DOCKER_INVENTORY_RECONCILIATION.md) · [Pilot kararı](V1_PHASE_4MA32_REAL_PILOT_DECISION.md)
+Repo dışı QA dizini (yerel dosya) · [Gözlem matrisi](V1_REAL_PLATFORM_OBSERVATION_MATRIX.md) · [Kota](V1_QUOTA_CAPABILITY_AND_GAPS.md) · [Envanter](V1_DOCKER_INVENTORY_RECONCILIATION.md) · [Pilot kararı](V1_PHASE_4MA32_REAL_PILOT_DECISION.md)
 

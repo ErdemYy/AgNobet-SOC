@@ -1,41 +1,55 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
-import type { TabletLabels } from "@/i18n/tablet";
+import type { Locale } from "@/i18n/config";
+import { tabletLabels } from "@/i18n/tablet";
 import { apiFailureCode } from "@/lib/api";
-import { format } from "@/lib/format";
+import { plainError } from "@/lib/error-messages";
+import { format, formatDateTime } from "@/lib/format";
 import { getTabletStatus, tabletAction, type TabletAction, type TabletStatus } from "@/lib/tablet";
+import { useTabletDevice } from "@/lib/tablet-device";
 
 import { Button, Chip, Notice } from "../ui/primitives";
 
 type State = { status: "loading" } | { status: "ready"; data: TabletStatus } | { status: "error" };
+type Code = { digits: string; until: number; tablets: string };
+const POLL = 3000;
+const known = (s: TabletStatus) => s.tablets.map(t => t.id).join();
 
-/** Admin control of the read-only tablet bridge: on/off, address, certificate code, one-time pairing, unpairing. */
-export function TabletView({ labels: t }: { labels: TabletLabels }) {
+/** Adds the owner's tablet with one code. The link itself opens and closes without anybody pressing anything. */
+export function TabletView({ locale }: { locale: Locale }) {
+  const t = tabletLabels[locale];
   const { request } = useSession();
+  const onTablet = useTabletDevice();
   const [state, setState] = useState<State>({ status: "loading" });
   const [busy, setBusy] = useState<TabletAction | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [code, setCode] = useState<{ value: string; until: number } | null>(null);
+  const [code, setCode] = useState<Code | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  // An answer that was asked for before a button was pressed must not undo what the button showed.
+  const turn = useRef(0);
 
   useEffect(() => {
     const ctrl = new AbortController();
-    const load = () =>
-      getTabletStatus(request, ctrl.signal).then((result) => {
-        if (ctrl.signal.aborted) return;
-        setState(result.ok ? { status: "ready", data: result.data } : { status: "error" });
+    const load = async () => {
+      const asked = turn.current;
+      const result = await getTabletStatus(request, ctrl.signal);
+      if (ctrl.signal.aborted || asked !== turn.current) return;
+      setState(result.ok ? { status: "ready", data: result.data } : { status: "error" });
+      if (!result.ok || result.data.code) return;
+      setCode(shown => {
+        // The code is gone: used by a tablet, or its time is over.
+        if (shown && known(result.data) !== shown.tablets) setNotice(t.added);
+        return null;
       });
-    void load();
-    const poll = setInterval(() => void load(), 5000); // the bridge can stop itself on a network change
-    return () => {
-      ctrl.abort();
-      clearInterval(poll);
     };
-  }, [request]);
+    void load();
+    const poll = setInterval(() => { if (!document.hidden) void load(); }, POLL);
+    return () => { ctrl.abort(); clearInterval(poll); };
+  }, [request, t]);
 
   useEffect(() => {
     if (!code) return;
@@ -44,91 +58,59 @@ export function TabletView({ labels: t }: { labels: TabletLabels }) {
   }, [code]);
 
   const act = async (action: TabletAction) => {
-    setBusy(action);
-    setProblem(null);
-    setNotice(null);
+    turn.current += 1;
+    setBusy(action); setProblem(null); setNotice(null);
     const result = await tabletAction(request, action);
+    turn.current += 1;
     setBusy(null);
-    if (!result.ok) {
-      const reason = apiFailureCode(result.failure);
-      setProblem(t.reasons[reason] ?? reason);
-      return;
-    }
-    setState({ status: "ready", data: result.data });
-    if (action === "pair" && result.data.pairing?.code) {
-      setCode({ value: result.data.pairing.code, until: Date.now() + result.data.pairing.expiresInSeconds * 1000 });
-    }
-    if (action === "stop") setCode(null);
-    if (action === "revoke") setNotice(t.revoked);
+    if (!result.ok) { setProblem(plainError(locale, apiFailureCode(result.failure), t.problems)); return; }
+    const { data } = result;
+    setState({ status: "ready", data });
+    setNow(Date.now());
+    setCode(data.code?.digits ? { digits: data.code.digits, until: Date.now() + data.code.expiresInSeconds * 1000, tablets: known(data) } : null);
+    if (action === "remove") setNotice(t.removed);
   };
 
-  if (process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE !== "1") {
-    return <Notice tone="info" testId="tablet-windows-only">{t.windowsOnly}</Notice>;
-  }
+  if (process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE !== "1") return <Notice tone="info" testId="tablet-windows-only">{t.windowsOnly}</Notice>;
+  if (onTablet) return <Notice tone="info" testId="tablet-on-pc">{t.onTablet}</Notice>;
   if (state.status === "loading") return <p className="text-muted" data-testid="tablet-loading">…</p>;
   if (state.status === "error") return <Notice tone="danger" testId="tablet-load-error">{t.loadError}</Notice>;
 
-  const data = state.data;
+  const { data } = state, count = data.tablets.length;
   const left = code ? Math.max(0, Math.round((code.until - now) / 1000)) : 0;
-  const showCode = code && left > 0 && data.running;
-  const reason = !data.running && data.stoppedReason ? t.reasons[data.stoppedReason] ?? data.stoppedReason : null;
+  const shown = code && left > 0 ? code : null;
+  const tone = data.state === "open" ? "success" : data.state === "none" || data.state === "opening" ? "muted" : "warning";
 
-  return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-      <section className="rounded-lg border border-line bg-surface p-6" data-testid="tablet-bridge">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-semibold text-fg">{t.status}</h2>
-          <Chip tone={data.running ? "success" : "muted"} testId="tablet-state">{data.running ? t.running : t.stopped}</Chip>
-        </div>
-        {reason && <p className="mt-3 text-sm text-muted" data-testid="tablet-reason">{reason}</p>}
-        {problem && <div className="mt-4"><Notice tone="danger" testId="tablet-problem">{problem}</Notice></div>}
-        {notice && <div className="mt-4"><Notice tone="success" testId="tablet-notice">{notice}</Notice></div>}
-
-        {data.running && (
-          <dl className="mt-6 grid gap-5 sm:grid-cols-2">
-            <div>
-              <dt className="font-mono text-[11px] tracking-wider text-muted uppercase">{t.address}</dt>
-              <dd className="mt-1 font-mono text-2xl text-fg" data-testid="tablet-address">{data.address}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-[11px] tracking-wider text-muted uppercase">{t.certificate}</dt>
-              <dd className="mt-1 font-mono text-2xl text-fg" data-testid="tablet-certificate">{data.certificate}</dd>
-              <p className="mt-1 text-xs text-muted">{t.certificateHint}</p>
-            </div>
-          </dl>
-        )}
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          {data.running ? (
-            <Button data-testid="tablet-stop" loading={busy === "stop"} onClick={() => void act("stop")}>{t.stop}</Button>
-          ) : (
-            <Button variant="primary" data-testid="tablet-start" loading={busy === "start"} onClick={() => void act("start")}>{t.start}</Button>
-          )}
-        </div>
-
-        <ul className="mt-6 list-disc space-y-1 pl-5 text-sm text-muted" data-testid="tablet-rules">
-          {t.rules.map((rule) => <li key={rule}>{rule}</li>)}
-        </ul>
-      </section>
-
-      <section className="rounded-lg border border-line bg-surface p-6" data-testid="tablet-pairing">
-        <h2 className="font-display text-lg font-semibold text-fg">{t.pairTitle}</h2>
-        <p className="mt-2 text-sm text-muted">{t.pairHint}</p>
-        {showCode ? (
-          <div className="mt-5">
-            <p className="font-mono text-[11px] tracking-wider text-muted uppercase">{t.pairCode}</p>
-            <p className="mt-1 font-mono text-4xl tracking-[0.3em] text-fg" data-testid="tablet-code">{code.value}</p>
-            <p className="mt-1 text-xs text-muted" data-testid="tablet-code-left">{format(t.secondsLeft, { n: left })}</p>
-          </div>
-        ) : data.pairing ? (
-          <p className="mt-5 text-sm text-muted" data-testid="tablet-code-pending">{t.pairPending}</p>
-        ) : null}
-        <div className="mt-5 flex flex-col gap-3">
-          <Button variant="primary" data-testid="tablet-pair" disabled={!data.running} loading={busy === "pair"} onClick={() => void act("pair")}>{t.pair}</Button>
-          <p className="text-sm text-muted">{t.devices}: <span className="font-mono text-fg" data-testid="tablet-devices">{data.pairedDevices}</span></p>
-          <Button data-testid="tablet-revoke" disabled={data.pairedDevices === 0} loading={busy === "revoke"} onClick={() => void act("revoke")}>{t.revoke}</Button>
-        </div>
-      </section>
+  return <div className="max-w-3xl space-y-6" data-testid="tablet-link" data-state={data.state}>
+    <div aria-live="polite" className="space-y-3 empty:hidden">
+      {problem && <Notice tone="danger" testId="tablet-problem">{problem}</Notice>}
+      {notice && <Notice tone="success" testId="tablet-done">{notice}</Notice>}
     </div>
-  );
+
+    {shown ? <section className="rounded-lg border border-line bg-surface p-6" aria-labelledby="tablet-code-title" data-testid="tablet-adding">
+      <h2 id="tablet-code-title" className="font-display text-xl font-semibold text-fg">{t.codeTitle}</h2>
+      <p className="ak-code mt-5" data-testid="tablet-code">{shown.digits.match(/\d{1,4}/g)!.map((part, i) => <span key={i}>{part}</span>)}</p>
+      <p className="mt-3 text-sm text-muted"><span data-testid="tablet-code-left">{format(t.timeLeft, { m: Math.floor(left / 60), s: String(left % 60).padStart(2, "0") })}</span> · {t.codeOnce}</p>
+      <ol className="mt-5 list-decimal space-y-1.5 pl-5 text-fg">{t.codeSteps.map(step => <li key={step}>{step}</li>)}</ol>
+      <div className="mt-6"><Button data-testid="tablet-cancel" loading={busy === "cancel"} onClick={() => void act("cancel")}>{t.cancel}</Button></div>
+    </section> : <section className="rounded-lg border border-line bg-surface p-6">
+      <Chip tone={tone} testId="tablet-state">{t.states[data.state]}</Chip>
+      <p className="mt-3 text-fg">{t.help[data.state]}</p>
+      {data.code && <p className="mt-3 text-sm text-muted" data-testid="tablet-code-waiting">{t.codeWaiting}</p>}
+      <div className="mt-5"><Button variant={count ? "secondary" : "primary"} data-testid="tablet-add" loading={busy === "add"} onClick={() => void act("add")}>
+        {data.code ? t.newCode : count ? t.addAnother : t.add}</Button></div>
+    </section>}
+
+    {count > 0 && <section className="rounded-lg border border-line bg-surface p-6" aria-labelledby="tablet-list-title">
+      <h2 id="tablet-list-title" className="font-display text-xl font-semibold text-fg">{t.tablets}</h2>
+      <ul className="mt-3 divide-y divide-line" data-testid="tablet-list">{data.tablets.map((tablet, i) =>
+        <li key={tablet.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
+          <span className="text-fg">{format(t.tabletName, { n: i + 1 })}</span>
+          <span className="text-sm text-muted" data-online={tablet.online}>{tablet.online ? t.online : format(t.seen, { when: formatDateTime(new Date(tablet.lastSeen * 1000).toISOString()) })}</span>
+        </li>)}</ul>
+      <div className="mt-4"><Button variant="danger" data-testid="tablet-remove" loading={busy === "remove"} onClick={() => void act("remove")}>{count > 1 ? t.removeAll : t.remove}</Button></div>
+    </section>}
+
+    <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted" data-testid="tablet-facts">{t.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
+  </div>;
 }

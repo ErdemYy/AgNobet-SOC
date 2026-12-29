@@ -50,12 +50,12 @@ export function SourceStatus({ health, labels, locale }: { health: TelemetryHeal
       </h2>
       <div className="mt-4 flex items-center gap-3">
         <span className={`size-2.5 shrink-0 rounded-full ${STATE_DOT[health.state] ?? "bg-muted"}`} aria-hidden />
-        <p className="font-display text-lg font-semibold text-fg">{labelOf(t.states, health.state)}</p>
+        <p className="font-display text-lg font-semibold text-fg">{labelOf(t.states, health.state, labels.unknownValue)}</p>
       </div>
       <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4">
         <Field label={t.database}>
           <span className={health.database === "up" ? "text-success" : "text-danger"} data-testid="source-database">
-            {labelOf(t.databaseStates, health.database)}
+            {labelOf(t.databaseStates, health.database, labels.unknownValue)}
           </span>
         </Field>
         <Field label={t.stream}>
@@ -67,7 +67,7 @@ export function SourceStatus({ health, labels, locale }: { health: TelemetryHeal
         <Field label={t.pending}>{formatNumber(stream.pending, locale, t.unknown)}</Field>
         <Field label={t.deadLetter}>{formatNumber(stream.dead_letter_length, locale, t.unknown)}</Field>
         <Field label={t.mode}>
-          <span data-testid="source-mode">{labelOf(t.modes, health.mode)}</span>
+          <span data-testid="source-mode">{labelOf(t.modes, health.mode, labels.unknownValue)}</span>
         </Field>
         <Field label={t.lastPersisted} mono>
           {last ?? t.unknown}
@@ -88,7 +88,7 @@ export function LastRunCard({ run, labels, locale }: { run: RunItem; labels: Tel
     || (issue !== null && /^(suricata|zeek)_(timeout|exit_\d{1,3})$/.test(issue));
   const engineStatus = (status: string | null) => (
     <span className={status ? (ENGINE_STATUS_TONE[status] ?? "text-fg") : "text-muted"}>
-      {status ? labelOf(t.engineStatuses, status) : dash}
+      {status ? labelOf(t.engineStatuses, status, labels.unknownValue) : dash}
     </span>
   );
   return (
@@ -113,9 +113,9 @@ export function LastRunCard({ run, labels, locale }: { run: RunItem; labels: Tel
             </span>
           )}
         </Field>
-        <Field label={t.classification}>{labelOf(t.classifications, run.classification)}</Field>
+        <Field label={t.classification}>{labelOf(t.classifications, run.classification, labels.unknownValue)}</Field>
         <Field label={t.status}>
-          <span className={run.status === "failed" ? "text-danger" : "text-fg"}>{labelOf(t.statuses, run.status)}</span>
+          <span className={run.status === "failed" ? "text-danger" : "text-fg"}>{labelOf(t.statuses, run.status, labels.unknownValue)}</span>
           {issue && (
             <div className="mt-1 space-y-1 text-xs text-danger" data-testid="run-error">
               <p>{missingEngine ? labels.states.engineHint : issue === "redis_unavailable" ? labels.states.queueHint : labels.states.runFailed}</p>
@@ -148,7 +148,7 @@ export function LastRunCard({ run, labels, locale }: { run: RunItem; labels: Tel
   );
 }
 
-function CountBars({ title, counts, labelMap, total, locale }: { title: string; counts: Counts; labelMap: object; total: number; locale: string }) {
+function CountBars({ title, counts, labelMap, other, total, locale }: { title: string; counts: Counts; labelMap: object; other: string | null; total: number; locale: string }) {
   const rows = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   return (
     <div className="min-w-0">
@@ -157,7 +157,7 @@ function CountBars({ title, counts, labelMap, total, locale }: { title: string; 
         {rows.map(([key, count]) => (
           <li key={key} data-testid={`count-${key}`}>
             <div className="flex items-baseline justify-between gap-3 text-sm">
-              <span className="min-w-0 break-words text-fg">{labelOf(labelMap, key)}</span>
+              <span className="min-w-0 break-words text-fg">{labelOf(labelMap, key, other ?? key)}</span>
               <span className="font-mono text-xs text-muted">{count.toLocaleString(locale)}</span>
             </div>
             <div className="mt-1 h-px bg-line" aria-hidden>
@@ -196,9 +196,9 @@ export function SummaryPanel({ summary, labels, locale }: { summary: TelemetrySu
         </Field>
       </dl>
       <div className="mt-6 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
-        <CountBars title={t.byEngine} counts={summary.by_engine} labelMap={labels.engines} total={summary.total_events} locale={locale} />
-        <CountBars title={t.byKind} counts={summary.by_kind} labelMap={labels.kinds} total={summary.total_events} locale={locale} />
-        <CountBars title={t.byProtocol} counts={summary.by_app_protocol} labelMap={{}} total={summary.total_events} locale={locale} />
+        <CountBars title={t.byEngine} counts={summary.by_engine} labelMap={labels.engines} other={labels.unknownValue} total={summary.total_events} locale={locale} />
+        <CountBars title={t.byKind} counts={summary.by_kind} labelMap={labels.kinds} other={labels.unknownValue} total={summary.total_events} locale={locale} />
+        <CountBars title={t.byProtocol} counts={summary.by_app_protocol} labelMap={{}} other={null} total={summary.total_events} locale={locale} />
       </div>
     </section>
   );

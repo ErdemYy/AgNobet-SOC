@@ -1,0 +1,77 @@
+{
+  "members": [
+    {
+      "compressed_bytes": 28320019,
+      "compressed_sha256_matches": true,
+      "crc32_ok": true,
+      "group": "paket_b",
+      "inflated_bytes": 48385666,
+      "name": "capEC2AMAZ-O4EL3NG-172.31.69.26.deflate",
+      "seconds": 0.2,
+      "size_ok": true
+    },
+    {
+      "compressed_bytes": 9806860,
+      "compressed_sha256_matches": true,
+      "crc32_ok": true,
+      "group": "paket_b",
+      "inflated_bytes": 13122020,
+      "name": "capEC2AMAZ-O4EL3NG-172.31.69.26a.deflate",
+      "seconds": 0.1,
+      "size_ok": true
+    },
+    {
+      "compressed_bytes": 48853432,
+      "compressed_sha256_matches": true,
+      "crc32_ok": true,
+      "group": "paket_b",
+      "inflated_bytes": 76878855,
+      "name": "capEC2AMAZ-O4EL3NG-172.31.69.29.deflate",
+      "seconds": 0.4,
+      "size_ok": true
+    },
+    {
+      "compressed_bytes": 49310413,
+      "compressed_sha256_matches": true,
+      "crc32_ok": true,
+      "group": "paket_b",
+      "inflated_bytes": 78349250,
+      "name": "capEC2AMAZ-O4EL3NG-172.31.69.30.deflate",
+      "seconds": 0.4,
+      "size_ok": true
+    },
+    {
+      "compressed_bytes": 2051148639,
+      "compressed_sha256_matches": true,
+      "crc32_ok": true,
+      "group": "paket_c",
+      "inflated_bytes": 18275068082,
+      "name": "UCAP172.31.69.28_part_1.deflate",
+      "seconds": 61.8,
+      "size_ok": true
+    },
+    {
+      "compressed_bytes": 265136925,
+      "compressed_sha256_matches": true,
+      "crc32_ok": true,
+      "group": "paket_c",
+      "inflated_bytes": 2123980800,
+      "name": "UCAP172.31.69.28_part_2.deflate",
+      "seconds": 5.2,
+      "size_ok": true
+    },
+    {
+      "compressed_bytes": 45740004,
+      "compressed_sha256_matches": true,
+      "crc32_ok": true,
+      "group": "paket_c",
+      "inflated_bytes": 63392864,
+      "name": "capEC2AMAZ-O4EL3NG-172.31.69.10.deflate",
+      "seconds": 0.3,
+      "size_ok": true
+    }
+  ],
+  "reader": "research.detection.deflate_pcap.verify_member",
+  "schema": "agnobet-detect01b-integrity-v1",
+  "writesToDisk": false
+}

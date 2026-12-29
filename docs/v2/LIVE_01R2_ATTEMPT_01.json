@@ -1,0 +1,198 @@
+{
+  "phase": "LIVE-01R2",
+  "attempt": 1,
+  "sourceCommit": "c62ea77c5d1759431158229f61b5be92fedfe120",
+  "packageSha256": "19e4bd6d2e5916082cc12b8d69992e9ba4479cc4ccba177e515ce6b59db0b52d",
+  "manifestSha256": "486fea45f6b2124bcbb99f4389fd2479a4b806cb9ff6ab6ce8784e92728e2aca",
+  "verifiedFiles": 3482,
+  "preflight": {
+    "windowsAdmin": true,
+    "network": "Private",
+    "activePhysicalWifiCount": 1,
+    "ready": true,
+    "npcap": "PASS",
+    "adminOnly": 1,
+    "profile": "secure",
+    "autoStart": false,
+    "csrfMissingHttp": 403,
+    "invalidOriginHttp": 403,
+    "hostStartupCpuPercent": 7.8212
+  },
+  "manualStartConfirmed": true,
+  "scopeKind": "own_home_network",
+  "purpose": "physical_live_monitoring",
+  "noRawPcap": true,
+  "sessionsUsed": 1,
+  "consentRedeemedUtc": "2026-12-21T12:02:26.307044Z",
+  "endedAtUtc": "2026-12-21T12:02:30.308383Z",
+  "startSample": {
+    "utc": "2026-12-21T12:02:30.301Z",
+    "httpMs": 18,
+    "startedAt": "2026-12-21T12:02:30.213188+00:00",
+    "phase": "starting",
+    "source": "live",
+    "elapsed": 0.1,
+    "packets": 0,
+    "bytes": 0,
+    "pps": 0,
+    "bps": 0,
+    "protocols": [],
+    "devices": 0,
+    "evicted": 0,
+    "pairs": 0,
+    "connections": 0,
+    "nodes": 0,
+    "events": 0,
+    "quality": {
+      "schema": "agnobet-runtime-quality-v1",
+      "source": "live",
+      "phase": "starting",
+      "health": "unknown",
+      "healthChanges": 0,
+      "providerFailures": 0,
+      "coverageUncertain": false,
+      "sample": {
+        "schema": "agnobet-capture-quality-v1",
+        "measuredAt": "2026-12-21T12:02:30.256533+00:00",
+        "lastDataAt": null,
+        "dataAgeSeconds": null,
+        "processingLatencyMs": null,
+        "health": "unknown",
+        "counters": {
+          "kernelDropped": null,
+          "interfaceDropped": null,
+          "queueDropped": null,
+          "normalizationRejected": null,
+          "parseErrors": 0,
+          "featureCapacityDrops": null,
+          "flowTableEvicted": null,
+          "idsCapacityEvents": 0,
+          "duplicateRecords": null,
+          "idsErrors": 0
+        },
+        "deltas": {
+          "kernelDropped": null,
+          "interfaceDropped": null,
+          "queueDropped": null,
+          "normalizationRejected": null,
+          "parseErrors": null,
+          "featureCapacityDrops": null,
+          "flowTableEvicted": null,
+          "idsCapacityEvents": null,
+          "duplicateRecords": null,
+          "idsErrors": null
+        },
+        "resets": [],
+        "unavailable": [
+          "kernelDropped",
+          "interfaceDropped",
+          "queueDropped",
+          "normalizationRejected",
+          "featureCapacityDrops",
+          "flowTableEvicted",
+          "duplicateRecords"
+        ],
+        "increased": [],
+        "intervalSeconds": null
+      },
+      "captureLoss": null,
+      "physicalVerification": "not_verified"
+    },
+    "ui": {
+      "session-state": "starting",
+      "stream-state": "stream",
+      "kpi-packets": "0",
+      "stop-capture": true
+    },
+    "inboundSeen": false,
+    "outboundSeen": false,
+    "raw": "not_recorded",
+    "idsErrors": 0,
+    "detectors": 13
+  },
+  "frontendSse": [
+    [
+      "live",
+      "2026-12-21T12:02:30.270Z",
+      "starting",
+      0
+    ],
+    [
+      "cc",
+      "2026-12-21T12:02:30.270Z",
+      "starting",
+      0
+    ],
+    [
+      "live",
+      "2026-12-21T12:02:31.273Z",
+      "stopped",
+      0
+    ],
+    [
+      "cc",
+      "2026-12-21T12:02:31.289Z",
+      "stopped",
+      0
+    ],
+    [
+      "live",
+      "2026-12-21T12:02:32.286Z",
+      "stopped",
+      0
+    ],
+    [
+      "cc",
+      "2026-12-21T12:02:32.302Z",
+      "stopped",
+      0
+    ],
+    [
+      "live",
+      "2026-12-21T12:02:33.291Z",
+      "stopped",
+      0
+    ],
+    [
+      "cc",
+      "2026-12-21T12:02:33.307Z",
+      "stopped",
+      0
+    ]
+  ],
+  "end": {
+    "elapsed": 0.1,
+    "mode": "idle",
+    "state": "stopped",
+    "ui": "stopped",
+    "stopDisabled": true,
+    "reason": "user_stopped",
+    "packets": 0,
+    "bytes": 0,
+    "rawSpool": "off"
+  },
+  "stopCause": "observer_treated_starting_as_terminal",
+  "runningObserved": false,
+  "liveCpuPercent": null,
+  "liveRamBytes": null,
+  "kernelDropped": null,
+  "interfaceDropped": null,
+  "lossRate": null,
+  "dumpcapProcessesAfter": 0,
+  "portsListeningAfter": 0,
+  "profilePcapFiles": 0,
+  "stoppedImageSha256": "449f7d3e298b7afd276c0c4eeb33e44ad3c66990d742ba31b3639334058901ee",
+  "authorizedAt": "2026-12-21T12:02:05.734368Z",
+  "consentAt": "2026-12-21T12:02:26.259560Z",
+  "deadline": "2026-12-21T12:03:26.259560Z",
+  "requestAt": "2026-12-21T12:02:26.301Z",
+  "startResponseAt": "2026-12-21T12:02:30.262Z",
+  "grantedSeconds": 59,
+  "stopRequest": "2026-12-21T12:02:30.301Z",
+  "consentRevoke": "revoked",
+  "networkRevoke": "revoked",
+  "shutdown": 204,
+  "exit": 0,
+  "uiErrors": 0,
+  "physicalEnabledAfterRevocation": false
+}

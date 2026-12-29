@@ -89,11 +89,11 @@ describe("state components", () => {
   it("Forbidden explains the denial and links back", () => {
     render(<Forbidden labels={tr.auth.states} />);
     expect(screen.getByTestId("forbidden")).toHaveTextContent(tr.auth.states.forbiddenTitle);
-    expect(screen.getByRole("link", { name: tr.auth.states.forbiddenAction })).toHaveAttribute("href", "/telemetry");
+    expect(screen.getByRole("link", { name: tr.auth.states.forbiddenAction })).toHaveAttribute("href", "/command-center");
   });
 
   it("SessionExpired builds a safe login link", () => {
     render(<SessionExpired labels={tr.auth.states} next="//evil.com" />);
-    expect(screen.getByTestId("session-expired-login")).toHaveAttribute("href", "/login?next=%2Ftelemetry&reason=expired");
+    expect(screen.getByTestId("session-expired-login")).toHaveAttribute("href", "/login?next=%2Fcommand-center&reason=expired");
   });
 });

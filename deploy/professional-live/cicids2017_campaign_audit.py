@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter
 from ipaddress import ip_address
-import json
 from pathlib import Path
 import struct
 

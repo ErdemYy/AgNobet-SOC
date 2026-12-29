@@ -85,7 +85,7 @@ function Detail({ model, labels, locale, onChanged }: { model: ModelDetail; labe
             {model.research_only ? labels.modelsPanel.researchOnly : labels.modelsPanel.operational}
           </Chip>
           <Chip tone={parityTone(model.parity_status)} testId="model-parity" data={model.parity_status ?? "unknown"}>
-            {t.facts.parity}: {labelFor(labels.parity, model.parity_status ?? "unknown")}
+            {t.facts.parity}: {labelFor(labels.parity, model.parity_status ?? "unknown", labels.unknownValue)}
           </Chip>
         </div>
         <h2 className="mt-4 font-mono text-xl leading-snug font-semibold break-all text-fg sm:text-2xl" data-testid="model-title">

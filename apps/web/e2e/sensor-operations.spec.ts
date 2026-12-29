@@ -1,11 +1,11 @@
 import {expect,test} from "@playwright/test";
-import {signIn,overflow,watchCsp,apiFetch,uniqueName} from "./helpers";
+import {signIn,overflow,switchToEnglish, watchCsp,apiFetch,uniqueName} from "./helpers";
 
 for(const locale of ["tr","en"] as const)for(const width of [375,768,1024,1440,1600,1920]) {
   test(`sensor operations ${locale} ${width}`,async({page})=>{
     await page.setViewportSize({width,height:1000});const csp=watchCsp(page);
     await signIn(page,"admin","/sensors");
-    if(locale==="en")await page.getByRole("button",{name:"English (EN)"}).click();
+    if(locale==="en")await switchToEnglish(page);
     await expect(page.getByTestId("operations-health")).toHaveAttribute("data-state","ready");
     await expect(page.getByTestId("operations-health")).toContainText(locale==="tr"?"Uzak alım kapalı":"Remote ingestion disabled");
     expect(await overflow(page)).toBe(0);

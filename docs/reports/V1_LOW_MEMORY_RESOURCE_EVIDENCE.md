@@ -1,6 +1,6 @@
 # AğNöbet v1.0 — Phase 4M-B kaynak ve izolasyon kanıtı
 
-3 Aralık 2026 · [Ölçüm manifesti](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4mb-a052e1612237432184c6d9845b1da15b/protection-and-preflight.json) · [Koşum JSON’u](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4mb-a052e1612237432184c6d9845b1da15b/completed-result.json) · [QA yürütücüsü](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4mb-a052e1612237432184c6d9845b1da15b/completed-pilot.py)
+3 Aralık 2026 · Ölçüm manifesti (yerel dosya) · Koşum JSON’u (yerel dosya) · QA yürütücüsü (yerel dosya)
 
 ## Ön kontrol ve uygulanan sınırlar
 
@@ -26,4 +26,4 @@ Beş Windows örneği toplam 15,25 GiB fiziksel RAM, **3,63–3,67 GiB** kullan�
 
 Tamamlanan tek süreçte tepe working set **80,09 MiB**, tepe private commit **64,73 MiB**, toplam CPU **1,25 sn**, harness elapsed **1,656 sn**, pytest özeti **0,45 sn**. Grup tepe WS değerleri o ana kadarki süreç tepesidir. CPU zamanı Windows sayaç çözünürlüğüne bağlıdır. Dosya sayısı ve boyutu mevcut QA ağacını kapsar ve pytest geçici dosya temizliğiyle değişebilir. Sentetik bloklama denemeleri ayrı ölçüldü. Kabul koşumunda **0 ağ bağlantısı girişimi, 0 subprocess, 0 izin dışı dosya işlemi** audit kancasında gözlendi. Kanıt, Python audit olayları ve Job kontrolleriyle sınırlıdır. Sistem genelinde paket kaydı veya kernel ağ izlemesi yapılmadı.
 
-Hazırlık kayıtlarında engellenen `socket.gethostname` yerel makine adı sorgusudur. Pytest logging ve geçici symlink girişimleri de guard tarafından durduruldu. Başarılı koşum için kaynak dışı logging ve kolaylık symlink’i devre dışı bırakıldı. Güvenlik kanıtı başarısız denemeleri ve tamamlanan koşumu ayrı tutar. [Yerel ad tanısı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4mb-a052e1612237432184c6d9845b1da15b/detail-stop.json) · [Dosya açılış tanısı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4mb-a052e1612237432184c6d9845b1da15b/file-detail.json) · [Geçici symlink tanısı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4mb-a052e1612237432184c6d9845b1da15b/accepted-stop.json)
+Hazırlık kayıtlarında engellenen `socket.gethostname` yerel makine adı sorgusudur. Pytest logging ve geçici symlink girişimleri de guard tarafından durduruldu. Başarılı koşum için kaynak dışı logging ve kolaylık symlink’i devre dışı bırakıldı. Güvenlik kanıtı başarısız denemeleri ve tamamlanan koşumu ayrı tutar. Yerel ad tanısı (yerel dosya) · Dosya açılış tanısı (yerel dosya) · Geçici symlink tanısı (yerel dosya)

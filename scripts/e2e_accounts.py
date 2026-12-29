@@ -68,6 +68,8 @@ async def setup(display_prefix: str = "E2E") -> dict[str, object]:
                         created_at=now,
                         updated_at=now,
                         password_changed_at=now,
+                        # They stand for existing users; welcome.spec.ts covers a first sign-in.
+                        last_login_at=now,
                     )
                 )
                 accounts[role] = {"id": str(uid), "username": name, "password": pw}

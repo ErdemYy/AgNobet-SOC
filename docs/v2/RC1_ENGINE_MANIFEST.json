@@ -1,0 +1,172 @@
+{
+ "schema": "agnobet-engine-candidate-manifest-v1",
+ "date": "2026-12-22",
+ "status": "candidate",
+ "productionApproved": false,
+ "source": {
+  "applicationCommit": "b7b7af7",
+  "applicationCommitFull": "b7b7af774376143287474835b13117643de3bf63",
+  "previousEngineCommit": "3ee89d5"
+ },
+ "package": {
+  "file": "Agnobet-2.0.0-rc.1-Windows.zip",
+  "sha256": "bd980fc1c27fcb6c1935482d9e1997e34b07b69dddf31e615fda6dbdf31e0755",
+  "bytes": 107026796,
+  "manifestSha256": "743b058ba6cb8b070670c58661ff9110a5804caeee9bf51ce5cf38bda4727b8d"
+ },
+ "engineFiles": {
+  "basis": "bytes as shipped in the package; content equals the source commit after line-ending normalisation",
+  "changedSinceUi02b1": [
+   "live_ids.py",
+   "server.py",
+   "launch.py"
+  ],
+  "previousSha256": {
+   "live_ids.py": "9ff185a6c6fb6d529fa72f60decd82a0d7ba2c3b553fb4c0bd9339ac5e3278e1",
+   "server.py": "da46a1b058843d7ddddeb6b86ad30f9ed7c288fbd40c40050f361c3ba3edad45",
+   "launch.py": "d3ee63142e029ac3b2f79055e909581d3df3028fd6988d77e735343fc836feb4"
+  },
+  "sha256": {
+   "live_ids.py": "96598879b9f63008ca3e4b7adc4889e860f17818423138a7d2021c65dc8e6ed0",
+   "live_alerts.py": "ded9d3b1b6d466c248e640f55b7cef6196b76c976e05f52865504e9132d10157",
+   "server.py": "da17d2938410ddd3e30cbb1a567669a67218ce1bc42b37ae216d5278f35cfc54",
+   "capture.py": "2f1ea38ca947e2827ef0dd38096056289d90577eb9b11c43e74002df2895bce3",
+   "capture_pipeline.py": "8f2d569f8cb3b69b10f4f0fe47e1e910269418e612828d2833e9e4008ea46f66",
+   "capture_quality.py": "1612682ba330a420f6253b083385333c4083c495f81e55429d66f8a35597d9d8",
+   "ddos_relative_window.py": "03b45628eca555a589c92950c7e771cf88827058404d76d8bb9cbf6ab2311127",
+   "live_measurement.py": "4922a7f8698931ac3768f05923eeeb00561198854ffb4fd77283fb6e5820e404",
+   "live_network.py": "2eb1eaa217b15f4bfa2e2af1f20a9d313819eb9324f09307dc43dfecd32e8f90",
+   "attack_lab.py": "6fc74219e1b872456fda8cabfdcec96d3ba9c197b85afcf4b7410fbd31068287",
+   "virtual_lab.py": "4b26c27d02ecee5eae0dad6e87f198dc07848d070bc62a7196e23c9e5e23a78d",
+   "lab_preregistration.py": "1f23a52b05c08295e8029dc178d4127d2eb535c81386e5859be4bec9a3400438",
+   "lab_reference.py": "bcd7b2e0440fe5044ebd3bcb793bc66f3a142b8029f7f0071b115c689b400c57",
+   "lab_run_archive.py": "d96b77a766ecdfd37b7d089c5c646939450cf00c5fc46d07ced522a88160dc4b",
+   "lab_timing.py": "4bdd7e286d2412e0baefc6279eee54e1d9770e912c933df3f4fc38d33f264fea",
+   "least_privilege.py": "6ec566547b531b6964d76e55e8865036c4fb4317ae08dab8f1bb3517b36b9e37",
+   "launch.py": "78e4ada71b9677558325bdb140f686badf4d3b9885977b086bdb84cd36703204"
+  }
+ },
+ "detectors": {
+  "portscan_behavior": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "auth_abuse_rate": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "beacon_periodicity": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "dns_anomaly": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "outbound_volume": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "single_source_flood": {
+   "version": "1.0.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "udp_icmp_flood": {
+   "version": "0.1.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "distributed_flood": {
+   "version": "0.1.0",
+   "gate": "live_candidate",
+   "liveAlert": true
+  },
+  "ddos_relative_window": {
+   "version": "1.0",
+   "gate": "shadow_ready",
+   "liveAlert": false
+  },
+  "cicids2017_portscan_model": {
+   "version": "research-v1",
+   "gate": "research_only",
+   "liveAlert": false
+  },
+  "ctu13_botnet_model": {
+   "version": "research-v1",
+   "gate": "blocked",
+   "liveAlert": false
+  },
+  "suricata_live_engine": {
+   "version": "8.0.8",
+   "gate": "blocked",
+   "liveAlert": false
+  },
+  "zeek_live_engine": {
+   "version": "9.0.1",
+   "gate": "blocked",
+   "liveAlert": false
+  }
+ },
+ "detectorVersionNote": "The detector versions did not change. Use the file digests to tell the engines apart; the product version does not name an engine change.",
+ "capacity": {
+  "maxStateItems": 120000,
+  "guaranteeDivisor": 32,
+  "maxEstablished": 65536,
+  "maxBeaconKeys": 4096,
+  "budgetedDetectors": [
+   "portscan_behavior",
+   "auth_abuse_rate",
+   "dns_anomaly",
+   "outbound_volume",
+   "single_source_flood",
+   "udp_icmp_flood",
+   "distributed_flood"
+  ]
+ },
+ "alarmPolicy": {
+  "version": null,
+  "note": "The product has no policy version field. The values and their digest identify the policy.",
+  "values": {
+   "cooldownSeconds": 300.0,
+   "rateWindowSeconds": 60.0,
+   "ratePerDetector": 10,
+   "rateGlobal": 30,
+   "maxAlerts": 500,
+   "maxShadow": 200,
+   "maxFingerprints": 4096,
+   "maxEvidenceRefs": 10
+  },
+  "valuesSha256": "c0bd65f0881d1d0e79538eea9d02298fcc55a64d58c0d4905cce8512a0a2ce34"
+ },
+ "preregistration": {
+  "id": "agnobet-lab-preregistration-v1/final-2",
+  "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+  "sealed": true,
+  "sealProblems": [],
+  "compatibilityReview": "docs/v2/DETECT_02B_COMPATIBILITY_REVIEW.md",
+  "note": "This manifest does not replace the final-2 compatibility review."
+ },
+ "acceptance": {
+  "result": "NOT_RUN",
+  "scope": "No capture and no lab run with this package. The normal loopback acceptance needs its own approval."
+ },
+ "knownLimitations": [
+  "Capacity isolation was verified offline only, not under load in the running application.",
+  "A detector whose own budget is full still abstains; a very fast sweep can end without an alarm.",
+  "Kernel and interface packet loss is not measured and not part of window quality.",
+  "No verification on a physical network; no detection performance measured.",
+  "No capture was made with this package; its new end reasons were verified with tests only."
+ ],
+ "productVersion": "2.0.0-rc.1",
+ "decisionParity": {
+  "result": "IDENTICAL",
+  "evidence": "docs/evidence/ui-02b2/engine-parity.json",
+  "report": "docs/v2/ENGINE_DECISION_PARITY_REPORT.md"
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "schema": "agnobet-lesson-cost-v1",
+ "note": "Offline on this computer. The first part is not paced: far faster than a real network, so the queue is under more pressure than live. The second is paced.",
+ "physicalNetwork": null,
+ "driverLoss": null,
+ "serverMemoryMiB": 131,
+ "inputs": [
+  {
+   "input": "mixed-hide-and-seek",
+   "packets": 55487,
+   "repeats": 3,
+   "sameDecisions": true,
+   "levels": {
+    "off": {
+     "models": 0,
+     "captureThreadMicrosecondsPerPacket": 77.72,
+     "batchOf256Ms": {
+      "p50": 19.514,
+      "p95": 23.018,
+      "p99": 24.677,
+      "max": 59.056
+     },
+     "packetsLostByTheCapture": 0
+    },
+    "one": {
+     "models": 1,
+     "captureThreadMicrosecondsPerPacket": 82.79,
+     "batchOf256Ms": {
+      "p50": 21.299,
+      "p95": 26.495,
+      "p99": 29.163,
+      "max": 59.603
+     },
+     "packetsLostByTheCapture": 0,
+     "windows": [
+      263,
+      263,
+      263
+     ],
+     "scores": [
+      251,
+      251,
+      251
+     ],
+     "processCpuSeconds": [
+      0.66,
+      0.59,
+      0.55
+     ],
+     "processPeakMemoryMiB": [
+      18.1,
+      18.2,
+      18.0
+     ],
+     "oneWindowMs": {
+      "p50": 0.105,
+      "p95": 0.224,
+      "p99": 0.289,
+      "max": 0.851
+     },
+     "queueHigh": [
+      2100,
+      2022,
+      2869
+     ],
+     "observationsLostByTheQueue": [
+      0,
+      0,
+      0
+     ]
+    },
+    "three": {
+     "models": 3,
+     "captureThreadMicrosecondsPerPacket": 83.92,
+     "batchOf256Ms": {
+      "p50": 21.487,
+      "p95": 26.8,
+      "p99": 33.343,
+      "max": 65.413
+     },
+     "packetsLostByTheCapture": 0,
+     "windows": [
+      263,
+      263,
+      263
+     ],
+     "scores": [
+      753,
+      753,
+      753
+     ],
+     "processCpuSeconds": [
+      0.77,
+      0.75,
+      0.62
+     ],
+     "processPeakMemoryMiB": [
+      24.4,
+      24.2,
+      24.9
+     ],
+     "oneWindowMs": {
+      "p50": 0.359,
+      "p95": 0.68,
+      "p99": 0.81,
+      "max": 1.036
+     },
+     "queueHigh": [
+      2087,
+      3490,
+      3404
+     ],
+     "observationsLostByTheQueue": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "input": "spoofed_udp",
+   "packets": 60000,
+   "repeats": 3,
+   "sameDecisions": true,
+   "levels": {
+    "off": {
+     "models": 0,
+     "captureThreadMicrosecondsPerPacket": 92.19,
+     "batchOf256Ms": {
+      "p50": 20.244,
+      "p95": 23.138,
+      "p99": 115.686,
+      "max": 325.118
+     },
+     "packetsLostByTheCapture": 0
+    },
+    "one": {
+     "models": 1,
+     "captureThreadMicrosecondsPerPacket": 109.64,
+     "batchOf256Ms": {
+      "p50": 25.097,
+      "p95": 27.715,
+      "p99": 139.322,
+      "max": 340.664
+     },
+     "packetsLostByTheCapture": 0,
+     "windows": [
+      1,
+      1,
+      1
+     ],
+     "scores": [
+      0,
+      0,
+      0
+     ],
+     "processCpuSeconds": [
+      1.38,
+      1.03,
+      1.17
+     ],
+     "processPeakMemoryMiB": [
+      126.7,
+      126.6,
+      126.2
+     ],
+     "oneWindowMs": {
+      "p50": 0.048,
+      "p95": 0.051,
+      "p99": 0.051,
+      "max": 0.051
+     },
+     "queueHigh": [
+      1293,
+      1123,
+      1016
+     ],
+     "observationsLostByTheQueue": [
+      0,
+      0,
+      0
+     ]
+    },
+    "three": {
+     "models": 3,
+     "captureThreadMicrosecondsPerPacket": 110.16,
+     "batchOf256Ms": {
+      "p50": 24.961,
+      "p95": 28.11,
+      "p99": 150.839,
+      "max": 332.544
+     },
+     "packetsLostByTheCapture": 0,
+     "windows": [
+      1,
+      1,
+      1
+     ],
+     "scores": [
+      0,
+      0,
+      0
+     ],
+     "processCpuSeconds": [
+      1.41,
+      1.44,
+      1.28
+     ],
+     "processPeakMemoryMiB": [
+      128.9,
+      128.8,
+      128.6
+     ],
+     "oneWindowMs": {
+      "p50": 0.067,
+      "p95": 0.074,
+      "p99": 0.074,
+      "max": 0.074
+     },
+     "queueHigh": [
+      1295,
+      1298,
+      1397
+     ],
+     "observationsLostByTheQueue": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "paced": {
+  "input": "mixed-hide-and-seek",
+  "timesRealSpeed": 60,
+  "packets": 25136,
+  "graceSecondsLiveOnTop": 3.0,
+  "levels": {
+   "one": {
+    "windows": 144,
+    "queueHigh": 11700,
+    "queueLoss": 0,
+    "delayMs": {
+     "p50": 55.758,
+     "p95": 103.504,
+     "p99": 109.903,
+     "max": 110.175
+    }
+   },
+   "three": {
+    "windows": 144,
+    "queueHigh": 8009,
+    "queueLoss": 0,
+    "delayMs": {
+     "p50": 52.407,
+     "p95": 98.264,
+     "p99": 105.317,
+     "max": 113.385
+    }
+   }
+  }
+ }
+}

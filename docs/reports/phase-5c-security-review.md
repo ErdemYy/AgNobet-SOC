@@ -2,7 +2,7 @@
 
 ## Phase 5C-R4 — 19 Kasım 2026, güncel karar
 
-**Development BLOCKED / production NO-GO. CREDENTIAL ROTATION PENDING.** [R4 sonuçları](phase-5cr-r4-results.md), [makine kanıtı](phase-5cr-r4-results.json), [çalıştırılabilir staged rotation ve tam-cluster cutover planı](phase-5cr-r4-operations.md). Aşağıdaki R3/R2 bölümleri tarihsel kanıt olarak korunur.
+**Development BLOCKED / production NO-GO. CREDENTIAL ROTATION PENDING.** [R4 sonuçları](phase-5cr-r4-results.md), makine kanıtı, [çalıştırılabilir staged rotation ve tam-cluster cutover planı](phase-5cr-r4-operations.md). Aşağıdaki R3/R2 bölümleri tarihsel kanıt olarak korunur.
 
 Etkilenen `agnobet` operator rolü SUPERUSER/CREATEROLE/CREATEDB/REPLICATION/BYPASSRLS yetkilidir. Gerçek exposure’daki parola hâlen aktif config ile eşleşir. Üç config kaynağı ve ayrı API runtime rolü envanterlendi. Gerçek plan yalnız PREPARED, approval=false; canlı parola/config/restart değişikliği yok. CLI33 hedefli test ve ayrı sentetik PostgreSQL’de gerçek new-accept/old-reject/config/data/audit provasıyla doğrulandı. Bu canlı rotation veya HTTP servis recovery kabulü değildir.
 
@@ -19,7 +19,7 @@ Development40 tablo/24 gözlem/2 analiz/27 audit/2 PCAP hash’i aynı. Geniş f
 
 ## Phase 5C-R3 ? 19 Kas?m 2026, g?ncel karar
 
-**Development Acceptance: BLOCKED. Production Readiness: NO-GO.** Bu b?l?m eski oturumlar?n durumlar?n? g?nceller; a?a??daki tarihsel kay?tlar korunur. [27 CVE k?k neden tablosu](phase-5cr-zeek-cve-analysis.md), [tam image/CVE/build/test envanteri](phase-5cr-r3-results.json), [PostgreSQL ve rotation runbook](phase-5cr-r3-operations-runbook.md).
+**Development Acceptance: BLOCKED. Production Readiness: NO-GO.** Bu b?l?m eski oturumlar?n durumlar?n? g?nceller; a?a??daki tarihsel kay?tlar korunur. [27 CVE k?k neden tablosu](phase-5cr-zeek-cve-analysis.md), tam image/CVE/build/test envanteri, [PostgreSQL ve rotation runbook](phase-5cr-r3-operations-runbook.md).
 
 Trivy0.69.3, pinned scanner `sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c`, ayn? DB Version2 / UpdatedAt2026-11-19 07:06:49 UTC ile **bu tur b?t?n a?a??daki image?ler yeniden tarand?**. Say?lar paket/advisory e?le?meleridir; Unique s?tunu yaln?z CVE-* kimliklerini b?t?n severity / HIGH+CRITICAL olarak sayar; CVE olmayan TEMP-* kay?tlar? hari?tir. HIGH/CRITICAL convert kap?s? de?i?medi; ignore/VEX/risk istisnas? yok.
 
@@ -47,7 +47,7 @@ Yeni **fiziksel cold-cluster recovery**: logical development DB+6 rol restore ed
 
 Development ba?lang??/sonu? **40 tablo hash?i /24 g?zlem /2 analiz /27 audit /2 PCAP hash?i /migration0011 ayn?**. Kullan?c? DB/volume?i yeniden olu?turulmad?; testler yeni label?l? izole volume?lerde, container?lar durdurulmu? ve kan?t/volume?ler korunmu? durumda. ?lgisiz projelere m?dahale yok.16 reporting/DB-boundary testi PASS; ?nceki ba?ar?lar yeni benzersiz say?ya eklenmedi. G?venlik kap?lar? ba?ar?s?z oldu?undan geni? final backend/frontend/E2E/engine regresyonu tekrarlanmad?. ?nceki Suricata/Redis/mTLS/frontend ba?ar?lar? tarihsel kan?tt?r, bu turun yeni testleri de?ildir.
 
-Git ba?lang?? main/79cc26c4262885b2e0171070c6e83d14624bcea8,35 modified/68 untracked, staging bo?. ?nceki ?al??ma korundu. Kabul commit?i, push/deploy, canl? rotation/upgrade veya Phase5D yok. Son Git say?lar? ve secret/integrity kontrolleri [makine raporunda](phase-5cr-r3-results.json).
+Git ba?lang?? main/79cc26c4262885b2e0171070c6e83d14624bcea8,35 modified/68 untracked, staging bo?. ?nceki ?al??ma korundu. Kabul commit?i, push/deploy, canl? rotation/upgrade veya Phase5D yok. Son Git say?lar? ve secret/integrity kontrolleri makine raporunda.
 
 ### Phase 5C kapsam?n?n yeniden kabul de?erlendirmesi
 
@@ -79,14 +79,14 @@ Node/JavaScript ve eksik shared library yok; gerçek PCAP, JSON/normalizasyon,
 **0 CRITICAL/104 HIGH/121 MEDIUM/86 LOW/10 UNKNOWN**, gate exit=1.
 104 HIGH/27 ayrı CVE açık; aday terfi ettirilmedi. İlk olay sırası farkı
 incelemede yalnız sıralama olarak doğrulandı; semantik/attributes çokluk kümesi
-eşit. [Tam CVE/SBOM/digest kanıtları](phase-5cr-continuation2.json),
+eşit. Tam CVE/SBOM/digest kanıtları,
 [ayrıntılı kapsam ve seçenekler](phase-5cr-resume.md).
 API/PG adayları0 bulgu, development PG3 CRITICAL/57 HIGH; rotation/fiziksel
 rollback ve üretim işletim engelleri açık. Eşik/suppression değişikliği yok.
 
 ## Continuation 2 — 19 Kasım 2026
 
-**BLOCKED / production NO-GO.** [Yeni kanıt ve tam CVE listesi](phase-5cr-continuation2.json).
+**BLOCKED / production NO-GO.** Yeni kanıt ve tam CVE listesi.
 API/PG yamalı adayları yeniden build edilmedi; digest üzerinden yeni Trivy
 0.69.3 + aynı DB snapshot taraması bütün severity'lerde 0 bulgu ve kapı exit=0.
 API/mTLS, PG klon veri/owner/ACL ve Redis ağsız smoke kontrolleri başarılı.
@@ -195,7 +195,7 @@ RPO/RTO ve host power-loss onayı yok. Bu inceleme üretim izni vermez.
 
 ## Son tarama ve kabul kararı
 
-[Bağımlılık kanıtı](phase-5c-dependency-audit.json) tüm seviyeleri sayar;
+Bağımlılık kanıtı tüm seviyeleri sayar;
 sayılar paket-bulgu eşleşmeleridir, benzersiz CVE sayısı değildir.
 
 | Image | CRITICAL | HIGH | MEDIUM | LOW | UNKNOWN |
@@ -252,9 +252,9 @@ paylaşıldığına dair kanıt yoktur; bu, yerel dosyaya hiç yazılmadığı a
 korundu; geri açma eşitliği doğrulandı. Anahtar ayrı dosyada, Phase 5C SID/SYSTEM
 ACL dizinindedir; KMS/harici escrow değildir. Rapor ve log kopyaları redakte edildi.
 İlk başarısız secret taraması ayrıca korunur:
-[ilk FAIL](phase-5c-secret-scan-initial-failure.json),
-[redaksiyon kaydı](phase-5c-report-redaction.json),
-[son tarama](phase-5c-secret-scan.json).
+ilk FAIL,
+redaksiyon kaydı,
+son tarama.
 
 Harness artık JUnit'i önce özel koşu dizinine yönlendirir; bilinen secret ve URL
 credential redaksiyonundan sonra yalnız yeni bir rapor hedefine yazar. Var olan
@@ -265,4 +265,4 @@ olası yerel erişim değerlendirmesi ve rotation işletim kararı ayrı konudur
 Ek uçtan uca negatif probda sentetik credential içeren bir pytest failure
 bilerek üretildi: harness exit=1 ve XML failures=1 korundu, credential public
 rapora geçmedi. Bu beklenen negatif prob uygulama regresyonu değildir:
-[raporlama sınırı](phase-5c-reporting-boundary.json).
+raporlama sınırı.

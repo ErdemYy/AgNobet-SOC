@@ -1,0 +1,36 @@
+{
+ "schema": "agnobet-blind-eval-v1",
+ "status": "DRAFT",
+ "approvalReference": "",
+ "path": "research",
+ "question": "horizontal host discovery in an unseen environment, from flow starts",
+ "toleranceSeconds": 0,
+ "candidate": {
+  "id": "m06-flow-1-logistic",
+  "sha256": "3ee42f24d6d459029ebe2f1875649a8499cf586112b7cfc28a16699e4eaf1393",
+  "verdict": "REJECTED",
+  "scope": "FLOW_RESEARCH_ONLY",
+  "features": [
+   "tcp_starts_out",
+   "udp_starts_out",
+   "tcp_starts_in",
+   "udp_starts_in",
+   "targets",
+   "target_ports",
+   "targets_per_port_max",
+   "ports_per_target_max",
+   "attempt_targets_1m",
+   "attempt_targets_10m",
+   "attempt_ports_10m",
+   "new_target_share",
+   "target_entropy_bits",
+   "peak_second_start_share",
+   "start_gap_mean_ms",
+   "start_gap_cv",
+   "log_starts_1m_vs_10m"
+  ],
+  "schemaSha256": "570e3302d915aaf5e7eb8aff4a32be1d36d61201f7a9e46418e80a1b4891471f",
+  "threshold": -1.1894730182607862
+ },
+ "code": "febd0226401a1ea7206e7a31bd726281e22339f120fe704beadfe5af5be1de8a"
+}

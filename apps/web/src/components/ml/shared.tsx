@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { codeText } from "@/lib/code-text";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 import { errorMessage } from "@/lib/error-messages";
 import { isUnavailable, type DriftStatus, type ModelStatus } from "@/lib/ml";
@@ -32,12 +33,8 @@ const DRIFT_TONE: Record<DriftStatus, "muted" | "success" | "warning" | "danger"
   insufficient_data: "muted",
 };
 
-/** Looks up a label by backend value; unknown values fall back to the raw (text-rendered) value. */
-export const labelFor = (map: object, key: string | null | undefined): string => {
-  if (key === null || key === undefined || key === "") return "—";
-  const v = (map as Record<string, unknown>)[key];
-  return typeof v === "string" ? v : key;
-};
+/** The label of a backend value. `other` is said for a value without one; pass the value itself only for technical names. */
+export const labelFor = codeText;
 
 export function ModelStatusChip({ status, labels, testId = "model-status" }: { status: ModelStatus; labels: MlLabels; testId?: string }) {
   return (
@@ -51,7 +48,7 @@ export function DriftChip({ status, labels, testId = "drift-status" }: { status:
   const known = status in DRIFT_TONE;
   return (
     <Chip tone={known ? DRIFT_TONE[status as DriftStatus] : "muted"} testId={testId} data={status}>
-      {labelFor(labels.driftStatus, status)}
+      {labelFor(labels.driftStatus, status, labels.unknownValue)}
     </Chip>
   );
 }

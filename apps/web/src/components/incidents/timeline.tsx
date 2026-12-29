@@ -1,9 +1,12 @@
 "use client";
 
+import { alertTitle } from "@/i18n/alert-names";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { codeText } from "@/lib/code-text";
 import { useSession } from "@/components/auth/session-provider";
+import { endpointName } from "@/lib/command-center";
 import { errorMessage } from "@/lib/error-messages";
 import { format, formatDateTime } from "@/lib/format";
 import { getTimeline, isUuid, type Timeline, type TimelineEntry, type UserRef } from "@/lib/incidents";
@@ -47,8 +50,8 @@ function EntryBody({
   const status = (v: string | null) => (v ? ((labels.status as Record<string, string>)[v] ?? v) : "—");
   const severity = (v: string | null) => (v ? ((labels.severity as Record<string, string>)[v] ?? v) : "—");
   const disposition = (v: string | null) => (v ? ((labels.dispositions as Record<string, string>)[v] ?? v) : "—");
-  const rule = (v: string | null) => (v ? ((labels.rules as Record<string, string>)[v] ?? v) : null);
-  const relation = (v: string | null) => (v ? ((labels.relations as Record<string, string>)[v] ?? v) : null);
+  const rule = (v: string | null) => (v ? codeText(labels.rules, v, labels.unknownValue) : null);
+  const relation = (v: string | null) => (v ? codeText(labels.relations, v, labels.unknownValue) : null);
   const reason = dStr(d, "reason");
   const reasonLine = reason ? (
     <Line>
@@ -59,7 +62,8 @@ function EntryBody({
   switch (entry.kind) {
     case "observations":
     case "signal_detected": {
-      const title = dStr(d, locale === "en" ? "title_en" : "title_tr");
+      const raw = dStr(d, locale === "en" ? "title_en" : "title_tr");
+      const title = raw && alertTitle(raw, locale);
       const src = dStr(d, "src_ip");
       const dst = dStr(d, "dst_ip");
       const n = dNum(d, "evidence_count");
@@ -71,7 +75,7 @@ function EntryBody({
           <Line>
             <span className="font-mono text-xs">
               {dStr(d, "detector")}.{dStr(d, "rule")}
-              {src ? ` · ${src}${dst ? ` → ${dst}` : ""}` : ""}
+              {src ? ` · ${endpointName(src, locale)}${dst ? ` → ${endpointName(dst, locale)}` : ""}` : ""}
               {n !== null ? ` · ${format(t.evidenceCount, { n })}` : ""}
             </span>
           </Line>
@@ -214,7 +218,7 @@ function TimelineList({ timeline, labels, locale, known }: { timeline: Timeline;
   return (
     <ol className="relative space-y-5 border-l border-line pl-5" data-testid="incident-timeline-list">
       {entries.map((e, i) => {
-        const kindLabel = (labels.history as Record<string, string>)[e.kind] ?? e.kind;
+        const kindLabel = codeText(labels.history, e.kind, labels.unknownValue);
         const actor = e.actor ? e.actor.display_name : e.actor_type === "system" ? t.actorSystem : e.actor_type === "user" ? t.unknownUser : null;
         const when = e.time_basis === "event" && e.end_time ? format(t.span, { start: formatDateTime(e.time), end: formatDateTime(e.end_time) }) : formatDateTime(e.time);
         return (
@@ -255,7 +259,7 @@ export function TimelineSection({ id, reloadKey, labels, locale, known }: { id: 
   const state = useLoad((s) => getTimeline(request, id, s), [request, id, reloadKey, retry]);
   const t = labels.timeline;
   return (
-    <CardSection title={t.title} lead={t.lead} testId="incident-timeline">
+    <CardSection title={t.title} lead={t.lead} testId="incident-timeline" id="incident-timeline">
       <div data-testid="incident-timeline-state" data-state={state.status}>
         {state.status === "loading" && (
           <div role="status" className="space-y-2" data-testid="timeline-loading">

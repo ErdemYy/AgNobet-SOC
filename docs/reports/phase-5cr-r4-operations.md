@@ -73,7 +73,7 @@ Kaynak17.6’dan `pg_basebackup` ile WAL dahil tam cluster online backup alınd�
 - Ana DB migration0011 ve40 tablo/24 gözlem/2 analiz/27 audit korunur; diğer DB’lerin kendi migration durumları eşitlik içinde korunur, zorla0011’e yükseltilmedi.
 - Kaynak cluster snapshot’ı önce/sonra aynı. Upgrade/rollback test container’ları durduruldu; volume’ler ve yedek korundu.
 
-Tam sonuç ve archive hash’i [R4 makine raporundadır](phase-5cr-r4-results.json). Power-loss, WAL archiving/PITR, HA ve uzun süreli uygulama yükü denenmedi. Backup’tan sonraki yazılar pre-upgrade arşivle geri getirilemez.
+Tam sonuç ve archive hash’i R4 makine raporundadır. Power-loss, WAL archiving/PITR, HA ve uzun süreli uygulama yükü denenmedi. Backup’tan sonraki yazılar pre-upgrade arşivle geri getirilemez.
 
 ## Canlı17.12 cutover — ayrı onay
 

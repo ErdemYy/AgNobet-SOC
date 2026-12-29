@@ -2,6 +2,8 @@
 FROM postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
 # gosu is used only by the upstream root-to-postgres entrypoint branch.
 # This image requires an already provisioned UID-70 data directory instead.
+# "upgrade" takes Alpine security fixes; PostgreSQL itself is not an Alpine package here.
 RUN rm /usr/local/bin/gosu \
-    && apk add --no-cache libxml2=2.13.9-r5
+    && apk upgrade --no-cache \
+    && apk add --no-cache "libxml2>=2.13.9-r5"
 USER 70:70

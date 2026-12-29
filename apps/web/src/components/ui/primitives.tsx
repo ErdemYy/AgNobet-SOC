@@ -31,9 +31,9 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     "rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5 disabled:translate-y-0",
   secondary:
-    "rounded-md border border-line-strong px-3 py-1.5 font-mono text-xs tracking-wide text-fg uppercase transition-colors hover:border-primary hover:text-primary",
+    "min-h-[40px] rounded-lg border border-line-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-primary hover:text-primary",
   danger:
-    "rounded-md border border-danger/50 px-3 py-1.5 font-mono text-xs tracking-wide text-danger uppercase transition-colors hover:bg-danger/10",
+    "min-h-[40px] rounded-lg border border-danger/50 px-4 py-2 text-sm font-medium text-danger transition-colors hover:bg-danger/10",
 };
 
 export function Button({
@@ -237,16 +237,20 @@ export function Notice({
   children,
   testId,
   live = true,
+  code,
 }: {
   tone?: Tone;
   children: ReactNode;
   testId?: string;
   live?: boolean;
+  /** The server's code behind the text, for support; never shown. */
+  code?: string | undefined;
 }) {
   return (
     <div
       data-testid={testId}
       data-tone={tone}
+      data-code={code}
       role={live ? (tone === "danger" || tone === "warning" ? "alert" : "status") : undefined}
       className={`rounded-md border px-3.5 py-2.5 text-sm leading-relaxed ${TONES[tone]}`}
     >
@@ -320,14 +324,14 @@ export function Chip({ tone, children, testId, data }: { tone: "success" | "warn
     success: "border-success/40 bg-success/10 text-success",
     warning: "border-warning/40 bg-warning/10 text-warning",
     danger: "border-danger/40 bg-danger/10 text-danger",
-    primary: "border-primary/40 bg-primary/10 text-[#8299ff]",
+    primary: "border-primary/40 bg-primary/10 text-[var(--soc-chip-primary,#8299ff)]",
     muted: "border-line-strong bg-surface text-muted",
   } as const;
   return (
     <span
       data-testid={testId}
       data-value={data}
-      className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] tracking-wide ${tones[tone]}`}
+      className={`soc-chip inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] tracking-wide ${tones[tone]}`}
     >
       <span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden />
       <span className="min-w-0 break-words">{children}</span>

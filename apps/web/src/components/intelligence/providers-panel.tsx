@@ -48,7 +48,7 @@ function RefreshHistory({ provider, labels, reloadKey }: { provider: ProviderIte
           <Chip tone={REFRESH_TONE[r.status]} testId="refresh-status" data={r.status}>
             {t.refreshStatus[r.status]}
           </Chip>
-          <span className="font-mono text-[11px] text-muted">{labelFor(t.triggers, r.trigger)}</span>
+          <span className="font-mono text-[11px] text-muted">{labelFor(t.triggers, r.trigger, labels.unknownValue)}</span>
         </span>
       ),
     },
@@ -172,7 +172,7 @@ export function ProvidersPanel({ labels, providers, onReload }: { labels: IntelL
           </span>
           <span className="mt-0.5 flex flex-wrap items-center justify-end gap-1.5 md:justify-start">
             <span className="font-mono text-[11px] text-muted" data-testid="provider-kind" data-value={p.kind}>
-              {labelFor(labels.kinds, p.kind)}
+              {labelFor(labels.kinds, p.kind, labels.unknownValue)}
             </span>
             {p.is_synthetic && <LabBadge labels={labels} />}
             {p.stale && (

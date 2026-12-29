@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { codeText } from "@/lib/code-text";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 import type { ApiFailure } from "@/lib/api";
 import { errorMessage } from "@/lib/error-messages";
@@ -52,12 +53,8 @@ export function MethodChip({ method, labels }: { method: MatchMethod; labels: In
   );
 }
 
-/** Looks up a label by backend value; unknown values fall back to the raw (text-rendered) value. */
-export const labelFor = (map: object, key: string | null | undefined): string => {
-  if (key === null || key === undefined || key === "") return "—";
-  const v = (map as Record<string, unknown>)[key];
-  return typeof v === "string" ? v : key;
-};
+/** The label of a backend value. `other` is said for a value without one; pass the value itself only for technical names. */
+export const labelFor = codeText;
 
 export const providerNames = (providers: Load<ProviderItem[]>): ReadonlyMap<string, string> =>
   new Map(providers.status === "ready" ? providers.data.map((p) => [p.id, p.name] as const) : []);

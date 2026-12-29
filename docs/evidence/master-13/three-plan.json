@@ -1,0 +1,258 @@
+{
+ "schema": "agnobet-three-plan-v1",
+ "id": "m13-three-1",
+ "follows": [
+  "m07-deviation-1",
+  "m09-deviation-2"
+ ],
+ "use": "development; every recording was seen before; mixtures are made up on purpose",
+ "contract": "agnobet-deviation-input-v2",
+ "contractSha256": "ef4c0c4af3b8481e6feb26b3534729229854567d71393b54acb285672318b87c",
+ "inputs": [
+  [
+   "packets_per_second",
+   "log1p"
+  ],
+  [
+   "ip_bytes_per_second",
+   "log1p"
+  ],
+  [
+   "peak_second_packet_share",
+   "as_is"
+  ],
+  [
+   "inbound_packet_share",
+   "as_is"
+  ],
+  [
+   "inbound_byte_share",
+   "as_is"
+  ],
+  [
+   "udp_packet_share",
+   "as_is"
+  ],
+  [
+   "active_flows",
+   "log1p"
+  ],
+  [
+   "new_flow_share",
+   "as_is"
+  ],
+  [
+   "tcp_attempts_out",
+   "log1p"
+  ],
+  [
+   "tcp_reset_packet_share",
+   "as_is"
+  ],
+  [
+   "remote_hosts",
+   "log1p"
+  ],
+  [
+   "remote_ports_contacted",
+   "log1p"
+  ],
+  [
+   "remote_host_entropy_bits",
+   "as_is"
+  ],
+  [
+   "attempts_answered_share_1m",
+   "as_is"
+  ],
+  [
+   "attempts_out_unanswered_share",
+   "as_is"
+  ],
+  [
+   "attempts_out_refused_share",
+   "as_is"
+  ],
+  [
+   "syn_repeat_share",
+   "as_is"
+  ],
+  [
+   "one_way_peer_share",
+   "as_is"
+  ],
+  [
+   "attempt_targets_1m",
+   "log1p"
+  ],
+  [
+   "long_flow_share",
+   "as_is"
+  ],
+  [
+   "mean_ip_packet_bytes",
+   "log1p"
+  ],
+  [
+   "top_remote_packet_share",
+   "as_is"
+  ]
+ ],
+ "seeds": [
+  20261224,
+  20261225,
+  20261226
+ ],
+ "own": {
+  "methods": [
+   "robust",
+   "linear_reconstruction",
+   "isolation_forest",
+   "autoencoder"
+  ],
+  "train": "wednesday",
+  "test": "friday",
+  "groups": {
+   "development": "ACEGI",
+   "later": "BDFHJK"
+  },
+  "threshold": {
+   "blocks": 6,
+   "guardSeconds": 610,
+   "flagShare": 0.01
+  },
+  "forest": {
+   "n_estimators": 100,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "bootstrap": false
+  },
+  "autoencoder": {
+   "hidden": [
+    12,
+    4,
+    12
+   ],
+   "activation": "tanh",
+   "solver": "adam",
+   "learningRate": 0.001,
+   "batch": 64,
+   "l2": 0.0001,
+   "maxEpochs": 400,
+   "patience": 15,
+   "validationShare": 0.15,
+   "purgeWindows": 61
+  },
+  "linearComponents": 4
+ },
+ "labelled": {
+  "methods": [
+   "target_count",
+   "logistic",
+   "lightgbm"
+  ],
+  "trainComputers": "ACEGI",
+  "trainDay": "wednesday",
+  "testComputers": "BDFHJK",
+  "testDay": "friday",
+  "leftOutFamilies": [
+   "hakai",
+   "hide_and_seek",
+   "mirai",
+   "muhstik",
+   "torii"
+  ],
+  "trainStarts": [
+   1499265000,
+   1499275800
+  ],
+  "testStarts": [
+   1499437800,
+   1499448600
+  ],
+  "halfHoursAfterSeconds": [
+   0,
+   21600
+  ],
+  "positive": "a window with a packet of a flow the publisher calls malicious",
+  "lightgbm": {
+   "n_estimators": 400,
+   "learning_rate": 0.05,
+   "num_leaves": 15,
+   "min_child_samples": 40,
+   "reg_lambda": 1.0,
+   "colsample_bytree": 0.8,
+   "deterministic": true,
+   "force_col_wise": true
+  },
+  "earlyStopping": 30,
+  "logistic": {
+   "C": 1.0,
+   "max_iter": 2000
+  },
+  "multiClass": "not done: one recording for each family"
+ },
+ "score": {
+  "meanOverSeconds": 60,
+  "leastWindows": 3
+ },
+ "noticed": {
+  "windows": 3,
+  "sensitivity": [
+   1,
+   3,
+   6
+  ]
+ },
+ "clean": {
+  "halfHourSeconds": 1800,
+  "leastScores": 150,
+  "botSchedule": [
+   1499432520,
+   1499436120
+  ],
+  "botComputers": [
+   "B",
+   "C",
+   "D",
+   "F",
+   "G"
+  ]
+ },
+ "references": {
+  "own": "robust",
+  "labelled": "target_count"
+ },
+ "limits": {
+  "devices": 6,
+  "medianShare": 0.02,
+  "worstShare": 0.05,
+  "medianEpisodesPerHour": 2.0,
+  "spearman": 0.9,
+  "winShare": 0.6666666666666666,
+  "medianAucGain": 0.02,
+  "controlNoticedShare": 0.1,
+  "silentRuleNoticed": 0.8,
+  "silentRuleAlerts": 0.2
+ },
+ "extra": {
+  "K5b": "K5 again, over the control half hours without a flow labelled bot",
+  "A1": "autoencoder notices more than the linear reference and no less than the forest, with every seed",
+  "A2": "autoencoder marks no more clean half hours than the forest, any seed"
+ },
+ "attempts": "one setting for each method, one run; every seed is reported",
+ "independentMetrics": null,
+ "whyNull": "no independent labels: publisher labels on seen data, or made-up mixtures",
+ "evenIfItPasses": "no live use without independent labelled data and the user's decision",
+ "code": {
+  "three.py": "cb0cd625a752b44c92c2a986250f3b042a73f0f0a7eef24bd9da783563aa15e2",
+  "three_models.py": "7012b56773474835b970f405074f97a23d325b3c3d36e0742a18a60f1d624574",
+  "three_data.py": "f8a32a8801d558dfb779930dfe576aeda8c20e2404449ec1180175264699aec7",
+  "deviation2.py": "517932b3bdfb51dd76294b72b338e1f0232038419792716751fcde86ca06af56",
+  "deviation_mix.py": "a5ae41b9f3bf7c30cbfcb0a47794e7be153f09a63c81ce6022830f69fcff2a30"
+ },
+ "productCode": {
+  "ai_trial.py": "5f1a0de831c45a76f872bc1211b26707d106b641bcdbdf2205e94edb5ef9df0d",
+  "ai_trial_models.py": "083ad11068077e46593db3a90b8e26ba0ab5457811003164c89b23cd973e1d9d"
+ }
+}

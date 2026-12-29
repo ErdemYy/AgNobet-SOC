@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useSession } from "@/components/auth/session-provider";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 import type { ApiFailure } from "@/lib/api";
+import { endpointName } from "@/lib/command-center";
 import { detectionKind, getSignal, pick, signatureId, titleOf, type SignalDetail } from "@/lib/detections";
 import { EMPTY_FILTERS as INCIDENT_FILTERS, listIncidents, titleOf as incidentTitle } from "@/lib/incidents";
 import { useResource } from "../ui/use-resource";
@@ -203,7 +204,7 @@ export function SignalDetailDialog({
                     <details className="soc-evidence-record">
                       <summary className="font-mono text-[11px] text-muted">
                         <span className="text-fg">{formatDateTime(e.observed_at)}</span> · {e.engine}/{e.kind}<br />
-                        {e.src_ip}{e.src_port !== null ? `:${e.src_port}` : ""} → {e.dst_ip}{e.dst_port !== null ? `:${e.dst_port}` : ""}<br />
+                        {endpointName(e.src_ip, locale)}{e.src_port !== null ? `:${e.src_port}` : ""} → {endpointName(e.dst_ip, locale)}{e.dst_port !== null ? `:${e.dst_port}` : ""}<br />
                         {t.evidenceFile} {e.log_file}:{e.line_number} · {t.identifiers}
                       </summary>
                       <dl className="font-mono">

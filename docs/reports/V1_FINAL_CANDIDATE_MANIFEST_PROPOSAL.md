@@ -14,5 +14,5 @@
 | `excluded_files[]` | Repo dışı QA, secrets, credentials, canlı PCAP/yedek/rollback/cache, kişisel geçici kanıt ve lab kapsamı varsayılan hariç. `runtime_lease_worker.py` QA helper; testlerin paket rolü ayrı. |
 | `approval` / `rollback` | Onay sahibi, kapsam, tarih, ayrı kaynak ve yayın kararı; eski aday, restore, abort/uzlaştırma kanıtı. |
 
-Önerilen taban B checkpoint. C’den ürün kodu ve testleri inceleme listesine al. Platform/adapter/quota/lease kodunun final kaynakta yer alması ile ardışık özelliğin etkinleştirilmesi ayrı kararlar. Çalıştırma kapıları bu taslakla açılmaz. [92 yolun SHA-256 envanteri](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4p-master-19d57b37009444fa85ff4ac12ad839a4/overlay-inventory.json) · [Paket sözleşmesi](../../scripts/v1_local_release.py) · [Pilot kararı](V1_PHASE_4MA32_REAL_PILOT_DECISION.md)
+Önerilen taban B checkpoint. C’den ürün kodu ve testleri inceleme listesine al. Platform/adapter/quota/lease kodunun final kaynakta yer alması ile ardışık özelliğin etkinleştirilmesi ayrı kararlar. Çalıştırma kapıları bu taslakla açılmaz. 92 yolun SHA-256 envanteri (yerel dosya) · [Paket sözleşmesi](../../scripts/v1_local_release.py) · [Pilot kararı](V1_PHASE_4MA32_REAL_PILOT_DECISION.md)
 

@@ -1,0 +1,1420 @@
+{
+  "metricGate": {
+    "label_source": "independent",
+    "min_independent_captures": 2,
+    "min_negative_units": 30,
+    "min_positive_units": 30
+  },
+  "recorded": {
+    "fridayExtended": {
+      "evaluationWindows": 69,
+      "labels": "none_per_window",
+      "maxPackets": 4407,
+      "maxVisiblyDistinctSources": 4,
+      "schema": "agnobet-target-window-v1",
+      "sha256": "92d8453aeeb7728343db0e57de07bd8e011a5a7b3380e2ebf865fa0711bddfa9",
+      "status": "descriptive_only",
+      "windowSeconds": 5,
+      "windowsWithAtLeast20VisibleSources": 0
+    },
+    "shadow": {
+      "abstainedAmbiguous": 0,
+      "abstainedNegative": 0,
+      "abstainedPositive": 1,
+      "abstentionRate": 0.25,
+      "classCorrect": 0,
+      "classUndetermined": 2,
+      "classWrong": 0,
+      "confidentAmbiguous": 0,
+      "f1": null,
+      "fn": 2,
+      "fp": 0,
+      "metricBlockers": [
+        "label_source_excerpt_level",
+        "insufficient_positive_units",
+        "insufficient_negative_units"
+      ],
+      "metricGate": "NOT_MET",
+      "negativeUnits": 0,
+      "positiveUnits": 4,
+      "prAuc": null,
+      "prAucReason": "no_continuous_score",
+      "precision": null,
+      "recall": null,
+      "tn": 0,
+      "tp": 2,
+      "units": 4
+    },
+    "v1": {
+      "abstainedAmbiguous": 0,
+      "abstainedNegative": 0,
+      "abstainedPositive": 0,
+      "abstentionRate": 0.0,
+      "classCorrect": 0,
+      "classUndetermined": 0,
+      "classWrong": 2,
+      "confidentAmbiguous": 0,
+      "f1": null,
+      "fn": 2,
+      "fp": 0,
+      "metricBlockers": [
+        "label_source_excerpt_level",
+        "insufficient_positive_units",
+        "insufficient_negative_units"
+      ],
+      "metricGate": "NOT_MET",
+      "negativeUnits": 0,
+      "positiveUnits": 4,
+      "prAuc": null,
+      "prAucReason": "no_continuous_score",
+      "precision": null,
+      "recall": null,
+      "tn": 0,
+      "tp": 2,
+      "units": 4
+    },
+    "windows": [
+      {
+        "case": "dos",
+        "inputSha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4",
+        "label": "dos",
+        "labelSource": "excerpt_level_cicids2017_schedule",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "unknown",
+          "disposition": "no_candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 1.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 17,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": false,
+              "observed": 0.1049,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 1,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "none",
+          "flood_class": "none",
+          "inbound_packets": 162,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 71,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 162,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [],
+          "sensor_health": "unknown",
+          "start": 1499259180,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 9,
+          "syn_raw": 17,
+          "syn_repeats": 4,
+          "syn_unique_tuples": 13,
+          "top_source_packets": 162,
+          "top_source_syn_raw": 17,
+          "top_source_syn_unique": 13,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 1
+        },
+        "status": "evaluated",
+        "unit": "recorded_target_window",
+        "v1": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "flood_class": "none"
+        }
+      },
+      {
+        "case": "dos",
+        "inputSha256": "8fa08805822298763fb07480c454f75cb08f65715cdd89ece6a5a441c7f3acf4",
+        "label": "dos",
+        "labelSource": "excerpt_level_cicids2017_schedule",
+        "shadow": {
+          "complete_window": false,
+          "coverage": "unknown",
+          "disposition": "abstain",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 1.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 14,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": false,
+              "observed": 0.1707,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 1,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "none",
+          "flood_class": "none",
+          "inbound_packets": 82,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 5.0,
+          "order_regressions": 0,
+          "outbound_packets": 20,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 82,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [
+            "partial_window"
+          ],
+          "sensor_health": "unknown",
+          "start": 1499259190,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 6,
+          "syn_raw": 14,
+          "syn_repeats": 6,
+          "syn_unique_tuples": 8,
+          "top_source_packets": 82,
+          "top_source_syn_raw": 14,
+          "top_source_syn_unique": 8,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 1
+        },
+        "status": "evaluated",
+        "unit": "recorded_target_window",
+        "v1": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "flood_class": "none"
+        }
+      },
+      {
+        "case": "ddos",
+        "inputSha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974",
+        "label": "ddos",
+        "labelSource": "excerpt_level_cicids2017_schedule",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "unknown",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 0.9952,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 834,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": false,
+              "observed": 0.1234,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 2,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "rate_and_distinct_attempts",
+          "flood_class": "flood_unattributed",
+          "inbound_packets": 6756,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 4484,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 6756,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [
+            "nat_may_hide_senders",
+            "handshakes_answered"
+          ],
+          "sensor_health": "unknown",
+          "start": 1499453820,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 832,
+          "syn_raw": 834,
+          "syn_repeats": 2,
+          "syn_unique_tuples": 832,
+          "top_source_packets": 6716,
+          "top_source_syn_raw": 830,
+          "top_source_syn_unique": 830,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 2
+        },
+        "status": "evaluated",
+        "unit": "recorded_target_window",
+        "v1": {
+          "detectors": [
+            "single_source_flood"
+          ],
+          "disposition": "candidate",
+          "flood_class": "dos",
+          "qualityOk": true
+        }
+      },
+      {
+        "case": "ddos",
+        "inputSha256": "c9890ffa24ffe7e19416d174db556947e86eb69ad957011de0ae589534e7d974",
+        "label": "ddos",
+        "labelSource": "excerpt_level_cicids2017_schedule",
+        "shadow": {
+          "complete_window": false,
+          "coverage": "unknown",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 1.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 441,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": false,
+              "observed": 0.1298,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 1,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "rate_and_distinct_attempts",
+          "flood_class": "flood_unattributed",
+          "inbound_packets": 3398,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 5.0,
+          "order_regressions": 0,
+          "outbound_packets": 2395,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 3398,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [
+            "nat_may_hide_senders",
+            "handshakes_answered"
+          ],
+          "sensor_health": "unknown",
+          "start": 1499453830,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 441,
+          "syn_raw": 441,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 441,
+          "top_source_packets": 3394,
+          "top_source_syn_raw": 441,
+          "top_source_syn_unique": 441,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 2
+        },
+        "status": "evaluated",
+        "unit": "recorded_target_window",
+        "v1": {
+          "detectors": [
+            "single_source_flood"
+          ],
+          "disposition": "candidate",
+          "flood_class": "dos",
+          "qualityOk": true
+        }
+      }
+    ]
+  },
+  "schema": "agnobet-detect01a-flood-benchmark-v1",
+  "synthetic": {
+    "scenarios": [
+      {
+        "attribution": "declared_independent",
+        "coverage": "both_directions",
+        "inputSha256": "8bc0c650541f949895682ec1361495f4f2c737b0e7695e66f582dbc23c2becc0",
+        "label": "dos",
+        "labelSource": "constructed",
+        "name": "dos_syn_distinct",
+        "note": "One declared sender, 2,400 SYN with distinct source ports.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 1.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 2400,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": true,
+              "observed": 1.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 1,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "rate_and_distinct_attempts",
+          "flood_class": "dos",
+          "inbound_packets": 2400,
+          "incomplete_headers": 0,
+          "independent_sources": 1,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 2400,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 2400,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 2400,
+          "top_source_packets": 2400,
+          "top_source_syn_raw": 2400,
+          "top_source_syn_unique": 2400,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 1
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [
+            "single_source_flood"
+          ],
+          "disposition": "candidate",
+          "flood_class": "dos",
+          "qualityOk": true
+        }
+      },
+      {
+        "attribution": "declared_independent",
+        "coverage": "both_directions",
+        "inputSha256": "432ecc408e64e66746d8aa368c1d537dfa00badc1a3c24d93978baa720f9edd1",
+        "label": "dos",
+        "labelSource": "constructed",
+        "name": "dos_syn_repeated",
+        "note": "One declared sender repeats one SYN tuple 2,400 times.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 1.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 2400,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": true,
+              "observed": 1.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 1,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "rate_with_repeated_syn",
+          "flood_class": "dos",
+          "inbound_packets": 2400,
+          "incomplete_headers": 0,
+          "independent_sources": 1,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 2400,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 2400,
+          "syn_repeats": 2399,
+          "syn_unique_tuples": 1,
+          "top_source_packets": 2400,
+          "top_source_syn_raw": 2400,
+          "top_source_syn_unique": 1,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 1
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [
+            "single_source_flood"
+          ],
+          "disposition": "candidate",
+          "flood_class": "dos",
+          "qualityOk": true
+        }
+      },
+      {
+        "attribution": "unverified",
+        "coverage": "both_directions",
+        "inputSha256": "cc18a0836d244f9534d04bfd5e5ad0f2ba01dbf8dad2084250f35bb64f3254d7",
+        "label": "ddos",
+        "labelSource": "constructed",
+        "name": "ddos_syn_32",
+        "note": "32 visible sources, 3,840 SYN.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": true,
+              "observed": 0.0312,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": true,
+              "observed": 3840,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": true,
+              "observed": 1.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": true,
+              "observed": 32,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "four_distributed_conditions",
+          "flood_class": "ddos",
+          "inbound_packets": 3840,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 3840,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [
+            "visible_sources_may_be_spoofed"
+          ],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 3840,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 3840,
+          "top_source_packets": 120,
+          "top_source_syn_raw": 120,
+          "top_source_syn_unique": 120,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 32
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [
+            "distributed_flood"
+          ],
+          "disposition": "candidate",
+          "flood_class": "ddos",
+          "qualityOk": true
+        }
+      },
+      {
+        "attribution": "unverified",
+        "coverage": "both_directions",
+        "inputSha256": "f41f19fac544b352489f443f3aac57a53b4b61ca4ad12e247edafc420db02db2",
+        "label": "ddos",
+        "labelSource": "constructed",
+        "name": "ddos_udp_unsolicited",
+        "note": "32 visible sources, 3,840 UDP, no request in a declared two-way record.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": true,
+              "observed": 0.0312,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": true,
+              "observed": 3840,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": true,
+              "observed": 1.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": true,
+              "observed": 32,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "four_distributed_conditions",
+          "flood_class": "ddos",
+          "inbound_packets": 3840,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 0,
+            "UDP": 3840,
+            "other": 0
+          },
+          "reasons": [
+            "visible_sources_may_be_spoofed"
+          ],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 0,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 0,
+          "top_source_packets": 120,
+          "top_source_syn_raw": 0,
+          "top_source_syn_unique": 0,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 3840,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 32
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [
+            "distributed_flood"
+          ],
+          "disposition": "candidate",
+          "flood_class": "ddos",
+          "qualityOk": true
+        }
+      },
+      {
+        "attribution": "unverified",
+        "coverage": "incomplete",
+        "inputSha256": "cc49c2bf341066d0ba54527f457e1626d67c8d314476c371938fd5b3dfdaad97",
+        "label": "ambiguous",
+        "labelSource": "constructed",
+        "name": "udp_replies_missing_requests",
+        "note": "3,200 UDP replies whose requests were removed. Cannot be labelled.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "incomplete",
+          "disposition": "abstain",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 0.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 0,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": false,
+              "observed": 0.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 0,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "none",
+          "flood_class": "none",
+          "inbound_packets": 3200,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 0,
+            "UDP": 3200,
+            "other": 0
+          },
+          "reasons": [
+            "udp_direction_unverified"
+          ],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 0,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 0,
+          "top_source_packets": 100,
+          "top_source_syn_raw": 0,
+          "top_source_syn_unique": 0,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 3200,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 32
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [
+            "distributed_flood"
+          ],
+          "disposition": "candidate",
+          "flood_class": "ddos",
+          "qualityOk": true
+        }
+      },
+      {
+        "attribution": "unverified",
+        "coverage": "both_directions",
+        "inputSha256": "3a6760385bf7af40b73c94e7dfef23ac23ba60b49c1df8e60ae5247e89299b11",
+        "label": "benign",
+        "labelSource": "constructed",
+        "name": "udp_download_requested",
+        "note": "3,200 UDP replies after matching requests.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "no_candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 0.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 0,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": false,
+              "observed": 0.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 0,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "none",
+          "flood_class": "none",
+          "inbound_packets": 3200,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 0,
+            "UDP": 3200,
+            "other": 0
+          },
+          "reasons": [],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 0,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 0,
+          "top_source_packets": 100,
+          "top_source_syn_raw": 0,
+          "top_source_syn_unique": 0,
+          "udp_prior_reverse": 3200,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 32
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "flood_class": "none"
+        }
+      },
+      {
+        "attribution": "unverified",
+        "coverage": "both_directions",
+        "inputSha256": "07ad943fae0f1fa7aa5d4d5280b4b29bdfa83c79761d589381e1e75a6dfb9840",
+        "label": "ddos",
+        "labelSource": "constructed",
+        "name": "udp_unrelated_reverse_port",
+        "note": "Earlier contact on another port. The inbound tuples were never requested.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": true,
+              "observed": 0.0312,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": true,
+              "observed": 3200,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": true,
+              "observed": 1.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": true,
+              "observed": 32,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "four_distributed_conditions",
+          "flood_class": "ddos",
+          "inbound_packets": 3200,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 0,
+            "UDP": 3200,
+            "other": 0
+          },
+          "reasons": [
+            "visible_sources_may_be_spoofed"
+          ],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 0,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 0,
+          "top_source_packets": 100,
+          "top_source_syn_raw": 0,
+          "top_source_syn_unique": 0,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 3200,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 32
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "flood_class": "none"
+        }
+      },
+      {
+        "attribution": "unverified",
+        "coverage": "both_directions",
+        "inputSha256": "a821e0b9cbd8ff2932181b9a180c4c02003eaa7e302660472275544ec5a4423a",
+        "label": "ddos",
+        "labelSource": "constructed",
+        "name": "ddos_behind_nat",
+        "note": "32 senders by construction, one visible address after NAT.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 1.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": true,
+              "observed": 3200,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": true,
+              "observed": 1.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 1,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "rate_and_distinct_attempts",
+          "flood_class": "flood_unattributed",
+          "inbound_packets": 3200,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 3200,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [
+            "nat_may_hide_senders"
+          ],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 3200,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 3200,
+          "top_source_packets": 3200,
+          "top_source_syn_raw": 3200,
+          "top_source_syn_unique": 3200,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 1
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [
+            "single_source_flood"
+          ],
+          "disposition": "candidate",
+          "flood_class": "dos",
+          "qualityOk": true
+        }
+      },
+      {
+        "attribution": "declared_independent",
+        "coverage": "both_directions",
+        "inputSha256": "7a64e46789ddd0b5837001cb124af0744d6174953a3c6667859c8bfddf262294",
+        "label": "benign",
+        "labelSource": "constructed",
+        "name": "tcp_bulk_transfer",
+        "note": "One established connection carries 6,000 data segments.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "no_candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 0.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 0,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": false,
+              "observed": 0.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 0,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "none",
+          "flood_class": "none",
+          "inbound_packets": 6000,
+          "incomplete_headers": 0,
+          "independent_sources": 1,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 6000,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 0,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 0,
+          "top_source_packets": 6000,
+          "top_source_syn_raw": 0,
+          "top_source_syn_unique": 0,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 1
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "flood_class": "none"
+        }
+      },
+      {
+        "attribution": "unverified",
+        "coverage": "both_directions",
+        "inputSha256": "400f76c5ff9b0c3c915e827fc16d6beae93f6b55d681ddc45e3b38fec9eccfeb",
+        "label": "benign",
+        "labelSource": "constructed",
+        "name": "flash_crowd_answered",
+        "note": "300 clients, 3,600 answered handshakes followed by data.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "no_candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": true,
+              "observed": 0.0033,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": true,
+              "observed": 3600,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": false,
+              "observed": 0.3333,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": true,
+              "observed": 300,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "none",
+          "flood_class": "none",
+          "inbound_packets": 10800,
+          "incomplete_headers": 0,
+          "independent_sources": null,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 3600,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 10800,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 3600,
+          "syn_raw": 3600,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 3600,
+          "top_source_packets": 36,
+          "top_source_syn_raw": 12,
+          "top_source_syn_unique": 12,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 300
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "flood_class": "none"
+        }
+      },
+      {
+        "attribution": "declared_independent",
+        "coverage": "both_directions",
+        "inputSha256": "f5037ad23b2787db8191e45ff95c93a268bd77efd9070ffc3557daa8c341e636",
+        "label": "dos",
+        "labelSource": "constructed",
+        "name": "icmp_single_source",
+        "note": "One declared sender, 12,000 ICMP packets. Record starts 1 s earlier.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 1.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": true,
+              "observed": 12000,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": true,
+              "observed": 1.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 1,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "icmp_rate",
+          "flood_class": "dos",
+          "inbound_packets": 12000,
+          "incomplete_headers": 0,
+          "independent_sources": 1,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 12000,
+            "TCP": 0,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 0,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 0,
+          "top_source_packets": 12000,
+          "top_source_syn_raw": 0,
+          "top_source_syn_unique": 0,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 1
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [],
+          "disposition": "abstain",
+          "flood_class": "none",
+          "reasons": [
+            "conversation_history_warmup"
+          ]
+        }
+      },
+      {
+        "attribution": "declared_independent",
+        "coverage": "both_directions",
+        "inputSha256": "bdaff90a2debd81cd66bbb171935c9241105f42416e9f4a13735f12b57e57137",
+        "label": "dos",
+        "labelSource": "constructed",
+        "name": "icmp_single_source_warm",
+        "note": "Same 12,000 ICMP packets after 40 s of unrelated history.",
+        "shadow": {
+          "complete_window": true,
+          "coverage": "both_directions",
+          "disposition": "candidate",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 1.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": true,
+              "observed": 12000,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": true,
+              "observed": 1.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 1,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "icmp_rate",
+          "flood_class": "dos",
+          "inbound_packets": 12000,
+          "incomplete_headers": 0,
+          "independent_sources": 1,
+          "observed_seconds": 10,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 12000,
+            "TCP": 0,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 0,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 0,
+          "top_source_packets": 12000,
+          "top_source_syn_raw": 0,
+          "top_source_syn_unique": 0,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 1
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [
+            "udp_icmp_flood"
+          ],
+          "disposition": "candidate",
+          "flood_class": "flood_unattributed",
+          "qualityOk": true
+        }
+      },
+      {
+        "attribution": "declared_independent",
+        "coverage": "both_directions",
+        "inputSha256": "9e403690281540cc8043603cf2dacd67ca16eb842b49389382c3396d31e79d35",
+        "label": "dos",
+        "labelSource": "constructed",
+        "name": "dos_truncated_record",
+        "note": "Recording stops 3 s into a 700-SYN burst.",
+        "shadow": {
+          "complete_window": false,
+          "coverage": "both_directions",
+          "disposition": "abstain",
+          "distributed": {
+            "top_source_share": {
+              "met": false,
+              "observed": 1.0,
+              "threshold": 0.5
+            },
+            "unsolicited_packets": {
+              "met": false,
+              "observed": 700,
+              "threshold": 3000
+            },
+            "unsolicited_share": {
+              "met": true,
+              "observed": 1.0,
+              "threshold": 0.6
+            },
+            "visible_sources": {
+              "met": false,
+              "observed": 1,
+              "threshold": 20
+            }
+          },
+          "evidence_level": "none",
+          "flood_class": "none",
+          "inbound_packets": 700,
+          "incomplete_headers": 0,
+          "independent_sources": 1,
+          "observed_seconds": 3.0,
+          "order_regressions": 0,
+          "outbound_packets": 0,
+          "protocol_packets": {
+            "ICMP": 0,
+            "TCP": 700,
+            "UDP": 0,
+            "other": 0
+          },
+          "reasons": [
+            "partial_window"
+          ],
+          "sensor_health": "unknown",
+          "start": 1700000000,
+          "state_capacity_hit": false,
+          "syn_answered_tuples": 0,
+          "syn_raw": 700,
+          "syn_repeats": 0,
+          "syn_unique_tuples": 700,
+          "top_source_packets": 700,
+          "top_source_syn_raw": 700,
+          "top_source_syn_unique": 700,
+          "udp_prior_reverse": 0,
+          "udp_unmatched": 0,
+          "verification": "requires_independent_confirmation",
+          "verified_alarm": false,
+          "visible_sources": 1
+        },
+        "unit": "synthetic_target_window",
+        "v1": {
+          "detectors": [],
+          "disposition": "no_candidate",
+          "flood_class": "none"
+        }
+      }
+    ],
+    "shadow": {
+      "abstainedAmbiguous": 1,
+      "abstainedNegative": 0,
+      "abstainedPositive": 1,
+      "abstentionRate": 0.1538,
+      "classCorrect": 7,
+      "classUndetermined": 1,
+      "classWrong": 0,
+      "confidentAmbiguous": 0,
+      "f1": null,
+      "fn": 1,
+      "fp": 0,
+      "metricBlockers": [
+        "label_source_constructed",
+        "insufficient_positive_units",
+        "insufficient_negative_units"
+      ],
+      "metricGate": "NOT_MET",
+      "negativeUnits": 3,
+      "positiveUnits": 9,
+      "prAuc": null,
+      "prAucReason": "no_continuous_score",
+      "precision": null,
+      "recall": null,
+      "tn": 3,
+      "tp": 8,
+      "units": 13
+    },
+    "v1": {
+      "abstainedAmbiguous": 0,
+      "abstainedNegative": 0,
+      "abstainedPositive": 1,
+      "abstentionRate": 0.0769,
+      "classCorrect": 4,
+      "classUndetermined": 1,
+      "classWrong": 1,
+      "confidentAmbiguous": 1,
+      "f1": null,
+      "fn": 3,
+      "fp": 0,
+      "metricBlockers": [
+        "label_source_constructed",
+        "insufficient_positive_units",
+        "insufficient_negative_units"
+      ],
+      "metricGate": "NOT_MET",
+      "negativeUnits": 3,
+      "positiveUnits": 9,
+      "prAuc": null,
+      "prAucReason": "no_continuous_score",
+      "precision": null,
+      "recall": null,
+      "tn": 3,
+      "tp": 6,
+      "units": 13
+    }
+  },
+  "thresholds": {
+    "dist_packets": 3000,
+    "dist_sources": 20,
+    "dist_top_share": 0.5,
+    "dist_unsolicited_share": 0.6,
+    "icmp_pps": 1000,
+    "protocol_share": 0.8,
+    "reply_ratio": 0.02,
+    "seconds": 10,
+    "single_attempts": 100,
+    "single_packets": 2000,
+    "udp_pps": 5000
+  },
+  "unit": "target_window_10s"
+}

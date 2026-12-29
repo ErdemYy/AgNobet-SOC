@@ -61,10 +61,12 @@ def _now():
 
 
 def _sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
+    """One small buffer for the whole file, whatever its size."""
+    digest, buffer = hashlib.sha256(), bytearray(1 << 17)
+    view = memoryview(buffer)
+    with open(path, "rb", buffering=0) as fh:
+        while size := fh.readinto(buffer):
+            digest.update(view[:size])
     return digest.hexdigest()
 
 

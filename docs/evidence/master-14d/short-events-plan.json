@@ -1,0 +1,11 @@
+{
+ "schema": "agnobet-short-events-plan-v1",
+ "written": "2026-12-28, after the mixtures were being laid and before any score of them was looked at",
+ "data": "Friday office half hours of 11 computers (seen in MASTER-09 and 13) with five pieces of a real infection each (10, 30 or 60 seconds, five families). Seen recordings: development only, whatever comes out.",
+ "same": "The 10-second scores are the same in every column. Each way has its own threshold: at most 1 % of ordinary Wednesday scores that the scoring model had not seen.",
+ "ways": ["single_10s", "mean_30s", "mean_60s (what the product does)", "fading_mean (half weight after 20 s)", "sudden_change (against the median of the ten minutes before)", "two_of_three", "several_scales (largest of 10/30/60 s means, each over its own limit)"],
+ "noticed": "A mark between the event's first window and 60 seconds after its end that the same half hour without the event does not have there. Events with fewer than five packets are left out and counted.",
+ "chosenBy": "The five development computers (A C E G I). The six later ones (B D F H J K) repeat the look once, without any change.",
+ "better": "A way is called better than the product's minute for a model only when, on both groups of computers, it notices at least 0.10 more of the 10-second events and its false events per hour are at most 1.0 more than the minute's.",
+ "afterwards": "Nothing in the product changes by this look. A way that is better becomes a candidate for a new, unseen recording."
+}

@@ -69,7 +69,7 @@ describe("MeasurementPanel", () => {
     expect(await screen.findByTestId("measurement-empty")).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole("option", { name: "Wi-Fi · Intel" })).toBeInTheDocument());
     const form = within(screen.getByTestId("consent-form"));
-    fireEvent.change(form.getByLabelText("Wi-Fi adapter"), { target: { value: "GUID-1" } });
+    fireEvent.change(form.getByLabelText("Wi-Fi network connection"), { target: { value: "GUID-1" } });
     fireEvent.change(form.getByLabelText("Scope: owned devices, network, purpose"), { target: { value: "own laptop, home Wi-Fi" } });
     expect(form.getByTestId("consent-create")).toBeDisabled();
     fireEvent.click(form.getByTestId("consent-confirm"));
@@ -89,7 +89,7 @@ describe("MeasurementPanel", () => {
     const row = await screen.findByTestId("measurement-row");
     expect(row).toHaveAttribute("data-gate", "shadow_ready");
     expect(row).toHaveTextContent("effective_windows_below_300_after_dependence");
-    expect(screen.getByTestId("measurement-results")).toHaveTextContent("Kapı yalnız ayrı ve kullanıcı onaylı");
+    expect(screen.getByTestId("measurement-results")).toHaveTextContent("Kabul durumu yalnız ayrı ve kullanıcı onaylı");
     expect(screen.queryByTestId("consent-form")).toBeNull();
     expect(screen.queryByTestId("consent-list")).toBeNull();
   });

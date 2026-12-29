@@ -3,6 +3,7 @@
 import { useId, useSyncExternalStore } from "react";
 
 import { ENGINES, EVENT_KINDS, hasActiveFilters, EMPTY_FILTERS, type EventFilters } from "@/lib/telemetry";
+import { fromControl, LOCAL_CLOCK, toControl } from "@/lib/clock-zone";
 import { utcInputToIso, validUtcRange } from "@/lib/utc-range";
 
 import { labelOf, type TelemetryLabels } from "./shared";
@@ -67,7 +68,7 @@ export function EventFiltersForm({
           <option value="">{t.all}</option>
           {ENGINES.map((engine) => (
             <option key={engine} value={engine}>
-              {labelOf(labels.engines, engine)}
+              {labelOf(labels.engines, engine, labels.unknownValue)}
             </option>
           ))}
         </select>
@@ -99,7 +100,7 @@ export function EventFiltersForm({
           <option value="">{t.all}</option>
           {EVENT_KINDS.map((kind) => (
             <option key={kind} value={kind}>
-              {labelOf(labels.kinds, kind)}
+              {labelOf(labels.kinds, kind, labels.unknownValue)}
             </option>
           ))}
         </select>
@@ -107,7 +108,7 @@ export function EventFiltersForm({
       {(["since", "until"] as const).map(key => {
         const id = `${uid}-${key}`;
         const bound = filters[key];
-        const input = bound.endsWith("Z") && validUtcRange({ since: bound, until: "" }) ? bound.slice(0, -1) : "";
+        const input = bound.endsWith("Z") && validUtcRange({ since: bound, until: "" }) ? toControl(bound.slice(0, -1)) : "";
         return <Control key={key} id={id} label={t[key]}>
           <input
             id={id}
@@ -117,9 +118,9 @@ export function EventFiltersForm({
             className={CONTROL}
             value={input}
             aria-describedby={`${uid}-time-hint`}
-            onChange={(e) => set(key, utcInputToIso(e.target.value) ?? e.target.value)}
+            onChange={(e) => { const v = fromControl(e.target.value); set(key, utcInputToIso(v) ?? v); }}
           />
-          {display && input && <p className="mt-1 text-xs text-muted">
+          {display && input && !LOCAL_CLOCK && <p className="mt-1 text-xs text-muted">
             {t.localTime} · {display.format(new Date(bound))} ({zone})
           </p>}
         </Control>;

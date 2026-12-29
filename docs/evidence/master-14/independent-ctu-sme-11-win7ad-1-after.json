@@ -1,0 +1,132 @@
+{
+ "schema": "agnobet-independent-after-v1",
+ "id": "ctu-sme-11-win7ad-1",
+ "shifts": 1000,
+ "seed": 20261227,
+ "note": "Whole recording. Description only; the single result and its decisions stand.",
+ "hours": 167.97,
+ "alerts": 146,
+ "alertsByDetector": {
+  "auth_abuse_rate": 1,
+  "beacon_periodicity": 127,
+  "dns_anomaly": 8,
+  "portscan_behavior": 10
+ },
+ "evidenceSeconds": {
+  "median": 1822,
+  "longest": 27104
+ },
+ "episodeSeconds": {
+  "median": 10,
+  "longest": 2200
+ },
+ "spokenDuringTheAttack": {
+  "noticed": 2,
+  "ofEpisodes": 22,
+  "byChanceMean": 0.71,
+  "shareOfShiftsAtLeastAsGood": 0.12
+ },
+ "spokenByKind": {
+  "From_malicious-To_benign-Human_attacks": [
+   1,
+   8
+  ],
+  "From_malicious-To_malicious-Malware_C2-Trickbot": [
+   1,
+   2
+  ],
+  "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": [
+   0,
+   12
+  ]
+ },
+ "attackInsideTheEvidence": {
+  "noticed": 21,
+  "ofEpisodes": 22,
+  "byChanceMean": 8.28,
+  "shareOfShiftsAtLeastAsGood": 0.019
+ },
+ "modelsBesideTheMoment": [
+  {
+   "model": "lightgbm",
+   "seed": 20261224,
+   "episodes": 22,
+   "both": 2,
+   "onlyModel": 0,
+   "onlyRules": 0,
+   "neither": 20
+  },
+  {
+   "model": "lightgbm",
+   "seed": 20261225,
+   "episodes": 22,
+   "both": 1,
+   "onlyModel": 0,
+   "onlyRules": 1,
+   "neither": 20
+  },
+  {
+   "model": "lightgbm",
+   "seed": 20261226,
+   "episodes": 22,
+   "both": 2,
+   "onlyModel": 0,
+   "onlyRules": 0,
+   "neither": 20
+  },
+  {
+   "model": "isolation_forest",
+   "seed": 20261224,
+   "episodes": 14,
+   "both": 1,
+   "onlyModel": 0,
+   "onlyRules": 0,
+   "neither": 13
+  },
+  {
+   "model": "isolation_forest",
+   "seed": 20261225,
+   "episodes": 14,
+   "both": 1,
+   "onlyModel": 0,
+   "onlyRules": 0,
+   "neither": 13
+  },
+  {
+   "model": "isolation_forest",
+   "seed": 20261226,
+   "episodes": 14,
+   "both": 1,
+   "onlyModel": 0,
+   "onlyRules": 0,
+   "neither": 13
+  },
+  {
+   "model": "autoencoder",
+   "seed": 20261224,
+   "episodes": 14,
+   "both": 0,
+   "onlyModel": 0,
+   "onlyRules": 1,
+   "neither": 13
+  },
+  {
+   "model": "autoencoder",
+   "seed": 20261225,
+   "episodes": 14,
+   "both": 0,
+   "onlyModel": 0,
+   "onlyRules": 1,
+   "neither": 13
+  },
+  {
+   "model": "autoencoder",
+   "seed": 20261226,
+   "episodes": 14,
+   "both": 0,
+   "onlyModel": 0,
+   "onlyRules": 1,
+   "neither": 13
+  }
+ ]
+}

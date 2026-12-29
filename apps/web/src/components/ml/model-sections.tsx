@@ -198,7 +198,7 @@ export function BaselinesSection({ evals, labels }: { evals: EvaluationItem[]; l
   if (base) {
     const known = BASELINE_KEYS.filter((k) => base[k]);
     const extra = Object.keys(base).filter((k) => !(BASELINE_KEYS as readonly string[]).includes(k));
-    for (const k of [...known, ...extra]) rows.push({ key: k, name: labelFor(t.names, k), data: base[k]!, self: false });
+    for (const k of [...known, ...extra]) rows.push({ key: k, name: labelFor(t.names, k, k), data: base[k]!, self: false });
   }
   const columns: Column<BaselineRow>[] = [
     { key: "method", header: t.columns.method, cell: (r) => <span className={`text-right md:text-left ${r.self ? "font-medium text-fg" : ""}`}>{r.name}</span> },
@@ -251,7 +251,7 @@ export function GatesSection({ model, labels }: { model: ModelDetail; labels: Ml
   type Row = { key: string; check: GateCheck };
   const rows: Row[] = Object.entries(model.gate_checks).map(([key, check]) => ({ key, check }));
   const columns: Column<Row>[] = [
-    { key: "check", header: t.columns.check, cell: (r) => <span className="text-right md:text-left">{labelFor(t.names, r.key)}</span> },
+    { key: "check", header: t.columns.check, cell: (r) => <span className="text-right md:text-left">{labelFor(t.names, r.key, r.key)}</span> },
     {
       key: "value",
       header: t.columns.value,
@@ -342,7 +342,7 @@ export function BlockersSection({ model, labels }: { model: ModelDetail; labels:
           {model.activation_blockers.map((b) => (
             <li key={b} data-testid="blocker" data-code={b}>
               <Notice tone="warning" live={false}>
-                {labelFor(labels.blockers, b)}
+                {labelFor(labels.blockers, b, labels.unknownValue)}
               </Notice>
             </li>
           ))}
@@ -358,13 +358,13 @@ export function EventsSection({ model, labels }: { model: ModelDetail; labels: M
   const t = labels.detail.events;
   const columns: Column<ModelEvent>[] = [
     { key: "when", header: t.columns.when, className: "font-mono text-xs", cell: (e) => <span className="md:whitespace-nowrap">{formatDateTime(e.occurred_at)}</span> },
-    { key: "actor", header: t.columns.actor, className: "text-xs", cell: (e) => <span>{labelFor(t.actors, e.actor_type)}</span> },
-    { key: "action", header: t.columns.action, className: "text-xs", cell: (e) => <span data-testid="event-action">{labelFor(t.actions, e.action)}</span> },
+    { key: "actor", header: t.columns.actor, className: "text-xs", cell: (e) => <span>{labelFor(t.actors, e.actor_type, labels.unknownValue)}</span> },
+    { key: "action", header: t.columns.action, className: "text-xs", cell: (e) => <span data-testid="event-action">{labelFor(t.actions, e.action, labels.unknownValue)}</span> },
     {
       key: "transition",
       header: t.columns.transition,
       className: "font-mono text-xs",
-      cell: (e) => <span>{`${e.from_status ? labelFor(labels.modelStatus, e.from_status) : "—"} → ${e.to_status ? labelFor(labels.modelStatus, e.to_status) : "—"}`}</span>,
+      cell: (e) => <span>{`${e.from_status ? labelFor(labels.modelStatus, e.from_status, labels.unknownValue) : "—"} → ${e.to_status ? labelFor(labels.modelStatus, e.to_status, labels.unknownValue) : "—"}`}</span>,
     },
     { key: "reason", header: t.columns.reason, className: "text-xs", cell: (e) => <span className="min-w-0 text-right [overflow-wrap:anywhere] md:text-left">{e.reason ?? "—"}</span> },
   ];

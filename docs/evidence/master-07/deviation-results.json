@@ -1,0 +1,1036 @@
+{
+ "schema": "agnobet-deviation-result-v1",
+ "id": "m07-deviation-1",
+ "planSha256": "cdcedfa69d2fe7a00a9cbc319ba71ea6598e493c54f644db32b8ba7cdbb35740",
+ "use": "development; seen recordings; no validation",
+ "library": {
+  "scikit-learn": "1.9.1",
+  "python": "3.12.16"
+ },
+ "decision": {
+  "devicesEvaluated": 11,
+  "K1": true,
+  "K2_robust": {
+   "met": true,
+   "medianShare": 0.0077,
+   "worstShare": 0.03254,
+   "medianEpisodesPerHour": 1.369
+  },
+  "K2_isolation_forest": {
+   "met": false,
+   "medianShare": 0.02507,
+   "worstShare": 0.15723,
+   "medianEpisodesPerHour": 3.539
+  },
+  "K3": {
+   "met": true,
+   "worstSpearman": 0.9245
+  },
+  "K4": {
+   "met": true,
+   "wins": 9,
+   "medianAucGain": 0.06816
+  },
+  "robust": "USABLE_REFERENCE",
+  "isolation_forest": "REJECTED_LOAD"
+ },
+ "devices": [
+  {
+   "device": "A",
+   "windows": {
+    "wednesday": 2923,
+    "friday": 2800,
+    "train": 1974,
+    "calibration": 789,
+    "test": 2700
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 7,
+     "ip_length_missing": 93
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 10,
+     "ip_length_missing": 88
+    }
+   },
+   "fridayCoverage": 0.9665,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-A-0e8898d03e99.json",
+     "sha256": "0e8898d03e99db8763e68713ad688607a80252049ba6a6bc581b4042e6f24bc3",
+     "bytes": 1522,
+     "threshold": 10.89470690363227,
+     "trainSeconds": 0.025,
+     "judged": 2700,
+     "tooFewInputs": 0,
+     "flagged": 9,
+     "flaggedShare": 0.00333,
+     "episodes": 9,
+     "episodesPerHour": 1.118,
+     "windowsPerEpisode": 1.0,
+     "scores": {
+      "p05": 0.88971,
+      "p50": 1.93594,
+      "p95": 10.3156,
+      "max": 14.58191
+     },
+     "aucOwnAgainstOtherDevices": 0.90817
+    },
+    "isolation_forest": {
+     "file": "isolation-A-dd336027ced9.json",
+     "sha256": "dd336027ced98a6af2653a1e428e82ee18bcef399adc37f262e14016ca309a28",
+     "bytes": 252836,
+     "threshold": 0.6408147866281986,
+     "trainSeconds": 3.55,
+     "largestScoreGap": 1.1102230246251565e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 10748,
+     "judged": 2700,
+     "tooFewInputs": 0,
+     "flagged": 0,
+     "flaggedShare": 0.0,
+     "episodes": 0,
+     "episodesPerHour": 0.0,
+     "windowsPerEpisode": null,
+     "scores": {
+      "p05": 0.40553,
+      "p50": 0.44966,
+      "p95": 0.56516,
+      "max": 0.64071
+     },
+     "aucOwnAgainstOtherDevices": 0.98423,
+     "seedSpearman": [
+      0.9521,
+      0.9551
+     ]
+    }
+   },
+   "contrastWindows": 20179
+  },
+  {
+   "device": "B",
+   "windows": {
+    "wednesday": 1860,
+    "friday": 2147,
+    "train": 1298,
+    "calibration": 517,
+    "test": 2135
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 3
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 10
+    }
+   },
+   "fridayCoverage": 0.7424,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-B-c37ae16677a1.json",
+     "sha256": "c37ae16677a10d561c6347d56164e514d69753f4679addec4599a84ec2db94d0",
+     "bytes": 1439,
+     "threshold": 13.38867693798145,
+     "trainSeconds": 0.009,
+     "judged": 2135,
+     "tooFewInputs": 0,
+     "flagged": 10,
+     "flaggedShare": 0.00468,
+     "episodes": 10,
+     "episodesPerHour": 1.245,
+     "windowsPerEpisode": 1.0,
+     "scores": {
+      "p05": 0.86908,
+      "p50": 2.05606,
+      "p95": 4.97618,
+      "max": 13.879
+     },
+     "aucOwnAgainstOtherDevices": 0.52654
+    },
+    "isolation_forest": {
+     "file": "isolation-B-922e844a9fed.json",
+     "sha256": "922e844a9fed7fe27fe221750813ab1786a16a637b7ef8d786a4f84fdb335056",
+     "bytes": 285909,
+     "threshold": 0.633921572297162,
+     "trainSeconds": 3.629,
+     "largestScoreGap": 1.6653345369377348e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 12108,
+     "judged": 2135,
+     "tooFewInputs": 0,
+     "flagged": 19,
+     "flaggedShare": 0.0089,
+     "episodes": 13,
+     "episodesPerHour": 1.618,
+     "windowsPerEpisode": 1.46,
+     "scores": {
+      "p05": 0.39665,
+      "p50": 0.49668,
+      "p95": 0.60057,
+      "max": 0.67437
+     },
+     "aucOwnAgainstOtherDevices": 0.54499,
+     "seedSpearman": [
+      0.9727,
+      0.964
+     ]
+    }
+   },
+   "contrastWindows": 20744,
+   "scheduleContext": {
+    "robust": {
+     "inSchedule": {
+      "windows": 349,
+      "flagged": 0,
+      "share": 0.0
+     },
+     "outside": {
+      "windows": 1786,
+      "flagged": 10,
+      "share": 0.0056
+     }
+    },
+    "isolation_forest": {
+     "inSchedule": {
+      "windows": 349,
+      "flagged": 3,
+      "share": 0.0086
+     },
+     "outside": {
+      "windows": 1786,
+      "flagged": 16,
+      "share": 0.00896
+     }
+    }
+   }
+  },
+  {
+   "device": "C",
+   "windows": {
+    "wednesday": 2162,
+    "friday": 2074,
+    "train": 1509,
+    "calibration": 587,
+    "test": 2067
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 4
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 5
+    }
+   },
+   "fridayCoverage": 0.7176,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-C-72ca84159b64.json",
+     "sha256": "72ca84159b6475762786072d77d70d98e674b1990360b3eab5709abfebc03282",
+     "bytes": 1439,
+     "threshold": 5.551119823255346,
+     "trainSeconds": 0.017,
+     "judged": 2067,
+     "tooFewInputs": 0,
+     "flagged": 38,
+     "flaggedShare": 0.01838,
+     "episodes": 32,
+     "episodesPerHour": 3.986,
+     "windowsPerEpisode": 1.19,
+     "scores": {
+      "p05": 0.74448,
+      "p50": 1.66275,
+      "p95": 4.68572,
+      "max": 14.11901
+     },
+     "aucOwnAgainstOtherDevices": 0.59853
+    },
+    "isolation_forest": {
+     "file": "isolation-C-61c62767bc33.json",
+     "sha256": "61c62767bc3331715c0daf70c73ca0c5ba09b2fed7f4a3a1286a409cf7212455",
+     "bytes": 315445,
+     "threshold": 0.5671553369419787,
+     "trainSeconds": 3.601,
+     "largestScoreGap": 1.6653345369377348e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 13338,
+     "judged": 2067,
+     "tooFewInputs": 0,
+     "flagged": 325,
+     "flaggedShare": 0.15723,
+     "episodes": 121,
+     "episodesPerHour": 15.073,
+     "windowsPerEpisode": 2.69,
+     "scores": {
+      "p05": 0.39167,
+      "p50": 0.48382,
+      "p95": 0.60915,
+      "max": 0.67386
+     },
+     "aucOwnAgainstOtherDevices": 0.52764,
+     "seedSpearman": [
+      0.9722,
+      0.9742
+     ]
+    }
+   },
+   "contrastWindows": 20812,
+   "scheduleContext": {
+    "robust": {
+     "inSchedule": {
+      "windows": 283,
+      "flagged": 5,
+      "share": 0.01767
+     },
+     "outside": {
+      "windows": 1784,
+      "flagged": 33,
+      "share": 0.0185
+     }
+    },
+    "isolation_forest": {
+     "inSchedule": {
+      "windows": 283,
+      "flagged": 5,
+      "share": 0.01767
+     },
+     "outside": {
+      "windows": 1784,
+      "flagged": 320,
+      "share": 0.17937
+     }
+    }
+   }
+  },
+  {
+   "device": "D",
+   "windows": {
+    "wednesday": 2219,
+    "friday": 2248,
+    "train": 1546,
+    "calibration": 610,
+    "test": 2237
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 8
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 9
+    }
+   },
+   "fridayCoverage": 0.7787,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-D-b5992d17ea4c.json",
+     "sha256": "b5992d17ea4c0207f51062a37bb4d599768239ba7bedad4edbc91b785c2c0627",
+     "bytes": 1424,
+     "threshold": 8.962310307169135,
+     "trainSeconds": 0.015,
+     "judged": 2237,
+     "tooFewInputs": 0,
+     "flagged": 17,
+     "flaggedShare": 0.0076,
+     "episodes": 7,
+     "episodesPerHour": 0.873,
+     "windowsPerEpisode": 2.43,
+     "scores": {
+      "p05": 0.86909,
+      "p50": 1.76155,
+      "p95": 3.74691,
+      "max": 10.6226
+     },
+     "aucOwnAgainstOtherDevices": 0.56567
+    },
+    "isolation_forest": {
+     "file": "isolation-D-bfccdce9a51f.json",
+     "sha256": "bfccdce9a51f1bee401063a0e32884d4a731e051c4cecfd170abb48f591868d1",
+     "bytes": 302903,
+     "threshold": 0.5952223661200877,
+     "trainSeconds": 3.516,
+     "largestScoreGap": 1.1102230246251565e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 12834,
+     "judged": 2237,
+     "tooFewInputs": 0,
+     "flagged": 89,
+     "flaggedShare": 0.03979,
+     "episodes": 66,
+     "episodesPerHour": 8.23,
+     "windowsPerEpisode": 1.35,
+     "scores": {
+      "p05": 0.397,
+      "p50": 0.47576,
+      "p95": 0.58884,
+      "max": 0.65408
+     },
+     "aucOwnAgainstOtherDevices": 0.58883,
+     "seedSpearman": [
+      0.9631,
+      0.961
+     ]
+    }
+   },
+   "contrastWindows": 20642,
+   "scheduleContext": {
+    "robust": {
+     "inSchedule": {
+      "windows": 351,
+      "flagged": 0,
+      "share": 0.0
+     },
+     "outside": {
+      "windows": 1886,
+      "flagged": 17,
+      "share": 0.00901
+     }
+    },
+    "isolation_forest": {
+     "inSchedule": {
+      "windows": 351,
+      "flagged": 8,
+      "share": 0.02279
+     },
+     "outside": {
+      "windows": 1886,
+      "flagged": 81,
+      "share": 0.04295
+     }
+    }
+   }
+  },
+  {
+   "device": "E",
+   "windows": {
+    "wednesday": 2339,
+    "friday": 1867,
+    "train": 1621,
+    "calibration": 643,
+    "test": 1844
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "ip_length_missing": 14,
+     "history_too_short": 6
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 9,
+     "ip_length_missing": 12
+    }
+   },
+   "fridayCoverage": 0.6546,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-E-951eaa95ab43.json",
+     "sha256": "951eaa95ab431f461478c35eb4b41fb02c480767095057796721532f605d2fdd",
+     "bytes": 1423,
+     "threshold": 8.899165460039738,
+     "trainSeconds": 0.02,
+     "judged": 1844,
+     "tooFewInputs": 0,
+     "flagged": 60,
+     "flaggedShare": 0.03254,
+     "episodes": 37,
+     "episodesPerHour": 4.67,
+     "windowsPerEpisode": 1.62,
+     "scores": {
+      "p05": 0.72435,
+      "p50": 1.65293,
+      "p95": 7.51985,
+      "max": 10.64863
+     },
+     "aucOwnAgainstOtherDevices": 0.51041
+    },
+    "isolation_forest": {
+     "file": "isolation-E-92d822ed2c9a.json",
+     "sha256": "92d822ed2c9a24be76c4e2bd5cf37a914d2cbbfa4409f718cd70f60e0bfa0b76",
+     "bytes": 331520,
+     "threshold": 0.5816627045172839,
+     "trainSeconds": 3.509,
+     "largestScoreGap": 1.1102230246251565e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 14012,
+     "judged": 1844,
+     "tooFewInputs": 0,
+     "flagged": 49,
+     "flaggedShare": 0.02657,
+     "episodes": 41,
+     "episodesPerHour": 5.175,
+     "windowsPerEpisode": 1.2,
+     "scores": {
+      "p05": 0.39245,
+      "p50": 0.45447,
+      "p95": 0.57007,
+      "max": 0.63903
+     },
+     "aucOwnAgainstOtherDevices": 0.62534,
+     "seedSpearman": [
+      0.9658,
+      0.9733
+     ]
+    }
+   },
+   "contrastWindows": 21035
+  },
+  {
+   "device": "F",
+   "windows": {
+    "wednesday": 2266,
+    "friday": 2074,
+    "train": 1577,
+    "calibration": 624,
+    "test": 2062
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 11
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 10
+    }
+   },
+   "fridayCoverage": 0.7169,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-F-084c11ab33f4.json",
+     "sha256": "084c11ab33f47e9b209a1b0939cf8e57259336862c2804bc5cdba1040a52b297",
+     "bytes": 1424,
+     "threshold": 4.442661578891757,
+     "trainSeconds": 0.013,
+     "judged": 2062,
+     "tooFewInputs": 0,
+     "flagged": 30,
+     "flaggedShare": 0.01455,
+     "episodes": 23,
+     "episodesPerHour": 2.862,
+     "windowsPerEpisode": 1.3,
+     "scores": {
+      "p05": 0.70201,
+      "p50": 1.5841,
+      "p95": 3.82488,
+      "max": 10.22337
+     },
+     "aucOwnAgainstOtherDevices": 0.55938
+    },
+    "isolation_forest": {
+     "file": "isolation-F-2f2a7cfd2df5.json",
+     "sha256": "2f2a7cfd2df501dadb5d1394d5348b49fca49e79f2086067a45eaf3dfdfc7d62",
+     "bytes": 292473,
+     "threshold": 0.5927273755259621,
+     "trainSeconds": 3.577,
+     "largestScoreGap": 1.6653345369377348e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 12396,
+     "judged": 2062,
+     "tooFewInputs": 0,
+     "flagged": 142,
+     "flaggedShare": 0.06887,
+     "episodes": 85,
+     "episodesPerHour": 10.577,
+     "windowsPerEpisode": 1.67,
+     "scores": {
+      "p05": 0.39457,
+      "p50": 0.47016,
+      "p95": 0.6042,
+      "max": 0.65554
+     },
+     "aucOwnAgainstOtherDevices": 0.56097,
+     "seedSpearman": [
+      0.97,
+      0.9641
+     ]
+    }
+   },
+   "contrastWindows": 20817,
+   "scheduleContext": {
+    "robust": {
+     "inSchedule": {
+      "windows": 310,
+      "flagged": 4,
+      "share": 0.0129
+     },
+     "outside": {
+      "windows": 1752,
+      "flagged": 26,
+      "share": 0.01484
+     }
+    },
+    "isolation_forest": {
+     "inSchedule": {
+      "windows": 310,
+      "flagged": 0,
+      "share": 0.0
+     },
+     "outside": {
+      "windows": 1752,
+      "flagged": 142,
+      "share": 0.08105
+     }
+    }
+   }
+  },
+  {
+   "device": "G",
+   "windows": {
+    "wednesday": 1902,
+    "friday": 2247,
+    "train": 1323,
+    "calibration": 543,
+    "test": 2234
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 10
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 11
+    }
+   },
+   "fridayCoverage": 0.789,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-G-da41e6e83abc.json",
+     "sha256": "da41e6e83abc424a07d6cf5492f7837c6a404eaaab0b8deb9299ceb7b8716b09",
+     "bytes": 1449,
+     "threshold": 5.636447183071311,
+     "trainSeconds": 0.023,
+     "judged": 2234,
+     "tooFewInputs": 0,
+     "flagged": 10,
+     "flaggedShare": 0.00448,
+     "episodes": 9,
+     "episodesPerHour": 1.138,
+     "windowsPerEpisode": 1.11,
+     "scores": {
+      "p05": 0.72196,
+      "p50": 1.4336,
+      "p95": 2.72708,
+      "max": 5.88402
+     },
+     "aucOwnAgainstOtherDevices": 0.51118
+    },
+    "isolation_forest": {
+     "file": "isolation-G-6d903d8ebe77.json",
+     "sha256": "6d903d8ebe77e70cf1e6fed326a7eed45cca3a6d7e71cf8176c7f3c16d1cd0cf",
+     "bytes": 330596,
+     "threshold": 0.5849086400475957,
+     "trainSeconds": 0.193,
+     "largestScoreGap": 1.6653345369377348e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 13966,
+     "judged": 2234,
+     "tooFewInputs": 0,
+     "flagged": 56,
+     "flaggedShare": 0.02507,
+     "episodes": 28,
+     "episodesPerHour": 3.539,
+     "windowsPerEpisode": 2.0,
+     "scores": {
+      "p05": 0.40888,
+      "p50": 0.47776,
+      "p95": 0.575,
+      "max": 0.65825
+     },
+     "aucOwnAgainstOtherDevices": 0.48693,
+     "seedSpearman": [
+      0.9557,
+      0.9245
+     ]
+    }
+   },
+   "contrastWindows": 20645,
+   "scheduleContext": {
+    "robust": {
+     "inSchedule": {
+      "windows": 326,
+      "flagged": 1,
+      "share": 0.00307
+     },
+     "outside": {
+      "windows": 1908,
+      "flagged": 9,
+      "share": 0.00472
+     }
+    },
+    "isolation_forest": {
+     "inSchedule": {
+      "windows": 326,
+      "flagged": 2,
+      "share": 0.00613
+     },
+     "outside": {
+      "windows": 1908,
+      "flagged": 54,
+      "share": 0.0283
+     }
+    }
+   }
+  },
+  {
+   "device": "H",
+   "windows": {
+    "wednesday": 2226,
+    "friday": 1995,
+    "train": 1544,
+    "calibration": 613,
+    "test": 1973
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 5,
+     "ip_length_missing": 12
+    },
+    "friday": {
+     "partial_window": 2,
+     "ip_length_missing": 13,
+     "history_too_short": 7
+    }
+   },
+   "fridayCoverage": 0.7002,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-H-0a7a656a5e2f.json",
+     "sha256": "0a7a656a5e2fff3bedd408b418384674e1df2d877a09dedd02b1f244806ee8c2",
+     "bytes": 1408,
+     "threshold": 8.935965724130119,
+     "trainSeconds": 0.015,
+     "judged": 1973,
+     "tooFewInputs": 0,
+     "flagged": 45,
+     "flaggedShare": 0.02281,
+     "episodes": 34,
+     "episodesPerHour": 4.296,
+     "windowsPerEpisode": 1.32,
+     "scores": {
+      "p05": 0.76903,
+      "p50": 1.70117,
+      "p95": 6.58354,
+      "max": 12.03482
+     },
+     "aucOwnAgainstOtherDevices": 0.56883
+    },
+    "isolation_forest": {
+     "file": "isolation-H-c965c19ca436.json",
+     "sha256": "c965c19ca436715999eef07f811aa6f6dacb90311c9a87d389050d816768ff46",
+     "bytes": 322818,
+     "threshold": 0.5891420063615689,
+     "trainSeconds": 0.223,
+     "largestScoreGap": 1.6653345369377348e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 13664,
+     "judged": 1973,
+     "tooFewInputs": 0,
+     "flagged": 36,
+     "flaggedShare": 0.01825,
+     "episodes": 22,
+     "episodesPerHour": 2.78,
+     "windowsPerEpisode": 1.64,
+     "scores": {
+      "p05": 0.40019,
+      "p50": 0.44972,
+      "p95": 0.56645,
+      "max": 0.65875
+     },
+     "aucOwnAgainstOtherDevices": 0.68082,
+     "seedSpearman": [
+      0.973,
+      0.9764
+     ]
+    }
+   },
+   "contrastWindows": 20906
+  },
+  {
+   "device": "I",
+   "windows": {
+    "wednesday": 2314,
+    "friday": 2064,
+    "train": 1612,
+    "calibration": 657,
+    "test": 2052
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 9
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 10
+    }
+   },
+   "fridayCoverage": 0.7147,
+   "gapSeconds": 610,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-I-df7b4bb13b03.json",
+     "sha256": "df7b4bb13b0315980af99ac7b938038728e6731b554e5bccbfa4a881bfbd65ca",
+     "bytes": 1519,
+     "threshold": 20.800815670917988,
+     "trainSeconds": 0.025,
+     "judged": 2052,
+     "tooFewInputs": 0,
+     "flagged": 0,
+     "flaggedShare": 0.0,
+     "episodes": 0,
+     "episodesPerHour": 0.0,
+     "windowsPerEpisode": null,
+     "scores": {
+      "p05": 0.89025,
+      "p50": 2.73996,
+      "p95": 9.304,
+      "max": 20.80082
+     },
+     "aucOwnAgainstOtherDevices": 0.55303
+    },
+    "isolation_forest": {
+     "file": "isolation-I-1d7580b9f78c.json",
+     "sha256": "1d7580b9f78c385a1f80efe8edb206e11f6b168d127fdcd57918d8ce6954a1f2",
+     "bytes": 327129,
+     "threshold": 0.6081260440976332,
+     "trainSeconds": 0.198,
+     "largestScoreGap": 1.6653345369377348e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 13846,
+     "judged": 2052,
+     "tooFewInputs": 0,
+     "flagged": 17,
+     "flaggedShare": 0.00828,
+     "episodes": 14,
+     "episodesPerHour": 1.745,
+     "windowsPerEpisode": 1.21,
+     "scores": {
+      "p05": 0.40571,
+      "p50": 0.46014,
+      "p95": 0.5682,
+      "max": 0.62685
+     },
+     "aucOwnAgainstOtherDevices": 0.66865,
+     "seedSpearman": [
+      0.9417,
+      0.9592
+     ]
+    }
+   },
+   "contrastWindows": 20827
+  },
+  {
+   "device": "J",
+   "windows": {
+    "wednesday": 2350,
+    "friday": 2160,
+    "train": 1638,
+    "calibration": 642,
+    "test": 2147
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 8
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 11
+    }
+   },
+   "fridayCoverage": 0.7649,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-J-abcd0fc205f9.json",
+     "sha256": "abcd0fc205f9285b36b16fac3df8bbf72f8f99d1542a40acdd58bff58b6e77cd",
+     "bytes": 1485,
+     "threshold": 28.545376536745096,
+     "trainSeconds": 0.017,
+     "judged": 2147,
+     "tooFewInputs": 0,
+     "flagged": 29,
+     "flaggedShare": 0.01351,
+     "episodes": 22,
+     "episodesPerHour": 2.805,
+     "windowsPerEpisode": 1.32,
+     "scores": {
+      "p05": 0.89612,
+      "p50": 3.50945,
+      "p95": 25.23341,
+      "max": 30.57222
+     },
+     "aucOwnAgainstOtherDevices": 0.57908
+    },
+    "isolation_forest": {
+     "file": "isolation-J-1cf639f12011.json",
+     "sha256": "1cf639f1201139205e6b69170ef5b2d25006f63931f66433b347314a652d5c1e",
+     "bytes": 317292,
+     "threshold": 0.5837642399622957,
+     "trainSeconds": 0.153,
+     "largestScoreGap": 1.1102230246251565e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 13450,
+     "judged": 2147,
+     "tooFewInputs": 0,
+     "flagged": 66,
+     "flaggedShare": 0.03074,
+     "episodes": 43,
+     "episodesPerHour": 5.482,
+     "windowsPerEpisode": 1.53,
+     "scores": {
+      "p05": 0.41628,
+      "p50": 0.459,
+      "p95": 0.56534,
+      "max": 0.65551
+     },
+     "aucOwnAgainstOtherDevices": 0.64724,
+     "seedSpearman": [
+      0.9526,
+      0.9543
+     ]
+    }
+   },
+   "contrastWindows": 20732
+  },
+  {
+   "device": "K",
+   "windows": {
+    "wednesday": 1416,
+    "friday": 1440,
+    "train": 982,
+    "calibration": 402,
+    "test": 1428
+   },
+   "abstained": {
+    "wednesday": {
+     "partial_window": 2,
+     "history_too_short": 10
+    },
+    "friday": {
+     "partial_window": 2,
+     "history_too_short": 10
+    }
+   },
+   "fridayCoverage": 0.4979,
+   "gapSeconds": 600,
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "file": "robust-K-29e8411bfc6a.json",
+     "sha256": "29e8411bfc6adc270513d53eec6dbaa76627aa7c72167c659b9dc55214d9d390",
+     "bytes": 1392,
+     "threshold": 7.739391033860373,
+     "trainSeconds": 0.021,
+     "judged": 1428,
+     "tooFewInputs": 0,
+     "flagged": 11,
+     "flaggedShare": 0.0077,
+     "episodes": 11,
+     "episodesPerHour": 1.369,
+     "windowsPerEpisode": 1.0,
+     "scores": {
+      "p05": 0.77686,
+      "p50": 2.42671,
+      "p95": 5.85593,
+      "max": 9.14501
+     },
+     "aucOwnAgainstOtherDevices": 0.65646
+    },
+    "isolation_forest": {
+     "file": "isolation-K-0f99f5830726.json",
+     "sha256": "0f99f5830726f74c7303c023041f2d4564d1d01089e1157dc08def76c1cce898",
+     "bytes": 342215,
+     "threshold": 0.6089545823101968,
+     "trainSeconds": 0.151,
+     "largestScoreGap": 1.6653345369377348e-16,
+     "seed": 20261224,
+     "trees": 100,
+     "subsample": 256,
+     "nodes": 14432,
+     "judged": 1428,
+     "tooFewInputs": 0,
+     "flagged": 16,
+     "flaggedShare": 0.0112,
+     "episodes": 15,
+     "episodesPerHour": 1.867,
+     "windowsPerEpisode": 1.07,
+     "scores": {
+      "p05": 0.39296,
+      "p50": 0.46323,
+      "p95": 0.57977,
+      "max": 0.63541
+     },
+     "aucOwnAgainstOtherDevices": 0.7921,
+     "seedSpearman": [
+      0.9698,
+      0.9752
+     ]
+    }
+   },
+   "contrastWindows": 21451
+  }
+ ],
+ "precision": null,
+ "recall": null,
+ "f1": null,
+ "prAuc": null,
+ "whyNull": "no confirmed labels; the publisher's schedule is context only",
+ "activation": {
+  "status": "BLOCKED",
+  "reasons": [
+   "trained_on_other_computers",
+   "no_independent_validation",
+   "no_user_approval"
+  ]
+ },
+ "wallSeconds": 22.2
+}

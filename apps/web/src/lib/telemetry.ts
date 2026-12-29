@@ -7,6 +7,7 @@
  * partially trusted data, and nothing here ever fabricates a value.
  */
 
+import { LOCAL_CLOCK, localStamp } from "./clock-zone";
 import { utcQueryBound, validUtcRange } from "./utc-range";
 
 export type EventEngine = "suricata" | "zeek";
@@ -484,6 +485,7 @@ export function formatTimestamp(iso: string | null): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
+  if (LOCAL_CLOCK) return `${localStamp(d)},${pad(d.getMilliseconds(), 3)}`;
   return (
     `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ` +
     `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}.${pad(d.getUTCMilliseconds(), 3)} UTC`

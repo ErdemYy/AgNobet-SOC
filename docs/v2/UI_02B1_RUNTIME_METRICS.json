@@ -1,0 +1,302 @@
+{
+ "schema": "agnobet-ui-02b1-acceptance-metrics-v1",
+ "date": "2026-12-22",
+ "source": "lab_live",
+ "scenario": "normal",
+ "startedRuns": 3,
+ "package": {
+  "file": "Agnobet-UI-02B1-Windows.zip",
+  "sha256": "552b89d2f0944e88ead958f9adb7b4813d65408dc2e2548b30af65a6386f3b56"
+ },
+ "startHead": "b28e35d",
+ "preregistration": {
+  "id": "agnobet-lab-preregistration-v1/final-2",
+  "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+  "sealProblems": []
+ },
+ "limits": [
+  "Isolated loopback only; not physical network data.",
+  "No detection performance is measured.",
+  "These records are not part of the DETECT-02B sample.",
+  "Tablet and phone sizes are emulated in a desktop browser.",
+  "The layout audit did not see text cut inside elements that contain other elements."
+ ],
+ "records": [
+  {
+   "session": "A",
+   "status": "completed",
+   "durationSeconds": 33.1,
+   "capturedPackets": 283,
+   "generator": {
+    "webRequests": 20,
+    "dnsQueries": 10,
+    "uploadBytes": 200000
+   },
+   "signals": 0
+  },
+  {
+   "session": "B",
+   "status": "completed",
+   "durationSeconds": 30.1,
+   "capturedPackets": 279,
+   "generator": {
+    "webRequests": 20,
+    "dnsQueries": 10,
+    "uploadBytes": 200000
+   },
+   "signals": 0
+  },
+  {
+   "session": "B",
+   "status": "cancelled",
+   "durationSeconds": 16.2,
+   "capturedPackets": 95,
+   "generator": {
+    "webRequests": 7,
+    "dnsQueries": 4,
+    "uploadBytes": 0
+   },
+   "signals": 0,
+   "startedAfterStop": {},
+   "inFlightAtStop": {}
+  }
+ ],
+ "stop": {
+  "requestedUtc": "2026-12-22T16:48:21.952478Z",
+  "generatorEndedUtc": "2026-12-22T16:48:22.192578Z",
+  "milliseconds": 240,
+  "packetsAtEndAndSixSecondsLater": [
+   95,
+   95
+  ],
+  "inFlightAtStop": "NOT_OBSERVED"
+ },
+ "recordChecks": {
+  "referenceChain": true,
+  "archiveChain": true,
+  "readerAccepted": 2,
+  "readerRejected": {
+   "run_cancelled": 1
+  },
+  "wrongDigestAccepted": 0,
+  "wrongDigestRejected": 3,
+  "sealedStudyVerdict": "NOT_EVALUABLE",
+  "evaluatedUnits": 0
+ },
+ "protected": {
+  "packagesAndProfiles": "53/53",
+  "acceptanceProfiles": "23/23",
+  "professionalLive": "39/39",
+  "firewallRulesBeforeAfter": [
+   580,
+   580
+  ],
+  "pcapFiles": 0
+ },
+ "sessions": [
+  {
+   "label": "A",
+   "viewport": "1440x900",
+   "freeRamBeforeGiB": 7.35,
+   "rightsSeparated": true,
+   "exitCode": 0,
+   "shutdown": 204,
+   "pageErrors": [],
+   "externalRequests": 0,
+   "alerts": 0,
+   "streams": [
+    {
+     "page": "live",
+     "made": 3,
+     "max": 1,
+     "polled": 4
+    },
+    {
+     "page": "command-center",
+     "made": 3,
+     "max": 1,
+     "polled": 4
+    }
+   ],
+   "resources": {
+    "memoryMiBMedian": 176,
+    "memoryMiBMax": 306,
+    "cpuPercentOfOneCoreMedian": 3.1,
+    "cpuPercentOfOneCoreMax": 134,
+    "freeRamGiBMin": 6.77,
+    "diskMiB": 1.0,
+    "loopbackCaptureSamples": 44
+   },
+   "runs": [
+    {
+     "n": 1,
+     "stopped": false,
+     "chart": [
+      {
+       "values": true,
+       "sessionStart": true,
+       "gapNote": true,
+       "points": 5,
+       "runs": 2,
+       "missing": 2
+      },
+      {
+       "values": true,
+       "sessionStart": true,
+       "gapNote": true,
+       "points": 17,
+       "runs": 2,
+       "missing": 2
+      }
+     ],
+     "bitsMatch": true,
+     "topology": [
+      {
+       "ok": true,
+       "used": {
+        "endpoints": 1,
+        "total": 77,
+        "levels": [
+         4
+        ]
+       }
+      },
+      {
+       "ok": true,
+       "used": {
+        "endpoints": 1,
+        "total": 229,
+        "levels": [
+         4
+        ]
+       }
+      }
+     ],
+     "tableChecks": [
+      {
+       "when": "running",
+       "rows": 8,
+       "mismatches": 0
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0
+      }
+     ]
+    }
+   ],
+   "layoutPictures": 12
+  },
+  {
+   "label": "B",
+   "viewport": "1920x1080",
+   "freeRamBeforeGiB": 7.29,
+   "rightsSeparated": true,
+   "exitCode": 0,
+   "shutdown": 204,
+   "pageErrors": [],
+   "externalRequests": 0,
+   "alerts": 0,
+   "streams": [
+    {
+     "page": "command-center (closed)",
+     "made": 1,
+     "max": 1,
+     "polled": 2
+    },
+    {
+     "page": "live",
+     "made": 2,
+     "max": 1,
+     "polled": 2
+    },
+    {
+     "page": "command-center",
+     "made": 4,
+     "max": 1,
+     "polled": 19
+    }
+   ],
+   "resources": {
+    "memoryMiBMedian": 159,
+    "memoryMiBMax": 305,
+    "cpuPercentOfOneCoreMedian": 3.1,
+    "cpuPercentOfOneCoreMax": 142,
+    "freeRamGiBMin": 6.62,
+    "diskMiB": 2.0,
+    "loopbackCaptureSamples": 63
+   },
+   "runs": [
+    {
+     "n": 1,
+     "stopped": false,
+     "chart": [
+      {
+       "values": true,
+       "sessionStart": true,
+       "gapNote": true,
+       "points": 5,
+       "runs": 1,
+       "missing": 2
+      }
+     ],
+     "bitsMatch": true,
+     "topology": [
+      {
+       "ok": true,
+       "used": {
+        "endpoints": 1,
+        "total": 73,
+        "levels": [
+         4
+        ]
+       }
+      }
+     ],
+     "tableChecks": [
+      {
+       "when": "running",
+       "rows": 8,
+       "mismatches": 0
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stopped": true,
+     "chart": [
+      {
+       "values": true,
+       "sessionStart": true,
+       "gapNote": true,
+       "points": 4,
+       "runs": 1,
+       "missing": 1
+      }
+     ],
+     "bitsMatch": null,
+     "topology": [],
+     "tableChecks": [
+      {
+       "when": "second run",
+       "rows": 8,
+       "mismatches": 0
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0
+      }
+     ]
+    }
+   ],
+   "layoutPictures": 18
+  }
+ ]
+}

@@ -1,0 +1,2767 @@
+{
+ "schema": "agnobet-ai-02b-rootcause-v1",
+ "use": "diagnosis on inspected development data; the AI-02B verdict stands",
+ "verdicts": {
+  "random_forest": {
+   "sameAsRecorded": true,
+   "status": "REJECTED",
+   "rules": {
+    "1": {
+     "required": "gain > 0 in both",
+     "observed": {
+      "hide_and_seek": 4632,
+      "muhstik": 22370
+     }
+    },
+    "2": {
+     "required": "benign episodes <= 0",
+     "observed": 933,
+     "difference": 933
+    },
+    "3": {
+     "required": "gain not in one recording only",
+     "observed": 2
+    },
+    "4": {
+     "required": "shuffled labels find less than half",
+     "observed": {
+      "hide_and_seek": [
+       155044,
+       0
+      ],
+      "muhstik": [
+       43722,
+       0
+      ]
+     }
+    },
+    "5": {
+     "required": "same scores on repeat",
+     "observed": true
+    }
+   },
+   "failedRules": [
+    "2"
+   ]
+  },
+  "lightgbm": {
+   "sameAsRecorded": true,
+   "status": "REJECTED",
+   "rules": {
+    "1": {
+     "required": "gain > 0 in both",
+     "observed": {
+      "hide_and_seek": 3918,
+      "muhstik": 6070
+     }
+    },
+    "2": {
+     "required": "benign episodes <= 0",
+     "observed": 114,
+     "difference": 114
+    },
+    "3": {
+     "required": "gain not in one recording only",
+     "observed": 2
+    },
+    "4": {
+     "required": "shuffled labels find less than half",
+     "observed": {
+      "hide_and_seek": [
+       154330,
+       14733
+      ],
+      "muhstik": [
+       27422,
+       823
+      ]
+     }
+    },
+    "5": {
+     "required": "same scores on repeat",
+     "observed": true
+    }
+   },
+   "failedRules": [
+    "2"
+   ]
+  }
+ },
+ "benignEpisodes": {
+  "random_forest": {
+   "episodes": 933,
+   "byRecording": {
+    "hue_bridge": {
+     "episodes": 782,
+     "flagged": 1776,
+     "windows": 7554
+    },
+    "quiet_1": {
+     "episodes": 32,
+     "flagged": 114,
+     "windows": 988
+    },
+    "quiet_4": {
+     "episodes": 20,
+     "flagged": 133,
+     "windows": 1482
+    },
+    "echo_dot": {
+     "episodes": 20,
+     "flagged": 30,
+     "windows": 1762
+    },
+    "quiet_2": {
+     "episodes": 17,
+     "flagged": 50,
+     "windows": 1034
+    },
+    "bot_am_h30": {
+     "episodes": 15,
+     "flagged": 60,
+     "windows": 930
+    },
+    "quiet_3": {
+     "episodes": 10,
+     "flagged": 22,
+     "windows": 870
+    },
+    "bot_am_h26": {
+     "episodes": 10,
+     "flagged": 15,
+     "windows": 954
+    },
+    "bot_pm_h29": {
+     "episodes": 8,
+     "flagged": 19,
+     "windows": 1082
+    },
+    "hoic": {
+     "episodes": 5,
+     "flagged": 17,
+     "windows": 1130
+    },
+    "bot_pm_h26": {
+     "episodes": 5,
+     "flagged": 9,
+     "windows": 706
+    },
+    "loic_udp": {
+     "episodes": 4,
+     "flagged": 4,
+     "windows": 844
+    },
+    "bot_am_h29": {
+     "episodes": 3,
+     "flagged": 8,
+     "windows": 916
+    },
+    "bot_pm_h30": {
+     "episodes": 2,
+     "flagged": 2,
+     "windows": 1040
+    }
+   },
+   "byFold": {
+    "hide_and_seek|2018-02-21": 40,
+    "hide_and_seek|2018-03-02": 30,
+    "hide_and_seek|hue_bridge": 387,
+    "hide_and_seek|echo_dot": 20,
+    "muhstik|2018-02-21": 48,
+    "muhstik|2018-03-02": 13,
+    "muhstik|hue_bridge": 395,
+    "muhstik|echo_dot": 0
+   },
+   "largest": "hue_bridge",
+   "largestShare": 0.838,
+   "episodesWithoutLargest": 151,
+   "flaggedShare": 0.1061
+  },
+  "lightgbm": {
+   "episodes": 114,
+   "byRecording": {
+    "quiet_1": {
+     "episodes": 22,
+     "flagged": 50,
+     "windows": 988
+    },
+    "quiet_4": {
+     "episodes": 17,
+     "flagged": 92,
+     "windows": 1482
+    },
+    "bot_pm_h29": {
+     "episodes": 17,
+     "flagged": 21,
+     "windows": 1082
+    },
+    "bot_am_h30": {
+     "episodes": 13,
+     "flagged": 16,
+     "windows": 930
+    },
+    "quiet_2": {
+     "episodes": 12,
+     "flagged": 13,
+     "windows": 1034
+    },
+    "bot_am_h26": {
+     "episodes": 10,
+     "flagged": 17,
+     "windows": 954
+    },
+    "bot_am_h29": {
+     "episodes": 8,
+     "flagged": 13,
+     "windows": 916
+    },
+    "quiet_3": {
+     "episodes": 6,
+     "flagged": 9,
+     "windows": 870
+    },
+    "loic_udp": {
+     "episodes": 3,
+     "flagged": 3,
+     "windows": 844
+    },
+    "bot_pm_h30": {
+     "episodes": 2,
+     "flagged": 2,
+     "windows": 1040
+    },
+    "hue_bridge": {
+     "episodes": 2,
+     "flagged": 2,
+     "windows": 7554
+    },
+    "hoic": {
+     "episodes": 1,
+     "flagged": 16,
+     "windows": 1130
+    },
+    "bot_pm_h26": {
+     "episodes": 1,
+     "flagged": 1,
+     "windows": 706
+    },
+    "echo_dot": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1762
+    }
+   },
+   "byFold": {
+    "hide_and_seek|2018-02-21": 26,
+    "hide_and_seek|2018-03-02": 11,
+    "hide_and_seek|hue_bridge": 1,
+    "hide_and_seek|echo_dot": 0,
+    "muhstik|2018-02-21": 35,
+    "muhstik|2018-03-02": 40,
+    "muhstik|hue_bridge": 1,
+    "muhstik|echo_dot": 0
+   },
+   "largest": "quiet_1",
+   "largestShare": 0.193,
+   "episodesWithoutLargest": 92,
+   "flaggedShare": 0.012
+  },
+  "robust_behaviour": {
+   "episodes": 120,
+   "byRecording": {
+    "quiet_1": {
+     "episodes": 28,
+     "flagged": 28,
+     "windows": 988
+    },
+    "bot_pm_h29": {
+     "episodes": 22,
+     "flagged": 30,
+     "windows": 1082
+    },
+    "quiet_4": {
+     "episodes": 14,
+     "flagged": 16,
+     "windows": 1482
+    },
+    "bot_am_h29": {
+     "episodes": 12,
+     "flagged": 14,
+     "windows": 916
+    },
+    "bot_am_h30": {
+     "episodes": 12,
+     "flagged": 12,
+     "windows": 930
+    },
+    "quiet_2": {
+     "episodes": 10,
+     "flagged": 10,
+     "windows": 1034
+    },
+    "bot_am_h26": {
+     "episodes": 10,
+     "flagged": 14,
+     "windows": 954
+    },
+    "quiet_3": {
+     "episodes": 6,
+     "flagged": 6,
+     "windows": 870
+    },
+    "echo_dot": {
+     "episodes": 6,
+     "flagged": 10,
+     "windows": 1762
+    },
+    "hoic": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1130
+    },
+    "loic_udp": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 844
+    },
+    "bot_pm_h26": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 706
+    },
+    "bot_pm_h30": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1040
+    },
+    "hue_bridge": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 7554
+    }
+   },
+   "byFold": {
+    "hide_and_seek|2018-02-21": 29,
+    "hide_and_seek|2018-03-02": 28,
+    "hide_and_seek|hue_bridge": 0,
+    "hide_and_seek|echo_dot": 3,
+    "muhstik|2018-02-21": 29,
+    "muhstik|2018-03-02": 28,
+    "muhstik|hue_bridge": 0,
+    "muhstik|echo_dot": 3
+   },
+   "largest": "quiet_1",
+   "largestShare": 0.233,
+   "episodesWithoutLargest": 92,
+   "flaggedShare": 0.0066
+  },
+  "packet_rate": {
+   "episodes": 128,
+   "byRecording": {
+    "quiet_1": {
+     "episodes": 30,
+     "flagged": 30,
+     "windows": 988
+    },
+    "bot_pm_h29": {
+     "episodes": 22,
+     "flagged": 32,
+     "windows": 1082
+    },
+    "quiet_4": {
+     "episodes": 16,
+     "flagged": 20,
+     "windows": 1482
+    },
+    "quiet_2": {
+     "episodes": 14,
+     "flagged": 14,
+     "windows": 1034
+    },
+    "bot_am_h26": {
+     "episodes": 12,
+     "flagged": 16,
+     "windows": 954
+    },
+    "bot_am_h29": {
+     "episodes": 12,
+     "flagged": 14,
+     "windows": 916
+    },
+    "bot_am_h30": {
+     "episodes": 12,
+     "flagged": 12,
+     "windows": 930
+    },
+    "quiet_3": {
+     "episodes": 6,
+     "flagged": 6,
+     "windows": 870
+    },
+    "echo_dot": {
+     "episodes": 4,
+     "flagged": 8,
+     "windows": 1762
+    },
+    "hoic": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1130
+    },
+    "loic_udp": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 844
+    },
+    "bot_pm_h26": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 706
+    },
+    "bot_pm_h30": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1040
+    },
+    "hue_bridge": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 7554
+    }
+   },
+   "byFold": {
+    "hide_and_seek|2018-02-21": 33,
+    "hide_and_seek|2018-03-02": 29,
+    "hide_and_seek|hue_bridge": 0,
+    "hide_and_seek|echo_dot": 2,
+    "muhstik|2018-02-21": 33,
+    "muhstik|2018-03-02": 29,
+    "muhstik|hue_bridge": 0,
+    "muhstik|echo_dot": 2
+   },
+   "largest": "quiet_1",
+   "largestShare": 0.234,
+   "episodesWithoutLargest": 98,
+   "flaggedShare": 0.0071
+  },
+  "spread_rule": {
+   "episodes": 0,
+   "byRecording": {
+    "hoic": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1130
+    },
+    "loic_udp": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 844
+    },
+    "quiet_1": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 988
+    },
+    "quiet_2": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1034
+    },
+    "quiet_3": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 870
+    },
+    "quiet_4": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1482
+    },
+    "bot_am_h26": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 954
+    },
+    "bot_am_h29": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 916
+    },
+    "bot_am_h30": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 930
+    },
+    "bot_pm_h26": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 706
+    },
+    "bot_pm_h29": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1082
+    },
+    "bot_pm_h30": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1040
+    },
+    "hue_bridge": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 7554
+    },
+    "echo_dot": {
+     "episodes": 0,
+     "flagged": 0,
+     "windows": 1762
+    }
+   },
+   "byFold": {
+    "hide_and_seek|2018-02-21": 0,
+    "hide_and_seek|2018-03-02": 0,
+    "hide_and_seek|hue_bridge": 0,
+    "hide_and_seek|echo_dot": 0,
+    "muhstik|2018-02-21": 0,
+    "muhstik|2018-03-02": 0,
+    "muhstik|hue_bridge": 0,
+    "muhstik|echo_dot": 0
+   },
+   "largest": null,
+   "largestShare": null,
+   "episodesWithoutLargest": 0,
+   "flaggedShare": 0.0
+  }
+ },
+ "structure": {
+  "recordings": {
+   "bot_am_h26": {
+    "benign": 477,
+    "hours": 1.32,
+    "distinctVectors": 477,
+    "scanEpisodes": 0
+   },
+   "bot_am_h29": {
+    "benign": 458,
+    "hours": 1.27,
+    "distinctVectors": 458,
+    "scanEpisodes": 0
+   },
+   "bot_am_h30": {
+    "benign": 465,
+    "hours": 1.29,
+    "distinctVectors": 465,
+    "scanEpisodes": 0
+   },
+   "bot_pm_h26": {
+    "benign": 353,
+    "hours": 0.98,
+    "distinctVectors": 353,
+    "scanEpisodes": 0
+   },
+   "bot_pm_h29": {
+    "benign": 541,
+    "hours": 1.5,
+    "distinctVectors": 541,
+    "scanEpisodes": 0
+   },
+   "bot_pm_h30": {
+    "benign": 520,
+    "hours": 1.44,
+    "distinctVectors": 520,
+    "scanEpisodes": 0
+   },
+   "echo_dot": {
+    "benign": 881,
+    "hours": 2.45,
+    "distinctVectors": 881,
+    "scanEpisodes": 0
+   },
+   "hakai": {
+    "other": 5697,
+    "hours": 15.82,
+    "distinctVectors": 4403,
+    "scanEpisodes": 0
+   },
+   "hide_and_seek": {
+    "scan": 38761,
+    "hours": 107.67,
+    "distinctVectors": 38761,
+    "scanEpisodes": 1
+   },
+   "hoic": {
+    "benign": 565,
+    "hours": 1.57,
+    "distinctVectors": 565,
+    "scanEpisodes": 0
+   },
+   "hue_bridge": {
+    "benign": 3777,
+    "hours": 10.49,
+    "distinctVectors": 3777,
+    "scanEpisodes": 0
+   },
+   "loic_udp": {
+    "benign": 422,
+    "hours": 1.17,
+    "distinctVectors": 420,
+    "scanEpisodes": 0
+   },
+   "mirai": {
+    "other": 4022,
+    "scan": 3,
+    "hours": 11.18,
+    "distinctVectors": 4025,
+    "scanEpisodes": 1
+   },
+   "muhstik": {
+    "scan": 11010,
+    "other": 1778,
+    "hours": 35.52,
+    "distinctVectors": 12787,
+    "scanEpisodes": 70
+   },
+   "quiet_1": {
+    "benign": 494,
+    "hours": 1.37,
+    "distinctVectors": 494,
+    "scanEpisodes": 0
+   },
+   "quiet_2": {
+    "benign": 517,
+    "hours": 1.44,
+    "distinctVectors": 517,
+    "scanEpisodes": 0
+   },
+   "quiet_3": {
+    "benign": 435,
+    "hours": 1.21,
+    "distinctVectors": 435,
+    "scanEpisodes": 0
+   },
+   "quiet_4": {
+    "benign": 741,
+    "hours": 2.06,
+    "distinctVectors": 741,
+    "scanEpisodes": 0
+   },
+   "torii": {
+    "other": 8367,
+    "hours": 23.24,
+    "distinctVectors": 8367,
+    "scanEpisodes": 0
+   }
+  },
+  "recordingsWithBothClasses": [],
+  "scanRecordings": [
+   "hide_and_seek",
+   "mirai",
+   "muhstik"
+  ],
+  "vectorsInSeveralRecordings": 0
+ },
+ "benignEnvironments": {
+  "2018-02-21": {
+   "best": [
+    [
+     0.6863,
+     "iat_mean_ms"
+    ],
+    [
+     0.6816,
+     "iat_max_ms"
+    ],
+    [
+     0.677,
+     "inbound_packet_share"
+    ]
+   ],
+   "columnsAbove0.9": 0
+  },
+  "2018-03-02": {
+   "best": [
+    [
+     0.8331,
+     "tcp_attempts_in"
+    ],
+    [
+     0.8112,
+     "packets_per_second"
+    ],
+    [
+     0.7971,
+     "peak_second_packet_share"
+    ]
+   ],
+   "columnsAbove0.9": 0
+  },
+  "echo_dot": {
+   "best": [
+    [
+     0.7351,
+     "new_flow_share"
+    ],
+    [
+     0.7132,
+     "inbound_packet_share"
+    ],
+    [
+     0.7096,
+     "tcp_attempts_in"
+    ]
+   ],
+   "columnsAbove0.9": 0
+  },
+  "hue_bridge": {
+   "best": [
+    [
+     0.8515,
+     "peak_second_packet_share"
+    ],
+    [
+     0.8328,
+     "inbound_packet_share"
+    ],
+    [
+     0.8271,
+     "packets_per_second"
+    ]
+   ],
+   "columnsAbove0.9": 0
+  }
+ },
+ "horizons": {
+  "purgeSeconds": 600,
+  "memorySeconds": {
+   "windowed features": 600,
+   "flow table": 30,
+   "contact_interval_cv_min": 3600
+  },
+  "longerThanPurge": [
+   "contact_interval_cv_min"
+  ],
+  "touches": "calibration and training windows of the same benign recording; the held-out side consists of other recordings"
+ },
+ "changes": {
+  "random_forest": {
+   "recordedPoint": {
+    "benignWindows": 21292,
+    "benignFlagged": 2259,
+    "benignEpisodes": 933,
+    "scanFound": 198766,
+    "scanWindows": 199084,
+    "gain": 27002,
+    "gain:hide_and_seek": 4632,
+    "gain:muhstik": 22370
+   },
+   "noFalseAlarmInCalibration": {
+    "benignWindows": 21292,
+    "benignFlagged": 82,
+    "benignEpisodes": 13,
+    "scanFound": 187109,
+    "scanWindows": 199084,
+    "gain": 15345,
+    "gain:hide_and_seek": 4441,
+    "gain:muhstik": 10904
+   },
+   "ownCalibration": {
+    "benignWindows": 21292,
+    "benignFlagged": 321,
+    "benignEpisodes": 130,
+    "scanFound": 193289,
+    "scanWindows": 199084,
+    "gain": 21525,
+    "gain:hide_and_seek": 4625,
+    "gain:muhstik": 16900
+   },
+   "scoreAtLeastHalf": {
+    "benignWindows": 21292,
+    "benignFlagged": 2,
+    "benignEpisodes": 2,
+    "scanFound": 172695,
+    "scanWindows": 199084,
+    "gain": 931,
+    "gain:hide_and_seek": 3667,
+    "gain:muhstik": -2736
+   }
+  },
+  "lightgbm": {
+   "recordedPoint": {
+    "benignWindows": 21292,
+    "benignFlagged": 255,
+    "benignEpisodes": 114,
+    "scanFound": 181752,
+    "scanWindows": 199084,
+    "gain": 9988,
+    "gain:hide_and_seek": 3918,
+    "gain:muhstik": 6070
+   },
+   "noFalseAlarmInCalibration": {
+    "benignWindows": 21292,
+    "benignFlagged": 2,
+    "benignEpisodes": 2,
+    "scanFound": 132650,
+    "scanWindows": 199084,
+    "gain": -39114,
+    "gain:hide_and_seek": -32334,
+    "gain:muhstik": -6780
+   },
+   "ownCalibration": {
+    "benignWindows": 21292,
+    "benignFlagged": 121,
+    "benignEpisodes": 54,
+    "scanFound": 176176,
+    "scanWindows": 199084,
+    "gain": 4412,
+    "gain:hide_and_seek": 3751,
+    "gain:muhstik": 661
+   },
+   "scoreAtLeastHalf": {
+    "benignWindows": 21292,
+    "benignFlagged": 71,
+    "benignEpisodes": 11,
+    "scanFound": 159048,
+    "scanWindows": 199084,
+    "gain": -12716,
+    "gain:hide_and_seek": 3216,
+    "gain:muhstik": -15932
+   }
+  },
+  "attempt_targets_10m": {
+   "sameOperatingPoint": {
+    "benignWindows": 21292,
+    "benignFlagged": 464,
+    "benignEpisodes": 18,
+    "scanFound": 176832,
+    "scanWindows": 199084,
+    "gain": 5068,
+    "gain:hide_and_seek": 4632,
+    "gain:muhstik": 436
+   },
+   "noFalseAlarmInCalibration": {
+    "benignWindows": 21292,
+    "benignFlagged": 126,
+    "benignEpisodes": 6,
+    "scanFound": 176609,
+    "scanWindows": 199084,
+    "gain": 4845,
+    "gain:hide_and_seek": 4625,
+    "gain:muhstik": 220
+   }
+  },
+  "syn_repeat_share": {
+   "sameOperatingPoint": {
+    "benignWindows": 21292,
+    "benignFlagged": 370,
+    "benignEpisodes": 234,
+    "scanFound": 198748,
+    "scanWindows": 199084,
+    "gain": 26984,
+    "gain:hide_and_seek": 4299,
+    "gain:muhstik": 22685
+   },
+   "noFalseAlarmInCalibration": {
+    "benignWindows": 21292,
+    "benignFlagged": 0,
+    "benignEpisodes": 0,
+    "scanFound": 0,
+    "scanWindows": 199084,
+    "gain": -171764,
+    "gain:hide_and_seek": -150412,
+    "gain:muhstik": -21352
+   }
+  }
+ },
+ "folds": {
+  "hide_and_seek|2018-02-21": {
+   "calibrationWindows": 1492,
+   "random_forest": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 3174,
+     "benignFlagged": 167,
+     "benignEpisodes": 40,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 5,
+     "benignEpisodes": 4,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "ownCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 44,
+     "benignEpisodes": 22,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 3174,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 38536,
+     "scanWindows": 38761,
+     "gain": 933
+    },
+    "flaggedBenign": {
+     "hoic": {
+      "flagged": 10,
+      "rest": 555,
+      "columns": [
+       {
+        "name": "log_packets_1m_vs_10m",
+        "auc": 0.961,
+        "medianFlagged": -6.791,
+        "medianRest": -0.049
+       },
+       {
+        "name": "z_bytes",
+        "auc": 0.915,
+        "medianFlagged": -28.514,
+        "medianRest": 0.0
+       },
+       {
+        "name": "z_remote_hosts",
+        "auc": 0.894,
+        "medianFlagged": -4.97,
+        "medianRest": 0.0
+       },
+       {
+        "name": "z_packets",
+        "auc": 0.874,
+        "medianFlagged": -29.898,
+        "medianRest": 0.0
+       }
+      ]
+     },
+     "quiet_1": {
+      "flagged": 59,
+      "rest": 435,
+      "columns": [
+       {
+        "name": "attempts_answered_share_1m",
+        "auc": 0.687,
+        "medianFlagged": 1.0,
+        "medianRest": 1.0
+       },
+       {
+        "name": "attempt_targets_10m",
+        "auc": 0.672,
+        "medianFlagged": 63.0,
+        "medianRest": 53.0
+       },
+       {
+        "name": "tcp_packet_share",
+        "auc": 0.656,
+        "medianFlagged": 0.927,
+        "medianRest": 1.0
+       },
+       {
+        "name": "udp_packet_share",
+        "auc": 0.648,
+        "medianFlagged": 0.071,
+        "medianRest": 0.0
+       }
+      ]
+     },
+     "quiet_2": {
+      "flagged": 23,
+      "rest": 494,
+      "columns": [
+       {
+        "name": "attempts_answered_share_1m",
+        "auc": 0.828,
+        "medianFlagged": 0.25,
+        "medianRest": 1.0
+       },
+       {
+        "name": "attempt_targets_1m",
+        "auc": 0.804,
+        "medianFlagged": 3.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "syn_repeat_share",
+        "auc": 0.734,
+        "medianFlagged": 0.167,
+        "medianRest": 0.0
+       },
+       {
+        "name": "log_packets_1m_vs_10m",
+        "auc": 0.689,
+        "medianFlagged": 0.059,
+        "medianRest": -0.508
+       }
+      ]
+     },
+     "quiet_3": {
+      "flagged": 12,
+      "rest": 423,
+      "columns": [
+       {
+        "name": "attempts_answered_share_1m",
+        "auc": 0.952,
+        "medianFlagged": 0.538,
+        "medianRest": 1.0
+       },
+       {
+        "name": "remote_hosts_contacted",
+        "auc": 0.859,
+        "medianFlagged": 5.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "remote_ports_contacted",
+        "auc": 0.853,
+        "medianFlagged": 2.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "remote_host_entropy_bits",
+        "auc": 0.831,
+        "medianFlagged": 2.4,
+        "medianRest": 0.779
+       }
+      ]
+     },
+     "quiet_4": {
+      "flagged": 60,
+      "rest": 681,
+      "columns": [
+       {
+        "name": "attempt_targets_10m",
+        "auc": 0.89,
+        "medianFlagged": 91.0,
+        "medianRest": 28.0
+       },
+       {
+        "name": "remote_hosts_contacted",
+        "auc": 0.83,
+        "medianFlagged": 10.0,
+        "medianRest": 1.0
+       },
+       {
+        "name": "remote_host_entropy_bits",
+        "auc": 0.827,
+        "medianFlagged": 3.372,
+        "medianRest": 1.209
+       },
+       {
+        "name": "remote_hosts",
+        "auc": 0.823,
+        "medianFlagged": 15.5,
+        "medianRest": 3.0
+       }
+      ]
+     }
+    }
+   },
+   "lightgbm": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 3174,
+     "benignFlagged": 86,
+     "benignEpisodes": 26,
+     "scanFound": 38759,
+     "scanWindows": 38761,
+     "gain": 1156
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 3118,
+     "scanWindows": 38761,
+     "gain": -34485
+    },
+    "ownCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 50,
+     "benignEpisodes": 10,
+     "scanFound": 38507,
+     "scanWindows": 38761,
+     "gain": 904
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 3174,
+     "benignFlagged": 2,
+     "benignEpisodes": 2,
+     "scanFound": 38389,
+     "scanWindows": 38761,
+     "gain": 786
+    },
+    "flaggedBenign": {
+     "hoic": {
+      "flagged": 16,
+      "rest": 549,
+      "columns": [
+       {
+        "name": "z_tcp_attempts",
+        "auc": 0.995,
+        "medianFlagged": -28.228,
+        "medianRest": 0.0
+       },
+       {
+        "name": "z_packets",
+        "auc": 0.994,
+        "medianFlagged": -29.381,
+        "medianRest": 0.0
+       },
+       {
+        "name": "z_bytes",
+        "auc": 0.992,
+        "medianFlagged": -28.412,
+        "medianRest": 0.0
+       },
+       {
+        "name": "z_remote_hosts",
+        "auc": 0.99,
+        "medianFlagged": -4.394,
+        "medianRest": 0.0
+       }
+      ]
+     },
+     "quiet_1": {
+      "flagged": 23,
+      "rest": 471,
+      "columns": [
+       {
+        "name": "attempt_targets_10m",
+        "auc": 0.778,
+        "medianFlagged": 93.0,
+        "medianRest": 54.0
+       },
+       {
+        "name": "syn_repeat_share",
+        "auc": 0.694,
+        "medianFlagged": 0.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "tcp_packet_share",
+        "auc": 0.627,
+        "medianFlagged": 0.927,
+        "medianRest": 1.0
+       },
+       {
+        "name": "attempts_answered_share_1m",
+        "auc": 0.621,
+        "medianFlagged": 1.0,
+        "medianRest": 1.0
+       }
+      ]
+     },
+     "quiet_2": {
+      "flagged": 5,
+      "rest": 512,
+      "columns": [
+       {
+        "name": "syn_repeat_share",
+        "auc": 0.995,
+        "medianFlagged": 1.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "tcp_reset_packet_share",
+        "auc": 0.789,
+        "medianFlagged": 0.095,
+        "medianRest": 0.021
+       },
+       {
+        "name": "remote_host_entropy_bits",
+        "auc": 0.75,
+        "medianFlagged": 0.831,
+        "medianRest": 1.5
+       },
+       {
+        "name": "top_remote_packet_share",
+        "auc": 0.749,
+        "medianFlagged": 0.828,
+        "medianRest": 0.5
+       }
+      ]
+     },
+     "quiet_3": {
+      "flagged": 6,
+      "rest": 429,
+      "columns": [
+       {
+        "name": "syn_repeat_share",
+        "auc": 0.997,
+        "medianFlagged": 0.733,
+        "medianRest": 0.0
+       },
+       {
+        "name": "icmp_packet_share",
+        "auc": 0.83,
+        "medianFlagged": 0.085,
+        "medianRest": 0.0
+       },
+       {
+        "name": "remote_hosts",
+        "auc": 0.827,
+        "medianFlagged": 8.0,
+        "medianRest": 2.0
+       },
+       {
+        "name": "z_remote_hosts",
+        "auc": 0.812,
+        "medianFlagged": 1.406,
+        "medianRest": 0.0
+       }
+      ]
+     },
+     "quiet_4": {
+      "flagged": 33,
+      "rest": 708,
+      "columns": [
+       {
+        "name": "attempt_targets_10m",
+        "auc": 0.92,
+        "medianFlagged": 104.0,
+        "medianRest": 28.0
+       },
+       {
+        "name": "remote_hosts_contacted",
+        "auc": 0.859,
+        "medianFlagged": 11.0,
+        "medianRest": 1.0
+       },
+       {
+        "name": "active_flows",
+        "auc": 0.852,
+        "medianFlagged": 27.0,
+        "medianRest": 3.0
+       },
+       {
+        "name": "remote_hosts",
+        "auc": 0.85,
+        "medianFlagged": 16.0,
+        "medianRest": 3.0
+       }
+      ]
+     }
+    }
+   },
+   "attempt_targets_10m": {
+    "sameOperatingPoint": {
+     "benignWindows": 3174,
+     "benignFlagged": 193,
+     "benignEpisodes": 7,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 63,
+     "benignEpisodes": 3,
+     "scanFound": 38760,
+     "scanWindows": 38761,
+     "gain": 1157
+    }
+   },
+   "syn_repeat_share": {
+    "sameOperatingPoint": {
+     "benignWindows": 3174,
+     "benignFlagged": 150,
+     "benignEpisodes": 102,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 38761,
+     "gain": -37603
+    }
+   }
+  },
+  "hide_and_seek|2018-03-02": {
+   "calibrationWindows": 1564,
+   "random_forest": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 2814,
+     "benignFlagged": 84,
+     "benignEpisodes": 30,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 14,
+     "benignEpisodes": 5,
+     "scanFound": 38700,
+     "scanWindows": 38761,
+     "gain": 1097
+    },
+    "ownCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 59,
+     "benignEpisodes": 15,
+     "scanFound": 38754,
+     "scanWindows": 38761,
+     "gain": 1151
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 2814,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 38562,
+     "scanWindows": 38761,
+     "gain": 959
+    },
+    "flaggedBenign": {
+     "bot_am_h26": {
+      "flagged": 11,
+      "rest": 466,
+      "columns": [
+       {
+        "name": "z_tcp_attempts",
+        "auc": 0.906,
+        "medianFlagged": -2.773,
+        "medianRest": 0.0
+       },
+       {
+        "name": "tcp_attempts_in",
+        "auc": 0.883,
+        "medianFlagged": 0.0,
+        "medianRest": 1.0
+       },
+       {
+        "name": "remote_hosts",
+        "auc": 0.778,
+        "medianFlagged": 2.0,
+        "medianRest": 4.0
+       },
+       {
+        "name": "remote_host_entropy_bits",
+        "auc": 0.776,
+        "medianFlagged": 0.918,
+        "medianRest": 1.634
+       }
+      ]
+     },
+     "bot_am_h29": {
+      "flagged": 6,
+      "rest": 452,
+      "columns": [
+       {
+        "name": "mean_ip_packet_bytes",
+        "auc": 0.965,
+        "medianFlagged": 59.562,
+        "medianRest": 156.896
+       },
+       {
+        "name": "iat_cv",
+        "auc": 0.922,
+        "medianFlagged": 1.241,
+        "medianRest": 2.566
+       },
+       {
+        "name": "ip_bytes_per_second",
+        "auc": 0.917,
+        "medianFlagged": 141.65,
+        "medianRest": 530.7
+       },
+       {
+        "name": "z_bytes",
+        "auc": 0.914,
+        "medianFlagged": -4.714,
+        "medianRest": -0.132
+       }
+      ]
+     },
+     "bot_am_h30": {
+      "flagged": 47,
+      "rest": 418,
+      "columns": [
+       {
+        "name": "syn_repeat_share",
+        "auc": 0.921,
+        "medianFlagged": 0.523,
+        "medianRest": 0.0
+       },
+       {
+        "name": "attempts_out_unanswered_share",
+        "auc": 0.897,
+        "medianFlagged": 1.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "new_target_share",
+        "auc": 0.847,
+        "medianFlagged": 0.0,
+        "medianRest": 1.0
+       },
+       {
+        "name": "attempt_targets_1m",
+        "auc": 0.832,
+        "medianFlagged": 6.0,
+        "medianRest": 0.0
+       }
+      ]
+     },
+     "bot_pm_h26": {
+      "flagged": 8,
+      "rest": 345,
+      "columns": [
+       {
+        "name": "z_tcp_attempts",
+        "auc": 0.942,
+        "medianFlagged": -7.663,
+        "medianRest": 0.0
+       },
+       {
+        "name": "new_flow_share",
+        "auc": 0.901,
+        "medianFlagged": 0.0,
+        "medianRest": 1.0
+       },
+       {
+        "name": "iat_mean_ms",
+        "auc": 0.86,
+        "medianFlagged": 448.587,
+        "medianRest": 142.895
+       },
+       {
+        "name": "z_remote_hosts",
+        "auc": 0.846,
+        "medianFlagged": -0.722,
+        "medianRest": 0.0
+       }
+      ]
+     },
+     "bot_pm_h29": {
+      "flagged": 10,
+      "rest": 531,
+      "columns": [
+       {
+        "name": "attempts_out_unanswered_share",
+        "auc": 0.9,
+        "medianFlagged": 1.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "attempts_answered_share_1m",
+        "auc": 0.845,
+        "medianFlagged": 0.0,
+        "medianRest": 1.0
+       },
+       {
+        "name": "syn_repeat_share",
+        "auc": 0.78,
+        "medianFlagged": 0.333,
+        "medianRest": 0.0
+       },
+       {
+        "name": "new_target_share",
+        "auc": 0.776,
+        "medianFlagged": 0.0,
+        "medianRest": 0.857
+       }
+      ]
+     }
+    }
+   },
+   "lightgbm": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 2814,
+     "benignFlagged": 12,
+     "benignEpisodes": 11,
+     "scanFound": 38571,
+     "scanWindows": 38761,
+     "gain": 968
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38300,
+     "scanWindows": 38761,
+     "gain": 697
+    },
+    "ownCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 27,
+     "benignEpisodes": 17,
+     "scanFound": 38571,
+     "scanWindows": 38761,
+     "gain": 968
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 2814,
+     "benignFlagged": 5,
+     "benignEpisodes": 5,
+     "scanFound": 38571,
+     "scanWindows": 38761,
+     "gain": 968
+    },
+    "flaggedBenign": {
+     "bot_am_h30": {
+      "flagged": 6,
+      "rest": 459,
+      "columns": [
+       {
+        "name": "z_bytes",
+        "auc": 0.875,
+        "medianFlagged": -4.105,
+        "medianRest": 0.028
+       },
+       {
+        "name": "log_packets_vs_previous",
+        "auc": 0.86,
+        "medianFlagged": -1.76,
+        "medianRest": 0.05
+       },
+       {
+        "name": "peak_second_packet_share",
+        "auc": 0.856,
+        "medianFlagged": 1.0,
+        "medianRest": 0.368
+       },
+       {
+        "name": "packets_per_flow",
+        "auc": 0.856,
+        "medianFlagged": 2.55,
+        "medianRest": 7.0
+       }
+      ]
+     }
+    }
+   },
+   "attempt_targets_10m": {
+    "sameOperatingPoint": {
+     "benignWindows": 2814,
+     "benignFlagged": 39,
+     "benignEpisodes": 2,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38759,
+     "scanWindows": 38761,
+     "gain": 1156
+    }
+   },
+   "syn_repeat_share": {
+    "sameOperatingPoint": {
+     "benignWindows": 2814,
+     "benignFlagged": 34,
+     "benignEpisodes": 14,
+     "scanFound": 38650,
+     "scanWindows": 38761,
+     "gain": 1047
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 38761,
+     "gain": -37603
+    }
+   }
+  },
+  "hide_and_seek|hue_bridge": {
+   "calibrationWindows": 1370,
+   "random_forest": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 3777,
+     "benignFlagged": 801,
+     "benignEpisodes": 387,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 38697,
+     "scanWindows": 38761,
+     "gain": 1094
+    },
+    "ownCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 40,
+     "benignEpisodes": 39,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38459,
+     "scanWindows": 38761,
+     "gain": 856
+    },
+    "flaggedBenign": {
+     "hue_bridge": {
+      "flagged": 801,
+      "rest": 2976,
+      "columns": [
+       {
+        "name": "mean_ip_packet_bytes",
+        "auc": 0.936,
+        "medianFlagged": 342.0,
+        "medianRest": 40.0
+       },
+       {
+        "name": "one_way_peer_share",
+        "auc": 0.933,
+        "medianFlagged": 1.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "inbound_packet_share",
+        "auc": 0.932,
+        "medianFlagged": 0.0,
+        "medianRest": 0.5
+       },
+       {
+        "name": "inbound_byte_share",
+        "auc": 0.932,
+        "medianFlagged": 0.0,
+        "medianRest": 0.5
+       }
+      ]
+     }
+    }
+   },
+   "lightgbm": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 3777,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 38539,
+     "scanWindows": 38761,
+     "gain": 936
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 38539,
+     "scanWindows": 38761,
+     "gain": 936
+    },
+    "ownCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38540,
+     "scanWindows": 38761,
+     "gain": 937
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 3777,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 38350,
+     "scanWindows": 38761,
+     "gain": 747
+    },
+    "flaggedBenign": {}
+   },
+   "attempt_targets_10m": {
+    "sameOperatingPoint": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38759,
+     "scanWindows": 38761,
+     "gain": 1156
+    }
+   },
+   "syn_repeat_share": {
+    "sameOperatingPoint": {
+     "benignWindows": 3777,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 38650,
+     "scanWindows": 38761,
+     "gain": 1047
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 38761,
+     "gain": -37603
+    }
+   }
+  },
+  "hide_and_seek|echo_dot": {
+   "calibrationWindows": 1949,
+   "random_forest": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 881,
+     "benignFlagged": 30,
+     "benignEpisodes": 20,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38695,
+     "scanWindows": 38761,
+     "gain": 1092
+    },
+    "ownCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 5,
+     "benignEpisodes": 5,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38522,
+     "scanWindows": 38761,
+     "gain": 919
+    },
+    "flaggedBenign": {
+     "echo_dot": {
+      "flagged": 30,
+      "rest": 851,
+      "columns": [
+       {
+        "name": "one_way_peer_share",
+        "auc": 0.908,
+        "medianFlagged": 0.5,
+        "medianRest": 0.0
+       },
+       {
+        "name": "iat_max_ms",
+        "auc": 0.857,
+        "medianFlagged": 3064.621,
+        "medianRest": 115.855
+       },
+       {
+        "name": "iat_mean_ms",
+        "auc": 0.816,
+        "medianFlagged": 491.254,
+        "medianRest": 58.29
+       },
+       {
+        "name": "attempt_targets_1m",
+        "auc": 0.81,
+        "medianFlagged": 2.5,
+        "medianRest": 0.0
+       }
+      ]
+     }
+    }
+   },
+   "lightgbm": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38461,
+     "scanWindows": 38761,
+     "gain": 858
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38121,
+     "scanWindows": 38761,
+     "gain": 518
+    },
+    "ownCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38545,
+     "scanWindows": 38761,
+     "gain": 942
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38318,
+     "scanWindows": 38761,
+     "gain": 715
+    },
+    "flaggedBenign": {}
+   },
+   "attempt_targets_10m": {
+    "sameOperatingPoint": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38761,
+     "scanWindows": 38761,
+     "gain": 1158
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38759,
+     "scanWindows": 38761,
+     "gain": 1156
+    }
+   },
+   "syn_repeat_share": {
+    "sameOperatingPoint": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 38650,
+     "scanWindows": 38761,
+     "gain": 1047
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 38761,
+     "gain": -37603
+    }
+   }
+  },
+  "muhstik|2018-02-21": {
+   "calibrationWindows": 1492,
+   "random_forest": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 3174,
+     "benignFlagged": 173,
+     "benignEpisodes": 48,
+     "scanFound": 11010,
+     "scanWindows": 11010,
+     "gain": 5672
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 62,
+     "benignEpisodes": 3,
+     "scanFound": 5583,
+     "scanWindows": 11010,
+     "gain": 245
+    },
+    "ownCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 49,
+     "benignEpisodes": 10,
+     "scanFound": 5544,
+     "scanWindows": 11010,
+     "gain": 206
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 3174,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 4658,
+     "scanWindows": 11010,
+     "gain": -680
+    },
+    "flaggedBenign": {
+     "hoic": {
+      "flagged": 7,
+      "rest": 558,
+      "columns": [
+       {
+        "name": "z_packets",
+        "auc": 0.992,
+        "medianFlagged": -33.605,
+        "medianRest": 0.0
+       },
+       {
+        "name": "z_bytes",
+        "auc": 0.989,
+        "medianFlagged": -29.75,
+        "medianRest": 0.0
+       },
+       {
+        "name": "z_tcp_attempts",
+        "auc": 0.988,
+        "medianFlagged": -30.832,
+        "medianRest": 0.0
+       },
+       {
+        "name": "log_packets_1m_vs_10m",
+        "auc": 0.984,
+        "medianFlagged": -6.962,
+        "medianRest": -0.055
+       }
+      ]
+     },
+     "quiet_1": {
+      "flagged": 55,
+      "rest": 439,
+      "columns": [
+       {
+        "name": "attempt_targets_10m",
+        "auc": 0.803,
+        "medianFlagged": 78.0,
+        "medianRest": 53.0
+       },
+       {
+        "name": "active_flows",
+        "auc": 0.761,
+        "medianFlagged": 16.0,
+        "medianRest": 7.0
+       },
+       {
+        "name": "remote_hosts_contacted",
+        "auc": 0.752,
+        "medianFlagged": 7.0,
+        "medianRest": 3.0
+       },
+       {
+        "name": "attempts_out_refused_share",
+        "auc": 0.719,
+        "medianFlagged": 0.0,
+        "medianRest": 0.0
+       }
+      ]
+     },
+     "quiet_2": {
+      "flagged": 27,
+      "rest": 490,
+      "columns": [
+       {
+        "name": "attempt_targets_1m",
+        "auc": 0.837,
+        "medianFlagged": 27.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "active_flows",
+        "auc": 0.83,
+        "medianFlagged": 23.0,
+        "medianRest": 4.0
+       },
+       {
+        "name": "z_remote_hosts",
+        "auc": 0.827,
+        "medianFlagged": 1.659,
+        "medianRest": 0.0
+       },
+       {
+        "name": "remote_hosts_contacted",
+        "auc": 0.824,
+        "medianFlagged": 14.0,
+        "medianRest": 1.0
+       }
+      ]
+     },
+     "quiet_3": {
+      "flagged": 10,
+      "rest": 425,
+      "columns": [
+       {
+        "name": "remote_hosts_contacted",
+        "auc": 0.945,
+        "medianFlagged": 9.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "remote_hosts",
+        "auc": 0.931,
+        "medianFlagged": 10.0,
+        "medianRest": 2.0
+       },
+       {
+        "name": "active_flows",
+        "auc": 0.93,
+        "medianFlagged": 17.0,
+        "medianRest": 2.0
+       },
+       {
+        "name": "remote_host_entropy_bits",
+        "auc": 0.929,
+        "medianFlagged": 3.032,
+        "medianRest": 0.792
+       }
+      ]
+     },
+     "quiet_4": {
+      "flagged": 73,
+      "rest": 668,
+      "columns": [
+       {
+        "name": "attempt_targets_10m",
+        "auc": 0.929,
+        "medianFlagged": 91.0,
+        "medianRest": 19.0
+       },
+       {
+        "name": "remote_host_entropy_bits",
+        "auc": 0.879,
+        "medianFlagged": 3.807,
+        "medianRest": 1.152
+       },
+       {
+        "name": "remote_hosts",
+        "auc": 0.877,
+        "medianFlagged": 18.0,
+        "medianRest": 3.0
+       },
+       {
+        "name": "remote_hosts_contacted",
+        "auc": 0.868,
+        "medianFlagged": 15.0,
+        "medianRest": 1.0
+       }
+      ]
+     }
+    }
+   },
+   "lightgbm": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 3174,
+     "benignFlagged": 97,
+     "benignEpisodes": 35,
+     "scanFound": 5420,
+     "scanWindows": 11010,
+     "gain": 82
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    },
+    "ownCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 22,
+     "benignEpisodes": 9,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 3174,
+     "benignFlagged": 63,
+     "benignEpisodes": 3,
+     "scanFound": 5420,
+     "scanWindows": 11010,
+     "gain": 82
+    },
+    "flaggedBenign": {
+     "quiet_1": {
+      "flagged": 27,
+      "rest": 467,
+      "columns": [
+       {
+        "name": "ip_bytes_per_second",
+        "auc": 0.889,
+        "medianFlagged": 29300.3,
+        "medianRest": 427.4
+       },
+       {
+        "name": "z_bytes",
+        "auc": 0.874,
+        "medianFlagged": 2.873,
+        "medianRest": 0.025
+       },
+       {
+        "name": "attempt_targets_10m",
+        "auc": 0.862,
+        "medianFlagged": 87.0,
+        "medianRest": 54.0
+       },
+       {
+        "name": "remote_hosts_contacted",
+        "auc": 0.858,
+        "medianFlagged": 14.0,
+        "medianRest": 3.0
+       }
+      ]
+     },
+     "quiet_2": {
+      "flagged": 8,
+      "rest": 509,
+      "columns": [
+       {
+        "name": "tcp_attempts_out",
+        "auc": 1.0,
+        "medianFlagged": 39.5,
+        "medianRest": 0.0
+       },
+       {
+        "name": "packets_per_second",
+        "auc": 1.0,
+        "medianFlagged": 109.1,
+        "medianRest": 2.1
+       },
+       {
+        "name": "active_flows",
+        "auc": 0.999,
+        "medianFlagged": 138.0,
+        "medianRest": 4.0
+       },
+       {
+        "name": "ip_bytes_per_second",
+        "auc": 0.998,
+        "medianFlagged": 35540.45,
+        "medianRest": 306.5
+       }
+      ]
+     },
+     "quiet_4": {
+      "flagged": 59,
+      "rest": 682,
+      "columns": [
+       {
+        "name": "attempt_targets_10m",
+        "auc": 0.955,
+        "medianFlagged": 91.0,
+        "medianRest": 28.0
+       },
+       {
+        "name": "remote_hosts_contacted",
+        "auc": 0.916,
+        "medianFlagged": 16.0,
+        "medianRest": 1.0
+       },
+       {
+        "name": "remote_hosts",
+        "auc": 0.912,
+        "medianFlagged": 18.0,
+        "medianRest": 3.0
+       },
+       {
+        "name": "remote_host_entropy_bits",
+        "auc": 0.909,
+        "medianFlagged": 3.807,
+        "medianRest": 1.163
+       }
+      ]
+     }
+    }
+   },
+   "attempt_targets_10m": {
+    "sameOperatingPoint": {
+     "benignWindows": 3174,
+     "benignFlagged": 193,
+     "benignEpisodes": 7,
+     "scanFound": 5458,
+     "scanWindows": 11010,
+     "gain": 120
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 63,
+     "benignEpisodes": 3,
+     "scanFound": 5420,
+     "scanWindows": 11010,
+     "gain": 82
+    }
+   },
+   "syn_repeat_share": {
+    "sameOperatingPoint": {
+     "benignWindows": 3174,
+     "benignFlagged": 150,
+     "benignEpisodes": 102,
+     "scanFound": 11010,
+     "scanWindows": 11010,
+     "gain": 5672
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3174,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    }
+   }
+  },
+  "muhstik|2018-03-02": {
+   "calibrationWindows": 1564,
+   "random_forest": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 2814,
+     "benignFlagged": 29,
+     "benignEpisodes": 13,
+     "scanFound": 10839,
+     "scanWindows": 11010,
+     "gain": 5501
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 9048,
+     "scanWindows": 11010,
+     "gain": 3710
+    },
+    "ownCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 114,
+     "benignEpisodes": 29,
+     "scanFound": 10834,
+     "scanWindows": 11010,
+     "gain": 5496
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 2814,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 4650,
+     "scanWindows": 11010,
+     "gain": -688
+    },
+    "flaggedBenign": {
+     "bot_am_h30": {
+      "flagged": 13,
+      "rest": 452,
+      "columns": [
+       {
+        "name": "syn_repeat_share",
+        "auc": 0.851,
+        "medianFlagged": 0.5,
+        "medianRest": 0.0
+       },
+       {
+        "name": "attempts_out_unanswered_share",
+        "auc": 0.839,
+        "medianFlagged": 1.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "tcp_attempts_out",
+        "auc": 0.784,
+        "medianFlagged": 1.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "attempts_answered_share_1m",
+        "auc": 0.728,
+        "medianFlagged": 0.0,
+        "medianRest": 1.0
+       }
+      ]
+     },
+     "bot_pm_h29": {
+      "flagged": 9,
+      "rest": 532,
+      "columns": [
+       {
+        "name": "tcp_packet_share",
+        "auc": 0.888,
+        "medianFlagged": 0.733,
+        "medianRest": 1.0
+       },
+       {
+        "name": "packets_per_flow",
+        "auc": 0.854,
+        "medianFlagged": 11.0,
+        "medianRest": 4.764
+       },
+       {
+        "name": "attempt_targets_10m",
+        "auc": 0.853,
+        "medianFlagged": 1.0,
+        "medianRest": 36.0
+       },
+       {
+        "name": "remote_ports_contacted",
+        "auc": 0.842,
+        "medianFlagged": 0.0,
+        "medianRest": 2.0
+       }
+      ]
+     }
+    }
+   },
+   "lightgbm": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 2814,
+     "benignFlagged": 58,
+     "benignEpisodes": 40,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    },
+    "ownCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 17,
+     "benignEpisodes": 14,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 2814,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    },
+    "flaggedBenign": {
+     "bot_am_h26": {
+      "flagged": 14,
+      "rest": 463,
+      "columns": [
+       {
+        "name": "packets_per_second",
+        "auc": 1.0,
+        "medianFlagged": 90.5,
+        "medianRest": 3.6
+       },
+       {
+        "name": "ip_bytes_per_second",
+        "auc": 1.0,
+        "medianFlagged": 30465.25,
+        "medianRest": 634.2
+       },
+       {
+        "name": "iat_mean_ms",
+        "auc": 1.0,
+        "medianFlagged": 10.168,
+        "medianRest": 191.727
+       },
+       {
+        "name": "z_bytes",
+        "auc": 0.996,
+        "medianFlagged": 5.545,
+        "medianRest": -0.049
+       }
+      ]
+     },
+     "bot_am_h29": {
+      "flagged": 13,
+      "rest": 445,
+      "columns": [
+       {
+        "name": "packets_per_second",
+        "auc": 1.0,
+        "medianFlagged": 77.7,
+        "medianRest": 3.2
+       },
+       {
+        "name": "ip_bytes_per_second",
+        "auc": 0.999,
+        "medianFlagged": 35511.8,
+        "medianRest": 511.2
+       },
+       {
+        "name": "z_packets",
+        "auc": 0.998,
+        "medianFlagged": 4.949,
+        "medianRest": -0.115
+       },
+       {
+        "name": "iat_mean_ms",
+        "auc": 0.998,
+        "medianFlagged": 11.72,
+        "medianRest": 181.488
+       }
+      ]
+     },
+     "bot_am_h30": {
+      "flagged": 10,
+      "rest": 455,
+      "columns": [
+       {
+        "name": "z_packets",
+        "auc": 0.999,
+        "medianFlagged": 4.604,
+        "medianRest": 0.0
+       },
+       {
+        "name": "packets_per_second",
+        "auc": 0.999,
+        "medianFlagged": 78.95,
+        "medianRest": 3.3
+       },
+       {
+        "name": "ip_bytes_per_second",
+        "auc": 0.997,
+        "medianFlagged": 23803.25,
+        "medianRest": 603.4
+       },
+       {
+        "name": "z_bytes",
+        "auc": 0.995,
+        "medianFlagged": 5.648,
+        "medianRest": 0.004
+       }
+      ]
+     },
+     "bot_pm_h29": {
+      "flagged": 21,
+      "rest": 520,
+      "columns": [
+       {
+        "name": "z_packets",
+        "auc": 0.999,
+        "medianFlagged": 4.249,
+        "medianRest": -0.11
+       },
+       {
+        "name": "z_bytes",
+        "auc": 0.998,
+        "medianFlagged": 5.913,
+        "medianRest": -0.06
+       },
+       {
+        "name": "packets_per_second",
+        "auc": 0.998,
+        "medianFlagged": 85.5,
+        "medianRest": 3.4
+       },
+       {
+        "name": "iat_mean_ms",
+        "auc": 0.998,
+        "medianFlagged": 9.584,
+        "medianRest": 188.609
+       }
+      ]
+     }
+    }
+   },
+   "attempt_targets_10m": {
+    "sameOperatingPoint": {
+     "benignWindows": 2814,
+     "benignFlagged": 39,
+     "benignEpisodes": 2,
+     "scanFound": 5455,
+     "scanWindows": 11010,
+     "gain": 117
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 5384,
+     "scanWindows": 11010,
+     "gain": 46
+    }
+   },
+   "syn_repeat_share": {
+    "sameOperatingPoint": {
+     "benignWindows": 2814,
+     "benignFlagged": 34,
+     "benignEpisodes": 14,
+     "scanFound": 11009,
+     "scanWindows": 11010,
+     "gain": 5671
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 2814,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    }
+   }
+  },
+  "muhstik|hue_bridge": {
+   "calibrationWindows": 1370,
+   "random_forest": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 3777,
+     "benignFlagged": 975,
+     "benignEpisodes": 395,
+     "scanFound": 10864,
+     "scanWindows": 11010,
+     "gain": 5526
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 8803,
+     "scanWindows": 11010,
+     "gain": 3465
+    },
+    "ownCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 10864,
+     "scanWindows": 11010,
+     "gain": 5526
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 4672,
+     "scanWindows": 11010,
+     "gain": -666
+    },
+    "flaggedBenign": {
+     "hue_bridge": {
+      "flagged": 975,
+      "rest": 2802,
+      "columns": [
+       {
+        "name": "mean_ip_packet_bytes",
+        "auc": 0.999,
+        "medianFlagged": 342.0,
+        "medianRest": 40.0
+       },
+       {
+        "name": "iat_cv",
+        "auc": 0.999,
+        "medianFlagged": 0.01,
+        "medianRest": 1.448
+       },
+       {
+        "name": "one_way_peer_share",
+        "auc": 0.996,
+        "medianFlagged": 1.0,
+        "medianRest": 0.0
+       },
+       {
+        "name": "inbound_packet_share",
+        "auc": 0.996,
+        "medianFlagged": 0.0,
+        "medianRest": 0.5
+       }
+      ]
+     }
+    }
+   },
+   "lightgbm": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 3777,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 11009,
+     "scanWindows": 11010,
+     "gain": 5671
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 9052,
+     "scanWindows": 11010,
+     "gain": 3714
+    },
+    "ownCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 11009,
+     "scanWindows": 11010,
+     "gain": 5671
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    },
+    "flaggedBenign": {}
+   },
+   "attempt_targets_10m": {
+    "sameOperatingPoint": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 5420,
+     "scanWindows": 11010,
+     "gain": 82
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 5384,
+     "scanWindows": 11010,
+     "gain": 46
+    }
+   },
+   "syn_repeat_share": {
+    "sameOperatingPoint": {
+     "benignWindows": 3777,
+     "benignFlagged": 1,
+     "benignEpisodes": 1,
+     "scanFound": 11009,
+     "scanWindows": 11010,
+     "gain": 5671
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 3777,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    }
+   }
+  },
+  "muhstik|echo_dot": {
+   "calibrationWindows": 1949,
+   "random_forest": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 11009,
+     "scanWindows": 11010,
+     "gain": 5671
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 8822,
+     "scanWindows": 11010,
+     "gain": 3484
+    },
+    "ownCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 10,
+     "benignEpisodes": 10,
+     "scanFound": 11010,
+     "scanWindows": 11010,
+     "gain": 5672
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 4636,
+     "scanWindows": 11010,
+     "gain": -702
+    },
+    "flaggedBenign": {}
+   },
+   "lightgbm": {
+    "sameCountsAsRecorded": true,
+    "recordedPoint": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 10993,
+     "scanWindows": 11010,
+     "gain": 5655
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 5520,
+     "scanWindows": 11010,
+     "gain": 182
+    },
+    "ownCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 5,
+     "benignEpisodes": 4,
+     "scanFound": 11004,
+     "scanWindows": 11010,
+     "gain": 5666
+    },
+    "scoreAtLeastHalf": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    },
+    "flaggedBenign": {}
+   },
+   "attempt_targets_10m": {
+    "sameOperatingPoint": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 5455,
+     "scanWindows": 11010,
+     "gain": 117
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 5384,
+     "scanWindows": 11010,
+     "gain": 46
+    }
+   },
+   "syn_repeat_share": {
+    "sameOperatingPoint": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 11009,
+     "scanWindows": 11010,
+     "gain": 5671
+    },
+    "noFalseAlarmInCalibration": {
+     "benignWindows": 881,
+     "benignFlagged": 0,
+     "benignEpisodes": 0,
+     "scanFound": 0,
+     "scanWindows": 11010,
+     "gain": -5338
+    }
+   }
+  }
+ }
+}

@@ -68,7 +68,7 @@ def _signed(sample: GuestSample) -> SignedGuestSample:
     return SignedGuestSample(sample, hmac.new(KEY, sample.message(), hashlib.sha256).hexdigest())
 
 
-def _bridge():
+def _bridge() -> Any:
     now = [100 * NS]
     provider = RuntimeBridge(IDENTITY, KEY, lambda: now[0])
     challenge = provider.challenge()
@@ -170,7 +170,7 @@ def test_bridge_valid_resource_units_and_replay() -> None:
 
 
 @pytest.fixture
-def quota_fixture(tmp_path: Path):
+def quota_fixture(tmp_path: Path) -> Any:
     run_id = UUID(int=4)
     root = tmp_path / "runs"
     capture = root / run_id.hex / "input" / "capture.pcap"
@@ -262,7 +262,7 @@ def quota_fixture(tmp_path: Path):
         ("overlap", "unsafe_writable_layout"),
     ],
 )
-def test_quota_rejects_unproven_writable_roots(quota_fixture, fault: str, reason: str) -> None:
+def test_quota_rejects_unproven_writable_roots(quota_fixture: Any, fault: str, reason: str) -> None:
     layout, scope, snapshot = quota_fixture
     mounts = list(snapshot.kernel_mounts)
     output = mounts[2]
@@ -311,7 +311,7 @@ def test_quota_rejects_unproven_writable_roots(quota_fixture, fault: str, reason
     assert result.real_quota_accepted is False
 
 
-def test_quota_reparse_and_traversal(quota_fixture, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_quota_reparse_and_traversal(quota_fixture: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     from types import SimpleNamespace
 
     layout, scope, snapshot = quota_fixture
@@ -323,7 +323,7 @@ def test_quota_reparse_and_traversal(quota_fixture, monkeypatch: pytest.MonkeyPa
     )
     old = Path.lstat
 
-    def reparse(path: Path):
+    def reparse(path: Path) -> Any:
         if path == layout.output:
             return SimpleNamespace(st_mode=0, st_file_attributes=0x400)
         return old(path)
@@ -332,7 +332,7 @@ def test_quota_reparse_and_traversal(quota_fixture, monkeypatch: pytest.MonkeyPa
     assert verify_quota(layout, scope, snapshot, LIMITS).reason == "unsafe_writable_layout"
 
 
-def test_quota_valid_mock_and_cleanup(quota_fixture) -> None:
+def test_quota_valid_mock_and_cleanup(quota_fixture: Any) -> None:
     layout, scope, snapshot = quota_fixture
     out = verify_quota(layout, scope, snapshot, LIMITS)
     assert out.verified
@@ -348,20 +348,20 @@ def test_quota_valid_mock_and_cleanup(quota_fixture) -> None:
 
 
 @pytest.fixture
-def store_fixture(tmp_path: Path):
+def store_fixture(tmp_path: Path) -> Any:
     scope = LeaseScope(IDENTITY.daemon, IDENTITY.fingerprint)
     pin = provision_lease(tmp_path, scope, KEY)
     return LeaseStore(tmp_path, scope, pin, KEY), scope, pin, tmp_path / scope.slot
 
 
-def _proof(record, **changes):
+def _proof(record: Any, **changes: Any) -> Any:
     base = StageRelease(
         record.run_id, record.nonce, record.engine, record.container_id, True, True, "b" * 64
     )
     return replace(base, **changes)
 
 
-def test_lease_owner_continuity_and_release(store_fixture) -> None:
+def test_lease_owner_continuity_and_release(store_fixture: Any) -> None:
     store, _, _, _ = store_fixture
     run = uuid4()
     with store.reserve(run) as lease:
@@ -398,7 +398,7 @@ def test_lease_owner_continuity_and_release(store_fixture) -> None:
         second.release(_proof(after))
 
 
-def test_lease_stale_quarantine(store_fixture) -> None:
+def test_lease_stale_quarantine(store_fixture: Any) -> None:
     store, _, _, root = store_fixture
     with store.reserve(uuid4()) as lease:
         lease.mark_launch()
@@ -419,7 +419,7 @@ def test_lease_stale_quarantine(store_fixture) -> None:
     ],
 )
 def test_lease_scope_and_tampering(
-    store_fixture, fault: str, monkeypatch: pytest.MonkeyPatch
+    store_fixture: Any, fault: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     store, scope, pin, root = store_fixture
     if fault in {"daemon_change", "namespace_change"}:
@@ -464,7 +464,7 @@ def test_lease_scope_and_tampering(
             lease.assert_current()
 
 
-def test_lease_timeout_and_cancellation(store_fixture) -> None:
+def test_lease_timeout_and_cancellation(store_fixture: Any) -> None:
     store, _, _, _ = store_fixture
     with (
         pytest.raises(LeaseDenied, match="lease_cancelled"),
@@ -480,7 +480,7 @@ def test_lease_timeout_and_cancellation(store_fixture) -> None:
         lease.release(_proof(lease.assert_current()))
 
 
-def test_lease_pending_writer_is_busy_not_abandoned(store_fixture) -> None:
+def test_lease_pending_writer_is_busy_not_abandoned(store_fixture: Any) -> None:
     store, _, _, root = store_fixture
     with store.reserve(uuid4()) as lease:
         pending = root / "lease.pending"
@@ -507,7 +507,9 @@ def test_lease_pending_writer_is_busy_not_abandoned(store_fixture) -> None:
         ("container", "lease_scope_mismatch"),
     ],
 )
-def test_admission_linkage(quota_fixture, store_fixture, fault: str, issue: str | None) -> None:
+def test_admission_linkage(
+    quota_fixture: Any, store_fixture: Any, fault: str, issue: str | None
+) -> None:
     layout, scope, snapshot = quota_fixture
     store, _, _, _ = store_fixture
     bridge, now, host, sample = _bridge()

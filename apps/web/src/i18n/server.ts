@@ -1,6 +1,9 @@
 import { cookies } from "next/headers";
 
+import { clockWords } from "@/lib/clock-zone";
+
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, type Locale } from "./config";
+import { profileDictionary } from "./demo-profile";
 import { en } from "./dictionaries/en";
 import { tr, type Dictionary } from "./dictionaries/tr";
 
@@ -11,6 +14,7 @@ export async function getLocale(): Promise<Locale> {
   return isLocale(value) ? value : DEFAULT_LOCALE;
 }
 
+const shown: Partial<Record<Locale, Dictionary>> = {};
 export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[locale];
+  return shown[locale] ??= clockWords(profileDictionary(dictionaries[locale], locale));
 }

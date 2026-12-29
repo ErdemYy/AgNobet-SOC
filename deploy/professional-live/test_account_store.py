@@ -126,3 +126,37 @@ def test_accounts_and_a_created_user_survive_a_restart(server_factory):
     status, session, _ = req("POST", "/api/v1/auth/login", {"username": "hoca", "password": "uzun-ve-guclu-parola-1"})
     assert status == 200 and session["user"]["id"] == created["id"]
     assert req("POST", "/api/v1/auth/login", {"username": "admin", "password": "wrong-password-123"})[0] == 401
+
+
+def test_only_the_first_sign_in_of_an_account_is_called_the_first(server_factory):
+    start, stop = server_factory
+    srv, req = start()
+    login = {"username": "analyst", "password": srv.credentials["analyst"]}
+    refused = req("POST", "/api/v1/auth/login", login | {"password": "wrong-password-123"})
+    assert refused[1] == {"error": "invalid_credentials"}
+    status, session, token = req("POST", "/api/v1/auth/login", login)
+    assert status == 200
+    assert session["first_login"] is True
+    assert "first_login" not in req("GET", "/api/v1/auth/session", cookie=token)[1]
+    assert req("POST", "/api/v1/auth/login", login)[1]["first_login"] is False
+    stop(srv)
+    srv, req = start()  # another start of the application is not a first sign-in either
+    assert req("POST", "/api/v1/auth/login", login)[1]["first_login"] is False
+
+
+def test_a_failed_write_leaves_the_old_accounts_and_no_half_file(tmp_path, monkeypatch):
+    path = tmp_path / "accounts.json"
+    store = AccountStore(path)
+    password = store.bootstrap({"admin": ADMIN})["admin"]
+    before, synced = path.read_bytes(), []
+
+    def full(fd):
+        synced.append(fd)
+        raise OSError(28, "no space left")
+
+    monkeypatch.setattr("account_store.os.fsync", full)
+    with pytest.raises(OSError):
+        store.save()
+    assert synced and path.read_bytes() == before            # flushed to the disk before the replacement
+    assert [p.name for p in tmp_path.iterdir()] == ["accounts.json"]
+    assert AccountStore(path).verify("admin", password)

@@ -1,0 +1,208 @@
+{
+ "schema": "agnobet-rc5-loopback-v1",
+ "label": "TEST / LAB",
+ "date": "2026-12-24",
+ "scenario": "normal",
+ "package": {
+  "zipSha256": "0722b53ff98383bd9c092aab8d11ad24a3b6ab1cd26cdd037ebc1e64034a0766",
+  "source": "f2494003bcb5a1bf6ecf4ac8be984e67b74cfa12",
+  "filesUnchangedAfterRuns": [
+   3532,
+   3532
+  ]
+ },
+ "budget": {
+  "allowed": 3,
+  "used": 3,
+  "starts": [
+   {
+    "n": 1,
+    "session": "A",
+    "plan": "complete",
+    "at": "2026-12-24T11:48:20+03:00"
+   },
+   {
+    "n": 2,
+    "session": "B",
+    "plan": "complete",
+    "at": "2026-12-24T11:49:55+03:00"
+   },
+   {
+    "n": 3,
+    "session": "B",
+    "plan": "stop from the interface",
+    "at": "2026-12-24T11:50:31+03:00"
+   }
+  ]
+ },
+ "limits": [
+  "Isolated loopback only; not physical network data.",
+  "No detection performance is measured.",
+  "These records are not part of the DETECT-02B sample.",
+  "The 820 x 1180 screen is emulated in a desktop browser."
+ ],
+ "isolation": {
+  "captureCommand": "dumpcap -i \\Device\\NPF_Loopback -p -y NULL -B 2 -s 118 -f \"ip and host 127.77.0.20 and src net 127.77.0.0/24 and dst net 127.77.0.0/24\" -a duration:150 -c 400000 -q -P -w -",
+  "captureProcesses": [
+   1,
+   2
+  ],
+  "rawPacketFiles": 0,
+  "externalRequests": 0,
+  "firewallRulesBeforeAfter": [
+   577,
+   577
+  ],
+  "physicalEnabled": false,
+  "shadow": "off"
+ },
+ "sessions": [
+  {
+   "session": "A",
+   "freeRamLowest30sGiB": 6.85,
+   "freeDiskGiB": 12.0,
+   "startSeconds": 1.95,
+   "introductionOpened": true,
+   "gates": {
+    "labIdle": true,
+    "archivedRuns": 0,
+    "capture": "idle",
+    "mode": "idle",
+    "packets": null,
+    "physicalEnabled": false,
+    "autoStart": false,
+    "shadow": "off",
+    "alerts": 0
+   },
+   "resources": {
+    "launcherCorePercentMedian": 1.5,
+    "launcherCorePercentMax": 12.3,
+    "launcherMiBMax": 38.1,
+    "freeRamGiBMin": 6.28
+   },
+   "pageErrors": [],
+   "shutdown": 204,
+   "runs": [
+    {
+     "n": 1,
+     "plan": "complete",
+     "verdict": "pass",
+     "durationSeconds": 34.7,
+     "capturedPackets": 279,
+     "direction": {
+      "outbound": 128,
+      "inbound": 151,
+      "internal": 0
+     },
+     "endpoints": 2,
+     "quality": "partial",
+     "alerts": 0,
+     "generator": {
+      "webRequests": 20,
+      "dnsQueries": 10,
+      "uploadBytes": 200000,
+      "sinkBytes": 200000
+     },
+     "shownResult": "Alarm yok ✓"
+    }
+   ]
+  },
+  {
+   "session": "B",
+   "freeRamLowest30sGiB": 6.77,
+   "freeDiskGiB": 12.0,
+   "startSeconds": 1.86,
+   "introductionOpened": false,
+   "gates": {
+    "labIdle": true,
+    "archivedRuns": 1,
+    "capture": "idle",
+    "mode": "idle",
+    "packets": null,
+    "physicalEnabled": false,
+    "autoStart": false,
+    "shadow": "off",
+    "alerts": 0
+   },
+   "resources": {
+    "launcherCorePercentMedian": 1.5,
+    "launcherCorePercentMax": 43.1,
+    "launcherMiBMax": 38.8,
+    "freeRamGiBMin": 6.23
+   },
+   "pageErrors": [],
+   "shutdown": 204,
+   "runs": [
+    {
+     "n": 2,
+     "plan": "complete",
+     "verdict": "pass",
+     "durationSeconds": 30.6,
+     "capturedPackets": 277,
+     "direction": {
+      "outbound": 123,
+      "inbound": 154,
+      "internal": 0
+     },
+     "endpoints": 2,
+     "quality": "partial",
+     "alerts": 0,
+     "generator": {
+      "webRequests": 20,
+      "dnsQueries": 10,
+      "uploadBytes": 200000,
+      "sinkBytes": 200000
+     },
+     "shownResult": "Alarm yok ✓"
+    },
+    {
+     "n": 3,
+     "plan": "stop from the interface",
+     "verdict": "cancelled",
+     "durationSeconds": 20.1,
+     "alerts": 0,
+     "packetsBeforeStop": 114,
+     "packetsAtStopAnd6sLater": [
+      126,
+      126
+     ],
+     "cancellation": {
+      "reason": "user_stopped",
+      "requestedUtc": "2026-12-24T08:50:50.254478Z",
+      "phase": "attacking",
+      "generatorStarted": true,
+      "operations": {
+       "completedBeforeStop": {
+        "dnsQuery": 5,
+        "webRequest": 10
+       },
+       "inFlightAtStop": {},
+       "startedAfterStop": {}
+      }
+     },
+     "timeline": {
+      "valid": true,
+      "clicks": 1,
+      "posts": 1,
+      "answerStatus": 200,
+      "ms": {
+       "request": 0,
+       "answer": 11,
+       "cardSaysStopping": 1,
+       "barSaysStopping": 1,
+       "serverConfirmedTest": 2262,
+       "serverConfirmedCapture": 2766,
+       "lastRunRecorded": 2262,
+       "cardGone": 2263,
+       "barGone": "NOT_OBSERVED",
+       "lastSessionShown": 2771
+      },
+      "falseMonitoring": [],
+      "saidStoppedEarly": false
+     }
+    }
+   ]
+  }
+ ],
+ "result": "PASS"
+}

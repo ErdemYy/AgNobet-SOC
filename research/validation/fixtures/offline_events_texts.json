@@ -1,0 +1,30 @@
+{
+ "classes": {
+  "dos": "DoS",
+  "ddos": "DDoS",
+  "port_scan": "Port taraması",
+  "auth_abuse": "Kimlik doğrulama suistimali",
+  "dns_tunnel": "DNS tünelleme",
+  "dga": "DGA",
+  "botnet": "Botnet",
+  "c2_beacon": "C2 beaconing",
+  "exfiltration": "Veri sızdırma",
+  "arp_spoofing": "ARP sahteciliği",
+  "mitm": "Şüpheli MITM",
+  "lateral_movement": "Yanal hareket",
+  "unusual_behaviour": "Olağandışı davranış"
+ },
+ "title": "# Çevrimdışı doğrulama özeti",
+ "rejected": "Girdi listesi kabul edilmedi: {}",
+ "rates": "Doğruluk oranı: {}",
+ "ratesYes": "hesaplandı; ayrıntı result.json içinde",
+ "ratesNo": "**yok (null)**",
+ "reasons": "Nedenler: {}",
+ "plan": "Plan: {}, zaman toleransı {} sn",
+ "head": "| Kaynak | Tür | Kabul | Sinyal | Alarm | Onaylı olay | Eşleşen | Kendi alarmı yok | Başka sınıfta veya normal zamanda | Tam görünürlük |",
+ "yes": "evet",
+ "no": "hayır: {}",
+ "notMeasured": "ölçülmedi",
+ "overlap": "Çakışma: {} ({})",
+ "test": "TEST / OFFLINE satırları uydurma girdidir; yalnız hesaplamayı sınar."
+}

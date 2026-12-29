@@ -1,0 +1,44 @@
+{
+ "before": true,
+ "heights": {
+  "01-komuta-merkezi-390x844": 1704,
+  "04-canli-test-surerken-1440x900": 4648,
+  "04-canli-test-surerken-820x1180": 6852,
+  "04-canli-test-surerken-390x844": 6807,
+  "04-canli-test-surerken-360x800": 6911,
+  "08-gozlem-durduruldu-390x844": 3742
+ },
+ "stop": {
+  "during": "Saldırı Test Laboratuvarıİzole laboratuvar · ağa paket çıkmazSaldırı senaryosu çalıştırılmadıNormal trafikte yanlış alarm: —DurdurNormal trafik (yanlış alarm kontrolü) · Normal test trafiği oluşturuluyor (~25 sn)Senaryolar9Normal trafik senaryosu yalnız olağan istekler üretir; saldırı içermez ve yanlış alarmı denetler. Diğer senaryolar seçilen saldırının trafiğini üretir. Hepsi bu bilgisayarın izole loopback adresler",
+  "posts": 1,
+  "saidStoppedEarly": false,
+  "after": "Saldırı Test Laboratuvarıİzole laboratuvar · ağa paket çıkmazSaldırı senaryosu çalıştırılmadıNormal trafikte yanlış alarm: —Senaryolar9Normal trafik senaryosu yalnız olağan istekler üretir; saldırı içermez ve yanlış alarmı denetler. Diğer senaryolar seçilen saldırının trafiğini üretir. Hepsi bu bilgisayarın izole loopback adreslerinde (127.77.0.0/24) kalır; gerçek ağa veya başka cihazlara trafik gitmez. Sonucu Npcap "
+ },
+ "capacity": {
+  "live": "Tutulan kayıt12 / 4.096kendi tablosu · %0,3",
+  "api": {
+   "kind": "connection_history",
+   "items": 12,
+   "limit": 4096
+  },
+  "zero": "Tutulan kayıt0 / 4.096kendi tablosu · %0",
+  "tiny": "Tutulan kayıt1 / 4.096kendi tablosu · %0",
+  "unmeasured": "Tutulan kayıtAyrı tablo",
+  "unreadable": "Tutulan kayıtAyrı tablo"
+ },
+ "overflow": [],
+ "small": {},
+ "covered": [],
+ "errors": [],
+ "external": 0,
+ "sync": {
+  "seconds": 45,
+  "stateChanges": 3,
+  "longestDisagreementMs": 7245,
+  "totalDisagreementMs": 7356,
+  "requests": {
+   "command": 5,
+   "live": 14
+  }
+ }
+}

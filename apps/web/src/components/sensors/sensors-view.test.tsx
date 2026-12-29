@@ -1,7 +1,9 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { en } from "@/i18n/dictionaries/en";
 import { tr } from "@/i18n/dictionaries/tr";
+import { parseSensor, SOURCE_STATES } from "@/lib/sensors";
 import { headerOf, json, renderWithSession, stubFetch } from "@/test-utils";
 
 import { SensorForm } from "./sensor-form";
@@ -44,7 +46,7 @@ const list = (items: unknown[]) => ({ items, active_window_minutes: 15 });
 
 function ui(role: "admin" | "analyst", routes: Parameters<typeof stubFetch>[0]) {
   const f = stubFetch(routes);
-  renderWithSession(<SensorsView labels={S} />, role, f as unknown as typeof fetch);
+  renderWithSession(<SensorsView labels={S} locale="tr" />, role, f as unknown as typeof fetch);
   return f;
 }
 
@@ -130,7 +132,7 @@ describe("SensorsView", () => {
     const f = vi.fn(async () => {
       throw new TypeError("Failed to fetch");
     });
-    renderWithSession(<SensorsView labels={S} />, "analyst", f as unknown as typeof fetch);
+    renderWithSession(<SensorsView labels={S} locale="tr" />, "analyst", f as unknown as typeof fetch);
     expect(await screen.findByTestId("sensors-error")).toHaveTextContent(S.states.disconnectedTitle);
   });
 
@@ -193,5 +195,43 @@ describe("SensorForm", () => {
     fireEvent.change(screen.getByTestId("sensor-name"), { target: { value: "dup-name" } });
     fireEvent.click(screen.getByTestId("sensor-submit"));
     expect(await screen.findByTestId("sensor-form-error")).toHaveTextContent(S.errors.sensor_conflict);
+  });
+});
+
+describe("connection log health (B18)", () => {
+  const zeek = { ...offline, id: "s-zeek", name: "offline-zeek", kind: "zeek" };
+  const source = (state: string, warning = false) => ({
+    source: "connection_log", state, warning, since: warning ? "2026-12-23T12:00:00Z" : null, last_ok_at: "2026-12-23T11:00:00Z",
+  });
+
+  it("names a lost log beside an unchanged sensor status, to an analyst as well", async () => {
+    ui("analyst", { "GET /api/v1/sensors": () => json(200, list([{ ...zeek, source_health: source("missing", true) }, offline])) });
+    const note = await screen.findByTestId("source-health");
+    expect(note).toHaveAttribute("data-state", "missing");
+    expect(note).toHaveTextContent(S.sourceHealth.notes.missing);
+    expect(note).toHaveTextContent(S.sourceHealth.lastOk);
+    expect(within(note.closest("[data-testid=sensor-row]") as HTMLElement).getByTestId("sensor-status")).toHaveAttribute("data-value", "inactive");
+  });
+
+  it("clears the notice after recovery", async () => {
+    let state = source("missing", true);
+    ui("analyst", { "GET /api/v1/sensors": () => json(200, list([{ ...zeek, source_health: state }])) });
+    expect(await screen.findByTestId("source-health")).toHaveTextContent(S.sourceHealth.states.missing);
+    state = source("ok");
+    fireEvent.click(screen.getByTestId("sensors-refresh"));
+    await waitFor(() => expect(screen.getByTestId("source-health")).toHaveAttribute("data-state", "ok"));
+    expect(screen.queryByText(S.sourceHealth.notes.missing)).toBeNull();
+  });
+
+  it("has a text for every state in both languages and refuses a contradicting payload", () => {
+    for (const labels of [tr.sensors.sourceHealth, en.sensors.sourceHealth])
+      for (const state of SOURCE_STATES) {
+        expect(labels.states[state]).toBeTruthy();
+        expect(labels.notes[state]).toBeTruthy();
+      }
+    expect(parseSensor(zeek)?.source_health).toBeUndefined();
+    expect(parseSensor({ ...zeek, source_health: null })?.source_health).toBeUndefined();
+    expect(parseSensor({ ...zeek, source_health: source("ok", true) })).toBeNull();
+    expect(parseSensor({ ...zeek, source_health: source("C:\\Users") })).toBeNull();
   });
 });

@@ -1,0 +1,48 @@
+{
+  "idle": {
+    "schema": "agnobet-runtime-quality-v1",
+    "source": null,
+    "phase": "idle",
+    "health": "unknown",
+    "healthChanges": 0,
+    "providerFailures": 0,
+    "coverageUncertain": false,
+    "sample": null,
+    "captureLoss": null,
+    "physicalVerification": "not_verified"
+  },
+  "missingModel": {
+    "schema": "agnobet-research-model-preview-v1",
+    "artifactVerified": null,
+    "researchStatus": "unavailable",
+    "datasetGatesPassed": null,
+    "featureParity": null,
+    "operationalActivation": "blocked"
+  },
+  "researchModel": {
+    "schema": "agnobet-research-model-preview-v1",
+    "artifactVerified": true,
+    "researchStatus": "experimental",
+    "datasetGatesPassed": false,
+    "featureParity": "live_feature_schema_mismatch",
+    "operationalActivation": "blocked"
+  },
+  "measurement": {
+    "schema": "agnobet-measurement-preview-v3",
+    "detector": "portscan_behavior",
+    "label": "assumed_benign",
+    "coverageUncertain": false,
+    "independentReview": "unavailable",
+    "confirmedFalseAlerts": null,
+    "confirmedFalseAlertsPerHour": null,
+    "rawCandidates": 0,
+    "flaggedWindows": 0,
+    "candidateEpisodes": 0,
+    "alertsCreated": 0,
+    "mergedSignals": 0,
+    "unassessedWindows": 0,
+    "observedSeconds": 5.0,
+    "evaluableWindowSeconds": 10,
+    "qualityExcludedWindowSeconds": 0
+  }
+}

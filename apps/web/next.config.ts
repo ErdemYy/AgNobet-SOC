@@ -5,6 +5,7 @@ import { loadEnvConfig } from "@next/env";
 import type { NextConfig } from "next";
 
 import { resolveApiOrigin } from "./src/lib/api-origin";
+import { assertProfileOrigin } from "./src/lib/data-profile";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../..");
@@ -23,6 +24,8 @@ const securityHeaders = [
 // BFF: the browser only talks to this origin; `/api/*` and `/health/*` are
 // forwarded to the API (server-only address, never NEXT_PUBLIC_*).
 const apiOrigin = resolveApiOrigin(process.env.AGNOBET_API_INTERNAL_URL);
+// DEMO fixtures and real data never share a build (fails the build/start when mixed).
+assertProfileOrigin(process.env.NEXT_PUBLIC_AGNOBET_DATA_PROFILE, apiOrigin);
 const distDir=process.env.AGNOBET_WEB_DIST_DIR??".next";
 if(!/^\.next(?:-phase5c-[a-f0-9]{12})?$/.test(distDir))throw new Error("Dedicated Next build directory required");
 const windowsLive = process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1";

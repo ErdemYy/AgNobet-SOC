@@ -22,8 +22,10 @@ import httpx
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from redis import Redis
 from redis.exceptions import RedisError
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
-from agnobet_api.backup_archive import open_backup, seal_backup
+from agnobet_api.audit_checkpoint import checkpoint
+from agnobet_api.backup_archive import BackupRejected, open_backup, seal_backup
 from scripts import v1_local_acceptance as a
 from scripts.phase5b_database import snapshot
 from scripts.v1_local_release import (
@@ -548,6 +550,66 @@ def pg_restore(lab: Lab, target: str, encrypted: bytes, revision: str, key: byte
     )
 
 
+def audit_state(lab: Lab, name: str) -> dict:
+    """The chained audit digest the application itself exports."""
+
+    async def read() -> dict:
+        engine = create_async_engine(lab.pg_url(name), hide_parameters=True)
+        try:
+            async with AsyncSession(engine) as session, session.begin():
+                found = await checkpoint(session)
+                return {"count": found.count, "sha256": found.sha256, "migration": found.migration}
+        finally:
+            await engine.dispose()
+
+    return asyncio.run(read())
+
+
+def full_copy(lab: Lab, encrypted: bytes, key: bytes):
+    """What the table comparison does not show: identity, audit chain, evidence, refusals."""
+    identity = "SELECT system_identifier FROM pg_control_system()"
+    a.require(
+        lab.sql("postgres", identity) != lab.sql("maintenance", identity)
+        and lab.port("postgres", 5432) != lab.port("maintenance", 5432),
+        "Source and restore target are the same server.",
+    )
+    source, copy = audit_state(lab, "postgres"), audit_state(lab, "maintenance")
+    a.require(source["count"] > 0 and source == copy, "The audit checkpoint differs.")
+    run = UUID(lab.evidence["pcap"]["run_id"]).hex
+    capture = (lab.work / "data" / "runs" / run / "input" / "capture.pcap").read_bytes()
+    name = f"evidence/{run}.pcap"
+    sealed = seal_backup({name: capture}, {"sha256": digest(capture)}, key)
+    files, manifest = open_backup(sealed, key)
+    recorded = lab.sql("maintenance", "SELECT pcap_sha256 FROM analysis_runs")
+    a.require(
+        digest(files[name]) == manifest["sha256"] == recorded,
+        "Restored evidence differs from the digest in the restored database.",
+    )
+    refused = {}
+    for fault, data, used in (
+        ("wrong_key", encrypted, AESGCM.generate_key(bit_length=256)),
+        ("changed_byte", encrypted[:-1] + bytes([encrypted[-1] ^ 1]), key),
+        ("truncated", encrypted[: len(encrypted) // 2], key),
+    ):
+        try:
+            pg_restore(lab, "rollback", data, "0012", used)
+        except BackupRejected:
+            refused[fault] = True
+        else:
+            raise a.AcceptanceError("A damaged or foreign archive was accepted.")
+    a.require(
+        lab.sql("rollback", "SELECT to_regclass('public.alembic_version') IS NULL;") == "t",
+        "A refused archive reached the restore target.",
+    )
+    lab.evidence["full_copy"] = {
+        "separate_servers": True,
+        "audit_checkpoint_match": True,
+        "audit_events": source["count"],
+        "evidence_file_match": True,
+        "refused_before_restore": refused,
+    }
+
+
 def migrate(env: dict, direction: str, revision: str):
     a.python_module(env, "alembic", "-c", "apps/api/alembic.ini", direction, revision)
 
@@ -562,6 +624,7 @@ def maintenance(lab: Lab):
         asyncio.run(snapshot(lab.pg_url("maintenance"))) == head,
         "Initial maintenance copy differs from source.",
     )
+    full_copy(lab, initial, key)
     env = lab.runtime("maintenance")
     migrate(env, "downgrade", "0011")
     baseline = asyncio.run(snapshot(lab.pg_url("maintenance")))

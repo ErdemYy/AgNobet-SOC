@@ -14,6 +14,30 @@ export const MODE_CAPABILITIES: Record<SensorMode, readonly SensorCapability[]> 
   offline_pcap: ["offline_pcap"], remote: ["lab_mtls", "lab_heartbeat", "lab_batch"],
 };
 
+/** One data source of the sensor, apart from the sensor's own status. A warning here is never an alarm. */
+export const SOURCE_STATES = ["not_installed", "disabled", "not_configured", "waiting", "ok", "interrupted", "missing", "unreadable", "incomplete"] as const;
+export type SourceState = (typeof SOURCE_STATES)[number];
+export interface SourceHealth {
+  state: SourceState;
+  warning: boolean;
+  since: string | null;
+  lastOkAt: string | null;
+}
+
+/** null: not reported (an older server, or a sensor without such a source). undefined: malformed. */
+export function parseSourceHealth(value: unknown): SourceHealth | null | undefined {
+  if (value === undefined || value === null) return null;
+  if (!isRec(value) || value.source !== "connection_log") return undefined;
+  const state = oneOf(value.state, SOURCE_STATES);
+  const warning = bool(value.warning);
+  const since = strOrNull(value.since);
+  const lastOkAt = strOrNull(value.last_ok_at);
+  if (!state || warning === null || since === undefined || lastOkAt === undefined) return undefined;
+  if ([since, lastOkAt].some((v) => v !== null && !Number.isFinite(Date.parse(v)))) return undefined;
+  if (warning !== (state === "missing" || state === "unreadable" || state === "incomplete")) return undefined;
+  return { state, warning, since, lastOkAt };
+}
+
 export interface Sensor {
   id: string;
   name: string;
@@ -40,6 +64,7 @@ export interface Sensor {
   certificate_state?: (typeof CERTIFICATE_STATES)[number];
   last_authenticated_heartbeat_at?: string | null;
   active_window_minutes?: number;
+  source_health?: SourceHealth;
 }
 
 export interface SensorList {
@@ -80,6 +105,8 @@ export function parseSensor(value: unknown): Sensor | null {
   const certificate = oneOf(value.certificate_state, CERTIFICATE_STATES);
   const heartbeat = strOrNull(value.last_authenticated_heartbeat_at);
   const window = num(value.active_window_minutes);
+  const source = parseSourceHealth(value.source_health);
+  if (source === undefined) return null;
   if (capabilities !== undefined && (!Array.isArray(capabilities) || !capabilities.every(c => oneOf(c, SENSOR_CAPABILITIES)))) return null;
   if ((value.trust_state !== undefined && !trust)
     || (value.connection_state !== undefined && !connection)
@@ -112,6 +139,7 @@ export function parseSensor(value: unknown): Sensor | null {
     ...(certificate ? { certificate_state: certificate } : {}),
     ...(value.last_authenticated_heartbeat_at !== undefined ? { last_authenticated_heartbeat_at: heartbeat } : {}),
     ...(window !== null ? { active_window_minutes: window } : {}),
+    ...(source ? { source_health: source } : {}),
   };
 }
 

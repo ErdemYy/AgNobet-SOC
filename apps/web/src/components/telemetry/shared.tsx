@@ -1,15 +1,12 @@
 import type { ReactNode } from "react";
 
+import { codeText } from "@/lib/code-text";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 
 export type TelemetryLabels = Dictionary["telemetry"];
 
-/** Looks up a backend enum value in a label map, falling back to the raw value. */
-export function labelOf(map: object, key: string | null | undefined, fallback = "—"): string {
-  if (key === null || key === undefined || key === "") return fallback;
-  const value = (map as Record<string, unknown>)[key];
-  return typeof value === "string" ? value : key;
-}
+/** The label of a backend value; `other` is said for a value without one, never the value itself. */
+export const labelOf = codeText;
 
 export type ProvenanceKind = "lab" | "authorized" | "unknown";
 

@@ -12,7 +12,7 @@ test("renders the Turkish home page by default, without CSP violations", async (
   const violations = watchCsp(page);
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("AĞINIZIN");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Ağınızın");
   await expect(page).toHaveTitle(/AğNöbet/);
   await page.waitForLoadState("networkidle");
   expect(violations, violations.join("\n")).toEqual([]);
@@ -48,7 +48,7 @@ test("switches to English and remembers the choice", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "English" }).first().click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("DISCOVER");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Discover");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });

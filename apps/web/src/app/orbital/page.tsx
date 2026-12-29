@@ -10,5 +10,5 @@ export async function generateMetadata() {
 export default async function OrbitalPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
   const locale=await getLocale(),t=getDictionary(locale),params=await searchParams;
   const filters=readOrbitalFilters(params);
-  return <ProtectedFrame path="/orbital"><PageHeading eyebrowIndex="V.01" eyebrow={t.orbital.eyebrow} title={t.orbital.title} lead={t.orbital.lead}/><div className="mt-6"><OrbitalView key={JSON.stringify(filters)} labels={t} locale={locale} initial={filters}/></div></ProtectedFrame>;
+  return <ProtectedFrame path="/orbital"><PageHeading title={t.orbital.title} lead={t.orbital.lead}/><div className="mt-6"><OrbitalView key={JSON.stringify(filters)} labels={t} locale={locale} initial={filters}/></div></ProtectedFrame>;
 }

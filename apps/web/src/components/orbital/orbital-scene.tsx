@@ -28,9 +28,9 @@ export default function OrbitalScene({graph,globe,reduced,epoch,selected,detaile
     canvas.dataset.hosts=String(globe?0:graph.nodes.length);canvas.dataset.edges=String(globe?0:graph.edges.length);
     canvas.dataset.testid="orbital-canvas";container.appendChild(canvas);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio,window.innerWidth<768?1:1.5));
-    renderer.setClearColor(0x05080f,globe?1:.28);renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.setClearColor(0x050a0e,globe?1:.28);renderer.outputColorSpace=THREE.SRGBColorSpace;
     renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-    const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x05080f,.018);
+    const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050a0e,.018);
     const camera=new THREE.PerspectiveCamera(40,1,.1,120);camera.position.set(9,4.2,12);
     const controls=new OrbitControls(camera,canvas);controls.enableDamping=!preferences.current.reduced;controls.dampingFactor=.14;
     controls.minDistance=3;controls.maxDistance=100;controls.maxPolarAngle=Math.PI-.16;controls.minPolarAngle=.16;
@@ -38,19 +38,19 @@ export default function OrbitalScene({graph,globe,reduced,epoch,selected,detaile
     const disposables: {dispose:()=>void}[]=[];
     const own=<T extends {dispose:()=>void}>(object:T)=>{disposables.push(object);return object;};
     if(globe){
-    scene.add(new THREE.HemisphereLight(0x8fbdff,0x02040c,.8));
-    const sun=new THREE.DirectionalLight(0xb3d4ff,4);sun.position.set(-5,6,7);scene.add(sun);
-    const rim=new THREE.DirectionalLight(0x3568ff,5);rim.position.set(3,1,-5);scene.add(rim);
-    const fill=new THREE.DirectionalLight(0x223d85,.7);fill.position.set(6,-4,3);scene.add(fill);
+    scene.add(new THREE.HemisphereLight(0xa7efe0,0x02040c,.8));
+    const sun=new THREE.DirectionalLight(0xd0fff3,4);sun.position.set(-5,6,7);scene.add(sun);
+    const rim=new THREE.DirectionalLight(0x1fbfa2,5);rim.position.set(3,1,-5);scene.add(rim);
+    const fill=new THREE.DirectionalLight(0x17544c,.7);fill.position.set(6,-4,3);scene.add(fill);
     const surface=own(new THREE.SphereGeometry(2.55,80,48));
-    const skin=own(new THREE.MeshPhysicalMaterial({color:0x0d2546,emissive:0x01040a,roughness:.58,metalness:.32,clearcoat:.4,clearcoatRoughness:.48}));
+    const skin=own(new THREE.MeshPhysicalMaterial({color:0x0c2c2d,emissive:0x01040a,roughness:.58,metalness:.32,clearcoat:.4,clearcoatRoughness:.48}));
     // Original mathematical surface grain; no geographic features or external textures.
     skin.onBeforeCompile=shader=>{
       shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 orbitalPosition;').replace('#include <begin_vertex>','#include <begin_vertex>\norbitalPosition=position;');
       shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 orbitalPosition;').replace('#include <color_fragment>','#include <color_fragment>\nfloat grain=sin(orbitalPosition.y*85.0+sin(orbitalPosition.x*18.0)*1.4)*sin(orbitalPosition.z*71.0);\ndiffuseColor.rgb*=0.88+0.12*grain;');
     };
     const planet=new THREE.Mesh(surface,skin);scene.add(planet);
-    const grid=new THREE.Mesh(own(new THREE.SphereGeometry(2.565,48,24)),own(new THREE.MeshBasicMaterial({color:0x477eb3,wireframe:true,transparent:true,opacity:.055})));scene.add(grid);
+    const grid=new THREE.Mesh(own(new THREE.SphereGeometry(2.565,48,24)),own(new THREE.MeshBasicMaterial({color:0x4aa89a,wireframe:true,transparent:true,opacity:.055})));scene.add(grid);
     const halo=new THREE.Mesh(own(new THREE.SphereGeometry(2.83,64,40)),own(new THREE.ShaderMaterial({
       transparent:true,side:THREE.BackSide,depthWrite:false,blending:THREE.AdditiveBlending,
       vertexShader:"varying vec3 n; varying vec3 v; void main(){vec4 p=modelViewMatrix*vec4(position,1.0);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}",
@@ -58,10 +58,10 @@ export default function OrbitalScene({graph,globe,reduced,epoch,selected,detaile
     })));scene.add(halo);
     for(const [radius,tilt] of [[3.2,.28],[5.7,-.18]] as const) {
       const points=Array.from({length:129},(_,i)=>new THREE.Vector3(Math.cos(i*Math.PI/64)*radius,0,Math.sin(i*Math.PI/64)*radius));
-      const ring=new THREE.Line(own(new THREE.BufferGeometry().setFromPoints(points)),own(new THREE.LineBasicMaterial({color:0x315a91,transparent:true,opacity:.24})));ring.rotation.z=tilt;scene.add(ring);
+      const ring=new THREE.Line(own(new THREE.BufferGeometry().setFromPoints(points)),own(new THREE.LineBasicMaterial({color:0x2b7a70,transparent:true,opacity:.24})));ring.rotation.z=tilt;scene.add(ring);
     }
     } else {
-      const grid=new THREE.PolarGridHelper(6,12,3,48,0x1c2c46,0x22334f);
+      const grid=new THREE.PolarGridHelper(6,12,3,48,0x18333a,0x1d3c43);
       grid.position.y=-3.8;
       const gridMaterial=grid.material as THREE.LineBasicMaterial;
       gridMaterial.transparent=true;gridMaterial.opacity=.5;gridMaterial.depthWrite=false;
@@ -93,7 +93,7 @@ export default function OrbitalScene({graph,globe,reduced,epoch,selected,detaile
       segment(tip,tail.clone().addScaledVector(side,.11));segment(tip,tail.addScaledVector(side,-.11));
     }
     const lines=new THREE.LineSegments(own(new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(vertices,3)).setAttribute("color",new THREE.Float32BufferAttribute(colors,3))),own(new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.64,depthWrite:false})));scene.add(lines);
-    const marker=new THREE.Mesh(own(new THREE.SphereGeometry(.22,16,12)),own(new THREE.MeshBasicMaterial({color:0xdce9ff,wireframe:true})));marker.visible=false;scene.add(marker);
+    const marker=new THREE.Mesh(own(new THREE.SphereGeometry(.22,16,12)),own(new THREE.MeshBasicMaterial({color:0xdffbf4,wireframe:true})));marker.visible=false;scene.add(marker);
     // Keep labels hidden until the first projection applies collision and budget rules.
     // Locale/context changes can replace the canvas between browser frames.
     const labels=(globe?[]:graph.nodes.slice()).sort((a,b)=>b.events.length-a.events.length||a.id.localeCompare(b.id)).map(n=>{const el=document.createElement("span");el.hidden=true;el.className="orb-node-label";el.textContent=n.ip;el.setAttribute("aria-hidden","true");container.appendChild(el);return {el,node:n,world:new THREE.Vector3(...n.position)};});

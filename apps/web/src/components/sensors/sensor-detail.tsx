@@ -13,7 +13,7 @@ import { Skeleton } from "../telemetry/shared";
 import { Button, Notice } from "../ui/primitives";
 import { SensorForm } from "./sensor-form";
 import { SensorOperationsPanel } from "./sensor-operations";
-import { reasonText, SensorCapabilities, SensorStatusChip, type SensorLabels } from "./sensor-status";
+import { reasonText, SensorCapabilities, SensorStatusChip, SourceHealthNote, type SensorLabels } from "./sensor-status";
 
 type State =
   | { status: "loading" }
@@ -144,6 +144,9 @@ export function SensorDetail({ id, labels }: { id: string; labels: SensorLabels 
               <Row label={d.lastTraffic} hint={d.lastTrafficHint} testId="sensor-last-traffic">
                 <span className="font-mono text-xs">{formatDateTime(state.sensor.last_traffic_at, t.never)}</span>
               </Row>
+              {state.sensor.source_health && <Row label={t.sourceHealth.title}>
+                <SourceHealthNote health={state.sensor.source_health} labels={t.sourceHealth} never={t.never} />
+              </Row>}
               <Row label={d.observations} testId="sensor-observations">
                 <span className="font-mono text-xs">{state.sensor.observation_count.toLocaleString()}</span>
               </Row>

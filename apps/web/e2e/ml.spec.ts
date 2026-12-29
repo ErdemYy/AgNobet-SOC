@@ -147,10 +147,10 @@ test("host anomalies state that anomalous is not malicious; drift lists statuses
 
 test("navigation offers machine learning in TR and EN; malformed ids are not found", async ({ page }) => {
   await signIn(page, "analyst", "/ml");
-  await expect(page.getByTestId("nav-ml").first()).toHaveText(/Makine Öğrenmesi/);
+  await expect(page.getByTestId("nav-ml").first()).toHaveText(/Yapay zekâ/);
   await page.context().addCookies([{ name: "agnobet-locale", value: "en", url: new URL(page.url()).origin }]);
   await page.reload();
-  await expect(page.getByTestId("nav-ml").first()).toHaveText(/Machine Learning/);
+  await expect(page.getByTestId("nav-ml").first()).toHaveText(/Artificial intelligence/);
   await expect(page.getByTestId("ml-research-banner")).toContainText("Research/shadow only — ML never creates signals, incidents or blocks.");
   await page.goto("/ml/inferences/not-a-uuid");
   await expect(page.getByTestId("inference-state")).toHaveAttribute("data-state", "not_found");

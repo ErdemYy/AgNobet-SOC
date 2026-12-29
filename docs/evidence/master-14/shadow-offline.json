@@ -1,0 +1,327 @@
+{
+ "schema": "agnobet-shadow-offline-v1",
+ "verdict": "PASS",
+ "note": "Every window's score and mark in the live side path against the trial on the same recording. Offline replay: no live capacity is measured here.",
+ "rows": [
+  {
+   "recording": "normal-1",
+   "model": "isolation-forest",
+   "state": "finished",
+   "windows": 223,
+   "scored": 208,
+   "marked": 0,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 208,
+   "resources": {
+    "cpuSeconds": 0.95,
+    "peakMemoryMiB": 49.6
+   }
+  },
+  {
+   "recording": "normal-1",
+   "model": "autoencoder",
+   "state": "finished",
+   "windows": 223,
+   "scored": 208,
+   "marked": 0,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 208,
+   "resources": {
+    "cpuSeconds": 0.95,
+    "peakMemoryMiB": 49.6
+   }
+  },
+  {
+   "recording": "normal-1",
+   "model": "lightgbm",
+   "state": "finished",
+   "windows": 223,
+   "scored": 208,
+   "marked": 0,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 208,
+   "resources": {
+    "cpuSeconds": 0.95,
+    "peakMemoryMiB": 49.6
+   }
+  },
+  {
+   "recording": "normal-1",
+   "model": "median",
+   "state": "finished",
+   "windows": 223,
+   "scored": 208,
+   "marked": 0,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 208,
+   "resources": {
+    "cpuSeconds": 0.95,
+    "peakMemoryMiB": 49.6
+   }
+  },
+  {
+   "recording": "normal-2",
+   "model": "isolation-forest",
+   "state": "finished",
+   "windows": 157,
+   "scored": 125,
+   "marked": 10,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 125,
+   "resources": {
+    "cpuSeconds": 0.73,
+    "peakMemoryMiB": 51.1
+   }
+  },
+  {
+   "recording": "normal-2",
+   "model": "autoencoder",
+   "state": "finished",
+   "windows": 157,
+   "scored": 125,
+   "marked": 0,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 125,
+   "resources": {
+    "cpuSeconds": 0.73,
+    "peakMemoryMiB": 51.1
+   }
+  },
+  {
+   "recording": "normal-2",
+   "model": "lightgbm",
+   "state": "finished",
+   "windows": 157,
+   "scored": 125,
+   "marked": 4,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 125,
+   "resources": {
+    "cpuSeconds": 0.73,
+    "peakMemoryMiB": 51.1
+   }
+  },
+  {
+   "recording": "normal-2",
+   "model": "median",
+   "state": "finished",
+   "windows": 157,
+   "scored": 125,
+   "marked": 14,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 125,
+   "resources": {
+    "cpuSeconds": 0.73,
+    "peakMemoryMiB": 51.1
+   }
+  },
+  {
+   "recording": "mixed-hide-and-seek",
+   "model": "isolation-forest",
+   "state": "finished",
+   "windows": 263,
+   "scored": 251,
+   "marked": 175,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 251,
+   "resources": {
+    "cpuSeconds": 1.36,
+    "peakMemoryMiB": 50.9
+   }
+  },
+  {
+   "recording": "mixed-hide-and-seek",
+   "model": "autoencoder",
+   "state": "finished",
+   "windows": 263,
+   "scored": 251,
+   "marked": 177,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 251,
+   "resources": {
+    "cpuSeconds": 1.36,
+    "peakMemoryMiB": 50.9
+   }
+  },
+  {
+   "recording": "mixed-hide-and-seek",
+   "model": "lightgbm",
+   "state": "finished",
+   "windows": 263,
+   "scored": 251,
+   "marked": 176,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 251,
+   "resources": {
+    "cpuSeconds": 1.36,
+    "peakMemoryMiB": 50.9
+   }
+  },
+  {
+   "recording": "mixed-hide-and-seek",
+   "model": "median",
+   "state": "finished",
+   "windows": 263,
+   "scored": 251,
+   "marked": 134,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 251,
+   "resources": {
+    "cpuSeconds": 1.36,
+    "peakMemoryMiB": 50.9
+   }
+  },
+  {
+   "recording": "mixed-hakai",
+   "model": "isolation-forest",
+   "state": "finished",
+   "windows": 258,
+   "scored": 246,
+   "marked": 43,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 246,
+   "resources": {
+    "cpuSeconds": 0.91,
+    "peakMemoryMiB": 50.6
+   }
+  },
+  {
+   "recording": "mixed-hakai",
+   "model": "autoencoder",
+   "state": "finished",
+   "windows": 258,
+   "scored": 246,
+   "marked": 16,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 246,
+   "resources": {
+    "cpuSeconds": 0.91,
+    "peakMemoryMiB": 50.6
+   }
+  },
+  {
+   "recording": "mixed-hakai",
+   "model": "lightgbm",
+   "state": "finished",
+   "windows": 258,
+   "scored": 246,
+   "marked": 169,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 246,
+   "resources": {
+    "cpuSeconds": 0.91,
+    "peakMemoryMiB": 50.6
+   }
+  },
+  {
+   "recording": "mixed-hakai",
+   "model": "median",
+   "state": "finished",
+   "windows": 258,
+   "scored": 246,
+   "marked": 24,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 246,
+   "resources": {
+    "cpuSeconds": 0.91,
+    "peakMemoryMiB": 50.6
+   }
+  },
+  {
+   "recording": "mixed-torii",
+   "model": "isolation-forest",
+   "state": "finished",
+   "windows": 261,
+   "scored": 249,
+   "marked": 10,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 249,
+   "resources": {
+    "cpuSeconds": 1.09,
+    "peakMemoryMiB": 51.1
+   }
+  },
+  {
+   "recording": "mixed-torii",
+   "model": "autoencoder",
+   "state": "finished",
+   "windows": 261,
+   "scored": 249,
+   "marked": 0,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 249,
+   "resources": {
+    "cpuSeconds": 1.09,
+    "peakMemoryMiB": 51.1
+   }
+  },
+  {
+   "recording": "mixed-torii",
+   "model": "lightgbm",
+   "state": "finished",
+   "windows": 261,
+   "scored": 249,
+   "marked": 32,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 249,
+   "resources": {
+    "cpuSeconds": 1.09,
+    "peakMemoryMiB": 51.1
+   }
+  },
+  {
+   "recording": "mixed-torii",
+   "model": "median",
+   "state": "finished",
+   "windows": 261,
+   "scored": 249,
+   "marked": 9,
+   "sameAsTheTrial": true,
+   "sameExplanations": true,
+   "queueLoss": 0,
+   "explained": 249,
+   "resources": {
+    "cpuSeconds": 1.09,
+    "peakMemoryMiB": 51.1
+   }
+  }
+ ]
+}

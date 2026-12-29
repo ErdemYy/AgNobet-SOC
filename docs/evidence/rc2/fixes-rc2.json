@@ -1,0 +1,50 @@
+{
+ "before": false,
+ "heights": {
+  "01-komuta-merkezi-390x844": 1704,
+  "04-canli-test-surerken-1440x900": 4624,
+  "04-canli-test-surerken-820x1180": 6069,
+  "04-canli-test-surerken-390x844": 4376,
+  "04-canli-test-surerken-360x800": 4504,
+  "08-gozlem-durduruldu-390x844": 3877
+ },
+ "stop": {
+  "refused": "Durdurulamadı: sunucu isteği kabul etmedi (lab_capture_not_running). İzleme sürüyor olabilir. Yeniden deneyin.",
+  "lost": "Sunucuya ulaşılamıyor. İzlemenin durup durmadığı bilinmiyor. Bağlantı gelince yeniden deneyin.",
+  "textAfterMs": 14,
+  "during": "Saldırı Test Laboratuvarıİzole laboratuvar · ağa paket çıkmazSaldırı senaryosu çalıştırılmadıNormal trafikte yanlış alarm: —Durduruluyor…Normal trafik (yanlış alarm kontrolü) · Durduruluyor…Durduruluyor… Sunucunun onayı bekleniyor.Senaryolar9Normal trafik senaryosu yalnız olağan istekler üretir; saldırı içermez ve yanlış alarmı denetler. Diğer senaryolar seçilen saldırının trafiğini üretir. Hepsi bu bilgisayarın izol",
+  "posts": 1,
+  "saidStoppedEarly": false,
+  "after": "Saldırı Test Laboratuvarıİzole laboratuvar · ağa paket çıkmazSaldırı senaryosu çalıştırılmadıNormal trafikte yanlış alarm: —Durduruldu.Senaryolar9Normal trafik senaryosu yalnız olağan istekler üretir; saldırı içermez ve yanlış alarmı denetler. Diğer senaryolar seçilen saldırının trafiğini üretir. Hepsi bu bilgisayarın izole loopback adreslerinde (127.77.0.0/24) kalır; gerçek ağa veya başka cihazlara trafik gitmez. So",
+  "bar": "İzleme sürüyor · İzole laboratuvar42 paket/sn2.872 paketSensör: Kısmi0 açık alarm",
+  "capture": "Durduruluyor… Sunucunun onayı bekleniyor."
+ },
+ "capacity": {
+  "live": "Tutulan kayıt12 / 4.096kendi tablosu · %0,3",
+  "api": {
+   "kind": "connection_history",
+   "items": 12,
+   "limit": 4096
+  },
+  "zero": "Tutulan kayıt0 / 4.096kendi tablosu · %0",
+  "tiny": "Tutulan kayıt1 / 4.096kendi tablosu · <%0,1",
+  "unmeasured": "Tutulan kayıtÖlçülmüyorAyrı tablo",
+  "unreadable": "Tutulan kayıtBilinmiyorAyrı tablo"
+ },
+ "overflow": [],
+ "small": {},
+ "covered": [],
+ "errors": [],
+ "external": 0,
+ "sync": {
+  "seconds": 45,
+  "stateChanges": 3,
+  "longestDisagreementMs": 0,
+  "totalDisagreementMs": 114,
+  "requests": {
+   "command": 22,
+   "live": 22
+  },
+  "readAtDifferenceMs": 0
+ }
+}

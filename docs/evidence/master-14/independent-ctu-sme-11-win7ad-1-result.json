@@ -1,0 +1,2665 @@
+{
+ "schema": "agnobet-independent-result-v1",
+ "id": "m14-independent-1",
+ "planSha256": "8fe65b6588bfe86170e25d241527015451098da3a7b9146e3a8242db4a2b3847",
+ "source": {
+  "id": "ctu-sme-11-win7ad-1",
+  "title": "CTU-SME-11 (1.0.0), Experiment-VM-Microsoft-Windows7AD-1",
+  "publisher": "Bendl, \u0160., Valeros, V., Garcia, S. (2023), Stratosphere Laboratory, CTU Prague; Zenodo",
+  "url": "https://doi.org/10.5281/zenodo.7958259",
+  "accessed": "2026-12-27",
+  "licence": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "publisherFamilies": [
+   "ctu-sme-11"
+  ],
+  "vantage": "unknown",
+  "sourceJsonSha256": "666731cb94e103f70e757d7401a375676050bf4da458714e7b789d09d9a8df33"
+ },
+ "data": [
+  {
+   "name": "packets/01.pcap",
+   "bytes": 942836196,
+   "sha256": "b5ea9758ad38ebe241dd1c871ef45ba4b9a493a4d85ca0d84bab4feb42ff2a3a"
+  },
+  {
+   "name": "packets/02.pcap",
+   "bytes": 82664188,
+   "sha256": "100ba9e07b01016794c878e9e0b487dc8ef2a2b81a1697afb4fb12618110efbd"
+  },
+  {
+   "name": "packets/03.pcap",
+   "bytes": 1257975781,
+   "sha256": "549810594bdbd72ab8307d75cc1be0696d61edd647119a15831c1f7bb1b96fd8"
+  },
+  {
+   "name": "packets/04.pcap",
+   "bytes": 14771703,
+   "sha256": "4316323a83358815c9e200f3f0111aea88a6b6924124bab339709a767b8376ba"
+  },
+  {
+   "name": "packets/05.pcap",
+   "bytes": 158602939,
+   "sha256": "703a545116c65ba24b4e66fe51f8eb30eb936f8e101e7d92ec980ec26e7cbd24"
+  },
+  {
+   "name": "packets/06.pcap",
+   "bytes": 77232577,
+   "sha256": "996357e1e129091ddc99a4eace1854b86cb100fddc9e86cf5a5395bd281595a9"
+  },
+  {
+   "name": "packets/07.pcap",
+   "bytes": 4840596,
+   "sha256": "bbaff8332ddc1b7f665636cbdda00d049a2752a40bae9f1aa1a0d176bde5fad1"
+  },
+  {
+   "name": "labels/conn.log.labeled",
+   "bytes": 28246275,
+   "sha256": "e25e809b50d4f3d9053ab328f0dc3f57178ff8ff8953740de7d140c1d43f6a26"
+  }
+ ],
+ "check": {
+  "schema": "agnobet-independent-check-v1",
+  "id": "ctu-sme-11-win7ad-1",
+  "vantage": "unknown",
+  "verdict": "COMPATIBLE",
+  "problems": [],
+  "packets": {
+   "packets": 4532550,
+   "backwards": 0,
+   "shortFrames": 0,
+   "sent": 1866169,
+   "packets:benign": 3339599,
+   "received": 2147407,
+   "packets:unmatched": 14,
+   "packets:unknown": 593754,
+   "packets:malicious": 35339
+  },
+  "packetsWithALabel": 1.0,
+  "windows": 39790,
+  "usable": 39787,
+  "usableByLabel": {
+   "benign": 28244,
+   "unknown": 11262,
+   "malicious": 281
+  },
+  "notUsable": {
+   "flow_warmup": 1,
+   "ip_length_missing": 1,
+   "partial_window": 1
+  },
+  "notUsableByLabel": {
+   "benign": 2,
+   "unknown": 1
+  },
+  "clock": {
+   "flowsCompared": 65089,
+   "shiftSeconds": 0.0,
+   "agree": 1.0,
+   "why": null,
+   "labelledFlowsInTime": 82910,
+   "ofThemWithPackets": 82910
+  },
+  "note": "Compatible is not validated: no model has been asked."
+ },
+ "code": {
+  "independent_eval.py": "0652b54168e4c13c50697ecff8b65b2ebe004239efda2de5eb0d919bf33813fc",
+  "independent.py": "fc705ae1187fc3c66c9fd0ceba316fab67eacbec0813dff6e80f001fd028d9cb",
+  "three_models.py": "7012b56773474835b970f405074f97a23d325b3c3d36e0742a18a60f1d624574",
+  "deviation2.py": "517932b3bdfb51dd76294b72b338e1f0232038419792716751fcde86ca06af56",
+  "deviation.py": "f3602f0fba6aa1580779b2a8890788a7507e732b2104e775b147c31792f89c42",
+  "iot23.py": "8bbb5ffeffe329a5925f22840bd74070c74918b170f36a9f1ebbae0bf3aad58b",
+  "fast.py": "951dd08555ce67f8d79572cec6f3149ea8322f2402d401a409b259a930503de2",
+  "features2.py": "69df461baa0985bd16c39a4132deecb92da4a16de0bb7f5038eadecbe35399a2",
+  "features.py": "5f799a63e98ef7a96ea47fabe70c199b9f08181eaa1bf019018e7a4731eeb214",
+  "sensor.py": "f4653d6c8051eea8fc16d48b5286839197e2ca3a97b5a177962eb570e1e8aaba",
+  "ai_trial.py": "f8fd50b6b9045ea1f27bbaf6d02cd1901e30f0a10b370a73cb18d8508e8ddc0c",
+  "ai_trial_models.py": "02fd377e55a9d5df1d7386ea58a636175abb5cef64ac0aad352f9cfa61d4803a",
+  "ai_deviation.py": "4887586e7ae0268270da27fe57a2918e10efb69651a0596b837f75d8497b7bf1",
+  "ai_shadow_models.py": "134b6904ff1c8792098a2e5cec7b7fa3bbd5744d149373de201a69922470e243",
+  "live_ids.py": "ebdd7a3680f3e0924940266d820714e030f06e9b2af49ba04f8c18d8982a67cc",
+  "live_alerts.py": "2a7dcec480375d635832f1a2248f204532bcb8265d44251b502a586e42efa1b2",
+  "capture.py": "bcd02ae552540b44020d2c009a5d3d10354f14b3022b3bcf2715f475ef93294d"
+ },
+ "frozen": {
+  "20261224": {
+   "name": "lightgbm-without-none-20261224",
+   "sha256": "cddfdb73b8d9582b8482aa689e46beec73408c787f2461902947645950808f52",
+   "bytes": 286376,
+   "targetCountThreshold": 4.4362906116752745
+  },
+  "20261225": {
+   "name": "lightgbm-without-none-20261225",
+   "sha256": "387af202d8312ec9171623d6e25e7da030b236517c35797de6f0dde0b822c609",
+   "bytes": 238702,
+   "targetCountThreshold": 4.4362906116752745
+  },
+  "20261226": {
+   "name": "lightgbm-without-none-20261226",
+   "sha256": "87b77410ea3a5852a77089df89cd32867cd237b6ba1a4d37e3496441bad2e153",
+   "bytes": 207688,
+   "targetCountThreshold": 4.4362906116752745
+  }
+ },
+ "metricsSha256": "29d341958d6971a58002f090be9a1ab26be4f2f5c6ed169a85a17cb5fd00eda0",
+ "metrics": {
+  "leakage": {
+   "trainWindows": 8640,
+   "testWindows": 24968,
+   "secondsBetween": 610,
+   "copiesOfTrainingWindows": {
+    "compared": 20419,
+    "copies": 0,
+    "why": null
+   }
+  },
+  "noTraining": null,
+  "parts": {
+   "test": {
+    "windows": {
+     "benign": 19336,
+     "malicious": 247,
+     "unknown": 5385
+    },
+    "usable": {
+     "benign": 19335,
+     "malicious": 247,
+     "unknown": 5384
+    },
+    "notUsable": {
+     "benign": {
+      "partial_window": 1
+     },
+     "unknown": {
+      "ip_length_missing": 1
+     }
+    },
+    "cleanHours": 52.633,
+    "episodes": 14,
+    "episodesByKind": {
+     "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": 12,
+     "From_malicious-To_malicious-Malware_C2-Trickbot": 2
+    }
+   },
+   "whole": {
+    "windows": {
+     "benign": 28246,
+     "malicious": 281,
+     "unknown": 11263
+    },
+    "usable": {
+     "benign": 28244,
+     "malicious": 281,
+     "unknown": 11262
+    },
+    "notUsable": {
+     "benign": {
+      "flow_warmup": 1,
+      "partial_window": 1
+     },
+     "unknown": {
+      "ip_length_missing": 1
+     }
+    },
+    "cleanHours": 76.747,
+    "episodes": 22,
+    "episodesByKind": {
+     "From_malicious-To_benign-Human_attacks": 8,
+     "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": 12,
+     "From_malicious-To_malicious-Malware_C2-Trickbot": 2
+    }
+   }
+  },
+  "training": {
+   "windows": 8640,
+   "maliciousWindowsLeftOutBefore": 34
+  },
+  "rules": {
+   "episodes": 14,
+   "alreadyMarkedBefore": 0,
+   "noticed": 13,
+   "missed": 1,
+   "recall": 0.92857,
+   "recallInterval95": [
+    0.6853,
+    0.9873
+   ],
+   "delaySeconds": {
+    "median": 3073.9,
+    "p90": 3713.9,
+    "longest": 9812.3
+   },
+   "trueAlarms": 22,
+   "falseAlarms": 27,
+   "precision": 0.44898,
+   "f1": 0.60529,
+   "undecidedAlarms": 22,
+   "byDetector": {
+    "beacon_periodicity": 58,
+    "dns_anomaly": 7,
+    "portscan_behavior": 6
+   },
+   "falseAlarmsPerHour": 0.513,
+   "windows": null,
+   "rocAuc": null,
+   "prAuc": null,
+   "whyNull": "the_rules_speak_in_alerts_and_have_no_score"
+  },
+  "methods": {
+   "lightgbm": {
+    "runs": [
+     {
+      "seed": 20261224,
+      "threshold": 0.6193328891226363,
+      "windows": {
+       "confusion": {
+        "tp": 173,
+        "fn": 74,
+        "fnWithoutScore": 0,
+        "fp": 0,
+        "tn": 6535
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 21,
+        "benignWithoutScore": 2869
+       },
+       "precision": 1.0,
+       "recall": 0.7004,
+       "recallOfScored": 0.7004,
+       "coverage": 1.0,
+       "f1": 0.82381,
+       "falsePositiveRate": 0.0,
+       "falsePositiveRateStrict": 0.0003,
+       "rocAuc": 0.9825,
+       "prAuc": 0.89151,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.9829
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 4,
+       "falseAlarms": 4,
+       "halfHours": 14,
+       "markedShare": 0.00025,
+       "falseAlarmsPerHour": 0.076,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 1,
+       "missed": 13,
+       "recall": 0.07143,
+       "recallInterval95": [
+        0.0127,
+        0.3147
+       ],
+       "delaySeconds": {
+        "median": 60,
+        "p90": 60,
+        "longest": 60
+       },
+       "noticedAt": {
+        "1": 1,
+        "3": 1,
+        "6": 1
+       },
+       "trueAlarms": 2,
+       "falseAlarms": 4,
+       "precision": 0.33333,
+       "f1": 0.11765
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 1,
+        "onlyModel": 0,
+        "onlyRules": 12,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 4,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 4,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.076
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 1,
+        "rules": 1
+       }
+      },
+      "wholeRecording": {
+       "threshold": 0.6193328891226363,
+       "windows": {
+        "confusion": {
+         "tp": 176,
+         "fn": 105,
+         "fnWithoutScore": 0,
+         "fp": 11,
+         "tn": 10769
+        },
+        "leftOut": {
+         "benignInAMixedMinute": 14280,
+         "unknown": 11221,
+         "unknownMarked": 30,
+         "benignWithoutScore": 3186
+        },
+        "precision": 0.94118,
+        "recall": 0.62633,
+        "recallOfScored": 0.62633,
+        "coverage": 1.0,
+        "f1": 0.75214,
+        "falsePositiveRate": 0.00102,
+        "falsePositiveRateStrict": 0.00068,
+        "rocAuc": 0.97293,
+        "prAuc": 0.83229,
+        "maliciousShare": 0.0254,
+        "interval95": {
+         "halfHours": 199,
+         "resamples": 1000,
+         "precision": [
+          0.0,
+          1.0
+         ],
+         "recall": [
+          0.0,
+          0.9025
+         ],
+         "falsePositiveRate": [
+          0.0,
+          0.0032
+         ]
+        }
+       },
+       "cleanTime": {
+        "hours": 76.747,
+        "scored": 24448,
+        "marked": 16,
+        "falseAlarms": 8,
+        "halfHours": 31,
+        "markedShare": 0.00065,
+        "falseAlarmsPerHour": 0.1042,
+        "halfHoursMarked": {
+         "1": 1,
+         "3": 1,
+         "6": 1
+        }
+       },
+       "episodes": {
+        "episodes": 22,
+        "alreadyMarkedBefore": 0,
+        "noticed": 2,
+        "missed": 20,
+        "recall": 0.09091,
+        "recallInterval95": [
+         0.0253,
+         0.2782
+        ],
+        "delaySeconds": {
+         "median": 40.0,
+         "p90": 20,
+         "longest": 60
+        },
+        "noticedAt": {
+         "1": 2,
+         "3": 2,
+         "6": 1
+        },
+        "trueAlarms": 3,
+        "falseAlarms": 8,
+        "precision": 0.27273,
+        "f1": 0.13637
+       },
+       "besideRules": {
+        "episodes": {
+         "both": 2,
+         "onlyModel": 0,
+         "onlyRules": 19,
+         "neither": 1
+        },
+        "alreadyMarkedBefore": 0,
+        "falseAlarms": {
+         "modelPeriods": 8,
+         "rulePeriods": 36,
+         "both": 0,
+         "onlyModel": 8,
+         "onlyRules": 36
+        },
+        "extraFalseAlarmsPerHour": 0.1042
+       },
+       "kinds": {
+        "From_malicious-To_benign-Human_attacks": {
+         "episodes": 8,
+         "model": 1,
+         "rules": 8
+        },
+        "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+         "episodes": 12,
+         "model": 0,
+         "rules": 12
+        },
+        "From_malicious-To_malicious-Malware_C2-Trickbot": {
+         "episodes": 2,
+         "model": 1,
+         "rules": 1
+        }
+       }
+      }
+     },
+     {
+      "seed": 20261225,
+      "threshold": 0.6220359417836733,
+      "windows": {
+       "confusion": {
+        "tp": 173,
+        "fn": 74,
+        "fnWithoutScore": 0,
+        "fp": 0,
+        "tn": 6535
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 22,
+        "benignWithoutScore": 2869
+       },
+       "precision": 1.0,
+       "recall": 0.7004,
+       "recallOfScored": 0.7004,
+       "coverage": 1.0,
+       "f1": 0.82381,
+       "falsePositiveRate": 0.0,
+       "falsePositiveRateStrict": 0.00036,
+       "rocAuc": 0.98239,
+       "prAuc": 0.89136,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.9829
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 4,
+       "falseAlarms": 4,
+       "halfHours": 14,
+       "markedShare": 0.00025,
+       "falseAlarmsPerHour": 0.076,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 1,
+       "missed": 13,
+       "recall": 0.07143,
+       "recallInterval95": [
+        0.0127,
+        0.3147
+       ],
+       "delaySeconds": {
+        "median": 60,
+        "p90": 60,
+        "longest": 60
+       },
+       "noticedAt": {
+        "1": 1,
+        "3": 1,
+        "6": 1
+       },
+       "trueAlarms": 2,
+       "falseAlarms": 4,
+       "precision": 0.33333,
+       "f1": 0.11765
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 1,
+        "onlyModel": 0,
+        "onlyRules": 12,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 4,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 4,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.076
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 1,
+        "rules": 1
+       }
+      },
+      "wholeRecording": {
+       "threshold": 0.6220359417836733,
+       "windows": {
+        "confusion": {
+         "tp": 174,
+         "fn": 107,
+         "fnWithoutScore": 0,
+         "fp": 13,
+         "tn": 10767
+        },
+        "leftOut": {
+         "benignInAMixedMinute": 14280,
+         "unknown": 11221,
+         "unknownMarked": 27,
+         "benignWithoutScore": 3186
+        },
+        "precision": 0.93048,
+        "recall": 0.61922,
+        "recallOfScored": 0.61922,
+        "coverage": 1.0,
+        "f1": 0.74359,
+        "falsePositiveRate": 0.00121,
+        "falsePositiveRateStrict": 0.0008,
+        "rocAuc": 0.97433,
+        "prAuc": 0.83294,
+        "maliciousShare": 0.0254,
+        "interval95": {
+         "halfHours": 199,
+         "resamples": 1000,
+         "precision": [
+          0.0,
+          1.0
+         ],
+         "recall": [
+          0.0,
+          0.8986
+         ],
+         "falsePositiveRate": [
+          0.0,
+          0.0038
+         ]
+        }
+       },
+       "cleanTime": {
+        "hours": 76.747,
+        "scored": 24448,
+        "marked": 18,
+        "falseAlarms": 9,
+        "halfHours": 31,
+        "markedShare": 0.00074,
+        "falseAlarmsPerHour": 0.1173,
+        "halfHoursMarked": {
+         "1": 1,
+         "3": 1,
+         "6": 1
+        }
+       },
+       "episodes": {
+        "episodes": 22,
+        "alreadyMarkedBefore": 0,
+        "noticed": 1,
+        "missed": 21,
+        "recall": 0.04545,
+        "recallInterval95": [
+         0.0081,
+         0.218
+        ],
+        "delaySeconds": {
+         "median": 60,
+         "p90": 60,
+         "longest": 60
+        },
+        "noticedAt": {
+         "1": 2,
+         "3": 1,
+         "6": 1
+        },
+        "trueAlarms": 3,
+        "falseAlarms": 9,
+        "precision": 0.25,
+        "f1": 0.07692
+       },
+       "besideRules": {
+        "episodes": {
+         "both": 1,
+         "onlyModel": 0,
+         "onlyRules": 20,
+         "neither": 1
+        },
+        "alreadyMarkedBefore": 0,
+        "falseAlarms": {
+         "modelPeriods": 9,
+         "rulePeriods": 36,
+         "both": 0,
+         "onlyModel": 9,
+         "onlyRules": 36
+        },
+        "extraFalseAlarmsPerHour": 0.1173
+       },
+       "kinds": {
+        "From_malicious-To_benign-Human_attacks": {
+         "episodes": 8,
+         "model": 0,
+         "rules": 8
+        },
+        "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+         "episodes": 12,
+         "model": 0,
+         "rules": 12
+        },
+        "From_malicious-To_malicious-Malware_C2-Trickbot": {
+         "episodes": 2,
+         "model": 1,
+         "rules": 1
+        }
+       }
+      }
+     },
+     {
+      "seed": 20261226,
+      "threshold": 0.6255456931242135,
+      "windows": {
+       "confusion": {
+        "tp": 173,
+        "fn": 74,
+        "fnWithoutScore": 0,
+        "fp": 0,
+        "tn": 6535
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 21,
+        "benignWithoutScore": 2869
+       },
+       "precision": 1.0,
+       "recall": 0.7004,
+       "recallOfScored": 0.7004,
+       "coverage": 1.0,
+       "f1": 0.82381,
+       "falsePositiveRate": 0.0,
+       "falsePositiveRateStrict": 0.00036,
+       "rocAuc": 0.98203,
+       "prAuc": 0.88372,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.9829
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 4,
+       "falseAlarms": 4,
+       "halfHours": 14,
+       "markedShare": 0.00025,
+       "falseAlarmsPerHour": 0.076,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 1,
+       "missed": 13,
+       "recall": 0.07143,
+       "recallInterval95": [
+        0.0127,
+        0.3147
+       ],
+       "delaySeconds": {
+        "median": 60,
+        "p90": 60,
+        "longest": 60
+       },
+       "noticedAt": {
+        "1": 1,
+        "3": 1,
+        "6": 1
+       },
+       "trueAlarms": 2,
+       "falseAlarms": 4,
+       "precision": 0.33333,
+       "f1": 0.11765
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 1,
+        "onlyModel": 0,
+        "onlyRules": 12,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 4,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 4,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.076
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 1,
+        "rules": 1
+       }
+      },
+      "wholeRecording": {
+       "threshold": 0.6255456931242135,
+       "windows": {
+        "confusion": {
+         "tp": 178,
+         "fn": 103,
+         "fnWithoutScore": 0,
+         "fp": 14,
+         "tn": 10766
+        },
+        "leftOut": {
+         "benignInAMixedMinute": 14280,
+         "unknown": 11221,
+         "unknownMarked": 28,
+         "benignWithoutScore": 3186
+        },
+        "precision": 0.92708,
+        "recall": 0.63345,
+        "recallOfScored": 0.63345,
+        "coverage": 1.0,
+        "f1": 0.75264,
+        "falsePositiveRate": 0.0013,
+        "falsePositiveRateStrict": 0.00084,
+        "rocAuc": 0.97414,
+        "prAuc": 0.83433,
+        "maliciousShare": 0.0254,
+        "interval95": {
+         "halfHours": 199,
+         "resamples": 1000,
+         "precision": [
+          0.0,
+          1.0
+         ],
+         "recall": [
+          0.0,
+          0.9064
+         ],
+         "falsePositiveRate": [
+          0.0,
+          0.0041
+         ]
+        }
+       },
+       "cleanTime": {
+        "hours": 76.747,
+        "scored": 24448,
+        "marked": 19,
+        "falseAlarms": 8,
+        "halfHours": 31,
+        "markedShare": 0.00078,
+        "falseAlarmsPerHour": 0.1042,
+        "halfHoursMarked": {
+         "1": 1,
+         "3": 1,
+         "6": 1
+        }
+       },
+       "episodes": {
+        "episodes": 22,
+        "alreadyMarkedBefore": 0,
+        "noticed": 2,
+        "missed": 20,
+        "recall": 0.09091,
+        "recallInterval95": [
+         0.0253,
+         0.2782
+        ],
+        "delaySeconds": {
+         "median": 40.0,
+         "p90": 20,
+         "longest": 60
+        },
+        "noticedAt": {
+         "1": 2,
+         "3": 2,
+         "6": 1
+        },
+        "trueAlarms": 3,
+        "falseAlarms": 8,
+        "precision": 0.27273,
+        "f1": 0.13637
+       },
+       "besideRules": {
+        "episodes": {
+         "both": 2,
+         "onlyModel": 0,
+         "onlyRules": 19,
+         "neither": 1
+        },
+        "alreadyMarkedBefore": 0,
+        "falseAlarms": {
+         "modelPeriods": 8,
+         "rulePeriods": 36,
+         "both": 0,
+         "onlyModel": 8,
+         "onlyRules": 36
+        },
+        "extraFalseAlarmsPerHour": 0.1042
+       },
+       "kinds": {
+        "From_malicious-To_benign-Human_attacks": {
+         "episodes": 8,
+         "model": 1,
+         "rules": 8
+        },
+        "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+         "episodes": 12,
+         "model": 0,
+         "rules": 12
+        },
+        "From_malicious-To_malicious-Malware_C2-Trickbot": {
+         "episodes": 2,
+         "model": 1,
+         "rules": 1
+        }
+       }
+      }
+     }
+    ],
+    "whyNone": null,
+    "seedAgreement": [
+     0.9923,
+     0.9921
+    ]
+   },
+   "isolation_forest": {
+    "runs": [
+     {
+      "seed": 20261224,
+      "threshold": 0.675649839199642,
+      "windows": {
+       "confusion": {
+        "tp": 28,
+        "fn": 219,
+        "fnWithoutScore": 0,
+        "fp": 0,
+        "tn": 6535
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 0,
+        "benignWithoutScore": 2869
+       },
+       "precision": 1.0,
+       "recall": 0.11336,
+       "recallOfScored": 0.11336,
+       "coverage": 1.0,
+       "f1": 0.20364,
+       "falsePositiveRate": 0.0,
+       "falsePositiveRateStrict": 0.0,
+       "rocAuc": 0.92853,
+       "prAuc": 0.89831,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.2051
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 0,
+       "falseAlarms": 0,
+       "halfHours": 14,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 1,
+       "missed": 13,
+       "recall": 0.07143,
+       "recallInterval95": [
+        0.0127,
+        0.3147
+       ],
+       "delaySeconds": {
+        "median": 100,
+        "p90": 100,
+        "longest": 100
+       },
+       "noticedAt": {
+        "1": 1,
+        "3": 1,
+        "6": 1
+       },
+       "trueAlarms": 5,
+       "falseAlarms": 0,
+       "precision": 1.0,
+       "f1": 0.13334
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 1,
+        "onlyModel": 0,
+        "onlyRules": 12,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 0,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.0
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 1,
+        "rules": 1
+       }
+      }
+     },
+     {
+      "seed": 20261225,
+      "threshold": 0.6667239335446354,
+      "windows": {
+       "confusion": {
+        "tp": 105,
+        "fn": 142,
+        "fnWithoutScore": 0,
+        "fp": 0,
+        "tn": 6535
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 0,
+        "benignWithoutScore": 2869
+       },
+       "precision": 1.0,
+       "recall": 0.4251,
+       "recallOfScored": 0.4251,
+       "coverage": 1.0,
+       "f1": 0.59659,
+       "falsePositiveRate": 0.0,
+       "falsePositiveRateStrict": 0.0,
+       "rocAuc": 0.93126,
+       "prAuc": 0.89264,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.7521
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 0,
+       "falseAlarms": 0,
+       "halfHours": 14,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 1,
+       "missed": 13,
+       "recall": 0.07143,
+       "recallInterval95": [
+        0.0127,
+        0.3147
+       ],
+       "delaySeconds": {
+        "median": 890,
+        "p90": 890,
+        "longest": 890
+       },
+       "noticedAt": {
+        "1": 1,
+        "3": 1,
+        "6": 1
+       },
+       "trueAlarms": 4,
+       "falseAlarms": 0,
+       "precision": 1.0,
+       "f1": 0.13334
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 1,
+        "onlyModel": 0,
+        "onlyRules": 12,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 0,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.0
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 1,
+        "rules": 1
+       }
+      }
+     },
+     {
+      "seed": 20261226,
+      "threshold": 0.6807353717420587,
+      "windows": {
+       "confusion": {
+        "tp": 49,
+        "fn": 198,
+        "fnWithoutScore": 0,
+        "fp": 0,
+        "tn": 6535
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 0,
+        "benignWithoutScore": 2869
+       },
+       "precision": 1.0,
+       "recall": 0.19838,
+       "recallOfScored": 0.19838,
+       "coverage": 1.0,
+       "f1": 0.33108,
+       "falsePositiveRate": 0.0,
+       "falsePositiveRateStrict": 0.0,
+       "rocAuc": 0.92658,
+       "prAuc": 0.87011,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.359
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 0,
+       "falseAlarms": 0,
+       "halfHours": 14,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 1,
+       "missed": 13,
+       "recall": 0.07143,
+       "recallInterval95": [
+        0.0127,
+        0.3147
+       ],
+       "delaySeconds": {
+        "median": 920,
+        "p90": 920,
+        "longest": 920
+       },
+       "noticedAt": {
+        "1": 1,
+        "3": 1,
+        "6": 1
+       },
+       "trueAlarms": 5,
+       "falseAlarms": 0,
+       "precision": 1.0,
+       "f1": 0.13334
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 1,
+        "onlyModel": 0,
+        "onlyRules": 12,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 0,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.0
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 1,
+        "rules": 1
+       }
+      }
+     }
+    ],
+    "whyNone": null,
+    "seedAgreement": [
+     0.9852,
+     0.9715
+    ]
+   },
+   "autoencoder": {
+    "runs": [
+     {
+      "seed": 20261224,
+      "threshold": 20.47718701033095,
+      "windows": {
+       "confusion": {
+        "tp": 0,
+        "fn": 247,
+        "fnWithoutScore": 0,
+        "fp": 0,
+        "tn": 6535
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 0,
+        "benignWithoutScore": 2869
+       },
+       "precision": null,
+       "why": {
+        "precision": "nothing_marked"
+       },
+       "recall": 0.0,
+       "recallOfScored": 0.0,
+       "coverage": 1.0,
+       "f1": 0.0,
+       "falsePositiveRate": 0.0,
+       "falsePositiveRateStrict": 0.0,
+       "rocAuc": 0.9679,
+       "prAuc": 0.79536,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.0
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 0,
+       "falseAlarms": 0,
+       "halfHours": 14,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 0,
+       "missed": 14,
+       "recall": 0.0,
+       "recallInterval95": [
+        0.0,
+        0.2153
+       ],
+       "delaySeconds": null,
+       "why": {
+        "delaySeconds": "nothing_noticed",
+        "precision": "no_alarm",
+        "f1": "no_alarm"
+       },
+       "noticedAt": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       },
+       "trueAlarms": 0,
+       "falseAlarms": 0,
+       "precision": null,
+       "f1": null
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 13,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 0,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.0
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 0,
+        "rules": 1
+       }
+      }
+     },
+     {
+      "seed": 20261225,
+      "threshold": 15.018398165593522,
+      "windows": {
+       "confusion": {
+        "tp": 0,
+        "fn": 247,
+        "fnWithoutScore": 0,
+        "fp": 1,
+        "tn": 6534
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 11,
+        "benignWithoutScore": 2869
+       },
+       "precision": 0.0,
+       "recall": 0.0,
+       "recallOfScored": 0.0,
+       "coverage": 1.0,
+       "f1": 0.0,
+       "falsePositiveRate": 0.00015,
+       "falsePositiveRateStrict": 0.00067,
+       "rocAuc": 0.95311,
+       "prAuc": 0.55853,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.0
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0005
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 9,
+       "falseAlarms": 6,
+       "halfHours": 14,
+       "markedShare": 0.00056,
+       "falseAlarmsPerHour": 0.114,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 0,
+       "missed": 14,
+       "recall": 0.0,
+       "recallInterval95": [
+        0.0,
+        0.2153
+       ],
+       "delaySeconds": null,
+       "why": {
+        "delaySeconds": "nothing_noticed",
+        "f1": "nothing_noticed"
+       },
+       "noticedAt": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       },
+       "trueAlarms": 0,
+       "falseAlarms": 6,
+       "precision": 0.0,
+       "f1": null
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 13,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 6,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 6,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.114
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 0,
+        "rules": 1
+       }
+      }
+     },
+     {
+      "seed": 20261226,
+      "threshold": 18.578515941550986,
+      "windows": {
+       "confusion": {
+        "tp": 0,
+        "fn": 247,
+        "fnWithoutScore": 0,
+        "fp": 1,
+        "tn": 6534
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 13,
+        "benignWithoutScore": 2869
+       },
+       "precision": 0.0,
+       "recall": 0.0,
+       "recallOfScored": 0.0,
+       "coverage": 1.0,
+       "f1": 0.0,
+       "falsePositiveRate": 0.00015,
+       "falsePositiveRateStrict": 0.00073,
+       "rocAuc": 0.94743,
+       "prAuc": 0.48041,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.0
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0005
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 9,
+       "falseAlarms": 6,
+       "halfHours": 14,
+       "markedShare": 0.00056,
+       "falseAlarmsPerHour": 0.114,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 0,
+       "missed": 14,
+       "recall": 0.0,
+       "recallInterval95": [
+        0.0,
+        0.2153
+       ],
+       "delaySeconds": null,
+       "why": {
+        "delaySeconds": "nothing_noticed",
+        "f1": "nothing_noticed"
+       },
+       "noticedAt": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       },
+       "trueAlarms": 0,
+       "falseAlarms": 6,
+       "precision": 0.0,
+       "f1": null
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 13,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 6,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 6,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.114
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 0,
+        "rules": 1
+       }
+      }
+     }
+    ],
+    "whyNone": null,
+    "seedAgreement": [
+     0.9274,
+     0.8765
+    ]
+   },
+   "robust": {
+    "runs": [
+     {
+      "seed": 20261224,
+      "threshold": 176.00007369895567,
+      "windows": {
+       "confusion": {
+        "tp": 0,
+        "fn": 247,
+        "fnWithoutScore": 0,
+        "fp": 0,
+        "tn": 6535
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 0,
+        "benignWithoutScore": 2869
+       },
+       "precision": null,
+       "why": {
+        "precision": "nothing_marked"
+       },
+       "recall": 0.0,
+       "recallOfScored": 0.0,
+       "coverage": 1.0,
+       "f1": 0.0,
+       "falsePositiveRate": 0.0,
+       "falsePositiveRateStrict": 0.0,
+       "rocAuc": 0.28305,
+       "prAuc": 0.02464,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.0
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 0,
+       "falseAlarms": 0,
+       "halfHours": 14,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 0,
+       "missed": 14,
+       "recall": 0.0,
+       "recallInterval95": [
+        0.0,
+        0.2153
+       ],
+       "delaySeconds": null,
+       "why": {
+        "delaySeconds": "nothing_noticed",
+        "precision": "no_alarm",
+        "f1": "no_alarm"
+       },
+       "noticedAt": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       },
+       "trueAlarms": 0,
+       "falseAlarms": 0,
+       "precision": null,
+       "f1": null
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 13,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 0,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.0
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 0,
+        "rules": 1
+       }
+      }
+     }
+    ],
+    "whyNone": null
+   },
+   "linear_reconstruction": {
+    "runs": [
+     {
+      "seed": 20261224,
+      "threshold": 7.052589044043365,
+      "windows": {
+       "confusion": {
+        "tp": 0,
+        "fn": 247,
+        "fnWithoutScore": 0,
+        "fp": 11,
+        "tn": 6524
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 16,
+        "benignWithoutScore": 2869
+       },
+       "precision": 0.0,
+       "recall": 0.0,
+       "recallOfScored": 0.0,
+       "coverage": 1.0,
+       "f1": 0.0,
+       "falsePositiveRate": 0.00168,
+       "falsePositiveRateStrict": 0.00188,
+       "rocAuc": 0.94312,
+       "prAuc": 0.55643,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.0
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0051
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 17,
+       "falseAlarms": 10,
+       "halfHours": 14,
+       "markedShare": 0.00106,
+       "falseAlarmsPerHour": 0.19,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 0,
+       "missed": 14,
+       "recall": 0.0,
+       "recallInterval95": [
+        0.0,
+        0.2153
+       ],
+       "delaySeconds": null,
+       "why": {
+        "delaySeconds": "nothing_noticed",
+        "f1": "nothing_noticed"
+       },
+       "noticedAt": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       },
+       "trueAlarms": 0,
+       "falseAlarms": 10,
+       "precision": 0.0,
+       "f1": null
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 13,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 10,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 10,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.19
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 0,
+        "rules": 1
+       }
+      }
+     }
+    ],
+    "whyNone": null
+   },
+   "target_count": {
+    "runs": [
+     {
+      "seed": 20261224,
+      "threshold": 4.4362906116752745,
+      "windows": {
+       "confusion": {
+        "tp": 0,
+        "fn": 247,
+        "fnWithoutScore": 0,
+        "fp": 0,
+        "tn": 6535
+       },
+       "leftOut": {
+        "benignInAMixedMinute": 9932,
+        "unknown": 5343,
+        "unknownMarked": 0,
+        "benignWithoutScore": 2869
+       },
+       "precision": null,
+       "why": {
+        "precision": "nothing_marked"
+       },
+       "recall": 0.0,
+       "recallOfScored": 0.0,
+       "coverage": 1.0,
+       "f1": 0.0,
+       "falsePositiveRate": 0.0,
+       "falsePositiveRateStrict": 0.0,
+       "rocAuc": 0.94593,
+       "prAuc": 0.89702,
+       "maliciousShare": 0.03642,
+       "interval95": {
+        "halfHours": 156,
+        "resamples": 1000,
+        "precision": null,
+        "recall": [
+         0.0,
+         0.0
+        ],
+        "falsePositiveRate": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "cleanTime": {
+       "hours": 52.633,
+       "scored": 16084,
+       "marked": 0,
+       "falseAlarms": 0,
+       "halfHours": 14,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0,
+       "halfHoursMarked": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       }
+      },
+      "episodes": {
+       "episodes": 14,
+       "alreadyMarkedBefore": 0,
+       "noticed": 0,
+       "missed": 14,
+       "recall": 0.0,
+       "recallInterval95": [
+        0.0,
+        0.2153
+       ],
+       "delaySeconds": null,
+       "why": {
+        "delaySeconds": "nothing_noticed",
+        "precision": "no_alarm",
+        "f1": "no_alarm"
+       },
+       "noticedAt": {
+        "1": 0,
+        "3": 0,
+        "6": 0
+       },
+       "trueAlarms": 0,
+       "falseAlarms": 0,
+       "precision": null,
+       "f1": null
+      },
+      "besideRules": {
+       "episodes": {
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 13,
+        "neither": 1
+       },
+       "alreadyMarkedBefore": 0,
+       "falseAlarms": {
+        "modelPeriods": 0,
+        "rulePeriods": 27,
+        "both": 0,
+        "onlyModel": 0,
+        "onlyRules": 27
+       },
+       "extraFalseAlarmsPerHour": 0.0
+      },
+      "kinds": {
+       "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+        "episodes": 12,
+        "model": 0,
+        "rules": 12
+       },
+       "From_malicious-To_malicious-Malware_C2-Trickbot": {
+        "episodes": 2,
+        "model": 0,
+        "rules": 1
+       }
+      },
+      "wholeRecording": {
+       "threshold": 4.4362906116752745,
+       "windows": {
+        "confusion": {
+         "tp": 0,
+         "fn": 281,
+         "fnWithoutScore": 0,
+         "fp": 0,
+         "tn": 10780
+        },
+        "leftOut": {
+         "benignInAMixedMinute": 14280,
+         "unknown": 11221,
+         "unknownMarked": 0,
+         "benignWithoutScore": 3186
+        },
+        "precision": null,
+        "why": {
+         "precision": "nothing_marked"
+        },
+        "recall": 0.0,
+        "recallOfScored": 0.0,
+        "coverage": 1.0,
+        "f1": 0.0,
+        "falsePositiveRate": 0.0,
+        "falsePositiveRateStrict": 0.0,
+        "rocAuc": 0.88405,
+        "prAuc": 0.57996,
+        "maliciousShare": 0.0254,
+        "interval95": {
+         "halfHours": 199,
+         "resamples": 1000,
+         "precision": null,
+         "recall": [
+          0.0,
+          0.0
+         ],
+         "falsePositiveRate": [
+          0.0,
+          0.0
+         ]
+        }
+       },
+       "cleanTime": {
+        "hours": 76.747,
+        "scored": 24448,
+        "marked": 0,
+        "falseAlarms": 0,
+        "halfHours": 31,
+        "markedShare": 0.0,
+        "falseAlarmsPerHour": 0.0,
+        "halfHoursMarked": {
+         "1": 0,
+         "3": 0,
+         "6": 0
+        }
+       },
+       "episodes": {
+        "episodes": 22,
+        "alreadyMarkedBefore": 0,
+        "noticed": 0,
+        "missed": 22,
+        "recall": 0.0,
+        "recallInterval95": [
+         0.0,
+         0.1487
+        ],
+        "delaySeconds": null,
+        "why": {
+         "delaySeconds": "nothing_noticed",
+         "precision": "no_alarm",
+         "f1": "no_alarm"
+        },
+        "noticedAt": {
+         "1": 0,
+         "3": 0,
+         "6": 0
+        },
+        "trueAlarms": 0,
+        "falseAlarms": 0,
+        "precision": null,
+        "f1": null
+       },
+       "besideRules": {
+        "episodes": {
+         "both": 0,
+         "onlyModel": 0,
+         "onlyRules": 21,
+         "neither": 1
+        },
+        "alreadyMarkedBefore": 0,
+        "falseAlarms": {
+         "modelPeriods": 0,
+         "rulePeriods": 36,
+         "both": 0,
+         "onlyModel": 0,
+         "onlyRules": 36
+        },
+        "extraFalseAlarmsPerHour": 0.0
+       },
+       "kinds": {
+        "From_malicious-To_benign-Human_attacks": {
+         "episodes": 8,
+         "model": 0,
+         "rules": 8
+        },
+        "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+         "episodes": 12,
+         "model": 0,
+         "rules": 12
+        },
+        "From_malicious-To_malicious-Malware_C2-Trickbot": {
+         "episodes": 2,
+         "model": 0,
+         "rules": 1
+        }
+       }
+      }
+     }
+    ],
+    "whyNone": null
+   }
+  },
+  "decisions": {
+   "lightgbm": {
+    "status": "NO_ADDED_VALUE",
+    "accepted": false,
+    "met": {
+     "K1": false,
+     "K2": true,
+     "K3": true,
+     "K4": null,
+     "K5": true,
+     "K6": false,
+     "K7": true,
+     "N1": true,
+     "N2": true
+    },
+    "seeds": [
+     {
+      "K1": {
+       "met": false,
+       "computers": 1,
+       "needed": 6
+      },
+      "K2": {
+       "met": true,
+       "markedShare": 0.00065,
+       "falseAlarmsPerHour": 0.1042
+      },
+      "K3": {
+       "met": true,
+       "agreement": [
+        0.9923,
+        0.9921
+       ]
+      },
+      "K4": {
+       "met": null,
+       "why": "needs_other_computers"
+      },
+      "K5": {
+       "met": true,
+       "marked": 1,
+       "of": 31
+      },
+      "K6": {
+       "met": false,
+       "rulesSilent": [],
+       "noticed": []
+      },
+      "K7": {
+       "met": true,
+       "noticed": 2,
+       "reference": 0
+      },
+      "N1": {
+       "met": true
+      },
+      "N2": {
+       "met": true,
+       "coverage": 1.0
+      }
+     },
+     {
+      "K1": {
+       "met": false,
+       "computers": 1,
+       "needed": 6
+      },
+      "K2": {
+       "met": true,
+       "markedShare": 0.00074,
+       "falseAlarmsPerHour": 0.1173
+      },
+      "K3": {
+       "met": true,
+       "agreement": [
+        0.9923,
+        0.9921
+       ]
+      },
+      "K4": {
+       "met": null,
+       "why": "needs_other_computers"
+      },
+      "K5": {
+       "met": true,
+       "marked": 1,
+       "of": 31
+      },
+      "K6": {
+       "met": false,
+       "rulesSilent": [],
+       "noticed": []
+      },
+      "K7": {
+       "met": true,
+       "noticed": 1,
+       "reference": 0
+      },
+      "N1": {
+       "met": true
+      },
+      "N2": {
+       "met": true,
+       "coverage": 1.0
+      }
+     },
+     {
+      "K1": {
+       "met": false,
+       "computers": 1,
+       "needed": 6
+      },
+      "K2": {
+       "met": true,
+       "markedShare": 0.00078,
+       "falseAlarmsPerHour": 0.1042
+      },
+      "K3": {
+       "met": true,
+       "agreement": [
+        0.9923,
+        0.9921
+       ]
+      },
+      "K4": {
+       "met": null,
+       "why": "needs_other_computers"
+      },
+      "K5": {
+       "met": true,
+       "marked": 1,
+       "of": 31
+      },
+      "K6": {
+       "met": false,
+       "rulesSilent": [],
+       "noticed": []
+      },
+      "K7": {
+       "met": true,
+       "noticed": 2,
+       "reference": 0
+      },
+      "N1": {
+       "met": true
+      },
+      "N2": {
+       "met": true,
+       "coverage": 1.0
+      }
+     }
+    ],
+    "stillMissing": [
+     "K1",
+     "K4",
+     "user_decision"
+    ]
+   },
+   "isolation_forest": {
+    "status": "NO_ADDED_VALUE",
+    "accepted": false,
+    "met": {
+     "K1": false,
+     "K2": true,
+     "K3": true,
+     "K4": null,
+     "K5": true,
+     "K6": false,
+     "K7": true,
+     "N1": true,
+     "N2": true
+    },
+    "seeds": [
+     {
+      "K1": {
+       "met": false,
+       "computers": 1,
+       "needed": 6
+      },
+      "K2": {
+       "met": true,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0
+      },
+      "K3": {
+       "met": true,
+       "agreement": [
+        0.9852,
+        0.9715
+       ]
+      },
+      "K4": {
+       "met": null,
+       "why": "needs_other_computers"
+      },
+      "K5": {
+       "met": true,
+       "marked": 0,
+       "of": 14
+      },
+      "K6": {
+       "met": false,
+       "rulesSilent": [],
+       "noticed": []
+      },
+      "K7": {
+       "met": true,
+       "noticed": 1,
+       "reference": 0
+      },
+      "N1": {
+       "met": true
+      },
+      "N2": {
+       "met": true,
+       "coverage": 1.0
+      }
+     },
+     {
+      "K1": {
+       "met": false,
+       "computers": 1,
+       "needed": 6
+      },
+      "K2": {
+       "met": true,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0
+      },
+      "K3": {
+       "met": true,
+       "agreement": [
+        0.9852,
+        0.9715
+       ]
+      },
+      "K4": {
+       "met": null,
+       "why": "needs_other_computers"
+      },
+      "K5": {
+       "met": true,
+       "marked": 0,
+       "of": 14
+      },
+      "K6": {
+       "met": false,
+       "rulesSilent": [],
+       "noticed": []
+      },
+      "K7": {
+       "met": true,
+       "noticed": 1,
+       "reference": 0
+      },
+      "N1": {
+       "met": true
+      },
+      "N2": {
+       "met": true,
+       "coverage": 1.0
+      }
+     },
+     {
+      "K1": {
+       "met": false,
+       "computers": 1,
+       "needed": 6
+      },
+      "K2": {
+       "met": true,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0
+      },
+      "K3": {
+       "met": true,
+       "agreement": [
+        0.9852,
+        0.9715
+       ]
+      },
+      "K4": {
+       "met": null,
+       "why": "needs_other_computers"
+      },
+      "K5": {
+       "met": true,
+       "marked": 0,
+       "of": 14
+      },
+      "K6": {
+       "met": false,
+       "rulesSilent": [],
+       "noticed": []
+      },
+      "K7": {
+       "met": true,
+       "noticed": 1,
+       "reference": 0
+      },
+      "N1": {
+       "met": true
+      },
+      "N2": {
+       "met": true,
+       "coverage": 1.0
+      }
+     }
+    ],
+    "stillMissing": [
+     "K1",
+     "K4",
+     "user_decision"
+    ]
+   },
+   "autoencoder": {
+    "status": "REJECTED_UNSTABLE",
+    "accepted": false,
+    "met": {
+     "K1": false,
+     "K2": true,
+     "K3": false,
+     "K4": null,
+     "K5": true,
+     "K6": false,
+     "K7": false,
+     "N1": true,
+     "N2": true,
+     "A1": false,
+     "A2": true
+    },
+    "seeds": [
+     {
+      "K1": {
+       "met": false,
+       "computers": 1,
+       "needed": 6
+      },
+      "K2": {
+       "met": true,
+       "markedShare": 0.0,
+       "falseAlarmsPerHour": 0.0
+      },
+      "K3": {
+       "met": false,
+       "agreement": [
+        0.9274,
+        0.8765
+       ]
+      },
+      "K4": {
+       "met": null,
+       "why": "needs_other_computers"
+      },
+      "K5": {
+       "met": true,
+       "marked": 0,
+       "of": 14
+      },
+      "K6": {
+       "met": false,
+       "rulesSilent": [],
+       "noticed": []
+      },
+      "K7": {
+       "met": false,
+       "noticed": 0,
+       "reference": 0
+      },
+      "N1": {
+       "met": true
+      },
+      "N2": {
+       "met": true,
+       "coverage": 1.0
+      },
+      "A1": {
+       "met": false,
+       "noticed": 0,
+       "linear": 0,
+       "forest": 1
+      },
+      "A2": {
+       "met": true
+      }
+     },
+     {
+      "K1": {
+       "met": false,
+       "computers": 1,
+       "needed": 6
+      },
+      "K2": {
+       "met": true,
+       "markedShare": 0.00056,
+       "falseAlarmsPerHour": 0.114
+      },
+      "K3": {
+       "met": false,
+       "agreement": [
+        0.9274,
+        0.8765
+       ]
+      },
+      "K4": {
+       "met": null,
+       "why": "needs_other_computers"
+      },
+      "K5": {
+       "met": true,
+       "marked": 0,
+       "of": 14
+      },
+      "K6": {
+       "met": false,
+       "rulesSilent": [],
+       "noticed": []
+      },
+      "K7": {
+       "met": false,
+       "noticed": 0,
+       "reference": 0
+      },
+      "N1": {
+       "met": true
+      },
+      "N2": {
+       "met": true,
+       "coverage": 1.0
+      },
+      "A1": {
+       "met": false,
+       "noticed": 0,
+       "linear": 0,
+       "forest": 1
+      },
+      "A2": {
+       "met": true
+      }
+     },
+     {
+      "K1": {
+       "met": false,
+       "computers": 1,
+       "needed": 6
+      },
+      "K2": {
+       "met": true,
+       "markedShare": 0.00056,
+       "falseAlarmsPerHour": 0.114
+      },
+      "K3": {
+       "met": false,
+       "agreement": [
+        0.9274,
+        0.8765
+       ]
+      },
+      "K4": {
+       "met": null,
+       "why": "needs_other_computers"
+      },
+      "K5": {
+       "met": true,
+       "marked": 0,
+       "of": 14
+      },
+      "K6": {
+       "met": false,
+       "rulesSilent": [],
+       "noticed": []
+      },
+      "K7": {
+       "met": false,
+       "noticed": 0,
+       "reference": 0
+      },
+      "N1": {
+       "met": true
+      },
+      "N2": {
+       "met": true,
+       "coverage": 1.0
+      },
+      "A1": {
+       "met": false,
+       "noticed": 0,
+       "linear": 0,
+       "forest": 1
+      },
+      "A2": {
+       "met": true
+      }
+     }
+    ],
+    "stillMissing": [
+     "K1",
+     "K4",
+     "user_decision"
+    ]
+   }
+  }
+ },
+ "cost": {
+  "lightgbm": {
+   "windows": 5000,
+   "scoreMs": {
+    "p50": 0.1221,
+    "p95": 0.1341
+   },
+   "cpuMsPerWindow": 0.1187,
+   "bytes": 286376,
+   "addedMiB": 1.9,
+   "peakRssMiB": 45.8
+  },
+  "isolation_forest": {
+   "windows": 5000,
+   "scoreMs": {
+    "p50": 0.0576,
+    "p95": 0.0634
+   },
+   "cpuMsPerWindow": 0.0594,
+   "bytes": 200079,
+   "addedMiB": 1.2,
+   "peakRssMiB": 45.0
+  },
+  "autoencoder": {
+   "windows": 5000,
+   "scoreMs": {
+    "p50": 0.0751,
+    "p95": 0.0826
+   },
+   "cpuMsPerWindow": 0.0781,
+   "bytes": 16562,
+   "addedMiB": 0.3,
+   "peakRssMiB": 43.7
+  },
+  "robust": {
+   "windows": 5000,
+   "scoreMs": {
+    "p50": 0.0044,
+    "p95": 0.0047
+   },
+   "cpuMsPerWindow": 0.0063,
+   "bytes": 2775,
+   "addedMiB": 0.4,
+   "peakRssMiB": 43.6
+  },
+  "linear_reconstruction": {
+   "windows": 5000,
+   "scoreMs": {
+    "p50": 0.0319,
+    "p95": 0.0333
+   },
+   "cpuMsPerWindow": 0.0312,
+   "bytes": 7241,
+   "addedMiB": 0.2,
+   "peakRssMiB": 43.7
+  },
+  "rules": null,
+  "whyNull": {
+   "rules": "measured_in_master_07_shadow_cost"
+  },
+  "note": "without the extractor; other load is not known"
+ },
+ "library": {
+  "scikit-learn": "1.9.1",
+  "python": "3.12.16"
+ },
+ "wallSeconds": 199.3,
+ "guardSeconds": 610,
+ "holdsFor": "one computer of one source; precision depends on how much of this recording is malicious and is not the precision of another network",
+ "activation": "BLOCKED"
+}

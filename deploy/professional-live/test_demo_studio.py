@@ -11,6 +11,7 @@ from pathlib import Path
 
 import demo_studio as ds
 import ids_engines as ie
+import live_ids as li
 import pytest
 from soc_engine import LocalSocStore
 from test_ids_engines import READY, recorded_suricata, recorded_zeek
@@ -177,7 +178,11 @@ def test_scenario_status_comes_from_evidence_not_from_the_list(tmp_path):
         assert by[sid]["status"] == "limited" and "recording_missing" in by[sid]["reasons"]
         assert by[sid]["verified"]["signals"] >= 1 and by[sid]["verified"]["origin"] == ["lab_simulation"]
     assert by["01"]["mitre"] == ["T1046"] and by["04"]["mitre"] == []    # MITRE only where the signal has it
-    assert by["06"]["status"] == "limited" and "live_detector_shadow_only" in by["06"]["reasons"]
+    # The live beacon and UDP/ICMP rules do raise alerts, so no scenario may call them shadow only.
+    assert by["06"]["status"] == "limited" and by["06"]["reasons"] == by["01"]["reasons"]
+    assert by["07"]["reasons"] == ["no_pcap_in_kit"]
+    live = ("beacon_periodicity", "udp_icmp_flood", "distributed_flood")
+    assert all(li.DETECTORS[name]["liveAlert"] for name in live)
     assert by["07"]["status"] == "limited" and by["07"]["verified"]["fp"] == 0
     assert by["09"]["status"] == "ready" and by["09"]["verified"]["incidents"] == 7
     assert by["10"]["status"] == "blocked" and "bitlocker_protection_on" in by["10"]["reasons"]

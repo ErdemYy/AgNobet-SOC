@@ -123,10 +123,10 @@ test("KEV is shown as a vulnerability catalog with search", async ({ page }) => 
 
 test("navigation offers intelligence in TR and EN; malformed ids are not found", async ({ page }) => {
   await signIn(page, "analyst", "/intelligence");
-  await expect(page.getByTestId("nav-intelligence").first()).toHaveText(/İstihbarat/);
+  await expect(page.getByTestId("nav-intelligence").first()).toHaveText(/Bilinen tehditler/);
   await page.context().addCookies([{ name: "agnobet-locale", value: "en", url: new URL(page.url()).origin }]);
   await page.reload();
-  await expect(page.getByTestId("nav-intelligence").first()).toHaveText(/Intelligence/);
+  await expect(page.getByTestId("nav-intelligence").first()).toHaveText(/Known threats/);
   await page.goto("/intelligence/indicators/not-a-uuid");
   await expect(page.getByTestId("indicator-state")).toHaveAttribute("data-state", "not_found");
 });

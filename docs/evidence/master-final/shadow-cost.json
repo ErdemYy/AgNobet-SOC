@@ -1,0 +1,1074 @@
+{
+ "schema": "agnobet-shadow-cost-v1",
+ "date": "2026-12-23",
+ "command": "python -m research.ai.bench4 <recording> <result.json>",
+ "note": "Offline replay of local development recordings; not a live capture's capacity. Only the shipped rule ran in the shadow, no model.",
+ "disturbance": "A few short test runs and network look-ups ran on the same computer during hide_and_seek, mirai and many_flows.",
+ "driverLoss": null,
+ "runs": [
+  {
+   "recording": "quiet_1",
+   "packets": 30000,
+   "pairs": 5,
+   "unpaced": {
+    "v1PacketsPerSecond": {
+     "off": [
+      20129,
+      19487,
+      20194,
+      20548,
+      20588
+     ],
+     "on": [
+      17616,
+      17573,
+      17871,
+      19293,
+      19208
+     ]
+    },
+    "addedWallShare": {
+     "min": 0.065,
+     "median": 0.109,
+     "max": 0.143
+    },
+    "addedCpuMicrosecondsPerPacket": 5.73,
+    "batchMs": {
+     "batch": 256,
+     "off": {
+      "p50": 11.943,
+      "p95": 14.991,
+      "p99": 17.135,
+      "max": 42.595
+     },
+     "on": {
+      "p50": 13.397,
+      "p95": 14.55,
+      "p99": 14.853,
+      "max": 15.159
+     }
+    },
+    "v1SameResult": true,
+    "v1SawEveryPacket": true,
+    "shadow": [
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 13359,
+      "queueDepth": {
+       "p50": 6125.0,
+       "p95": 12092.2,
+       "p99": 12961.56,
+       "max": 13359.0
+      },
+      "closeSeconds": 0.137,
+      "windows": 246,
+      "workerPeakCommitMiB": 14.2,
+      "evaluationMs": {
+       "p50": 0.008,
+       "p95": 0.015,
+       "p99": 0.019,
+       "max": 0.024
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 16176,
+      "queueDepth": {
+       "p50": 9208.0,
+       "p95": 14695.0,
+       "p99": 15784.7,
+       "max": 16176.0
+      },
+      "closeSeconds": 0.156,
+      "windows": 246,
+      "workerPeakCommitMiB": 14.4,
+      "evaluationMs": {
+       "p50": 0.007,
+       "p95": 0.016,
+       "p99": 0.027,
+       "max": 0.264
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 15275,
+      "queueDepth": {
+       "p50": 9451.0,
+       "p95": 13940.4,
+       "p99": 14857.86,
+       "max": 15042.0
+      },
+      "closeSeconds": 0.142,
+      "windows": 246,
+      "workerPeakCommitMiB": 14.4,
+      "evaluationMs": {
+       "p50": 0.007,
+       "p95": 0.014,
+       "p99": 0.017,
+       "max": 0.038
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 11332,
+      "queueDepth": {
+       "p50": 5360.5,
+       "p95": 10110.35,
+       "p99": 10930.06,
+       "max": 11332.0
+      },
+      "closeSeconds": 0.094,
+      "windows": 246,
+      "workerPeakCommitMiB": 14.4,
+      "evaluationMs": {
+       "p50": 0.007,
+       "p95": 0.014,
+       "p99": 0.017,
+       "max": 0.023
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 12080,
+      "queueDepth": {
+       "p50": 6893.5,
+       "p95": 11398.9,
+       "p99": 11761.22,
+       "max": 12080.0
+      },
+      "closeSeconds": 0.108,
+      "windows": 246,
+      "workerPeakCommitMiB": 14.7,
+      "evaluationMs": {
+       "p50": 0.007,
+       "p95": 0.014,
+       "p99": 0.018,
+       "max": 0.073
+      }
+     }
+    ]
+   },
+   "paced": {
+    "packetsPerSecond": 2000,
+    "seconds": 8,
+    "off": {
+     "packets": 16000,
+     "packetMs": {
+      "p50": 0.074,
+      "p95": 0.149,
+      "p99": 0.282,
+      "max": 1.759
+     },
+     "groupsOver50msLate": 0,
+     "captureThreadCpuShare": 0.1681,
+     "signals": 0
+    },
+    "on": {
+     "packets": 16000,
+     "packetMs": {
+      "p50": 0.075,
+      "p95": 0.162,
+      "p99": 0.287,
+      "max": 1.912
+     },
+     "groupsOver50msLate": 0,
+     "captureThreadCpuShare": 0.174,
+     "signals": 0
+    },
+    "shadow": {
+     "state": "finished",
+     "offered": 16000,
+     "accepted": 16000,
+     "notJudged": {},
+     "queueHigh": 240,
+     "queueDepth": {
+      "p50": 100.0,
+      "p95": 200.0,
+      "p99": 220.0,
+      "max": 220.0
+     },
+     "closeSeconds": 0.004,
+     "windows": 119,
+     "workerPeakCommitMiB": 13.4,
+     "evaluationMs": {
+      "p50": 0.008,
+      "p95": 0.02,
+      "p99": 0.036,
+      "max": 0.047
+     }
+    }
+   },
+   "profile": [
+    {
+     "function": "ipaddress.py:__hash__",
+     "calls": 303534,
+     "ownShare": 0.086
+    },
+    {
+     "function": "capture.py:endpoints",
+     "calls": 20000,
+     "ownShare": 0.078
+    },
+    {
+     "function": "live_ids.py:observe",
+     "calls": 10001,
+     "ownShare": 0.073
+    },
+    {
+     "function": "ipaddress.py:_parse_octet",
+     "calls": 76804,
+     "ownShare": 0.043
+    },
+    {
+     "function": "ipaddress.py:__init__",
+     "calls": 57609,
+     "ownShare": 0.035
+    },
+    {
+     "function": "live_ids.py:<genexpr>",
+     "calls": 83901,
+     "ownShare": 0.034
+    },
+    {
+     "function": "ipaddress.py:__eq__",
+     "calls": 301388,
+     "ownShare": 0.032
+    },
+    {
+     "function": "live_ids.py:advance",
+     "calls": 80008,
+     "ownShare": 0.031
+    },
+    {
+     "function": "live_ids.py:packet",
+     "calls": 9600,
+     "ownShare": 0.031
+    },
+    {
+     "function": "live_ids.py:packet",
+     "calls": 9600,
+     "ownShare": 0.03
+    },
+    {
+     "function": "~:<method 'get' of 'dict' objects>",
+     "calls": 101421,
+     "ownShare": 0.029
+    },
+    {
+     "function": "~:<built-in method from_bytes>",
+     "calls": 148186,
+     "ownShare": 0.028
+    }
+   ],
+   "driverLoss": null
+  },
+  {
+   "recording": "hide_and_seek",
+   "packets": 30000,
+   "pairs": 5,
+   "unpaced": {
+    "v1PacketsPerSecond": {
+     "off": [
+      16612,
+      16233,
+      16505,
+      16531,
+      15860
+     ],
+     "on": [
+      14206,
+      14107,
+      13957,
+      14308,
+      13626
+     ]
+    },
+    "addedWallShare": {
+     "min": 0.151,
+     "median": 0.164,
+     "max": 0.183
+    },
+    "addedCpuMicrosecondsPerPacket": 8.33,
+    "batchMs": {
+     "batch": 256,
+     "off": {
+      "p50": 14.869,
+      "p95": 19.468,
+      "p99": 20.884,
+      "max": 104.024
+     },
+     "on": {
+      "p50": 17.738,
+      "p95": 21.586,
+      "p99": 27.737,
+      "max": 86.55
+     }
+    },
+    "v1SameResult": true,
+    "v1SawEveryPacket": true,
+    "shadow": [
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 11056,
+      "queueDepth": {
+       "p50": 5790.5,
+       "p95": 10546.6,
+       "p99": 10769.89,
+       "max": 11056.0
+      },
+      "closeSeconds": 0.222,
+      "windows": 760,
+      "workerPeakCommitMiB": 15.3,
+      "evaluationMs": {
+       "p50": 0.007,
+       "p95": 0.014,
+       "p99": 0.017,
+       "max": 0.02
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 12425,
+      "queueDepth": {
+       "p50": 7345.5,
+       "p95": 12092.35,
+       "p99": 12231.31,
+       "max": 12394.0
+      },
+      "closeSeconds": 0.238,
+      "windows": 760,
+      "workerPeakCommitMiB": 15.2,
+      "evaluationMs": {
+       "p50": 0.007,
+       "p95": 0.013,
+       "p99": 0.015,
+       "max": 0.018
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 13071,
+      "queueDepth": {
+       "p50": 7043.5,
+       "p95": 12228.5,
+       "p99": 12605.55,
+       "max": 12677.0
+      },
+      "closeSeconds": 0.254,
+      "windows": 760,
+      "workerPeakCommitMiB": 15.1,
+      "evaluationMs": {
+       "p50": 0.007,
+       "p95": 0.013,
+       "p99": 0.018,
+       "max": 0.058
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 13340,
+      "queueDepth": {
+       "p50": 7547.5,
+       "p95": 12603.3,
+       "p99": 13068.4,
+       "max": 13340.0
+      },
+      "closeSeconds": 0.248,
+      "windows": 760,
+      "workerPeakCommitMiB": 14.7,
+      "evaluationMs": {
+       "p50": 0.007,
+       "p95": 0.013,
+       "p99": 0.015,
+       "max": 0.026
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 9878,
+      "queueDepth": {
+       "p50": 4902.0,
+       "p95": 8802.95,
+       "p99": 9521.34,
+       "max": 9654.0
+      },
+      "closeSeconds": 0.205,
+      "windows": 760,
+      "workerPeakCommitMiB": 15.1,
+      "evaluationMs": {
+       "p50": 0.007,
+       "p95": 0.014,
+       "p99": 0.018,
+       "max": 0.025
+      }
+     }
+    ]
+   },
+   "paced": {
+    "packetsPerSecond": 2000,
+    "seconds": 8,
+    "off": {
+     "packets": 16000,
+     "packetMs": {
+      "p50": 0.068,
+      "p95": 0.189,
+      "p99": 0.334,
+      "max": 1.863
+     },
+     "groupsOver50msLate": 0,
+     "captureThreadCpuShare": 0.1818,
+     "signals": 0
+    },
+    "on": {
+     "packets": 16000,
+     "packetMs": {
+      "p50": 0.077,
+      "p95": 0.201,
+      "p99": 0.353,
+      "max": 70.91
+     },
+     "groupsOver50msLate": 2,
+     "captureThreadCpuShare": 0.1975,
+     "signals": 0
+    },
+    "shadow": {
+     "state": "finished",
+     "offered": 16000,
+     "accepted": 16000,
+     "notJudged": {},
+     "queueHigh": 220,
+     "queueDepth": {
+      "p50": 100.0,
+      "p95": 200.0,
+      "p99": 220.0,
+      "max": 220.0
+     },
+     "closeSeconds": 0.006,
+     "windows": 404,
+     "workerPeakCommitMiB": 14.5,
+     "evaluationMs": {
+      "p50": 0.007,
+      "p95": 0.017,
+      "p99": 0.018,
+      "max": 0.023
+     }
+    }
+   },
+   "profile": [
+    {
+     "function": "ipaddress.py:__hash__",
+     "calls": 515261,
+     "ownShare": 0.108
+    },
+    {
+     "function": "capture.py:endpoints",
+     "calls": 20000,
+     "ownShare": 0.061
+    },
+    {
+     "function": "live_ids.py:observe",
+     "calls": 10000,
+     "ownShare": 0.057
+    },
+    {
+     "function": "live_ids.py:packet",
+     "calls": 9762,
+     "ownShare": 0.035
+    },
+    {
+     "function": "ipaddress.py:_parse_octet",
+     "calls": 76796,
+     "ownShare": 0.035
+    },
+    {
+     "function": "~:<built-in method builtins.hex>",
+     "calls": 515261,
+     "ownShare": 0.034
+    },
+    {
+     "function": "~:<built-in method builtins.hash>",
+     "calls": 515261,
+     "ownShare": 0.032
+    },
+    {
+     "function": "live_ids.py:<genexpr>",
+     "calls": 95425,
+     "ownShare": 0.029
+    },
+    {
+     "function": "ipaddress.py:__init__",
+     "calls": 58247,
+     "ownShare": 0.028
+    },
+    {
+     "function": "live_ids.py:advance",
+     "calls": 80008,
+     "ownShare": 0.026
+    },
+    {
+     "function": "live_ids.py:packet",
+     "calls": 9762,
+     "ownShare": 0.025
+    },
+    {
+     "function": "live_ids.py:packet",
+     "calls": 9762,
+     "ownShare": 0.024
+    }
+   ],
+   "driverLoss": null
+  },
+  {
+   "recording": "mirai",
+   "packets": 30000,
+   "pairs": 5,
+   "unpaced": {
+    "v1PacketsPerSecond": {
+     "off": [
+      20198,
+      20396,
+      19322,
+      20511,
+      20380
+     ],
+     "on": [
+      18835,
+      18940,
+      15658,
+      17385,
+      18954
+     ]
+    },
+    "addedWallShare": {
+     "min": 0.072,
+     "median": 0.077,
+     "max": 0.234
+    },
+    "addedCpuMicrosecondsPerPacket": 3.12,
+    "batchMs": {
+     "batch": 256,
+     "off": {
+      "p50": 12.478,
+      "p95": 14.4,
+      "p99": 16.506,
+      "max": 17.261
+     },
+     "on": {
+      "p50": 13.496,
+      "p95": 15.67,
+      "p99": 17.515,
+      "max": 18.073
+     }
+    },
+    "v1SameResult": true,
+    "v1SawEveryPacket": true,
+    "shadow": [
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 29216,
+      "notJudged": {
+       "queue_full": 784
+      },
+      "queueHigh": 20000,
+      "queueDepth": {
+       "p50": 9575.0,
+       "p95": 19155.2,
+       "p99": 19507.81,
+       "max": 19771.0
+      },
+      "closeSeconds": 0.408,
+      "windows": 1732,
+      "workerPeakCommitMiB": 12.9,
+      "evaluationMs": {
+       "p50": 0.006,
+       "p95": 0.013,
+       "p99": 0.015,
+       "max": 0.023
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 28192,
+      "notJudged": {
+       "queue_full": 1808
+      },
+      "queueHigh": 20000,
+      "queueDepth": {
+       "p50": 11593.0,
+       "p95": 19479.6,
+       "p99": 19781.92,
+       "max": 20000.0
+      },
+      "closeSeconds": 0.405,
+      "windows": 1732,
+      "workerPeakCommitMiB": 12.7,
+      "evaluationMs": {
+       "p50": 0.006,
+       "p95": 0.012,
+       "p99": 0.016,
+       "max": 0.048
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 29728,
+      "notJudged": {
+       "queue_full": 272
+      },
+      "queueHigh": 20000,
+      "queueDepth": {
+       "p50": 10977.0,
+       "p95": 19031.05,
+       "p99": 19823.39,
+       "max": 20000.0
+      },
+      "closeSeconds": 0.424,
+      "windows": 1732,
+      "workerPeakCommitMiB": 12.7,
+      "evaluationMs": {
+       "p50": 0.006,
+       "p95": 0.015,
+       "p99": 0.019,
+       "max": 0.037
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 27168,
+      "notJudged": {
+       "queue_full": 2832
+      },
+      "queueHigh": 20000,
+      "queueDepth": {
+       "p50": 10784.0,
+       "p95": 19488.0,
+       "p99": 20000.0,
+       "max": 20000.0
+      },
+      "closeSeconds": 0.447,
+      "windows": 1732,
+      "workerPeakCommitMiB": 12.7,
+      "evaluationMs": {
+       "p50": 0.006,
+       "p95": 0.013,
+       "p99": 0.018,
+       "max": 0.029
+      }
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 28192,
+      "notJudged": {
+       "queue_full": 1808
+      },
+      "queueHigh": 20000,
+      "queueDepth": {
+       "p50": 10138.0,
+       "p95": 19487.4,
+       "p99": 19820.14,
+       "max": 20000.0
+      },
+      "closeSeconds": 0.486,
+      "windows": 1732,
+      "workerPeakCommitMiB": 12.8,
+      "evaluationMs": {
+       "p50": 0.006,
+       "p95": 0.013,
+       "p99": 0.016,
+       "max": 0.063
+      }
+     }
+    ]
+   },
+   "paced": {
+    "packetsPerSecond": 2000,
+    "seconds": 8,
+    "off": {
+     "packets": 16000,
+     "packetMs": {
+      "p50": 0.069,
+      "p95": 0.196,
+      "p99": 0.287,
+      "max": 1.855
+     },
+     "groupsOver50msLate": 0,
+     "captureThreadCpuShare": 0.1583,
+     "signals": 6
+    },
+    "on": {
+     "packets": 16000,
+     "packetMs": {
+      "p50": 0.071,
+      "p95": 0.178,
+      "p99": 0.282,
+      "max": 1.705
+     },
+     "groupsOver50msLate": 0,
+     "captureThreadCpuShare": 0.1525,
+     "signals": 6
+    },
+    "shadow": {
+     "state": "finished",
+     "offered": 16000,
+     "accepted": 16000,
+     "notJudged": {},
+     "queueHigh": 240,
+     "queueDepth": {
+      "p50": 100.0,
+      "p95": 200.0,
+      "p99": 220.0,
+      "max": 220.0
+     },
+     "closeSeconds": 0.008,
+     "windows": 1060,
+     "workerPeakCommitMiB": 12.9,
+     "evaluationMs": {
+      "p50": 0.007,
+      "p95": 0.015,
+      "p99": 0.019,
+      "max": 0.072
+     }
+    }
+   },
+   "profile": [
+    {
+     "function": "ipaddress.py:__hash__",
+     "calls": 336431,
+     "ownShare": 0.091
+    },
+    {
+     "function": "capture.py:endpoints",
+     "calls": 20000,
+     "ownShare": 0.075
+    },
+    {
+     "function": "live_ids.py:observe",
+     "calls": 10000,
+     "ownShare": 0.066
+    },
+    {
+     "function": "ipaddress.py:_parse_octet",
+     "calls": 77140,
+     "ownShare": 0.04
+    },
+    {
+     "function": "live_ids.py:<genexpr>",
+     "calls": 95562,
+     "ownShare": 0.035
+    },
+    {
+     "function": "ipaddress.py:__init__",
+     "calls": 57817,
+     "ownShare": 0.034
+    },
+    {
+     "function": "ipaddress.py:__eq__",
+     "calls": 325891,
+     "ownShare": 0.032
+    },
+    {
+     "function": "live_ids.py:advance",
+     "calls": 80008,
+     "ownShare": 0.03
+    },
+    {
+     "function": "~:<built-in method builtins.hex>",
+     "calls": 336431,
+     "ownShare": 0.029
+    },
+    {
+     "function": "live_ids.py:packet",
+     "calls": 9633,
+     "ownShare": 0.029
+    },
+    {
+     "function": "live_ids.py:packet",
+     "calls": 9633,
+     "ownShare": 0.028
+    },
+    {
+     "function": "~:<built-in method builtins.hash>",
+     "calls": 336431,
+     "ownShare": 0.027
+    }
+   ],
+   "driverLoss": null
+  },
+  {
+   "recording": "many_flows",
+   "packets": 30000,
+   "pairs": 5,
+   "unpaced": {
+    "v1PacketsPerSecond": {
+     "off": [
+      18672,
+      18600,
+      19200,
+      18145,
+      19539
+     ],
+     "on": [
+      16881,
+      16607,
+      17128,
+      16455,
+      16440
+     ]
+    },
+    "addedWallShare": {
+     "min": 0.103,
+     "median": 0.12,
+     "max": 0.188
+    },
+    "addedCpuMicrosecondsPerPacket": 5.73,
+    "batchMs": {
+     "batch": 256,
+     "off": {
+      "p50": 12.864,
+      "p95": 14.521,
+      "p99": 15.925,
+      "max": 16.441
+     },
+     "on": {
+      "p50": 15.173,
+      "p95": 16.978,
+      "p99": 23.837,
+      "max": 30.796
+     }
+    },
+    "v1SameResult": true,
+    "v1SawEveryPacket": true,
+    "shadow": [
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 2607,
+      "queueDepth": {
+       "p50": 880.0,
+       "p95": 1994.0,
+       "p99": 2397.9,
+       "max": 2607.0
+      },
+      "closeSeconds": 0.147,
+      "windows": 1,
+      "workerPeakCommitMiB": 66.9,
+      "evaluationMs": {}
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 1768,
+      "queueDepth": {
+       "p50": 431.0,
+       "p95": 1256.0,
+       "p99": 1385.0,
+       "max": 1645.0
+      },
+      "closeSeconds": 0.165,
+      "windows": 1,
+      "workerPeakCommitMiB": 66.6,
+      "evaluationMs": {}
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 3404,
+      "queueDepth": {
+       "p50": 921.0,
+       "p95": 2459.75,
+       "p99": 2912.5,
+       "max": 3181.0
+      },
+      "closeSeconds": 0.155,
+      "windows": 1,
+      "workerPeakCommitMiB": 65.6,
+      "evaluationMs": {}
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 6206,
+      "queueDepth": {
+       "p50": 2477.5,
+       "p95": 5654.9,
+       "p99": 5988.6,
+       "max": 6081.0
+      },
+      "closeSeconds": 0.225,
+      "windows": 1,
+      "workerPeakCommitMiB": 66.2,
+      "evaluationMs": {}
+     },
+     {
+      "state": "finished",
+      "offered": 30000,
+      "accepted": 30000,
+      "notJudged": {},
+      "queueHigh": 5936,
+      "queueDepth": {
+       "p50": 2674.0,
+       "p95": 4799.0,
+       "p99": 5516.6,
+       "max": 5887.0
+      },
+      "closeSeconds": 0.225,
+      "windows": 1,
+      "workerPeakCommitMiB": 66.5,
+      "evaluationMs": {}
+     }
+    ]
+   },
+   "paced": {
+    "packetsPerSecond": 2000,
+    "seconds": 8,
+    "off": {
+     "packets": 16000,
+     "packetMs": {
+      "p50": 0.062,
+      "p95": 0.14,
+      "p99": 0.199,
+      "max": 1.85
+     },
+     "groupsOver50msLate": 0,
+     "captureThreadCpuShare": 0.1447,
+     "signals": 1
+    },
+    "on": {
+     "packets": 16000,
+     "packetMs": {
+      "p50": 0.058,
+      "p95": 0.137,
+      "p99": 0.215,
+      "max": 19.188
+     },
+     "groupsOver50msLate": 0,
+     "captureThreadCpuShare": 0.1603,
+     "signals": 1
+    },
+    "shadow": {
+     "state": "finished",
+     "offered": 16000,
+     "accepted": 16000,
+     "notJudged": {},
+     "queueHigh": 240,
+     "queueDepth": {
+      "p50": 100.0,
+      "p95": 213.0,
+      "p99": 220.0,
+      "max": 240.0
+     },
+     "closeSeconds": 0.052,
+     "windows": 1,
+     "workerPeakCommitMiB": 41.0,
+     "evaluationMs": {}
+    }
+   },
+   "profile": [
+    {
+     "function": "ipaddress.py:__hash__",
+     "calls": 513502,
+     "ownShare": 0.115
+    },
+    {
+     "function": "capture.py:endpoints",
+     "calls": 20000,
+     "ownShare": 0.066
+    },
+    {
+     "function": "live_ids.py:observe",
+     "calls": 10000,
+     "ownShare": 0.058
+    },
+    {
+     "function": "ipaddress.py:__eq__",
+     "calls": 540046,
+     "ownShare": 0.045
+    },
+    {
+     "function": "live_ids.py:packet",
+     "calls": 10000,
+     "ownShare": 0.039
+    },
+    {
+     "function": "~:<built-in method builtins.hex>",
+     "calls": 513502,
+     "ownShare": 0.037
+    },
+    {
+     "function": "ipaddress.py:_parse_octet",
+     "calls": 80072,
+     "ownShare": 0.037
+    },
+    {
+     "function": "~:<built-in method builtins.hash>",
+     "calls": 513502,
+     "ownShare": 0.035
+    },
+    {
+     "function": "live_ids.py:packet",
+     "calls": 10000,
+     "ownShare": 0.034
+    },
+    {
+     "function": "~:<method 'get' of 'dict' objects>",
+     "calls": 120049,
+     "ownShare": 0.033
+    },
+    {
+     "function": "live_ids.py:<genexpr>",
+     "calls": 100000,
+     "ownShare": 0.033
+    },
+    {
+     "function": "ipaddress.py:__init__",
+     "calls": 60018,
+     "ownShare": 0.03
+    }
+   ],
+   "driverLoss": null
+  }
+ ]
+}

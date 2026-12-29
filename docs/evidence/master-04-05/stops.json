@@ -1,0 +1,268 @@
+{
+ "label": "TEST / OFFLINE, constructed records in the packaged application",
+ "unit": "ms after the click",
+ "rc3": {
+  "ok": {
+   "valid": true,
+   "startedBeforeClickMs": 2243,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 510,
+    "cardSaysStopping": 2,
+    "barSaysStopping": 2,
+    "serverConfirmedTest": 1905,
+    "serverConfirmedCapture": 772,
+    "lastRunRecorded": 1905,
+    "cardGone": 1907,
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": 780
+   },
+   "answerStatus": 200,
+   "falseMonitoring": [],
+   "saidStoppedEarly": false
+  },
+  "slow": {
+   "valid": true,
+   "startedBeforeClickMs": 2234,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 511,
+    "cardSaysStopping": 2,
+    "barSaysStopping": 2,
+    "serverConfirmedTest": 6534,
+    "serverConfirmedCapture": 953,
+    "lastRunRecorded": 6534,
+    "cardGone": 6536,
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": 962
+   },
+   "answerStatus": 200,
+   "falseMonitoring": [],
+   "saidStoppedEarly": false
+  },
+  "old": {
+   "valid": true,
+   "startedBeforeClickMs": 2222,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 515,
+    "cardSaysStopping": 2,
+    "barSaysStopping": 2,
+    "serverConfirmedTest": 2209,
+    "serverConfirmedCapture": 968,
+    "lastRunRecorded": "NOT_OBSERVED",
+    "cardGone": 2212,
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": 977
+   },
+   "answerStatus": 200,
+   "falseMonitoring": [],
+   "saidStoppedEarly": false
+  },
+  "refused": {
+   "valid": true,
+   "startedBeforeClickMs": 2237,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 508,
+    "cardSaysStopping": 1,
+    "barSaysStopping": 1,
+    "serverConfirmedTest": "NOT_OBSERVED",
+    "serverConfirmedCapture": "NOT_OBSERVED",
+    "lastRunRecorded": "NOT_OBSERVED",
+    "cardGone": "NOT_OBSERVED",
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": "NOT_OBSERVED"
+   },
+   "answerStatus": 409,
+   "falseMonitoring": "NOT_APPLICABLE",
+   "saidStoppedEarly": false,
+   "note": "Durdurulamadı: sunucu isteği kabul etmedi. İzleme sürüyor olabilir. Yeniden deneyin.",
+   "buttonBack": true
+  },
+  "lost": {
+   "valid": true,
+   "startedBeforeClickMs": 2247,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 506,
+    "cardSaysStopping": 1,
+    "barSaysStopping": 1,
+    "serverConfirmedTest": "NOT_OBSERVED",
+    "serverConfirmedCapture": "NOT_OBSERVED",
+    "lastRunRecorded": "NOT_OBSERVED",
+    "cardGone": "NOT_OBSERVED",
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": "NOT_OBSERVED"
+   },
+   "answerStatus": "connection_lost",
+   "falseMonitoring": "NOT_APPLICABLE",
+   "saidStoppedEarly": false,
+   "note": "Sunucuya ulaşılamıyor. İzlemenin durup durmadığı bilinmiyor. Bağlantı gelince yeniden deneyin."
+  },
+  "timeout": {
+   "valid": true,
+   "startedBeforeClickMs": 2232,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 507,
+    "cardSaysStopping": 1,
+    "barSaysStopping": 1,
+    "serverConfirmedTest": "NOT_OBSERVED",
+    "serverConfirmedCapture": "NOT_OBSERVED",
+    "lastRunRecorded": "NOT_OBSERVED",
+    "cardGone": "NOT_OBSERVED",
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": "NOT_OBSERVED"
+   },
+   "answerStatus": 200,
+   "falseMonitoring": "NOT_APPLICABLE",
+   "saidStoppedEarly": false,
+   "note": "Sunucu 30 saniyede durduğunu bildirmedi. İzleme sürüyor olabilir. Yeniden deneyin."
+  }
+ },
+ "rc4": {
+  "ok": {
+   "valid": true,
+   "startedBeforeClickMs": 2242,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 509,
+    "cardSaysStopping": 2,
+    "barSaysStopping": 1,
+    "serverConfirmedTest": 2899,
+    "serverConfirmedCapture": 678,
+    "lastRunRecorded": 2899,
+    "cardGone": 2901,
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": 687
+   },
+   "answerStatus": 200,
+   "falseMonitoring": [],
+   "saidStoppedEarly": false
+  },
+  "slow": {
+   "valid": true,
+   "startedBeforeClickMs": 2232,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 508,
+    "cardSaysStopping": 2,
+    "barSaysStopping": 1,
+    "serverConfirmedTest": 6058,
+    "serverConfirmedCapture": 966,
+    "lastRunRecorded": 6058,
+    "cardGone": 6060,
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": 973
+   },
+   "answerStatus": 200,
+   "falseMonitoring": [],
+   "saidStoppedEarly": false
+  },
+  "old": {
+   "valid": true,
+   "startedBeforeClickMs": 2239,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 516,
+    "cardSaysStopping": 2,
+    "barSaysStopping": 2,
+    "serverConfirmedTest": 1718,
+    "serverConfirmedCapture": 930,
+    "lastRunRecorded": "NOT_OBSERVED",
+    "cardGone": 1721,
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": 938
+   },
+   "answerStatus": 200,
+   "falseMonitoring": [],
+   "saidStoppedEarly": false
+  },
+  "refused": {
+   "valid": true,
+   "startedBeforeClickMs": 2232,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 512,
+    "cardSaysStopping": 2,
+    "barSaysStopping": 2,
+    "serverConfirmedTest": "NOT_OBSERVED",
+    "serverConfirmedCapture": "NOT_OBSERVED",
+    "lastRunRecorded": "NOT_OBSERVED",
+    "cardGone": "NOT_OBSERVED",
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": "NOT_OBSERVED"
+   },
+   "answerStatus": 409,
+   "falseMonitoring": "NOT_APPLICABLE",
+   "saidStoppedEarly": false,
+   "note": "Durdurulamadı: sunucu isteği kabul etmedi. İzleme sürüyor olabilir. Yeniden deneyin.",
+   "buttonBack": true
+  },
+  "lost": {
+   "valid": true,
+   "startedBeforeClickMs": 2241,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 517,
+    "cardSaysStopping": 1,
+    "barSaysStopping": 1,
+    "serverConfirmedTest": "NOT_OBSERVED",
+    "serverConfirmedCapture": "NOT_OBSERVED",
+    "lastRunRecorded": "NOT_OBSERVED",
+    "cardGone": "NOT_OBSERVED",
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": "NOT_OBSERVED"
+   },
+   "answerStatus": "connection_lost",
+   "falseMonitoring": "NOT_APPLICABLE",
+   "saidStoppedEarly": false,
+   "note": "Sunucuya ulaşılamıyor. İzlemenin durup durmadığı bilinmiyor. Bağlantı gelince yeniden deneyin."
+  },
+  "timeout": {
+   "valid": true,
+   "startedBeforeClickMs": 2228,
+   "clicks": 1,
+   "posts": 1,
+   "ms": {
+    "request": 0,
+    "answer": 508,
+    "cardSaysStopping": 1,
+    "barSaysStopping": 1,
+    "serverConfirmedTest": "NOT_OBSERVED",
+    "serverConfirmedCapture": "NOT_OBSERVED",
+    "lastRunRecorded": "NOT_OBSERVED",
+    "cardGone": "NOT_OBSERVED",
+    "barGone": "NOT_OBSERVED",
+    "lastSessionShown": "NOT_OBSERVED"
+   },
+   "answerStatus": 200,
+   "falseMonitoring": "NOT_APPLICABLE",
+   "saidStoppedEarly": false,
+   "note": "Sunucu 30 saniyede durduğunu bildirmedi. İzleme sürüyor olabilir. Yeniden deneyin."
+  }
+ }
+}

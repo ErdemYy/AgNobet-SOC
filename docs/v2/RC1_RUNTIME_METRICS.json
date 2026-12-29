@@ -1,0 +1,496 @@
+{
+ "schema": "agnobet-rc1-acceptance-metrics-v1",
+ "date": "2026-12-22",
+ "source": "lab_live",
+ "scenario": "normal",
+ "startedRuns": 3,
+ "package": {
+  "file": "Agnobet-2.0.0-rc.1-Windows.zip",
+  "sha256": "bd980fc1c27fcb6c1935482d9e1997e34b07b69dddf31e615fda6dbdf31e0755",
+  "manifestFiles": "3492/3492"
+ },
+ "startHead": "88529c8",
+ "preregistration": {
+  "id": "agnobet-lab-preregistration-v1/final-2",
+  "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+  "sealProblems": []
+ },
+ "limits": [
+  "Isolated loopback only; not physical network data.",
+  "No detection performance is measured.",
+  "These records are not part of the DETECT-02B sample.",
+  "Tablet and phone sizes are emulated in a desktop browser.",
+  "CPU is not directly comparable with UI-02B.1: the observer opened an analyst session and took more pictures.",
+  "Interface latency runs from the server snapshot to the drawn frame; it excludes the one second refresh interval."
+ ],
+ "records": [
+  {
+   "session": "A",
+   "status": "completed",
+   "durationSeconds": 34.7,
+   "capturedPackets": 279,
+   "captureSeconds": 22.5,
+   "meanPacketsPerSecond": 12.4,
+   "generator": {
+    "webRequests": 20,
+    "dnsQueries": 10,
+    "uploadBytes": 200000
+   },
+   "signals": 0
+  },
+  {
+   "session": "B",
+   "status": "completed",
+   "durationSeconds": 31.4,
+   "capturedPackets": 287,
+   "captureSeconds": 22.5,
+   "meanPacketsPerSecond": 12.8,
+   "generator": {
+    "webRequests": 20,
+    "dnsQueries": 10,
+    "uploadBytes": 200000
+   },
+   "signals": 0
+  },
+  {
+   "session": "B",
+   "status": "cancelled",
+   "durationSeconds": 18.7,
+   "capturedPackets": 94,
+   "captureSeconds": 9.6,
+   "meanPacketsPerSecond": 9.8,
+   "generator": {
+    "webRequests": 7,
+    "dnsQueries": 4,
+    "uploadBytes": 0
+   },
+   "signals": 0
+  }
+ ],
+ "stop": {
+  "requestedUtc": "2026-12-22T20:12:01.648230Z",
+  "generatorEndedUtc": "2026-12-22T20:12:01.796197Z",
+  "milliseconds": 148,
+  "packetsAtEndAndSixSecondsLater": [
+   94,
+   94
+  ],
+  "startedAfterStop": {},
+  "inFlightAtStop": "NOT_OBSERVED"
+ },
+ "interfaceLatencyMs": {
+  "samples": 98,
+  "median": 19,
+  "p95": 38,
+  "max": 55
+ },
+ "startAndShutdownWithoutCapture": {
+  "UI-02B1": [
+   {
+    "ready": 11.71,
+    "shutdown": 0.61,
+    "status": 204,
+    "exit": 0,
+    "idleMiB": 144
+   },
+   {
+    "ready": 2.36,
+    "shutdown": 0.55,
+    "status": 204,
+    "exit": 0,
+    "idleMiB": 134
+   },
+   {
+    "ready": 2.36,
+    "shutdown": 0.57,
+    "status": 204,
+    "exit": 0,
+    "idleMiB": 135
+   }
+  ],
+  "RC1": [
+   {
+    "ready": 2.66,
+    "shutdown": 0.58,
+    "status": 204,
+    "exit": 0,
+    "idleMiB": 134
+   },
+   {
+    "ready": 2.35,
+    "shutdown": 0.56,
+    "status": 204,
+    "exit": 0,
+    "idleMiB": 135
+   },
+   {
+    "ready": 2.41,
+    "shutdown": 0.58,
+    "status": 204,
+    "exit": 0,
+    "idleMiB": 134
+   }
+  ]
+ },
+ "recordChecks": {
+  "referenceChain": true,
+  "archiveChain": true,
+  "readerAccepted": 2,
+  "readerRejected": {
+   "run_cancelled": 1
+  },
+  "wrongDigestAccepted": 0,
+  "wrongDigestRejected": 3,
+  "sealedStudyVerdict": "NOT_EVALUABLE",
+  "evaluatedUnits": 0
+ },
+ "protected": {
+  "packagesAndProfiles": "53/53",
+  "acceptanceProfiles": "23/23",
+  "professionalLive": "39/39",
+  "firewallRulesBeforeAfter": [
+   574,
+   574
+  ],
+  "pcapFiles": 0,
+  "profileBytes": 17506
+ },
+ "comparedWith": "docs/v2/UI_02B1_RUNTIME_METRICS.json",
+ "sessions": [
+  {
+   "label": "A",
+   "freeRamBeforeGiB": 6.99,
+   "startSeconds": 2.71,
+   "shutdownSeconds": 0.21,
+   "rightsSeparated": true,
+   "exitCode": 0,
+   "shutdown": 204,
+   "pageErrors": [],
+   "externalRequests": 0,
+   "alerts": 0,
+   "version": {
+    "footer": "Ağını izle. Tehditleri keşfet. Güvende kal. Sürüm 2.0.0-rc.1 · Yerel geliştirme yapısı · Üretim kullanımına hazır değildir.",
+    "health": "2.0.0-rc.1"
+   },
+   "analyst": {
+    "role": "analyst",
+    "snapshot": 200,
+    "adminUsers": 403,
+    "labStop": 403,
+    "runButtons": 0,
+    "startButtons": 0
+   },
+   "layoutPictures": 16,
+   "layoutFindings": 0,
+   "streams": [
+    {
+     "page": "live",
+     "made": 3,
+     "max": 1,
+     "polled": 4
+    },
+    {
+     "page": "command-center",
+     "made": 2,
+     "max": 1,
+     "polled": 2
+    }
+   ],
+   "resources": {
+    "memoryMiBMean": 183,
+    "memoryMiBMedian": 163,
+    "memoryMiBMax": 317,
+    "cpuPercentOfOneCoreMean": 19.7,
+    "cpuPercentOfOneCoreMax": 192,
+    "cpuPercentWhileTrafficMean": 9.6,
+    "freeRamGiBMin": 6.32
+   },
+   "runs": [
+    {
+     "n": 1,
+     "stopped": false,
+     "shownEnd": [
+      [
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ]
+      ],
+      [
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ],
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ]
+      ]
+     ],
+     "apiReason": "attack_lab_completed",
+     "rawCodesOnScreen": [
+      null,
+      null
+     ],
+     "chart": [
+      true,
+      true
+     ],
+     "bitsMatch": true,
+     "topology": [
+      true,
+      true
+     ],
+     "tableChecks": [
+      {
+       "when": "early",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "first",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "first",
+        "dns_anomaly": "first",
+        "outbound_volume": "first",
+        "single_source_flood": "first",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "first"
+       }
+      },
+      {
+       "when": "running",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "ok",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "ok",
+        "dns_anomaly": "ok",
+        "outbound_volume": "ok",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "ok",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "ok",
+        "dns_anomaly": "ok",
+        "outbound_volume": "ok",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      }
+     ],
+     "fallback": null
+    }
+   ]
+  },
+  {
+   "label": "B",
+   "freeRamBeforeGiB": 7.18,
+   "startSeconds": 2.42,
+   "shutdownSeconds": 0.28,
+   "rightsSeparated": true,
+   "exitCode": 0,
+   "shutdown": 204,
+   "pageErrors": [],
+   "externalRequests": 0,
+   "alerts": 0,
+   "version": {
+    "footer": "Ağını izle. Tehditleri keşfet. Güvende kal. Sürüm 2.0.0-rc.1 · Yerel geliştirme yapısı · Üretim kullanımına hazır değildir.",
+    "health": "2.0.0-rc.1"
+   },
+   "analyst": null,
+   "layoutPictures": 24,
+   "layoutFindings": 0,
+   "streams": [
+    {
+     "page": "command-center (closed)",
+     "made": 1,
+     "max": 1,
+     "polled": 2
+    },
+    {
+     "page": "live",
+     "made": 3,
+     "max": 1,
+     "polled": 1
+    },
+    {
+     "page": "command-center",
+     "made": 4,
+     "max": 1,
+     "polled": 19
+    }
+   ],
+   "resources": {
+    "memoryMiBMean": 178,
+    "memoryMiBMedian": 162,
+    "memoryMiBMax": 311,
+    "cpuPercentOfOneCoreMean": 18.1,
+    "cpuPercentOfOneCoreMax": 146,
+    "cpuPercentWhileTrafficMean": 10.7,
+    "freeRamGiBMin": 6.43
+   },
+   "runs": [
+    {
+     "n": 1,
+     "stopped": false,
+     "shownEnd": [
+      [
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ]
+      ],
+      [
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ],
+       [
+        "completed",
+        "Başarıyla tamamlandı"
+       ]
+      ]
+     ],
+     "apiReason": "attack_lab_completed",
+     "rawCodesOnScreen": [
+      null,
+      null
+     ],
+     "chart": [
+      true
+     ],
+     "bitsMatch": true,
+     "topology": [
+      true
+     ],
+     "tableChecks": [
+      {
+       "when": "early",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "first",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "first",
+        "dns_anomaly": "first",
+        "outbound_volume": "first",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      },
+      {
+       "when": "running",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "ok",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "first",
+        "dns_anomaly": "first",
+        "outbound_volume": "first",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "ok",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "ok",
+        "dns_anomaly": "ok",
+        "outbound_volume": "ok",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      }
+     ],
+     "fallback": {
+      "pollingAfterMs": 959,
+      "streamBackAfterMs": 15068
+     }
+    },
+    {
+     "n": 2,
+     "stopped": true,
+     "shownEnd": [
+      [
+       [
+        "user",
+        "Kullanıcı durdurdu"
+       ]
+      ],
+      [
+       [
+        "user",
+        "Kullanıcı durdurdu"
+       ],
+       [
+        "user",
+        "Kullanıcı durdurdu"
+       ]
+      ]
+     ],
+     "apiReason": "user_stopped",
+     "rawCodesOnScreen": [
+      null,
+      null
+     ],
+     "chart": [
+      true
+     ],
+     "bitsMatch": null,
+     "topology": [],
+     "tableChecks": [
+      {
+       "when": "second run",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "first",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "first",
+        "dns_anomaly": "first",
+        "outbound_volume": "first",
+        "single_source_flood": "first",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "first"
+       }
+      },
+      {
+       "when": "ended",
+       "rows": 8,
+       "mismatches": 0,
+       "states": {
+        "portscan_behavior": "ok",
+        "auth_abuse_rate": "waiting",
+        "beacon_periodicity": "ok",
+        "dns_anomaly": "ok",
+        "outbound_volume": "ok",
+        "single_source_flood": "ok",
+        "udp_icmp_flood": "warming",
+        "distributed_flood": "ok"
+       }
+      }
+     ],
+     "fallback": null
+    }
+   ]
+  }
+ ]
+}

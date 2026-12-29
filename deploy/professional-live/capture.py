@@ -12,9 +12,13 @@ import re
 import secrets
 import struct
 import subprocess
+import tempfile
 import threading
 import time
-from typing import NamedTuple
+from typing import Any, NamedTuple
+
+from capture_quality import RuntimeQuality
+from network_inventory import Scopes
 
 WIRESHARK = Path(r"C:\Program Files\Wireshark")
 POWERSHELL = Path(r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe")
@@ -123,7 +127,7 @@ def bind_to_job(proc):
     return job
 
 
-def close_job(job):
+def close_job(job: Any) -> None:
     if job is not None:
         import windows_job
 
@@ -247,6 +251,17 @@ def capture_args(adapter, seconds=MAX_SECONDS, packets=MAX_PACKETS, spool_snaple
     return [str(WIRESHARK / "dumpcap.exe"), "-i", adapter["device"], "-p", "-y", "EN10MB",
             "-B", "2", "-s", str(SNAPLEN), "-f", f"(ip or ip6) and ({hosts})",
             "-a", f"duration:{int(seconds)}", "-c", str(int(packets)), "-q", "-P", "-w", "-"]
+
+
+DRIVER_LOSS = re.compile(rb"received/dropped on interface .*: (\d+)/(\d+)")
+
+
+def last_words():
+    """A temporary file for what dumpcap says at its end: two counts, no packet. Gone when closed."""
+    try:
+        return tempfile.TemporaryFile()
+    except OSError:
+        return None  # then the loss is not known; the capture itself needs nothing of it
 
 
 def packet_records(stream, snaplen_limit=SNAPLEN, *, allow_null=False):
@@ -481,12 +496,20 @@ class Capture:
         self.session_sink = None   # set by the server: called once when a consented session ends
         self.ids = None
         self.network_key = None    # profile key for network fingerprints (set by the server)
+        self.shadow = None         # AI-03: set by the server; decides per session if it is analysed
+        self.driver_words = None   # MASTER-14C: a temporary file, only while research measures
+        # MASTER-15B: the same for any other session; one count is kept of it.
+        self.own_words = None
         self.job = None
         self.reset()
 
     def reset(self):
+        self.quality = RuntimeQuality(self._quality_input)
+        self.parse_errors = 0
         self.key = secrets.token_bytes(32)
-        self.packets = self.bytes = 0
+        self.packets = self.bytes = self.records_observed = 0
+        self.outbound = [0, 0]     # packets, bytes sent by a monitored address
+        self.inbound = [0, 0]      # sent to one; traffic between two monitored addresses is in neither
         self.flows = OrderedDict()
         self.recent = deque(maxlen=48)
         self.buckets = deque(maxlen=WINDOW + 1)
@@ -497,7 +520,8 @@ class Capture:
         self.protocols = Counter()
         self.state = "idle"
         self.reason = None
-        self.started = self.finished = None
+        self.started = self.finished = self.started_at = None
+        self.scopes = None  # MASTER-07: where an address belongs, from the adapter's own prefixes
         self.selected = None
         self.flow_complete = 0
         self.flow_abstained = 0
@@ -510,12 +534,49 @@ class Capture:
         self.ddos_shadow = None
         self.ids = None
         self.ids_errors = 0
+        self.shadow_tap = None
+        self.lesson_tap = None     # MASTER-15: the lesson demonstration; it ends with the session
+        # MASTER-15B: (received, lost), told by the driver when a session ends by itself.
+        self.driver_loss = None
+        self.monitored = ()        # the addresses this session watches
         self.limit_seconds, self.limit_packets = MAX_SECONDS, MAX_PACKETS
         self.session = None        # consent-scoped session (purpose, consent id, granted limits)
         self.ledger = None         # BenignLedger during benign measurement sessions
         self.lab = False           # isolated virtual lab session (lab_live source, never "live")
         self.feature_packets = self.feature_dropped = self.feature_skipped = 0
         self.feature_total_ms = self.feature_max_ms = 0.0
+
+    def _quality_input(self) -> dict[str, Any]:
+        # Same counters as status(), without exposing payloads, adapter identities or peers.
+        return {
+            "capacityTelemetry": {
+                "featureCapacityDrops": self.feature_dropped,
+                "flowTableEvicted": self.flow_table_evicted,
+            } if self.flow_features else None,
+            "liveIds": self._ids_status(),
+            "parseErrors": self.parse_errors if self.proc is not None else None,
+        }
+
+    def _ids_status(self) -> dict[str, Any] | None:
+        if self.ids is None:
+            return None
+        return {**self.ids.status(), "errors": self.ids_errors}
+
+    def _direction(self) -> dict[str, dict[str, int]] | None:
+        """Split of the packets that were read, by the monitored computer's own addresses. The parts add up to the total."""
+        if self.started is None:
+            return None
+        rest = [self.packets - self.outbound[0] - self.inbound[0], self.bytes - self.outbound[1] - self.inbound[1]]
+        return {name: {"packets": v[0], "bytes": v[1]}
+                for name, v in (("outbound", self.outbound), ("inbound", self.inbound), ("internal", rest))}
+
+    def quality_tick(self) -> None:
+        with self.lock:
+            self.quality.tick(self.state)
+
+    def quality_snapshot(self) -> dict[str, Any]:
+        with self.lock:
+            return self.quality.snapshot()
 
     def observe_features(self, extractor, stamp, header):
         from pcap_features import FeatureStreamError
@@ -547,10 +608,9 @@ class Capture:
             if self.proc is not None:
                 raise CaptureError("capture_busy")
             try:
-                from live_network import network_identity
+                from live_network import reduce_network
 
-                self.adapters = [a if a.get("lab") else
-                                 a | {"network": network_identity(a.get("network"), a["id"], self.network_key)}
+                self.adapters = [a if a.get("lab") else reduce_network(a, self.network_key)
                                  for a in discover()]
                 self.dependency = "ready" if any(a["ready"] for a in self.adapters) else "wifi_unavailable"
             except CaptureError as exc:
@@ -614,31 +674,111 @@ class Capture:
                 if consent["purpose"] == "benign_measurement":
                     from live_measurement import BenignLedger
 
-                    self.ledger = BenignLedger(consent["condition"])
+                    self.ledger = BenignLedger(
+                        consent["condition"], ids_enabled=self.ids_sink is not None,
+                        require_closed=True,
+                    )
             self.selected = adapter["id"]
-            self.started = time.monotonic()
+            self.scopes = Scopes(adapter.get("prefixes"))
+            self.started, self.started_at = time.monotonic(), time.time()
+            self.quality.start(self.capture_source())
             try:
                 args = capture_args(adapter, self.limit_seconds, self.limit_packets,
                                     spool_snaplen=spool.snaplen if spool is not None else None)
-                self.proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, **OPTIONS)
-            except OSError as exc:
-                self.state, self.reason = "failed", "capture_start_failed"
-                raise CaptureError(self.reason) from exc
+                self.driver_words = self.shadow.driver_words() if self.shadow is not None else None
+                self.own_words = last_words() if self.driver_words is None else None
+                told = self.driver_words or self.own_words or subprocess.DEVNULL
+                self.proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=told, **OPTIONS)
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                reason = str(exc) if isinstance(exc, CaptureError) else "capture_start_failed"
+                self._start_failed(reason)
+                raise CaptureError(reason) from exc
+            failure = "capture_job_unavailable"
             try:
                 self.job = bind_to_job(self.proc)
-            except OSError as exc:
-                # Fail-closed: a dumpcap that could outlive the server is not left running.
-                self.proc.kill()
-                self.proc.wait()
-                self.proc = None
-                self.state, self.reason = "failed", "capture_job_unavailable"
-                raise CaptureError(self.reason) from exc
-            self.state = "starting"
-            self.worker = threading.Thread(target=self.consume, args=(self.proc, adapter["addresses"], spool),
-                                           daemon=True)
-            self.worker.start()
+                failure = "capture_worker_unavailable"
+                self.state = "starting"
+                self.worker = threading.Thread(
+                    target=self.consume, args=(self.proc, adapter["addresses"], spool), daemon=True
+                )
+                self.worker.start()
+            except (OSError, RuntimeError, ValueError, ImportError, KeyError) as exc:
+                self._release_process(self.proc, force=True)
+                self.proc = self.worker = None
+                self._start_failed(failure)
+                raise CaptureError(failure) from exc
 
-    def capture_source(self):
+    def _start_failed(self, reason: str) -> None:
+        self.state, self.reason = "failed", reason
+        self.finished = time.monotonic()
+        self.quality.tick(self.state)
+
+    def _hear_driver(self, proc: Any) -> None:
+        """How many packets the driver lost in this session, from dumpcap's last words. It writes them
+        after it has closed the stream, so its own end is awaited for a moment. A session that was
+        stopped by hand has no last words: that is not known, and never a zero."""
+        words, self.own_words = self.own_words, None
+        if words is None:
+            return
+        try:
+            with words:
+                if self.state != "stopping":
+                    proc.wait(timeout=2)
+                words.seek(0)
+                found = DRIVER_LOSS.findall(words.read(65_536))
+        except (OSError, ValueError, subprocess.SubprocessError):
+            return
+        if found:
+            self.driver_loss = int(found[-1][0]), int(found[-1][1])
+
+    def loss_of(self, session: str) -> dict[str, Any]:
+        """MASTER-15B: what the driver said about one session, or that this is not known (yet)."""
+        with self.lock:
+            same = hashlib.sha256(self.key).hexdigest()[:16] == session
+            if same and self.state in ("starting", "running", "stopping"):
+                return {"state": "waiting", "received": None, "lost": None}
+            if not same or self.driver_loss is None:
+                return {"state": "unknown", "received": None, "lost": None}
+            received, lost = self.driver_loss
+            return {"state": "measured", "received": received, "lost": lost}
+
+    def _pass_on_driver_words(self, tap: Any) -> None:
+        """What dumpcap said at its end, for a research measurement only. Never a reason to fail."""
+        words, self.driver_words = self.driver_words, None
+        if words is None:
+            return
+        try:
+            with words:
+                words.seek(0)
+                tap.heard(words.read(65_536).decode("utf-8", "replace"))
+        except (OSError, ValueError):
+            pass
+
+    def _release_process(self, proc: Any, *, force: bool = False) -> bool:
+        """Release the pipe and kill-on-close job even when process cleanup fails."""
+        clean = True
+        try:
+            if force or proc.poll() is None:
+                proc.kill()
+            proc.wait(timeout=3)
+        except (OSError, subprocess.SubprocessError):
+            clean = False
+        finally:
+            with self.lock:
+                job, self.job = self.job, None
+            try:
+                close_job(job)
+            except OSError:
+                clean = False
+            finally:
+                if proc.stdout is not None:
+                    try:
+                        proc.stdout.close()
+                    except OSError:
+                        clean = False
+        return clean
+
+    def capture_source(self) -> str:
         """`lab_live` for the isolated virtual lab adapter, `live` only for an authorized physical adapter."""
         return LAB_SOURCE if self.lab else "live"
 
@@ -649,6 +789,9 @@ class Capture:
 
     def observe(self, record, addresses, now, extractor=None, window_stream=None):
         stamp, wire, frame = record
+        # One complete pcap record delivered by the pipe, before IP and scope checks.
+        with self.lock:
+            self.records_observed += 1
         row = endpoints(frame, wire)
         if self.ledger is not None:
             self.ledger.packet(stamp)
@@ -656,8 +799,11 @@ class Capture:
             try:
                 self.ids.observe(record)
             except InterruptedError:
-                pass
+                if self.ledger is not None:
+                    self.ledger.unavailable(self.ledger.ids)
             except (ValueError, KeyError, OSError):
+                if self.ledger is not None:
+                    self.ledger.unavailable(self.ledger.ids)
                 with self.lock:
                     self.ids_errors += 1
         if extractor is not None:
@@ -678,7 +824,14 @@ class Capture:
                                 if self.ledger is not None:
                                     self.ledger.ddos_event(event)
             except ValueError:
-                pass
+                if self.ledger is not None:
+                    self.ledger.unavailable(["ddos_relative_window"])
+        if self.shadow_tap is not None:
+            # Header numbers only; never waits, never raises.
+            self.shadow_tap.offer(stamp, now, frame, row)
+        lesson = self.lesson_tap  # read once: another thread may take it away
+        if lesson is not None:
+            lesson.offer(stamp, now, frame, row)
         if row is None:
             return
         src, dst, sport, dport, proto, ip_bytes, tcp_flags, tcp_payload, _ = row
@@ -690,6 +843,10 @@ class Capture:
         with self.lock:
             self.packets += 1
             self.bytes += wire
+            way = None if src_local == dst_local else self.outbound if src_local else self.inbound
+            if way is not None:
+                way[0] += 1
+                way[1] += wire
             self.protocols[proto] += 1
             sec = int(now)
             if not self.buckets or self.buckets[-1][0] != sec:
@@ -697,14 +854,16 @@ class Capture:
             self.buckets[-1][1] += 1
             self.buckets[-1][2] += wire
             if not self.series or self.series[-1][0] != sec:
-                self.series.append([sec, 0, 0])
+                self.series.append([sec, 0, 0, stamp, 0, 0])
             self.series[-1][1] += 1
             self.series[-1][2] += wire
+            if way is not None:
+                self.series[-1][4 if way is self.outbound else 5] += wire
             if self.series[-1][1] > MAX_PPS and not self.rate_limited:
                 self.rate_limited = True
                 self.stop("packet_rate_limit")
-            self.device(src_ip, src, src_local, wire, stamp)
-            self.device(dst_ip, dst, dst_local, wire, stamp)
+            self.device(src_ip, src, src_local, wire, stamp, True)
+            self.device(dst_ip, dst, dst_local, wire, stamp, False)
             item = {"id": self.packets, "time": datetime.fromtimestamp(stamp, UTC).isoformat(),
                     "source": src, "destination": dst, "sourcePort": sport, "destinationPort": dport,
                     "protocol": proto, "wireBytes": wire}
@@ -721,21 +880,47 @@ class Capture:
                     self.flows.popitem(last=False)
                     self.flow_table_evicted += 1
 
-    def device(self, ip, tag, local, wire, stamp):
-        """One masked endpoint (called under the lock). Only the tag and its address class are kept."""
+    def device(self, ip, tag, local, wire, stamp, sent):
+        """One masked endpoint (called under the lock). Only the tag and its address class are kept.
+        `sentBytes` is the part of `bytes` that this endpoint sent; the rest was sent to it."""
         from live_network import address_class
 
         entry = self.devices.pop(tag, None)
         if entry is None:
             entry = {"tag": tag, "role": "local" if local else "peer", "addressClass": address_class(ip),
-                     "version": ip.version, "packets": 0, "bytes": 0, "firstSeen": stamp}
+                     "version": ip.version, "packets": 0, "bytes": 0, "sentBytes": 0, "firstSeen": stamp,
+                     "scope": self.scopes.of(ip) if self.scopes is not None else None}
         entry["packets"] += 1
         entry["bytes"] += wire
+        if sent:
+            entry["sentBytes"] += wire
         entry["lastSeen"] = stamp
         self.devices[tag] = entry
         if len(self.devices) > MAX_DEVICES:
             self.devices.popitem(last=False)
             self.devices_evicted += 1
+
+    def inventory_session(self):
+        """Which session may be shown right now; memory only, no lock and no system call."""
+        active, key = self.state in ("starting", "running"), self.key
+        return hashlib.sha256(key).hexdigest()[:16] if active else None
+
+    def inventory_input(self):
+        """MASTER-07: what the device inventory may use of the running capture: a short copy."""
+        from live_network import gateway_tag
+
+        with self.lock:
+            adapter = next((a for a in self.adapters if a["id"] == self.selected), None)
+            if adapter is None or self.started is None:
+                return None
+            return {"session": hashlib.sha256(self.key).hexdigest()[:16], "key": self.key,
+                    "state": self.state, "source": self.capture_source(),
+                    "interface": self.selected, "at": self.started_at,
+                    "addresses": adapter["addresses"], "scopes": self.scopes,
+                    "gatewayTag": adapter.get("gatewayTag"),
+                    "gateway": lambda raw, _key=self.network_key: gateway_tag(_key, raw.hex()),
+                    "devices": [d.copy() for d in self.devices.values()],
+                    "evicted": self.devices_evicted}
 
     def telemetry(self, admin=False):
         """Live Network Studio views of the current capture. Role-based: an analyst gets aggregates and roles."""
@@ -744,7 +929,7 @@ class Capture:
             live = self.state == "running"
             current = int(now)
             # Complete seconds only (the current second is still filling).
-            series = [{"t": int(s), "packets": p, "bytes": b} for s, p, b in self.series if s < current]
+            series = [{"t": int(row[0]), "packets": row[1], "bytes": row[2]} for row in self.series if row[0] < current]
             if series and self.started is not None:
                 base = int(self.started)
                 series = [r | {"offset": r["t"] - base} for r in series]
@@ -776,9 +961,16 @@ class Capture:
                       {"source": s.split(" · ")[0], "destination": d.split(" · ")[0]}) | agg for (s, d), agg in pairs]
             devices = sorted(self.devices.values(), key=lambda d: -d["packets"])
             by_class = {}
+            peers = {}
             for d in devices:
                 by_class[d["addressClass"]] = by_class.get(d["addressClass"], 0) + 1
+                if d["role"] == "peer":
+                    peers[d["addressClass"]] = peers.get(d["addressClass"], 0) + 1
+            # Addresses seen in this computer's own traffic, never a count of devices. Once an entry had to leave the
+            # table, the number of different addresses is no longer known (an evicted one may return).
             device_view = {"count": len(devices), "evicted": self.devices_evicted, "byClass": by_class,
+                           "peerByClass": peers, "capacity": MAX_DEVICES,
+                           "unique": None if self.devices_evicted else len(devices),
                            "local": sum(1 for d in devices if d["role"] == "local"),
                            "peer": sum(1 for d in devices if d["role"] == "peer"),
                            "restricted": not admin}
@@ -787,7 +979,14 @@ class Capture:
                                         | {"lastSeen": datetime.fromtimestamp(d["lastSeen"], UTC).isoformat()}
                                         for d in devices[:40]]
             elapsed = round((self.finished or now) - self.started, 1) if self.started else None
+            # Never reinterpret the monotonic rate clock as Unix time. Keep v1 unchanged.
+            times = {sec: datetime.fromtimestamp(stamp, UTC).isoformat()
+                     for sec, _, _, stamp, *_ in self.series if current - SERIES_SECONDS <= sec < current}
+            ways = {row[0]: {"outboundBytes": row[4], "inboundBytes": row[5]} for row in self.series}
             return {"series": series, "seriesSeconds": SERIES_SECONDS, "protocols": protocols,
+                    "seriesThrough": current - 1 if live and self.started is not None else None,
+                    "direction": self._direction(), "bucketTimes": times, "bucketWays": ways,
+                    "recordsObserved": self.records_observed,
                     "connections": {"active": len(flows), "items": connections, "restricted": not admin,
                                     "evicted": self.flow_table_evicted},
                     "pairs": pairs, "devices": device_view, "elapsedSeconds": elapsed, "snaplenBytes": SNAPLEN,
@@ -796,11 +995,12 @@ class Capture:
                                "seriesSeconds": SERIES_SECONDS, "snaplenBytes": SNAPLEN,
                                "dumpcapJobMiB": DUMPCAP_JOB_MIB}}
 
-    def consume(self, proc, addresses, spool=None):
+    def _prepare_capture(self, addresses: Any) -> tuple[Any, Any]:
         from cicids2017_target_windows import TargetWindowStream
         from pcap_features import FlowExtractor
 
-        error = None
+        self.monitored = tuple(addresses)
+
         if self.ids_sink is not None:
             from live_ids import LiveIdsPipeline
 
@@ -813,9 +1013,10 @@ class Capture:
                 # endpoint tags and hashes keyed to this session only.
                 salt = secrets.token_bytes(32)
 
-                def sink(signal, _forward=self.ids_sink, _salt=salt):
-                    ledger.signal(signal)
-                    return _forward(redact_for_measurement(signal, _salt))
+                def sink(signal, _forward=self.ids_sink, _salt=salt, _ledger=ledger):
+                    outcome = _forward(redact_for_measurement(signal, _salt))
+                    _ledger.signal(signal, outcome)
+                    return outcome
             if not self.lab:
                 from live_network import redact_dns_content
 
@@ -830,14 +1031,44 @@ class Capture:
                 evidence |= LAB_EVIDENCE
             pipeline = LiveIdsPipeline(source=self.capture_source(),
                                        mask=lambda ip: self.masked(ip, ip in addresses),
-                                       evidence=evidence, local=set(addresses), sink=sink)
+                                       evidence=evidence, local=set(addresses), sink=sink,
+                                       window_sink=ledger.window_closed if ledger else None, timing=True)
             with self.lock:
                 self.ids = pipeline
+        if self.shadow is not None:
+            purpose = self.session["purpose"] if self.session is not None else None
+            # Measurements keep the conditions they were planned for: no second process beside them.
+            excluded = {"benign_measurement": "measurement_session",
+                        LAB_ATTACK_PURPOSE: "lab_measurement"}.get(purpose)
+            try:
+                session = hashlib.sha256(self.key).hexdigest()[:16]
+                source = self.capture_source()
+                self.shadow_tap = self.shadow.begin(session, source, addresses, excluded)
+            except (OSError, RuntimeError, ValueError):
+                self.shadow_tap = None  # V1 goes on without it
         extractor = FlowExtractor(self.key.hex(), addresses) if self.flow_features else None
         window_stream = TargetWindowStream(addresses) if self.flow_features and addresses else None
+        return extractor, window_stream
+
+    def lesson_source(self) -> dict[str, Any] | None:
+        """The running session a lesson demonstration may listen to, or None. It names what the
+        demonstration is bound to; when any of it changes, the demonstration ends."""
+        with self.lock:
+            purpose = self.session["purpose"] if self.session is not None else None
+            measured = purpose in ("benign_measurement", LAB_ATTACK_PURPOSE)  # as planned, alone
+            if self.state != "running" or not self.monitored or measured:
+                return None
+            return {"session": hashlib.sha256(self.key).hexdigest()[:16], "adapter": self.selected,
+                    "origin": self.capture_source(), "addresses": self.monitored,
+                    "secondsLeft": max(0.0, self.limit_seconds - (time.monotonic() - self.started))}
+
+    def consume(self, proc: Any, addresses: Any, spool: Any = None) -> None:
+        error = extractor = window_stream = None
         timer = threading.Timer(self.limit_seconds + 5, self.stop, args=("watchdog_timeout", proc))
-        timer.start()
         try:
+            timer.start()
+            extractor, window_stream = self._prepare_capture(addresses)
+            self.quality_tick()
             stream = proc.stdout
             if spool is not None:
                 def tap_failed(code):
@@ -851,58 +1082,79 @@ class Capture:
                     with self.lock:
                         if self.state == "starting":
                             self.state = "running"
+                            self.quality.tick(self.state)
                 else:
                     self.observe(record, addresses, time.monotonic(), extractor, window_stream)
             if proc.wait(timeout=3) != 0:
                 error = "capture_failed"
+        except CaptureError:
+            with self.lock:
+                if self.state != "stopping":
+                    self.parse_errors += 1
+            error = "capture_failed"
         except (OSError, ValueError, subprocess.SubprocessError):
             error = "capture_failed"
+        except Exception:
+            # A failed worker must always close the session and release the process.
+            error = "capture_worker_failed"
         finally:
             timer.cancel()
-            if proc.poll() is None:
-                proc.kill()
-            proc.wait()
-            proc.stdout.close()
-            with self.lock:
-                job, self.job = self.job, None
-            close_job(job)
+            self._hear_driver(proc)
+            if self.shadow_tap is not None:
+                self._pass_on_driver_words(self.shadow_tap)
+                self.shadow_tap.finish()
+            if not self._release_process(proc):
+                error = "capture_cleanup_failed"
             if spool is not None:
                 try:
                     spool.stop()  # closes the newest chunk so the pipeline can seal it
-                except OSError as exc:
+                except (OSError, RuntimeError, ValueError) as exc:
                     with self.lock:
                         self.spool_error = self.spool_error or type(exc).__name__
             if self.ids is not None:
                 try:
                     self.ids.finish()
-                except (ValueError, KeyError, OSError):
+                except (ValueError, KeyError, OSError, RuntimeError, TypeError):
+                    if self.ledger is not None:
+                        self.ledger.unavailable(self.ledger.ids)
                     with self.lock:
                         self.ids_errors += 1
             with self.lock:
-                if extractor is not None and not extractor.finished:
-                    for flow in extractor.finish():
-                        if flow.values is not None:
-                            self.flow_complete += 1
-                            self.complete_reasons[flow.end_reason] += 1
-                        else:
-                            self.flow_abstained += 1
-                            self.abstention_reasons[flow.abstention or flow.end_reason] += 1
-                if window_stream is not None:
-                    flushed = window_stream.flush()
-                    self.target_windows.extend(flushed)
-                    if self.ddos_shadow is not None:
-                        for w in flushed:
-                            event = self.ddos_shadow.observe(w)
-                            if self.ledger is not None:
-                                self.ledger.ddos_event(event)
-                if error and self.state != "stopping":
+                try:
+                    if extractor is not None and not extractor.finished:
+                        for flow in extractor.finish():
+                            if flow.values is not None:
+                                self.flow_complete += 1
+                                self.complete_reasons[flow.end_reason] += 1
+                            else:
+                                self.flow_abstained += 1
+                                self.abstention_reasons[flow.abstention or flow.end_reason] += 1
+                    if window_stream is not None:
+                        flushed = window_stream.flush()
+                        self.target_windows.extend(flushed)
+                        if self.ddos_shadow is not None:
+                            for w in flushed:
+                                event = self.ddos_shadow.observe(w)
+                                if self.ledger is not None:
+                                    self.ledger.ddos_event(event)
+                except (ValueError, KeyError, OSError, RuntimeError, TypeError):
+                    error = "capture_flush_failed"
+                # Only an expected pipe/process exit is normal during a requested stop.
+                if self.state == "stopping" and error == "capture_failed":
+                    error = None
+                if error:
                     self.flow_error = error
-                if self.state != "stopping":
+                if error or self.state != "stopping":
                     self.state = "failed" if error else "stopped"
                     self.reason = error or "capture_limit"
                 else:
                     self.state = "stopped"
                 self.finished = time.monotonic()
+                if self.rate_limited or self.reason in ("watchdog_timeout", "guard_unavailable"):
+                    self.quality.gap = True
+                self.quality.tick(self.state)
+                if self.ledger is not None and self.quality.gap:
+                    self.ledger.interrupt()
                 self.proc = None
                 session, ledger, reason, packets = self.session, self.ledger, self.reason, self.packets
             if session is not None and self.session_sink is not None:
@@ -912,16 +1164,23 @@ class Capture:
                     with self.lock:
                         self.flow_error = self.flow_error or f"session_record_failed:{type(exc).__name__}"
 
-    def stop(self, reason="user_stopped", expected_process=None):
+    def stop(self, reason: str = "user_stopped", expected_process: Any = None) -> None:
         with self.lock:
             proc, worker = self.proc, self.worker
             if expected_process is not None and proc is not expected_process:
                 return
-            if proc is not None:
+            if proc is not None and self.state != "stopping":
                 self.state, self.reason = "stopping", reason
                 if proc.poll() is None:
-                    proc.kill()
-        if proc is not None and worker is not threading.current_thread():
+                    try:
+                        proc.kill()
+                    except OSError:
+                        # Job ownership is exclusive. Closing it terminates a stuck dumpcap.
+                        if self.job is None:
+                            raise
+                        job, self.job = self.job, None
+                        close_job(job)
+        if proc is not None and worker is not None and worker is not threading.current_thread():
             worker.join(5)
 
     def status(self):
@@ -979,6 +1238,6 @@ class Capture:
                 } if self.flow_features else None,
                 "targetWindows": list(self.target_windows) if self.flow_features else [],
                 "ddosShadow": self.ddos_shadow.summary() if self.ddos_shadow is not None else None,
-                "liveIds": (self.ids.status() | {"errors": self.ids_errors}) if self.ids is not None else None,
+                "liveIds": self._ids_status(),
                 "adapters": [{k: a[k] for k in ("id", "name", "description", "ready")} for a in self.adapters],
             }

@@ -22,7 +22,7 @@
 | Windows QA Job Object | **768 MiB** süreç ve job commit, **1** etkin süreç, **%6,25** makine CPU hard cap işletim sisteminden geri okundu. Host kabul eşikleri **2,5 GiB** başlangıç ve **1,5 GiB** çalışma rezervi. QA kanıt kotası örneklemeli ve **128 MiB**. |
 | Docker Desktop ve WSL/Linux | Windows Job Object sadece atanan Windows sürecine kanıt verir. Linux container işlem ve disk sınırları daemon/cgroup ile ölçülmelidir. Mevcut Docker paralel runner’ın argümanları ardışık adaptörü etkinleştirmek için yeterli görülmedi. |
 
-[Job ve guard sayacı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/result.json) · [QA yürütücüsü](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/run.py)
+Job ve guard sayacı (yerel dosya) · QA yürütücüsü (yerel dosya)
 
 ## Açık riskler
 

@@ -6,7 +6,7 @@ Safari/Firefox **NOT TESTED**. Testler gerçek development servislerine bağlanm
 
 Son tam başarılı koşu: `data/phase5c/fc8ef331bd60/visual-e56a84e9/runner.log`.
 6 test PASS; screenshot dizini
-[`phase-5c-screens/visual-e56a84e9`](phase-5c-screens/visual-e56a84e9).
+`phase-5c-screens/visual-e56a84e9`.
 28 screenshot; önceki başarısız denemelerin dosyaları ayrı dizinde korunur ve
 başarılı kabul kanıtı sayılmaz. Son metin düzeltmeleri bu koşuda doğrulandı.
 Pending sayılarının açık recovery bölümünde gerçekten görünmesi ayrıca

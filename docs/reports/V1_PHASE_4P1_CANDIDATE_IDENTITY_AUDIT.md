@@ -12,5 +12,5 @@ Windows tek örneği `2026-12-03T19:12:34.7255396+03:00`, 2.929.606.656 B kullan
 
 A’nın geçmiş GO’su yerel kaynak incelemesi ve sentetik demo kapsamındadır. B’nin GO’su kabul edilmiş yerel checkpoint’e aittir. C’nin gerçek runtime, son paket ve bağımsız hedef kabulü açık. Kritik kaynak uyuşmazlığı saptanmadığından 4P-2’ye yalnız statik denetim için geçildi.
 
-[92 yolun SHA-256 envanteri](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4p-master-19d57b37009444fa85ff4ac12ad839a4/overlay-inventory.json) · [Başlangıç snapshot](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4p-master-19d57b37009444fa85ff4ac12ad839a4/before.json) · [4P denetimi](V1_PHASE_4P_RELEASE_COMPLETION_AUDIT.md) · [Kalan işler](V1_REMAINING_WORK_REGISTER.md) · [Kaynak planı](V1_RESOURCE_AWARE_EXECUTION_PLAN.md) · [Kritik yol](V1_RELEASE_CRITICAL_PATH.md) · [4F](V1_PHASE_4F_CHECKPOINT_REPORT.md) · [4G](V1_PHASE_4G_REPORT.md)
+92 yolun SHA-256 envanteri (yerel dosya) · Başlangıç snapshot (yerel dosya) · [4P denetimi](V1_PHASE_4P_RELEASE_COMPLETION_AUDIT.md) · [Kalan işler](V1_REMAINING_WORK_REGISTER.md) · [Kaynak planı](V1_RESOURCE_AWARE_EXECUTION_PLAN.md) · [Kritik yol](V1_RELEASE_CRITICAL_PATH.md) · [4F](V1_PHASE_4F_CHECKPOINT_REPORT.md) · [4G](V1_PHASE_4G_REPORT.md)
 

@@ -1,0 +1,73 @@
+{
+  "mode": "smoke",
+  "starterIntegrity": "0x3000",
+  "productProcesses": [
+    {
+      "name": "conhost.exe",
+      "integrity": "0x3000"
+    },
+    {
+      "name": "node.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "python.exe",
+      "integrity": "0x3000"
+    }
+  ],
+  "driverProcesses": [
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "chrome-headless-shell.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "conhost.exe",
+      "integrity": "0x2000"
+    },
+    {
+      "name": "node.exe",
+      "integrity": "0x2000"
+    }
+  ],
+  "driver": {
+    "ok": true,
+    "checks": {
+      "integrity": "medium",
+      "externalRequests": 0,
+      "preregistration": {
+        "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+        "id": "agnobet-lab-preregistration-v1/final-2",
+        "status": "final",
+        "sealed": true
+      },
+      "archive": {
+        "ok": true,
+        "runs": 0
+      },
+      "labIdle": true,
+      "capture": "idle",
+      "physicalEnabled": false,
+      "autoStart": false,
+      "clockSource": "perf_counter",
+      "alerts": 0,
+      "stopWhileIdle": 200
+    },
+    "shutdown": 204
+  },
+  "driverExit": 0,
+  "productExit": 0,
+  "separated": true,
+  "ok": true
+}

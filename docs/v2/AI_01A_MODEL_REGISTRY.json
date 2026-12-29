@@ -1,0 +1,492 @@
+{
+ "schema": "agnobet-research-model-registry-v1",
+ "folder": "%LOCALAPPDATA%/AgNobet/ai-research/ai-01a/models",
+ "loadedByProduct": false,
+ "trainingData": {
+  "dataset": "CSE-CIC-IDS2018",
+  "source": "https://www.unb.ca/cic/datasets/ids-2018.html",
+  "use": "development_only",
+  "labels": "publisher schedule, cross-checked with published attacker addresses",
+  "members": [
+   {
+    "member": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.26",
+    "deflateSha256": "4f14339f45e9dbeae3006ef788b1e139e6ef2444104f4d6c2c0fe5acf827505b"
+   },
+   {
+    "member": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.26a",
+    "deflateSha256": "74d6ec9c3b39fea6fd3eaf5d68ca0e29c5727f0d018ba45dda7f3a9c50ef4a51"
+   },
+   {
+    "member": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.29",
+    "deflateSha256": "c64d45dd12e8dfffeed8fc6a13187fe28490eed2408ff8163db2c8948ed988ae"
+   },
+   {
+    "member": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.30",
+    "deflateSha256": "237c53262b3e30883d4977bf65fc4cc37bed011438515c8522d4b719b8ee1e25"
+   },
+   {
+    "member": "pcap/UCAP172.31.69.28 part 1",
+    "deflateSha256": "962eabb24b6be0cffda441d5d01446dfa382b97fe09032ac0ad4d021372c079e"
+   },
+   {
+    "member": "pcap/UCAP172.31.69.28 part 2",
+    "deflateSha256": "d72bab3246ccd8c32b9dd935592da39fe574b98faf013d0a09e7256a6c32ad8d"
+   },
+   {
+    "member": "pcap/capEC2AMAZ-O4EL3NG-172.31.69.10",
+    "deflateSha256": "e8b02778b70baa44e694a779e310462dd9a26eb06a210478fe840b0d4a8799de"
+   }
+  ],
+  "blocks": [
+   "quiet_1",
+   "quiet_2",
+   "quiet_3",
+   "quiet_4",
+   "loic_udp",
+   "hoic",
+   "bot_am_h26",
+   "bot_pm_h26",
+   "bot_am_h29",
+   "bot_pm_h29",
+   "bot_am_h30",
+   "bot_pm_h30"
+  ]
+ },
+ "approval": "docs/v2/AI_01A_TRAINING_REPORT.md#onay",
+ "models": [
+  {
+   "id": "agnobet-research-robust-behaviour",
+   "version": "ai-01a.1",
+   "file": "robust_behaviour-f5fbeab69893.json",
+   "sha256": "f5fbeab698932ad424848de6fd94029c639f29c89f3f02bb70d3fc454be70eff",
+   "bytes": 1934,
+   "family": "robust_behaviour",
+   "activation": {
+    "status": "BLOCKED",
+    "reasons": [
+     "research_only",
+     "no_independent_validation",
+     "schedule_labels_only",
+     "live_parity_not_measured_on_a_capture",
+     "no_user_approval"
+    ]
+   },
+   "scoresSha256": "72f02e5f76aebc4b5738f15962866da00f8c1564ed4650bfa2f96b4f670e893b",
+   "threshold": 95.26708157324781,
+   "trainWindows": 4155,
+   "trainAttackWindows": 0,
+   "importance": [],
+   "topReasonByEvent": {
+    "loic_udp": [
+     [
+      "packets_per_second",
+      30
+     ]
+    ],
+    "hoic": [
+     [
+      "tcp_attempts_in",
+      60
+     ]
+    ],
+    "bot_am": [
+     [
+      "flow_age_max_s",
+      55
+     ],
+     [
+      "packets_per_second",
+      3
+     ],
+     [
+      "packets_per_flow",
+      1
+     ],
+     [
+      "z_packets",
+      1
+     ]
+    ],
+    "bot_pm": [
+     [
+      "packets_per_second",
+      58
+     ],
+     [
+      "z_tcp_attempts",
+      1
+     ],
+     [
+      "z_bytes",
+      1
+     ]
+    ]
+   },
+   "settings": {
+    "min_present": 10,
+    "top": 3
+   },
+   "featureContract": {
+    "schema": "agnobet-live-window-v1",
+    "sha256": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+   },
+   "reproduced": {
+    "sameScores": true,
+    "sameFile": true
+   },
+   "process": {
+    "seconds": 0.412,
+    "peakRssMiB": 60.2,
+    "startRssMiB": 24.1,
+    "lowestFreeRamGiB": 7.34
+   },
+   "researchStatus": "DEVELOPMENT_ONLY"
+  },
+  {
+   "id": "agnobet-research-isolation-forest",
+   "version": "ai-01a.1",
+   "file": "isolation_forest-bab93613e9ea.pickle",
+   "sha256": "bab93613e9eaced01af9ac644d4aa278df75ac391073c744a0410fc6670617fd",
+   "bytes": 1877208,
+   "family": "isolation_forest",
+   "activation": {
+    "status": "BLOCKED",
+    "reasons": [
+     "research_only",
+     "no_independent_validation",
+     "schedule_labels_only",
+     "live_parity_not_measured_on_a_capture",
+     "no_user_approval"
+    ]
+   },
+   "scoresSha256": "234c90310a29c559401b8c3d361a38fc4a9502a6efd809e76e948b7a8fba2a46",
+   "threshold": 0.6500595450414126,
+   "trainWindows": 4155,
+   "trainAttackWindows": 0,
+   "importance": [],
+   "topReasonByEvent": {
+    "loic_udp": [
+     [
+      "udp_packet_share",
+      15
+     ],
+     [
+      "packets_per_flow",
+      14
+     ],
+     [
+      "packets_per_second",
+      1
+     ]
+    ],
+    "hoic": [
+     [
+      "packets_per_second",
+      53
+     ],
+     [
+      "tcp_attempts_in",
+      5
+     ],
+     [
+      "ip_bytes_per_second",
+      2
+     ]
+    ],
+    "bot_am": [
+     [
+      "tcp_attempts_out",
+      52
+     ],
+     [
+      "flow_age_mean_s",
+      5
+     ],
+     [
+      "packets_per_flow",
+      1
+     ],
+     [
+      "local_ports_targeted",
+      1
+     ],
+     [
+      "flow_age_max_s",
+      1
+     ]
+    ],
+    "bot_pm": [
+     [
+      "tcp_attempts_out",
+      57
+     ],
+     [
+      "tcp_attempts_in",
+      3
+     ]
+    ]
+   },
+   "settings": {
+    "n_estimators": 200,
+    "random_state": 20261222,
+    "n_jobs": 4
+   },
+   "featureContract": {
+    "schema": "agnobet-live-window-v1",
+    "sha256": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+   },
+   "reproduced": {
+    "sameScores": true,
+    "sameFile": true
+   },
+   "process": {
+    "seconds": 4.48,
+    "peakRssMiB": 184.0,
+    "startRssMiB": 24.1,
+    "lowestFreeRamGiB": 7.21
+   },
+   "researchStatus": "DEVELOPMENT_ONLY"
+  },
+  {
+   "id": "agnobet-research-random-forest",
+   "version": "ai-01a.1",
+   "file": "random_forest-361e343edab5.pickle",
+   "sha256": "361e343edab56f4237041bc1bcf81d65ad7340a1326cb79322bf5bcf16e55b01",
+   "bytes": 720734,
+   "family": "random_forest",
+   "activation": {
+    "status": "BLOCKED",
+    "reasons": [
+     "research_only",
+     "no_independent_validation",
+     "schedule_labels_only",
+     "live_parity_not_measured_on_a_capture",
+     "no_user_approval"
+    ]
+   },
+   "scoresSha256": "e5f8cb02125fe7c37ed094a576dd6d1b0789ff6c2d30365c56bc9375f512f6a0",
+   "threshold": 0.18025137362637358,
+   "trainWindows": 7031,
+   "trainAttackWindows": 2876,
+   "importance": [
+    [
+     "packets_per_second",
+     0.1698
+    ],
+    [
+     "tcp_attempts_out",
+     0.1364
+    ],
+    [
+     "attempts_out_refused_share",
+     0.1056
+    ],
+    [
+     "attempts_out_unanswered_share",
+     0.0972
+    ],
+    [
+     "peak_second_packet_share",
+     0.0954
+    ],
+    [
+     "inbound_byte_share",
+     0.0559
+    ],
+    [
+     "iat_mean_ms",
+     0.0555
+    ],
+    [
+     "active_flows",
+     0.0465
+    ],
+    [
+     "packets_per_flow",
+     0.045
+    ],
+    [
+     "iat_max_ms",
+     0.0275
+    ]
+   ],
+   "topReasonByEvent": {
+    "loic_udp": [
+     [
+      "packets_per_second",
+      30
+     ]
+    ],
+    "hoic": [
+     [
+      "packets_per_second",
+      60
+     ]
+    ],
+    "bot_am": [
+     [
+      "packets_per_second",
+      37
+     ],
+     [
+      "tcp_attempts_out",
+      23
+     ]
+    ],
+    "bot_pm": [
+     [
+      "tcp_attempts_out",
+      39
+     ],
+     [
+      "packets_per_second",
+      21
+     ]
+    ]
+   },
+   "settings": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced",
+    "random_state": 20261222,
+    "n_jobs": 4
+   },
+   "featureContract": {
+    "schema": "agnobet-live-window-v1",
+    "sha256": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+   },
+   "reproduced": {
+    "sameScores": true,
+    "sameFile": true
+   },
+   "process": {
+    "seconds": 4.611,
+    "peakRssMiB": 180.2,
+    "startRssMiB": 23.8,
+    "lowestFreeRamGiB": 7.21
+   },
+   "researchStatus": "DEVELOPMENT_ONLY"
+  },
+  {
+   "id": "agnobet-research-lightgbm",
+   "version": "ai-01a.1",
+   "file": "lightgbm-31b4f0ad53a7.pickle",
+   "sha256": "31b4f0ad53a7614c5d40ce90913d9d3fafa9dd0c584535402cac4a3ad8fca964",
+   "bytes": 360666,
+   "family": "lightgbm",
+   "activation": {
+    "status": "BLOCKED",
+    "reasons": [
+     "research_only",
+     "no_independent_validation",
+     "schedule_labels_only",
+     "live_parity_not_measured_on_a_capture",
+     "no_user_approval"
+    ]
+   },
+   "scoresSha256": "9c35a6edb9b5cfe40f8597582714b35a2b79bfd71744cedc725363743e6d928f",
+   "threshold": 0.0004019073389306629,
+   "trainWindows": 7031,
+   "trainAttackWindows": 2876,
+   "importance": [
+    [
+     "packets_per_second",
+     0.6977
+    ],
+    [
+     "tcp_attempts_out",
+     0.1203
+    ],
+    [
+     "remote_hosts_contacted",
+     0.1184
+    ],
+    [
+     "packets_per_flow",
+     0.0146
+    ],
+    [
+     "tcp_reset_packet_share",
+     0.0136
+    ],
+    [
+     "attempts_out_refused_share",
+     0.0098
+    ],
+    [
+     "mean_ip_packet_bytes",
+     0.0089
+    ],
+    [
+     "inbound_byte_share",
+     0.0035
+    ],
+    [
+     "z_packets",
+     0.0024
+    ],
+    [
+     "new_flow_share",
+     0.0021
+    ]
+   ],
+   "topReasonByEvent": {
+    "loic_udp": [
+     [
+      "packets_per_second",
+      30
+     ]
+    ],
+    "hoic": [
+     [
+      "packets_per_second",
+      60
+     ]
+    ],
+    "bot_am": [
+     [
+      "tcp_attempts_out",
+      59
+     ],
+     [
+      "z_bytes",
+      1
+     ]
+    ],
+    "bot_pm": [
+     [
+      "tcp_attempts_out",
+      60
+     ]
+    ]
+   },
+   "settings": {
+    "n_estimators": 200,
+    "num_leaves": 15,
+    "min_child_samples": 30,
+    "learning_rate": 0.05,
+    "class_weight": "balanced",
+    "random_state": 20261222,
+    "n_jobs": 4,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+   },
+   "featureContract": {
+    "schema": "agnobet-live-window-v1",
+    "sha256": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831"
+   },
+   "reproduced": {
+    "sameScores": true,
+    "sameFile": true
+   },
+   "process": {
+    "seconds": 2.369,
+    "peakRssMiB": 176.7,
+    "startRssMiB": 24.0,
+    "lowestFreeRamGiB": 7.22
+   },
+   "researchStatus": "DEVELOPMENT_ONLY"
+  }
+ ]
+}

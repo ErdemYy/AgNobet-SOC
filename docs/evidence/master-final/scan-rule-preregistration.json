@@ -1,0 +1,196 @@
+{
+ "schema": "agnobet-scan-rule-preregistration-v1",
+ "plan": {
+  "id": "mf-scan-rule-1",
+  "question": "do target count and SYN repeat share together find held-out slow scan windows that the frozen spread rule misses, with no flagged episode in normal recordings",
+  "rule": "attempt_targets_10m > T and syn_repeat_share > R; a missing value means no answer",
+  "use": "development; all recordings were inspected in AI-01B, AI-02A, AI-02B and MASTER-06",
+  "knownBefore": "each column alone was already counted in MASTER-06 (18 and 234 normal episodes at the 1% point); the two together were not",
+  "training": false,
+  "grid": {
+   "T": [
+    5,
+    10,
+    20,
+    40,
+    86,
+    150,
+    300,
+    600
+   ],
+   "R": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+   ]
+  },
+  "selection": "per fold, on the fold's development side only: pairs that flag no normal window there; of these the pair that finds most windows of the other scan recording; ties go to the larger T, then the larger R; no such pair means the rule stays silent",
+  "folds": {
+   "scan": [
+    "hide_and_seek",
+    "muhstik"
+   ],
+   "benign": [
+    "2018-02-21",
+    "2018-03-02",
+    "hue_bridge",
+    "echo_dot"
+   ],
+   "rule": "each fold holds out one scan recording and one benign group whole; the three Mirai scan windows are never trained on"
+  },
+  "split": "train2.split unchanged; its calibration and training parts are the development side",
+  "comparedOnTheSameWindows": [
+   "spread_rule",
+   "count_only (T, same selection)",
+   "repeat_only (R, same selection)",
+   "v1_scan_rule"
+  ],
+  "failure": {
+   "1": "one or more flagged episodes in held-out normal recordings",
+   "2": "in either scan recording, not more windows gained than lost against spread_rule",
+   "3": "in either scan recording, not more windows gained than lost against count_only",
+   "4": "the development side of a fold leaves no usable pair"
+  },
+  "ifItPasses": "DEVELOPMENT_CANDIDATE; still off, and independent data would be needed",
+  "separateSource": "flow summaries stay out: there attempt_targets_10m is approximate and syn_repeat_share has no time (flow_contract.py)",
+  "withheld": [
+   "precision",
+   "recall",
+   "f1",
+   "prAuc",
+   "rocAuc"
+  ],
+  "reservedNotOpened": {
+   "CTU-IoT-Malware-Capture-21-1": "Torii; kept unopened for a later single test",
+   "CTU-IoT-Malware-Capture-42-1": "Trojan; kept unopened for a later single test",
+   "CTU-Honeypot-Capture-7-1": "Somfy door lock, benign; kept unopened for a later single test"
+  }
+ },
+ "code": {
+  "research/coverage/scan_rule.py": "ac68447ad35a600afcaba11a0da95ed5a0628d470d113827b2992defa3d9b753",
+  "research/ai/train2.py": "c1313ac271f26167bbcb813c6ae2d0318912a445ed494465e99ee485a876dd9c",
+  "research/ai/compare2.py": "ff4e8888bca842631247ac942171077391db1a381553aaf3ba8e9ab6eecad172",
+  "research/ai/features2.py": "69df461baa0985bd16c39a4132deecb92da4a16de0bb7f5038eadecbe35399a2"
+ },
+ "data": {
+  "quiet_1": {
+   "windows": 508,
+   "sha256": "f22288a685b64250fda8d5b7c48a006a025195ae4f96c261fa5de9c0e325d15b"
+  },
+  "quiet_2": {
+   "windows": 531,
+   "sha256": "6e48b8892d6b38561d7714b52e7a68e3dc94fe5188dc1587ba030eeb173862ba"
+  },
+  "quiet_3": {
+   "windows": 449,
+   "sha256": "b206bbfd4d84a7248c1f827161349a92805ec5f8c7ae3d6bfac230b7cc84b1ea"
+  },
+  "quiet_4": {
+   "windows": 754,
+   "sha256": "c52ad7a15670b29a5d9adc44e08cd8cd3dd59533aeacbe45191c849003794969"
+  },
+  "loic_udp": {
+   "windows": 476,
+   "sha256": "8f4c8f8bff36369175e49d5af8ac011ad41e00bb27cd10ac2ab4235edc1b5285"
+  },
+  "hoic": {
+   "windows": 955,
+   "sha256": "5d1535b968e0156c36c5d257949b0b4c5c54a732b8130c0c195e67559ae02864"
+  },
+  "bot_am_h26": {
+   "windows": 1333,
+   "sha256": "65bcfca4d61de07a2dfff35ece0d565f0fbed08e9629608c3e0ca960af64dfee"
+  },
+  "bot_pm_h26": {
+   "windows": 1501,
+   "sha256": "953f890f1f9fbd16393630be911a6e9a13f6a083d710ac8205269e43aed4cc42"
+  },
+  "bot_am_h29": {
+   "windows": 1314,
+   "sha256": "dc00c6c714893216b68cdacb837900c816fc6e6b53a53a2f2ee85fe8152360bf"
+  },
+  "bot_pm_h29": {
+   "windows": 1694,
+   "sha256": "27ab2324059227491365c8823171c7442179e731cad2e392c401066a982f7914"
+  },
+  "bot_am_h30": {
+   "windows": 1321,
+   "sha256": "2cceea056287d401bac98200803086802780e7a2893c4d0cf141c7d3e7ebc4a4"
+  },
+  "bot_pm_h30": {
+   "windows": 1672,
+   "sha256": "8485e0fa1e7eb6059f807cb8bd12dbc945cfa17590c9712f995a3d1917dfe53f"
+  },
+  "hide_and_seek": {
+   "windows": 40286,
+   "sha256": "dbc08b2817de111d84b79d782a47ef9370e39d77a16c96f4b73dc4eae2e2032d"
+  },
+  "muhstik": {
+   "windows": 12829,
+   "sha256": "84bb79bab7b1daaf32c557b1e4e9190aeea619933c646f923277bc624ad06c90"
+  },
+  "hakai": {
+   "windows": 7045,
+   "sha256": "5b24474e76e73387fea480a1ced729bbc495d8334f533223945df6a534dc1eb6"
+  },
+  "torii": {
+   "windows": 8626,
+   "sha256": "918187243dc69e07dda23761eb2394751be5d0b65840c1d0d69a16e4a84a792b"
+  },
+  "mirai": {
+   "windows": 4890,
+   "sha256": "2bd3626a4c7e64bcc0ef54ea99c3bda41e32a861dc005c28cfb814dbca827531"
+  },
+  "hue_bridge": {
+   "windows": 3786,
+   "sha256": "e8675b2159135e387f43f92e8c236e001844ec408da1ce56c019fe982ade2e23"
+  },
+  "echo_dot": {
+   "windows": 893,
+   "sha256": "72ae5166267b0da8653f09243dd9fb14afd8db8d80184cbe0071f218fbbbb909"
+  },
+  "v1:quiet_1": {
+   "sha256": "d423055de67adb06626c1ef0551f313add482a76ef8d70597e7efa6127b62714"
+  },
+  "v1:quiet_2": {
+   "sha256": "1c37eec9eee820e92fbfed6492a7b8698c3e2ddb046603e3f9a79875227bb620"
+  },
+  "v1:quiet_3": {
+   "sha256": "6a7fdf802af061ead4dddf1ce78c9a5fca9e381c32d0addb491f874c939ade6f"
+  },
+  "v1:quiet_4": {
+   "sha256": "d2e0894eb92858491637acec37021d15a4c1e330b621a1aae54b447bdd31a1a0"
+  },
+  "v1:loic_udp": {
+   "sha256": "964582606a891b690c336117a6e17af9296f4f99741281e98760af4f234620d8"
+  },
+  "v1:hoic": {
+   "sha256": "a4525388dc218d35fb689ea67f800541da618df927f0e8c16073a3ffabf02af9"
+  },
+  "v1:bot_am_h26": {
+   "sha256": "8ef654249fc6d97ca01c05d52591447d638c661095ef95e7ed72c15aea5baa4a"
+  },
+  "v1:bot_pm_h26": {
+   "sha256": "0c76b0430091edb3e7043d6f0398bf8d3d115dc839ff4ab8bf97365487f15da2"
+  },
+  "v1:bot_am_h29": {
+   "sha256": "1e4c759d92a48e76e53120683708ac3268020c6acb7b948d927f85e83a1e6340"
+  },
+  "v1:bot_pm_h29": {
+   "sha256": "f32beee8c3d2714725cbb302d2944b7a8d927d66e45e4055280ef74f07b14e2f"
+  },
+  "v1:bot_am_h30": {
+   "sha256": "0310e0234b33692c31865de04226e0eca4a3eeca3858c53e0ffbd70c1b9200d6"
+  },
+  "v1:bot_pm_h30": {
+   "sha256": "c11f15e6c48408ed1a84a0c9676960f8df4f7e8e88a8e451310fc858a049ffe1"
+  }
+ }
+}

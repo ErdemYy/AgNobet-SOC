@@ -8,7 +8,8 @@ import pytest
 from build import API_ORIGIN, RUNTIME_MODULES, check_no_runtime_disk_cache, check_web_api_origin
 
 HERE = Path(__file__).resolve().parent
-SEPARATELY_COPIED = {"windows_budget.py"}   # copied from deploy/professor-demo by build.py
+# copied by build.py from deploy/professor-demo and apps/ingest
+SEPARATELY_COPIED = {"windows_budget.py", "zeek_source.py"}
 # Traffic generators ship only as the loopback-only Attack Test Lab (attack_lab.py + virtual_lab.py isolation checks,
 # owner request 2026-12-14); test_attack_lab pins every address they can use to 127.77.0.0/24.
 NEVER_PACKAGED = set()
@@ -24,7 +25,7 @@ def local_imports(path):
         elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
             names = [node.module.split(".")[0]]
         for name in names:
-            if (HERE / f"{name}.py").is_file() or name == "windows_budget":
+            if (HERE / f"{name}.py").is_file() or f"{name}.py" in SEPARATELY_COPIED:
                 found.add(f"{name}.py")
     return found
 
@@ -49,6 +50,18 @@ def test_runtime_modules_exist_and_exclude_probe_tools():
         assert (HERE / name).is_file(), name
         assert not name.startswith("test_")
     assert not NEVER_PACKAGED & set(RUNTIME_MODULES)
+
+
+def test_the_package_carries_the_research_extractor_itself(tmp_path):
+    """AI-03: the shadow process must compute its windows with the reviewed files, byte for byte."""
+    from build import REPO, SHADOW_EXTRACTOR, stage_runtime
+
+    stage_runtime(tmp_path)
+    packed, source = tmp_path / "research" / "ai", REPO / "research" / "ai"
+    assert sorted(p.name for p in packed.iterdir()) == sorted(SHADOW_EXTRACTOR)
+    for name in SHADOW_EXTRACTOR:
+        assert (packed / name).read_bytes() == (source / name).read_bytes()
+    assert not (tmp_path / "shadow-models").exists()      # no model is pinned, none is shipped
 
 
 def _manifest(tmp_path, origin):
@@ -156,3 +169,12 @@ def test_shipped_next_config_never_caches_into_the_install_folder(tmp_path, extr
     else:
         with pytest.raises(ValueError):
             check_no_runtime_disk_cache(project)
+
+
+def test_the_package_carries_the_log_check_of_the_main_system(tmp_path):
+    """B18: without the file next to it, the packaged soc_engine could not be imported at all."""
+    from build import ZEEK_SOURCE, stage_runtime
+
+    stage_runtime(tmp_path)
+    assert (tmp_path / "zeek_source.py").read_bytes() == ZEEK_SOURCE.read_bytes()
+    assert "agnobet" not in {n.split(".")[0] for n in local_imports(ZEEK_SOURCE)}

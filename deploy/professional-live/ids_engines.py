@@ -41,6 +41,8 @@ FIXTURE_NAME = "agnobet-lab-fixture.pcap"
 OFFLINE_CASES = ("lab_fixture",)
 _lock = threading.Lock()
 _exe_cache: dict = {}
+_exe_lock = threading.Lock()
+EXE_CACHE_S = 600  # an unchanged file is read again after this long, whatever its date says
 
 
 def _sha256(path: Path) -> str:
@@ -48,11 +50,24 @@ def _sha256(path: Path) -> str:
 
 
 def _cached_exe_sha(exe: Path) -> str:
-    st = exe.stat()
-    key = (str(exe), st.st_size, st.st_mtime_ns)
-    if _exe_cache.get("key") != key:
-        _exe_cache.update(key=key, sha=_sha256(exe))
-    return _exe_cache["sha"]
+    """The hash of exactly this file. Askers at the same time share one reading; a file that is not
+    the same one any more, or that changed while it was read, is never answered from memory, and
+    after ``EXE_CACHE_S`` it is read again in any case. Only the display uses it:
+    every engine run reads the whole file again (``native_suricata.verify``)."""
+    def mark():
+        st = exe.stat()
+        return str(exe), st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns
+
+    with _exe_lock:
+        before = mark()
+        fresh = time.monotonic() - _exe_cache.get("at", -1e18) < EXE_CACHE_S
+        if _exe_cache.get("key") == before and fresh:
+            return _exe_cache["sha"]
+        _exe_cache.clear()
+        sha = _sha256(exe)
+        if mark() == before:
+            _exe_cache.update(key=before, sha=sha, at=time.monotonic())
+        return sha
 
 
 def suricata_health(*, exe=None, profile_dir=None, rules=None) -> dict:
@@ -70,6 +85,8 @@ def suricata_health(*, exe=None, profile_dir=None, rules=None) -> dict:
         sha = _cached_exe_sha(exe)
     except OSError:
         return base | {"state": "unavailable", "reason": "suricata_binary_unreadable"}
+    except MemoryError:  # not verified is not trusted: the engine stays off until the next look
+        return base | {"state": "unknown", "reason": "suricata_not_verified_low_memory"}
     if sha != ns.EXPECTED_EXE_SHA256:
         return base | {"state": "blocked", "reason": "suricata_binary_unverified", "binary_sha256": sha}
     base |= {"binary_sha256": sha, "binary_verified": True}
@@ -78,6 +95,10 @@ def suricata_health(*, exe=None, profile_dir=None, rules=None) -> dict:
     except ns.NativeSuricataError as exc:
         state = "unavailable" if exc.code == "suricata_config_missing" else "blocked"
         return base | {"state": state, "reason": exc.code}
+    except (OSError, MemoryError) as exc:
+        if isinstance(exc, MemoryError):
+            return base | {"state": "unknown", "reason": "suricata_not_verified_low_memory"}
+        return base | {"state": "unavailable", "reason": "suricata_config_unreadable"}
     return base | {"state": "ready", "reason": None, "profile_verified": True}
 
 
@@ -105,11 +126,19 @@ def zeek_health() -> dict:
     base["installed"] = True
     try:
         docker = wz.docker_desktop_running()
-    except OSError:
+    except (OSError, MemoryError):
         docker = True  # unknown is treated as unsafe
     if docker:
         return base | {"state": "blocked", "reason": "docker_desktop_running"}
     return base | {"state": "ready", "reason": None}
+
+
+def zeek_installed() -> bool:
+    """Only the registry entry; ``zeek_health`` also asks about Docker Desktop, which is slower."""
+    try:
+        return wz is not None and wz.installed() is not None
+    except OSError:
+        return False
 
 
 def health() -> dict:

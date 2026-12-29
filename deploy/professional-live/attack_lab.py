@@ -23,10 +23,15 @@ import sys
 import threading
 import time
 from collections import Counter, deque
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
-from capture import LAB_NETWORK, LAB_SCANNER, LAB_TARGET, OPTIONS
+import lab_preregistration
+import lab_timing
+from capture import LAB_NETWORK, LAB_SCANNER, LAB_TARGET, OPTIONS, SNAPLEN
+from lab_reference import ReferenceLogError
+from lab_run_archive import ArchiveError, signals_digest
 from virtual_lab import LabSafetyError, lab_address, verify_isolation
 
 SCANNER, TARGET = str(LAB_SCANNER), str(LAB_TARGET)
@@ -227,6 +232,48 @@ def dns_query(name):
     return struct.pack("!HHHHHH", secrets.randbelow(65536), 0x0100, 1, 0, 0, 0) + labels + struct.pack("!HH", 1, 1)
 
 
+# ------------------------------------------------------------------ cancellation
+class RunStop(threading.Event):
+    """Stop signal of one run, plus a ledger of the operations a generator starts through it.
+
+    ``operation(kind)`` and ``set()`` share one lock, so once the stop is set no new operation can begin. An
+    operation already on its way when the stop arrives cannot be undone; ``report()`` lists it apart from the
+    ones finished before the stop and from any that began after it. The sorting uses the recorded clock
+    readings, not the gate, so a start after the stop would show up instead of being assumed away.
+    """
+
+    def __init__(self):
+        super().__init__()
+        self._gate, self.at, self.ops = threading.Lock(), None, []
+
+    def set(self):
+        with self._gate:
+            if self.at is None:
+                self.at = lab_timing.monotonic()
+            super().set()
+
+    @contextmanager
+    def operation(self, kind):
+        """Yields True when the operation may run, False when the run is already stopped."""
+        with self._gate:
+            op = None if self.is_set() else [kind, lab_timing.monotonic(), None]
+            if op is not None:
+                self.ops.append(op)
+        try:
+            yield op is not None
+        finally:
+            if op is not None:
+                op[2] = lab_timing.monotonic()
+
+    def report(self):
+        groups = {"completedBeforeStop": Counter(), "inFlightAtStop": Counter(), "startedAfterStop": Counter()}
+        for kind, began, ended in self.ops:
+            name = ("completedBeforeStop" if self.at is None or (ended is not None and ended <= self.at)
+                    else "startedAfterStop" if began > self.at else "inFlightAtStop")
+            groups[name][kind] += 1
+        return {name: dict(sorted(count.items())) for name, count in groups.items()}
+
+
 # ------------------------------------------------------------------ pacing helpers
 def _pace(stop, started, index, rate):
     """Sleep until attempt `index` is due at `rate` per second; False when the run was cancelled."""
@@ -283,6 +330,25 @@ def _random_label(n=32):
 
 
 # ------------------------------------------------------------------ scenarios (each returns its own counters)
+NORMAL_UPLOAD_BYTES = 200_000
+
+
+def _upload(stop, stats, total, chunk=1 << 16):
+    """Small file from the target to the scanner; a stop is honoured between chunks."""
+    up, data = _sock(socket.SOCK_STREAM, TARGET), b"n" * chunk
+    try:
+        up.settimeout(2)
+        up.connect(_dest(SCANNER, 8443))
+        while stats["uploadBytes"] < total and not stop.is_set():
+            part = data[:total - stats["uploadBytes"]]
+            up.sendall(part)
+            stats["uploadBytes"] += len(part)
+    except OSError:
+        pass
+    finally:
+        up.close()
+
+
 def run_normal(stop):
     stats = Counter()
     with Listener(TARGET, 8080, reply=b"HTTP/1.0 200 OK\r\nContent-Length: 2\r\n\r\nok"), DnsResponder(), \
@@ -291,25 +357,23 @@ def run_normal(stop):
         for i in range(20):
             if not _pace(stop, started, i, 1.0):
                 break
-            stats["webRequests"] += _connect_once(SCANNER, TARGET, 8080, b"GET / HTTP/1.0\r\nHost: lab\r\n\r\n")
+            with stop.operation("webRequest") as go:
+                if go:
+                    stats["webRequests"] += _connect_once(SCANNER, TARGET, 8080, b"GET / HTTP/1.0\r\nHost: lab\r\n\r\n")
             if i % 2 == 0:
-                q = _sock(socket.SOCK_DGRAM, SCANNER)
-                try:
-                    q.sendto(dns_query(f"www.{LAB_DOMAIN}"), _dest(TARGET, 53))
-                    stats["dnsQueries"] += 1
-                finally:
-                    q.close()
-        up = _sock(socket.SOCK_STREAM, TARGET)
-        try:
-            up.settimeout(2)
-            up.connect(_dest(SCANNER, 8443))
-            up.sendall(b"n" * 200_000)
-            stats["uploadBytes"] = 200_000
-        except OSError:
-            pass
-        finally:
-            up.close()
-        time.sleep(0.5)
+                with stop.operation("dnsQuery") as go:
+                    if go:
+                        q = _sock(socket.SOCK_DGRAM, SCANNER)
+                        try:
+                            q.sendto(dns_query(f"www.{LAB_DOMAIN}"), _dest(TARGET, 53))
+                            stats["dnsQueries"] += 1
+                        finally:
+                            q.close()
+        # The file transfer is a new operation: a stopped run must not begin it (Phase 1 finding).
+        with stop.operation("fileTransfer") as go:
+            if go:
+                _upload(stop, stats, NORMAL_UPLOAD_BYTES)
+        stop.wait(0.5)
         stats["sinkBytes"] = sink.received
     return dict(stats)
 
@@ -513,15 +577,46 @@ class AttackLabError(RuntimeError):
     pass
 
 
-class AttackLab:
-    """One lab run at a time; keeps the last result per scenario and a short history."""
+class _Cancelled(Exception):
+    """The run was stopped before its generator started."""
 
-    def __init__(self, path, *, start_capture, stop_capture, capture_state, session_signals, verify=verify_isolation):
+
+class AttackLab:
+    """One lab run at a time; keeps the last result per scenario and a short history.
+
+    DETECT-02A.2 (all optional, so existing callers keep working):
+    - ``owner_alive(token)``: the run is bound to the administrator session that started it. When that
+      session ends (logout, expiry, a new login of the same account) the live guard stops any capture it
+      owns; the lab then stops the queue with ``owner_session_ended`` instead of starting captures that
+      the guard would stop at once (the 2026-12-15 ``lab_capture_not_running`` series).
+    - ``capture_reason()``: the capture's stop reason, recorded when the capture ends before the run.
+    - ``reference_log``: independent reference label log, sealed before any sensor output is read.
+    - ``archive``: one immutable evaluation record per run; its disk budget gates ``start``.
+
+    PHASE1-FIX:
+    - ``preregistration``: a digest, or the ``lab_preregistration.current()`` mapping (digest, id, status,
+      sealed). A lab that keeps records refuses to start without a valid digest, so no run can be recorded
+      unregistered; the same digest and identity go into the reference and the archive record.
+    - ``stop(reason)`` reaches the running generator directly and is checked before the capture and before
+      the generator start. A run stopped before its generator is recorded as cancelled with no traffic.
+    """
+
+    def __init__(self, path, *, start_capture, stop_capture, capture_state, session_signals, verify=verify_isolation,
+                 owner_alive=None, capture_reason=None, reference_log=None, archive=None, preregistration=None):
         self.path = Path(path)
         self.start_capture, self.stop_capture = start_capture, stop_capture
         self.capture_state, self.session_signals, self.verify = capture_state, session_signals, verify
+        self.owner_alive, self.capture_reason = owner_alive, capture_reason
+        self.reference_log, self.archive = reference_log, archive
+        if isinstance(preregistration, dict):
+            self.preregistration = preregistration.get("sha256")
+            self.preregistration_info = {k: preregistration.get(k) for k in ("id", "status", "sealed")}
+        else:
+            self.preregistration, self.preregistration_info = preregistration, None
+        self.run_stop, self.cancel_info = None, None
         self.lock, self.cancel = threading.Lock(), threading.Event()
         self.current, self.queue, self.thread = None, [], None
+        self.batch = None
         try:
             saved = json.loads(self.path.read_text(encoding="utf-8"))
             self.results, self.history = dict(saved.get("results", {})), list(saved.get("history", []))
@@ -549,33 +644,65 @@ class AttackLab:
                    "attacksDetected": sum(1 for r in attacks if not r["missed"]), "attacksRun": len(attacks),
                    "falsePositives": (len(normal["unexpected"]) if normal else None),
                    "extraDetections": sum(len(r["unexpected"]) for r in attacks)}
-        return {"running": current, "queue": queue, "scenarios": scenarios, "summary": summary,
-                "history": self.history[:10], "isolation": "loopback 127.77.0.0/24 · Npcap loopback adapter",
-                "limits": {"maxRunSeconds": MAX_RUN_SECONDS, "maxUdpPacketsPerSecond": UDP_FLOOD_RATE}}
+        out = {"running": current, "queue": queue, "scenarios": scenarios, "summary": summary,
+               "history": self.history[:10], "isolation": "loopback 127.77.0.0/24 · Npcap loopback adapter",
+               "limits": {"maxRunSeconds": MAX_RUN_SECONDS, "maxUdpPacketsPerSecond": UDP_FLOOD_RATE}}
+        if self.preregistration_info is not None:
+            out["preregistration"] = {"sha256": self.preregistration} | self.preregistration_info
+        if self.archive is not None:
+            try:
+                out["archive"] = self.archive.budget()
+            except OSError:
+                out["archive"] = {"ok": False, "reasons": ["archive_unreadable"]}
+        return out
 
     def start(self, scenarios, user, token):
         scenarios = list(scenarios)
         if not scenarios or any(s not in SCENARIOS for s in scenarios) or len(scenarios) > len(SCENARIOS):
             raise AttackLabError("invalid_scenario")
+        if ((self.archive is not None or self.reference_log is not None)
+                and not lab_preregistration.valid_digest(self.preregistration)):
+            raise AttackLabError("preregistration_unavailable")
+        if self.archive is not None and not self.archive.budget()["ok"]:
+            raise AttackLabError("lab_budget_exceeded")
+        if self.reference_log is not None and self.reference_log.error:
+            raise AttackLabError("reference_log_unavailable")
         with self.lock:
             if self.thread is not None and self.thread.is_alive():
                 raise AttackLabError("attack_lab_busy")
             if self.capture_state() in ("starting", "running", "stopping"):
                 raise AttackLabError("capture_busy")
             self.cancel.clear()
+            self.run_stop, self.cancel_info = None, None
+            stamp = datetime.now(UTC)
+            self.batch = f"attack-lab/{stamp:%Y-%m-%d}/{secrets.token_hex(4)}"
             self.queue = scenarios[1:]
             self.current = {"scenario": scenarios[0], "phase": "queued", "startedAt": None}
             self.thread = threading.Thread(target=self._run_all, args=(scenarios, user, token), daemon=True)
             self.thread.start()
 
-    def stop(self):
-        self.cancel.set()
+    def stop(self, reason="user_stopped"):
         with self.lock:
+            if self.current is not None and self.cancel_info is None:
+                self.cancel_info = {"reason": reason, "requestedUtc": _iso_z(time.time()),
+                                    "phase": self.current.get("phase")}
+            self.cancel.set()
             self.queue = []
+            if self.run_stop is not None:
+                self.run_stop.set()
+
+    def join(self, timeout):
+        """Wait for a stopped run to write its record (application shutdown)."""
+        thread = self.thread
+        if thread is not None and thread is not threading.current_thread():
+            thread.join(timeout)
 
     def _phase(self, scenario, phase, **extra):
         with self.lock:
             self.current = {"scenario": scenario, "phase": phase, **extra}
+
+    def _owner_gone(self, token):
+        return self.owner_alive is not None and not self.owner_alive(token)
 
     def _run_all(self, scenarios, user, token):
         try:
@@ -583,7 +710,7 @@ class AttackLab:
                 if self.cancel.is_set():
                     break
                 with self.lock:
-                    self.queue = scenarios[i + 1:]
+                    self.queue = [] if self.cancel.is_set() else scenarios[i + 1:]
                 result = self._run_one(scenario, user, token)
                 with self.lock:
                     self.results[scenario] = result
@@ -593,57 +720,183 @@ class AttackLab:
                         self._save()
                     except OSError:
                         pass
+                if result.get("error") in ("owner_session_ended", "reference_log_unavailable") or result.get("archiveError"):
+                    break               # the rest of the queue would fail the same way: stop, do not start captures
         finally:
             with self.lock:
                 self.current, self.queue = None, []
 
+    def _reference(self, scenario, completion, started, ended, generator_started):
+        """Seal the generator-side record. ``started``/``ended`` are (epoch, monotonic) or None."""
+        if self.reference_log is None:
+            return None
+        rec = self.reference_log.append(
+            run_group=self.batch or "attack-lab/unbatched/00000000", scenario=scenario,
+            started_utc=_iso_z(started[0]), ended_utc=_iso_z(ended[0]) if ended else None,
+            started_mono=round(started[1], 7), ended_mono=round(ended[1], 7) if ended else None,
+            completion=completion, coverage="both_directions", snaplen=SNAPLEN,
+            counters={"plannedSeconds": SCENARIOS[scenario]["seconds"], "generatorStarted": int(generator_started)},
+            preregistration=self.preregistration or "0" * 64, preregistration_info=self.preregistration_info, process_session=lab_timing.PROCESS_SESSION,
+            clock_domain=lab_timing.CLOCK_DOMAIN, clock_source=lab_timing.CLOCK_SOURCE)
+        return {"seq": rec["seq"], "hash": rec["hash"], "runGroup": rec["runGroup"],
+                "processSession": rec.get("processSession")}
+
     def _run_one(self, scenario, user, token):
-        started_epoch = time.time()
+        started_epoch, started_mono = time.time(), lab_timing.monotonic()
         base = {"scenario": scenario, "startedAt": _iso(started_epoch), "durationSeconds": 0, "isolation": None,
-                "generator": {}, "error": None}
+                "generator": {}, "error": None, "runId": secrets.token_hex(16), "batchId": self.batch,
+                "captureStopReason": None, "reference": None, "archive": None,
+                "processSession": lab_timing.PROCESS_SESSION, "cancellation": None}
+        ref_state = {"completion": "failed_precheck", "started": (started_epoch, started_mono), "ended": None,
+                     "generator": False}
+        signals = []
         self._phase(scenario, "isolation", startedAt=base["startedAt"])
+        if self._owner_gone(token):
+            result = evaluate(scenario, [], {}, started_epoch, 0) | {"verdict": "error"}
+            base["error"] = "owner_session_ended"
+            return self._finish(scenario, base, result, ref_state, signals, started_epoch)
         try:
             isolation = self.verify()
         except Exception as exc:  # noqa: BLE001 - an isolation check that cannot run refuses the run
             isolation = {"passed": False, "error": type(exc).__name__}
         base["isolation"] = bool(isolation.get("passed"))
         if not base["isolation"]:
-            return base | evaluate(scenario, [], {}, started_epoch, 0) | {"verdict": "error", "error": "lab_not_isolated"}
+            result = evaluate(scenario, [], {}, started_epoch, 0) | {"verdict": "error", "error": "lab_not_isolated"}
+            base["error"] = "lab_not_isolated"
+            return self._finish(scenario, base, result, ref_state, signals, started_epoch)
         try:
+            self._check_cancel()
             self._phase(scenario, "starting_capture", startedAt=base["startedAt"])
             self.start_capture(scenario, user, token)
             deadline = time.monotonic() + 15
             while self.capture_state() != "running":
+                self._check_cancel()
+                if self._owner_gone(token):
+                    raise AttackLabError("owner_session_ended")
                 if time.monotonic() > deadline or self.capture_state() in ("failed", "stopped"):
                     raise AttackLabError("lab_capture_not_running")
                 time.sleep(0.1)
             time.sleep(1.0)
-            attack_epoch = time.time()
+            if self.capture_state() != "running":
+                raise AttackLabError("owner_session_ended" if self._owner_gone(token) else "lab_capture_not_running")
+            stop = RunStop()
+            with self.lock:
+                self.run_stop = stop
+            self._check_cancel()       # after publishing `stop`: a later stop() reaches the generator itself
+            attack_epoch, attack_mono = time.time(), lab_timing.monotonic()
+            ref_state.update(completion="aborted", started=(attack_epoch, attack_mono), generator=True)
             self._phase(scenario, "attacking", startedAt=base["startedAt"], attackStartedAt=_iso(attack_epoch),
                         expectedSeconds=SCENARIOS[scenario]["seconds"])
-            stop = threading.Event()
             watchdog = threading.Timer(MAX_RUN_SECONDS, stop.set)
             watchdog.start()
-            canceller = threading.Thread(target=lambda: (self.cancel.wait(MAX_RUN_SECONDS + 5), stop.set()), daemon=True)
-            canceller.start()
+            finished, owner_lost = threading.Event(), threading.Event()
+
+            def watch_owner():         # the live guard ends the capture; the traffic must end with it
+                while not finished.wait(0.2):
+                    if self._owner_gone(token):
+                        owner_lost.set()
+                        stop.set()
+                        return
+
+            threading.Thread(target=watch_owner, daemon=True).start()
             try:
                 base["generator"] = GENERATORS[scenario](stop)
             finally:
                 watchdog.cancel()
+                finished.set()
+                ref_state["ended"] = (time.time(), lab_timing.monotonic())
+                with self.lock:
+                    self.run_stop = None
+            # Decided once: a stop that arrives after the traffic ended does not turn this run into a cancelled one.
+            cancelled = self.cancel.is_set() and stop.is_set()
+            ref_state["completion"] = "aborted" if owner_lost.is_set() else "cancelled" if cancelled else "completed"
+            if cancelled:
+                base["cancellation"] = self._cancellation(True, stop.report() if stop.ops else None)
+            # The reference record is sealed here, before the sensor's output is read.
+            base["reference"] = self._reference(scenario, ref_state["completion"], ref_state["started"],
+                                                ref_state["ended"], True)
+            ref_state = None
+            if owner_lost.is_set():
+                raise AttackLabError("owner_session_ended")
             time.sleep(1.5)            # let the last packets reach the capture
             self._phase(scenario, "evaluating", startedAt=base["startedAt"])
             self.stop_capture()
             signals, alerts, packets = self.session_signals()
             result = evaluate(scenario, signals, alerts, attack_epoch, packets)
-            if self.cancel.is_set():
+            if cancelled:
                 result["verdict"], base["error"] = "cancelled", "cancelled"
-        except (AttackLabError, LabSafetyError, OSError, ValueError) as exc:
+        except _Cancelled:             # stopped before the generator: no lab traffic was sent
+            try:
+                self.stop_capture()
+            except Exception:  # noqa: BLE001
+                pass
+            ref_state["completion"] = "cancelled"
+            result = evaluate(scenario, [], {}, started_epoch, 0) | {"verdict": "cancelled"}
+            base["error"], base["cancellation"] = "cancelled", self._cancellation(False, None)
+        except (AttackLabError, LabSafetyError, OSError, ValueError, ReferenceLogError) as exc:
             try:
                 self.stop_capture()
             except Exception:  # noqa: BLE001
                 pass
             code = str(exc) if isinstance(exc, (AttackLabError, LabSafetyError)) else type(exc).__name__
+            if isinstance(exc, ReferenceLogError):
+                code = "reference_log_unavailable"
+            if code == "lab_capture_not_running" and self.capture_reason is not None:
+                try:
+                    base["captureStopReason"] = self.capture_reason()
+                except Exception:  # noqa: BLE001 - diagnostic only
+                    base["captureStopReason"] = None
             result = evaluate(scenario, [], {}, started_epoch, 0) | {"verdict": "error"}
             base["error"] = code
+        return self._finish(scenario, base, result, ref_state, signals, started_epoch)
+
+    def _check_cancel(self):
+        if self.cancel.is_set():
+            raise _Cancelled
+
+    def _cancellation(self, generator_started, operations):
+        """What the stop met. ``operations`` is None when the generator keeps no operation ledger."""
+        with self.lock:
+            info = dict(self.cancel_info or {"reason": "unknown", "requestedUtc": None, "phase": None})
+        return info | {"generatorStarted": generator_started, "operations": operations}
+
+    def _finish(self, scenario, base, result, ref_state, signals, started_epoch):
         base["durationSeconds"] = round(time.time() - started_epoch, 1)
-        return base | result
+        if ref_state is not None and self.reference_log is not None:
+            try:          # a run that never completed is still written, so failures stay visible
+                base["reference"] = self._reference(scenario, ref_state["completion"], ref_state["started"],
+                                                    ref_state["ended"], ref_state["generator"])
+            except (ReferenceLogError, OSError):
+                base["reference"] = None
+        out = base | result
+        if self.archive is not None:
+            status = ("cancelled" if out["verdict"] == "cancelled" or out["error"] == "cancelled"
+                      else "failed" if out["verdict"] == "error" else "completed")
+            record = {"runId": out["runId"], "batchId": out["batchId"], "processSession": out["processSession"],
+                      "scenario": scenario, "scenarioVersion": 1,
+                      "status": status, "error": out["error"], "captureStopReason": out["captureStopReason"],
+                      "preregistrationSha256": self.preregistration,
+                      **({"preregistration": self.preregistration_info} if self.preregistration_info else {}),
+                      **({"cancellation": out["cancellation"]} if out["cancellation"] else {}), "reference": out["reference"],
+                      "isolation": out["isolation"], "startedAt": out["startedAt"],
+                      "durationSeconds": out["durationSeconds"],
+                      "observation": {"expected": out["expected"], "missed": out["missed"], "verdict": out["verdict"],
+                                      "detected": [_brief(d) for d in out["detected"]],
+                                      "unexpected": [_brief(d) for d in out["unexpected"]]},
+                      "evidence": {"signals": len(signals), "signalsSha256": signals_digest(signals),
+                                   "capturedPackets": out["capturedPackets"], "generator": out["generator"]}}
+            try:
+                out["archive"] = self.archive.write(record)["hash"]
+            except (ArchiveError, OSError):
+                out["archive"] = None
+                out["archiveError"] = "archive_unavailable"
+        return out
+
+
+def _brief(d):
+    return {"detector": d["detector"], "rules": list(d["rules"]), "signals": d["signals"],
+            "firstWindowEnd": d["firstWindowEnd"]}
+
+
+def _iso_z(epoch):
+    return datetime.fromtimestamp(epoch, UTC).strftime("%Y-%m-%dT%H:%M:%S.%fZ")

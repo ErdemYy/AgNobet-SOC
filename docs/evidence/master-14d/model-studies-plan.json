@@ -1,0 +1,19 @@
+{
+ "schema": "agnobet-model-studies-plan-v1",
+ "written": "2026-12-28, before any of these numbers was made",
+ "data": "Office computers of MASTER-13 (Wednesday training, Friday and its artificial mixtures) and the kept recording CTU-SME-11 Windows7AD-1. All of it was seen before: development, no independent result.",
+ "models": "The frozen files of MASTER-13 with their own thresholds; nothing about them is changed.",
+ "together": {
+  "count": "A model notices a mixture with three marked windows in the infected half hour, when the same half hour without malware has fewer than three. The rules notice it when they alert more often than on that half hour alone. False events are marked clean windows of all members together, at most a minute apart as one: an event is counted once, whoever saw it. Scores are never averaged.",
+  "worthwhile": "A company of rules and models is called worthwhile only when, on the six later computers and for each of the three seeds, it notices at least 12 of the 120 mixtures more than the rules alone, adds at most 1.0 false event per clean hour to them, and marks at most 10 % of the clean twin half hours."
+ },
+ "reconstruction": {
+  "variants": ["as in MASTER-13 (12-4-12)", "standardised values cut at 5", "median and quartile spread instead of mean and deviation, cut at 5", "small network 6-2-6, cut at 5"],
+  "chosenBy": "The five development computers; the six later ones repeat the look.",
+  "worthwhile": "A variant stays research unless on both groups it has at most 2.0 false events per clean hour and notices more mixtures than the plain median distance."
+ },
+ "boosted": {
+  "variants": ["as in MASTER-13 (both sides and every malware weigh the same)", "no weights", "smaller trees (7 leaves, 200 windows in a leaf)", "labels shuffled (leakage check: must fall to chance)"],
+  "rounds": "the median of MASTER-13's own rounds of the same fold, so nothing is tuned here"
+ }
+}

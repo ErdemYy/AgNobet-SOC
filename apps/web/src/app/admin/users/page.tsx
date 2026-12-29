@@ -13,7 +13,7 @@ export default async function UsersPage() {
   const t = getDictionary(await getLocale());
   return (
     <ProtectedFrame path="/admin/users" role="admin">
-      <PageHeading eyebrowIndex={t.admin.users.eyebrow} eyebrow={t.admin.users.eyebrowLabel} title={t.admin.users.title} lead={t.admin.users.lead} />
+      <PageHeading title={t.admin.users.title} lead={t.admin.users.lead} />
       <div className="mt-10">
         <UsersView labels={t.admin.users} roleLabels={t.auth.roles} />
       </div>

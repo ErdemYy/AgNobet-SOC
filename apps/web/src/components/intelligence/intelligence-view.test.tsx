@@ -779,7 +779,7 @@ describe("Localization", () => {
     expect(en.intelligence.matches.methods.network).not.toMatch(/exact/i);
     expect(tr.intelligence.matches.methods.subdomain).not.toMatch(/birebir/i);
     expect(tr.intelligence.matches.methods.network).not.toMatch(/birebir/i);
-    expect(tr.nav.intelligence).toBe("İstihbarat");
-    expect(en.nav.intelligence).toBe("Intelligence");
+    expect(tr.nav.intelligence).toBe("Bilinen tehditler");
+    expect(en.nav.intelligence).toBe("Known threats");
   });
 });

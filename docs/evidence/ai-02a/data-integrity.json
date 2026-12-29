@@ -1,0 +1,10 @@
+{
+ "recording": "hue_bridge",
+ "publishedSha256": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+ "compressedSha256": "bc5a57306d9a5f614b09d9c0976f007667fee5b6de3427fbab094fa3084b9b64",
+ "uncompressedSha256": "3fb775c0391b6ad313a3f7845e634a277b07c3f6377346c2486ba63e1c22e90c",
+ "uncompressedBytes": 4594492,
+ "headerSnaplen": 65535,
+ "sha256WithHeaderSnaplen262144": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+ "explained": true
+}

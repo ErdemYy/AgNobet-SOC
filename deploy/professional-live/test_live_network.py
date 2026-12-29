@@ -231,6 +231,25 @@ def test_rate_limiter_and_stream_slots():
 
 
 # ------------------------------------------------------------------ capture telemetry
+def test_record_accounting_and_packet_clock_are_independent_of_response_time():
+    capture = Capture()
+    capture.started = 100.2
+    frame = kit.frame(str(LAB_SCANNER), str(LAB_TARGET), 40000, 8080, flags=kit.ACK)
+    with patch("capture.endpoints", return_value=None):
+        capture.observe((1000.0, len(frame), frame), {LAB_TARGET}, 100.3)
+    for tick, stamp in ((101.1, 1700000000.25), (101.5, 1700000000.75), (103.1, 1700000002.25)):
+        capture.observe((stamp, len(frame), frame), {LAB_TARGET}, tick)
+    with patch("capture.time.monotonic", return_value=104.5):
+        data = capture.telemetry(admin=False)
+    assert data["recordsObserved"] == 4 and capture.packets == 3
+    assert [(p["offset"], p["packets"]) for p in data["series"]] == [(1, 2), (3, 1)]
+    assert data["bucketTimes"][101] == "2023-11-14T22:13:20.250000+00:00"
+    with patch("capture.time.monotonic", return_value=500):
+        assert capture.telemetry(admin=False)["bucketTimes"] == {}
+    capture.reset()
+    assert not capture.series and capture.records_observed == 0
+
+
 def _lab_capture(rows, **kw):
     capture = Capture()
     capture.adapters = [LAB]
@@ -1080,3 +1099,30 @@ def test_older_audit_entries_lose_the_adapter_guid_on_startup(tmp_path, monkeypa
         assert srv.soc.mask_audit_interfaces(lambda i: "x") == 0                     # idempotent
     finally:
         srv.server_close()
+
+
+def test_a_slow_engine_check_does_not_hold_the_live_answer():
+    gate, calls = threading.Event(), []
+
+    def health():
+        calls.append(len(calls))
+        if len(calls) == 2:
+            assert gate.wait(10)
+        return {"engines": {"zeek": {"state": f"check-{len(calls)}"}}}
+
+    studio = ln.LiveNetworkStudio(capture=Capture(), alerts=None, engines_health=health,
+                                  npcap_gate=lambda: PASS, authorizations=None, ids_matrix=dict)
+    studio.engines()
+    first = studio._engines[0]
+    studio._engines = (first, time.monotonic() - ln.ENGINE_HEALTH_TTL_S - 1)
+    for _ in range(2):  # the check still runs, and only once
+        assert studio.engines() is first
+    gate.set()
+    deadline = time.monotonic() + 10
+    while studio._engines[0] is first and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert studio.engines()["zeek"]["state"] == "check-2"
+    assert len(calls) == 2
+    # Nobody asked for a long time: the old answer is not served.
+    studio._engines = (first, time.monotonic() - 2 * ln.ENGINE_HEALTH_TTL_S - 1)
+    assert studio.engines()["zeek"]["state"] == "check-3"

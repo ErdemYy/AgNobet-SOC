@@ -1,0 +1,42 @@
+{
+ "schema": "agnobet-lesson-clock-v1",
+ "verdict": "PASS",
+ "note": "Every window with and without the marks that end it when no packet comes: the measured values, scores, thresholds and states of the three models.",
+ "rows": [
+  {
+   "recording": "normal-1",
+   "packets": 48507,
+   "marks": 177,
+   "windows": 223,
+   "sameValuesAndScores": true
+  },
+  {
+   "recording": "normal-2",
+   "packets": 30754,
+   "marks": 204,
+   "windows": 157,
+   "sameValuesAndScores": true
+  },
+  {
+   "recording": "mixed-hide-and-seek",
+   "packets": 55487,
+   "marks": 70,
+   "windows": 263,
+   "sameValuesAndScores": true
+  },
+  {
+   "recording": "mixed-hakai",
+   "packets": 48853,
+   "marks": 162,
+   "windows": 258,
+   "sameValuesAndScores": true
+  },
+  {
+   "recording": "mixed-torii",
+   "packets": 49710,
+   "marks": 144,
+   "windows": 261,
+   "sameValuesAndScores": true
+  }
+ ]
+}

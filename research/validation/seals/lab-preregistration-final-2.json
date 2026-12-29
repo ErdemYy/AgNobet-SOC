@@ -1,0 +1,408 @@
+{
+  "schema": "agnobet-lab-preregistration-seal-v1",
+  "id": "agnobet-lab-preregistration-v1/final-2",
+  "version": 2,
+  "status": "final",
+  "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+  "decision": "A3, A4",
+  "sealedAtUtc": "2026-12-22T09:09:45Z",
+  "sourceCommit": "338626f8c492dabc367591214151e95da976ed04",
+  "basedOnDraft": {
+    "id": "agnobet-lab-preregistration-v1/draft-4",
+    "sha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+    "status": "draft_k1_k5_accepted_unsealed"
+  },
+  "supersedes": {
+    "id": "agnobet-lab-preregistration-v1/final-1",
+    "sha256": "48df655648d11afdef7919a63b347102c3d4a3f3beeb486714899cc038c71f02",
+    "recordSha256": "8413e350b2b17c1825012abbf0f765ce80d9728a152e6e8404b2a669b7b14110"
+  },
+  "payload": {
+    "schema": "agnobet-lab-preregistration-v1",
+    "version": 2,
+    "basedOnDraft": {
+      "version": 4,
+      "sha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9"
+    },
+    "supersedes": {
+      "id": "agnobet-lab-preregistration-v1/final-1",
+      "sha256": "48df655648d11afdef7919a63b347102c3d4a3f3beeb486714899cc038c71f02",
+      "recordSha256": "8413e350b2b17c1825012abbf0f765ce80d9728a152e6e8404b2a669b7b14110"
+    },
+    "targets": {
+      "recall_min": 0.9,
+      "precision_min": 0.9,
+      "f1_min": 0.9,
+      "negative_control_false_alarm_max": 0.05,
+      "median_end_to_end_latency_max_seconds": 15.0,
+      "min_positive_units_per_class": 30,
+      "min_negative_units_per_class": 30,
+      "min_independent_session_groups": 2,
+      "evidence_integrity": 1.0
+    },
+    "gate": {
+      "label_source": "independent",
+      "min_positive_units": 30,
+      "min_negative_units": 30,
+      "min_independent_captures": 2
+    },
+    "rule": "ci95_bound",
+    "groupShareFactor": 0.666667,
+    "groupRuleCovers": [
+      "recall",
+      "precision",
+      "f1",
+      "false_alarm"
+    ],
+    "dependenceIcc": 0.02,
+    "decisionValues": "unrounded",
+    "groupDefinition": "process_session_separated_by_application_restart",
+    "dependenceIccBasis": "planning_assumption_not_measured",
+    "plannedSessionGroups": 6,
+    "plannedScenarios": [
+      "attack_lab/syn_flood",
+      "attack_lab/udp_flood",
+      "attack_lab/ddos",
+      "attack_lab/normal"
+    ],
+    "subclassScenarios": {
+      "dos": [
+        "attack_lab/syn_flood",
+        "attack_lab/udp_flood"
+      ]
+    },
+    "subclassShareMin": 0.333333,
+    "negativeCoverageMin": 0.9,
+    "latencyValidity": {
+      "same_host": true,
+      "browser_tab_visible": true,
+      "visible_since_at_or_before_alert_persisted": true,
+      "no_wall_clock_step": true,
+      "max_utc_monotonic_disagreement_seconds": 0.05
+    },
+    "study": {
+      "units": 180,
+      "unitsPerSession": [
+        {
+          "syn_flood": 3,
+          "udp_flood": 4,
+          "ddos": 7,
+          "normal": 16
+        },
+        {
+          "syn_flood": 4,
+          "udp_flood": 3,
+          "ddos": 7,
+          "normal": 16
+        },
+        {
+          "syn_flood": 3,
+          "udp_flood": 4,
+          "ddos": 7,
+          "normal": 16
+        },
+        {
+          "syn_flood": 4,
+          "udp_flood": 3,
+          "ddos": 7,
+          "normal": 16
+        },
+        {
+          "syn_flood": 3,
+          "udp_flood": 4,
+          "ddos": 7,
+          "normal": 16
+        },
+        {
+          "syn_flood": 4,
+          "udp_flood": 3,
+          "ddos": 7,
+          "normal": 16
+        }
+      ],
+      "sampleExtension": "none",
+      "interimDecisions": "none_no_stop_or_addition_based_on_results",
+      "studiesPerVersion": 1,
+      "neverStarted": {
+        "definition": "reference_generatorStarted_is_0_no_traffic_no_observation",
+        "handling": "same_slot_again_and_every_attempt_recorded",
+        "maxAttemptsPerSlot": 3
+      },
+      "technicallyInvalid": {
+        "definition": "decided_without_the_detector_output",
+        "reasons": [
+          "generator_aborted",
+          "generator_cancelled",
+          "no_captured_packets",
+          "reference_missing_or_unusable",
+          "record_identity_or_session_mismatch"
+        ],
+        "handling": "slot_stays_invalid_not_repeated_not_replaced"
+      },
+      "detectorFailure": {
+        "definition": "completed_traffic_with_captured_packets_and_a_wrong_or_missing_decision",
+        "reasons": [
+          "miss",
+          "wrong_class",
+          "abstention_on_an_attack",
+          "false_alarm",
+          "detector_output_missing_or_unreadable_after_completed_traffic"
+        ],
+        "handling": "counted_never_repeated_never_excluded"
+      },
+      "unlistedCause": "detector_failure",
+      "incompleteStudy": "NOT_EVALUABLE_unless_the_targets_are_already_out_of_reach",
+      "orderDeviation": "NOT_EVALUABLE_and_the_runs_outside_the_order_are_reported",
+      "declaredAndCommittedBeforeTheFirstRun": [
+        "preregistration_sha256",
+        "package_sha256",
+        "new_empty_profile"
+      ],
+      "orderMethod": "ascending_sha256_of_seed|session_index|scenario|copy_index",
+      "orderSeed": "agnobet-lab-preregistration-v1/final-2/order",
+      "schedule": [
+        [
+          "udp_flood",
+          "normal",
+          "ddos",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "udp_flood",
+          "normal",
+          "syn_flood",
+          "normal",
+          "syn_flood",
+          "normal",
+          "normal",
+          "ddos",
+          "ddos",
+          "syn_flood",
+          "udp_flood",
+          "normal",
+          "normal",
+          "normal",
+          "ddos",
+          "ddos",
+          "udp_flood",
+          "normal",
+          "ddos",
+          "normal",
+          "ddos"
+        ],
+        [
+          "syn_flood",
+          "udp_flood",
+          "normal",
+          "ddos",
+          "ddos",
+          "normal",
+          "syn_flood",
+          "normal",
+          "normal",
+          "normal",
+          "ddos",
+          "normal",
+          "ddos",
+          "normal",
+          "ddos",
+          "ddos",
+          "normal",
+          "normal",
+          "ddos",
+          "udp_flood",
+          "normal",
+          "syn_flood",
+          "normal",
+          "normal",
+          "syn_flood",
+          "normal",
+          "normal",
+          "udp_flood",
+          "normal",
+          "normal"
+        ],
+        [
+          "ddos",
+          "ddos",
+          "normal",
+          "normal",
+          "normal",
+          "syn_flood",
+          "syn_flood",
+          "ddos",
+          "udp_flood",
+          "normal",
+          "ddos",
+          "normal",
+          "normal",
+          "udp_flood",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "syn_flood",
+          "udp_flood",
+          "ddos",
+          "normal",
+          "udp_flood",
+          "ddos",
+          "ddos",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "syn_flood",
+          "normal",
+          "normal",
+          "normal",
+          "ddos",
+          "udp_flood",
+          "normal",
+          "syn_flood",
+          "ddos",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "ddos",
+          "ddos",
+          "ddos",
+          "ddos",
+          "syn_flood",
+          "udp_flood",
+          "normal",
+          "normal",
+          "ddos",
+          "udp_flood",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "syn_flood"
+        ],
+        [
+          "udp_flood",
+          "normal",
+          "normal",
+          "ddos",
+          "syn_flood",
+          "normal",
+          "udp_flood",
+          "normal",
+          "udp_flood",
+          "normal",
+          "ddos",
+          "ddos",
+          "normal",
+          "ddos",
+          "udp_flood",
+          "ddos",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "ddos",
+          "syn_flood",
+          "normal",
+          "normal",
+          "syn_flood",
+          "normal",
+          "ddos"
+        ],
+        [
+          "normal",
+          "ddos",
+          "normal",
+          "normal",
+          "normal",
+          "syn_flood",
+          "normal",
+          "syn_flood",
+          "normal",
+          "syn_flood",
+          "normal",
+          "normal",
+          "syn_flood",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "ddos",
+          "ddos",
+          "ddos",
+          "ddos",
+          "ddos",
+          "udp_flood",
+          "udp_flood",
+          "normal",
+          "udp_flood",
+          "normal",
+          "normal",
+          "ddos",
+          "normal"
+        ]
+      ]
+    }
+  },
+  "evaluationSources": {
+    "attack_lab_adapter.py": "956575fe3b59fed605956911025d62a81079501946eb7f8c49916cf2ecc613d6",
+    "lab.py": "43632c4749cad15b1b3e1c7fe63045cca21865b29799d69de5773537a7f4ed51",
+    "latency.py": "14b3af1773f85f0bd184dc2cae936460d487e2323cc32b5e1e99b38cbb77accf",
+    "preregistration.py": "c71cee1a8fc4f0c36e54b1d27d1944d1a0b9f554f243eadaf2b70e8796bd0174",
+    "reference_log.py": "b5871e6985a3a602583cba9290a7c4805669851b1fb5e4f9f3ba73f664009209",
+    "study.py": "1c14914d78f7b06e88fd0df623ba6bc03448c1d4627873083da60820fce1a16f"
+  },
+  "plannedDesign": {
+    "sessionGroups": 6,
+    "icc": 0.02,
+    "iccBasis": "planning_assumption_not_measured",
+    "positivesPerClass": 42,
+    "negatives": 96,
+    "classes": [
+      "ddos",
+      "dos"
+    ],
+    "runsZeroErrors": 180,
+    "dosScenarioMinimumEach": 14
+  },
+  "iccSensitivity": [
+    0.0,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "limitations": [
+    "units_inside_one_session_group_are_not_independent",
+    "two_session_groups_cannot_estimate_between_group_variance",
+    "wilson_intervals_assume_independent_units",
+    "icc_cannot_be_estimated_from_all_correct_outcomes",
+    "repeated_runs_of_one_generator_measure_repeatability_not_generalisation",
+    "f1_interval_is_a_conservative_bound_not_an_exact_interval",
+    "loopback_lab_is_not_a_physical_network",
+    "the_lab_scenarios_are_the_only_attack_variants",
+    "an_application_restart_is_a_boundary_not_proof_of_independence",
+    "icc_0_02_is_a_planning_assumption_not_a_measurement",
+    "clock_resolution_is_not_measurement_accuracy"
+  ],
+  "declarations": {
+    "evaluableLabResultsBeforeSeal": 0,
+    "phase1RunsCountTowardTheSample": false,
+    "dependenceIcc": "planning assumption, not a measurement",
+    "detectorAndGeneratorCode": "not covered by this seal; identified by the package SHA-256",
+    "changedAgainstVersion1": "study protocol added (A3, A4); targets, gate and rules unchanged",
+    "retryAndIncompleteStudyRules": "drafted by the agent under the A3 decision"
+  }
+}

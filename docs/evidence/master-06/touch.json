@@ -1,0 +1,883 @@
+{
+ "schema": "agnobet-touch-v1",
+ "label": "TEST / OFFLINE, browser emulation",
+ "minimumPx": 44,
+ "note": "after counts opened sections as well",
+ "before": {
+  "totals": {
+   "360x800 tr": {
+    "targets": 208,
+    "small": 20,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "390x844 en": {
+    "targets": 208,
+    "small": 19,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "360x800 en": {
+    "targets": 208,
+    "small": 19,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "390x844 tr": {
+    "targets": 208,
+    "small": 20,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "820x1180 tr": {
+    "targets": 211,
+    "small": 19,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "820x1180 en": {
+    "targets": 211,
+    "small": 19,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "1440x900 tr": {
+    "targets": 210,
+    "small": 158,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "1440x900 en": {
+    "targets": 210,
+    "small": 158,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   }
+  },
+  "pages": {
+   "home 360x800 tr": {
+    "targets": 24,
+    "small": [
+     "status-pill 118x31",
+     "Yeniden dene 116x30"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 16449
+   },
+   "home 390x844 en": {
+    "targets": 24,
+    "small": [
+     "Retry 64x30"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 16450
+   },
+   "home 360x800 en": {
+    "targets": 24,
+    "small": [
+     "Retry 64x30"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 16698
+   },
+   "home 390x844 tr": {
+    "targets": 24,
+    "small": [
+     "status-pill 118x31",
+     "Yeniden dene 116x30"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 16149
+   },
+   "overview 390x844 en": {
+    "targets": 14,
+    "small": [
+     "Live Network Monitoring 154x20",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "offline-suricata-8.0.8 108x18",
+     "offline-zeek-9.0.1 90x18",
+     "offline-zeek-9.0.2 92x18",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2546
+   },
+   "overview 360x800 tr": {
+    "targets": 14,
+    "small": [
+     "Canlı Ağ İzleme 96x20",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "offline-suricata-8.0.8 108x18",
+     "offline-zeek-9.0.1 90x18",
+     "offline-zeek-9.0.2 92x18",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2574
+   },
+   "overview 360x800 en": {
+    "targets": 14,
+    "small": [
+     "Live Network Monitoring 154x20",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "offline-suricata-8.0.8 108x18",
+     "offline-zeek-9.0.1 90x18",
+     "offline-zeek-9.0.2 92x18",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2565
+   },
+   "overview 390x844 tr": {
+    "targets": 14,
+    "small": [
+     "Canlı Ağ İzleme 96x20",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "offline-suricata-8.0.8 108x18",
+     "offline-zeek-9.0.1 90x18",
+     "offline-zeek-9.0.2 92x18",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2523
+   },
+   "live 390x844 en": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3007
+   },
+   "live 360x800 tr": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3061
+   },
+   "live 360x800 en": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3112
+   },
+   "live 390x844 tr": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2978
+   },
+   "sensors 390x844 en": {
+    "targets": 26,
+    "small": [
+     "sensor-name-link 113x32",
+     "sensor-name-link 93x32",
+     "sensor-name-link 95x32"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 5954
+   },
+   "sensors 360x800 en": {
+    "targets": 26,
+    "small": [
+     "sensor-name-link 113x32",
+     "sensor-name-link 93x32",
+     "sensor-name-link 95x32"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 6009
+   },
+   "sensors 360x800 tr": {
+    "targets": 26,
+    "small": [
+     "sensor-name-link 113x32",
+     "sensor-name-link 93x32",
+     "sensor-name-link 95x32"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 6009
+   },
+   "sensors 390x844 tr": {
+    "targets": 26,
+    "small": [
+     "sensor-name-link 113x32",
+     "sensor-name-link 93x32",
+     "sensor-name-link 95x32"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 5908
+   },
+   "intelligence 390x844 en": {
+    "targets": 1,
+    "small": [
+     "Open the threat center 158x16"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 844
+   },
+   "intelligence 360x800 en": {
+    "targets": 1,
+    "small": [
+     "Open the threat center 158x16"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 800
+   },
+   "intelligence 360x800 tr": {
+    "targets": 1,
+    "small": [
+     "Tehdit merkezini aç 137x16"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 800
+   },
+   "intelligence 390x844 tr": {
+    "targets": 1,
+    "small": [
+     "Tehdit merkezini aç 137x16"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 844
+   },
+   "ml 390x844 en": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3167
+   },
+   "ml 360x800 en": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3274
+   },
+   "ml 360x800 tr": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3232
+   },
+   "ml 390x844 tr": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3190
+   },
+   "demo 390x844 en": {
+    "targets": 20,
+    "small": [
+     "View in SOC: Detections 174x34",
+     "View in SOC: Incidents 164x34"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2043
+   },
+   "demo 360x800 en": {
+    "targets": 20,
+    "small": [
+     "View in SOC: Detections 174x34",
+     "View in SOC: Incidents 164x34"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2081
+   },
+   "demo 360x800 tr": {
+    "targets": 20,
+    "small": [
+     "SOC'de görüntüle: Tespitler 194x34",
+     "SOC'de görüntüle: Olaylar 186x34"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2177
+   },
+   "demo 390x844 tr": {
+    "targets": 20,
+    "small": [
+     "SOC'de görüntüle: Tespitler 194x34",
+     "SOC'de görüntüle: Olaylar 186x34"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2061
+   },
+   "home 820x1180 tr": {
+    "targets": 25,
+    "small": [
+     "Kaydır 53x15",
+     "status-pill 118x31",
+     "Yeniden dene 116x30"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 14009
+   },
+   "home 820x1180 en": {
+    "targets": 25,
+    "small": [
+     "Scroll 53x15",
+     "status-pill 145x31",
+     "Retry 64x30"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 14204
+   },
+   "overview 820x1180 en": {
+    "targets": 14,
+    "small": [
+     "Live Network Monitoring 154x20",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14",
+     "offline-suricata-8.0.8 108x18",
+     "offline-zeek-9.0.1 90x18",
+     "offline-zeek-9.0.2 92x18",
+     "Explore ↗ 55x14",
+     "Explore ↗ 55x14"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2439
+   },
+   "overview 820x1180 tr": {
+    "targets": 14,
+    "small": [
+     "Canlı Ağ İzleme 96x20",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14",
+     "offline-suricata-8.0.8 108x18",
+     "offline-zeek-9.0.1 90x18",
+     "offline-zeek-9.0.2 92x18",
+     "İncele ↗ 49x14",
+     "İncele ↗ 49x14"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2439
+   },
+   "live 820x1180 en": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2565
+   },
+   "live 820x1180 tr": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2565
+   },
+   "sensors 820x1180 en": {
+    "targets": 26,
+    "small": [
+     "sensor-name-link 113x32",
+     "sensor-name-link 93x32",
+     "sensor-name-link 95x32"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 4317
+   },
+   "sensors 820x1180 tr": {
+    "targets": 26,
+    "small": [
+     "sensor-name-link 113x32",
+     "sensor-name-link 93x32",
+     "sensor-name-link 95x32"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 4295
+   },
+   "intelligence 820x1180 en": {
+    "targets": 1,
+    "small": [
+     "Open the threat center 158x16"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 1180
+   },
+   "intelligence 820x1180 tr": {
+    "targets": 1,
+    "small": [
+     "Tehdit merkezini aç 137x16"
+    ],
+    "covered": 0,
+    "overlap": 0,
+    "height": 1180
+   },
+   "ml 820x1180 en": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2547
+   },
+   "ml 820x1180 tr": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2547
+   },
+   "demo 820x1180 en": {
+    "targets": 20,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 1591
+   },
+   "demo 820x1180 tr": {
+    "targets": 20,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 1591
+   }
+  }
+ },
+ "after": {
+  "totals": {
+   "390x844 en": {
+    "targets": 369,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "360x800 en": {
+    "targets": 369,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "360x800 tr": {
+    "targets": 369,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "390x844 tr": {
+    "targets": 369,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "820x1180 tr": {
+    "targets": 373,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "820x1180 en": {
+    "targets": 373,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "1440x900 tr": {
+    "targets": 372,
+    "small": 279,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "1440x900 en": {
+    "targets": 372,
+    "small": 279,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   }
+  },
+  "pages": {
+   "home 390x844 en": {
+    "targets": 24,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 16464
+   },
+   "home 360x800 en": {
+    "targets": 24,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 16712
+   },
+   "home 360x800 tr": {
+    "targets": 24,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 16477
+   },
+   "home 390x844 tr": {
+    "targets": 24,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 16176
+   },
+   "overview 360x800 en": {
+    "targets": 14,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2585
+   },
+   "overview 360x800 tr": {
+    "targets": 14,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2594
+   },
+   "overview 390x844 en": {
+    "targets": 14,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2566
+   },
+   "overview 390x844 tr": {
+    "targets": 14,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2543
+   },
+   "live 390x844 en": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3007
+   },
+   "live 360x800 tr": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3061
+   },
+   "live 360x800 en": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3112
+   },
+   "live 390x844 tr": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2978
+   },
+   "sensors 360x800 tr": {
+    "targets": 26,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 6045
+   },
+   "sensors 360x800 en": {
+    "targets": 26,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 6045
+   },
+   "sensors 390x844 en": {
+    "targets": 26,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 5990
+   },
+   "sensors 390x844 tr": {
+    "targets": 26,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 5944
+   },
+   "intelligence 360x800 tr": {
+    "targets": 1,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 800
+   },
+   "intelligence 390x844 en": {
+    "targets": 1,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 844
+   },
+   "intelligence 360x800 en": {
+    "targets": 1,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 800
+   },
+   "ml 360x800 tr": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3232
+   },
+   "ml 390x844 en": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3167
+   },
+   "ml 360x800 en": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3274
+   },
+   "demo 360x800 tr": {
+    "targets": 20,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2197
+   },
+   "demo 360x800 en": {
+    "targets": 20,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2101
+   },
+   "demo 390x844 en": {
+    "targets": 20,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2063
+   },
+   "intelligence 390x844 tr": {
+    "targets": 1,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 844
+   },
+   "ml 390x844 tr": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 3190
+   },
+   "home 820x1180 tr": {
+    "targets": 25,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 14037
+   },
+   "home 820x1180 en": {
+    "targets": 25,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 14231
+   },
+   "demo 390x844 tr": {
+    "targets": 20,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2081
+   },
+   "overview 820x1180 en": {
+    "targets": 14,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2459
+   },
+   "overview 820x1180 tr": {
+    "targets": 14,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2459
+   },
+   "live 820x1180 en": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2565
+   },
+   "live 820x1180 tr": {
+    "targets": 21,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2565
+   },
+   "sensors 820x1180 en": {
+    "targets": 26,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 4353
+   },
+   "intelligence 820x1180 en": {
+    "targets": 1,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 1180
+   },
+   "sensors 820x1180 tr": {
+    "targets": 26,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 4331
+   },
+   "ml 820x1180 en": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2547
+   },
+   "demo 820x1180 en": {
+    "targets": 20,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 1591
+   },
+   "intelligence 820x1180 tr": {
+    "targets": 1,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 1180
+   },
+   "ml 820x1180 tr": {
+    "targets": 8,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 2547
+   },
+   "demo 820x1180 tr": {
+    "targets": 20,
+    "small": [],
+    "covered": 0,
+    "overlap": 0,
+    "height": 1591
+   }
+  },
+  "taps": {
+   "ml main input[type=checkbox]:enabled": true,
+   "live [data-testid^=ack-]:enabled": true,
+   "live [data-testid=ids-notify]:enabled": "measured only: it asks the browser for a permission",
+   "overview .soc-panel-heading a": true,
+   "intelligence main a[href=\"/detections\"]": true,
+   "sensors [data-testid=sensor-row] a, [data-testid=sensor-row] button": true,
+   "demo main a[href=\"/detections\"]": true
+  },
+  "keyboard": {
+   "ml main input[type=checkbox]:enabled": {
+    "space": true,
+    "outline": true
+   },
+   "live [data-testid^=ack-]:enabled": {
+    "space": true,
+    "outline": true
+   }
+  },
+  "errors": [],
+  "external": 0
+ }
+}

@@ -51,7 +51,7 @@ Klona graceful stop uygulandı. Duran klonun **tam PGDATA** içeriği WAL/pg_xac
 - Owner/ACL, plpgsql1.0, migration0011 ve validated FK’ler eşit.
 - Server sürümleri17.12 ve17.6 doğrulandı; kaynak development önce/sonra aynı.
 
-Arşiv: **9,020,261 byte**, SHA-256 `9bdcab52436e3d75cbb8f20977b760d49d0e5d199c718fb35ae8c62fa07afe8f`. Özel `data/phase5cr/r3/postgres-recheck/cold-cluster.tar.gz`; credential hash’leri ve kullanıcı verisi içerir, Git’e alınmaz. `physical-result.json` ve [makine raporu](phase-5cr-r3-results.json) karşılaştırma sonuçlarını taşır.
+Arşiv: **9,020,261 byte**, SHA-256 `9bdcab52436e3d75cbb8f20977b760d49d0e5d199c718fb35ae8c62fa07afe8f`. Özel `data/phase5cr/r3/postgres-recheck/cold-cluster.tar.gz`; credential hash’leri ve kullanıcı verisi içerir, Git’e alınmaz. `physical-result.json` ve makine raporu karşılaştırma sonuçlarını taşır.
 
 Bu, hedef development DB+rollerle doldurulan **izole cluster’ın tam fiziksel backup/restore** provasıdır. Gerçek development’taki 20 DB’nin tamamının clone’u değildir; bütün cluster’ın canlı cutover backup’ı ayrıca alınmalıdır. Ayrı post-upgrade yazı sentineli ve power-loss/PITR denenmedi. Eski cold arşivin geri yüklenmesi, backup sonrasındaki yazıları geri getirmez. [Dosya sistemi yedeği için kapatma ve tam cluster şartı](https://www.postgresql.org/docs/17/backup-file.html).
 

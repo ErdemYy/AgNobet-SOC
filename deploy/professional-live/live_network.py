@@ -7,8 +7,8 @@ What this module adds on top of the existing single capture (``capture.Capture``
   ``isolated_lab`` (the Npcap loopback lab, source ``lab_live``) and ``recorded_demo`` (earlier recorded engine
   analyses, served by Demo Studio and never by this module). ``idle`` means nothing is being observed.
 * **Physical adapter gates, all fail-closed and all evaluated before any consent token is spent:** an explicitly
-  selected, ready physical adapter from the latest explicit refresh; a network that Windows reports as *Private*
-  with a readable identity (a domain / campus network or an unknown network is refused); a written, expiring
+  selected, ready physical adapter from the latest explicit refresh; a network with a Windows
+  profile and a readable identity (an unknown network is refused); a written, expiring
   network authorization bound to that adapter *and* that network identity (another network, e.g. a school or
   campus Wi-Fi, no longer matches); Npcap preflight PASS (AdminOnly); a separate single-use capture consent; and
   the product switch ``PHYSICAL_LIVE_ACCEPTED``. The switch is False until the separate, user-approved physical
@@ -62,6 +62,8 @@ MAX_SCOPE = 200
 TIMELINE_ITEMS = 64
 # Engine health reads pins and (for Zeek) one ``tasklist`` to detect Docker Desktop. A once-per-second stream must
 # not spawn a process per event: the studio caches the read-only health for this long.
+# The check takes up to 0.7 s, so an open page gets the last answer while a new one is made. An
+# answer older than twice this time is never served.
 ENGINE_HEALTH_TTL_S = 30.0
 # Stream (SSE) limits.
 STREAM_INTERVAL_S = 1.0
@@ -139,6 +141,23 @@ def network_identity(raw: dict | None, guid: str, key: bytes | None) -> dict:
         material = json.dumps([guid.upper(), name, gateway.upper(), prefixes], ensure_ascii=False).encode()
         fingerprint = hmac.new(key, material, hashlib.sha256).hexdigest()[:32]
     return {"category": category, "fingerprint": fingerprint}
+
+
+def gateway_tag(key: bytes | None, mac) -> str | None:
+    """A keyed tag of the gateway's hardware address: enough to recognise it, not to read it."""
+    digits = mac.replace("-", "").replace(":", "").strip().upper() if isinstance(mac, str) else ""
+    if not key or len(digits) != 12 or digits in ("0" * 12, "F" * 12):
+        return None
+    return hmac.new(key, b"gateway|" + digits.encode(), hashlib.sha256).hexdigest()
+
+
+def reduce_network(adapter: dict, key: bytes | None) -> dict:
+    """The raw network facts of a discovery stop here. What stays: the identity, the adapter's own
+    prefixes (in memory, beside its own addresses) and a keyed tag of its gateway."""
+    raw = adapter.get("network") or {}
+    return adapter | {"network": network_identity(raw, adapter["id"], key),
+                      "prefixes": network_prefixes(raw.get("prefixes")),
+                      "gatewayTag": gateway_tag(key, raw.get("gatewayMac"))}
 
 
 def address_class(ip) -> str:
@@ -522,15 +541,38 @@ class LiveNetworkStudio:
         self.streams = StreamSlots()
         self.rate = RateLimiter()
         self._engines = (None, -1e18)
+        self._engines_busy = threading.Lock()
+        self._engines_read = threading.Lock()
 
     def engines(self) -> dict:
         cached, at = self._engines
-        now = time.monotonic()
-        if cached is not None and now - at < ENGINE_HEALTH_TTL_S:
+        age = time.monotonic() - at
+        if cached is not None and age < ENGINE_HEALTH_TTL_S:
             return cached
+        if cached is not None and age < 2 * ENGINE_HEALTH_TTL_S:
+            if self._engines_busy.acquire(blocking=False):
+                try:
+                    threading.Thread(target=self._refresh_engines, daemon=True).start()
+                except RuntimeError:  # no memory for a thread: the next asker tries again
+                    self._engines_busy.release()
+            return cached
+        with self._engines_read:  # pages that ask together share one look
+            cached, at = self._engines
+            if cached is not None and time.monotonic() - at < ENGINE_HEALTH_TTL_S:
+                return cached
+            return self._read_engines()
+
+    def _refresh_engines(self):
+        try:
+            self._read_engines()
+        finally:
+            self._engines_busy.release()
+
+    def _read_engines(self) -> dict:
+        now = time.monotonic()
         try:
             value = self.engines_health().get("engines", {})
-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        except (OSError, ValueError, RuntimeError, MemoryError, subprocess.SubprocessError):
             value = {name: {"state": "unknown", "live": "blocked"} for name in ("suricata", "zeek")}
         self._engines = (value, now)
         return value
@@ -558,9 +600,62 @@ class LiveNetworkStudio:
             return "idle"
         return "isolated_lab" if status.get("captureSource") == "lab_live" else "real_live"
 
-    def snapshot(self, role: str) -> dict:
-        status = self.capture.status()
-        telemetry = self.capture.telemetry(admin=role == "admin")
+    def snapshot(self, role: str, *, runtime=False) -> dict:
+        if not runtime:
+            return self._render(role, self.capture.status(), self.capture.telemetry(admin=role == "admin"))
+        # Only lock capture reads. Adapter decisions, disk reads and engine checks can block.
+        with self.capture.lock:
+            status = self.capture.status()
+            telemetry = self.capture.telemetry(admin=role == "admin")
+            quality = self.capture.quality_snapshot()
+            diagnostics = self.capture.quality.diagnostics()
+            started = self.capture.quality.started
+        # Start/stop can precede the next monitor tick. Keep the original sample time.
+        if status["state"] in ("starting", "stopping"):
+            quality["phase"] = status["state"]
+        if quality["source"] != status["captureSource"] or quality["phase"] != status["state"]:
+            raise ValueError("inconsistent_source")
+        view = self._render(role, status, telemetry)
+        # runtime-v2 only. Timestamp is the first captured packet in the processing bucket.
+        if "bucketTimes" in telemetry:
+            times, ways = telemetry["bucketTimes"], telemetry["bucketWays"]
+            view["traffic"]["series"] = [
+                row | {"measuredAt": times[row["t"]]} | ways[row["t"]]
+                for row in telemetry["series"] if row["t"] in times]
+            # Last completed second. The capture ran through every second up to it, so a second without a row is a
+            # measured zero (no packet reached the sensor), not a missing reading.
+            view["traffic"]["seriesThrough"] = telemetry["seriesThrough"]
+            view["traffic"]["direction"] = telemetry["direction"]
+            view["traffic"]["accounting"] = {
+                "recordsObserved": telemetry["recordsObserved"] if started else None,
+                "packetsProcessed": status["packets"] if started else None,
+                "physicalDropCounters": "unsupported", "telemetrySamplesLost": None,
+            }
+        active = status["state"] in ("starting", "running", "stopping")
+        if not active:
+            view["mode"] = "idle"
+        elif not quality["source"]:
+            raise ValueError("missing_source")
+        # The event store outlives capture. Never combine lab and physical activity.
+        source = quality["source"] if active else None
+        events = view["events"]
+        def current(row, field):
+            if not started or not source or row.get("source") != source:
+                return False
+            try:
+                return datetime.fromisoformat(row[field]) >= started
+            except (KeyError, ValueError, TypeError):
+                return False
+
+        for key in ("items", "shadow"):
+            events[key] = [row for row in events[key] if current(row, "lastSeen")]
+        events["counts"] = {key: len(events["items"]) if key == source else 0 for key in events["counts"]}
+        view["timeline"] = [row for row in view["timeline"] if current(row, "at")]
+        return {"contract": "agnobet.runtime.v2", "schemaVersion": 2, "role": role,
+                "startedAt": started.isoformat() if started else None, "quality": quality,
+                "qualityDiagnostics": diagnostics, "snapshot": view}
+
+    def _render(self, role, status, telemetry):
         mode = self.mode(status)
         source = status.get("captureSource")
         npcap = self.npcap_gate()
@@ -660,5 +755,6 @@ class LiveNetworkStudio:
 
 __all__ = ["CONTRACT", "LiveNetworkStudio", "MODES", "NetworkAuthorizationStore", "PHYSICAL_LIVE_ACCEPTED",
            "PHYSICAL_PURPOSE", "RateLimiter", "SCHEMA_VERSION", "StreamSlots", "address_class", "lab_decision",
+           "gateway_tag", "reduce_network",
            "load_key", "network_identity", "network_prefixes", "physical_decision", "running_physical_check",
            "PhysicalLiveSetting", "redact_dns_content", "ATTESTATIONS", "SETTING_ACKNOWLEDGEMENTS", "STOP_REASONS"]

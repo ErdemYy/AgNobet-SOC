@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import os
@@ -10,6 +11,7 @@ from contextlib import contextmanager
 from datetime import UTC
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 from uuid import UUID
 
 import pytest
@@ -57,7 +59,7 @@ class FakeAdapter:
         self.limits: SequentialLimits | None = None
 
     @contextmanager
-    def reserve(self, limits: SequentialLimits):
+    def reserve(self, limits: SequentialLimits) -> Any:
         self.trace.append("reserve")
         self.limits = limits
         if self.fault in {"cpu", "ram", "disk"}:
@@ -113,7 +115,8 @@ class FakeAdapter:
             (request.output_dir.parent / "handoff.pending").write_bytes(b"preexisting")
 
         self.active = self.fault == "residue"
-        status, exit_code, error = EngineStatus.SUCCEEDED, 0, None
+        exit_code: int | None = 0
+        status, error = EngineStatus.SUCCEEDED, None
         if self.fault == "timeout":
             status, exit_code, error = EngineStatus.TIMED_OUT, None, SECRET
         if not suricata and self.fault == "second":
@@ -156,7 +159,7 @@ def _run(
     )
 
 
-def _payload(result: OfflineOutcome) -> dict:
+def _payload(result: OfflineOutcome) -> Any:
     return json.loads(result.manifest.read_text(encoding="utf-8"))
 
 
@@ -169,17 +172,17 @@ def test_seq01_default_parallel(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(cli, "get_ingest_settings", lambda: object())
     monkeypatch.setattr(cli, "configure_logging", lambda _: None)
 
-    async def parallel(args, settings):
+    async def parallel(args: Any, settings: Any) -> int:
         assert args.engine_mode == "parallel"
         return 0
 
-    def run(coro):
+    def run(coro: Any) -> Any:
         with pytest.raises(StopIteration) as completed:
             coro.send(None)
         return completed.value.value
 
     monkeypatch.setattr(cli, "cmd_analyze", parallel)
-    monkeypatch.setattr(cli.asyncio, "run", run)
+    monkeypatch.setattr(asyncio, "run", run)
     assert cli.main(CLI_ARGS) == cli.main([*CLI_ARGS, "--engine-mode", "parallel"]) == 0
 
 
@@ -190,7 +193,7 @@ def test_seq02_explicit_sequential(
         if key.upper().startswith(("AGNOBET_", "DOCKER_", "COMPOSE_")):
             monkeypatch.delenv(key)
 
-    def forbidden():
+    def forbidden() -> None:
         pytest.fail("live settings accessed")
 
     monkeypatch.setattr(cli, "get_settings", forbidden)
@@ -314,7 +317,7 @@ def test_seq09_timeout(capture: Path) -> None:
 
 
 def test_seq10_zeek_failure(capture: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    def forbidden(*args):
+    def forbidden(*args: Any) -> None:
         pytest.fail("normalization started before both engine outputs were accepted")
 
     monkeypatch.setattr(sequential, "normalize_suricata", forbidden)
@@ -375,7 +378,7 @@ def test_seq16_no_live_dependencies(
 ) -> None:
     monkeypatch.setenv("AGNOBET_REDIS_URL", SECRET)
 
-    def forbidden(*args):
+    def forbidden(*args: Any) -> None:
         pytest.fail("live dependency used")
 
     for name in ("get_settings", "get_ingest_settings", "create_engine", "_redis"):
@@ -422,7 +425,7 @@ def test_cli_delivers_with_injected_adapter(
             monkeypatch.delenv(key)
     adapter = FakeAdapter()
 
-    def run(path: Path, origin: Origin, **kwargs) -> OfflineOutcome:
+    def run(path: Path, origin: Origin, **kwargs: Any) -> OfflineOutcome:
         assert path == capture
         return _run(path, adapter, origin)
 
@@ -440,7 +443,7 @@ def test_rejects_link_ancestor(
 ) -> None:
     lstat = Path.lstat
 
-    def mock_lstat(path: Path):
+    def mock_lstat(path: Path) -> Any:
         if path == capture.parent:
             return SimpleNamespace(
                 st_mode=link_mode,

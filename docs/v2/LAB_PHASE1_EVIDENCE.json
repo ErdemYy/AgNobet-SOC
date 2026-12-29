@@ -1,0 +1,838 @@
+{
+  "schema": "agnobet-lab-phase1-evidence-v1",
+  "date": "2026-12-22",
+  "scope": "infrastructure acceptance; normal scenario only; isolated loopback; not a detection performance result",
+  "dataSource": "lab_live",
+  "gitHeadAtRun": "961bbcb",
+  "package": {
+    "zipSha256": "6b2072d446ade0ef8716f2b6dcd3d4dc1902660afde61753142e0cf6e8ddea0e",
+    "manifestSha256": "c80d994197e098ff3e69b1fae0dfb306a8166b22d223786d4b3c15637d3c938a",
+    "filesVerified": 3485
+  },
+  "chainHeads": {
+    "archiveHead": "d562a6fcca007d95e8769e822f76c0d3c0fce653788a41bca411cf99002adb12",
+    "referenceHead": "62a9db0875fbfd8daa98b61262bc1d42ed967b694e9fe0743287691de2d48b85"
+  },
+  "chains": {
+    "referenceValid": true,
+    "archiveValid": true,
+    "archiveReferenceHashMatch": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "sensorKeysInReference": []
+  },
+  "fileSha256": {
+    "attack-lab-reference.jsonl": "c994a81b6e44c6527f448190e75c194eff138186b0d526014bbe7ddb58e2ca07",
+    "186fd4f34a253b70b3531a29415f67da.json": "9e5e41916a7577f5f7f4c3fb3612d316df72da801752c4fbf918630c05c3c833",
+    "58582adc4e99788a6f9f9a423390cc9b.json": "de98826cdc1affc95bc59cf55bb52fe1e8e5d101d33747b9c0a5ca8746e3b8a3",
+    "6af343ab5a83148c199284b5c4682c64.json": "7871218f52b0e8d5771464048b27c437458ba9c8cf50e120225ed08bb976fac8",
+    "eeda8b196083e297ddb3972eb7822758.json": "f6b262cc202dba6e2346ed6cc9c3cf84abe73aebb9c6be19c53e88f6831d9fc4",
+    "effc3e2d9f1091c936e99a2b31955ada.json": "dbac8ceca8241ea9d1d8f9d2da17307512866ed7cbd968a2080b12726b5079c2",
+    "attack-lab.json": "83905a1b0ccefbdc511ce120f90774978fb2224c486b65865176f1f6a4a91217"
+  },
+  "privacyScan": {
+    "pattern": "IPv4, MAC, account name, @, drive path",
+    "hits": {
+      "attack-lab-reference.jsonl": [],
+      "186fd4f34a253b70b3531a29415f67da.json": [],
+      "58582adc4e99788a6f9f9a423390cc9b.json": [],
+      "6af343ab5a83148c199284b5c4682c64.json": [],
+      "eeda8b196083e297ddb3972eb7822758.json": [],
+      "effc3e2d9f1091c936e99a2b31955ada.json": [],
+      "attack-lab.json": []
+    },
+    "pcapFilesInProfile": [],
+    "scope": "reference log, run records, attack-lab.json"
+  },
+  "runs": [
+    {
+      "seq": 0,
+      "runId": "6af343ab5a83148c199284b5c4682c64",
+      "batchId": "attack-lab/2026-12-22/57ebea62",
+      "processSession": "proc/e60889d6d06cca13",
+      "scenario": "normal",
+      "status": "completed",
+      "error": null,
+      "captureStopReason": null,
+      "isolation": true,
+      "startedAt": "2026-12-22T08:10:54.956089+00:00",
+      "durationSeconds": 38.5,
+      "preregistrationSha256": null,
+      "reference": {
+        "hash": "fc59716057737563175f8f91534bddcbbf1dd40b315ef66a620a663d7615e255",
+        "processSession": "proc/e60889d6d06cca13",
+        "runGroup": "attack-lab/2026-12-22/57ebea62",
+        "seq": 0
+      },
+      "observation": {
+        "detected": [],
+        "expected": [],
+        "missed": [],
+        "unexpected": [],
+        "verdict": "pass"
+      },
+      "evidence": {
+        "capturedPackets": 274,
+        "generator": {
+          "dnsQueries": 10,
+          "sinkBytes": 200000,
+          "uploadBytes": 200000,
+          "webRequests": 20
+        },
+        "signals": 0,
+        "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hash": "c2139cf9b78de3a934bd7b86cc8db8473f7fcbbba1c6932d454663988cf4450b"
+    },
+    {
+      "seq": 1,
+      "runId": "58582adc4e99788a6f9f9a423390cc9b",
+      "batchId": "attack-lab/2026-12-22/57ebea62",
+      "processSession": "proc/e60889d6d06cca13",
+      "scenario": "normal",
+      "status": "completed",
+      "error": null,
+      "captureStopReason": null,
+      "isolation": true,
+      "startedAt": "2026-12-22T08:11:33.456534+00:00",
+      "durationSeconds": 31.4,
+      "preregistrationSha256": null,
+      "reference": {
+        "hash": "c0523b0587a39638bcbf42d967a4f0ac7de41b981faa7dae521f831909865604",
+        "processSession": "proc/e60889d6d06cca13",
+        "runGroup": "attack-lab/2026-12-22/57ebea62",
+        "seq": 1
+      },
+      "observation": {
+        "detected": [],
+        "expected": [],
+        "missed": [],
+        "unexpected": [],
+        "verdict": "pass"
+      },
+      "evidence": {
+        "capturedPackets": 277,
+        "generator": {
+          "dnsQueries": 10,
+          "sinkBytes": 200000,
+          "uploadBytes": 200000,
+          "webRequests": 20
+        },
+        "signals": 0,
+        "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hash": "b365b8bb959d49942cee40b373c7e1c661ed734234dccae589d81972404464e9"
+    },
+    {
+      "seq": 2,
+      "runId": "effc3e2d9f1091c936e99a2b31955ada",
+      "batchId": "attack-lab/2026-12-22/57ebea62",
+      "processSession": "proc/e60889d6d06cca13",
+      "scenario": "normal",
+      "status": "completed",
+      "error": null,
+      "captureStopReason": null,
+      "isolation": true,
+      "startedAt": "2026-12-22T08:12:04.886927+00:00",
+      "durationSeconds": 30.9,
+      "preregistrationSha256": null,
+      "reference": {
+        "hash": "1a2423ed7eb511ffbca926c5861396bc356c9ad6e47d9e3046853b4907fb1075",
+        "processSession": "proc/e60889d6d06cca13",
+        "runGroup": "attack-lab/2026-12-22/57ebea62",
+        "seq": 2
+      },
+      "observation": {
+        "detected": [],
+        "expected": [],
+        "missed": [],
+        "unexpected": [],
+        "verdict": "pass"
+      },
+      "evidence": {
+        "capturedPackets": 279,
+        "generator": {
+          "dnsQueries": 10,
+          "sinkBytes": 200000,
+          "uploadBytes": 200000,
+          "webRequests": 20
+        },
+        "signals": 0,
+        "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hash": "420a572c60e3837beda6e923b0aadcbf17c5798f131de40ed048d0a01eaf4882"
+    },
+    {
+      "seq": 3,
+      "runId": "eeda8b196083e297ddb3972eb7822758",
+      "batchId": "attack-lab/2026-12-22/b1964895",
+      "processSession": "proc/0dd9b37db9bfe1d0",
+      "scenario": "normal",
+      "status": "completed",
+      "error": null,
+      "captureStopReason": null,
+      "isolation": true,
+      "startedAt": "2026-12-22T08:12:54.747816+00:00",
+      "durationSeconds": 30.3,
+      "preregistrationSha256": null,
+      "reference": {
+        "hash": "6a7bf21e29b65e0024a5a1f2edf18c47d892c3840306cf5644ff8de6a5fcea31",
+        "processSession": "proc/0dd9b37db9bfe1d0",
+        "runGroup": "attack-lab/2026-12-22/b1964895",
+        "seq": 3
+      },
+      "observation": {
+        "detected": [],
+        "expected": [],
+        "missed": [],
+        "unexpected": [],
+        "verdict": "pass"
+      },
+      "evidence": {
+        "capturedPackets": 280,
+        "generator": {
+          "dnsQueries": 10,
+          "sinkBytes": 200000,
+          "uploadBytes": 200000,
+          "webRequests": 20
+        },
+        "signals": 0,
+        "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hash": "b123f76702ace44de44c13d14a712b14bc1b3c0e9bb7ade628a8effefeced872"
+    },
+    {
+      "seq": 4,
+      "runId": "186fd4f34a253b70b3531a29415f67da",
+      "batchId": "attack-lab/2026-12-22/b1964895",
+      "processSession": "proc/0dd9b37db9bfe1d0",
+      "scenario": "normal",
+      "status": "cancelled",
+      "error": "cancelled",
+      "captureStopReason": null,
+      "isolation": true,
+      "startedAt": "2026-12-22T08:13:25.096370+00:00",
+      "durationSeconds": 18.5,
+      "preregistrationSha256": null,
+      "reference": {
+        "hash": "62a9db0875fbfd8daa98b61262bc1d42ed967b694e9fe0743287691de2d48b85",
+        "processSession": "proc/0dd9b37db9bfe1d0",
+        "runGroup": "attack-lab/2026-12-22/b1964895",
+        "seq": 4
+      },
+      "observation": {
+        "detected": [],
+        "expected": [],
+        "missed": [],
+        "unexpected": [],
+        "verdict": "cancelled"
+      },
+      "evidence": {
+        "capturedPackets": 106,
+        "generator": {
+          "dnsQueries": 4,
+          "sinkBytes": 200000,
+          "uploadBytes": 200000,
+          "webRequests": 7
+        },
+        "signals": 0,
+        "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hash": "d562a6fcca007d95e8769e822f76c0d3c0fce653788a41bca411cf99002adb12"
+    }
+  ],
+  "referenceRecords": [
+    {
+      "clock": {
+        "domain": "sensor-proc/e60889d6d06c",
+        "endedMonotonic": 844699.7962219,
+        "source": "perf_counter",
+        "startedMonotonic": 844680.1320697
+      },
+      "completion": "completed",
+      "counters": {
+        "plannedSeconds": 25
+      },
+      "endedUtc": "2026-12-22T08:11:31.868950Z",
+      "expectedClass": null,
+      "hash": "fc59716057737563175f8f91534bddcbbf1dd40b315ef66a620a663d7615e255",
+      "preregistrationSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "processSession": "proc/e60889d6d06cca13",
+      "referenceSource": "attacker_generator_log",
+      "runGroup": "attack-lab/2026-12-22/57ebea62",
+      "scenarioId": "attack_lab/normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-reference-label-v1",
+      "seq": 0,
+      "startedUtc": "2026-12-22T08:11:12.205049Z",
+      "visibility": {
+        "coverage": "both_directions",
+        "path": "loopback",
+        "snaplen": 128
+      }
+    },
+    {
+      "clock": {
+        "domain": "sensor-proc/e60889d6d06c",
+        "endedMonotonic": 844731.2197358,
+        "source": "perf_counter",
+        "startedMonotonic": 844711.5557657
+      },
+      "completion": "completed",
+      "counters": {
+        "plannedSeconds": 25
+      },
+      "endedUtc": "2026-12-22T08:12:03.292619Z",
+      "expectedClass": null,
+      "hash": "c0523b0587a39638bcbf42d967a4f0ac7de41b981faa7dae521f831909865604",
+      "preregistrationSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prev": "fc59716057737563175f8f91534bddcbbf1dd40b315ef66a620a663d7615e255",
+      "processSession": "proc/e60889d6d06cca13",
+      "referenceSource": "attacker_generator_log",
+      "runGroup": "attack-lab/2026-12-22/57ebea62",
+      "scenarioId": "attack_lab/normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-reference-label-v1",
+      "seq": 1,
+      "startedUtc": "2026-12-22T08:11:43.628771Z",
+      "visibility": {
+        "coverage": "both_directions",
+        "path": "loopback",
+        "snaplen": 128
+      }
+    },
+    {
+      "clock": {
+        "domain": "sensor-proc/e60889d6d06c",
+        "endedMonotonic": 844762.1412404,
+        "source": "perf_counter",
+        "startedMonotonic": 844742.4801744
+      },
+      "completion": "completed",
+      "counters": {
+        "plannedSeconds": 25
+      },
+      "endedUtc": "2026-12-22T08:12:34.213940Z",
+      "expectedClass": null,
+      "hash": "1a2423ed7eb511ffbca926c5861396bc356c9ad6e47d9e3046853b4907fb1075",
+      "preregistrationSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prev": "c0523b0587a39638bcbf42d967a4f0ac7de41b981faa7dae521f831909865604",
+      "processSession": "proc/e60889d6d06cca13",
+      "referenceSource": "attacker_generator_log",
+      "runGroup": "attack-lab/2026-12-22/57ebea62",
+      "scenarioId": "attack_lab/normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-reference-label-v1",
+      "seq": 2,
+      "startedUtc": "2026-12-22T08:12:14.553169Z",
+      "visibility": {
+        "coverage": "both_directions",
+        "path": "loopback",
+        "snaplen": 128
+      }
+    },
+    {
+      "clock": {
+        "domain": "sensor-proc/0dd9b37db9bf",
+        "endedMonotonic": 844811.4274679,
+        "source": "perf_counter",
+        "startedMonotonic": 844791.6370106
+      },
+      "completion": "completed",
+      "counters": {
+        "plannedSeconds": 25
+      },
+      "endedUtc": "2026-12-22T08:13:23.500174Z",
+      "expectedClass": null,
+      "hash": "6a7bf21e29b65e0024a5a1f2edf18c47d892c3840306cf5644ff8de6a5fcea31",
+      "preregistrationSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prev": "1a2423ed7eb511ffbca926c5861396bc356c9ad6e47d9e3046853b4907fb1075",
+      "processSession": "proc/0dd9b37db9bfe1d0",
+      "referenceSource": "attacker_generator_log",
+      "runGroup": "attack-lab/2026-12-22/b1964895",
+      "scenarioId": "attack_lab/normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-reference-label-v1",
+      "seq": 3,
+      "startedUtc": "2026-12-22T08:13:03.710001Z",
+      "visibility": {
+        "coverage": "both_directions",
+        "path": "loopback",
+        "snaplen": 128
+      }
+    },
+    {
+      "clock": {
+        "domain": "sensor-proc/0dd9b37db9bf",
+        "endedMonotonic": 844829.9679011,
+        "source": "perf_counter",
+        "startedMonotonic": 844822.5225828
+      },
+      "completion": "cancelled",
+      "counters": {
+        "plannedSeconds": 25
+      },
+      "endedUtc": "2026-12-22T08:13:42.040569Z",
+      "expectedClass": null,
+      "hash": "62a9db0875fbfd8daa98b61262bc1d42ed967b694e9fe0743287691de2d48b85",
+      "preregistrationSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prev": "6a7bf21e29b65e0024a5a1f2edf18c47d892c3840306cf5644ff8de6a5fcea31",
+      "processSession": "proc/0dd9b37db9bfe1d0",
+      "referenceSource": "attacker_generator_log",
+      "runGroup": "attack-lab/2026-12-22/b1964895",
+      "scenarioId": "attack_lab/normal",
+      "scenarioVersion": 1,
+      "schema": "agnobet-lab-reference-label-v1",
+      "seq": 4,
+      "startedUtc": "2026-12-22T08:13:34.595576Z",
+      "visibility": {
+        "coverage": "both_directions",
+        "path": "loopback",
+        "snaplen": 128
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "label": "A",
+      "gates": {
+        "archiveOk": true,
+        "archiveRunsBefore": 0,
+        "labIdle": true,
+        "captureState": "idle",
+        "physicalEnabled": false,
+        "autoStart": false,
+        "authorizations": 0,
+        "visibility": "visible"
+      },
+      "requestedRuns": 3,
+      "observedStarts": 3,
+      "uiStopClickedAt": null,
+      "captureStates": [
+        {
+          "at": "2026-12-22T08:10:55.680Z",
+          "v": [
+            "idle",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "at": "2026-12-22T08:11:10.973Z",
+          "v": [
+            "starting",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:11:11.695Z",
+          "v": [
+            "running",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:11:34.028Z",
+          "v": [
+            "stopped",
+            "attack_lab_done",
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:11:42.396Z",
+          "v": [
+            "starting",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:11:43.123Z",
+          "v": [
+            "running",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:12:04.862Z",
+          "v": [
+            "stopped",
+            "attack_lab_done",
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:12:13.317Z",
+          "v": [
+            "starting",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:12:14.030Z",
+          "v": [
+            "running",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:12:36.479Z",
+          "v": [
+            "stopped",
+            "attack_lab_done",
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "at": "2026-12-22T08:10:55.679Z",
+          "phase": "isolation",
+          "startedAt": "2026-12-22T08:10:54.956089+00:00",
+          "queue": 2
+        },
+        {
+          "at": "2026-12-22T08:11:07.270Z",
+          "phase": "starting_capture",
+          "startedAt": "2026-12-22T08:10:54.956089+00:00",
+          "queue": 2
+        },
+        {
+          "at": "2026-12-22T08:11:12.416Z",
+          "phase": "attacking",
+          "startedAt": "2026-12-22T08:10:54.956089+00:00",
+          "queue": 2
+        },
+        {
+          "at": "2026-12-22T08:11:34.028Z",
+          "phase": "isolation",
+          "startedAt": "2026-12-22T08:11:33.456534+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:11:39.324Z",
+          "phase": "starting_capture",
+          "startedAt": "2026-12-22T08:11:33.456534+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:11:43.849Z",
+          "phase": "attacking",
+          "startedAt": "2026-12-22T08:11:33.456534+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:12:04.862Z",
+          "phase": "evaluating",
+          "startedAt": "2026-12-22T08:11:33.456534+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:12:05.591Z",
+          "phase": "isolation",
+          "startedAt": "2026-12-22T08:12:04.886927+00:00",
+          "queue": 0
+        },
+        {
+          "at": "2026-12-22T08:12:10.295Z",
+          "phase": "starting_capture",
+          "startedAt": "2026-12-22T08:12:04.886927+00:00",
+          "queue": 0
+        },
+        {
+          "at": "2026-12-22T08:12:14.753Z",
+          "phase": "attacking",
+          "startedAt": "2026-12-22T08:12:04.886927+00:00",
+          "queue": 0
+        },
+        {
+          "at": "2026-12-22T08:12:36.479Z",
+          "phase": "idle",
+          "startedAt": null,
+          "queue": 0
+        }
+      ],
+      "alertsStart": {
+        "total": 0,
+        "timing": {
+          "stage": "alert_served",
+          "utc": "2026-12-22T08:10:54.950083Z",
+          "utcDomain": "sensor-host-utc",
+          "monotonic": 844662.878371,
+          "clockDomain": "sensor-proc/e60889d6d06c",
+          "clockSource": "perf_counter"
+        }
+      },
+      "alertsEnd": {
+        "total": 0,
+        "timing": {
+          "stage": "alert_served",
+          "utc": "2026-12-22T08:12:36.484145Z",
+          "utcDomain": "sensor-host-utc",
+          "monotonic": 844764.4110014,
+          "clockDomain": "sensor-proc/e60889d6d06c",
+          "clockSource": "perf_counter"
+        }
+      },
+      "utcMinusMonotonicDriftMs": 1.432,
+      "otherScenariosRun": 0,
+      "externalBrowserRequests": 0,
+      "shutdownStatus": 204,
+      "exitCode": 0,
+      "resources": {
+        "samples": 232,
+        "seconds": 118.9,
+        "minFreeRamGiB": 6.659,
+        "treeRssMiBMedian": 158.9,
+        "treeRssMiBMax": 299.9,
+        "treeCpuOneCorePctMedian": 6.0,
+        "treeCpuOneCorePctMax": 210.8,
+        "systemCpuPctMedian": 5.5,
+        "systemCpuPctMax": 38.4,
+        "diskFreeDeltaMiB": 2.05,
+        "captureProcs": 3,
+        "nonLoopbackCapture": 0,
+        "adapterProbesSeen": 13
+      }
+    },
+    {
+      "label": "B",
+      "gates": {
+        "archiveOk": true,
+        "archiveRunsBefore": 3,
+        "labIdle": true,
+        "captureState": "idle",
+        "physicalEnabled": false,
+        "autoStart": false,
+        "authorizations": 0,
+        "visibility": "visible"
+      },
+      "requestedRuns": 3,
+      "observedStarts": 2,
+      "uiStopClickedAt": "2026-12-22T08:13:41.370Z",
+      "captureStates": [
+        {
+          "at": "2026-12-22T08:12:55.473Z",
+          "v": [
+            "idle",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "at": "2026-12-22T08:13:02.476Z",
+          "v": [
+            "starting",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:13:03.203Z",
+          "v": [
+            "running",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:13:25.442Z",
+          "v": [
+            "stopped",
+            "attack_lab_done",
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:13:33.362Z",
+          "v": [
+            "starting",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:13:34.081Z",
+          "v": [
+            "running",
+            null,
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        },
+        {
+          "at": "2026-12-22T08:13:44.253Z",
+          "v": [
+            "stopped",
+            "attack_lab_done",
+            "lab_live",
+            "AGNOBET-VIRTUAL-LAB-LOOPBACK"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "at": "2026-12-22T08:12:55.473Z",
+          "phase": "isolation",
+          "startedAt": "2026-12-22T08:12:54.747816+00:00",
+          "queue": 2
+        },
+        {
+          "at": "2026-12-22T08:12:59.491Z",
+          "phase": "starting_capture",
+          "startedAt": "2026-12-22T08:12:54.747816+00:00",
+          "queue": 2
+        },
+        {
+          "at": "2026-12-22T08:13:03.933Z",
+          "phase": "attacking",
+          "startedAt": "2026-12-22T08:12:54.747816+00:00",
+          "queue": 2
+        },
+        {
+          "at": "2026-12-22T08:13:25.442Z",
+          "phase": "isolation",
+          "startedAt": "2026-12-22T08:13:25.096370+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:13:30.305Z",
+          "phase": "starting_capture",
+          "startedAt": "2026-12-22T08:13:25.096370+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:13:34.804Z",
+          "phase": "attacking",
+          "startedAt": "2026-12-22T08:13:25.096370+00:00",
+          "queue": 1
+        },
+        {
+          "at": "2026-12-22T08:13:44.253Z",
+          "phase": "idle",
+          "startedAt": null,
+          "queue": 0
+        }
+      ],
+      "alertsStart": {
+        "total": 0,
+        "timing": {
+          "stage": "alert_served",
+          "utc": "2026-12-22T08:12:54.741043Z",
+          "utcDomain": "sensor-host-utc",
+          "monotonic": 844782.6736413,
+          "clockDomain": "sensor-proc/0dd9b37db9bf",
+          "clockSource": "perf_counter"
+        }
+      },
+      "alertsEnd": {
+        "total": 0,
+        "timing": {
+          "stage": "alert_served",
+          "utc": "2026-12-22T08:13:44.253606Z",
+          "utcDomain": "sensor-host-utc",
+          "monotonic": 844832.1833565,
+          "clockDomain": "sensor-proc/0dd9b37db9bf",
+          "clockSource": "perf_counter"
+        }
+      },
+      "utcMinusMonotonicDriftMs": 2.848,
+      "otherScenariosRun": 0,
+      "externalBrowserRequests": 0,
+      "shutdownStatus": 204,
+      "exitCode": 0,
+      "resources": {
+        "samples": 127,
+        "seconds": 64.5,
+        "minFreeRamGiB": 6.803,
+        "treeRssMiBMedian": 158.8,
+        "treeRssMiBMax": 301.2,
+        "treeCpuOneCorePctMedian": 6.0,
+        "treeCpuOneCorePctMax": 209.7,
+        "systemCpuPctMedian": 3.6,
+        "systemCpuPctMax": 36.6,
+        "diskFreeDeltaMiB": 0.39,
+        "captureProcs": 2,
+        "nonLoopbackCapture": 0,
+        "adapterProbesSeen": 10
+      }
+    }
+  ],
+  "adapter": {
+    "withDraft4Digest": {
+      "accepted": 0,
+      "rejectedByReason": {
+        "preregistration_mismatch": 5
+      }
+    },
+    "withoutPreregistration": {
+      "accepted": 4,
+      "rejectedByReason": {
+        "run_cancelled": 1
+      },
+      "captureGroups": 2,
+      "units": 4,
+      "falseAlarmRate": null,
+      "perClass": {}
+    },
+    "preregistrationAssessment": {
+      "status": "draft_k1_k5_accepted_unsealed",
+      "preregistrationSha256": "35ed8e48d2da6d0b7737f5385515153b257bb5c0414a89b06264aa06e76c7de9",
+      "metricGate": "NOT_MET",
+      "metricBlockers": [
+        "no_attack_units"
+      ],
+      "evidenceIntegrity": 1.0,
+      "verdict": "NOT_EVALUABLE",
+      "perClass": null,
+      "negativeControls": null
+    }
+  },
+  "hostUnchanged": {
+    "professionalLiveFiles": 39,
+    "professionalLiveFingerprintBefore": "ecb7c8bce3a1daacfc0158acb6f16504f5ce3e5a146d62a004180803fe7e33b4",
+    "professionalLiveFingerprintAfter": "ecb7c8bce3a1daacfc0158acb6f16504f5ce3e5a146d62a004180803fe7e33b4",
+    "npcapAdminOnly": [
+      1,
+      1
+    ],
+    "firewallRules": [
+      574,
+      574
+    ],
+    "listenersAfter": 0,
+    "captureProcessesAfter": 0
+  },
+  "screenshotsSha256": {
+    "session-a-result.png": "9c2bb7ecc0f2682785d53872045f2174f3bb204b0c0080a544c34f5719a08fdd",
+    "session-a-running.png": "893b31bd42a56d0690612792899596e5d7cf46d1bad3f0c77d7b3591936ac2fa",
+    "session-b-result.png": "978277091b0d8b8a00fd0150e73e4eef00cf594d5b0ca18c51a7cb66e1411cd8",
+    "session-b-running.png": "8250b2fa47a693143bf35def0081ee8f1e7930c800d30e1ecd756b71cc208a07"
+  }
+}

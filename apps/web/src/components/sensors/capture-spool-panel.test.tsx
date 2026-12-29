@@ -51,7 +51,7 @@ describe("CaptureSpoolPanel", () => {
       "GET /api/v1/windows/ids/spool": () => json(200, spool()),
       "GET /api/v1/windows/ids/engines": () => json(200, engines("blocked", "docker_desktop_running")),
     });
-    renderWithSession(<CaptureSpoolPanel labels={S} never="—" />, "admin", f as unknown as typeof fetch);
+    renderWithSession(<CaptureSpoolPanel labels={S} never="—" locale="tr" />, "admin", f as unknown as typeof fetch);
     expect(await screen.findByTestId("spool-consent")).toHaveTextContent(S.spool.consentNone);
     expect(screen.getByTestId("spool-producer")).toHaveTextContent(S.spool.producerStates.not_started);
     expect(screen.getByTestId("spool-zeek")).toHaveTextContent(S.engines.states.blocked);
@@ -67,7 +67,7 @@ describe("CaptureSpoolPanel", () => {
       "GET /api/v1/windows/ids/spool": () => json(200, spool({ ledger: { ...ledger, sealed: 4, partial: 1, failed: 1, pending: 1, deleted: 2, last_chunk: last } })),
       "GET /api/v1/windows/ids/engines": () => json(200, engines("ready", null)),
     });
-    renderWithSession(<CaptureSpoolPanel labels={S} never="—" />, "analyst", f as unknown as typeof fetch);
+    renderWithSession(<CaptureSpoolPanel labels={S} never="—" locale="tr" />, "analyst", f as unknown as typeof fetch);
     expect(await screen.findByTestId("spool-last-chunk")).toHaveTextContent(S.spool.chunkStatus.partial);
     expect(screen.getByTestId("spool-last-chunk")).toHaveTextContent(SHA.slice(0, 16));
     expect(screen.getByTestId("spool-pending")).toHaveTextContent("1");
@@ -80,7 +80,7 @@ describe("CaptureSpoolPanel", () => {
       "GET /api/v1/windows/ids/spool": () => json(200, spool({ privacy: { raw_pcap_persistent: true } })),
       "GET /api/v1/windows/ids/engines": () => json(200, engines("ready", null)),
     });
-    renderWithSession(<CaptureSpoolPanel labels={S} never="—" />, "analyst", f as unknown as typeof fetch);
+    renderWithSession(<CaptureSpoolPanel labels={S} never="—" locale="tr" />, "analyst", f as unknown as typeof fetch);
     expect(await screen.findByText(S.spool.loadError)).toBeInTheDocument();
   });
 });

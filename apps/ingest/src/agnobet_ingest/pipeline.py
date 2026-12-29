@@ -101,6 +101,7 @@ def _norm_summary(result: NormalizationResult) -> dict[str, Any]:
         "duplicates": result.duplicates,
         "skipped": dict(result.skipped),
         "rejected": codes,
+        "source_gaps": dict(result.source_gaps),
     }
 
 
@@ -193,6 +194,7 @@ async def analyze_pcap(
             NormalizeContext(
                 run_id, info.sha256, classification.origin, analyzed, zk.version or "unknown"
             ),
+            zk.log_files,
         )
         timings["normalize_s"] = round(asyncio.get_running_loop().time() - t2, 3)
 

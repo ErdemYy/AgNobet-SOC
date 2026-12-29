@@ -15,7 +15,7 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ id
   const t = getDictionary(locale).ml;
   return (
     <ProtectedFrame path={`/ml/models/${encodeURIComponent(id)}`}>
-      <PageHeading eyebrowIndex={t.detail.eyebrow} eyebrow={t.detail.eyebrowLabel} title={t.detail.pageTitle} lead={t.detail.pageLead} />
+      <PageHeading title={t.detail.pageTitle} lead={t.detail.pageLead} />
       <div className="mt-10">
         <ModelDetailView id={id} labels={t} locale={locale} />
       </div>

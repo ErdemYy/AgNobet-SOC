@@ -1,0 +1,189 @@
+{
+ "what": "What the player of the Windows package shows for four stored recordings. Times are minutes:seconds of the recording. A mixture is a clean office recording with malicious traffic added artificially from 15:00; this is not a detection rate.",
+ "package": "2.0.0-rc.16 pages and server; two recordings repeated with the finished 2.0.0-rc.17 package, equal to the command line",
+ "recordings": {
+  "normal-1": {
+   "length": "43:50",
+   "models": {
+    "isolation-forest": {
+     "scored": 208,
+     "over": 0,
+     "firstOver": null
+    },
+    "lightgbm": {
+     "scored": 208,
+     "over": 0,
+     "firstOver": null
+    },
+    "autoencoder": {
+     "scored": 208,
+     "over": 0,
+     "firstOver": null
+    },
+    "median": {
+     "scored": 208,
+     "over": 0,
+     "firstOver": null
+    }
+   },
+   "rules": {
+    "checked": 8,
+    "periods": [
+     {
+      "detector": "beacon_periodicity",
+      "since": 348,
+      "from": 768,
+      "to": 769,
+      "signals": 1,
+      "alerts": 1
+     }
+    ],
+    "signals": 1,
+    "alerts": 1,
+    "keptBack": 0,
+    "errors": 0
+   }
+  },
+  "normal-2": {
+   "length": "45:00",
+   "models": {
+    "isolation-forest": {
+     "scored": 125,
+     "over": 10,
+     "firstOver": "24:40"
+    },
+    "lightgbm": {
+     "scored": 125,
+     "over": 4,
+     "firstOver": "24:40"
+    },
+    "autoencoder": {
+     "scored": 125,
+     "over": 0,
+     "firstOver": null
+    },
+    "median": {
+     "scored": 125,
+     "over": 14,
+     "firstOver": "24:40"
+    }
+   },
+   "rules": {
+    "checked": 8,
+    "periods": [],
+    "signals": 0,
+    "alerts": 0,
+    "keptBack": 0,
+    "errors": 0
+   }
+  },
+  "mixed-hide-and-seek": {
+   "length": "45:00",
+   "models": {
+    "isolation-forest": {
+     "scored": 251,
+     "over": 175,
+     "firstOver": "15:30",
+     "overBefore15:00": 0
+    },
+    "lightgbm": {
+     "scored": 251,
+     "over": 176,
+     "firstOver": "15:20",
+     "overBefore15:00": 0
+    },
+    "autoencoder": {
+     "scored": 251,
+     "over": 177,
+     "firstOver": "15:10",
+     "overBefore15:00": 0
+    },
+    "median": {
+     "scored": 251,
+     "over": 134,
+     "firstOver": "15:30",
+     "overBefore15:00": 0
+    }
+   },
+   "rules": {
+    "checked": 8,
+    "periods": [
+     {
+      "detector": "beacon_periodicity",
+      "since": 348,
+      "from": 768,
+      "to": 769,
+      "signals": 1,
+      "alerts": 1
+     }
+    ],
+    "signals": 1,
+    "alerts": 1,
+    "keptBack": 0,
+    "errors": 0
+   }
+  },
+  "mixed-hakai": {
+   "length": "45:00",
+   "models": {
+    "isolation-forest": {
+     "scored": 246,
+     "over": 43,
+     "firstOver": "15:50",
+     "overBefore15:00": 0
+    },
+    "lightgbm": {
+     "scored": 246,
+     "over": 169,
+     "firstOver": "15:40",
+     "overBefore15:00": 0
+    },
+    "autoencoder": {
+     "scored": 246,
+     "over": 16,
+     "firstOver": "28:30",
+     "overBefore15:00": 0
+    },
+    "median": {
+     "scored": 246,
+     "over": 24,
+     "firstOver": "16:00",
+     "overBefore15:00": 0
+    }
+   },
+   "rules": {
+    "checked": 8,
+    "periods": [
+     {
+      "detector": "beacon_periodicity",
+      "since": 348,
+      "from": 768,
+      "to": 769,
+      "signals": 1,
+      "alerts": 1
+     },
+     {
+      "detector": "beacon_periodicity",
+      "since": 915,
+      "from": 1476,
+      "to": 1477,
+      "signals": 1,
+      "alerts": 1
+     },
+     {
+      "detector": "beacon_periodicity",
+      "since": 915,
+      "from": 2116,
+      "to": 2152,
+      "signals": 2,
+      "alerts": 1
+     }
+    ],
+    "signals": 4,
+    "alerts": 3,
+    "keptBack": 0,
+    "errors": 0
+   }
+  }
+ }
+}

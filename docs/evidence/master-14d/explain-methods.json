@@ -1,0 +1,365 @@
+{
+ "schema": "agnobet-explain-methods-v1",
+ "seed": 20261228,
+ "sets": {
+  "personalOnOwnSecondDay": {
+   "marked": 2099,
+   "looked": 360,
+   "ways": {
+    "shapley": {
+     "gone": 0.4001,
+     "unmarked": 0.9361,
+     "minutes": 360
+    },
+    "counterfactual": {
+     "gone": 0.4033,
+     "unmarked": 0.9389,
+     "minutes": 360
+    },
+    "shapley_background": {
+     "gone": 0.3607,
+     "unmarked": 0.875,
+     "minutes": 360
+    },
+    "distance": {
+     "gone": 0.1504,
+     "unmarked": 0.0778,
+     "minutes": 360
+    },
+    "random_three": {
+     "gone": 0.0837,
+     "unmarked": 0.0622,
+     "minutes": 360
+    },
+    "behaviours": {
+     "gone": 0.7389,
+     "unmarked": 1.0,
+     "minutes": 360
+    },
+    "random_inputs_as_many": {
+     "gone": 0.3713,
+     "unmarked": 0.8153,
+     "minutes": 360
+    },
+    "random_behaviours": {
+     "gone": 0.2818,
+     "unmarked": 0.4239,
+     "minutes": 360
+    },
+    "nearest": {
+     "gone": 1.5821,
+     "unmarked": 0.2797,
+     "minutes": 261
+    }
+   },
+   "inputsBehindTheBehaviours": 10.9222,
+   "aClearSentence": {
+    "behaviours": 1.0,
+    "threeInputs": 1.0
+   },
+   "shapleyIsTheBestThree": 0.85,
+   "behavioursNamed": {
+    "answers": 360,
+    "targets": 341,
+    "connections": 16,
+    "protocol": 3
+   }
+  },
+  "personalOnOffice": {
+   "marked": 707,
+   "looked": 360,
+   "ways": {
+    "shapley": {
+     "gone": 0.2897,
+     "unmarked": 0.6389,
+     "minutes": 360
+    },
+    "counterfactual": {
+     "gone": 0.2972,
+     "unmarked": 0.6472,
+     "minutes": 360
+    },
+    "shapley_background": {
+     "gone": 0.2839,
+     "unmarked": 0.6361,
+     "minutes": 360
+    },
+    "distance": {
+     "gone": 0.1689,
+     "unmarked": 0.4528,
+     "minutes": 360
+    },
+    "random_three": {
+     "gone": 0.0875,
+     "unmarked": 0.2192,
+     "minutes": 360
+    },
+    "behaviours": {
+     "gone": 0.5773,
+     "unmarked": 0.9972,
+     "minutes": 360
+    },
+    "random_inputs_as_many": {
+     "gone": 0.3365,
+     "unmarked": 0.7733,
+     "minutes": 360
+    },
+    "random_behaviours": {
+     "gone": 0.2585,
+     "unmarked": 0.5737,
+     "minutes": 360
+    },
+    "nearest": {
+     "gone": 1.4968,
+     "unmarked": 0.565,
+     "minutes": 354
+    }
+   },
+   "inputsBehindTheBehaviours": 9.8778,
+   "aClearSentence": {
+    "behaviours": 1.0,
+    "threeInputs": 0.9944
+   },
+   "shapleyIsTheBestThree": 0.5944,
+   "behavioursNamed": {
+    "targets": 306,
+    "volume": 190,
+    "answers": 185,
+    "connections": 39
+   }
+  },
+  "office-isolation-forest": {
+   "marked": 238,
+   "looked": 238,
+   "ways": {
+    "shapley": {
+     "gone": 0.4059,
+     "unmarked": 0.3193,
+     "minutes": 238
+    },
+    "counterfactual": {
+     "gone": 0.4294,
+     "unmarked": 0.4244,
+     "minutes": 238
+    },
+    "shapley_background": {
+     "gone": 0.4044,
+     "unmarked": 0.3193,
+     "minutes": 238
+    },
+    "distance": {
+     "gone": 0.1337,
+     "unmarked": 0.1933,
+     "minutes": 238
+    },
+    "random_three": {
+     "gone": 0.0919,
+     "unmarked": 0.0956,
+     "minutes": 238
+    },
+    "behaviours": {
+     "gone": 0.603,
+     "unmarked": 1.0,
+     "minutes": 238
+    },
+    "random_inputs_as_many": {
+     "gone": 0.3574,
+     "unmarked": 0.479,
+     "minutes": 238
+    },
+    "random_behaviours": {
+     "gone": 0.2856,
+     "unmarked": 0.4196,
+     "minutes": 238
+    },
+    "nearest": {
+     "gone": 1.1769,
+     "unmarked": 0.129,
+     "minutes": 217
+    }
+   },
+   "inputsBehindTheBehaviours": 10.0294,
+   "aClearSentence": {
+    "behaviours": 1.0,
+    "threeInputs": 1.0
+   },
+   "shapleyIsTheBestThree": 0.2185,
+   "behavioursNamed": {
+    "answers": 235,
+    "targets": 161,
+    "direction": 59,
+    "protocol": 10,
+    "volume": 6,
+    "connections": 5
+   }
+  },
+  "office-autoencoder": {
+   "marked": 193,
+   "looked": 193,
+   "ways": {
+    "shapley": {
+     "gone": 0.6295,
+     "unmarked": 0.5544,
+     "minutes": 193
+    },
+    "counterfactual": {
+     "gone": 0.7737,
+     "unmarked": 1.0,
+     "minutes": 193
+    },
+    "distance": {
+     "gone": 0.2562,
+     "unmarked": 0.0104,
+     "minutes": 193
+    },
+    "random_three": {
+     "gone": 0.1391,
+     "unmarked": 0.0389,
+     "minutes": 193
+    },
+    "behaviours": {
+     "gone": 0.8442,
+     "unmarked": 1.0,
+     "minutes": 193
+    },
+    "random_inputs_as_many": {
+     "gone": 0.4472,
+     "unmarked": 0.2806,
+     "minutes": 193
+    },
+    "random_behaviours": {
+     "gone": 0.367,
+     "unmarked": 0.3613,
+     "minutes": 193
+    }
+   },
+   "inputsBehindTheBehaviours": 11.0,
+   "aClearSentence": {
+    "behaviours": 1.0,
+    "threeInputs": 1.0
+   },
+   "shapleyIsTheBestThree": 0.0933,
+   "behavioursNamed": {
+    "answers": 193,
+    "targets": 193
+   }
+  },
+  "office-lightgbm": {
+   "marked": 381,
+   "looked": 360,
+   "ways": {
+    "shapley": {
+     "gone": 1.4645,
+     "unmarked": 1.0,
+     "minutes": 360
+    },
+    "counterfactual": {
+     "gone": 1.5008,
+     "unmarked": 1.0,
+     "minutes": 360
+    },
+    "shapley_background": {
+     "gone": 1.0926,
+     "unmarked": 0.7833,
+     "minutes": 360
+    },
+    "distance": {
+     "gone": -0.012,
+     "unmarked": 0.0083,
+     "minutes": 360
+    },
+    "random_three": {
+     "gone": 0.2155,
+     "unmarked": 0.1679,
+     "minutes": 360
+    },
+    "behaviours": {
+     "gone": 1.5935,
+     "unmarked": 1.0,
+     "minutes": 360
+    },
+    "random_inputs_as_many": {
+     "gone": 0.6446,
+     "unmarked": 0.5232,
+     "minutes": 360
+    },
+    "random_behaviours": {
+     "gone": 0.4786,
+     "unmarked": 0.3374,
+     "minutes": 360
+    },
+    "nearest": {
+     "gone": 3.0372,
+     "unmarked": 0.6676,
+     "minutes": 340
+    }
+   },
+   "inputsBehindTheBehaviours": 9.65,
+   "aClearSentence": {
+    "behaviours": 0.975,
+    "threeInputs": 0.975
+   },
+   "shapleyIsTheBestThree": 0.3278,
+   "behavioursNamed": {
+    "answers": 359,
+    "volume": 203,
+    "targets": 54,
+    "connections": 54,
+    "protocol": 22
+   }
+  },
+  "office-median": {
+   "marked": 181,
+   "looked": 181,
+   "ways": {
+    "shapley": {
+     "gone": 0.7704,
+     "unmarked": 1.0,
+     "minutes": 181
+    },
+    "counterfactual": {
+     "gone": 0.771,
+     "unmarked": 1.0,
+     "minutes": 181
+    },
+    "distance": {
+     "gone": 0.7098,
+     "unmarked": 0.9613,
+     "minutes": 181
+    },
+    "random_three": {
+     "gone": 0.1756,
+     "unmarked": 0.3011,
+     "minutes": 181
+    },
+    "behaviours": {
+     "gone": 0.8562,
+     "unmarked": 1.0,
+     "minutes": 181
+    },
+    "random_inputs_as_many": {
+     "gone": 0.4081,
+     "unmarked": 0.6334,
+     "minutes": 181
+    },
+    "random_behaviours": {
+     "gone": 0.4155,
+     "unmarked": 0.572,
+     "minutes": 181
+    }
+   },
+   "inputsBehindTheBehaviours": 6.7514,
+   "aClearSentence": {
+    "behaviours": 1.0,
+    "threeInputs": 1.0
+   },
+   "shapleyIsTheBestThree": 0.9171,
+   "behavioursNamed": {
+    "direction": 181,
+    "targets": 136,
+    "volume": 45
+   }
+  }
+ },
+ "note": "Seen data, to choose a way. No check is decided here."
+}

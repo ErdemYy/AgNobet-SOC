@@ -177,7 +177,7 @@ function Detail({ detail, labels }: { detail: InferenceDetail; labels: MlLabels 
           <div className="space-y-4">
             {detail.reason && (
               <p className="text-sm text-fg" data-testid="inference-reason" data-code={detail.reason}>
-                {labelFor(labels.reasons, detail.reason)}
+                {labelFor(labels.reasons, detail.reason, labels.unknownValue)}
               </p>
             )}
             <div>

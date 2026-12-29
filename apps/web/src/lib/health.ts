@@ -4,6 +4,8 @@
  * hardcoded: a missing, malformed or failed response is reported as such.
  */
 
+import { RESOURCE_STEPS, type ResourceState } from "./resource-state";
+
 export type ComponentState = "up" | "degraded" | "down" | "unknown" | "not_used";
 /**
  * `restricted`: the API and its store are ready, but the profile runs with declared design
@@ -31,6 +33,8 @@ export interface BackendHealth {
   warnings?: string[];
   /** Release version the API reports (single source: apps/web/package.json); null = the server could not tell. */
   version?: string | null;
+  /** How much room the computer has (Windows profile); absent when the server does not measure it. */
+  resources?: ResourceState;
 }
 
 export const INITIAL_HEALTH: BackendHealth = {
@@ -48,6 +52,7 @@ interface ReadyBody {
   restrictions?: string[];
   warnings?: string[];
   version?: string | null;
+  resources?: ResourceState;
 }
 
 /** MAJOR.MINOR.PATCH[-rc.N], the only release version shape the build accepts (deploy/professional-live/release_version.py). */
@@ -88,6 +93,12 @@ export function parseReadyBody(value: unknown): ReadyBody | null {
   if (value.version !== undefined) {
     if (value.version !== null && (typeof value.version !== "string" || !RELEASE_VERSION_RE.test(value.version))) return null;
     body.version = value.version;
+  }
+  if (value.resources !== undefined) {
+    const r = value.resources;
+    if (!isObject(r) || !RESOURCE_STEPS.includes(r.state as ResourceState["state"])
+      || (r.reason !== null && (typeof r.reason !== "string" || !RESTRICTION_RE.test(r.reason)))) return null;
+    body.resources = { state: r.state as ResourceState["state"], reason: r.reason as string | null };
   }
   return body;
 }
@@ -155,5 +166,6 @@ export async function probeBackend(baseUrl: string, options: ProbeOptions = {}):
   if (body.restrictions?.length) result.restrictions = body.restrictions;
   if (body.warnings?.length) result.warnings = body.warnings;
   if (body.version !== undefined) result.version = body.version;
+  if (body.resources) result.resources = body.resources;
   return result;
 }

@@ -1,6 +1,6 @@
 # Phase 5C-R4 — hedefli güvenlik sonuçları
 
-**Development Acceptance BLOCKED / Production NO-GO. CREDENTIAL ROTATION PENDING.** Canlı credential, PostgreSQL container veya veri volume’ü değiştirilmedi. [Tam kanıt envanteri](phase-5cr-r4-results.json), [çalıştırılabilir rotation ve cutover runbook’u](phase-5cr-r4-operations.md).
+**Development Acceptance BLOCKED / Production NO-GO. CREDENTIAL ROTATION PENDING.** Canlı credential, PostgreSQL container veya veri volume’ü değiştirilmedi. Tam kanıt envanteri, [çalıştırılabilir rotation ve cutover runbook’u](phase-5cr-r4-operations.md).
 
 ## Credential olayı
 

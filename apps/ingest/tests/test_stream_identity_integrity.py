@@ -63,7 +63,7 @@ class Store:
     begin_nested = begin
 
     async def execute(self, statement: Any) -> Any:
-        params = statement.compile(dialect=dialect()).params
+        params = statement.compile(dialect=dialect()).params  # type: ignore[no-untyped-call]
         if statement.is_select:
             ids = next(iter(params.values()))
             return SimpleNamespace(

@@ -1,0 +1,273 @@
+{
+ "schema": "agnobet-independent-plan-v1",
+ "id": "m14-independent-1",
+ "candidates": [
+  "lightgbm",
+  "isolation_forest",
+  "autoencoder"
+ ],
+ "references": {
+  "lightgbm": "target_count",
+  "isolation_forest": "robust",
+  "autoencoder": "robust",
+  "allOwn": [
+   "robust",
+   "linear_reconstruction"
+  ]
+ },
+ "seeds": [
+  20261224,
+  20261225,
+  20261226
+ ],
+ "inputs": [
+  "packets_per_second",
+  "ip_bytes_per_second",
+  "peak_second_packet_share",
+  "inbound_packet_share",
+  "inbound_byte_share",
+  "udp_packet_share",
+  "active_flows",
+  "new_flow_share",
+  "tcp_attempts_out",
+  "tcp_reset_packet_share",
+  "remote_hosts",
+  "remote_ports_contacted",
+  "remote_host_entropy_bits",
+  "attempts_answered_share_1m",
+  "attempts_out_unanswered_share",
+  "attempts_out_refused_share",
+  "syn_repeat_share",
+  "one_way_peer_share",
+  "attempt_targets_1m",
+  "long_flow_share",
+  "mean_ip_packet_bytes",
+  "top_remote_packet_share"
+ ],
+ "score": {
+  "meanOverSeconds": 60,
+  "leastWindows": 3
+ },
+ "lightgbm": "frozen in MASTER-13 with all five families; no fit, no new threshold; judged on the whole recording, compared on the test part of the others",
+ "own": {
+  "trainsOn": "the computer's earliest clean usable windows",
+  "leastWindows": 1000,
+  "mostWindows": 8640,
+  "shareOfCleanWindows": 0.3333,
+  "guardSeconds": 610,
+  "threshold": {
+   "blocks": 6,
+   "flagShare": 0.01,
+   "from": "training part only, each block by a model that did not see it"
+  },
+  "forest": {
+   "n_estimators": 100,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "bootstrap": false
+  },
+  "autoencoder": {
+   "hidden": [
+    12,
+    4,
+    12
+   ],
+   "activation": "tanh",
+   "solver": "adam",
+   "learningRate": 0.001,
+   "batch": 64,
+   "l2": 0.0001,
+   "maxEpochs": 400,
+   "patience": 15,
+   "validationShare": 0.15,
+   "purgeWindows": 61
+  }
+ },
+ "labels": {
+  "malicious": "a window with a packet of a flow the publisher calls malicious",
+  "benign": "every labelled packet benign, none unknown, none without a label",
+  "unknown": "counted, never benign, never judged",
+  "aScoreIsBenign": "when every window of its minute is benign",
+  "cleanTime": "benign windows at least 610 s away from a malicious one"
+ },
+ "episode": {
+  "joinSeconds": 60,
+  "noticedWindows": 3,
+  "sensitivity": [
+   1,
+   3,
+   6
+  ]
+ },
+ "rulesBeside": "an alert counts for an episode when its evidence overlaps it (kind to the rules); shadow and kept-back signals do not count",
+ "least": {
+  "windowsOfAClass": 30,
+  "episodes": 5,
+  "cleanHalfHours": 10,
+  "episodesInAGroup": 5
+ },
+ "coverageOfMaliciousWindows": 0.8,
+ "limits": {
+  "devices": 6,
+  "medianShare": 0.02,
+  "medianEpisodesPerHour": 2.0,
+  "spearman": 0.9,
+  "controlNoticedShare": 0.1,
+  "silentRuleNoticed": 0.8,
+  "silentRuleAlerts": 0.2
+ },
+ "conditions": {
+  "K1": "at least six independent computers; one source never meets it",
+  "K2": "marked share of clean scores <= 2 % and false alarms <= 2 an hour of clean time",
+  "K3": "rank agreement between seeds >= 0.90",
+  "K4": "needs other computers of the same source; null with one",
+  "K5": "at most 10 % of the clean half hours marked (K5b is the same here)",
+  "K6": "a kind of attack that the rules meet in <= 20 % of its episodes, noticed in >= 80 %",
+  "K7": "more episodes noticed than by the plain reference",
+  "A1": "autoencoder: more episodes than linear, not fewer than the forest",
+  "A2": "autoencoder: not more marked clean half hours than the forest",
+  "N1": "enough labelled windows, episodes and clean half hours (least)",
+  "N2": "enough malicious windows with a score (coverage)"
+ },
+ "everySeedMustMeetThem": true,
+ "evenIfItPasses": "no live use; more independent computers and the user's decision first",
+ "templateSha256": "44cd6974f1a3bbdae91154028f2ce5bf56789edd94f064e51cdf7c880ba8b194",
+ "source": {
+  "id": "ctu-sme-11-win7full-1",
+  "title": "CTU-SME-11 (1.0.0), Experiment-VM-Microsoft-Windows7full-1",
+  "publisher": "Bendl, \u0160., Valeros, V., Garcia, S. (2023), Stratosphere Laboratory, CTU Prague; Zenodo",
+  "url": "https://doi.org/10.5281/zenodo.7958259",
+  "accessed": "2026-12-27",
+  "licence": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "publisherFamilies": [
+   "ctu-sme-11"
+  ],
+  "vantage": "unknown",
+  "sourceJsonSha256": "6f7866ca896f8f8ece9be1d64e1bedacbf8dd83d56d32377eb9b726f502d444b"
+ },
+ "data": [
+  {
+   "name": "packets/01.pcap",
+   "bytes": 1149098125,
+   "sha256": "834c536ab41f2c8c1f093cfe9d1b6de802741cca0c02619af2b577fcfebf694d"
+  },
+  {
+   "name": "packets/02.pcap",
+   "bytes": 1418760627,
+   "sha256": "b9c1a2a34eaa2d5b1cb62adfd7f1c048ba46f6db5c3636ce01eaa9c136ff015c"
+  },
+  {
+   "name": "packets/03.pcap",
+   "bytes": 1090067337,
+   "sha256": "a0eb2aa3f854e90b8388c9a4798818fe14904e03a2a9e8d0815271338cdc2b01"
+  },
+  {
+   "name": "packets/04.pcap",
+   "bytes": 2217685822,
+   "sha256": "1262c728ede36de82d48710c68a7e7e5c1e552f051e30b69336a40eb1c00e4a1"
+  },
+  {
+   "name": "packets/05.pcap",
+   "bytes": 2878917625,
+   "sha256": "ca506fb9222a0924cd5b55d2f77ded3ae6782dcf2a988e7260613adb5c0d63be"
+  },
+  {
+   "name": "packets/06.pcap",
+   "bytes": 141576642,
+   "sha256": "1047f6c5c56b54c98c78236c6f67a7787c5f0a3e1f486c9b7ac9f4bc61722002"
+  },
+  {
+   "name": "packets/07.pcap",
+   "bytes": 76847279,
+   "sha256": "aeff97239ddd25f7c4262fd595fcffcc9a9d073d18581efd2f3c4216e8ae0c32"
+  },
+  {
+   "name": "labels/conn.log.labeled",
+   "bytes": 45627824,
+   "sha256": "7b83a14a6add3ad05718628737808948269db415cbb63e07aeb61df50673df92"
+  }
+ ],
+ "check": {
+  "schema": "agnobet-independent-check-v1",
+  "id": "ctu-sme-11-win7full-1",
+  "vantage": "unknown",
+  "verdict": "COMPATIBLE",
+  "problems": [],
+  "packets": {
+   "packets": 14832569,
+   "backwards": 0,
+   "shortFrames": 0,
+   "sent": 5756119,
+   "packets:benign": 12053935,
+   "received": 8717611,
+   "packets:unknown": 1609003,
+   "packets:malicious": 722719,
+   "packets:unmatched": 63
+  },
+  "packetsWithALabel": 1.0,
+  "windows": 51334,
+  "usable": 51324,
+  "usableByLabel": {
+   "benign": 11997,
+   "unknown": 2643,
+   "malicious": 36684
+  },
+  "notUsable": {
+   "partial_window": 2,
+   "flow_warmup": 3,
+   "ip_length_missing": 5
+  },
+  "notUsableByLabel": {
+   "benign": 5,
+   "malicious": 5
+  },
+  "clock": {
+   "flowsCompared": 49427,
+   "shiftSeconds": 0.0,
+   "agree": 1.0,
+   "why": null,
+   "labelledFlowsInTime": 86489,
+   "ofThemWithPackets": 86489
+  },
+  "note": "Compatible is not validated: no model has been asked."
+ },
+ "code": {
+  "independent_eval.py": "0652b54168e4c13c50697ecff8b65b2ebe004239efda2de5eb0d919bf33813fc",
+  "independent.py": "fc705ae1187fc3c66c9fd0ceba316fab67eacbec0813dff6e80f001fd028d9cb",
+  "three_models.py": "7012b56773474835b970f405074f97a23d325b3c3d36e0742a18a60f1d624574",
+  "deviation2.py": "517932b3bdfb51dd76294b72b338e1f0232038419792716751fcde86ca06af56",
+  "deviation.py": "f3602f0fba6aa1580779b2a8890788a7507e732b2104e775b147c31792f89c42",
+  "iot23.py": "8bbb5ffeffe329a5925f22840bd74070c74918b170f36a9f1ebbae0bf3aad58b",
+  "fast.py": "951dd08555ce67f8d79572cec6f3149ea8322f2402d401a409b259a930503de2",
+  "features2.py": "69df461baa0985bd16c39a4132deecb92da4a16de0bb7f5038eadecbe35399a2",
+  "features.py": "5f799a63e98ef7a96ea47fabe70c199b9f08181eaa1bf019018e7a4731eeb214",
+  "sensor.py": "f4653d6c8051eea8fc16d48b5286839197e2ca3a97b5a177962eb570e1e8aaba",
+  "ai_trial.py": "f8fd50b6b9045ea1f27bbaf6d02cd1901e30f0a10b370a73cb18d8508e8ddc0c",
+  "ai_trial_models.py": "02fd377e55a9d5df1d7386ea58a636175abb5cef64ac0aad352f9cfa61d4803a",
+  "ai_deviation.py": "4887586e7ae0268270da27fe57a2918e10efb69651a0596b837f75d8497b7bf1",
+  "ai_shadow_models.py": "134b6904ff1c8792098a2e5cec7b7fa3bbd5744d149373de201a69922470e243",
+  "live_ids.py": "ebdd7a3680f3e0924940266d820714e030f06e9b2af49ba04f8c18d8982a67cc",
+  "live_alerts.py": "2a7dcec480375d635832f1a2248f204532bcb8265d44251b502a586e42efa1b2",
+  "capture.py": "bcd02ae552540b44020d2c009a5d3d10354f14b3022b3bcf2715f475ef93294d"
+ },
+ "frozen": {
+  "20261224": {
+   "name": "lightgbm-without-none-20261224",
+   "sha256": "cddfdb73b8d9582b8482aa689e46beec73408c787f2461902947645950808f52",
+   "bytes": 286376,
+   "targetCountThreshold": 4.4362906116752745
+  },
+  "20261225": {
+   "name": "lightgbm-without-none-20261225",
+   "sha256": "387af202d8312ec9171623d6e25e7da030b236517c35797de6f0dde0b822c609",
+   "bytes": 238702,
+   "targetCountThreshold": 4.4362906116752745
+  },
+  "20261226": {
+   "name": "lightgbm-without-none-20261226",
+   "sha256": "87b77410ea3a5852a77089df89cd32867cd237b6ba1a4d37e3496441bad2e153",
+   "bytes": 207688,
+   "targetCountThreshold": 4.4362906116752745
+  }
+ }
+}

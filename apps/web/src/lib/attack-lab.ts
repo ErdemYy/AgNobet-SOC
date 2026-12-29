@@ -1,3 +1,5 @@
+import type { RequestFn } from "@/lib/api";
+import { sharedPoll } from "@/lib/shared-poll";
 import { isRec } from "@/lib/validate";
 
 /** Attack Test Lab (isolated loopback lab): scenarios, the running one and each scenario's last result. */
@@ -94,6 +96,12 @@ export function parseAttackLab(v: unknown): AttackLabStatus | null {
     summary: { scenarios: n(s.scenarios), run: n(s.run), attacksDetected: n(s.attacksDetected), attacksRun: n(s.attacksRun),
       falsePositives: typeof s.falsePositives === "number" ? s.falsePositives : null, extraDetections: n(s.extraDetections) } };
 }
+
+const lab = sharedPoll<AttackLabStatus>((request, signal) => request(ATTACK_LAB, { parse: parseAttackLab, signal }),
+  (s) => (s?.running ? 1_500 : 10_000));
+export const refreshLab = lab.refresh;
+/** The lab status, read once per tab for the panel and the session bar. */
+export const useLabStatus = (request: RequestFn, enabled = true) => lab.usePoll(request, enabled);
 
 /** Markdown validation report from the last result of every scenario (for the presentation). */
 export function reportMarkdown(status: AttackLabStatus, locale: "tr" | "en", names: Record<string, string>, now = new Date()): string {

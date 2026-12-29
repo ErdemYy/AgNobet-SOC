@@ -1,6 +1,6 @@
 # Phase 5C — Performans ve kapasite
 
-18 Kasım 2026; [ham ölçüm](phase-5c-performance.json). Windows 11 build 26300,
+18 Kasım 2026; ham ölçüm. Windows 11 build 26300,
 AMD Ryzen 7 7735HS (8 core/16 logical), Python 3.12.10. PostgreSQL yerel Docker,
 ayrı Phase 5C DB; Redis yalnız 17380, ayrı volume, AOF `appendfsync always`.
 Sürücü `scripts.phase5c_lab_audit`; yeni sentetik PCAP ve golden Zeek kaynakları.
@@ -26,10 +26,10 @@ DB fiziksel boyut artışı 712.704 byte. Bunlar yalnız worker veya container
 CPU/RSS değerleri değildir. Diğer doğrulama süreçleri de aynı host'ta çalıştı;
 izole veriler host kaynaklarının fiziksel olarak ayrıldığı anlamına gelmez.
 
-[Ayrı PostgreSQL process crash](phase-5c-postgres-crash.json): yeni bağımsız
+Ayrı PostgreSQL process crash: yeni bağımsız
 container'da SIGKILL sonrası commit edilmiş 1 probe kaydı korundu, uncommitted
 kayıt 0; yeniden doğrulanan erişim 8.124,797 ms. Bu application-wide RTO değildir.
-[Gerçek OS worker crash](phase-5c-worker-crash.json): hard exit 23 sonrası yeni
+Gerçek OS worker crash: hard exit 23 sonrası yeni
 worker process 1 pending kaydı tamamladı; 220 → 220 mantıksal gözlem, 0 duplicate.
 İlk benchmark'taki consumer nesnesi kurtarmasıyla ayrı kanıttır.
 

@@ -11,7 +11,7 @@ import { json, renderWithSession, stubFetch, type Route } from "@/test-utils";
 import { OverviewView } from "./overview-view";
 
 vi.mock("next/navigation", () => ({usePathname: () => "/overview"}));
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 function ui(overrides: Record<string,Route> = {}, locale: "tr" | "en" = "tr") {
   const fetch = stubFetch({
@@ -59,5 +59,12 @@ describe("SOC overview", () => {
     await waitFor(() => expect(screen.getByTestId("overview-signals")).toHaveTextContent(String(DETECTIONS.total)));
     expect(fetch.mock.calls.filter(([u]) => String(u).endsWith("/detections/summary"))).toHaveLength(2);
     expect(screen.getByText(en.soc.scope)).toBeInTheDocument();
+  });
+  it("says that the Windows edition has no indicators instead of counting zero of them", async () => {
+    vi.stubEnv("NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE", "1");
+    const fetch = ui();
+    expect(await screen.findByTestId("overview-intel-unsupported")).toHaveTextContent("Windows sürümünde yok");
+    expect(screen.queryByText(tr.soc.activeIndicators)).toBeNull();
+    expect(fetch.mock.calls.some(([u]) => String(u).includes("/intelligence"))).toBe(false);
   });
 });

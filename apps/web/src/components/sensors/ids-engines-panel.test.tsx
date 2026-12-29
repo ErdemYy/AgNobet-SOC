@@ -60,7 +60,7 @@ describe("IdsEnginesPanel", () => {
       "GET /api/v1/windows/ids/engines": () => json(200, health({ state: "unavailable", reason: "zeek_wsl_not_installed" })),
       "GET /api/v1/windows/ids/unified": () => json(200, unified([])),
     });
-    renderWithSession(<IdsEnginesPanel labels={T} never="—" />, "analyst", f as unknown as typeof fetch);
+    renderWithSession(<IdsEnginesPanel labels={T} source={tr.sensors.sourceHealth} never="—" />, "analyst", f as unknown as typeof fetch);
     expect(await screen.findByTestId("engine-zeek-state")).toHaveTextContent(T.states.unavailable);
     expect(screen.getByTestId("engine-zeek-reason")).toHaveTextContent(T.reasons.zeek_wsl_not_installed);
     expect(screen.getByTestId("engine-zeek-verified")).toHaveTextContent(T.notVerified);
@@ -78,7 +78,7 @@ describe("IdsEnginesPanel", () => {
         return json(200, { run_id: RUN, duplicate: true, added_events: 0, origin: "lab_simulation", liveCounted: false });
       },
     });
-    renderWithSession(<IdsEnginesPanel labels={T} never="—" />, "admin", f as unknown as typeof fetch);
+    renderWithSession(<IdsEnginesPanel labels={T} source={tr.sensors.sourceHealth} never="—" />, "admin", f as unknown as typeof fetch);
     expect(await screen.findByTestId("unified-records")).toHaveTextContent("24");
     expect(screen.getByTestId("unified-shared")).toHaveTextContent("6");
     expect(screen.getByTestId("unified-signals")).toHaveTextContent("3");

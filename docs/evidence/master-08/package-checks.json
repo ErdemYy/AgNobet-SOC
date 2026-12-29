@@ -1,0 +1,93 @@
+{
+ "schema": "agnobet-package-checks-v1",
+ "note": "The finished ZIP, unpacked into a new folder; a new profile for every check; constructed records only, no capture and no physical network.",
+ "archive": {
+  "name": "Agnobet-2.0.0-rc.7-Windows.zip",
+  "bytes": 107757752,
+  "sha256": "75e7693de3243be2e8904ea52dc6065c60eb1c0763fc761d104cdcfdc18eec64",
+  "sourceCommit": "d8c3ff25f05c14efebae5d6594d147ac063216fb"
+ },
+ "checks": [
+  {
+   "check": "touch",
+   "result": "PASS",
+   "seconds": 103
+  },
+  {
+   "check": "tablet",
+   "result": "PASS",
+   "seconds": 118,
+   "covered": [],
+   "trafficPageHeightAt820": 3850
+  },
+  {
+   "check": "restart",
+   "result": "PASS",
+   "seconds": 7
+  },
+  {
+   "check": "backend",
+   "result": "PASS",
+   "seconds": 25,
+   "checks": {
+    "scores": true,
+    "shadowSaysWhy": true,
+    "idleIsNotEmpty": true,
+    "roles": true,
+    "guards": true,
+    "switch": true,
+    "listNeedsSession": true,
+    "noModelRoute": true,
+    "close": true
+   },
+   "foreignHostOnWebPort": [
+    421,
+    421,
+    421
+   ]
+  },
+  {
+   "check": "smoke",
+   "result": "PASS",
+   "seconds": 13,
+   "earlier": "BLOCKED at its gate with less than 10 GiB free; passed after space was free, the condition was not changed"
+  },
+  {
+   "check": "synthetic",
+   "result": "PASS",
+   "seconds": 18,
+   "earlier": "BLOCKED at its gate with less than 10 GiB free; passed after space was free, the condition was not changed"
+  },
+  {
+   "check": "source",
+   "result": "PASS",
+   "seconds": 46
+  },
+  {
+   "check": "shadow",
+   "result": "PASS",
+   "seconds": 108
+  },
+  {
+   "check": "bridge",
+   "result": "PASS",
+   "seconds": 82
+  },
+  {
+   "check": "stops",
+   "result": "PASS",
+   "seconds": 95
+  },
+  {
+   "check": "entry",
+   "result": "PASS",
+   "seconds": 148
+  },
+  {
+   "check": "codes",
+   "result": "PASS",
+   "seconds": 209,
+   "pages": 148
+  }
+ ]
+}

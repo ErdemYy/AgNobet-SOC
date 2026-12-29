@@ -1,20 +1,24 @@
 "use client";
 
+import { formatTimestamp } from "@/lib/telemetry";
 import { useEffect, useState } from "react";
 import { useSession } from "@/components/auth/session-provider";
 import { Button, CONTROL, Chip, Notice } from "@/components/ui/primitives";
+import { EndReason } from "@/components/ui/end-reason";
 import { Distribution, MetricCard } from "@/components/ui/soc";
 import type { Locale } from "@/i18n/config";
-import { windowsLiveLabels, windowsState } from "@/i18n/windows-live";
+import { windowsLiveLabels, windowsState, windowsStates } from "@/i18n/windows-live";
 import { apiFailureCode, ignoreBody } from "@/lib/api";
+import { plainError } from "@/lib/error-messages";
 import { readDdosShadow, type CapacityTelemetry, type TargetWindow } from "@/lib/ddos-shadow";
+import { calmer } from "@/lib/resource-state";
 import { isRec } from "@/lib/validate";
 import { DdosShadowCard, TargetWindows } from "./ddos-shadow-card";
 
 const PATH = "/api/v1/windows/live";
 const SCOPE = {
-  live: ["Fiziksel bağdaştırıcı · yetkili canlı yakalama", "Physical adapter · authorised live capture"],
-  lab_live: ["İzole sanal laboratuvar · Npcap loopback · fiziksel ağ değil", "Isolated virtual lab · Npcap loopback · not a physical network"],
+  live: ["Gerçek ağ · yetkili izleme", "Live network · authorised monitoring"],
+  lab_live: ["Güvenli deneme · gerçek ağ değildir", "Safe test · not a real network"],
 } as const;
 type Packet = {
   id: number; time: string; source: string; destination: string; protocol: string;
@@ -63,11 +67,13 @@ export function LiveNetwork({ locale, research = false }: {locale: Locale; resea
     const stop = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     async function poll() {
-      const result = await request(PATH, {parse, signal: stop.signal});
-      if (stop.signal.aborted) return;
-      if (result.ok) setData(result.data);
-      setPollFailed(!result.ok);
-      timer = setTimeout(() => void poll(), 1000);
+      if (!document.hidden) {
+        const result = await request(PATH, {parse, signal: stop.signal});
+        if (stop.signal.aborted) return;
+        if (result.ok) setData(result.data);
+        setPollFailed(!result.ok);
+      }
+      timer = setTimeout(() => void poll(), calmer(1000));
     }
     void poll();
     return () => { stop.abort(); clearTimeout(timer); };
@@ -110,14 +116,14 @@ export function LiveNetwork({ locale, research = false }: {locale: Locale; resea
   </div>;
   return <div className="mt-6 space-y-6">
     <section className="soc-panel card-surface space-y-4">
-      <div className="soc-panel-heading"><h2 data-testid="capture-title">{data?.captureSource === "lab_live" ? (locale === "tr" ? "SANAL LAB" : "VIRTUAL LAB") : "LIVE"} · {t.status}</h2><span className="font-mono text-sm" data-testid="capture-state" data-state={data?.state}>
+      <div className="soc-panel-heading"><h2 data-testid="capture-title">{data?.captureSource === "lab_live" ? (locale === "tr" ? "Güvenli deneme" : "Safe test") : "LIVE"} · {t.status}</h2><span className="font-mono text-sm" data-testid="capture-state" data-state={data?.state}>
         {data ? windowsState(locale, data.state) : labels.loading}
       </span></div>
       <p className="text-sm text-muted" data-testid="capture-dependency" data-dependency={data?.dependency ?? "checking"}>{t.dependency} · {windowsState(locale, data?.dependency ?? "checking")}</p>
       {data?.captureSource && <p className="text-sm" data-testid="capture-scope" data-source={data.captureSource}>
         <Chip tone={data.captureSource === "live" ? "primary" : "muted"}>{SCOPE[data.captureSource][locale === "tr" ? 0 : 1]}</Chip>
       </p>}
-      {data?.reason && <p className="text-sm text-muted">{windowsState(locale, data.reason)}</p>}
+      {data?.reason && <p className="text-sm text-muted"><EndReason code={data.reason} locale={locale} /></p>}
       <p className="text-sm text-muted">{t.restriction}</p>
       {isAdmin ? <>
         <label className="block max-w-xl text-sm">{t.adapter}
@@ -135,7 +141,7 @@ export function LiveNetwork({ locale, research = false }: {locale: Locale; resea
           <Button disabled={working} onClick={() => void action("shutdown")}>{t.shutdown}</Button>
         </div>
       </> : <p className="text-sm text-muted">{t.admin}</p>}
-      {(error || pollFailed) && <Notice tone="warning">{error ? windowsState(locale, error) : labels.unavailable}</Notice>}
+      {(error || pollFailed) && <Notice tone="warning">{error ? plainError(locale, error, windowsStates(locale)) : labels.unavailable}</Notice>}
     </section>
     {data && !pollFailed && <>
       <div className="soc-metric-grid">
@@ -170,7 +176,7 @@ export function LiveNetwork({ locale, research = false }: {locale: Locale; resea
               <dd>{data.featureBreakdown.vectorsPerSecond.toLocaleString(locale, {maximumFractionDigits: 4})}</dd>
             </div>}
             {data.featureTelemetry && <div className="soc-system-row">
-              <dt>{locale === "tr" ? "Yakalama sınırı · bırakılan etkin akış · ortalama işlem" : "Snaplen · discarded active flows · mean processing"}</dt>
+              <dt>{locale === "tr" ? "İzleme sınırı · bırakılan etkin akış · ortalama işlem" : "Snaplen · discarded active flows · mean processing"}</dt>
               <dd>{data.featureTelemetry.snaplenBytes} B · {data.featureTelemetry.discardedActiveFlows}
                 {" · "}{data.featureTelemetry.meanMs ?? "—"} ms</dd>
             </div>}
@@ -178,9 +184,9 @@ export function LiveNetwork({ locale, research = false }: {locale: Locale; resea
           {data.featureBreakdown && <details className="text-sm">
             <summary className="cursor-pointer">{locale === "tr" ? "Akış kapanış ve çekimserlik nedenleri" : "Flow closure and abstention reasons"}</summary>
             <dl>{Object.entries({...data.featureBreakdown.completeReasons, ...data.featureBreakdown.abstentionReasons}).map(([reason, count]) =>
-              <div className="soc-system-row" key={reason}><dt className="wrap-anywhere font-mono">{reason}</dt><dd>{n(count)}</dd></div>)}</dl>
+              <div className="soc-system-row" key={reason}><dt className="wrap-anywhere" data-code={reason}>{windowsState(locale, reason)}</dt><dd>{n(count)}</dd></div>)}</dl>
           </details>}
-          {data.flowFeatures.error && <Notice tone="warning">{windowsState(locale, data.flowFeatures.error)}</Notice>}
+          {data.flowFeatures.error && <Notice tone="warning">{plainError(locale, data.flowFeatures.error, windowsStates(locale))}</Notice>}
         </section>
       )}
       <section className="soc-panel card-surface"><div className="soc-panel-heading"><h2>{t.protocols}</h2></div>
@@ -192,15 +198,15 @@ export function LiveNetwork({ locale, research = false }: {locale: Locale; resea
         <div className="soc-panel-heading"><h2>{t.observations} · #{selected.id}</h2></div>
         <dl className="text-sm">{[
           [t.source, endpoint(selected.source, selected.sourcePort)], [t.destination, endpoint(selected.destination, selected.destinationPort)],
-          [t.time, selected.time], [t.protocol, selected.protocol], [t.size, n(selected.wireBytes)],
+          [t.time, formatTimestamp(selected.time)], [t.protocol, selected.protocol], [t.size, n(selected.wireBytes)],
         ].map(([k, v]) => <div className="soc-system-row" key={k}><dt>{k}</dt><dd className="break-all font-mono">{v}</dd></div>)}</dl>
         {selected.flow && <div className="mt-4" data-testid="capture-flow-counters">
           <p className="text-sm text-muted">{locale === "tr"
             ? "Başlık temelli çift yönlü sayaçlar · yön, ilk gözlem sırasına göre. Servis ve TCP durum doğrulaması mevcut değil."
             : "Bidirectional header counters · direction follows first observation. Service and TCP state verification are unavailable."}</p>
           <dl className="mt-2 text-sm">{[
-            [locale === "tr" ? "İlk görülen uç" : "First observed endpoint", endpoint(...selected.flow.origin)],
-            [locale === "tr" ? "Diğer uç" : "Peer endpoint", endpoint(...selected.flow.responder)],
+            [locale === "tr" ? "İlk görülen adres" : "First observed address", endpoint(...selected.flow.origin)],
+            [locale === "tr" ? "Diğer adres" : "Peer address", endpoint(...selected.flow.responder)],
             [locale === "tr" ? "Gözlem süresi" : "Observed duration", `${selected.flow.durationSeconds.toLocaleString(locale, {maximumFractionDigits: 6})} s`],
             [locale === "tr" ? "Paketler · gidiş / dönüş" : "Packets · forward / reverse", `${n(selected.flow.originPackets)} / ${n(selected.flow.responsePackets)}`],
             [locale === "tr" ? "IP bayt · gidiş / dönüş" : "IP bytes · forward / reverse",
@@ -230,7 +236,7 @@ function PacketTable({ rows, title, empty, locale, select }: {
     {rows.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm">
       <thead><tr>{[t.time, t.source, t.destination, t.protocol, t.size].map(value => <th className="px-2 py-2" key={value}>{value}</th>)}</tr></thead>
       <tbody>{rows.map(row => <tr key={row.id} className="border-t border-line font-mono text-xs">
-        <td className="whitespace-nowrap px-2 py-2"><button className="text-primary underline" type="button" onClick={() => select(row)}>{row.time}</button></td>
+        <td className="whitespace-nowrap px-2 py-2"><button className="text-primary underline" type="button" onClick={() => select(row)}>{formatTimestamp(row.time)}</button></td>
         <td className="whitespace-nowrap px-2">{endpoint(row.source, row.sourcePort)}</td>
         <td className="whitespace-nowrap px-2">{endpoint(row.destination, row.destinationPort)}</td>
         <td className="px-2">{row.protocol}</td><td className="px-2">{row.wireBytes.toLocaleString(locale)}</td>

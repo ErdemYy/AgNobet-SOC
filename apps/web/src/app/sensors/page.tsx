@@ -10,12 +10,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SensorsPage() {
-  const t = getDictionary(await getLocale()).sensors;
+  const locale = await getLocale();
+  const t = getDictionary(locale).sensors;
   return (
     <ProtectedFrame path="/sensors">
-      <PageHeading eyebrowIndex={t.eyebrow} eyebrow={t.eyebrowLabel} title={t.title} lead={t.lead} />
+      <PageHeading title={t.title} lead={t.lead} />
       <div className="mt-10">
-        <SensorsView labels={t} />
+        <SensorsView labels={t} locale={locale} />
       </div>
     </ProtectedFrame>
   );

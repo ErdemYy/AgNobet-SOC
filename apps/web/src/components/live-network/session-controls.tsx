@@ -1,13 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useState, type ReactNode } from "react";
 import { useSession } from "@/components/auth/session-provider";
+import { Fold, useCompact } from "@/components/ui/fold";
 import { Button, CONTROL, Chip, Notice } from "@/components/ui/primitives";
+import { akisLabels } from "@/i18n/akis";
+import type { Locale } from "@/i18n/config";
 import type { LiveNetworkLabels } from "@/i18n/live-network";
 import { apiFailureCode, ignoreBody } from "@/lib/api";
 import { ATTESTATIONS, AUTH_DEFAULT_MINUTES, AUTH_MAX_MINUTES, LIVE_BASE, SETTING_ACKNOWLEDGEMENTS, type AdapterRow,
   type Attestation, type AuthorizationBody, type LiveSnapshot } from "@/lib/live-network";
+import { plainError } from "@/lib/error-messages";
+import { useStop } from "@/lib/stop-session";
 import { isRec } from "@/lib/validate";
+import { StopButton, StopNotice } from "./stop-control";
 
 const CONSENTS = "/api/v1/windows/live/consents";
 const parseToken = (raw: unknown) => isRec(raw) && typeof raw.token === "string" && typeof raw.id === "string"
@@ -24,7 +31,7 @@ const STARTABLE = new Set(["network_authorization_required", "network_authorizat
  * Capture Session Controls. Every decision shown here comes from the API (`adapters[].decision`); the buttons only
  * reflect it. Tokens live in memory for one start and are never displayed or stored.
  */
-export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | null; t: LiveNetworkLabels; onChanged: () => void }) {
+export function SessionControls({ snap, t, locale, onChanged }: { snap: LiveSnapshot | null; t: LiveNetworkLabels; locale: Locale; onChanged: () => void }) {
   const c = t.controls;
   const { request, isAdmin } = useSession();
   const [selected, setSelected] = useState("");
@@ -36,12 +43,13 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
     { scopeKind: "own_home_network", scope: "", durationMinutes: AUTH_DEFAULT_MINUTES });
   const [attested, setAttested] = useState<Record<Attestation, boolean>>(NO_ATTESTATION);
   const [acks, setAcks] = useState<Record<string, boolean>>(NO_ACK);
-  const p = t.physical;
+  const p = t.physical, a = akisLabels[locale].setup;
   const accepted = snap?.authorization.physicalLive === "ACCEPTED";
   const allAttested = ATTESTATIONS.every(a => attested[a]);
-  const activeAuths = snap?.authorization.authorizations ?? [];
 
   const running = ["starting", "running", "stopping"].includes(snap?.session.state ?? "");
+  const compact = useCompact();
+  const stop = useStop("capture", request, snap ? running : null);
   const adapter: AdapterRow | undefined = snap?.adapters.find(a => a.id === selected);
   const decision = adapter?.decision;
 
@@ -86,103 +94,145 @@ export function SessionControls({ snap, t, onChanged }: { snap: LiveSnapshot | n
     } finally { setWorking(false); onChanged(); }
   }
 
-  if (!isAdmin) return <section className="lns-panel" aria-labelledby="lns-controls"><h2 id="lns-controls" className="lns-h2">{c.title}</h2>
+  if (!isAdmin) return <section className="ak-setup" aria-label={c.title} data-testid="session-controls-readonly">
     <p className="lns-muted">{c.analyst}</p><p className="lns-muted">{c.payload}</p></section>;
 
-  return <section className="lns-panel space-y-4" aria-labelledby="lns-controls" data-testid="session-controls">
-    <div className="lns-panel-head"><h2 id="lns-controls" className="lns-h2">{c.title}</h2>
-      <Chip tone={snap?.authorization.physicalLive === "ACCEPTED" ? "success" : "warning"} testId="physical-live-state"
-        data={snap?.authorization.physicalLive ?? "unknown"}>{snap?.authorization.physicalLive === "ACCEPTED" ? "PHYSICAL · ACCEPTED" : "PHYSICAL · BLOCKED"}</Chip></div>
-    <p className="lns-muted text-xs">{c.payload}</p>
+  const step = (id: "allow" | "adapter" | "time" | "confirm", n: number, done: boolean, children: ReactNode) =>
+    <li className="ak-step" data-done={done || undefined} data-step={id}><h3><span aria-hidden>{n}</span>{a.steps[id]}</h3><div>{children}</div></li>;
+  const physical = adapter?.kind === "physical", isolated = adapter?.kind === "isolated_lab";
 
-    <div className="space-y-2 rounded border p-3" data-testid="physical-setting" data-enabled={accepted}>
-      <div className="lns-panel-head"><p className="lns-label">{p.settingTitle}</p>
-        <Chip tone={accepted ? "success" : "warning"}>{accepted ? p.settingOn : p.settingOff}</Chip></div>
-      <p className="text-sm">{p.settingWhat}</p>
-      <p className="lns-muted text-xs">{p.settingNoCapture}</p>
-      {accepted ? <>
-        <Button variant="danger" disabled={working} data-testid="physical-disable"
-          onClick={() => void run(() => request(`${LIVE_BASE}/settings/physical`, { method: "POST", parse: parseSetting, body: { enabled: false } }),
-            () => setAcks(NO_ACK))}>{p.disable}</Button>
-        <p className="lns-muted text-xs">{p.disableNote}</p>
-      </> : <fieldset className="space-y-1" disabled={working}>
-        {SETTING_ACKNOWLEDGEMENTS.map(a => <label key={a} className="flex items-start gap-2 text-sm">
-          <input type="checkbox" data-testid={`ack-${a}`} checked={acks[a] ?? false} onChange={e => setAcks(s => ({ ...s, [a]: e.target.checked }))} />{p.acks[a]}</label>)}
-        <Button disabled={working || !SETTING_ACKNOWLEDGEMENTS.every(a => acks[a])} data-testid="physical-enable"
-          onClick={() => void run(() => request(`${LIVE_BASE}/settings/physical`, { method: "POST", parse: parseSetting,
-            body: { enabled: true, acknowledgements: Object.fromEntries(SETTING_ACKNOWLEDGEMENTS.map(a => [a, true])) } }),
-            () => setAcks(NO_ACK))}>{p.enable}</Button>
-      </fieldset>}
-    </div>
+  return <section className="ak-setup" aria-label={c.title} data-testid="session-controls">
+    <p className="lns-muted">{a.lead}</p>
+    {(running || stop.phase !== "idle") && <div className="ak-setup-running">
+      <StopButton stop={stop} label={c.stop} locale={locale} testId="stop-capture" disabled={!running || working}
+        serverStopping={snap?.session.state === "stopping"} onDone={onChanged} />
+      {!compact && <StopNotice stop={stop} known={snap !== null} locale={locale} testId="stop-capture-note" />}</div>}
 
-    <div className="flex flex-wrap gap-2">
-      <Button disabled={running || working} onClick={() => void run(() => request(`${LIVE_BASE}/adapters/refresh`, { method: "POST", body: {}, parse: ignoreBody }))}
-        data-testid="refresh-adapters">{c.refresh}</Button>
-      <Button variant="danger" disabled={!running || working} data-testid="stop-capture"
-        onClick={() => void run(() => request(`${LIVE_BASE}/session/stop`, { method: "POST", body: {}, parse: ignoreBody }))}>{c.stop}</Button>
-    </div>
-    <p className="lns-muted text-xs">{c.refreshNote}</p>
+    <ol className="ak-steps">
+      {step("allow", 1, accepted, <div data-testid="physical-setting" data-enabled={accepted}>
+        <p><Chip tone={accepted ? "success" : "warning"} testId="physical-live-state" data={snap?.authorization.physicalLive ?? "unknown"}>{accepted ? p.settingOn : p.settingOff}</Chip>
+          {" "}{accepted ? a.allowOn : a.allowOff}</p>
+        <Fold title={a.allowMore} open={!!snap && !accepted}>
+          <p className="text-sm">{p.settingWhat}</p>
+          <p className="lns-muted text-sm">{p.settingNoCapture}</p>
+          {accepted ? <>
+            <Button variant="danger" disabled={working} data-testid="physical-disable"
+              onClick={() => void run(() => request(`${LIVE_BASE}/settings/physical`, { method: "POST", parse: parseSetting, body: { enabled: false } }),
+                () => setAcks(NO_ACK))}>{p.disable}</Button>
+            <p className="lns-muted text-sm">{p.disableNote}</p>
+          </> : <fieldset className="ak-checks" disabled={working}>
+            {SETTING_ACKNOWLEDGEMENTS.map(k => <label key={k}>
+              <input type="checkbox" data-testid={`ack-${k}`} checked={acks[k] ?? false} onChange={e => setAcks(s => ({ ...s, [k]: e.target.checked }))} /><span>{p.acks[k]}</span></label>)}
+            <Button disabled={working || !SETTING_ACKNOWLEDGEMENTS.every(k => acks[k])} data-testid="physical-enable"
+              onClick={() => void run(() => request(`${LIVE_BASE}/settings/physical`, { method: "POST", parse: parseSetting,
+                body: { enabled: true, acknowledgements: Object.fromEntries(SETTING_ACKNOWLEDGEMENTS.map(k => [k, true])) } }),
+                () => setAcks(NO_ACK))}>{p.enable}</Button>
+          </fieldset>}
+        </Fold>
+        <ActiveAuthorizations snap={snap} t={t} locale={locale} onChanged={onChanged} />
+      </div>)}
 
-    {activeAuths.length > 0 && <div className="space-y-1" data-testid="active-authorizations">
-      <p className="lns-label">{p.activeAuths}</p>
-      <ul className="space-y-1">{activeAuths.map(a => <li key={a.id} className="flex flex-wrap items-center gap-2 text-sm" data-testid="authorization-row">
-        <Chip tone="primary">{c.category[a.networkCategory] ?? a.networkCategory} · {a.networkTag}</Chip>
-        <span className="lns-muted">{a.used ? p.used : p.unused} · {p.expires} {a.expiresAt.slice(11, 19)}</span>
-        <Button variant="danger" disabled={working} data-testid="revoke-authorization"
-          onClick={() => void run(() => request(`${LIVE_BASE}/authorizations/${encodeURIComponent(a.id)}/revoke`, { method: "POST", body: {}, parse: ignoreBody }),
-          )}>{p.revoke}</Button></li>)}</ul>
-    </div>}
+      {step("adapter", 2, !!adapter, <>
+        <p className="text-sm">{a.adapterLead}</p>
+        <fieldset disabled={running || working}>
+          <legend className="sr-only">{c.adapters}</legend>
+          {!snap?.adapters.length ? <p className="lns-muted text-sm" data-testid="no-adapter" data-dependency={snap?.session.dependency ?? ""}>
+            {snap?.session.dependency ? plainError(locale, snap.session.dependency, { ...t.errors, other: a.listFailed }) : a.listUnread}</p> :
+            snap.adapters.map(x => <label key={x.id} className={`lns-adapter ${selected === x.id ? "is-selected" : ""}`} data-testid={`adapter-${x.kind}`}>
+              <input type="radio" name="lns-adapter" value={x.id} checked={selected === x.id} onChange={() => { setSelected(x.id); setAttested(NO_ATTESTATION); setError(""); }} />
+              <span className="min-w-0 flex-1"><span className="block font-medium">{x.name}</span>
+                <span className="lns-muted text-sm">{[x.kind === "isolated_lab" ? c.lab : c.physical, x.ready ? c.ready : c.notReady,
+                  x.network ? `${c.category[x.network.category] ?? t.unknown}${x.network.tag ? ` · ${x.network.tag}` : ""}` : ""].filter(Boolean).join(" · ")}</span></span>
+            </label>)}
+        </fieldset>
+        <Button disabled={running || working} onClick={() => void run(() => request(`${LIVE_BASE}/adapters/refresh`, { method: "POST", body: {}, parse: ignoreBody }))}
+          data-testid="refresh-adapters">{snap?.adapters.length ? a.again : a.findAdapters}</Button>
+        <p className="lns-muted text-sm">{a.findNote}</p>
+        {adapter && decision && <div data-testid="start-gates" data-allowed={decision.allowed}>
+          {decision.allowed ? <p className="lns-gate is-pass">✓ {c.allowed}</p> :
+            <ul>{decision.reasons.map(r => physical && STARTABLE.has(r)
+              // What the last step asks for is not a fault: it is said, but not as a failure.
+              ? <li key={r} className="lns-gate" data-reason={r} data-next>→ {a.nextStep}</li>
+              : <li key={r} className="lns-gate is-fail" data-reason={r}>✕ {t.reasons[r] ?? t.notAllowed}</li>)}</ul>}
+          {physical && decision.reasons.includes("physical_live_not_accepted") && <Notice tone="warning">{c.physicalBlocked}</Notice>}
+        </div>}
+      </>)}
 
-    <fieldset className="space-y-2" disabled={running || working}>
-      <legend className="lns-label">{c.adapters}</legend>
-      {!snap?.adapters.length ? <p className="lns-empty" data-testid="no-adapter" data-dependency={snap?.session.dependency ?? ""}>
-        {t.errors[snap?.session.dependency ?? ""] ?? t.empty.noAdapter}</p> :
-        snap.adapters.map(a => <label key={a.id} className={`lns-adapter ${selected === a.id ? "is-selected" : ""}`} data-testid={`adapter-${a.kind}`}>
-          <input type="radio" name="lns-adapter" value={a.id} checked={selected === a.id} onChange={() => { setSelected(a.id); setError(""); }} />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate font-medium">{a.name}</span>
-            <span className="flex flex-wrap gap-1 pt-1">
-              <Chip tone={a.kind === "isolated_lab" ? "muted" : "primary"}>{a.kind === "isolated_lab" ? c.lab : c.physical}</Chip>
-              <Chip tone={a.ready ? "success" : "muted"}>{a.ready ? c.ready : c.notReady}</Chip>
-              {a.network && <Chip tone={a.network.category === "Private" ? "muted" : "warning"}>
-                {c.category[a.network.category] ?? a.network.category}{a.network.tag ? ` · ${a.network.tag}` : ""}</Chip>}
-            </span>
-          </span>
-        </label>)}
-    </fieldset>
+      {step("time", 3, !!adapter, <>
+        {isolated && <label className="block text-sm">{c.labScope}<input className={CONTROL} value={labScope} maxLength={200} onChange={e => setLabScope(e.target.value)} /></label>}
+        {isolated ? <label className="block text-sm">{c.minutes}<select className={CONTROL} value={minutes} onChange={e => setMinutes(Number(e.target.value))}>
+            {[5, 10, 20, 30].map(m => <option key={m} value={m}>{m}</option>)}</select></label>
+          : <label className="block text-sm">{p.authMinutes}<select className={CONTROL} value={auth.durationMinutes} disabled={!physical || running} data-testid="auth-minutes"
+              onChange={e => setAuth(s => ({ ...s, durationMinutes: Number(e.target.value) }))}>
+              {DURATIONS.map(m => <option key={m} value={m}>{m}</option>)}</select></label>}
+        <p className="lns-muted text-sm">{a.timeLead}</p>
+      </>)}
 
-    {adapter && decision && <div className="space-y-2" data-testid="start-gates" data-allowed={decision.allowed}>
-      <p className="lns-label">{c.gates}</p>
-      {decision.allowed ? <p className="lns-gate is-pass">✓ {c.allowed}</p> :
-        <ul className="space-y-1">{decision.reasons.map(r => <li key={r} className="lns-gate is-fail" data-reason={r}>✕ {t.reasons[r] ?? r}</li>)}</ul>}
-      {adapter.kind === "physical" && decision.reasons.includes("physical_live_not_accepted") &&
-        <Notice tone="warning">{c.physicalBlocked}</Notice>}
-    </div>}
+      {step("confirm", 4, physical && allAttested, <>
+        {isolated && !running && <Button variant="primary" disabled={working || !labScope.trim() || !snap?.authorization.canStart || !adapter.ready || !decision?.allowed} data-testid="start-lab"
+          onClick={() => void startLab(adapter.id)}>{c.startLab}</Button>}
+        {physical && !running && <div data-testid="physical-authorization">
+          {/* One tick by the user covers the six statements, all shown; the server still records each of them. */}
+          <label className="ak-attest" data-testid="attestations">
+            <input type="checkbox" data-testid="attest-all" checked={allAttested}
+              onChange={e => setAttested(Object.fromEntries(ATTESTATIONS.map(k => [k, e.target.checked])) as Record<Attestation, boolean>)} />
+            <span><span className="block font-medium">{p.attestAll}</span>
+              <ul>{ATTESTATIONS.map(k => <li key={k}>{p.attestations[k]}</li>)}</ul></span>
+          </label>
+          <Button variant="primary" disabled={working || !allAttested || !snap?.authorization.canStart || !accepted || !adapter.ready
+            || snap.authorization.npcap !== "PASS" || !decision || decision.kind !== "physical"
+            || (!decision.allowed && !decision.reasons.length) || decision.reasons.some(r => !STARTABLE.has(r))}
+            data-testid="start-physical" onClick={() => void startPhysical(adapter.id)}>{c.startPhysical}</Button>
+        </div>}
+        <p className="lns-muted text-sm">{p.startNote} {c.payload}</p>
+      </>)}
+    </ol>
 
-    {adapter?.kind === "isolated_lab" && !running && <div className="space-y-2">
-      <label className="block text-sm">{c.labScope}<input className={CONTROL} value={labScope} maxLength={200} onChange={e => setLabScope(e.target.value)} /></label>
-      <label className="block text-sm">{c.minutes}<select className={CONTROL} value={minutes} onChange={e => setMinutes(Number(e.target.value))}>
-        {[5, 10, 20, 30].map(m => <option key={m} value={m}>{m}</option>)}</select></label>
-      <Button variant="primary" disabled={working || !labScope.trim()} data-testid="start-lab"
-        onClick={() => void startLab(adapter.id)}>{c.startLab}</Button>
-    </div>}
-
-    {adapter?.kind === "physical" && !running && <div className="space-y-3" data-testid="physical-authorization">
-      <p className="lns-label">{p.wizardTitle}</p>
-      <label className="block text-sm">{p.authMinutes}<select className={CONTROL} value={auth.durationMinutes} data-testid="auth-minutes"
-        onChange={e => setAuth(s => ({ ...s, durationMinutes: Number(e.target.value) }))}>
-        {DURATIONS.map(m => <option key={m} value={m}>{m}</option>)}</select></label>
-      {/* One tick by the user covers the six statements, all shown; the server still records each of them. */}
-      <label className="flex items-start gap-2 rounded border p-3 text-sm" data-testid="attestations">
-        <input type="checkbox" data-testid="attest-all" checked={allAttested}
-          onChange={e => setAttested(Object.fromEntries(ATTESTATIONS.map(a => [a, e.target.checked])) as Record<Attestation, boolean>)} />
-        <span><span className="block font-medium">{p.attestAll}</span>
-          <ul className="lns-muted mt-1 list-disc space-y-0.5 pl-4 text-xs">{ATTESTATIONS.map(a => <li key={a}>{p.attestations[a]}</li>)}</ul></span>
-      </label>
-      <Button variant="primary" disabled={working || !allAttested || (decision?.reasons ?? []).some(r => !STARTABLE.has(r))}
-        data-testid="start-physical" onClick={() => void startPhysical(adapter.id)}>{c.startPhysical}</Button>
-    </div>}
-
-    {error && <Notice tone="warning"><span data-testid="control-error" data-code={error}>{t.errors[error] ?? error}</span></Notice>}
+    {error && <Notice tone="warning"><span data-testid="control-error" data-code={error}>{plainError(locale, error, t.errors)}</span></Notice>}
+    <p className="text-sm"><Link className="cc-link" href="/live/lab">{a.testLink}</Link></p>
   </section>;
+}
+
+/** The permissions that are in force, each with its way back. Revoking one ends the session that uses it. */
+function ActiveAuthorizations({ snap, t, locale, onChanged }: { snap: LiveSnapshot | null; t: LiveNetworkLabels; locale: Locale; onChanged: () => void }) {
+  const { request } = useSession();
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState("");
+  const rows = snap?.authorization.authorizations ?? [], p = t.physical;
+  async function revoke(id: string) {
+    setWorking(true); setError("");
+    const res = await request(`${LIVE_BASE}/authorizations/${encodeURIComponent(id)}/revoke`, { method: "POST", body: {}, parse: ignoreBody });
+    if (!res.ok) setError(apiFailureCode(res.failure));
+    setWorking(false); onChanged();
+  }
+  if (!rows.length) return null;
+  return <div data-testid="active-authorizations">
+    <p className="text-sm">{p.activeAuths}</p>
+    <ul>{rows.map(x => <li key={x.id} className="flex flex-wrap items-center gap-2 text-sm" data-testid="authorization-row">
+      <span>{t.controls.category[x.networkCategory] ?? t.unknown} · {x.networkTag}</span>
+      <span className="lns-muted">{x.used ? p.used : p.unused} · {p.expires} <time dateTime={x.expiresAt}>{new Date(x.expiresAt).toLocaleTimeString(locale)}</time></span>
+      <Button variant="danger" disabled={working} data-testid="revoke-authorization" onClick={() => void revoke(x.id)}>{p.revoke}</Button></li>)}</ul>
+    {error && <Notice tone="warning"><span data-testid="revoke-error" data-code={error}>{plainError(locale, error, t.errors)}</span></Notice>}
+  </div>;
+}
+
+/** Beside a running session on the real network: what was allowed, and the two ways to take it back. */
+export function SessionPermission({ snap, t, locale, onChanged }: { snap: LiveSnapshot; t: LiveNetworkLabels; locale: Locale; onChanged: () => void }) {
+  const { request, isAdmin } = useSession();
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState("");
+  const p = t.physical, live = snap.session.captureSource === "live" && ["starting", "running", "stopping"].includes(snap.session.state);
+  if (!isAdmin || (!live && !snap.authorization.authorizations?.length)) return null;
+  async function off() {
+    setWorking(true); setError("");
+    const res = await request(`${LIVE_BASE}/settings/physical`, { method: "POST", parse: parseSetting, body: { enabled: false } });
+    if (!res.ok) setError(apiFailureCode(res.failure));
+    setWorking(false); onChanged();
+  }
+  return <Fold title={akisLabels[locale].setup.permission} testId="session-permission" open className="ak-permission">
+    <ActiveAuthorizations snap={snap} t={t} locale={locale} onChanged={onChanged} />
+    {snap.authorization.physicalLive === "ACCEPTED" && <><Button variant="danger" disabled={working} data-testid="physical-disable" onClick={() => void off()}>{p.disable}</Button>
+      <p className="ak-fine">{p.disableNote}</p></>}
+    {error && <Notice tone="warning"><span data-testid="permission-error" data-code={error}>{plainError(locale, error, t.errors)}</span></Notice>}
+  </Fold>;
 }

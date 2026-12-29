@@ -1,5 +1,6 @@
 "use client";
 
+import { codeText } from "@/lib/code-text";
 import { publicEnv } from "@/lib/env";
 import type { ComponentState, ConnectionState } from "@/lib/health";
 
@@ -13,8 +14,10 @@ export interface StatusPanelLabels {
   componentStates: Record<ComponentState, string>;
   restrictionsTitle: string;
   restrictions: Record<string, string>;
+  unknownRestriction: string;
   warningsTitle: string;
   warnings: Record<string, string>;
+  unknownWarning: string;
   lastChecked: string;
   never: string;
   about: { title: string; ui: string; api: string; unknown: string; mismatch: string };
@@ -62,7 +65,7 @@ export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; loc
         <button
           type="button"
           onClick={refresh}
-          className="rounded-md border border-line px-3 py-1.5 font-mono text-xs tracking-wide text-fg uppercase transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+          className="touch-target rounded-md border border-line px-3 py-1.5 font-mono text-xs tracking-wide text-fg uppercase transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
         >
           {labels.retry}
         </button>
@@ -82,7 +85,7 @@ export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; loc
           <p className="text-sm text-fg">{labels.restrictionsTitle}</p>
           <ul className="mt-1.5 space-y-1 text-xs text-muted">
             {health.restrictions.map((code) => (
-              <li key={code} data-code={code}>{Object.hasOwn(labels.restrictions, code) ? labels.restrictions[code] : code}</li>
+              <li key={code} data-code={code}>{codeText(labels.restrictions, code, labels.unknownRestriction)}</li>
             ))}
           </ul>
         </div>
@@ -92,7 +95,7 @@ export function StatusPanel({ labels, locale }: { labels: StatusPanelLabels; loc
           <p className="text-sm font-medium text-warning">{labels.warningsTitle}</p>
           <ul className="mt-1.5 space-y-1 text-xs text-fg">
             {health.warnings.map((code) => (
-              <li key={code} data-code={code}>{Object.hasOwn(labels.warnings, code) ? labels.warnings[code] : code}</li>
+              <li key={code} data-code={code}>{codeText(labels.warnings, code, labels.unknownWarning)}</li>
             ))}
           </ul>
         </div>

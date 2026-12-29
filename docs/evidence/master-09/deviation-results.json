@@ -1,0 +1,3551 @@
+{
+ "schema": "agnobet-deviation-result-v2",
+ "id": "m09-deviation-2",
+ "planSha256": "6e4b47c400c127dbe2fb34ccb415795a2adff04b1047be29d57f741d2627915c",
+ "use": "development; seen recordings, malware laid over them; no validation",
+ "library": {
+  "scikit-learn": "1.9.1",
+  "python": "3.12.16"
+ },
+ "decision": {
+  "devicesEvaluated": 6,
+  "K1": true,
+  "K2_robust": {
+   "met": true,
+   "medianShare": 0.006295,
+   "worstShare": 0.03245,
+   "medianEpisodesPerHour": 0.63045
+  },
+  "K2_isolation_forest": {
+   "met": true,
+   "medianShare": 0.00939,
+   "worstShare": 0.0327,
+   "medianEpisodesPerHour": 0.56915
+  },
+  "K3": {
+   "met": true,
+   "worstSpearman": 0.9535
+  },
+  "K4": {
+   "met": true,
+   "wins": 4,
+   "medianAucGain": 0.04594
+  },
+  "robust": "USABLE_REFERENCE",
+  "isolation_forest": "NO_ADDED_VALUE",
+  "K5": {
+   "met": false,
+   "controlNoticed": [
+    2,
+    12
+   ]
+  },
+  "K6": {
+   "met": true,
+   "rulesSilent": [
+    "hide_and_seek+0h",
+    "mirai+0h",
+    "torii+0h",
+    "torii+6h"
+   ],
+   "noticedByForest": [
+    "hide_and_seek+0h",
+    "mirai+0h"
+   ]
+  },
+  "K7": {
+   "met": true,
+   "noticedTotals": {
+    "rules": 72,
+    "spread_rule": 74,
+    "robust": 82,
+    "isolation_forest": 101,
+    "forest_from_sessions": 97
+   }
+  },
+  "noticed": {
+   "rules": {
+    "control+0h": [
+     0,
+     12
+    ],
+    "hakai+0h": [
+     12,
+     12
+    ],
+    "hakai+6h": [
+     12,
+     12
+    ],
+    "hide_and_seek+0h": [
+     0,
+     12
+    ],
+    "hide_and_seek+6h": [
+     12,
+     12
+    ],
+    "mirai+0h": [
+     0,
+     12
+    ],
+    "mirai+6h": [
+     12,
+     12
+    ],
+    "muhstik+0h": [
+     12,
+     12
+    ],
+    "muhstik+6h": [
+     12,
+     12
+    ],
+    "torii+0h": [
+     0,
+     12
+    ],
+    "torii+6h": [
+     0,
+     12
+    ]
+   },
+   "spread_rule": {
+    "control+0h": [
+     3,
+     12
+    ],
+    "hakai+0h": [
+     6,
+     12
+    ],
+    "hakai+6h": [
+     6,
+     12
+    ],
+    "hide_and_seek+0h": [
+     12,
+     12
+    ],
+    "hide_and_seek+6h": [
+     12,
+     12
+    ],
+    "mirai+0h": [
+     4,
+     12
+    ],
+    "mirai+6h": [
+     4,
+     12
+    ],
+    "muhstik+0h": [
+     12,
+     12
+    ],
+    "muhstik+6h": [
+     12,
+     12
+    ],
+    "torii+0h": [
+     3,
+     12
+    ],
+    "torii+6h": [
+     3,
+     12
+    ]
+   },
+   "robust": {
+    "control+0h": [
+     1,
+     12
+    ],
+    "hakai+0h": [
+     10,
+     12
+    ],
+    "hakai+6h": [
+     9,
+     12
+    ],
+    "hide_and_seek+0h": [
+     10,
+     12
+    ],
+    "hide_and_seek+6h": [
+     10,
+     12
+    ],
+    "mirai+0h": [
+     10,
+     12
+    ],
+    "mirai+6h": [
+     8,
+     12
+    ],
+    "muhstik+0h": [
+     10,
+     12
+    ],
+    "muhstik+6h": [
+     10,
+     12
+    ],
+    "torii+0h": [
+     5,
+     12
+    ],
+    "torii+6h": [
+     0,
+     12
+    ]
+   },
+   "isolation_forest": {
+    "control+0h": [
+     2,
+     12
+    ],
+    "hakai+0h": [
+     11,
+     12
+    ],
+    "hakai+6h": [
+     11,
+     12
+    ],
+    "hide_and_seek+0h": [
+     12,
+     12
+    ],
+    "hide_and_seek+6h": [
+     12,
+     12
+    ],
+    "mirai+0h": [
+     12,
+     12
+    ],
+    "mirai+6h": [
+     12,
+     12
+    ],
+    "muhstik+0h": [
+     12,
+     12
+    ],
+    "muhstik+6h": [
+     12,
+     12
+    ],
+    "torii+0h": [
+     6,
+     12
+    ],
+    "torii+6h": [
+     1,
+     12
+    ]
+   },
+   "forest_from_sessions": {
+    "control+0h": [
+     2,
+     12
+    ],
+    "hakai+0h": [
+     12,
+     12
+    ],
+    "hakai+6h": [
+     11,
+     12
+    ],
+    "hide_and_seek+0h": [
+     12,
+     12
+    ],
+    "hide_and_seek+6h": [
+     12,
+     12
+    ],
+    "mirai+0h": [
+     12,
+     12
+    ],
+    "mirai+6h": [
+     10,
+     12
+    ],
+    "muhstik+0h": [
+     12,
+     12
+    ],
+    "muhstik+6h": [
+     12,
+     12
+    ],
+    "torii+0h": [
+     4,
+     12
+    ],
+    "torii+6h": [
+     0,
+     12
+    ]
+   }
+  },
+  "secondary_sessions": {
+   "medianShare": 0.009645,
+   "worstShare": 0.02992,
+   "medianEpisodesPerHour": 0.6297999999999999,
+   "note": "reported only; decides nothing"
+  }
+ },
+ "devices": [
+  {
+   "device": "B",
+   "windows": {
+    "train": 1856,
+    "test": 2140
+   },
+   "notUsable": {
+    "wednesday": {
+     "partial_window": 2,
+     "flow_warmup": 1,
+     "history_too_short": 1
+    },
+    "friday": {
+     "partial_window": 2,
+     "flow_warmup": 3,
+     "history_too_short": 2
+    }
+   },
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "scored": 1972,
+     "flagged": 64,
+     "flaggedShare": 0.03245,
+     "episodesPerHour": 0.8714,
+     "trainWindows": 1856,
+     "threshold": 6.373472223660173,
+     "aucOwnAgainstOtherDevices": 0.49379
+    },
+    "isolation_forest": {
+     "scored": 1972,
+     "flagged": 6,
+     "flaggedShare": 0.00304,
+     "episodesPerHour": 0.249,
+     "trainWindows": 1856,
+     "threshold": 0.579217584904112,
+     "aucOwnAgainstOtherDevices": 0.48255,
+     "seedSpearman": [
+      0.9639,
+      0.9535
+     ]
+    },
+    "forest_from_sessions": {
+     "scored": 1972,
+     "flagged": 59,
+     "flaggedShare": 0.02992,
+     "episodesPerHour": 3.361,
+     "trainWindows": 910,
+     "threshold": 0.564014705656274
+    }
+   },
+   "cases": [
+    {
+     "segment": 1499437800,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 66,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 66,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 66,
+      "flagged": 3,
+      "firstSeconds": 760
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 158,
+      "flagged": 98,
+      "firstSeconds": 100
+     },
+     "isolation_forest": {
+      "scored": 158,
+      "flagged": 69,
+      "firstSeconds": 140
+     },
+     "forest_from_sessions": {
+      "scored": 158,
+      "flagged": 110,
+      "firstSeconds": 90
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 170,
+      "flagged": 111,
+      "firstSeconds": 100
+     },
+     "isolation_forest": {
+      "scored": 170,
+      "flagged": 83,
+      "firstSeconds": 140
+     },
+     "forest_from_sessions": {
+      "scored": 170,
+      "flagged": 123,
+      "firstSeconds": 110
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 154,
+     "robust": {
+      "scored": 179,
+      "flagged": 165,
+      "firstSeconds": 50
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 145,
+     "robust": {
+      "scored": 179,
+      "flagged": 153,
+      "firstSeconds": 60
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 178,
+      "flagged": 85,
+      "firstSeconds": 340
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 104,
+      "firstSeconds": 320
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 143,
+      "firstSeconds": 100
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 114,
+      "flagged": 10,
+      "firstSeconds": 510
+     },
+     "isolation_forest": {
+      "scored": 114,
+      "flagged": 6,
+      "firstSeconds": 580
+     },
+     "forest_from_sessions": {
+      "scored": 114,
+      "flagged": 24,
+      "firstSeconds": 460
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 66,
+     "robust": {
+      "scored": 179,
+      "flagged": 120,
+      "firstSeconds": 100
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 168,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 173,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 66,
+     "robust": {
+      "scored": 179,
+      "flagged": 138,
+      "firstSeconds": 110
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 164,
+      "firstSeconds": 80
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 170,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 178,
+      "flagged": 4,
+      "firstSeconds": 110
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 6,
+      "firstSeconds": 130
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 11,
+      "firstSeconds": 100
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 100,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 100,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 100,
+      "flagged": 2,
+      "firstSeconds": 370
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 166,
+      "flagged": 72,
+      "firstSeconds": 120
+     },
+     "isolation_forest": {
+      "scored": 166,
+      "flagged": 58,
+      "firstSeconds": 140
+     },
+     "forest_from_sessions": {
+      "scored": 166,
+      "flagged": 98,
+      "firstSeconds": 120
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 172,
+      "flagged": 75,
+      "firstSeconds": 120
+     },
+     "isolation_forest": {
+      "scored": 172,
+      "flagged": 54,
+      "firstSeconds": 150
+     },
+     "forest_from_sessions": {
+      "scored": 172,
+      "flagged": 104,
+      "firstSeconds": 130
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 139,
+     "robust": {
+      "scored": 179,
+      "flagged": 152,
+      "firstSeconds": 50
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 125,
+     "robust": {
+      "scored": 179,
+      "flagged": 129,
+      "firstSeconds": 60
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 177,
+      "flagged": 34,
+      "firstSeconds": 320
+     },
+     "isolation_forest": {
+      "scored": 177,
+      "flagged": 98,
+      "firstSeconds": 320
+     },
+     "forest_from_sessions": {
+      "scored": 177,
+      "flagged": 128,
+      "firstSeconds": 170
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 129,
+      "flagged": 7,
+      "firstSeconds": 580
+     },
+     "isolation_forest": {
+      "scored": 129,
+      "flagged": 5,
+      "firstSeconds": 590
+     },
+     "forest_from_sessions": {
+      "scored": 129,
+      "flagged": 11,
+      "firstSeconds": 260
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 47,
+     "robust": {
+      "scored": 179,
+      "flagged": 79,
+      "firstSeconds": 110
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 167,
+      "firstSeconds": 100
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 174,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 61,
+     "robust": {
+      "scored": 179,
+      "flagged": 108,
+      "firstSeconds": 120
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 157,
+      "firstSeconds": 110
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 173,
+      "firstSeconds": 70
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 178,
+      "flagged": 7,
+      "firstSeconds": 130
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 12,
+      "firstSeconds": 130
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    }
+   ]
+  },
+  {
+   "device": "D",
+   "windows": {
+    "train": 2214,
+    "test": 2241
+   },
+   "notUsable": {
+    "wednesday": {
+     "partial_window": 2,
+     "flow_warmup": 1,
+     "history_too_short": 2
+    },
+    "friday": {
+     "partial_window": 2,
+     "flow_warmup": 2,
+     "history_too_short": 3
+    }
+   },
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "scored": 2110,
+     "flagged": 11,
+     "flaggedShare": 0.00521,
+     "episodesPerHour": 0.6235,
+     "trainWindows": 2214,
+     "threshold": 5.980327815726352,
+     "aucOwnAgainstOtherDevices": 0.51996
+    },
+    "isolation_forest": {
+     "scored": 2110,
+     "flagged": 69,
+     "flaggedShare": 0.0327,
+     "episodesPerHour": 2.868,
+     "trainWindows": 2214,
+     "threshold": 0.544706482061897,
+     "aucOwnAgainstOtherDevices": 0.54479,
+     "seedSpearman": [
+      0.9676,
+      0.9713
+     ]
+    },
+    "forest_from_sessions": {
+     "scored": 2110,
+     "flagged": 40,
+     "flaggedShare": 0.01896,
+     "episodesPerHour": 2.1198,
+     "trainWindows": 1043,
+     "threshold": 0.5553427651387587
+    }
+   },
+   "cases": [
+    {
+     "segment": 1499437800,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 168,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 168,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 168,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 176,
+      "flagged": 5,
+      "firstSeconds": 380
+     },
+     "isolation_forest": {
+      "scored": 176,
+      "flagged": 62,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 176,
+      "flagged": 24,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 176,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 176,
+      "flagged": 80,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 176,
+      "flagged": 30,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 111,
+     "robust": {
+      "scored": 179,
+      "flagged": 123,
+      "firstSeconds": 40
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 88,
+     "robust": {
+      "scored": 179,
+      "flagged": 61,
+      "firstSeconds": 50
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 7,
+      "firstSeconds": 370
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 105,
+      "firstSeconds": 80
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 66,
+      "firstSeconds": 330
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 171,
+      "flagged": 5,
+      "firstSeconds": 590
+     },
+     "isolation_forest": {
+      "scored": 171,
+      "flagged": 7,
+      "firstSeconds": 580
+     },
+     "forest_from_sessions": {
+      "scored": 171,
+      "flagged": 5,
+      "firstSeconds": 590
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 50,
+     "robust": {
+      "scored": 179,
+      "flagged": 38,
+      "firstSeconds": 80
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 166,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 56,
+     "robust": {
+      "scored": 179,
+      "flagged": 49,
+      "firstSeconds": 110
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 172,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 160,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 1,
+      "firstSeconds": 110
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 9,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 6,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 95,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 95,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 95,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 164,
+      "flagged": 66,
+      "firstSeconds": 60
+     },
+     "isolation_forest": {
+      "scored": 164,
+      "flagged": 114,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 164,
+      "flagged": 84,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 172,
+      "flagged": 75,
+      "firstSeconds": 20
+     },
+     "isolation_forest": {
+      "scored": 172,
+      "flagged": 139,
+      "firstSeconds": 30
+     },
+     "forest_from_sessions": {
+      "scored": 172,
+      "flagged": 105,
+      "firstSeconds": 30
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 160,
+     "robust": {
+      "scored": 179,
+      "flagged": 130,
+      "firstSeconds": 30
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 177,
+      "firstSeconds": 30
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 177,
+      "firstSeconds": 30
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 147,
+     "robust": {
+      "scored": 179,
+      "flagged": 91,
+      "firstSeconds": 40
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 177,
+      "firstSeconds": 30
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 177,
+      "firstSeconds": 30
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 175,
+      "flagged": 45,
+      "firstSeconds": 310
+     },
+     "isolation_forest": {
+      "scored": 175,
+      "flagged": 129,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 175,
+      "flagged": 78,
+      "firstSeconds": 70
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 121,
+      "flagged": 6,
+      "firstSeconds": 520
+     },
+     "isolation_forest": {
+      "scored": 121,
+      "flagged": 17,
+      "firstSeconds": 370
+     },
+     "forest_from_sessions": {
+      "scored": 121,
+      "flagged": 15,
+      "firstSeconds": 370
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 70,
+     "robust": {
+      "scored": 179,
+      "flagged": 80,
+      "firstSeconds": 60
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 30
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 172,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 70,
+     "robust": {
+      "scored": 179,
+      "flagged": 131,
+      "firstSeconds": 30
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 174,
+      "firstSeconds": 30
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 171,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 178,
+      "flagged": 9,
+      "firstSeconds": 90
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 20,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 18,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    }
+   ]
+  },
+  {
+   "device": "F",
+   "windows": {
+    "train": 2258,
+    "test": 2066
+   },
+   "notUsable": {
+    "wednesday": {
+     "partial_window": 2,
+     "flow_warmup": 3,
+     "history_too_short": 3
+    },
+    "friday": {
+     "partial_window": 2,
+     "flow_warmup": 3,
+     "history_too_short": 3
+    }
+   },
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "scored": 1878,
+     "flagged": 4,
+     "flaggedShare": 0.00213,
+     "episodesPerHour": 0.4978,
+     "trainWindows": 2258,
+     "threshold": 5.462892677620164,
+     "aucOwnAgainstOtherDevices": 0.54783
+    },
+    "isolation_forest": {
+     "scored": 1878,
+     "flagged": 4,
+     "flaggedShare": 0.00213,
+     "episodesPerHour": 0.3733,
+     "trainWindows": 2258,
+     "threshold": 0.5950916475102911,
+     "aucOwnAgainstOtherDevices": 0.51241,
+     "seedSpearman": [
+      0.9745,
+      0.9784
+     ]
+    },
+    "forest_from_sessions": {
+     "scored": 1878,
+     "flagged": 5,
+     "flaggedShare": 0.00266,
+     "episodesPerHour": 0.6222,
+     "trainWindows": 1089,
+     "threshold": 0.5885215818766703
+    }
+   },
+   "cases": [
+    {
+     "segment": 1499437800,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 20,
+     "robust": {
+      "scored": 94,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 94,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 94,
+      "flagged": 1,
+      "firstSeconds": 760
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 53,
+     "robust": {
+      "scored": 167,
+      "flagged": 49,
+      "firstSeconds": 600
+     },
+     "isolation_forest": {
+      "scored": 167,
+      "flagged": 63,
+      "firstSeconds": 570
+     },
+     "forest_from_sessions": {
+      "scored": 167,
+      "flagged": 60,
+      "firstSeconds": 570
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 54,
+     "robust": {
+      "scored": 172,
+      "flagged": 70,
+      "firstSeconds": 580
+     },
+     "isolation_forest": {
+      "scored": 172,
+      "flagged": 66,
+      "firstSeconds": 580
+     },
+     "forest_from_sessions": {
+      "scored": 172,
+      "flagged": 65,
+      "firstSeconds": 580
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 156,
+     "robust": {
+      "scored": 179,
+      "flagged": 134,
+      "firstSeconds": 130
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 154,
+     "robust": {
+      "scored": 179,
+      "flagged": 114,
+      "firstSeconds": 340
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 20,
+     "robust": {
+      "scored": 179,
+      "flagged": 34,
+      "firstSeconds": 610
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 28,
+      "firstSeconds": 620
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 32,
+      "firstSeconds": 620
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 27,
+     "robust": {
+      "scored": 129,
+      "flagged": 4,
+      "firstSeconds": 590
+     },
+     "isolation_forest": {
+      "scored": 129,
+      "flagged": 6,
+      "firstSeconds": 580
+     },
+     "forest_from_sessions": {
+      "scored": 129,
+      "flagged": 7,
+      "firstSeconds": 580
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 115,
+     "robust": {
+      "scored": 179,
+      "flagged": 69,
+      "firstSeconds": 580
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 121,
+      "firstSeconds": 540
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 120,
+      "firstSeconds": 540
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 110,
+     "robust": {
+      "scored": 179,
+      "flagged": 90,
+      "firstSeconds": 580
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 122,
+      "firstSeconds": 540
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 122,
+      "firstSeconds": 340
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 30,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 29,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 152,
+      "flagged": 1,
+      "firstSeconds": 710
+     },
+     "isolation_forest": {
+      "scored": 152,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 152,
+      "flagged": 1,
+      "firstSeconds": 460
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 175,
+      "flagged": 14,
+      "firstSeconds": 450
+     },
+     "isolation_forest": {
+      "scored": 175,
+      "flagged": 15,
+      "firstSeconds": 440
+     },
+     "forest_from_sessions": {
+      "scored": 175,
+      "flagged": 14,
+      "firstSeconds": 440
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 178,
+      "flagged": 25,
+      "firstSeconds": 450
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 17,
+      "firstSeconds": 440
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 15,
+      "firstSeconds": 430
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 115,
+     "robust": {
+      "scored": 179,
+      "flagged": 93,
+      "firstSeconds": 60
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 93,
+     "robust": {
+      "scored": 179,
+      "flagged": 70,
+      "firstSeconds": 70
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 6,
+     "robust": {
+      "scored": 179,
+      "flagged": 17,
+      "firstSeconds": 410
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 15,
+      "firstSeconds": 410
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 15,
+      "firstSeconds": 410
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 165,
+      "flagged": 3,
+      "firstSeconds": 590
+     },
+     "isolation_forest": {
+      "scored": 165,
+      "flagged": 3,
+      "firstSeconds": 590
+     },
+     "forest_from_sessions": {
+      "scored": 165,
+      "flagged": 5,
+      "firstSeconds": 450
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 63,
+     "robust": {
+      "scored": 179,
+      "flagged": 16,
+      "firstSeconds": 410
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 109,
+      "firstSeconds": 410
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 102,
+      "firstSeconds": 410
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 76,
+     "robust": {
+      "scored": 179,
+      "flagged": 24,
+      "firstSeconds": 410
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 114,
+      "firstSeconds": 400
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 107,
+      "firstSeconds": 420
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    }
+   ]
+  },
+  {
+   "device": "H",
+   "windows": {
+    "train": 2208,
+    "test": 1976
+   },
+   "notUsable": {
+    "wednesday": {
+     "partial_window": 2,
+     "flow_warmup": 1,
+     "history_too_short": 3,
+     "ip_length_missing": 12
+    },
+    "friday": {
+     "partial_window": 2,
+     "ip_length_missing": 13,
+     "flow_warmup": 2,
+     "history_too_short": 2
+    }
+   },
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "scored": 1801,
+     "flagged": 35,
+     "flaggedShare": 0.01943,
+     "episodesPerHour": 1.2636,
+     "trainWindows": 2208,
+     "threshold": 5.799145964377665,
+     "aucOwnAgainstOtherDevices": 0.51477
+    },
+    "isolation_forest": {
+     "scored": 1801,
+     "flagged": 38,
+     "flaggedShare": 0.0211,
+     "episodesPerHour": 1.2636,
+     "trainWindows": 2208,
+     "threshold": 0.5500793863952913,
+     "aucOwnAgainstOtherDevices": 0.65003,
+     "seedSpearman": [
+      0.9691,
+      0.9647
+     ]
+    },
+    "forest_from_sessions": {
+     "scored": 1801,
+     "flagged": 25,
+     "flaggedShare": 0.01388,
+     "episodesPerHour": 0.5054,
+     "trainWindows": 1074,
+     "threshold": 0.5634353976867296
+    }
+   },
+   "cases": [
+    {
+     "segment": 1499437800,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 3,
+     "robust": {
+      "scored": 135,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 135,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 135,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 7,
+     "robust": {
+      "scored": 169,
+      "flagged": 30,
+      "firstSeconds": 60
+     },
+     "isolation_forest": {
+      "scored": 169,
+      "flagged": 42,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 169,
+      "flagged": 22,
+      "firstSeconds": 90
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 7,
+     "robust": {
+      "scored": 173,
+      "flagged": 24,
+      "firstSeconds": 70
+     },
+     "isolation_forest": {
+      "scored": 173,
+      "flagged": 43,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 173,
+      "flagged": 18,
+      "firstSeconds": 180
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 114,
+     "robust": {
+      "scored": 178,
+      "flagged": 134,
+      "firstSeconds": 40
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 175,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 175,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 112,
+     "robust": {
+      "scored": 178,
+      "flagged": 88,
+      "firstSeconds": 50
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 175,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 175,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 1,
+     "robust": {
+      "scored": 172,
+      "flagged": 16,
+      "firstSeconds": 80
+     },
+     "isolation_forest": {
+      "scored": 172,
+      "flagged": 66,
+      "firstSeconds": 280
+     },
+     "forest_from_sessions": {
+      "scored": 172,
+      "flagged": 29,
+      "firstSeconds": 280
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 3,
+     "robust": {
+      "scored": 143,
+      "flagged": 4,
+      "firstSeconds": 590
+     },
+     "isolation_forest": {
+      "scored": 143,
+      "flagged": 5,
+      "firstSeconds": 590
+     },
+     "forest_from_sessions": {
+      "scored": 143,
+      "flagged": 2,
+      "firstSeconds": 590
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 59,
+     "robust": {
+      "scored": 178,
+      "flagged": 80,
+      "firstSeconds": 70
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 142,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 120,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 59,
+     "robust": {
+      "scored": 178,
+      "flagged": 92,
+      "firstSeconds": 80
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 137,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 123,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 3,
+     "robust": {
+      "scored": 176,
+      "flagged": 9,
+      "firstSeconds": 80
+     },
+     "isolation_forest": {
+      "scored": 176,
+      "flagged": 10,
+      "firstSeconds": 80
+     },
+     "forest_from_sessions": {
+      "scored": 176,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 3,
+     "robust": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 3,
+     "robust": {
+      "scored": 80,
+      "flagged": 14,
+      "firstSeconds": 590
+     },
+     "isolation_forest": {
+      "scored": 80,
+      "flagged": 10,
+      "firstSeconds": 590
+     },
+     "forest_from_sessions": {
+      "scored": 80,
+      "flagged": 8,
+      "firstSeconds": 590
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 6,
+     "robust": {
+      "scored": 160,
+      "flagged": 93,
+      "firstSeconds": 120
+     },
+     "isolation_forest": {
+      "scored": 160,
+      "flagged": 95,
+      "firstSeconds": 120
+     },
+     "forest_from_sessions": {
+      "scored": 160,
+      "flagged": 77,
+      "firstSeconds": 120
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 6,
+     "robust": {
+      "scored": 170,
+      "flagged": 99,
+      "firstSeconds": 120
+     },
+     "isolation_forest": {
+      "scored": 170,
+      "flagged": 106,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 170,
+      "flagged": 77,
+      "firstSeconds": 140
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 148,
+     "robust": {
+      "scored": 178,
+      "flagged": 152,
+      "firstSeconds": 50
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 176,
+      "firstSeconds": 30
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 176,
+      "firstSeconds": 30
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 143,
+     "robust": {
+      "scored": 178,
+      "flagged": 127,
+      "firstSeconds": 60
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 175,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 175,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 2,
+     "robust": {
+      "scored": 171,
+      "flagged": 46,
+      "firstSeconds": 280
+     },
+     "isolation_forest": {
+      "scored": 171,
+      "flagged": 105,
+      "firstSeconds": 170
+     },
+     "forest_from_sessions": {
+      "scored": 171,
+      "flagged": 94,
+      "firstSeconds": 280
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 3,
+     "robust": {
+      "scored": 118,
+      "flagged": 18,
+      "firstSeconds": 510
+     },
+     "isolation_forest": {
+      "scored": 118,
+      "flagged": 13,
+      "firstSeconds": 570
+     },
+     "forest_from_sessions": {
+      "scored": 118,
+      "flagged": 7,
+      "firstSeconds": 580
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 51,
+     "robust": {
+      "scored": 178,
+      "flagged": 117,
+      "firstSeconds": 110
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 167,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 162,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 52,
+     "robust": {
+      "scored": 178,
+      "flagged": 129,
+      "firstSeconds": 90
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 164,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 163,
+      "firstSeconds": 60
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 3,
+     "robust": {
+      "scored": 177,
+      "flagged": 8,
+      "firstSeconds": 110
+     },
+     "isolation_forest": {
+      "scored": 177,
+      "flagged": 10,
+      "firstSeconds": 130
+     },
+     "forest_from_sessions": {
+      "scored": 177,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 3,
+     "robust": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    }
+   ]
+  },
+  {
+   "device": "J",
+   "windows": {
+    "train": 2343,
+    "test": 2152
+   },
+   "notUsable": {
+    "wednesday": {
+     "partial_window": 2,
+     "flow_warmup": 2,
+     "history_too_short": 3
+    },
+    "friday": {
+     "partial_window": 2,
+     "flow_warmup": 3,
+     "history_too_short": 3
+    }
+   },
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "scored": 2033,
+     "flagged": 15,
+     "flaggedShare": 0.00738,
+     "episodesPerHour": 0.6374,
+     "trainWindows": 2343,
+     "threshold": 18.19791488012039,
+     "aucOwnAgainstOtherDevices": 0.54418
+    },
+    "isolation_forest": {
+     "scored": 2033,
+     "flagged": 32,
+     "flaggedShare": 0.01574,
+     "episodesPerHour": 0.7649,
+     "trainWindows": 2343,
+     "threshold": 0.5479966914627629,
+     "aucOwnAgainstOtherDevices": 0.61123,
+     "seedSpearman": [
+      0.9665,
+      0.9653
+     ]
+    },
+    "forest_from_sessions": {
+     "scored": 2033,
+     "flagged": 11,
+     "flaggedShare": 0.00541,
+     "episodesPerHour": 0.6374,
+     "trainWindows": 1172,
+     "threshold": 0.5595592002487759
+    }
+   },
+   "cases": [
+    {
+     "segment": 1499437800,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 148,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 148,
+      "flagged": 4,
+      "firstSeconds": 1740
+     },
+     "forest_from_sessions": {
+      "scored": 148,
+      "flagged": 1,
+      "firstSeconds": 1750
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 9,
+     "robust": {
+      "scored": 173,
+      "flagged": 14,
+      "firstSeconds": 200
+     },
+     "isolation_forest": {
+      "scored": 173,
+      "flagged": 66,
+      "firstSeconds": 90
+     },
+     "forest_from_sessions": {
+      "scored": 173,
+      "flagged": 27,
+      "firstSeconds": 200
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 9,
+     "robust": {
+      "scored": 176,
+      "flagged": 13,
+      "firstSeconds": 210
+     },
+     "isolation_forest": {
+      "scored": 176,
+      "flagged": 74,
+      "firstSeconds": 70
+     },
+     "forest_from_sessions": {
+      "scored": 176,
+      "flagged": 27,
+      "firstSeconds": 190
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 112,
+     "robust": {
+      "scored": 179,
+      "flagged": 79,
+      "firstSeconds": 70
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 110,
+     "robust": {
+      "scored": 179,
+      "flagged": 16,
+      "firstSeconds": 170
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 175,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 174,
+      "flagged": 5,
+      "firstSeconds": 440
+     },
+     "isolation_forest": {
+      "scored": 174,
+      "flagged": 95,
+      "firstSeconds": 190
+     },
+     "forest_from_sessions": {
+      "scored": 174,
+      "flagged": 32,
+      "firstSeconds": 280
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 153,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 153,
+      "flagged": 10,
+      "firstSeconds": 580
+     },
+     "forest_from_sessions": {
+      "scored": 153,
+      "flagged": 5,
+      "firstSeconds": 590
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 60,
+     "robust": {
+      "scored": 179,
+      "flagged": 31,
+      "firstSeconds": 110
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 156,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 128,
+      "firstSeconds": 80
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 60,
+     "robust": {
+      "scored": 179,
+      "flagged": 56,
+      "firstSeconds": 160
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 157,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 127,
+      "firstSeconds": 100
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 2,
+      "firstSeconds": 110
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 6,
+      "firstSeconds": 180
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 2,
+      "firstSeconds": 1750
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 4,
+      "firstSeconds": 1740
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 1,
+      "firstSeconds": 1750
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 145,
+      "flagged": 2,
+      "firstSeconds": 1580
+     },
+     "isolation_forest": {
+      "scored": 145,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 145,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 41,
+     "robust": {
+      "scored": 177,
+      "flagged": 25,
+      "firstSeconds": 170
+     },
+     "isolation_forest": {
+      "scored": 177,
+      "flagged": 70,
+      "firstSeconds": 140
+     },
+     "forest_from_sessions": {
+      "scored": 177,
+      "flagged": 27,
+      "firstSeconds": 180
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 42,
+     "robust": {
+      "scored": 178,
+      "flagged": 23,
+      "firstSeconds": 220
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 83,
+      "firstSeconds": 60
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 31,
+      "firstSeconds": 190
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 126,
+     "robust": {
+      "scored": 179,
+      "flagged": 91,
+      "firstSeconds": 60
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 124,
+     "robust": {
+      "scored": 179,
+      "flagged": 18,
+      "firstSeconds": 80
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 176,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 7,
+     "robust": {
+      "scored": 179,
+      "flagged": 12,
+      "firstSeconds": 1090
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 102,
+      "firstSeconds": 190
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 38,
+      "firstSeconds": 410
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 7,
+     "robust": {
+      "scored": 154,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 154,
+      "flagged": 4,
+      "firstSeconds": 590
+     },
+     "forest_from_sessions": {
+      "scored": 154,
+      "flagged": 2,
+      "firstSeconds": 610
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 97,
+     "robust": {
+      "scored": 179,
+      "flagged": 40,
+      "firstSeconds": 1090
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 156,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 104,
+      "firstSeconds": 100
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 94,
+     "robust": {
+      "scored": 179,
+      "flagged": 54,
+      "firstSeconds": 160
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 155,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 117,
+      "firstSeconds": 100
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 2,
+      "firstSeconds": 180
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    }
+   ]
+  },
+  {
+   "device": "K",
+   "windows": {
+    "train": 1409,
+    "test": 1432
+   },
+   "notUsable": {
+    "wednesday": {
+     "partial_window": 2,
+     "flow_warmup": 3,
+     "history_too_short": 2
+    },
+    "friday": {
+     "partial_window": 2,
+     "flow_warmup": 3,
+     "history_too_short": 3
+    }
+   },
+   "status": "EVALUATED",
+   "methods": {
+    "robust": {
+     "scored": 1092,
+     "flagged": 0,
+     "flaggedShare": 0.0,
+     "episodesPerHour": 0.0,
+     "trainWindows": 1409,
+     "threshold": 7.0916761790733345,
+     "aucOwnAgainstOtherDevices": 0.61505
+    },
+    "isolation_forest": {
+     "scored": 1092,
+     "flagged": 3,
+     "flaggedShare": 0.00275,
+     "episodesPerHour": 0.3734,
+     "trainWindows": 1409,
+     "threshold": 0.5632821361539657,
+     "aucOwnAgainstOtherDevices": 0.8009,
+     "seedSpearman": [
+      0.9799,
+      0.9828
+     ]
+    },
+    "forest_from_sessions": {
+     "scored": 1092,
+     "flagged": 4,
+     "flaggedShare": 0.00366,
+     "episodesPerHour": 0.3734,
+     "trainWindows": 723,
+     "threshold": 0.5554112400950308
+    }
+   },
+   "cases": [
+    {
+     "segment": 1499437800,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 100,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 100,
+      "flagged": 1,
+      "firstSeconds": 200
+     },
+     "forest_from_sessions": {
+      "scored": 100,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 9,
+     "robust": {
+      "scored": 164,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 164,
+      "flagged": 7,
+      "firstSeconds": 210
+     },
+     "forest_from_sessions": {
+      "scored": 164,
+      "flagged": 14,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 9,
+     "robust": {
+      "scored": 168,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 168,
+      "flagged": 14,
+      "firstSeconds": 170
+     },
+     "forest_from_sessions": {
+      "scored": 168,
+      "flagged": 20,
+      "firstSeconds": 170
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 138,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 178,
+      "firstSeconds": 20
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 178,
+      "firstSeconds": 20
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 134,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 178,
+      "firstSeconds": 20
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 177,
+      "firstSeconds": 30
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 6,
+     "robust": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 59,
+      "firstSeconds": 280
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 58,
+      "firstSeconds": 280
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 132,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 132,
+      "flagged": 4,
+      "firstSeconds": 200
+     },
+     "forest_from_sessions": {
+      "scored": 132,
+      "flagged": 4,
+      "firstSeconds": 590
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 62,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 154,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 166,
+      "firstSeconds": 30
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 62,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 152,
+      "firstSeconds": 40
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 160,
+      "firstSeconds": 40
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 2,
+      "firstSeconds": 740
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499437800,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 179,
+      "flagged": 2,
+      "firstSeconds": 200
+     },
+     "forest_from_sessions": {
+      "scored": 179,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": null,
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 32,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 32,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 32,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 158,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 158,
+      "flagged": 1,
+      "firstSeconds": 930
+     },
+     "forest_from_sessions": {
+      "scored": 158,
+      "flagged": 5,
+      "firstSeconds": 380
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hakai",
+     "later": 21600,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 167,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 167,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 167,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 161,
+     "robust": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 178,
+      "firstSeconds": 20
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 178,
+      "firstSeconds": 20
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "hide_and_seek",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 156,
+     "robust": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 178,
+      "firstSeconds": 20
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 178,
+      "firstSeconds": 20
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 174,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 174,
+      "flagged": 36,
+      "firstSeconds": 350
+     },
+     "forest_from_sessions": {
+      "scored": 174,
+      "flagged": 39,
+      "firstSeconds": 350
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "mirai",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 83,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 83,
+      "flagged": 4,
+      "firstSeconds": 590
+     },
+     "forest_from_sessions": {
+      "scored": 83,
+      "flagged": 5,
+      "firstSeconds": 580
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 0,
+     "ruleAlertsAdded": 2,
+     "spreadRuleWindows": 71,
+     "robust": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 150,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 166,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "muhstik",
+     "later": 21600,
+     "ruleAlertsAdded": 1,
+     "spreadRuleWindows": 71,
+     "robust": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 132,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 161,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 0,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 176,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 176,
+      "flagged": 1,
+      "firstSeconds": 50
+     },
+     "forest_from_sessions": {
+      "scored": 176,
+      "flagged": 2,
+      "firstSeconds": 50
+     }
+    },
+    {
+     "segment": 1499448600,
+     "malware": "torii",
+     "later": 21600,
+     "ruleAlertsAdded": 0,
+     "spreadRuleWindows": 0,
+     "robust": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "isolation_forest": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     },
+     "forest_from_sessions": {
+      "scored": 178,
+      "flagged": 0,
+      "firstSeconds": null
+     }
+    }
+   ]
+  }
+ ],
+ "precision": null,
+ "recall": null,
+ "f1": null,
+ "prAuc": null,
+ "whyNull": "made-up mixtures have no natural rate of attacks",
+ "activation": {
+  "status": "BLOCKED",
+  "reasons": [
+   "trained_on_other_computers",
+   "no_independent_validation",
+   "no_user_approval"
+  ]
+ },
+ "wallSeconds": 11.7
+}

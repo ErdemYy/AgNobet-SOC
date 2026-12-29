@@ -1,0 +1,1172 @@
+{
+ "schema": "agnobet-release-parity-v1",
+ "oldCommit": "c89dd67",
+ "note": "No independent labels. Equal behaviour, not detection success.",
+ "leftOut": [
+  "id",
+  "createdAt",
+  "updatedAt",
+  "history",
+  "latency",
+  "timing"
+ ],
+ "verdict": "PASS",
+ "inputs": [
+  {
+   "input": "scenario/dos_syn_distinct",
+   "packets": 2400,
+   "capacityEvents": 0,
+   "signals": [
+    1,
+    1
+   ],
+   "alerts": [
+    1,
+    1
+   ],
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 1,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "260de9f29cca2442205afad23aa390824aec311ce91183febd2bf491cf9d3bba",
+   "identical": true
+  },
+  {
+   "input": "scenario/dos_syn_repeated",
+   "packets": 2400,
+   "capacityEvents": 0,
+   "signals": [
+    1,
+    1
+   ],
+   "alerts": [
+    1,
+    1
+   ],
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 1,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "4c4967c691727d4f1c14837ad7f372ce8e44b3d48ec2670e0a153910be23bc30",
+   "identical": true
+  },
+  {
+   "input": "scenario/ddos_syn_32",
+   "packets": 3840,
+   "capacityEvents": 0,
+   "signals": [
+    1,
+    1
+   ],
+   "alerts": [
+    1,
+    1
+   ],
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 1,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "5742cf933299aadb8f170206a74725a6fcd58b01a6cfb480d22760cff92e1183",
+   "identical": true
+  },
+  {
+   "input": "scenario/ddos_udp_unsolicited",
+   "packets": 3840,
+   "capacityEvents": 0,
+   "signals": [
+    1,
+    1
+   ],
+   "alerts": [
+    1,
+    1
+   ],
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 1,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "97dbe3d32eeeb30bb9d0d4bd6b8c68e27023f29ee823f1ed0b7fd9e11f74123b",
+   "identical": true
+  },
+  {
+   "input": "scenario/udp_replies_missing_requests",
+   "packets": 3200,
+   "capacityEvents": 0,
+   "signals": [
+    1,
+    1
+   ],
+   "alerts": [
+    1,
+    1
+   ],
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 1,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "3b4beb0da9975f88546a4d0ccb3a3697210b3651788092d287fecba7ae704ad6",
+   "identical": true
+  },
+  {
+   "input": "scenario/udp_download_requested",
+   "packets": 3232,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "a2a6e641fbd898aa66cd557022862fb1ef5405c7a5e7f909a79c10015068a67e",
+   "identical": true
+  },
+  {
+   "input": "scenario/udp_unrelated_reverse_port",
+   "packets": 3232,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "7238df6d9a76c44a55b16c860f1045280bb3f5c6fbcb0757d96307f4ef9e7be5",
+   "identical": true
+  },
+  {
+   "input": "scenario/ddos_behind_nat",
+   "packets": 3200,
+   "capacityEvents": 0,
+   "signals": [
+    1,
+    1
+   ],
+   "alerts": [
+    1,
+    1
+   ],
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 1,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "b6628c116d8ceefab88f4a8749bf9b8ed4edf23d5807135ac0896ded07778cd4",
+   "identical": true
+  },
+  {
+   "input": "scenario/tcp_bulk_transfer",
+   "packets": 6001,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "4aa00f069ba59014a3f68d7cf93f0f40946cb706176e3ce6e2b9447311ef0b18",
+   "identical": true
+  },
+  {
+   "input": "scenario/flash_crowd_answered",
+   "packets": 14400,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "8cd498da6f9838ca91e7bc5cc3d52b108c35feb09a8afeed17121bdc75388b10",
+   "identical": true
+  },
+  {
+   "input": "scenario/icmp_single_source",
+   "packets": 12000,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "e0a3de39b6bde2f27d5c0c816d19e0210f27c50898bffef039f9a31cb9d89cec",
+   "identical": true
+  },
+  {
+   "input": "scenario/icmp_single_source_warm",
+   "packets": 12020,
+   "capacityEvents": 0,
+   "signals": [
+    1,
+    1
+   ],
+   "alerts": [
+    1,
+    1
+   ],
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 1,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "99e225e143e6099e83e1e0e68152395356e62a31abcd78b302707ab65cbff49f",
+   "identical": true
+  },
+  {
+   "input": "scenario/dos_truncated_record",
+   "packets": 700,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "8832eae38eee1cbffdc8a6f8b66d31cd8e60d7599ec6267d348a153f45637436",
+   "identical": true
+  },
+  {
+   "input": "negative/normal_web_3x4",
+   "packets": 192,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "45d0dbc91ce2fe23b2f778e469449624794aee7b844aba4b15642a3e5954605d",
+   "identical": true
+  },
+  {
+   "input": "negative/normal_web_10x5",
+   "packets": 800,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "23a3ffd2a4062fb3f93334011239ea3c980c33cc80203bf3e68968cbad86efa3",
+   "identical": true
+  },
+  {
+   "input": "negative/normal_web_25x4",
+   "packets": 1600,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "057ffd7fb6019f0103b208be9515c71f8799b35c169b545cde61f058bd0413b5",
+   "identical": true
+  },
+  {
+   "input": "negative/flash_crowd_150x12",
+   "packets": 14400,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "6c7cbfdda27185eb5fa49e60687be3e0721c951b9f6480818352ee64f4cedb2e",
+   "identical": true
+  },
+  {
+   "input": "negative/flash_crowd_300x12",
+   "packets": 28800,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "f2689eb97d0611120dd927da55ef8772aa95b4afa3c1aa5b00d34d0ed5d32ef4",
+   "identical": true
+  },
+  {
+   "input": "negative/flash_crowd_600x6",
+   "packets": 28800,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "03960da7139416d8d2fc8515564647758f4f1204ca6df9afd17882de7968c96d",
+   "identical": true
+  },
+  {
+   "input": "negative/download_6000_1p",
+   "packets": 9003,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "c37c299f49cec02304d7a8dcb9dd55c4d188804901901b1c46fe2eb3f0f0dd7e",
+   "identical": true
+  },
+  {
+   "input": "negative/download_12000_4p",
+   "packets": 18012,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "c856e4babe96cde307c4e0980eee958ac1889d7d1191a1483668baaaef3e5b7e",
+   "identical": true
+  },
+  {
+   "input": "negative/upload_12000_1p",
+   "packets": 18003,
+   "capacityEvents": 0,
+   "signals": [
+    1,
+    1
+   ],
+   "alerts": [
+    1,
+    1
+   ],
+   "decisions": {
+    "alerted": 1,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 1,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "1717fab743ecef953d256d0be01064ba26775a74a2c03335d69fb6a8f6901d64",
+   "identical": true
+  },
+  {
+   "input": "negative/upload_20000_2p",
+   "packets": 30006,
+   "capacityEvents": 0,
+   "signals": [
+    2,
+    2
+   ],
+   "alerts": [
+    2,
+    2
+   ],
+   "decisions": {
+    "alerted": 2,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 2,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "e5ea25bc74e196582ed2f5e203de727df16e67c41bfebe4c96088c1e137129f1",
+   "identical": true
+  },
+  {
+   "input": "book_only",
+   "packets": 0,
+   "capacityEvents": 0,
+   "signals": [
+    55,
+    55
+   ],
+   "alerts": [
+    33,
+    33
+   ],
+   "decisions": {
+    "alerted": 33,
+    "merged": 2,
+    "duplicate_evidence": 1,
+    "shadow": 0,
+    "abstained": 2,
+    "rate_limited": 15,
+    "suppressed_false_positive": 1,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 32,
+    "high": 1,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "1bc05c2ab65e16e14b61dd99f73978e896852ae4a03ebcc8909d816b918e2ed6",
+   "identical": true
+  },
+  {
+   "input": "connection_spray",
+   "packets": 390000,
+   "capacityEvents": 2389442,
+   "signals": [
+    3,
+    3
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 3,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "b6961c7c1550ea0071d38808e8bbce92d6ec7e75a9825db8acea625eef8c5a5c",
+   "identical": true
+  },
+  {
+   "input": "spoofed_udp",
+   "packets": 400000,
+   "capacityEvents": 960157,
+   "signals": [
+    4,
+    4
+   ],
+   "alerts": [
+    4,
+    4
+   ],
+   "decisions": {
+    "alerted": 4,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 4,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "b3b25bb99277af6d4f558da28c54ebb05bfff88bae4289fe22008a79bcb53105",
+   "identical": true
+  },
+  {
+   "input": "pressure_then_quiet",
+   "packets": 428000,
+   "capacityEvents": 1910980,
+   "signals": [
+    40,
+    40
+   ],
+   "alerts": [
+    1,
+    1
+   ],
+   "decisions": {
+    "alerted": 1,
+    "merged": 33,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 6,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 1,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "b25166737b84cdad355333e15d8aba031b717d3e91a051468c7b8dbbae3c25d0",
+   "identical": true
+  },
+  {
+   "input": "hide_and_seek",
+   "packets": 1686291,
+   "capacityEvents": 294,
+   "signals": [
+    286,
+    286
+   ],
+   "alerts": [
+    44,
+    44
+   ],
+   "decisions": {
+    "alerted": 44,
+    "merged": 242,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 44,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "31100091ae734e077a72d1f71156ae4859023d30873938774150375d14654d06",
+   "identical": true
+  },
+  {
+   "input": "muhstik",
+   "packets": 496959,
+   "capacityEvents": 0,
+   "signals": [
+    1435,
+    1435
+   ],
+   "alerts": [
+    93,
+    93
+   ],
+   "decisions": {
+    "alerted": 93,
+    "merged": 1342,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 90,
+    "medium": 3,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "c5ba6b229b74fc740f1ea0892af6959637a7ac181ade83297f9a76f73d81201d",
+   "identical": true
+  },
+  {
+   "input": "hakai",
+   "packets": 23623,
+   "capacityEvents": 0,
+   "signals": [
+    256,
+    256
+   ],
+   "alerts": [
+    2,
+    2
+   ],
+   "decisions": {
+    "alerted": 2,
+    "merged": 254,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 2,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "f83cb1ef8dcb76f5dee76debc3992e33bbb2658a57c8c8257b01be32b6b1e537",
+   "identical": true
+  },
+  {
+   "input": "torii",
+   "packets": 50156,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "7b9b5f53f8466f104d48956bf2d04c28c58de22c345100d34cad42545158c52b",
+   "identical": true
+  },
+  {
+   "input": "mirai",
+   "packets": 233865,
+   "capacityEvents": 0,
+   "signals": [
+    27,
+    27
+   ],
+   "alerts": [
+    18,
+    18
+   ],
+   "decisions": {
+    "alerted": 18,
+    "merged": 9,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 14,
+    "medium": 4,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "4f900af3e744cc3cb6ca37f0d0e5a2f4ff62d0bb6290f0982e5eb883b1e61c99",
+   "identical": true
+  },
+  {
+   "input": "hue_bridge",
+   "packets": 21664,
+   "capacityEvents": 0,
+   "signals": [
+    3,
+    3
+   ],
+   "alerts": [
+    2,
+    2
+   ],
+   "decisions": {
+    "alerted": 2,
+    "merged": 1,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 2,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "4560757cd1d62e401822bfafcd2ccd61b8fc8be8cb2c5ea3793f44ea422a196e",
+   "identical": true
+  },
+  {
+   "input": "echo_dot",
+   "packets": 398312,
+   "capacityEvents": 0,
+   "signals": [
+    0,
+    0
+   ],
+   "alerts": [
+    0,
+    0
+   ],
+   "decisions": {
+    "alerted": 0,
+    "merged": 0,
+    "duplicate_evidence": 0,
+    "shadow": 0,
+    "abstained": 0,
+    "rate_limited": 0,
+    "suppressed_false_positive": 0,
+    "suppressed_cooldown": 0,
+    "rejected_source": 0
+   },
+   "severities": {
+    "info": 0,
+    "low": 0,
+    "medium": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "different": [],
+   "sha256": "9d95a5f182ada34a1e8caaaf798b7296edc73aa0b920e88f4d54c20230630e78",
+   "identical": true
+  }
+ ]
+}

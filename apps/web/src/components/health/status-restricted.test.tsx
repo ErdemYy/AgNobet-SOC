@@ -45,7 +45,10 @@ describe("restricted health UI", () => {
     const list = screen.getByTestId("status-restrictions");
     expect(list).toHaveTextContent(dict.status.restrictions.suricata_live_engine_blocked);
     expect(list).toHaveTextContent(dict.status.restrictions.offline_replay_catalog_unavailable);
-    expect(list).toHaveTextContent("future_code");
+    // Never dropped, and never shown as a bare code.
+    expect(list).toHaveTextContent(dict.status.unknownRestriction);
+    expect(list).not.toHaveTextContent("future_code");
+    expect(list.querySelector("[data-code=future_code]")).not.toBeNull();
   });
 
   it.each([["tr", tr], ["en", en]] as const)("shows Npcap warnings apart from design restrictions (%s)", async (locale, dict) => {
@@ -62,7 +65,9 @@ describe("restricted health UI", () => {
     expect(warnings).toHaveTextContent(dict.status.warningsTitle);
     expect(warnings).toHaveTextContent(dict.status.warnings.npcap_admin_only_disabled);
     expect(warnings).toHaveTextContent(dict.status.warnings.lab_capture_blocked_by_npcap);
-    expect(warnings).toHaveTextContent("npcap_future");
+    expect(warnings).toHaveTextContent(dict.status.unknownWarning);
+    expect(warnings).not.toHaveTextContent("npcap_future");
+    expect(warnings.querySelector("[data-code=npcap_future]")).not.toBeNull();
     expect(screen.getByTestId("status-restrictions")).not.toHaveTextContent(dict.status.warnings.npcap_admin_only_disabled);
   });
 

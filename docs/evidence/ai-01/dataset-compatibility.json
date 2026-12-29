@@ -1,0 +1,763 @@
+{
+ "schema": "agnobet-live-window-v1",
+ "schemaSha256": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+ "snaplen": 128,
+ "packetLimit": 400000,
+ "labelsRead": false,
+ "recordings": {
+  "cic2018_benign_host": {
+   "day": "2018-02-21",
+   "packetsRead": 193413,
+   "reachedLimit": false,
+   "longestStoredFrame": 21534,
+   "windows": 2855,
+   "identicalAtLiveSnaplen": 2855,
+   "contractProblems": 0,
+   "completeWindows": 2853,
+   "windowsAfterWarmup": 2841,
+   "okWindows": 2412,
+   "flags": {
+    "partial_window": 2,
+    "undecodable_ip_header": 442
+   },
+   "missingReasonsAfterWarmup": {
+    "no_connection_attempt": 7310,
+    "no_syn": 930,
+    "no_tcp": 34,
+    "fewer_than_three_packets": 609,
+    "no_flow_with_observed_start": 144,
+    "previous_window_not_observed": 70
+   },
+   "availableShareAfterWarmup": {
+    "packets_per_second": 1.0,
+    "ip_bytes_per_second": 1.0,
+    "mean_ip_packet_bytes": 1.0,
+    "peak_second_packet_share": 1.0,
+    "inbound_packet_share": 1.0,
+    "inbound_byte_share": 1.0,
+    "tcp_packet_share": 1.0,
+    "udp_packet_share": 1.0,
+    "icmp_packet_share": 1.0,
+    "iat_mean_ms": 0.9285,
+    "iat_cv": 0.9285,
+    "iat_max_ms": 0.9285,
+    "active_flows": 1.0,
+    "packets_per_flow": 1.0,
+    "new_flow_share": 1.0,
+    "flow_age_mean_s": 0.9747,
+    "flow_age_max_s": 0.9747,
+    "tcp_attempts_out": 1.0,
+    "tcp_attempts_in": 1.0,
+    "syn_repeat_share": 0.6727,
+    "tcp_reset_packet_share": 0.988,
+    "attempts_out_refused_share": 0.0876,
+    "attempts_out_unanswered_share": 0.0876,
+    "attempts_in_refused_share": 0.6258,
+    "attempts_in_unanswered_share": 0.6258,
+    "remote_hosts": 1.0,
+    "remote_hosts_contacted": 1.0,
+    "remote_ports_contacted": 1.0,
+    "local_ports_targeted": 1.0,
+    "top_remote_packet_share": 1.0,
+    "remote_host_entropy_bits": 1.0,
+    "log_packets_vs_previous": 0.9877,
+    "log_bytes_vs_previous": 0.9877,
+    "z_packets": 1.0,
+    "z_bytes": 1.0,
+    "z_remote_hosts": 1.0,
+    "z_tcp_attempts": 1.0
+   },
+   "seconds": 11.1
+  },
+  "cic2018_ddos_victim_1": {
+   "day": "2018-02-21",
+   "packetsRead": 400000,
+   "reachedLimit": true,
+   "longestStoredFrame": 2278,
+   "windows": 445,
+   "identicalAtLiveSnaplen": 445,
+   "contractProblems": 0,
+   "completeWindows": 443,
+   "windowsAfterWarmup": 431,
+   "okWindows": 443,
+   "flags": {
+    "partial_window": 2
+   },
+   "missingReasonsAfterWarmup": {
+    "fewer_than_three_packets": 513,
+    "no_syn": 290,
+    "no_tcp": 277,
+    "no_connection_attempt": 1444,
+    "previous_window_not_observed": 132,
+    "no_flow_with_observed_start": 4,
+    "no_tcp_or_udp_flow": 4
+   },
+   "availableShareAfterWarmup": {
+    "packets_per_second": 1.0,
+    "ip_bytes_per_second": 1.0,
+    "mean_ip_packet_bytes": 1.0,
+    "peak_second_packet_share": 1.0,
+    "inbound_packet_share": 1.0,
+    "inbound_byte_share": 1.0,
+    "tcp_packet_share": 1.0,
+    "udp_packet_share": 1.0,
+    "icmp_packet_share": 1.0,
+    "iat_mean_ms": 0.6032,
+    "iat_cv": 0.6032,
+    "iat_max_ms": 0.6032,
+    "active_flows": 1.0,
+    "packets_per_flow": 0.9977,
+    "new_flow_share": 0.9977,
+    "flow_age_mean_s": 0.993,
+    "flow_age_max_s": 0.993,
+    "tcp_attempts_out": 1.0,
+    "tcp_attempts_in": 1.0,
+    "syn_repeat_share": 0.3271,
+    "tcp_reset_packet_share": 0.3573,
+    "attempts_out_refused_share": 0.0,
+    "attempts_out_unanswered_share": 0.0,
+    "attempts_in_refused_share": 0.3248,
+    "attempts_in_unanswered_share": 0.3248,
+    "remote_hosts": 1.0,
+    "remote_hosts_contacted": 1.0,
+    "remote_ports_contacted": 1.0,
+    "local_ports_targeted": 1.0,
+    "top_remote_packet_share": 1.0,
+    "remote_host_entropy_bits": 1.0,
+    "log_packets_vs_previous": 0.8469,
+    "log_bytes_vs_previous": 0.8469,
+    "z_packets": 1.0,
+    "z_bytes": 1.0,
+    "z_remote_hosts": 1.0,
+    "z_tcp_attempts": 1.0
+   },
+   "seconds": 19.2
+  },
+  "cic2018_ddos_victim_2": {
+   "day": "2018-02-21",
+   "packetsRead": 400000,
+   "reachedLimit": true,
+   "longestStoredFrame": 1042,
+   "windows": 93,
+   "identicalAtLiveSnaplen": 93,
+   "contractProblems": 0,
+   "completeWindows": 91,
+   "windowsAfterWarmup": 79,
+   "okWindows": 91,
+   "flags": {
+    "partial_window": 2
+   },
+   "missingReasonsAfterWarmup": {
+    "fewer_than_three_packets": 60,
+    "no_syn": 38,
+    "no_tcp": 34,
+    "no_connection_attempt": 234,
+    "previous_window_not_observed": 12
+   },
+   "availableShareAfterWarmup": {
+    "packets_per_second": 1.0,
+    "ip_bytes_per_second": 1.0,
+    "mean_ip_packet_bytes": 1.0,
+    "peak_second_packet_share": 1.0,
+    "inbound_packet_share": 1.0,
+    "inbound_byte_share": 1.0,
+    "tcp_packet_share": 1.0,
+    "udp_packet_share": 1.0,
+    "icmp_packet_share": 1.0,
+    "iat_mean_ms": 0.7468,
+    "iat_cv": 0.7468,
+    "iat_max_ms": 0.7468,
+    "active_flows": 1.0,
+    "packets_per_flow": 1.0,
+    "new_flow_share": 1.0,
+    "flow_age_mean_s": 1.0,
+    "flow_age_max_s": 1.0,
+    "tcp_attempts_out": 1.0,
+    "tcp_attempts_in": 1.0,
+    "syn_repeat_share": 0.519,
+    "tcp_reset_packet_share": 0.5696,
+    "attempts_out_refused_share": 0.0,
+    "attempts_out_unanswered_share": 0.0,
+    "attempts_in_refused_share": 0.519,
+    "attempts_in_unanswered_share": 0.519,
+    "remote_hosts": 1.0,
+    "remote_hosts_contacted": 1.0,
+    "remote_ports_contacted": 1.0,
+    "local_ports_targeted": 1.0,
+    "top_remote_packet_share": 1.0,
+    "remote_host_entropy_bits": 1.0,
+    "log_packets_vs_previous": 0.9241,
+    "log_bytes_vs_previous": 0.9241,
+    "z_packets": 1.0,
+    "z_bytes": 1.0,
+    "z_remote_hosts": 1.0,
+    "z_tcp_attempts": 1.0
+   },
+   "seconds": 22.8
+  },
+  "cic2018_botnet_host_26": {
+   "day": "2018-03-02",
+   "packetsRead": 228488,
+   "reachedLimit": false,
+   "longestStoredFrame": 64294,
+   "windows": 2494,
+   "identicalAtLiveSnaplen": 2494,
+   "contractProblems": 0,
+   "completeWindows": 2492,
+   "windowsAfterWarmup": 2480,
+   "okWindows": 2432,
+   "flags": {
+    "partial_window": 2,
+    "undecodable_ip_header": 61
+   },
+   "missingReasonsAfterWarmup": {
+    "no_syn": 197,
+    "no_connection_attempt": 3650,
+    "no_flow_with_observed_start": 162,
+    "fewer_than_three_packets": 201,
+    "previous_window_not_observed": 170,
+    "no_tcp": 10
+   },
+   "availableShareAfterWarmup": {
+    "packets_per_second": 1.0,
+    "ip_bytes_per_second": 1.0,
+    "mean_ip_packet_bytes": 1.0,
+    "peak_second_packet_share": 1.0,
+    "inbound_packet_share": 1.0,
+    "inbound_byte_share": 1.0,
+    "tcp_packet_share": 1.0,
+    "udp_packet_share": 1.0,
+    "icmp_packet_share": 1.0,
+    "iat_mean_ms": 0.973,
+    "iat_cv": 0.973,
+    "iat_max_ms": 0.973,
+    "active_flows": 1.0,
+    "packets_per_flow": 1.0,
+    "new_flow_share": 1.0,
+    "flow_age_mean_s": 0.9673,
+    "flow_age_max_s": 0.9673,
+    "tcp_attempts_out": 1.0,
+    "tcp_attempts_in": 1.0,
+    "syn_repeat_share": 0.9206,
+    "tcp_reset_packet_share": 0.996,
+    "attempts_out_refused_share": 0.7492,
+    "attempts_out_unanswered_share": 0.7492,
+    "attempts_in_refused_share": 0.5149,
+    "attempts_in_unanswered_share": 0.5149,
+    "remote_hosts": 1.0,
+    "remote_hosts_contacted": 1.0,
+    "remote_ports_contacted": 1.0,
+    "local_ports_targeted": 1.0,
+    "top_remote_packet_share": 1.0,
+    "remote_host_entropy_bits": 1.0,
+    "log_packets_vs_previous": 0.9657,
+    "log_bytes_vs_previous": 0.9657,
+    "z_packets": 1.0,
+    "z_bytes": 1.0,
+    "z_remote_hosts": 1.0,
+    "z_tcp_attempts": 1.0
+   },
+   "seconds": 13.6
+  },
+  "cic2018_botnet_host_29": {
+   "day": "2018-03-02",
+   "packetsRead": 323651,
+   "reachedLimit": false,
+   "longestStoredFrame": 64294,
+   "windows": 3098,
+   "identicalAtLiveSnaplen": 3098,
+   "contractProblems": 0,
+   "completeWindows": 3096,
+   "windowsAfterWarmup": 3084,
+   "okWindows": 2672,
+   "flags": {
+    "partial_window": 2,
+    "undecodable_ip_header": 425
+   },
+   "missingReasonsAfterWarmup": {
+    "no_connection_attempt": 4402,
+    "no_syn": 297,
+    "fewer_than_three_packets": 72,
+    "no_flow_with_observed_start": 6,
+    "previous_window_not_observed": 26,
+    "no_tcp": 2
+   },
+   "availableShareAfterWarmup": {
+    "packets_per_second": 1.0,
+    "ip_bytes_per_second": 1.0,
+    "mean_ip_packet_bytes": 1.0,
+    "peak_second_packet_share": 1.0,
+    "inbound_packet_share": 1.0,
+    "inbound_byte_share": 1.0,
+    "tcp_packet_share": 1.0,
+    "udp_packet_share": 1.0,
+    "icmp_packet_share": 1.0,
+    "iat_mean_ms": 0.9922,
+    "iat_cv": 0.9922,
+    "iat_max_ms": 0.9922,
+    "active_flows": 1.0,
+    "packets_per_flow": 1.0,
+    "new_flow_share": 1.0,
+    "flow_age_mean_s": 0.999,
+    "flow_age_max_s": 0.999,
+    "tcp_attempts_out": 1.0,
+    "tcp_attempts_in": 1.0,
+    "syn_repeat_share": 0.9037,
+    "tcp_reset_packet_share": 0.9994,
+    "attempts_out_refused_share": 0.6339,
+    "attempts_out_unanswered_share": 0.6339,
+    "attempts_in_refused_share": 0.6524,
+    "attempts_in_unanswered_share": 0.6524,
+    "remote_hosts": 1.0,
+    "remote_hosts_contacted": 1.0,
+    "remote_ports_contacted": 1.0,
+    "local_ports_targeted": 1.0,
+    "top_remote_packet_share": 1.0,
+    "remote_host_entropy_bits": 1.0,
+    "log_packets_vs_previous": 0.9958,
+    "log_bytes_vs_previous": 0.9958,
+    "z_packets": 1.0,
+    "z_bytes": 1.0,
+    "z_remote_hosts": 1.0,
+    "z_tcp_attempts": 1.0
+   },
+   "seconds": 17.7
+  },
+  "cic2018_botnet_host_30": {
+   "day": "2018-03-02",
+   "packetsRead": 320039,
+   "reachedLimit": false,
+   "longestStoredFrame": 64294,
+   "windows": 3083,
+   "identicalAtLiveSnaplen": 3083,
+   "contractProblems": 0,
+   "completeWindows": 3081,
+   "windowsAfterWarmup": 3069,
+   "okWindows": 2909,
+   "flags": {
+    "partial_window": 2,
+    "undecodable_ip_header": 173
+   },
+   "missingReasonsAfterWarmup": {
+    "no_connection_attempt": 2794,
+    "no_syn": 90,
+    "fewer_than_three_packets": 108,
+    "no_flow_with_observed_start": 12,
+    "previous_window_not_observed": 24,
+    "no_tcp_or_udp_flow": 4,
+    "no_tcp": 3
+   },
+   "availableShareAfterWarmup": {
+    "packets_per_second": 1.0,
+    "ip_bytes_per_second": 1.0,
+    "mean_ip_packet_bytes": 1.0,
+    "peak_second_packet_share": 1.0,
+    "inbound_packet_share": 1.0,
+    "inbound_byte_share": 1.0,
+    "tcp_packet_share": 1.0,
+    "udp_packet_share": 1.0,
+    "icmp_packet_share": 1.0,
+    "iat_mean_ms": 0.9883,
+    "iat_cv": 0.9883,
+    "iat_max_ms": 0.9883,
+    "active_flows": 1.0,
+    "packets_per_flow": 0.9997,
+    "new_flow_share": 0.9997,
+    "flow_age_mean_s": 0.9977,
+    "flow_age_max_s": 0.9977,
+    "tcp_attempts_out": 1.0,
+    "tcp_attempts_in": 1.0,
+    "syn_repeat_share": 0.9707,
+    "tcp_reset_packet_share": 0.999,
+    "attempts_out_refused_share": 0.6846,
+    "attempts_out_unanswered_share": 0.6846,
+    "attempts_in_refused_share": 0.8602,
+    "attempts_in_unanswered_share": 0.8602,
+    "remote_hosts": 1.0,
+    "remote_hosts_contacted": 1.0,
+    "remote_ports_contacted": 1.0,
+    "local_ports_targeted": 1.0,
+    "top_remote_packet_share": 1.0,
+    "remote_host_entropy_bits": 1.0,
+    "log_packets_vs_previous": 0.9961,
+    "log_bytes_vs_previous": 0.9961,
+    "z_packets": 1.0,
+    "z_bytes": 1.0,
+    "z_remote_hosts": 1.0,
+    "z_tcp_attempts": 1.0
+   },
+   "seconds": 17.2
+  },
+  "ctu13_sc12_host": {
+   "day": "2011-08-19",
+   "packetsRead": 1600000,
+   "reachedLimit": true,
+   "longestStoredFrame": 66,
+   "windows": 43,
+   "identicalAtLiveSnaplen": 43,
+   "contractProblems": 0,
+   "completeWindows": 41,
+   "windowsAfterWarmup": 31,
+   "okWindows": 39,
+   "flags": {
+    "partial_window": 2,
+    "incomplete_transport_header": 2
+   },
+   "missingReasonsAfterWarmup": {
+    "fewer_than_three_packets": 45,
+    "no_syn": 31,
+    "no_tcp": 29,
+    "no_connection_attempt": 116,
+    "transport_header_incomplete": 14
+   },
+   "availableShareAfterWarmup": {
+    "packets_per_second": 1.0,
+    "ip_bytes_per_second": 1.0,
+    "mean_ip_packet_bytes": 1.0,
+    "peak_second_packet_share": 1.0,
+    "inbound_packet_share": 1.0,
+    "inbound_byte_share": 1.0,
+    "tcp_packet_share": 1.0,
+    "udp_packet_share": 1.0,
+    "icmp_packet_share": 1.0,
+    "iat_mean_ms": 0.5161,
+    "iat_cv": 0.5161,
+    "iat_max_ms": 0.5161,
+    "active_flows": 1.0,
+    "packets_per_flow": 1.0,
+    "new_flow_share": 1.0,
+    "flow_age_mean_s": 1.0,
+    "flow_age_max_s": 1.0,
+    "tcp_attempts_out": 0.9355,
+    "tcp_attempts_in": 0.9355,
+    "syn_repeat_share": 0.0,
+    "tcp_reset_packet_share": 0.0,
+    "attempts_out_refused_share": 0.0,
+    "attempts_out_unanswered_share": 0.0,
+    "attempts_in_refused_share": 0.0,
+    "attempts_in_unanswered_share": 0.0,
+    "remote_hosts": 1.0,
+    "remote_hosts_contacted": 1.0,
+    "remote_ports_contacted": 1.0,
+    "local_ports_targeted": 1.0,
+    "top_remote_packet_share": 1.0,
+    "remote_host_entropy_bits": 1.0,
+    "log_packets_vs_previous": 1.0,
+    "log_bytes_vs_previous": 1.0,
+    "z_packets": 1.0,
+    "z_bytes": 1.0,
+    "z_remote_hosts": 1.0,
+    "z_tcp_attempts": 1.0
+   },
+   "seconds": 32.6
+  },
+  "ctu13_sc06_host": {
+   "day": "2011-08-16",
+   "packetsRead": 1600000,
+   "reachedLimit": true,
+   "longestStoredFrame": 66,
+   "windows": 4,
+   "identicalAtLiveSnaplen": 4,
+   "contractProblems": 0,
+   "completeWindows": 3,
+   "windowsAfterWarmup": 1,
+   "okWindows": 0,
+   "flags": {
+    "incomplete_transport_header": 4,
+    "partial_window": 1
+   },
+   "missingReasonsAfterWarmup": {
+    "transport_header_incomplete": 7,
+    "no_syn": 1
+   },
+   "availableShareAfterWarmup": {
+    "packets_per_second": 1.0,
+    "ip_bytes_per_second": 1.0,
+    "mean_ip_packet_bytes": 1.0,
+    "peak_second_packet_share": 1.0,
+    "inbound_packet_share": 1.0,
+    "inbound_byte_share": 1.0,
+    "tcp_packet_share": 1.0,
+    "udp_packet_share": 1.0,
+    "icmp_packet_share": 1.0,
+    "iat_mean_ms": 1.0,
+    "iat_cv": 1.0,
+    "iat_max_ms": 1.0,
+    "active_flows": 1.0,
+    "packets_per_flow": 1.0,
+    "new_flow_share": 1.0,
+    "flow_age_mean_s": 1.0,
+    "flow_age_max_s": 1.0,
+    "tcp_attempts_out": 0.0,
+    "tcp_attempts_in": 0.0,
+    "syn_repeat_share": 0.0,
+    "tcp_reset_packet_share": 0.0,
+    "attempts_out_refused_share": 0.0,
+    "attempts_out_unanswered_share": 0.0,
+    "attempts_in_refused_share": 0.0,
+    "attempts_in_unanswered_share": 0.0,
+    "remote_hosts": 1.0,
+    "remote_hosts_contacted": 1.0,
+    "remote_ports_contacted": 1.0,
+    "local_ports_targeted": 1.0,
+    "top_remote_packet_share": 1.0,
+    "remote_host_entropy_bits": 1.0,
+    "log_packets_vs_previous": 1.0,
+    "log_bytes_vs_previous": 1.0,
+    "z_packets": 1.0,
+    "z_bytes": 1.0,
+    "z_remote_hosts": 1.0,
+    "z_tcp_attempts": 1.0
+   },
+   "seconds": 28.2
+  },
+  "cicids2017_ddos_excerpt": {
+   "day": "2017-07-07",
+   "packetsRead": 17033,
+   "reachedLimit": false,
+   "longestStoredFrame": 74,
+   "windows": 2,
+   "identicalAtLiveSnaplen": 2,
+   "contractProblems": 0,
+   "completeWindows": 0,
+   "windowsAfterWarmup": 0,
+   "okWindows": 0,
+   "flags": {
+    "partial_window": 2
+   },
+   "missingReasonsAfterWarmup": {},
+   "availableShareAfterWarmup": null,
+   "seconds": 0.9
+  },
+  "cicids2017_dos_excerpt": {
+   "day": "2017-07-05",
+   "packetsRead": 335,
+   "reachedLimit": false,
+   "longestStoredFrame": 74,
+   "windows": 2,
+   "identicalAtLiveSnaplen": 2,
+   "contractProblems": 0,
+   "completeWindows": 0,
+   "windowsAfterWarmup": 0,
+   "okWindows": 0,
+   "flags": {
+    "partial_window": 2
+   },
+   "missingReasonsAfterWarmup": {},
+   "availableShareAfterWarmup": null,
+   "seconds": 0.0
+  },
+  "cicids2017_portscan_excerpt": {
+   "day": "2017-07-07",
+   "packetsRead": 2028,
+   "reachedLimit": false,
+   "longestStoredFrame": 74,
+   "windows": 1,
+   "identicalAtLiveSnaplen": 1,
+   "contractProblems": 0,
+   "completeWindows": 0,
+   "windowsAfterWarmup": 0,
+   "okWindows": 0,
+   "flags": {
+    "partial_window": 1
+   },
+   "missingReasonsAfterWarmup": {},
+   "availableShareAfterWarmup": null,
+   "seconds": 0.1
+  }
+ },
+ "separabilityBetweenRecordings": {
+  "pair": [
+   "cic2018_benign_host",
+   "cic2018_botnet_host_29"
+  ],
+  "note": "One set holds botnet traffic, so this mixes network and behaviour.",
+  "features": {
+   "packets_per_second": {
+    "auc": 0.2085,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "ip_bytes_per_second": {
+    "auc": 0.2761,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "mean_ip_packet_bytes": {
+    "auc": 0.5888,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "peak_second_packet_share": {
+    "auc": 0.8397,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "inbound_packet_share": {
+    "auc": 0.5471,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "inbound_byte_share": {
+    "auc": 0.7351,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "tcp_packet_share": {
+    "auc": 0.6565,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "udp_packet_share": {
+    "auc": 0.3414,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "icmp_packet_share": {
+    "auc": 0.5011,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "iat_mean_ms": {
+    "auc": 0.652,
+    "missingShareDifference": 0.0637,
+    "review": false
+   },
+   "iat_cv": {
+    "auc": 0.4616,
+    "missingShareDifference": 0.0637,
+    "review": false
+   },
+   "iat_max_ms": {
+    "auc": 0.679,
+    "missingShareDifference": 0.0637,
+    "review": false
+   },
+   "active_flows": {
+    "auc": 0.3419,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "packets_per_flow": {
+    "auc": 0.2441,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "new_flow_share": {
+    "auc": 0.3286,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "flow_age_mean_s": {
+    "auc": 0.1958,
+    "missingShareDifference": 0.0244,
+    "review": false
+   },
+   "flow_age_max_s": {
+    "auc": 0.1602,
+    "missingShareDifference": 0.0244,
+    "review": false
+   },
+   "tcp_attempts_out": {
+    "auc": 0.2233,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "tcp_attempts_in": {
+    "auc": 0.4318,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "syn_repeat_share": {
+    "auc": 0.5172,
+    "missingShareDifference": 0.231,
+    "review": false
+   },
+   "tcp_reset_packet_share": {
+    "auc": 0.5645,
+    "missingShareDifference": 0.0113,
+    "review": false
+   },
+   "attempts_out_refused_share": {
+    "auc": 0.52,
+    "missingShareDifference": 0.5463,
+    "review": false
+   },
+   "attempts_out_unanswered_share": {
+    "auc": 0.515,
+    "missingShareDifference": 0.5463,
+    "review": false
+   },
+   "attempts_in_refused_share": {
+    "auc": 0.5,
+    "missingShareDifference": 0.0266,
+    "review": false
+   },
+   "attempts_in_unanswered_share": {
+    "auc": 0.5359,
+    "missingShareDifference": 0.0266,
+    "review": false
+   },
+   "remote_hosts": {
+    "auc": 0.5326,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "remote_hosts_contacted": {
+    "auc": 0.5822,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "remote_ports_contacted": {
+    "auc": 0.5456,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "local_ports_targeted": {
+    "auc": 0.1775,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "top_remote_packet_share": {
+    "auc": 0.4365,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "remote_host_entropy_bits": {
+    "auc": 0.5544,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "log_packets_vs_previous": {
+    "auc": 0.5287,
+    "missingShareDifference": 0.0081,
+    "review": false
+   },
+   "log_bytes_vs_previous": {
+    "auc": 0.5345,
+    "missingShareDifference": 0.0081,
+    "review": false
+   },
+   "z_packets": {
+    "auc": 0.5022,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "z_bytes": {
+    "auc": 0.4798,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "z_remote_hosts": {
+    "auc": 0.5542,
+    "missingShareDifference": 0.0,
+    "review": false
+   },
+   "z_tcp_attempts": {
+    "auc": 0.438,
+    "missingShareDifference": 0.0,
+    "review": false
+   }
+  }
+ }
+}

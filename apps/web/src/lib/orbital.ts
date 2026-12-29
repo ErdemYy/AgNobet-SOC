@@ -100,7 +100,7 @@ export function query(filters: Filters, cursor = "") {
   return params.toString();
 }
 export const getObservations=(request: RequestFn, filters: Filters, cursor: string, signal: AbortSignal)=>request(`/api/v1/visualization/observations?${query(filters,cursor)}`,{parse:parseEvidencePage,signal});
-export const COLORS: Record<Severity | "unknown",string>={unknown:"#6b829f",info:"#9ba8bd",low:"#7196ff",medium:"#ffc062",high:"#ff9b72",critical:"#ff6b81"};
+export const COLORS: Record<Severity | "unknown",string>={unknown:"#697c98",info:"#9ba7ba",low:"#74b6ff",medium:"#ffc062",high:"#ff9b72",critical:"#ff6b81"};
 const rank=(s: Severity | "unknown")=>s === "unknown" ? -1 : SEVERITIES.indexOf(s);
 export interface Host {id: string; ip: string; run: string; origin: string; classification: AddressClass; events: string[]; severity: Severity | "unknown"; position: [number,number,number]}
 export interface Edge {id: string; source: string; target: string; protocol: string; transport: string; src_port: number|null; dst_port: number|null; events: string[]; severity: Severity | "unknown"}

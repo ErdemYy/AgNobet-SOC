@@ -1,0 +1,539 @@
+{
+ "schema": "agnobet-lab-a2-stop-evidence-v1",
+ "result": "OBSERVED",
+ "approvedRuns": 6,
+ "usedRuns": 3,
+ "scenario": "normal",
+ "interface": "npcap_loopback",
+ "package": "57d5f59399c0a0f4ed50843c28b3ec1119f20c7bfce333742e820b06a111b2f5",
+ "note": "In flight: began <= stop < ended on one perf_counter clock. The archive keeps counts, not the single readings.",
+ "runs": [
+  {
+   "startedUtc": "2026-12-22T09:21:09.852466Z",
+   "stopRequestedUtc": "2026-12-22T09:21:12.855325Z",
+   "endedUtc": "2026-12-22T09:21:13.067419Z",
+   "stopAfterTrafficStartMs": 3002.859,
+   "trafficEndAfterStopMs": 212.094,
+   "status": "cancelled",
+   "scenario": "normal",
+   "operations": {
+    "completedBeforeStop": {
+     "dnsQuery": 2,
+     "webRequest": 4
+    },
+    "inFlightAtStop": {},
+    "startedAfterStop": {}
+   },
+   "generator": {
+    "dnsQueries": 2,
+    "sinkBytes": 0,
+    "webRequests": 4
+   },
+   "capturedPackets": 52,
+   "signals": 0,
+   "processSession": "proc/27ab295c357d27a4",
+   "isolation": true,
+   "prereg": true
+  },
+  {
+   "startedUtc": "2026-12-22T09:21:22.792625Z",
+   "stopRequestedUtc": "2026-12-22T09:21:25.796917Z",
+   "endedUtc": "2026-12-22T09:21:26.007458Z",
+   "stopAfterTrafficStartMs": 3004.292,
+   "trafficEndAfterStopMs": 210.541,
+   "status": "cancelled",
+   "scenario": "normal",
+   "operations": {
+    "completedBeforeStop": {
+     "dnsQuery": 2,
+     "webRequest": 4
+    },
+    "inFlightAtStop": {},
+    "startedAfterStop": {}
+   },
+   "generator": {
+    "dnsQueries": 2,
+    "sinkBytes": 0,
+    "webRequests": 4
+   },
+   "capturedPackets": 52,
+   "signals": 0,
+   "processSession": "proc/27ab295c357d27a4",
+   "isolation": true,
+   "prereg": true
+  },
+  {
+   "startedUtc": "2026-12-22T09:21:35.646410Z",
+   "stopRequestedUtc": "2026-12-22T09:21:38.654722Z",
+   "endedUtc": "2026-12-22T09:21:38.873814Z",
+   "stopAfterTrafficStartMs": 3008.312,
+   "trafficEndAfterStopMs": 219.092,
+   "status": "cancelled",
+   "scenario": "normal",
+   "operations": {
+    "completedBeforeStop": {
+     "dnsQuery": 2,
+     "webRequest": 3
+    },
+    "inFlightAtStop": {
+     "webRequest": 1
+    },
+    "startedAfterStop": {}
+   },
+   "generator": {
+    "dnsQueries": 2,
+    "sinkBytes": 0,
+    "webRequests": 4
+   },
+   "capturedPackets": 50,
+   "signals": 0,
+   "processSession": "proc/27ab295c357d27a4",
+   "isolation": true,
+   "prereg": true
+  }
+ ],
+ "chainHeads": {
+  "archive": "aab723d7479a45b6624840e6002e297e85d6796a8939a4a77177cd1dd0b99c6e",
+  "reference": "627f5099f3d6a2eda884048d3788a667f1c1c9970ca3cb056347c5d2f3319d02"
+ },
+ "readerRejections": {
+  "run_cancelled": 3
+ },
+ "session": {
+  "mode": "stop",
+  "starterIntegrity": "0x3000",
+  "productProcesses": [
+   {
+    "name": "conhost.exe",
+    "integrity": "0x3000"
+   },
+   {
+    "name": "conhost.exe",
+    "integrity": null
+   },
+   {
+    "name": "node.exe",
+    "integrity": "0x2000"
+   },
+   {
+    "name": "python.exe",
+    "integrity": "0x3000"
+   },
+   {
+    "name": "tasklist.exe",
+    "integrity": null
+   }
+  ],
+  "driverProcesses": [
+   {
+    "name": "chrome-headless-shell.exe",
+    "integrity": "0x2000"
+   },
+   {
+    "name": "chrome-headless-shell.exe",
+    "integrity": "0x2000"
+   },
+   {
+    "name": "chrome-headless-shell.exe",
+    "integrity": "0x2000"
+   },
+   {
+    "name": "chrome-headless-shell.exe",
+    "integrity": "0x2000"
+   },
+   {
+    "name": "conhost.exe",
+    "integrity": "0x2000"
+   },
+   {
+    "name": "node.exe",
+    "integrity": "0x2000"
+   }
+  ],
+  "driver": {
+   "ok": true,
+   "checks": {
+    "integrity": "medium",
+    "externalRequests": 0,
+    "preregistration": {
+     "sha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+     "id": "agnobet-lab-preregistration-v1/final-2",
+     "status": "final",
+     "sealed": true
+    },
+    "archive": {
+     "ok": true,
+     "runs": 0
+    },
+    "labIdle": true,
+    "capture": "idle",
+    "physicalEnabled": false,
+    "autoStart": false,
+    "clockSource": "perf_counter",
+    "alerts": 0,
+    "stopWhileIdle": 200
+   },
+   "runs": [
+    {
+     "aimMs": 1,
+     "verdict": "cancelled",
+     "cancellation": {
+      "reason": "user_stopped",
+      "requestedUtc": "2026-12-22T09:21:12.855325Z",
+      "phase": "attacking",
+      "generatorStarted": true,
+      "operations": {
+       "completedBeforeStop": {
+        "dnsQuery": 2,
+        "webRequest": 4
+       },
+       "inFlightAtStop": {},
+       "startedAfterStop": {}
+      }
+     },
+     "sinkBytes": 0
+    },
+    {
+     "aimMs": 3,
+     "verdict": "cancelled",
+     "cancellation": {
+      "reason": "user_stopped",
+      "requestedUtc": "2026-12-22T09:21:25.796917Z",
+      "phase": "attacking",
+      "generatorStarted": true,
+      "operations": {
+       "completedBeforeStop": {
+        "dnsQuery": 2,
+        "webRequest": 4
+       },
+       "inFlightAtStop": {},
+       "startedAfterStop": {}
+      }
+     },
+     "sinkBytes": 0
+    },
+    {
+     "aimMs": 6,
+     "verdict": "cancelled",
+     "cancellation": {
+      "reason": "user_stopped",
+      "requestedUtc": "2026-12-22T09:21:38.654722Z",
+      "phase": "attacking",
+      "generatorStarted": true,
+      "operations": {
+       "completedBeforeStop": {
+        "dnsQuery": 2,
+        "webRequest": 3
+       },
+       "inFlightAtStop": {
+        "webRequest": 1
+       },
+       "startedAfterStop": {}
+      }
+     },
+     "sinkBytes": 0
+    }
+   ],
+   "inFlightSeen": true,
+   "shutdown": 204
+  },
+  "driverExit": 0,
+  "productExit": 0,
+  "separated": true,
+  "ok": true
+ },
+ "referenceRecords": [
+  {
+   "clock": {
+    "domain": "sensor-proc/27ab295c357d",
+    "endedMonotonic": 848880.9943643,
+    "source": "perf_counter",
+    "startedMonotonic": 848877.7793944
+   },
+   "completion": "cancelled",
+   "counters": {
+    "generatorStarted": 1,
+    "plannedSeconds": 25
+   },
+   "endedUtc": "2026-12-22T09:21:13.067419Z",
+   "expectedClass": null,
+   "hash": "48ab60e22cc9b8804f30c7df383e8aa0fd0482ea76216260bd5d62c16155d364",
+   "preregistration": {
+    "id": "agnobet-lab-preregistration-v1/final-2",
+    "sealed": true,
+    "status": "final"
+   },
+   "preregistrationSha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "processSession": "proc/27ab295c357d27a4",
+   "referenceSource": "attacker_generator_log",
+   "runGroup": "attack-lab/2026-12-22/a816b518",
+   "scenarioId": "attack_lab/normal",
+   "scenarioVersion": 1,
+   "schema": "agnobet-lab-reference-label-v1",
+   "seq": 0,
+   "startedUtc": "2026-12-22T09:21:09.852466Z",
+   "visibility": {
+    "coverage": "both_directions",
+    "path": "loopback",
+    "snaplen": 128
+   }
+  },
+  {
+   "clock": {
+    "domain": "sensor-proc/27ab295c357d",
+    "endedMonotonic": 848893.9347554,
+    "source": "perf_counter",
+    "startedMonotonic": 848890.7195557
+   },
+   "completion": "cancelled",
+   "counters": {
+    "generatorStarted": 1,
+    "plannedSeconds": 25
+   },
+   "endedUtc": "2026-12-22T09:21:26.007458Z",
+   "expectedClass": null,
+   "hash": "81eac1712cf707702cddde9246a04f22be317a6cb8231826e0f6d3641b8635e4",
+   "preregistration": {
+    "id": "agnobet-lab-preregistration-v1/final-2",
+    "sealed": true,
+    "status": "final"
+   },
+   "preregistrationSha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+   "prev": "48ab60e22cc9b8804f30c7df383e8aa0fd0482ea76216260bd5d62c16155d364",
+   "processSession": "proc/27ab295c357d27a4",
+   "referenceSource": "attacker_generator_log",
+   "runGroup": "attack-lab/2026-12-22/0130fc1e",
+   "scenarioId": "attack_lab/normal",
+   "scenarioVersion": 1,
+   "schema": "agnobet-lab-reference-label-v1",
+   "seq": 1,
+   "startedUtc": "2026-12-22T09:21:22.792625Z",
+   "visibility": {
+    "coverage": "both_directions",
+    "path": "loopback",
+    "snaplen": 128
+   }
+  },
+  {
+   "clock": {
+    "domain": "sensor-proc/27ab295c357d",
+    "endedMonotonic": 848906.800789,
+    "source": "perf_counter",
+    "startedMonotonic": 848903.5733541
+   },
+   "completion": "cancelled",
+   "counters": {
+    "generatorStarted": 1,
+    "plannedSeconds": 25
+   },
+   "endedUtc": "2026-12-22T09:21:38.873814Z",
+   "expectedClass": null,
+   "hash": "627f5099f3d6a2eda884048d3788a667f1c1c9970ca3cb056347c5d2f3319d02",
+   "preregistration": {
+    "id": "agnobet-lab-preregistration-v1/final-2",
+    "sealed": true,
+    "status": "final"
+   },
+   "preregistrationSha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+   "prev": "81eac1712cf707702cddde9246a04f22be317a6cb8231826e0f6d3641b8635e4",
+   "processSession": "proc/27ab295c357d27a4",
+   "referenceSource": "attacker_generator_log",
+   "runGroup": "attack-lab/2026-12-22/6c1e2687",
+   "scenarioId": "attack_lab/normal",
+   "scenarioVersion": 1,
+   "schema": "agnobet-lab-reference-label-v1",
+   "seq": 2,
+   "startedUtc": "2026-12-22T09:21:35.646410Z",
+   "visibility": {
+    "coverage": "both_directions",
+    "path": "loopback",
+    "snaplen": 128
+   }
+  }
+ ],
+ "archiveRecords": [
+  {
+   "batchId": "attack-lab/2026-12-22/a816b518",
+   "cancellation": {
+    "generatorStarted": true,
+    "operations": {
+     "completedBeforeStop": {
+      "dnsQuery": 2,
+      "webRequest": 4
+     },
+     "inFlightAtStop": {},
+     "startedAfterStop": {}
+    },
+    "phase": "attacking",
+    "reason": "user_stopped",
+    "requestedUtc": "2026-12-22T09:21:12.855325Z"
+   },
+   "captureStopReason": null,
+   "durationSeconds": 13.9,
+   "error": "cancelled",
+   "evidence": {
+    "capturedPackets": 52,
+    "generator": {
+     "dnsQueries": 2,
+     "sinkBytes": 0,
+     "webRequests": 4
+    },
+    "signals": 0,
+    "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "hash": "d06c0c3d9aceded47df42b8925846d259bf1ae490c442dd6172e1b570b2f9a36",
+   "isolation": true,
+   "observation": {
+    "detected": [],
+    "expected": [],
+    "missed": [],
+    "unexpected": [],
+    "verdict": "cancelled"
+   },
+   "preregistration": {
+    "id": "agnobet-lab-preregistration-v1/final-2",
+    "sealed": true,
+    "status": "final"
+   },
+   "preregistrationSha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "processSession": "proc/27ab295c357d27a4",
+   "reference": {
+    "hash": "48ab60e22cc9b8804f30c7df383e8aa0fd0482ea76216260bd5d62c16155d364",
+    "processSession": "proc/27ab295c357d27a4",
+    "runGroup": "attack-lab/2026-12-22/a816b518",
+    "seq": 0
+   },
+   "runId": "7bf6623790fefb2d592c99fea14876d9",
+   "scenario": "normal",
+   "scenarioVersion": 1,
+   "schema": "agnobet-lab-run-v1",
+   "seq": 0,
+   "startedAt": "2026-12-22T09:21:00.629578+00:00",
+   "status": "cancelled"
+  },
+  {
+   "batchId": "attack-lab/2026-12-22/0130fc1e",
+   "cancellation": {
+    "generatorStarted": true,
+    "operations": {
+     "completedBeforeStop": {
+      "dnsQuery": 2,
+      "webRequest": 4
+     },
+     "inFlightAtStop": {},
+     "startedAfterStop": {}
+    },
+    "phase": "attacking",
+    "reason": "user_stopped",
+    "requestedUtc": "2026-12-22T09:21:25.796917Z"
+   },
+   "captureStopReason": null,
+   "durationSeconds": 12.9,
+   "error": "cancelled",
+   "evidence": {
+    "capturedPackets": 52,
+    "generator": {
+     "dnsQueries": 2,
+     "sinkBytes": 0,
+     "webRequests": 4
+    },
+    "signals": 0,
+    "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "hash": "be6afc22560b6d0b576a3713f5d4c07c7130d45367db781e45d88d8803c1466a",
+   "isolation": true,
+   "observation": {
+    "detected": [],
+    "expected": [],
+    "missed": [],
+    "unexpected": [],
+    "verdict": "cancelled"
+   },
+   "preregistration": {
+    "id": "agnobet-lab-preregistration-v1/final-2",
+    "sealed": true,
+    "status": "final"
+   },
+   "preregistrationSha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+   "prev": "d06c0c3d9aceded47df42b8925846d259bf1ae490c442dd6172e1b570b2f9a36",
+   "processSession": "proc/27ab295c357d27a4",
+   "reference": {
+    "hash": "81eac1712cf707702cddde9246a04f22be317a6cb8231826e0f6d3641b8635e4",
+    "processSession": "proc/27ab295c357d27a4",
+    "runGroup": "attack-lab/2026-12-22/0130fc1e",
+    "seq": 1
+   },
+   "runId": "0abc8bfc7e2e7cd7326f31750909a924",
+   "scenario": "normal",
+   "scenarioVersion": 1,
+   "schema": "agnobet-lab-run-v1",
+   "seq": 1,
+   "startedAt": "2026-12-22T09:21:14.623095+00:00",
+   "status": "cancelled"
+  },
+  {
+   "batchId": "attack-lab/2026-12-22/6c1e2687",
+   "cancellation": {
+    "generatorStarted": true,
+    "operations": {
+     "completedBeforeStop": {
+      "dnsQuery": 2,
+      "webRequest": 3
+     },
+     "inFlightAtStop": {
+      "webRequest": 1
+     },
+     "startedAfterStop": {}
+    },
+    "phase": "attacking",
+    "reason": "user_stopped",
+    "requestedUtc": "2026-12-22T09:21:38.654722Z"
+   },
+   "captureStopReason": null,
+   "durationSeconds": 12.8,
+   "error": "cancelled",
+   "evidence": {
+    "capturedPackets": 50,
+    "generator": {
+     "dnsQueries": 2,
+     "sinkBytes": 0,
+     "webRequests": 4
+    },
+    "signals": 0,
+    "signalsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "hash": "aab723d7479a45b6624840e6002e297e85d6796a8939a4a77177cd1dd0b99c6e",
+   "isolation": true,
+   "observation": {
+    "detected": [],
+    "expected": [],
+    "missed": [],
+    "unexpected": [],
+    "verdict": "cancelled"
+   },
+   "preregistration": {
+    "id": "agnobet-lab-preregistration-v1/final-2",
+    "sealed": true,
+    "status": "final"
+   },
+   "preregistrationSha256": "dec47a5412abed3b9555cc206c65cf10855e01ac3eedcb19aa893e46f60df4a9",
+   "prev": "be6afc22560b6d0b576a3713f5d4c07c7130d45367db781e45d88d8803c1466a",
+   "processSession": "proc/27ab295c357d27a4",
+   "reference": {
+    "hash": "627f5099f3d6a2eda884048d3788a667f1c1c9970ca3cb056347c5d2f3319d02",
+    "processSession": "proc/27ab295c357d27a4",
+    "runGroup": "attack-lab/2026-12-22/6c1e2687",
+    "seq": 2
+   },
+   "runId": "ff68a893a49784c0c7fdd565a106b5aa",
+   "scenario": "normal",
+   "scenarioVersion": 1,
+   "schema": "agnobet-lab-run-v1",
+   "seq": 2,
+   "startedAt": "2026-12-22T09:21:27.611969+00:00",
+   "status": "cancelled"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "agnobet-offline-events-plan-v1",
+ "status": "DRAFT",
+ "approvalReference": null,
+ "codeSha256": null,
+ "toleranceSeconds": 10,
+ "proposal": {
+  "note": "A proposal, not a preregistration. final-1 and final-2 are separate and unchanged. Only the user can approve it, before any result of an evaluation input is seen.",
+  "existingRules": "research/detection/flood_benchmark.py METRIC_GATE: independent labels, at least 30 confirmed events of a class, 30 negative units, 2 independent groups.",
+  "inputs": "To be listed with file digests once a source has permission and independent labels.",
+  "detectorVersion": "To be pinned: digest of live_ids.py and live_alerts.py of the released package.",
+  "observationWindow": "The time that the reference log covers; the rest is reported as unlabelled.",
+  "eventMatching": "One alert to one event at most, as many pairs as possible, oldest first; both ends included.",
+  "toleranceBasis": "One V1 decision window (10 s). Rules with 60 s windows may need their own value; open question.",
+  "mergeRule": "The alert book as shipped (300 s cooldown). A further alert on a credited event is a repeat notice.",
+  "exclusions": "None from the denominator. Lost, one-way or unmeasured time is reported beside every miss.",
+  "sampleLimits": "Existing gate above. The unit is an event or a labelled normal period, never a window.",
+  "uncertainty": "Values per group are shown side by side. An interval over groups needs more groups than the minimum of 2; the method is open.",
+  "passCriteria": "Open. No existing project rule gives a pass mark for precision, recall or false alarms per hour of a V1 rule on recorded data."
+ }
+}

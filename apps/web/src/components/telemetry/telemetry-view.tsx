@@ -263,7 +263,7 @@ export function TelemetryView({ apiUrl = "", labels, locale, initialFilters = EM
           {state !== "empty" && <SummaryPanel summary={overview.summary} labels={t} locale={locale} />}
 
           <details className="card-surface p-4" data-testid="telemetry-processing-details" open={overview.summary.last_run?.status === "failed" || undefined}>
-            <summary className="cursor-pointer font-mono text-xs text-muted">{t.source.title} · {t.run.title}</summary>
+            <summary className="cursor-pointer text-sm">{t.source.title} · {t.run.title}</summary>
           <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <SourceStatus health={overview.health} labels={t} locale={locale} />
             {overview.summary.last_run ? (

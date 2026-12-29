@@ -1,0 +1,44 @@
+{
+ "schema": "agnobet-shadow-explain-v1",
+ "seed": 20261227,
+ "inputsNamed": 3,
+ "note": "Mean share of the rise above the usual level that disappears when the named inputs are put back to their usual level. It tests the explanation against the model, not the model against the network.",
+ "rows": [
+  {
+   "model": "isolation-forest",
+   "markedWindows": 238,
+   "shareOfTheRiseRemoved": {
+    "contribution": 0.4391,
+    "distance": 0.1437,
+    "random": 0.1039
+   }
+  },
+  {
+   "model": "autoencoder",
+   "markedWindows": 193,
+   "shareOfTheRiseRemoved": {
+    "contribution": 0.634,
+    "distance": 0.2406,
+    "random": 0.1123
+   }
+  },
+  {
+   "model": "lightgbm",
+   "markedWindows": 363,
+   "shareOfTheRiseRemoved": {
+    "contribution": 1.463,
+    "distance": -0.0136,
+    "random": 0.2117
+   }
+  },
+  {
+   "model": "median",
+   "markedWindows": 181,
+   "shareOfTheRiseRemoved": {
+    "contribution": 0.753,
+    "distance": 0.753,
+    "random": 0.09
+   }
+  }
+ ]
+}

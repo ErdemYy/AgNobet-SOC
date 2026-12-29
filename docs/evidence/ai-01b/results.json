@@ -1,0 +1,4733 @@
+{
+ "schema": "agnobet-ai-01b-v1",
+ "use": "external_evaluation_only",
+ "trained": false,
+ "freezeSha256": "22b589120239556ac87e5bd1b8c18f4e0fd2f861130443d82661e31ff9e897c4",
+ "metricGate": {
+  "status": "NOT_MET",
+  "blockers": [
+   "label_source_rules_on_the_same_recording"
+  ],
+  "metrics": {
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "prAuc": null,
+   "rocAuc": null
+  },
+  "independentCaptures": 7
+ },
+ "atStart": {
+  "freeRamGiB": 7.48,
+  "freeDiskGiB": 23.42
+ },
+ "extraction": [
+  {
+   "packetsBy": {
+    "packets": 398312,
+    "other_hosts": 3050,
+    "not_ip": 1252,
+    "benign": 393957,
+    "unmatched": 53
+   },
+   "longestFrame": 1474,
+   "readStopped": "CaptureError:pcap_record",
+   "windows": 893,
+   "identicalAtLiveSnaplen": 893,
+   "v1Signals": {},
+   "v1Status": {
+    "packets": 398312,
+    "parsed": 394010,
+    "nonIp": 1252,
+    "incompleteTransportHeaders": 0,
+    "timestampRegressions": 0,
+    "capacityEvents": 0,
+    "stateItems": 0,
+    "stateBudget": 120000,
+    "ringSize": 2048,
+    "ringCapacity": 2048,
+    "signals": 0
+   },
+   "remoteSourcesSeen": 118,
+   "scenario": "echo_dot",
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+   "flows": {
+    "benign": 1374
+   },
+   "flowProblems": {},
+   "labelSeconds": 0.1,
+   "packetSeconds": 63.6,
+   "peakRssMiB": 33,
+   "process": {
+    "seconds": 63.616,
+    "peakRssMiB": 33.0,
+    "startRssMiB": 26.8,
+    "lowestFreeRamGiB": 6.84
+   }
+  },
+  {
+   "packetsBy": {
+    "packets": 23623,
+    "benign": 4343,
+    "not_ip": 6946,
+    "malicious": 12334
+   },
+   "longestFrame": 102,
+   "readStopped": null,
+   "windows": 7045,
+   "identicalAtLiveSnaplen": 7045,
+   "v1Signals": {
+    "beacon_periodicity": 256
+   },
+   "v1Status": {
+    "packets": 23623,
+    "parsed": 16677,
+    "nonIp": 6946,
+    "incompleteTransportHeaders": 0,
+    "timestampRegressions": 0,
+    "capacityEvents": 0,
+    "stateItems": 0,
+    "stateBudget": 120000,
+    "ringSize": 2048,
+    "ringCapacity": 2048,
+    "signals": 256
+   },
+   "remoteSourcesSeen": 6,
+   "scenario": "hakai",
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+   "flows": {
+    "benign": 2181,
+    "malicious:C&C": 8222
+   },
+   "flowProblems": {},
+   "labelSeconds": 0.1,
+   "packetSeconds": 5.7,
+   "peakRssMiB": 61,
+   "process": {
+    "seconds": 5.803,
+    "peakRssMiB": 61.1,
+    "startRssMiB": 26.8,
+    "lowestFreeRamGiB": 6.82
+   }
+  },
+  {
+   "packetsBy": {
+    "packets": 1686291,
+    "benign": 510466,
+    "malicious": 1142310,
+    "not_ip": 33249,
+    "unmatched": 266
+   },
+   "longestFrame": 3401,
+   "readStopped": null,
+   "windows": 40286,
+   "identicalAtLiveSnaplen": 40286,
+   "v1Signals": {
+    "auth_abuse_rate": 75,
+    "beacon_periodicity": 211
+   },
+   "v1Status": {
+    "packets": 1686291,
+    "parsed": 1653042,
+    "nonIp": 33249,
+    "incompleteTransportHeaders": 0,
+    "timestampRegressions": 0,
+    "capacityEvents": 193430,
+    "stateItems": 0,
+    "stateBudget": 120000,
+    "ringSize": 2048,
+    "ringCapacity": 2048,
+    "signals": 286
+   },
+   "remoteSourcesSeen": 19629,
+   "scenario": "hide_and_seek",
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+   "flows": {
+    "malicious:PartOfAHorizontalPortScan": 539465,
+    "benign": 469275,
+    "malicious:C&C": 8
+   },
+   "flowProblems": {},
+   "labelSeconds": 17.8,
+   "packetSeconds": 261.5,
+   "peakRssMiB": 646,
+   "process": {
+    "seconds": 279.603,
+    "peakRssMiB": 646.2,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 6.81
+   }
+  },
+  {
+   "packetsBy": {
+    "packets": 21664,
+    "benign": 16921,
+    "not_ip": 4743
+   },
+   "longestFrame": 4434,
+   "readStopped": null,
+   "windows": 3786,
+   "identicalAtLiveSnaplen": 3786,
+   "v1Signals": {
+    "beacon_periodicity": 3
+   },
+   "v1Status": {
+    "packets": 21664,
+    "parsed": 16921,
+    "nonIp": 4743,
+    "incompleteTransportHeaders": 0,
+    "timestampRegressions": 0,
+    "capacityEvents": 0,
+    "stateItems": 0,
+    "stateBudget": 120000,
+    "ringSize": 2048,
+    "ringCapacity": 2048,
+    "signals": 3
+   },
+   "remoteSourcesSeen": 14,
+   "scenario": "hue_bridge",
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+   "flows": {
+    "benign": 452
+   },
+   "flowProblems": {},
+   "labelSeconds": 0.0,
+   "packetSeconds": 3.4,
+   "peakRssMiB": 49,
+   "process": {
+    "seconds": 3.433,
+    "peakRssMiB": 48.6,
+    "startRssMiB": 26.8,
+    "lowestFreeRamGiB": 6.83
+   }
+  },
+  {
+   "packetsBy": {
+    "packets": 233865,
+    "benign": 27124,
+    "not_ip": 5396,
+    "malicious": 153849,
+    "unmatched": 47496
+   },
+   "longestFrame": 2962,
+   "readStopped": null,
+   "windows": 4890,
+   "identicalAtLiveSnaplen": 4890,
+   "v1Signals": {
+    "beacon_periodicity": 17,
+    "single_source_flood": 8,
+    "outbound_volume": 2
+   },
+   "v1Status": {
+    "packets": 233865,
+    "parsed": 228469,
+    "nonIp": 5396,
+    "incompleteTransportHeaders": 57489,
+    "timestampRegressions": 0,
+    "capacityEvents": 0,
+    "stateItems": 0,
+    "stateBudget": 120000,
+    "ringSize": 2048,
+    "ringCapacity": 2048,
+    "signals": 27
+   },
+   "remoteSourcesSeen": 11,
+   "scenario": "mirai",
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+   "flows": {
+    "benign": 1923,
+    "malicious:C&C": 6706,
+    "malicious:PartOfAHorizontalPortScan": 122,
+    "malicious:DDoS": 14394
+   },
+   "flowProblems": {},
+   "labelSeconds": 0.5,
+   "packetSeconds": 35.9,
+   "peakRssMiB": 53,
+   "process": {
+    "seconds": 36.45,
+    "peakRssMiB": 52.7,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 6.84
+   }
+  },
+  {
+   "packetsBy": {
+    "packets": 496959,
+    "benign": 14387,
+    "not_ip": 5658,
+    "malicious": 476890,
+    "unmatched": 24
+   },
+   "longestFrame": 1506,
+   "readStopped": null,
+   "windows": 12829,
+   "identicalAtLiveSnaplen": 12829,
+   "v1Signals": {
+    "beacon_periodicity": 1075,
+    "auth_abuse_rate": 326,
+    "portscan_behavior": 34
+   },
+   "v1Status": {
+    "packets": 496959,
+    "parsed": 491301,
+    "nonIp": 5658,
+    "incompleteTransportHeaders": 0,
+    "timestampRegressions": 0,
+    "capacityEvents": 60094,
+    "stateItems": 0,
+    "stateBudget": 120000,
+    "ringSize": 2048,
+    "ringCapacity": 2048,
+    "signals": 1435
+   },
+   "remoteSourcesSeen": 3443,
+   "scenario": "muhstik",
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+   "flows": {
+    "malicious:PartOfAHorizontalPortScan": 145597,
+    "benign": 4536,
+    "malicious:C&C": 8,
+    "malicious:Attack": 5962
+   },
+   "flowProblems": {},
+   "labelSeconds": 2.9,
+   "packetSeconds": 98.6,
+   "peakRssMiB": 173,
+   "process": {
+    "seconds": 101.642,
+    "peakRssMiB": 172.9,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 6.81
+   }
+  },
+  {
+   "packetsBy": {
+    "packets": 50156,
+    "benign": 5999,
+    "not_ip": 8949,
+    "malicious": 35208
+   },
+   "longestFrame": 2974,
+   "readStopped": null,
+   "windows": 8626,
+   "identicalAtLiveSnaplen": 8626,
+   "v1Signals": {},
+   "v1Status": {
+    "packets": 50156,
+    "parsed": 41207,
+    "nonIp": 8949,
+    "incompleteTransportHeaders": 0,
+    "timestampRegressions": 0,
+    "capacityEvents": 0,
+    "stateItems": 145,
+    "stateBudget": 120000,
+    "ringSize": 2048,
+    "ringCapacity": 2048,
+    "signals": 0
+   },
+   "remoteSourcesSeen": 15,
+   "scenario": "torii",
+   "schema": "656146b95519a33652084228faeb34aad2718f1d43eccf25ebe899920d0d3831",
+   "flows": {
+    "benign": 3193,
+    "malicious:C&C-Torii": 16
+   },
+   "flowProblems": {},
+   "labelSeconds": 0.0,
+   "packetSeconds": 9.4,
+   "peakRssMiB": 61,
+   "process": {
+    "seconds": 9.439,
+    "peakRssMiB": 61.2,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 6.81
+   }
+  }
+ ],
+ "data": {
+  "hide_and_seek": {
+   "windows": 40286,
+   "usable": 40272,
+   "excluded": {
+    "partial_window": 2,
+    "baseline_warmup": 12
+   },
+   "labels": {
+    "malicious": 38761,
+    "mixed": 1511
+   },
+   "maliciousBy": {
+    "PartOfAHorizontalPortScan": 38761
+   },
+   "quality": {},
+   "missingValues": 80618,
+   "windowsWithMissing": 40271,
+   "missingReasons": {
+    "no_connection_attempt": 80618
+   },
+   "bothDirectionsSeen": 40272,
+   "maliciousPacketShare": [
+    0.5,
+    0.6,
+    0.65517,
+    0.70588,
+    0.84375
+   ],
+   "v1Windows": {
+    "malicious": {
+     "auth_abuse_rate": 449,
+     "beacon_periodicity": 3456
+    },
+    "mixed": {
+     "beacon_periodicity": 39,
+     "auth_abuse_rate": 1
+    }
+   },
+   "v1AnyDetector": {
+    "malicious": 3893,
+    "mixed": 40
+   }
+  },
+  "muhstik": {
+   "windows": 12829,
+   "usable": 12815,
+   "excluded": {
+    "partial_window": 2,
+    "baseline_warmup": 12
+   },
+   "labels": {
+    "malicious": 12788,
+    "mixed": 27
+   },
+   "maliciousBy": {
+    "PartOfAHorizontalPortScan": 11010,
+    "C&C": 16,
+    "Attack": 1762
+   },
+   "quality": {},
+   "missingValues": 26801,
+   "windowsWithMissing": 12815,
+   "missingReasons": {
+    "no_connection_attempt": 26776,
+    "previous_window_not_observed": 4,
+    "fewer_than_three_packets": 21
+   },
+   "bothDirectionsSeen": 12815,
+   "maliciousPacketShare": [
+    0.8779,
+    0.98969,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "v1Windows": {
+    "malicious": {
+     "beacon_periodicity": 12774,
+     "auth_abuse_rate": 1662,
+     "portscan_behavior": 34
+    },
+    "mixed": {
+     "beacon_periodicity": 27,
+     "auth_abuse_rate": 12
+    }
+   },
+   "v1AnyDetector": {
+    "malicious": 12774,
+    "mixed": 27
+   }
+  },
+  "hakai": {
+   "windows": 7045,
+   "usable": 7032,
+   "excluded": {
+    "partial_window": 2,
+    "baseline_warmup": 11
+   },
+   "labels": {
+    "unflagged_on_infected_device": 450,
+    "malicious": 5697,
+    "mixed": 885
+   },
+   "maliciousBy": {
+    "C&C": 5697
+   },
+   "quality": {},
+   "missingValues": 39201,
+   "windowsWithMissing": 7032,
+   "missingReasons": {
+    "fewer_than_three_packets": 12213,
+    "no_syn": 450,
+    "no_tcp": 450,
+    "no_connection_attempt": 24016,
+    "previous_window_not_observed": 2072
+   },
+   "bothDirectionsSeen": 7032,
+   "maliciousPacketShare": [
+    0.33333,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "v1Windows": {
+    "malicious": {
+     "beacon_periodicity": 5674
+    },
+    "mixed": {
+     "beacon_periodicity": 881
+    },
+    "unflagged_on_infected_device": {
+     "beacon_periodicity": 357
+    }
+   },
+   "v1AnyDetector": {
+    "malicious": 5674,
+    "mixed": 881,
+    "unflagged_on_infected_device": 357
+   }
+  },
+  "torii": {
+   "windows": 8626,
+   "usable": 8612,
+   "excluded": {
+    "partial_window": 2,
+    "baseline_warmup": 12
+   },
+   "labels": {
+    "unflagged_on_infected_device": 25,
+    "mixed": 220,
+    "malicious": 8367
+   },
+   "maliciousBy": {
+    "C&C-Torii": 8367
+   },
+   "quality": {},
+   "missingValues": 44265,
+   "windowsWithMissing": 8612,
+   "missingReasons": {
+    "no_syn": 8599,
+    "no_tcp": 24,
+    "no_connection_attempt": 34434,
+    "fewer_than_three_packets": 1200,
+    "previous_window_not_observed": 8
+   },
+   "bothDirectionsSeen": 8612,
+   "maliciousPacketShare": [
+    0.5,
+    0.8,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "v1Windows": {
+    "malicious": {},
+    "mixed": {},
+    "unflagged_on_infected_device": {}
+   },
+   "v1AnyDetector": {
+    "malicious": 0,
+    "mixed": 0,
+    "unflagged_on_infected_device": 0
+   }
+  },
+  "mirai": {
+   "windows": 4890,
+   "usable": 4877,
+   "excluded": {
+    "partial_window": 2,
+    "baseline_warmup": 11
+   },
+   "labels": {
+    "unflagged_on_infected_device": 809,
+    "mixed": 43,
+    "malicious": 4025
+   },
+   "maliciousBy": {
+    "C&C": 4015,
+    "PartOfAHorizontalPortScan": 3,
+    "DDoS": 7
+   },
+   "quality": {
+    "incomplete_transport_header": 4,
+    "ip_length_missing": 4
+   },
+   "missingValues": 21438,
+   "windowsWithMissing": 4877,
+   "missingReasons": {
+    "no_connection_attempt": 13014,
+    "previous_window_not_observed": 2626,
+    "fewer_than_three_packets": 2457,
+    "no_syn": 1485,
+    "no_tcp": 797,
+    "no_flow_with_observed_start": 1016,
+    "ip_length_missing": 20,
+    "transport_header_incomplete": 21,
+    "previous_value_missing": 2
+   },
+   "bothDirectionsSeen": 4877,
+   "maliciousPacketShare": [
+    0.66667,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "v1Windows": {
+    "malicious": {
+     "beacon_periodicity": 251,
+     "single_source_flood": 6,
+     "outbound_volume": 12
+    },
+    "mixed": {
+     "beacon_periodicity": 5,
+     "single_source_flood": 2
+    },
+    "unflagged_on_infected_device": {}
+   },
+   "v1AnyDetector": {
+    "malicious": 269,
+    "mixed": 7,
+    "unflagged_on_infected_device": 0
+   }
+  },
+  "hue_bridge": {
+   "windows": 3786,
+   "usable": 3777,
+   "excluded": {
+    "partial_window": 1,
+    "baseline_warmup": 8
+   },
+   "labels": {
+    "benign": 3777
+   },
+   "maliciousBy": {},
+   "quality": {},
+   "missingValues": 32881,
+   "windowsWithMissing": 3777,
+   "missingReasons": {
+    "fewer_than_three_packets": 4923,
+    "no_syn": 3666,
+    "no_tcp": 1056,
+    "no_connection_attempt": 14886,
+    "no_flow_with_observed_start": 4122,
+    "previous_window_not_observed": 4228
+   },
+   "bothDirectionsSeen": 3777,
+   "maliciousPacketShare": null,
+   "v1Windows": {
+    "benign": {
+     "beacon_periodicity": 2586
+    }
+   },
+   "v1AnyDetector": {
+    "benign": 2586
+   }
+  },
+  "echo_dot": {
+   "windows": 893,
+   "usable": 881,
+   "excluded": {
+    "baseline_warmup": 12
+   },
+   "labels": {
+    "benign": 881
+   },
+   "maliciousBy": {},
+   "quality": {},
+   "missingValues": 5761,
+   "windowsWithMissing": 881,
+   "missingReasons": {
+    "no_syn": 727,
+    "no_connection_attempt": 3216,
+    "fewer_than_three_packets": 315,
+    "no_flow_with_observed_start": 1248,
+    "previous_window_not_observed": 254,
+    "no_tcp": 1
+   },
+   "bothDirectionsSeen": 881,
+   "maliciousPacketShare": null,
+   "v1Windows": {
+    "benign": {}
+   },
+   "v1AnyDetector": {
+    "benign": 0
+   }
+  }
+ },
+ "vectorsAlsoInTrainingData": 0,
+ "models": {
+  "robust_behaviour": {
+   "threshold": 95.26708157324781,
+   "topReasonOfCandidates": {
+    "torii": [
+     [
+      "flow_age_mean_s",
+      21
+     ],
+     [
+      "flow_age_max_s",
+      9
+     ]
+    ],
+    "mirai": [
+     [
+      "packets_per_second",
+      7
+     ],
+     [
+      "packets_per_flow",
+      4
+     ],
+     [
+      "ip_bytes_per_second",
+      4
+     ]
+    ],
+    "echo_dot": [
+     [
+      "ip_bytes_per_second",
+      4
+     ]
+    ]
+   },
+   "loadSeconds": 0.009,
+   "scoreMicrosecondsPerWindowBatch": 7.1,
+   "scoreMillisecondsSingleWindow": 0.007,
+   "counts": {
+    "hide_and_seek": {
+     "malicious": {
+      "windows": 38761,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 1511,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "windows": 12788,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 27,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "windows": 450,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 5697,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 885,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "windows": 25,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 220,
+      "candidates": 157,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 8367,
+      "candidates": 7671,
+      "abstained": 0
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "windows": 809,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 43,
+      "candidates": 5,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 4025,
+      "candidates": 10,
+      "abstained": 0
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "windows": 3777,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "windows": 881,
+      "candidates": 4,
+      "abstained": 0
+     }
+    }
+   },
+   "generalisesHere": {
+    "result": false,
+    "judgedScenarios": [
+     "hide_and_seek",
+     "muhstik",
+     "hakai",
+     "torii",
+     "mirai"
+    ],
+    "halfFoundIn": [
+     "torii"
+    ],
+    "tooManyBenignCandidatesIn": []
+   },
+   "byBehaviour": {
+    "PartOfAHorizontalPortScan": {
+     "windows": 49774,
+     "candidates": 3
+    },
+    "C&C": {
+     "windows": 9728,
+     "candidates": 0
+    },
+    "Attack": {
+     "windows": 1762,
+     "candidates": 0
+    },
+    "C&C-Torii": {
+     "windows": 8367,
+     "candidates": 7671
+    },
+    "DDoS": {
+     "windows": 7,
+     "candidates": 7
+    }
+   },
+   "scoreQuantiles_5_25_50_75_95": {
+    "hide_and_seek": {
+     "malicious": [
+      9.25016,
+      10.8077,
+      11.03253,
+      11.46634,
+      11.94348
+     ],
+     "mixed": [
+      10.04269,
+      10.58287,
+      10.8077,
+      11.10265,
+      11.56288
+     ]
+    },
+    "muhstik": {
+     "malicious": [
+      5.4626,
+      8.39715,
+      10.06571,
+      12.14281,
+      13.83588
+     ],
+     "mixed": [
+      4.50805,
+      5.53754,
+      7.99753,
+      8.56691,
+      9.16826
+     ]
+    },
+    "hakai": {
+     "unflagged_on_infected_device": [
+      1.56088,
+      1.56088,
+      1.56088,
+      1.56088,
+      3.95507
+     ],
+     "malicious": [
+      7.25418,
+      7.54823,
+      7.54823,
+      10.14848,
+      12.32757
+     ],
+     "mixed": [
+      2.93387,
+      3.88924,
+      5.40394,
+      7.87219,
+      12.00112
+     ]
+    },
+    "torii": {
+     "unflagged_on_infected_device": [
+      2.82077,
+      4.34603,
+      7.44064,
+      8.40139,
+      12.57038
+     ],
+     "mixed": [
+      5.37514,
+      50.0899,
+      393.91214,
+      515.63747,
+      584.56643
+     ],
+     "malicious": [
+      58.01815,
+      272.90413,
+      541.85798,
+      801.35472,
+      1145.82111
+     ]
+    },
+    "mirai": {
+     "unflagged_on_infected_device": [
+      1.56088,
+      1.56088,
+      2.58796,
+      7.54823,
+      7.94345
+     ],
+     "mixed": [
+      2.92661,
+      4.6431,
+      6.35855,
+      16.5747,
+      448.01188
+     ],
+     "malicious": [
+      1.99499,
+      2.65811,
+      4.95542,
+      11.23545,
+      12.91583
+     ]
+    },
+    "hue_bridge": {
+     "benign": [
+      1.70175,
+      1.70175,
+      2.91348,
+      7.54823,
+      8.83759
+     ]
+    },
+    "echo_dot": {
+     "benign": [
+      2.30877,
+      2.91517,
+      3.88291,
+      9.24999,
+      22.23463
+     ]
+    }
+   },
+   "besideV1": {
+    "hide_and_seek": {
+     "malicious": {
+      "neither": 34868,
+      "onlyV1": 3893
+     },
+     "mixed": {
+      "neither": 1471,
+      "onlyV1": 40
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "onlyV1": 12774,
+      "neither": 14
+     },
+     "mixed": {
+      "onlyV1": 27
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "neither": 93,
+      "onlyV1": 357
+     },
+     "malicious": {
+      "onlyV1": 5674,
+      "neither": 23
+     },
+     "mixed": {
+      "onlyV1": 881,
+      "neither": 4
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "neither": 25
+     },
+     "mixed": {
+      "neither": 63,
+      "onlyModel": 157
+     },
+     "malicious": {
+      "neither": 696,
+      "onlyModel": 7671
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "neither": 809
+     },
+     "mixed": {
+      "neither": 32,
+      "onlyV1": 6,
+      "onlyModel": 4,
+      "both": 1
+     },
+     "malicious": {
+      "neither": 3756,
+      "onlyV1": 259,
+      "both": 10
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "neither": 1191,
+      "onlyV1": 2586
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "onlyModel": 4,
+      "neither": 877
+     }
+    }
+   },
+   "process": {
+    "seconds": 2.444,
+    "peakRssMiB": 275.9,
+    "startRssMiB": 27.0,
+    "lowestFreeRamGiB": 6.88
+   }
+  },
+  "isolation_forest": {
+   "threshold": 0.6500595450414126,
+   "topReasonOfCandidates": {
+    "mirai": [
+     [
+      "tcp_attempts_out",
+      4
+     ],
+     [
+      "ip_bytes_per_second",
+      3
+     ]
+    ]
+   },
+   "loadSeconds": 7.906,
+   "scoreMicrosecondsPerWindowBatch": 7.9,
+   "scoreMillisecondsSingleWindow": 13.165,
+   "counts": {
+    "hide_and_seek": {
+     "malicious": {
+      "windows": 38761,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 1511,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "windows": 12788,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 27,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "windows": 450,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 5697,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 885,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "windows": 25,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 220,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 8367,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "windows": 809,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 43,
+      "candidates": 1,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 4025,
+      "candidates": 6,
+      "abstained": 0
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "windows": 3777,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "windows": 881,
+      "candidates": 0,
+      "abstained": 0
+     }
+    }
+   },
+   "generalisesHere": {
+    "result": false,
+    "judgedScenarios": [
+     "hide_and_seek",
+     "muhstik",
+     "hakai",
+     "torii",
+     "mirai"
+    ],
+    "halfFoundIn": [],
+    "tooManyBenignCandidatesIn": []
+   },
+   "byBehaviour": {
+    "PartOfAHorizontalPortScan": {
+     "windows": 49774,
+     "candidates": 3
+    },
+    "C&C": {
+     "windows": 9728,
+     "candidates": 0
+    },
+    "Attack": {
+     "windows": 1762,
+     "candidates": 0
+    },
+    "C&C-Torii": {
+     "windows": 8367,
+     "candidates": 0
+    },
+    "DDoS": {
+     "windows": 7,
+     "candidates": 3
+    }
+   },
+   "scoreQuantiles_5_25_50_75_95": {
+    "hide_and_seek": {
+     "malicious": [
+      0.55786,
+      0.57719,
+      0.58324,
+      0.58816,
+      0.59602
+     ],
+     "mixed": [
+      0.56973,
+      0.58035,
+      0.58587,
+      0.5908,
+      0.59946
+     ]
+    },
+    "muhstik": {
+     "malicious": [
+      0.49824,
+      0.52554,
+      0.5353,
+      0.5578,
+      0.57688
+     ],
+     "mixed": [
+      0.52217,
+      0.52883,
+      0.53673,
+      0.54545,
+      0.54854
+     ]
+    },
+    "hakai": {
+     "unflagged_on_infected_device": [
+      0.50624,
+      0.50755,
+      0.50899,
+      0.51759,
+      0.52398
+     ],
+     "malicious": [
+      0.47107,
+      0.47605,
+      0.47977,
+      0.52493,
+      0.55117
+     ],
+     "mixed": [
+      0.47859,
+      0.48291,
+      0.49872,
+      0.51101,
+      0.53885
+     ]
+    },
+    "torii": {
+     "unflagged_on_infected_device": [
+      0.50888,
+      0.514,
+      0.54056,
+      0.55869,
+      0.57023
+     ],
+     "mixed": [
+      0.46937,
+      0.50835,
+      0.52184,
+      0.53209,
+      0.54582
+     ],
+     "malicious": [
+      0.48868,
+      0.49415,
+      0.49444,
+      0.49887,
+      0.51323
+     ]
+    },
+    "mirai": {
+     "unflagged_on_infected_device": [
+      0.50665,
+      0.52281,
+      0.52398,
+      0.54688,
+      0.56682
+     ],
+     "mixed": [
+      0.51137,
+      0.53182,
+      0.54092,
+      0.59608,
+      0.62886
+     ],
+     "malicious": [
+      0.45386,
+      0.47938,
+      0.50552,
+      0.52801,
+      0.53461
+     ]
+    },
+    "hue_bridge": {
+     "benign": [
+      0.45639,
+      0.47697,
+      0.47941,
+      0.53279,
+      0.54629
+     ]
+    },
+    "echo_dot": {
+     "benign": [
+      0.43377,
+      0.46497,
+      0.47783,
+      0.49937,
+      0.56196
+     ]
+    }
+   },
+   "besideV1": {
+    "hide_and_seek": {
+     "malicious": {
+      "neither": 34868,
+      "onlyV1": 3893
+     },
+     "mixed": {
+      "neither": 1471,
+      "onlyV1": 40
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "onlyV1": 12774,
+      "neither": 14
+     },
+     "mixed": {
+      "onlyV1": 27
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "neither": 93,
+      "onlyV1": 357
+     },
+     "malicious": {
+      "onlyV1": 5674,
+      "neither": 23
+     },
+     "mixed": {
+      "onlyV1": 881,
+      "neither": 4
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "neither": 25
+     },
+     "mixed": {
+      "neither": 220
+     },
+     "malicious": {
+      "neither": 8367
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "neither": 809
+     },
+     "mixed": {
+      "neither": 36,
+      "onlyV1": 6,
+      "both": 1
+     },
+     "malicious": {
+      "neither": 3756,
+      "onlyV1": 263,
+      "both": 6
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "neither": 1191,
+      "onlyV1": 2586
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "neither": 881
+     }
+    }
+   },
+   "process": {
+    "seconds": 12.979,
+    "peakRssMiB": 399.0,
+    "startRssMiB": 27.1,
+    "lowestFreeRamGiB": 6.63
+   }
+  },
+  "random_forest": {
+   "threshold": 0.18025137362637358,
+   "topReasonOfCandidates": {
+    "hide_and_seek": [
+     [
+      "tcp_attempts_out",
+      27
+     ],
+     [
+      "peak_second_packet_share",
+      3
+     ]
+    ],
+    "muhstik": [
+     [
+      "tcp_attempts_out",
+      29
+     ],
+     [
+      "packets_per_second",
+      1
+     ]
+    ],
+    "torii": [
+     [
+      "z_bytes",
+      1
+     ]
+    ],
+    "mirai": [
+     [
+      "mean_ip_packet_bytes",
+      15
+     ],
+     [
+      "tcp_attempts_out",
+      5
+     ],
+     [
+      "peak_second_packet_share",
+      4
+     ],
+     [
+      "z_bytes",
+      3
+     ],
+     [
+      "packets_per_second",
+      2
+     ]
+    ],
+    "hue_bridge": [
+     [
+      "tcp_attempts_out",
+      1
+     ]
+    ],
+    "echo_dot": [
+     [
+      "tcp_attempts_out",
+      19
+     ],
+     [
+      "packets_per_second",
+      8
+     ],
+     [
+      "inbound_byte_share",
+      3
+     ]
+    ]
+   },
+   "loadSeconds": 2.13,
+   "scoreMicrosecondsPerWindowBatch": 6.3,
+   "scoreMillisecondsSingleWindow": 14.03,
+   "counts": {
+    "hide_and_seek": {
+     "malicious": {
+      "windows": 38761,
+      "candidates": 36452,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 1511,
+      "candidates": 1244,
+      "abstained": 0
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "windows": 12788,
+      "candidates": 6532,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 27,
+      "candidates": 17,
+      "abstained": 0
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "windows": 450,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 5697,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 885,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "windows": 25,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 220,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 8367,
+      "candidates": 1,
+      "abstained": 0
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "windows": 809,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 43,
+      "candidates": 14,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 4025,
+      "candidates": 745,
+      "abstained": 0
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "windows": 3777,
+      "candidates": 1,
+      "abstained": 0
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "windows": 881,
+      "candidates": 38,
+      "abstained": 0
+     }
+    }
+   },
+   "generalisesHere": {
+    "result": false,
+    "judgedScenarios": [
+     "hide_and_seek",
+     "muhstik",
+     "hakai",
+     "torii",
+     "mirai"
+    ],
+    "halfFoundIn": [
+     "hide_and_seek",
+     "muhstik"
+    ],
+    "tooManyBenignCandidatesIn": []
+   },
+   "byBehaviour": {
+    "PartOfAHorizontalPortScan": {
+     "windows": 49774,
+     "candidates": 41249
+    },
+    "C&C": {
+     "windows": 9728,
+     "candidates": 736
+    },
+    "Attack": {
+     "windows": 1762,
+     "candidates": 1737
+    },
+    "C&C-Torii": {
+     "windows": 8367,
+     "candidates": 1
+    },
+    "DDoS": {
+     "windows": 7,
+     "candidates": 7
+    }
+   },
+   "scoreQuantiles_5_25_50_75_95": {
+    "hide_and_seek": {
+     "malicious": [
+      0.17232,
+      0.31973,
+      0.35846,
+      0.36864,
+      0.39364
+     ],
+     "mixed": [
+      0.145,
+      0.19354,
+      0.34726,
+      0.36348,
+      0.3756
+     ]
+    },
+    "muhstik": {
+     "malicious": [
+      0.05818,
+      0.09187,
+      0.27602,
+      0.36644,
+      0.39214
+     ],
+     "mixed": [
+      0.02535,
+      0.08659,
+      0.27753,
+      0.34277,
+      0.44042
+     ]
+    },
+    "hakai": {
+     "unflagged_on_infected_device": [
+      0.00183,
+      0.00183,
+      0.00183,
+      0.00183,
+      0.00683
+     ],
+     "malicious": [
+      0.00259,
+      0.00259,
+      0.00492,
+      0.07967,
+      0.10121
+     ],
+     "mixed": [
+      0.0,
+      0.0,
+      0.00071,
+      0.00724,
+      0.06044
+     ]
+    },
+    "torii": {
+     "unflagged_on_infected_device": [
+      0.0,
+      0.00083,
+      0.00425,
+      0.00437,
+      0.02549
+     ],
+     "mixed": [
+      0.0,
+      0.00591,
+      0.00858,
+      0.01985,
+      0.046
+     ],
+     "malicious": [
+      0.00429,
+      0.00429,
+      0.00429,
+      0.00658,
+      0.01029
+     ]
+    },
+    "mirai": {
+     "unflagged_on_infected_device": [
+      0.00083,
+      0.00183,
+      0.00183,
+      0.00425,
+      0.00496
+     ],
+     "mixed": [
+      0.0103,
+      0.0683,
+      0.09243,
+      0.22653,
+      0.51001
+     ],
+     "malicious": [
+      0.00171,
+      0.06685,
+      0.0942,
+      0.1208,
+      0.25709
+     ]
+    },
+    "hue_bridge": {
+     "benign": [
+      0.0,
+      0.0,
+      0.00725,
+      0.02401,
+      0.02401
+     ]
+    },
+    "echo_dot": {
+     "benign": [
+      0.0,
+      0.0,
+      0.0,
+      0.07527,
+      0.17363
+     ]
+    }
+   },
+   "besideV1": {
+    "hide_and_seek": {
+     "malicious": {
+      "onlyModel": 32709,
+      "neither": 2159,
+      "both": 3743,
+      "onlyV1": 150
+     },
+     "mixed": {
+      "onlyModel": 1208,
+      "neither": 263,
+      "both": 36,
+      "onlyV1": 4
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "onlyV1": 6246,
+      "both": 6528,
+      "neither": 10,
+      "onlyModel": 4
+     },
+     "mixed": {
+      "onlyV1": 10,
+      "both": 17
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "neither": 93,
+      "onlyV1": 357
+     },
+     "malicious": {
+      "onlyV1": 5674,
+      "neither": 23
+     },
+     "mixed": {
+      "onlyV1": 881,
+      "neither": 4
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "neither": 25
+     },
+     "mixed": {
+      "neither": 220
+     },
+     "malicious": {
+      "neither": 8366,
+      "onlyModel": 1
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "neither": 809
+     },
+     "mixed": {
+      "onlyModel": 12,
+      "neither": 24,
+      "onlyV1": 5,
+      "both": 2
+     },
+     "malicious": {
+      "neither": 3024,
+      "onlyModel": 732,
+      "onlyV1": 256,
+      "both": 13
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "neither": 1190,
+      "onlyV1": 2586,
+      "onlyModel": 1
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "onlyModel": 38,
+      "neither": 843
+     }
+    }
+   },
+   "process": {
+    "seconds": 9.15,
+    "peakRssMiB": 398.7,
+    "startRssMiB": 27.2,
+    "lowestFreeRamGiB": 6.6
+   }
+  },
+  "lightgbm": {
+   "threshold": 0.0004019073389306629,
+   "topReasonOfCandidates": {
+    "hide_and_seek": [
+     [
+      "tcp_attempts_out",
+      22
+     ],
+     [
+      "attempts_out_refused_share",
+      8
+     ]
+    ],
+    "muhstik": [
+     [
+      "tcp_attempts_out",
+      26
+     ],
+     [
+      "z_bytes",
+      4
+     ]
+    ],
+    "hakai": [
+     [
+      "attempts_out_refused_share",
+      22
+     ],
+     [
+      "z_bytes",
+      8
+     ]
+    ],
+    "torii": [
+     [
+      "z_bytes",
+      30
+     ]
+    ],
+    "mirai": [
+     [
+      "attempts_out_refused_share",
+      19
+     ],
+     [
+      "tcp_attempts_out",
+      6
+     ],
+     [
+      "z_bytes",
+      5
+     ]
+    ],
+    "hue_bridge": [
+     [
+      "tcp_attempts_out",
+      1
+     ]
+    ],
+    "echo_dot": [
+     [
+      "z_bytes",
+      25
+     ],
+     [
+      "tcp_attempts_out",
+      4
+     ],
+     [
+      "packets_per_second",
+      1
+     ]
+    ]
+   },
+   "loadSeconds": 2.12,
+   "scoreMicrosecondsPerWindowBatch": 8.2,
+   "scoreMillisecondsSingleWindow": 0.372,
+   "counts": {
+    "hide_and_seek": {
+     "malicious": {
+      "windows": 38761,
+      "candidates": 37121,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 1511,
+      "candidates": 1329,
+      "abstained": 0
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "windows": 12788,
+      "candidates": 6231,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 27,
+      "candidates": 14,
+      "abstained": 0
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "windows": 450,
+      "candidates": 2,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 5697,
+      "candidates": 309,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 885,
+      "candidates": 11,
+      "abstained": 0
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "windows": 25,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 220,
+      "candidates": 28,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 8367,
+      "candidates": 4,
+      "abstained": 0
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "windows": 809,
+      "candidates": 1,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 43,
+      "candidates": 12,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 4025,
+      "candidates": 419,
+      "abstained": 0
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "windows": 3777,
+      "candidates": 1,
+      "abstained": 0
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "windows": 881,
+      "candidates": 151,
+      "abstained": 0
+     }
+    }
+   },
+   "generalisesHere": {
+    "result": false,
+    "judgedScenarios": [
+     "hide_and_seek",
+     "muhstik",
+     "hakai",
+     "torii",
+     "mirai"
+    ],
+    "halfFoundIn": [
+     "hide_and_seek"
+    ],
+    "tooManyBenignCandidatesIn": [
+     "echo_dot"
+    ]
+   },
+   "byBehaviour": {
+    "PartOfAHorizontalPortScan": {
+     "windows": 49774,
+     "candidates": 41905
+    },
+    "C&C": {
+     "windows": 9728,
+     "candidates": 722
+    },
+    "Attack": {
+     "windows": 1762,
+     "candidates": 1446
+    },
+    "C&C-Torii": {
+     "windows": 8367,
+     "candidates": 4
+    },
+    "DDoS": {
+     "windows": 7,
+     "candidates": 7
+    }
+   },
+   "scoreQuantiles_5_25_50_75_95": {
+    "hide_and_seek": {
+     "malicious": [
+      0.00042,
+      0.00309,
+      0.1191,
+      0.17665,
+      0.17665
+     ],
+     "mixed": [
+      0.00039,
+      0.00057,
+      0.11114,
+      0.15088,
+      0.17665
+     ]
+    },
+    "muhstik": {
+     "malicious": [
+      9e-05,
+      0.00017,
+      0.00023,
+      0.16228,
+      0.1778
+     ],
+     "mixed": [
+      5e-05,
+      0.00012,
+      0.00045,
+      0.001,
+      0.01525
+     ]
+    },
+    "hakai": {
+     "unflagged_on_infected_device": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05
+     ],
+     "malicious": [
+      2e-05,
+      2e-05,
+      2e-05,
+      9e-05,
+      0.0004
+     ],
+     "mixed": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      9e-05
+     ]
+    },
+    "torii": {
+     "unflagged_on_infected_device": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05
+     ],
+     "mixed": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      0.11987
+     ],
+     "malicious": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05
+     ]
+    },
+    "mirai": {
+     "unflagged_on_infected_device": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05
+     ],
+     "mixed": [
+      3e-05,
+      0.00011,
+      0.00012,
+      0.34368,
+      0.99965
+     ],
+     "malicious": [
+      2e-05,
+      9e-05,
+      0.00017,
+      0.00021,
+      0.00067
+     ]
+    },
+    "hue_bridge": {
+     "benign": [
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05,
+      2e-05
+     ]
+    },
+    "echo_dot": {
+     "benign": [
+      2e-05,
+      2e-05,
+      2e-05,
+      0.00012,
+      0.11987
+     ]
+    }
+   },
+   "besideV1": {
+    "hide_and_seek": {
+     "malicious": {
+      "onlyModel": 33509,
+      "neither": 1359,
+      "both": 3612,
+      "onlyV1": 281
+     },
+     "mixed": {
+      "onlyModel": 1292,
+      "neither": 179,
+      "both": 37,
+      "onlyV1": 3
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "onlyV1": 6547,
+      "both": 6227,
+      "neither": 10,
+      "onlyModel": 4
+     },
+     "mixed": {
+      "onlyV1": 13,
+      "both": 14
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "neither": 93,
+      "onlyV1": 355,
+      "both": 2
+     },
+     "malicious": {
+      "onlyV1": 5365,
+      "both": 309,
+      "neither": 23
+     },
+     "mixed": {
+      "onlyV1": 870,
+      "both": 11,
+      "neither": 4
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "neither": 25
+     },
+     "mixed": {
+      "neither": 192,
+      "onlyModel": 28
+     },
+     "malicious": {
+      "neither": 8363,
+      "onlyModel": 4
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "neither": 808,
+      "onlyModel": 1
+     },
+     "mixed": {
+      "onlyModel": 10,
+      "neither": 26,
+      "onlyV1": 5,
+      "both": 2
+     },
+     "malicious": {
+      "neither": 3347,
+      "onlyModel": 409,
+      "onlyV1": 259,
+      "both": 10
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "neither": 1190,
+      "onlyV1": 2586,
+      "onlyModel": 1
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "onlyModel": 151,
+      "neither": 730
+     }
+    }
+   },
+   "process": {
+    "seconds": 5.501,
+    "peakRssMiB": 393.6,
+    "startRssMiB": 27.1,
+    "lowestFreeRamGiB": 6.68
+   }
+  },
+  "volume_only": {
+   "threshold": 152.0,
+   "topReasonOfCandidates": {
+    "mirai": [
+     [
+      "packets_per_second",
+      16
+     ]
+    ],
+    "echo_dot": [
+     [
+      "packets_per_second",
+      4
+     ]
+    ]
+   },
+   "loadSeconds": 0.0,
+   "scoreMicrosecondsPerWindowBatch": 0.1,
+   "scoreMillisecondsSingleWindow": 0.0,
+   "counts": {
+    "hide_and_seek": {
+     "malicious": {
+      "windows": 38761,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 1511,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "windows": 12788,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 27,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "windows": 450,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 5697,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 885,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "windows": 25,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 220,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 8367,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "windows": 809,
+      "candidates": 0,
+      "abstained": 0
+     },
+     "mixed": {
+      "windows": 43,
+      "candidates": 7,
+      "abstained": 0
+     },
+     "malicious": {
+      "windows": 4025,
+      "candidates": 9,
+      "abstained": 0
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "windows": 3777,
+      "candidates": 0,
+      "abstained": 0
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "windows": 881,
+      "candidates": 4,
+      "abstained": 0
+     }
+    }
+   },
+   "generalisesHere": {
+    "result": false,
+    "judgedScenarios": [
+     "hide_and_seek",
+     "muhstik",
+     "hakai",
+     "torii",
+     "mirai"
+    ],
+    "halfFoundIn": [],
+    "tooManyBenignCandidatesIn": []
+   },
+   "byBehaviour": {
+    "PartOfAHorizontalPortScan": {
+     "windows": 49774,
+     "candidates": 3
+    },
+    "C&C": {
+     "windows": 9728,
+     "candidates": 0
+    },
+    "Attack": {
+     "windows": 1762,
+     "candidates": 0
+    },
+    "C&C-Torii": {
+     "windows": 8367,
+     "candidates": 0
+    },
+    "DDoS": {
+     "windows": 7,
+     "candidates": 6
+    }
+   },
+   "scoreQuantiles_5_25_50_75_95": {
+    "hide_and_seek": {
+     "malicious": [
+      2.7,
+      3.2,
+      3.6,
+      4.0,
+      8.2
+     ],
+     "mixed": [
+      2.3,
+      2.7,
+      3.1,
+      3.5,
+      4.1
+     ]
+    },
+    "muhstik": {
+     "malicious": [
+      0.3,
+      0.4,
+      4.0,
+      4.6,
+      13.565
+     ],
+     "mixed": [
+      0.7,
+      1.0,
+      9.3,
+      14.05,
+      15.87
+     ]
+    },
+    "hakai": {
+     "unflagged_on_infected_device": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.4
+     ],
+     "malicious": [
+      0.1,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+     ],
+     "mixed": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.6
+     ]
+    },
+    "torii": {
+     "unflagged_on_infected_device": [
+      0.2,
+      0.2,
+      0.4,
+      0.6,
+      0.86
+     ],
+     "mixed": [
+      0.595,
+      0.9,
+      1.0,
+      1.2,
+      1.6
+     ],
+     "malicious": [
+      0.3,
+      0.4,
+      0.4,
+      0.5,
+      0.7
+     ]
+    },
+    "mirai": {
+     "unflagged_on_infected_device": [
+      0.1,
+      0.1,
+      0.2,
+      0.2,
+      0.3
+     ],
+     "mixed": [
+      0.81,
+      0.9,
+      1.1,
+      17.0,
+      1700.09
+     ],
+     "malicious": [
+      0.3,
+      0.4,
+      0.5,
+      1.0,
+      3.2
+     ]
+    },
+    "hue_bridge": {
+     "benign": [
+      0.2,
+      0.2,
+      0.3,
+      0.6,
+      0.9
+     ]
+    },
+    "echo_dot": {
+     "benign": [
+      0.1,
+      0.3,
+      0.3,
+      1.8,
+      18.9
+     ]
+    }
+   },
+   "besideV1": {
+    "hide_and_seek": {
+     "malicious": {
+      "neither": 34868,
+      "onlyV1": 3893
+     },
+     "mixed": {
+      "neither": 1471,
+      "onlyV1": 40
+     }
+    },
+    "muhstik": {
+     "malicious": {
+      "onlyV1": 12774,
+      "neither": 14
+     },
+     "mixed": {
+      "onlyV1": 27
+     }
+    },
+    "hakai": {
+     "unflagged_on_infected_device": {
+      "neither": 93,
+      "onlyV1": 357
+     },
+     "malicious": {
+      "onlyV1": 5674,
+      "neither": 23
+     },
+     "mixed": {
+      "onlyV1": 881,
+      "neither": 4
+     }
+    },
+    "torii": {
+     "unflagged_on_infected_device": {
+      "neither": 25
+     },
+     "mixed": {
+      "neither": 220
+     },
+     "malicious": {
+      "neither": 8367
+     }
+    },
+    "mirai": {
+     "unflagged_on_infected_device": {
+      "neither": 809
+     },
+     "mixed": {
+      "neither": 31,
+      "onlyV1": 5,
+      "onlyModel": 5,
+      "both": 2
+     },
+     "malicious": {
+      "neither": 3756,
+      "onlyV1": 260,
+      "both": 9
+     }
+    },
+    "hue_bridge": {
+     "benign": {
+      "neither": 1191,
+      "onlyV1": 2586
+     }
+    },
+    "echo_dot": {
+     "benign": {
+      "onlyModel": 4,
+      "neither": 877
+     }
+    }
+   },
+   "process": {
+    "seconds": 1.883,
+    "peakRssMiB": 274.2,
+    "startRssMiB": 26.9,
+    "lowestFreeRamGiB": 6.79
+   }
+  }
+ },
+ "features": {
+  "packets_per_second": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8597,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.2,
+      0.2,
+      0.3,
+      0.6,
+      0.9
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.7106,
+     "missing": 0,
+     "outside2018Range": 4,
+     "windows": 881,
+     "quantiles": [
+      0.1,
+      0.3,
+      0.3,
+      1.8,
+      18.9
+     ]
+    }
+   },
+   "benign2018": [
+    0.2,
+    0.9,
+    2.1,
+    4.1,
+    10.965
+   ],
+   "attack2018": [
+    7.0,
+    8.1,
+    11.4,
+    24.1,
+    3543.14
+   ],
+   "maliciousIot23": [
+    0.2,
+    0.5,
+    3.2,
+    4.0,
+    8.5
+   ],
+   "benignIot23": [
+    0.2,
+    0.2,
+    0.3,
+    0.6,
+    2.0
+   ],
+   "missingInMalicious": 0
+  },
+  "ip_bytes_per_second": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8526,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      8.0,
+      8.0,
+      19.4,
+      205.2,
+      213.2
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.755,
+     "missing": 0,
+     "outside2018Range": 5,
+     "windows": 881,
+     "quantiles": [
+      8.0,
+      20.2,
+      20.2,
+      174.9,
+      8384.1
+     ]
+    }
+   },
+   "benign2018": [
+    12.205,
+    151.175,
+    348.55,
+    669.8,
+    1502.74
+   ],
+   "attack2018": [
+    565.4,
+    717.9,
+    1423.7,
+    2219.8,
+    588894.08
+   ],
+   "maliciousIot23": [
+    12.0,
+    29.2,
+    173.6,
+    220.0,
+    500.1
+   ],
+   "benignIot23": [
+    8.0,
+    8.0,
+    20.2,
+    205.2,
+    228.4
+   ],
+   "missingInMalicious": 0
+  },
+  "mean_ip_packet_bytes": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.6094,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      40.0,
+      40.0,
+      64.66667,
+      342.0,
+      342.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.72,
+     "missing": 0,
+     "outside2018Range": 18,
+     "windows": 881,
+     "quantiles": [
+      40.0,
+      67.33333,
+      67.33333,
+      94.61364,
+      388.14706
+     ]
+    }
+   },
+   "benign2018": [
+    45.5,
+    99.90879,
+    182.56566,
+    223.26667,
+    542.0
+   ],
+   "attack2018": [
+    79.79452,
+    82.58571,
+    92.48918,
+    107.70732,
+    165.9493
+   ],
+   "maliciousIot23": [
+    40.0,
+    53.65517,
+    54.87179,
+    60.0,
+    71.8
+   ],
+   "benignIot23": [
+    40.0,
+    40.0,
+    67.33333,
+    266.5,
+    342.0
+   ],
+   "missingInMalicious": 0
+  },
+  "peak_second_packet_share": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.1116,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.625,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.1918,
+     "missing": 0,
+     "outside2018Range": 12,
+     "windows": 881,
+     "quantiles": [
+      0.33333,
+      0.66667,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.22857,
+    0.33333,
+    0.46667,
+    0.66667,
+    1.0
+   ],
+   "attack2018": [
+    0.10092,
+    0.12747,
+    0.17391,
+    0.2069,
+    0.27605
+   ],
+   "maliciousIot23": [
+    0.12121,
+    0.14286,
+    0.17073,
+    0.33333,
+    1.0
+   ],
+   "benignIot23": [
+    0.53573,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "missingInMalicious": 0
+  },
+  "inbound_packet_share": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8734,
+     "missing": 0,
+     "outside2018Range": 1537,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.33333,
+      0.5,
+      0.5
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.8838,
+     "missing": 0,
+     "outside2018Range": 45,
+     "windows": 881,
+     "quantiles": [
+      0.3,
+      0.33333,
+      0.33333,
+      0.48077,
+      0.50318
+     ]
+    }
+   },
+   "benign2018": [
+    0.41935,
+    0.5,
+    0.52424,
+    0.55263,
+    0.63636
+   ],
+   "attack2018": [
+    0.49379,
+    0.5,
+    0.50216,
+    0.50725,
+    0.52351
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.0,
+    0.02632,
+    0.25275,
+    0.5
+   ],
+   "benignIot23": [
+    0.0,
+    0.125,
+    0.33333,
+    0.5,
+    0.5
+   ],
+   "missingInMalicious": 0
+  },
+  "inbound_byte_share": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.6922,
+     "missing": 0,
+     "outside2018Range": 1544,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.3866,
+      0.5,
+      0.5
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.6875,
+     "missing": 0,
+     "outside2018Range": 88,
+     "windows": 881,
+     "quantiles": [
+      0.0778,
+      0.40099,
+      0.40099,
+      0.5,
+      0.66942
+     ]
+    }
+   },
+   "benign2018": [
+    0.32593,
+    0.44073,
+    0.48708,
+    0.54646,
+    0.81413
+   ],
+   "attack2018": [
+    0.3082,
+    0.37079,
+    0.38709,
+    0.40282,
+    0.43737
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.0,
+    0.0305,
+    0.24617,
+    0.51234
+   ],
+   "benignIot23": [
+    0.0,
+    0.01876,
+    0.40099,
+    0.5,
+    0.53902
+   ],
+   "missingInMalicious": 0
+  },
+  "tcp_packet_share": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.5902,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.3987,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.56364,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.88481,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "attack2018": [
+    0.93039,
+    0.97309,
+    0.99091,
+    1.0,
+    1.0
+   ],
+   "maliciousIot23": [
+    0.62069,
+    0.68571,
+    0.75,
+    1.0,
+    1.0
+   ],
+   "benignIot23": [
+    0.0,
+    0.25,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "missingInMalicious": 0
+  },
+  "udp_packet_share": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.3797,
+     "missing": 0,
+     "outside2018Range": 1552,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.6017,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.17391
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.5
+   ],
+   "attack2018": [
+    0.0,
+    0.0,
+    0.00897,
+    0.02469,
+    0.05657
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.0,
+    0.2381,
+    0.30303,
+    0.37037
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.75,
+    1.0
+   ],
+   "missingInMalicious": 0
+  },
+  "icmp_packet_share": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.5799,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.5475,
+     "missing": 0,
+     "outside2018Range": 1,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.33333
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "attack2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9e-05
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.04762
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missingInMalicious": 0
+  },
+  "iat_mean_ms": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.7699,
+     "missing": 1641,
+     "outside2018Range": 44,
+     "windows": 3777,
+     "quantiles": [
+      8.7385,
+      22.22733,
+      50.1698,
+      92.94788,
+      965.72808
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.8074,
+     "missing": 105,
+     "outside2018Range": 13,
+     "windows": 881,
+     "quantiles": [
+      13.82941,
+      54.62387,
+      58.384,
+      73.03888,
+      695.58825
+     ]
+    }
+   },
+   "benign2018": [
+    33.46208,
+    122.64571,
+    195.75114,
+    336.30125,
+    1157.13567
+   ],
+   "attack2018": [
+    0.28219,
+    40.43067,
+    83.3182,
+    118.851,
+    136.68355
+   ],
+   "maliciousIot23": [
+    99.78007,
+    229.28822,
+    281.55759,
+    1077.0076,
+    2336.03927
+   ],
+   "benignIot23": [
+    8.74,
+    39.33042,
+    50.2706,
+    80.63508,
+    950.64857
+   ],
+   "missingInMalicious": 4131
+  },
+  "iat_cv": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8365,
+     "missing": 1641,
+     "outside2018Range": 1005,
+     "windows": 3777,
+     "quantiles": [
+      0.0074,
+      0.01028,
+      0.97162,
+      1.7185,
+      2.47098
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.7564,
+     "missing": 105,
+     "outside2018Range": 43,
+     "windows": 881,
+     "quantiles": [
+      0.71369,
+      0.96838,
+      0.98079,
+      1.85769,
+      4.62708
+     ]
+    }
+   },
+   "benign2018": [
+    1.02738,
+    1.53616,
+    2.09398,
+    2.74714,
+    4.18907
+   ],
+   "attack2018": [
+    1.90621,
+    2.09614,
+    2.40049,
+    2.73943,
+    3.35866
+   ],
+   "maliciousIot23": [
+    0.47367,
+    1.4079,
+    1.55222,
+    1.71174,
+    2.06967
+   ],
+   "benignIot23": [
+    0.00801,
+    0.01154,
+    0.97208,
+    1.77379,
+    2.96692
+   ],
+   "missingInMalicious": 4131
+  },
+  "iat_max_ms": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8223,
+     "missing": 1641,
+     "outside2018Range": 1528,
+     "windows": 3777,
+     "quantiles": [
+      17.239,
+      50.47,
+      50.727,
+      458.8775,
+      6646.984
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.8132,
+     "missing": 105,
+     "outside2018Range": 12,
+     "windows": 881,
+     "quantiles": [
+      109.169,
+      113.64175,
+      116.171,
+      997.73275,
+      5263.28775
+     ]
+    }
+   },
+   "benign2018": [
+    263.5548,
+    953.77525,
+    2139.771,
+    3605.8955,
+    6102.14495
+   ],
+   "attack2018": [
+    15.7648,
+    504.737,
+    929.041,
+    932.658,
+    1564.5204
+   ],
+   "maliciousIot23": [
+    989.9553,
+    998.933,
+    999.681,
+    2793.903,
+    5165.075
+   ],
+   "benignIot23": [
+    17.471,
+    50.71375,
+    51.97,
+    673.73475,
+    6242.2354
+   ],
+   "missingInMalicious": 4131
+  },
+  "active_flows": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8399,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.7619,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      8.0
+     ]
+    }
+   },
+   "benign2018": [
+    1.0,
+    2.0,
+    3.0,
+    7.0,
+    28.0
+   ],
+   "attack2018": [
+    6.0,
+    8.0,
+    11.0,
+    24.0,
+    3530.8
+   ],
+   "maliciousIot23": [
+    1.0,
+    2.0,
+    20.0,
+    23.0,
+    25.0
+   ],
+   "benignIot23": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0
+   ],
+   "missingInMalicious": 0
+  },
+  "packets_per_flow": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.6736,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      2.0,
+      2.0,
+      3.0,
+      5.42857,
+      6.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.6113,
+     "missing": 0,
+     "outside2018Range": 87,
+     "windows": 881,
+     "quantiles": [
+      1.0,
+      3.0,
+      3.0,
+      4.0,
+      162.0
+     ]
+    }
+   },
+   "benign2018": [
+    1.0,
+    2.5,
+    5.4,
+    9.4,
+    15.5
+   ],
+   "attack2018": [
+    9.0,
+    9.86364,
+    10.11111,
+    10.6,
+    11.85714
+   ],
+   "maliciousIot23": [
+    1.25,
+    1.52,
+    1.73913,
+    3.0,
+    4.81818
+   ],
+   "benignIot23": [
+    2.0,
+    2.0,
+    3.0,
+    5.0,
+    6.0
+   ],
+   "missingInMalicious": 0
+  },
+  "new_flow_share": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.6141,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.7938,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.88889
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.1,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "attack2018": [
+    0.66667,
+    0.75,
+    0.86364,
+    0.92,
+    0.99717
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.5,
+    0.63636,
+    0.70833,
+    0.86364
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.88889,
+    1.0
+   ],
+   "missingInMalicious": 0
+  },
+  "flow_age_mean_s": {
+   "class": "network_dependent",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.9278,
+     "missing": 2061,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.05547,
+      0.24985,
+      0.2506,
+      0.25136,
+      0.25309
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.706,
+     "missing": 624,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.04954,
+      0.18094,
+      0.6862,
+      23.28032,
+      116.78694
+     ]
+    }
+   },
+   "benign2018": [
+    0.05745,
+    1.83206,
+    17.16326,
+    76.0644,
+    306.97445
+   ],
+   "attack2018": [
+    0.0113,
+    0.03815,
+    0.39155,
+    129.13527,
+    315.7701
+   ],
+   "maliciousIot23": [
+    3.13494,
+    4.25803,
+    4.95466,
+    6.15367,
+    19872.93212
+   ],
+   "benignIot23": [
+    0.05422,
+    0.24985,
+    0.25061,
+    0.25161,
+    6.50215
+   ],
+   "missingInMalicious": 506
+  },
+  "flow_age_max_s": {
+   "class": "network_dependent",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.9398,
+     "missing": 2061,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.10119,
+      0.24986,
+      0.25061,
+      0.25159,
+      0.2531
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.7264,
+     "missing": 624,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.2368,
+      0.35151,
+      1.20021,
+      23.28233,
+      125.42072
+     ]
+    }
+   },
+   "benign2018": [
+    0.10266,
+    2.54965,
+    25.03187,
+    190.96474,
+    1083.31537
+   ],
+   "attack2018": [
+    0.01218,
+    0.72272,
+    3.09316,
+    1001.52383,
+    2951.1922
+   ],
+   "maliciousIot23": [
+    7.00344,
+    7.23261,
+    15.02918,
+    15.03919,
+    25050.54951
+   ],
+   "benignIot23": [
+    0.10919,
+    0.25009,
+    0.25085,
+    0.25185,
+    8.75871
+   ],
+   "missingInMalicious": 506
+  },
+  "tcp_attempts_out": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.5188,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.4473,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "attack2018": [
+    0.0,
+    5.0,
+    5.0,
+    19.0,
+    23.0
+   ],
+   "maliciousIot23": [
+    0.0,
+    1.0,
+    4.0,
+    6.0,
+    11.0
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "missingInMalicious": 0
+  },
+  "tcp_attempts_in": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8419,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.8419,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "attack2018": [
+    0.0,
+    0.0,
+    1.0,
+    2.0,
+    3523.0
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missingInMalicious": 0
+  },
+  "syn_repeat_share": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.5225,
+     "missing": 3666,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.5314,
+     "missing": 727,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.33333
+   ],
+   "attack2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "maliciousIot23": [
+    0.66667,
+    0.74419,
+    0.76923,
+    0.82143,
+    1.0
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missingInMalicious": 9041
+  },
+  "tcp_reset_packet_share": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8571,
+     "missing": 1056,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.8067,
+     "missing": 1,
+     "outside2018Range": 11,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.05556
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    0.04444,
+    0.06897,
+    0.5
+   ],
+   "attack2018": [
+    0.0,
+    0.0,
+    0.0036,
+    0.0122,
+    0.03061
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.03333
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missingInMalicious": 0
+  },
+  "attempts_out_refused_share": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.5392,
+     "missing": 3666,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.5392,
+     "missing": 727,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.765
+   ],
+   "attack2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.14286
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missingInMalicious": 13476
+  },
+  "attempts_out_unanswered_share": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.5456,
+     "missing": 3666,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.5456,
+     "missing": 727,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "attack2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "maliciousIot23": [
+    0.66667,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missingInMalicious": 13476
+  },
+  "attempts_in_refused_share": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": null,
+     "missing": 3777,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": null
+    },
+    "echo_dot": {
+     "rankSeparation": null,
+     "missing": 881,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": null
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "attack2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "maliciousIot23": null,
+   "benignIot23": null,
+   "missingInMalicious": 69638
+  },
+  "attempts_in_unanswered_share": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": null,
+     "missing": 3777,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": null
+    },
+    "echo_dot": {
+     "rankSeparation": null,
+     "missing": 881,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": null
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "attack2018": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "maliciousIot23": null,
+   "benignIot23": null,
+   "missingInMalicious": 69638
+  },
+  "remote_hosts": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8303,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.7609,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      5.0
+     ]
+    }
+   },
+   "benign2018": [
+    1.0,
+    2.0,
+    3.0,
+    5.0,
+    17.0
+   ],
+   "attack2018": [
+    2.0,
+    2.0,
+    3.0,
+    5.0,
+    12.0
+   ],
+   "maliciousIot23": [
+    1.0,
+    1.0,
+    20.0,
+    23.0,
+    25.0
+   ],
+   "benignIot23": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0
+   ],
+   "missingInMalicious": 0
+  },
+  "remote_hosts_contacted": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.6024,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.6254,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      4.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    1.0,
+    3.0,
+    12.0
+   ],
+   "attack2018": [
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "maliciousIot23": [
+    1.0,
+    1.0,
+    20.0,
+    22.0,
+    25.0
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    2.0
+   ],
+   "missingInMalicious": 0
+  },
+  "remote_ports_contacted": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.5861,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.6021,
+     "missing": 0,
+     "outside2018Range": 8,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      3.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "attack2018": [
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "maliciousIot23": [
+    1.0,
+    1.0,
+    13.0,
+    14.0,
+    16.0
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    2.0
+   ],
+   "missingInMalicious": 0
+  },
+  "local_ports_targeted": {
+   "class": "network_dependent",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.9283,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.9278,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0
+   ],
+   "attack2018": [
+    0.0,
+    1.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missingInMalicious": 0
+  },
+  "top_remote_packet_share": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.1744,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.66667,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.2137,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.5,
+      0.94286,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "benign2018": [
+    0.18845,
+    0.39474,
+    0.57629,
+    0.95652,
+    1.0
+   ],
+   "attack2018": [
+    0.10154,
+    0.54945,
+    0.69444,
+    0.84071,
+    0.90909
+   ],
+   "maliciousIot23": [
+    0.08889,
+    0.10526,
+    0.13333,
+    1.0,
+    1.0
+   ],
+   "benignIot23": [
+    0.66667,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "missingInMalicious": 0
+  },
+  "remote_host_entropy_bits": {
+   "class": "shifted",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.8306,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9183
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.7759,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.316,
+      1.80492
+     ]
+    }
+   },
+   "benign2018": [
+    0.0,
+    0.25802,
+    1.0,
+    1.93834,
+    3.64856
+   ],
+   "attack2018": [
+    0.44024,
+    0.81436,
+    1.02227,
+    1.60387,
+    3.32369
+   ],
+   "maliciousIot23": [
+    0.0,
+    0.0,
+    4.03064,
+    4.26532,
+    4.44337
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9183
+   ],
+   "missingInMalicious": 0
+  },
+  "log_packets_vs_previous": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.4073,
+     "missing": 2114,
+     "outside2018Range": 1,
+     "windows": 3777,
+     "quantiles": [
+      -0.8473,
+      -0.8473,
+      0.8473,
+      1.79176,
+      1.94591
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.3535,
+     "missing": 127,
+     "outside2018Range": 45,
+     "windows": 881,
+     "quantiles": [
+      -1.94591,
+      -0.28768,
+      1.38629,
+      1.38629,
+      3.73024
+     ]
+    }
+   },
+   "benign2018": [
+    -2.07944,
+    -0.59962,
+    0.0,
+    0.75906,
+    2.77259
+   ],
+   "attack2018": [
+    -0.35393,
+    -0.10093,
+    -0.0001,
+    0.10346,
+    0.33647
+   ],
+   "maliciousIot23": [
+    -0.60384,
+    -0.17327,
+    0.0,
+    0.17185,
+    0.56631
+   ],
+   "benignIot23": [
+    -1.25276,
+    -0.55962,
+    0.8473,
+    1.38629,
+    2.19722
+   ],
+   "missingInMalicious": 1653
+  },
+  "log_bytes_vs_previous": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.3969,
+     "missing": 2114,
+     "outside2018Range": 1,
+     "windows": 3777,
+     "quantiles": [
+      -3.23261,
+      -2.35406,
+      2.63485,
+      6.50874,
+      7.62706
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.3112,
+     "missing": 127,
+     "outside2018Range": 38,
+     "windows": 881,
+     "quantiles": [
+      -3.17551,
+      -0.3309,
+      5.31321,
+      5.31321,
+      8.42145
+     ]
+    }
+   },
+   "benign2018": [
+    -3.30723,
+    -0.7258,
+    0.00309,
+    1.02175,
+    6.27846
+   ],
+   "attack2018": [
+    -0.61845,
+    -0.1441,
+    -0.0011,
+    0.14157,
+    0.65633
+   ],
+   "maliciousIot23": [
+    -0.79071,
+    -0.20079,
+    0.0,
+    0.19617,
+    0.75475
+   ],
+   "benignIot23": [
+    -3.23261,
+    -2.0856,
+    3.23261,
+    5.31321,
+    7.62706
+   ],
+   "missingInMalicious": 1654
+  },
+  "z_packets": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.3717,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.22901,
+      0.67449,
+      0.95842
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.3006,
+     "missing": 0,
+     "outside2018Range": 142,
+     "windows": 881,
+     "quantiles": [
+      -0.39697,
+      0.07809,
+      0.36922,
+      2.02347,
+      6.43775
+     ]
+    }
+   },
+   "benign2018": [
+    -2.13708,
+    -0.67449,
+    0.0,
+    0.6525,
+    1.94326
+   ],
+   "attack2018": [
+    -0.89207,
+    -0.27353,
+    0.0,
+    0.60877,
+    4.29006
+   ],
+   "maliciousIot23": [
+    -1.15073,
+    -0.32895,
+    0.0,
+    0.4849,
+    1.88001
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.22901,
+    0.67449,
+    2.02347
+   ],
+   "missingInMalicious": 0
+  },
+  "z_bytes": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.3808,
+     "missing": 0,
+     "outside2018Range": 0,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.18331,
+      0.67449,
+      0.69333
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.3416,
+     "missing": 0,
+     "outside2018Range": 137,
+     "windows": 881,
+     "quantiles": [
+      -0.43918,
+      0.00268,
+      0.20334,
+      0.95653,
+      21.25282
+     ]
+    }
+   },
+   "benign2018": [
+    -3.32415,
+    -0.68426,
+    0.01991,
+    0.63821,
+    1.72887
+   ],
+   "attack2018": [
+    -1.39347,
+    -0.33363,
+    0.00025,
+    0.71071,
+    4.19364
+   ],
+   "maliciousIot23": [
+    -1.2897,
+    -0.36775,
+    0.0,
+    0.5222,
+    2.6592
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.18331,
+    0.67449,
+    0.97133
+   ],
+   "missingInMalicious": 0
+  },
+  "z_remote_hosts": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.4534,
+     "missing": 0,
+     "outside2018Range": 8,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.62186
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.3663,
+     "missing": 0,
+     "outside2018Range": 33,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.06904,
+      2.77259
+     ]
+    }
+   },
+   "benign2018": [
+    -1.53267,
+    -0.67449,
+    0.0,
+    0.67449,
+    2.24237
+   ],
+   "attack2018": [
+    -0.86957,
+    -0.66822,
+    0.0,
+    0.67449,
+    1.62513
+   ],
+   "maliciousIot23": [
+    -0.49041,
+    0.0,
+    0.0,
+    0.17781,
+    1.62186
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.62186
+   ],
+   "missingInMalicious": 0
+  },
+  "z_tcp_attempts": {
+   "class": "stable",
+   "benignDevices": {
+    "hue_bridge": {
+     "rankSeparation": 0.4962,
+     "missing": 0,
+     "outside2018Range": 4,
+     "windows": 3777,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "echo_dot": {
+     "rankSeparation": 0.425,
+     "missing": 0,
+     "outside2018Range": 27,
+     "windows": 881,
+     "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.39445
+     ]
+    }
+   },
+   "benign2018": [
+    -1.15305,
+    -0.67449,
+    0.0,
+    0.67449,
+    2.77259
+   ],
+   "attack2018": [
+    -0.75971,
+    -0.22092,
+    0.0,
+    0.6166,
+    4.39445
+   ],
+   "maliciousIot23": [
+    -1.62513,
+    0.0,
+    0.0,
+    0.53413,
+    1.83813
+   ],
+   "benignIot23": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.77259
+   ],
+   "missingInMalicious": 0
+  }
+ },
+ "atEnd": {
+  "freeRamGiB": 7.03,
+  "freeDiskGiB": 23.2
+ }
+}

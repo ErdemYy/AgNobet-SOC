@@ -13,6 +13,7 @@ next-env.d.ts
 
 # Test output
 coverage/
+!research/coverage/
 playwright-report/
 test-results/
 blob-report/
@@ -26,6 +27,8 @@ htmlcov/
 __pycache__/
 *.py[cod]
 .venv/
+.venv-agnobet/
+/.tools/
 *.egg-info/
 
 # Environment & secrets — never commit real values

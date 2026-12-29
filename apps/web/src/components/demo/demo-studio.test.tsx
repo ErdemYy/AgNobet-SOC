@@ -221,7 +221,7 @@ describe("Demo Studio isolated live lab", () => {
     expect(order).toEqual([]);
     fireEvent.click(within(dialog).getByTestId("live-agree"));
     fireEvent.click(within(dialog).getByTestId("live-confirm-start"));
-    expect(await screen.findByTestId("live-message")).toHaveTextContent("Live lab started.");
+    expect(await screen.findByTestId("live-message")).toHaveTextContent("Live test started.");
     expect(order).toEqual(["lab", "spool", "start"]);
     expect(startBody[0]).toMatchObject({ interface: "AGNOBET-VIRTUAL-LAB-LOOPBACK", consent: "lab-token", spoolConsent: "spool-token" });
     expect((startBody[0] as { requestId: string }).requestId).toMatch(/^[0-9a-f-]{36}$/);
@@ -273,5 +273,16 @@ describe("Demo Studio SOC review", () => {
     expect(titles[0]).toHaveTextContent(locale === "tr" ? "10.30.0.77 kaynağından olası DNS tünelleme" : "Possible DNS tunnelling from 10.30.0.77");
     expect(titles[1]).toHaveTextContent("repeated_activity");   // an older recorded file without titles still shows something
     expect(screen.getByText(t.severity.high!)).toBeVisible();
+  });
+});
+
+describe("Demo Studio wording", () => {
+  // The live beacon, UDP/ICMP and distributed flood rules raise alerts (live_ids.DETECTORS, liveAlert).
+  it.each(["tr", "en"] as const)("never calls a live rule shadow only (%s)", locale => {
+    const texts = (value: unknown): string[] => typeof value === "string" ? [value]
+      : value && typeof value === "object" ? Object.values(value).flatMap(texts) : [];
+    const all = texts(demoStudioLabels[locale]);
+    expect(all.length).toBeGreaterThan(80);
+    expect(all.filter(text => /shadow|gölge/i.test(text))).toEqual([]);
   });
 });

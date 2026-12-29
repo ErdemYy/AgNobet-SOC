@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { tr } from "@/i18n/dictionaries/tr";
 import { json, makeSession, stubFetch } from "@/test-utils";
 
-import { LoginForm } from "./login-form";
+import { LoginForm, SLOW_MS } from "./login-form";
 
 const router = { replace: vi.fn(), refresh: vi.fn(), push: vi.fn() };
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
@@ -21,6 +21,7 @@ describe("LoginForm", () => {
   let fetchMock: ReturnType<typeof stubFetch>;
 
   beforeEach(() => {
+    window.localStorage.clear();
     router.replace.mockClear();
     router.refresh.mockClear();
   });
@@ -102,6 +103,40 @@ describe("LoginForm", () => {
     expect(screen.getByTestId("login-submit")).not.toBeDisabled();
   });
 
+  it("says that it is still working when the answer is slow, and stops saying so afterwards", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    let release: (r: Response) => void = () => {};
+    setup({ "POST /api/v1/auth/login": () => new Promise<Response>((r) => (release = r)) });
+    fill("alice", "some-password");
+    submit();
+    expect(screen.getByTestId("login-slow")).toBeEmptyDOMElement();
+    await act(async () => { await vi.advanceTimersByTimeAsync(SLOW_MS + 50); });
+    expect(screen.getByTestId("login-slow")).toHaveTextContent(L.slow);
+    release(json(401, { error: "invalid_credentials" }));
+    await screen.findByTestId("login-error");
+    expect(screen.getByTestId("login-slow")).toBeEmptyDOMElement();
+  });
+
+  it("sends one request for two submits in the same moment", async () => {
+    setup({ "POST /api/v1/auth/login": () => json(401, { error: "invalid_credentials" }) });
+    fill("alice", "some-password");
+    act(() => {
+      const form = screen.getByTestId("login-form");
+      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
+    await screen.findByTestId("login-error");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens the introduction after an account's first sign-in and keeps the requested page", async () => {
+    setup({ "POST /api/v1/auth/login": () => json(200, { ...makeSession("analyst"), first_login: true }) }, { next: "/incidents?status=open" });
+    fill("alice", "correct-password");
+    submit();
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/welcome?step=1&next=%2Fincidents%3Fstatus%3Dopen"));
+    expect(JSON.stringify({ ...window.localStorage })).not.toMatch(/correct-password|alice|csrf/);
+  });
+
   it("redirects to the validated next path on success", async () => {
     setup({ "POST /api/v1/auth/login": () => json(200, makeSession("admin")) }, { next: "/admin/users" });
     fill("alice", "correct-password");
@@ -110,11 +145,11 @@ describe("LoginForm", () => {
     expect(screen.getByLabelText(L.password, { selector: "input" })).toHaveValue("");
   });
 
-  it("re-validates next on the client (an unsafe value falls back to /telemetry)", async () => {
+  it("re-validates next on the client (an unsafe value falls back to /command-center)", async () => {
     setup({ "POST /api/v1/auth/login": () => json(200, makeSession("admin")) }, { next: "//evil.com" });
     fill("alice", "correct-password");
     submit();
-    await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/telemetry"));
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/command-center"));
   });
 
   it("shows the expired-session banner only when asked", () => {

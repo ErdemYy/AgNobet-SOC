@@ -1,0 +1,1243 @@
+{
+ "schema": "agnobet-three-after-v1",
+ "id": "m13-three-1",
+ "after": "the results were known",
+ "cleanHours": 37.33,
+ "filesGiveTheKeptResult": 156,
+ "beside": {
+  "isolation_forest 20261224": {
+   "modelPeriods": 38,
+   "rulePeriods": 78,
+   "both": 3,
+   "onlyModel": 35,
+   "onlyRules": 75,
+   "onlyModelPerHour": 0.9376
+  },
+  "isolation_forest 20261225": {
+   "modelPeriods": 63,
+   "rulePeriods": 78,
+   "both": 11,
+   "onlyModel": 52,
+   "onlyRules": 68,
+   "onlyModelPerHour": 1.393
+  },
+  "isolation_forest 20261226": {
+   "modelPeriods": 40,
+   "rulePeriods": 78,
+   "both": 5,
+   "onlyModel": 35,
+   "onlyRules": 73,
+   "onlyModelPerHour": 0.9376
+  },
+  "autoencoder 20261224": {
+   "modelPeriods": 95,
+   "rulePeriods": 78,
+   "both": 21,
+   "onlyModel": 74,
+   "onlyRules": 53,
+   "onlyModelPerHour": 1.9823
+  },
+  "autoencoder 20261225": {
+   "modelPeriods": 107,
+   "rulePeriods": 78,
+   "both": 23,
+   "onlyModel": 84,
+   "onlyRules": 50,
+   "onlyModelPerHour": 2.2502
+  },
+  "autoencoder 20261226": {
+   "modelPeriods": 84,
+   "rulePeriods": 78,
+   "both": 17,
+   "onlyModel": 67,
+   "onlyRules": 57,
+   "onlyModelPerHour": 1.7948
+  },
+  "robust 20261224": {
+   "modelPeriods": 26,
+   "rulePeriods": 78,
+   "both": 2,
+   "onlyModel": 24,
+   "onlyRules": 76,
+   "onlyModelPerHour": 0.6429
+  },
+  "linear_reconstruction 20261224": {
+   "modelPeriods": 101,
+   "rulePeriods": 78,
+   "both": 23,
+   "onlyModel": 78,
+   "onlyRules": 52,
+   "onlyModelPerHour": 2.0895
+  },
+  "lightgbm/hakai 20261224": {
+   "modelPeriods": 12,
+   "rulePeriods": 78,
+   "both": 3,
+   "onlyModel": 9,
+   "onlyRules": 75,
+   "onlyModelPerHour": 0.2411
+  },
+  "lightgbm/hakai 20261225": {
+   "modelPeriods": 12,
+   "rulePeriods": 78,
+   "both": 2,
+   "onlyModel": 10,
+   "onlyRules": 75,
+   "onlyModelPerHour": 0.2679
+  },
+  "lightgbm/hakai 20261226": {
+   "modelPeriods": 16,
+   "rulePeriods": 78,
+   "both": 3,
+   "onlyModel": 13,
+   "onlyRules": 74,
+   "onlyModelPerHour": 0.3482
+  },
+  "lightgbm/hide_and_seek 20261224": {
+   "modelPeriods": 14,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 10,
+   "onlyRules": 73,
+   "onlyModelPerHour": 0.2679
+  },
+  "lightgbm/hide_and_seek 20261225": {
+   "modelPeriods": 20,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 16,
+   "onlyRules": 73,
+   "onlyModelPerHour": 0.4286
+  },
+  "lightgbm/hide_and_seek 20261226": {
+   "modelPeriods": 18,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 14,
+   "onlyRules": 73,
+   "onlyModelPerHour": 0.375
+  },
+  "lightgbm/mirai 20261224": {
+   "modelPeriods": 32,
+   "rulePeriods": 78,
+   "both": 5,
+   "onlyModel": 27,
+   "onlyRules": 72,
+   "onlyModelPerHour": 0.7233
+  },
+  "lightgbm/mirai 20261225": {
+   "modelPeriods": 25,
+   "rulePeriods": 78,
+   "both": 2,
+   "onlyModel": 23,
+   "onlyRules": 76,
+   "onlyModelPerHour": 0.6161
+  },
+  "lightgbm/mirai 20261226": {
+   "modelPeriods": 28,
+   "rulePeriods": 78,
+   "both": 5,
+   "onlyModel": 23,
+   "onlyRules": 72,
+   "onlyModelPerHour": 0.6161
+  },
+  "lightgbm/muhstik 20261224": {
+   "modelPeriods": 15,
+   "rulePeriods": 78,
+   "both": 3,
+   "onlyModel": 12,
+   "onlyRules": 74,
+   "onlyModelPerHour": 0.3215
+  },
+  "lightgbm/muhstik 20261225": {
+   "modelPeriods": 19,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 15,
+   "onlyRules": 73,
+   "onlyModelPerHour": 0.4018
+  },
+  "lightgbm/muhstik 20261226": {
+   "modelPeriods": 14,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 10,
+   "onlyRules": 73,
+   "onlyModelPerHour": 0.2679
+  },
+  "lightgbm/torii 20261224": {
+   "modelPeriods": 25,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 21,
+   "onlyRules": 74,
+   "onlyModelPerHour": 0.5626
+  },
+  "lightgbm/torii 20261225": {
+   "modelPeriods": 25,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 21,
+   "onlyRules": 74,
+   "onlyModelPerHour": 0.5626
+  },
+  "lightgbm/torii 20261226": {
+   "modelPeriods": 23,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 19,
+   "onlyRules": 74,
+   "onlyModelPerHour": 0.509
+  },
+  "lightgbm/none 20261224": {
+   "modelPeriods": 16,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 12,
+   "onlyRules": 73,
+   "onlyModelPerHour": 0.3215
+  },
+  "lightgbm/none 20261225": {
+   "modelPeriods": 16,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 12,
+   "onlyRules": 73,
+   "onlyModelPerHour": 0.3215
+  },
+  "lightgbm/none 20261226": {
+   "modelPeriods": 16,
+   "rulePeriods": 78,
+   "both": 4,
+   "onlyModel": 12,
+   "onlyRules": 73,
+   "onlyModelPerHour": 0.3215
+  }
+ },
+ "markedControls": [
+  {
+   "method": "autoencoder",
+   "seed": 20261224,
+   "device": "B",
+   "segment": 1499437800,
+   "flagged": 51,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261224,
+   "device": "B",
+   "segment": 1499448600,
+   "flagged": 74,
+   "botWindowsBeneath": 5
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261225,
+   "device": "B",
+   "segment": 1499437800,
+   "flagged": 47,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261225,
+   "device": "B",
+   "segment": 1499448600,
+   "flagged": 70,
+   "botWindowsBeneath": 5
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261226,
+   "device": "B",
+   "segment": 1499437800,
+   "flagged": 49,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261226,
+   "device": "B",
+   "segment": 1499448600,
+   "flagged": 71,
+   "botWindowsBeneath": 5
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261224,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 7,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261225,
+   "device": "D",
+   "segment": 1499437800,
+   "flagged": 5,
+   "botWindowsBeneath": 19
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261225,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 18,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261224,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261225,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 7,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261226,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 11,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 15,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "autoencoder",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 15,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "isolation_forest",
+   "seed": 20261225,
+   "device": "D",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 19
+  },
+  {
+   "method": "isolation_forest",
+   "seed": 20261225,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 6,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "isolation_forest",
+   "seed": 20261225,
+   "device": "F",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "isolation_forest",
+   "seed": 20261226,
+   "device": "F",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "isolation_forest",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 10,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "isolation_forest",
+   "seed": 20261225,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 9,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "isolation_forest",
+   "seed": 20261226,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 9,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "isolation_forest",
+   "seed": 20261224,
+   "device": "J",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "isolation_forest",
+   "seed": 20261226,
+   "device": "J",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "linear_reconstruction",
+   "seed": 20261224,
+   "device": "B",
+   "segment": 1499437800,
+   "flagged": 50,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "linear_reconstruction",
+   "seed": 20261224,
+   "device": "B",
+   "segment": 1499448600,
+   "flagged": 71,
+   "botWindowsBeneath": 5
+  },
+  {
+   "method": "linear_reconstruction",
+   "seed": 20261224,
+   "device": "D",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 19
+  },
+  {
+   "method": "linear_reconstruction",
+   "seed": 20261224,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 12,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "linear_reconstruction",
+   "seed": 20261224,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 5,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "linear_reconstruction",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 11,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "robust",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 14,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "target_count/hakai",
+   "seed": 20261224,
+   "device": "J",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "target_count/hide_and_seek",
+   "seed": 20261224,
+   "device": "J",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "target_count/mirai",
+   "seed": 20261224,
+   "device": "J",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "target_count/muhstik",
+   "seed": 20261224,
+   "device": "J",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "target_count/torii",
+   "seed": 20261224,
+   "device": "J",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "target_count/none",
+   "seed": 20261224,
+   "device": "J",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/hakai",
+   "seed": 20261224,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "logistic/hide_and_seek",
+   "seed": 20261224,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "logistic/hide_and_seek",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/hide_and_seek",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/mirai",
+   "seed": 20261224,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "logistic/mirai",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/mirai",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/muhstik",
+   "seed": 20261224,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "logistic/muhstik",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/muhstik",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/torii",
+   "seed": 20261224,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "logistic/torii",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/torii",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/none",
+   "seed": 20261224,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "logistic/none",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/none",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "logistic/none",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hakai",
+   "seed": 20261224,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hakai",
+   "seed": 20261224,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "lightgbm/hakai",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hakai",
+   "seed": 20261225,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hakai",
+   "seed": 20261225,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "lightgbm/hakai",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hakai",
+   "seed": 20261226,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hakai",
+   "seed": 20261226,
+   "device": "F",
+   "segment": 1499437800,
+   "flagged": 3,
+   "botWindowsBeneath": 20
+  },
+  {
+   "method": "lightgbm/hakai",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261225,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261225,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261226,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261226,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/hide_and_seek",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261224,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261225,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261225,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261226,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261226,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/mirai",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/muhstik",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/muhstik",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/muhstik",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/muhstik",
+   "seed": 20261225,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/muhstik",
+   "seed": 20261225,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/muhstik",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/muhstik",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/muhstik",
+   "seed": 20261226,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/muhstik",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261224,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261225,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261225,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261226,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261226,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/torii",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261224,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261224,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261224,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261225,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261225,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261225,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261226,
+   "device": "D",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261226,
+   "device": "H",
+   "segment": 1499448600,
+   "flagged": 5,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499437800,
+   "flagged": 4,
+   "botWindowsBeneath": 0
+  },
+  {
+   "method": "lightgbm/none",
+   "seed": 20261226,
+   "device": "K",
+   "segment": 1499448600,
+   "flagged": 3,
+   "botWindowsBeneath": 0
+  }
+ ],
+ "botWindows": {
+  "autoencoder": {
+   "tp": 158,
+   "fn": 1639,
+   "fp": 2176,
+   "tn": 8582
+  },
+  "isolation_forest": {
+   "tp": 14,
+   "fn": 1783,
+   "fp": 212,
+   "tn": 10546
+  },
+  "linear_reconstruction": {
+   "tp": 52,
+   "fn": 547,
+   "fp": 738,
+   "tn": 2848
+  },
+  "robust": {
+   "tp": 16,
+   "fn": 583,
+   "fp": 16,
+   "tn": 3570
+  },
+  "target_count": {
+   "tp": 3,
+   "fn": 596,
+   "fp": 29,
+   "tn": 3557
+  },
+  "logistic": {
+   "tp": 4,
+   "fn": 595,
+   "fp": 51,
+   "tn": 3535
+  },
+  "lightgbm": {
+   "tp": 3,
+   "fn": 1794,
+   "fp": 94,
+   "tn": 10664
+  }
+ },
+ "cost": {
+  "isolation_forest": {
+   "p50ms": 0.1931,
+   "p95ms": 0.2582,
+   "largestFileBytes": 278749
+  },
+  "autoencoder": {
+   "p50ms": 0.2164,
+   "p95ms": 0.271,
+   "largestFileBytes": 16672
+  },
+  "robust": {
+   "p50ms": 0.0113,
+   "p95ms": 0.014,
+   "largestFileBytes": 2870
+  },
+  "linear_reconstruction": {
+   "p50ms": 0.0953,
+   "p95ms": 0.1099,
+   "largestFileBytes": 7288
+  },
+  "lightgbm/hakai": {
+   "p50ms": 0.3747,
+   "p95ms": 0.4679,
+   "largestFileBytes": 303275
+  },
+  "lightgbm/hide_and_seek": {
+   "p50ms": 0.4005,
+   "p95ms": 0.5215,
+   "largestFileBytes": 358121
+  },
+  "lightgbm/mirai": {
+   "p50ms": 0.3392,
+   "p95ms": 0.4076,
+   "largestFileBytes": 282399
+  },
+  "lightgbm/muhstik": {
+   "p50ms": 0.3689,
+   "p95ms": 0.4752,
+   "largestFileBytes": 328585
+  },
+  "lightgbm/torii": {
+   "p50ms": 0.1661,
+   "p95ms": 0.2138,
+   "largestFileBytes": 154871
+  },
+  "lightgbm/none": {
+   "p50ms": 0.3454,
+   "p95ms": 0.4121,
+   "largestFileBytes": 286376
+  }
+ }
+}

@@ -20,6 +20,7 @@ import {
 import { StartSection } from "@/components/landing/start-section";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { publicEnv } from "@/lib/env";
+import { DEFAULT_AFTER_LOGIN } from "@/lib/safe-redirect";
 import { getServerSession } from "@/lib/server-session";
 
 /** Seconds the hero waits for the intro (preloader: 1 s + 0.55 s fade). */
@@ -33,7 +34,7 @@ export default async function HomePage() {
   // no user data is rendered here.
   const signedIn = (await getServerSession()).status === "ok";
   const showIntro = !(await cookies()).has(INTRO_COOKIE);
-  const cta = signedIn ? { href: "/telemetry", label: L.nav.dashboard } : { href: "/login", label: L.nav.signIn };
+  const cta = signedIn ? { href: DEFAULT_AFTER_LOGIN, label: L.nav.dashboard } : { href: "/login", label: L.nav.signIn };
 
   return (
     <>

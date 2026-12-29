@@ -1,0 +1,284 @@
+{
+  "cic2018": {
+    "ledgerHead": "668ce3da5ef3df7267561616b5ba834db10d7b6794fe31c5af1dcd0151f2f85b",
+    "metricGate": {
+      "label_source": "independent",
+      "min_independent_captures": 2,
+      "min_negative_units": 30,
+      "min_positive_units": 30
+    },
+    "registrySha256": "08259fa6e8d45edf73f156671994c613d932c9a6db06d080b3b4476c239865f2",
+    "results": {
+      "shadow_both_directions": {
+        "captureGroups": 1,
+        "labelSources": [
+          "schedule_context"
+        ],
+        "latency": {
+          "liveWallclock": "not_measured",
+          "packetTimeSeconds": {
+            "max": null,
+            "n": 0
+          }
+        },
+        "mechanism": "shadow_both_directions",
+        "negativeControls": {
+          "abstain": 0,
+          "falseAlarmRate": null,
+          "falseCandidates": 0,
+          "units": 90
+        },
+        "perClass": {
+          "ddos": {
+            "abstain": 0,
+            "abstentionRate": 0.0,
+            "candidate": 16,
+            "classCorrect": 0,
+            "classUnattributed": 16,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_schedule_context",
+              "insufficient_independent_captures"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 20,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 36
+          }
+        },
+        "schema": "agnobet-validation-lab-v1",
+        "units": 126
+      },
+      "shadow_unknown": {
+        "captureGroups": 1,
+        "labelSources": [
+          "schedule_context"
+        ],
+        "latency": {
+          "liveWallclock": "not_measured",
+          "packetTimeSeconds": {
+            "max": null,
+            "n": 0
+          }
+        },
+        "mechanism": "shadow_unknown",
+        "negativeControls": {
+          "abstain": 0,
+          "falseAlarmRate": null,
+          "falseCandidates": 0,
+          "units": 90
+        },
+        "perClass": {
+          "ddos": {
+            "abstain": 6,
+            "abstentionRate": 0.1667,
+            "candidate": 10,
+            "classCorrect": 0,
+            "classUnattributed": 10,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_schedule_context",
+              "insufficient_independent_captures"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 20,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 36
+          }
+        },
+        "schema": "agnobet-validation-lab-v1",
+        "units": 126
+      },
+      "v1": {
+        "captureGroups": 1,
+        "labelSources": [
+          "schedule_context"
+        ],
+        "latency": {
+          "liveWallclock": "not_measured",
+          "packetTimeSeconds": {
+            "max": null,
+            "n": 0
+          }
+        },
+        "mechanism": "v1",
+        "negativeControls": {
+          "abstain": 0,
+          "falseAlarmRate": null,
+          "falseCandidates": 0,
+          "units": 90
+        },
+        "perClass": {
+          "ddos": {
+            "abstain": 0,
+            "abstentionRate": 0.0,
+            "candidate": 16,
+            "classCorrect": 0,
+            "classUnattributed": 6,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_schedule_context",
+              "insufficient_independent_captures"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 20,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 36
+          }
+        },
+        "schema": "agnobet-validation-lab-v1",
+        "units": 126
+      }
+    },
+    "schema": "agnobet-validation-lab-v1",
+    "sessions": 378
+  },
+  "synthetic": {
+    "ledgerHead": "5e4c9dabf9b5b722daa3fdae32709368c332218768915982c1ac449ae3568733",
+    "metricGate": {
+      "label_source": "independent",
+      "min_independent_captures": 2,
+      "min_negative_units": 30,
+      "min_positive_units": 30
+    },
+    "registrySha256": "23967ffe3f5db45aa9ba5073cee3275ce92cd04dc4ecdfabb07ac9487fa884c1",
+    "results": {
+      "shadow": {
+        "captureGroups": 1,
+        "labelSources": [
+          "constructed"
+        ],
+        "latency": {
+          "liveWallclock": "not_measured",
+          "packetTimeSeconds": {
+            "max": 10.0,
+            "n": 8
+          }
+        },
+        "mechanism": "shadow",
+        "negativeControls": {
+          "abstain": 0,
+          "falseAlarmRate": null,
+          "falseCandidates": 0,
+          "units": 3
+        },
+        "perClass": {
+          "ddos": {
+            "abstain": 0,
+            "abstentionRate": 0.0,
+            "candidate": 4,
+            "classCorrect": 3,
+            "classUnattributed": 1,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_constructed",
+              "insufficient_independent_captures",
+              "insufficient_negative_units",
+              "insufficient_positive_units"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 0,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 4
+          },
+          "dos": {
+            "abstain": 1,
+            "abstentionRate": 0.2,
+            "candidate": 4,
+            "classCorrect": 4,
+            "classUnattributed": 0,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_constructed",
+              "insufficient_independent_captures",
+              "insufficient_negative_units",
+              "insufficient_positive_units"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 0,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 5
+          }
+        },
+        "schema": "agnobet-validation-lab-v1",
+        "units": 13
+      },
+      "v1": {
+        "captureGroups": 1,
+        "labelSources": [
+          "constructed"
+        ],
+        "latency": {
+          "liveWallclock": "not_measured",
+          "packetTimeSeconds": {
+            "max": 10.0,
+            "n": 6
+          }
+        },
+        "mechanism": "v1",
+        "negativeControls": {
+          "abstain": 0,
+          "falseAlarmRate": null,
+          "falseCandidates": 0,
+          "units": 3
+        },
+        "perClass": {
+          "ddos": {
+            "abstain": 0,
+            "abstentionRate": 0.0,
+            "candidate": 3,
+            "classCorrect": 2,
+            "classUnattributed": 0,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_constructed",
+              "insufficient_independent_captures",
+              "insufficient_negative_units",
+              "insufficient_positive_units"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 1,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 4
+          },
+          "dos": {
+            "abstain": 1,
+            "abstentionRate": 0.2,
+            "candidate": 3,
+            "classCorrect": 2,
+            "classUnattributed": 1,
+            "f1": null,
+            "metricBlockers": [
+              "label_source_constructed",
+              "insufficient_independent_captures",
+              "insufficient_negative_units",
+              "insufficient_positive_units"
+            ],
+            "metricGate": "NOT_MET",
+            "noCandidate": 1,
+            "prAuc": null,
+            "precision": null,
+            "recall": null,
+            "units": 5
+          }
+        },
+        "schema": "agnobet-validation-lab-v1",
+        "units": 13
+      }
+    },
+    "schema": "agnobet-validation-lab-v1",
+    "sessions": 26
+  }
+}

@@ -1,0 +1,68 @@
+{
+ "schema": "agnobet-ddos-vantage-v1",
+ "recording": "mirai",
+ "use": "development",
+ "labelledPackets": {
+  "from_device": 78273
+ },
+ "protocolsSent": {
+  "tcp": 19261,
+  "udp": 18444,
+  "tcp_syn": 40568
+ },
+ "observationPoint": "participant",
+ "ruleNeeds": {
+  "visibleSources": 20,
+  "packets": 3000
+ },
+ "episodes": [
+  {
+   "seconds": 40,
+   "windowsWithLabel": 4,
+   "windowsWithGoodQuality": 4,
+   "mostSendersSeenAtOneTarget": 1,
+   "mostPacketsToOneTargetPerWindow": 6573,
+   "mostTargetsPerWindow": 1,
+   "v1SignalsInTheseWindows": {
+    "outbound_volume": 4
+   },
+   "conditions": {
+    "visible_sources": false,
+    "unsolicited_packets": true,
+    "single_source_packets": true
+   }
+  },
+  {
+   "seconds": 30,
+   "windowsWithLabel": 3,
+   "windowsWithGoodQuality": 0,
+   "mostSendersSeenAtOneTarget": 1,
+   "mostPacketsToOneTargetPerWindow": 7653,
+   "mostTargetsPerWindow": 1,
+   "v1SignalsInTheseWindows": {},
+   "conditions": {
+    "visible_sources": false,
+    "unsolicited_packets": true,
+    "single_source_packets": true
+   }
+  },
+  {
+   "seconds": 30,
+   "windowsWithLabel": 3,
+   "windowsWithGoodQuality": 3,
+   "mostSendersSeenAtOneTarget": 1,
+   "mostPacketsToOneTargetPerWindow": 18482,
+   "mostTargetsPerWindow": 1,
+   "v1SignalsInTheseWindows": {
+    "single_source_flood": 3
+   },
+   "conditions": {
+    "visible_sources": false,
+    "unsolicited_packets": true,
+    "single_source_packets": true
+   }
+  }
+ ],
+ "ruleChanged": false,
+ "rate": null
+}

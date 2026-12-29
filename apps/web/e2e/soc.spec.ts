@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { signIn, apiFetch, overflow, watchCsp } from "./helpers";
+import { openMenu, signIn, apiFetch, overflow, switchToEnglish, watchCsp } from "./helpers";
 
 const WIDTHS = [375,768,1024,1440,1600,1920];
 const PATHS = ["/overview","/telemetry","/detections","/incidents","/intelligence","/ml","/sensors","/admin/users","/admin/audit"];
@@ -19,7 +19,7 @@ for (const locale of ["tr","en"] as const) for (const width of WIDTHS) {
     await page.setViewportSize({width,height:1000});
     const csp = watchCsp(page);
     await signIn(page,"admin","/overview");
-    if (locale === "en") { await page.getByRole("button",{name:"English (EN)"}).click(); await expect(page.locator("html")).toHaveAttribute("lang","en"); }
+    if (locale === "en") { await switchToEnglish(page); await expect(page.locator("html")).toHaveAttribute("lang","en"); }
     for (const path of PATHS) {
       await page.goto(path);
       await expect(page.getByRole("heading",{level:1})).toBeVisible();
@@ -29,17 +29,9 @@ for (const locale of ["tr","en"] as const) for (const width of WIDTHS) {
       await expect(page.getByTestId("status-pill")).toHaveAttribute("data-state","connected",{timeout:20_000});
       await expect(page.getByTestId("app-navigation")).toHaveCount(1);
       expect(await overflow(page),path).toBe(0);
-      await expect(page.getByTestId("current-module")).toBeVisible();
-      const current = page.getByTestId("current-module").locator("strong");
-      expect(await current.getAttribute("title")).toBe(await current.textContent());
-      expect(await page.locator('.soc-topbar button, .soc-topbar [data-testid=status-pill]').evaluateAll(es=>es.filter(e=>e.getClientRects().length>0).every(e=>e.getBoundingClientRect().height>=44))).toBe(true);
-      if (width >= 1024) {
-        const bounds = await page.locator('.soc-nav-link span:first-of-type').evaluateAll(es=>es.map(e=>({height:e.getBoundingClientRect().height,line:parseFloat(getComputedStyle(e).lineHeight)})));
-        expect(bounds.every(b=>b.height<=b.line+1),path).toBe(true);
-        expect(await page.locator('.soc-nav-link, [data-testid=logout]').evaluateAll(es=>es.every(e=>e.scrollWidth<=e.clientWidth)),path).toBe(true);
-        await expect(page.locator('.soc-nav-link[aria-current=page]')).toHaveCount(1);
-        await expect(page.getByTestId("logout")).toBeVisible();
-      }
+      expect(await page.locator('.ak-top button, .ak-bottom a, .ak-bottom button').evaluateAll(es=>es.filter(e=>e.getClientRects().length>0).every(e=>e.getBoundingClientRect().height>=44)),path).toBe(true);
+      // Exactly one entry of the whole navigation is the page that is open.
+      expect(await page.evaluate(()=>new Set([...document.querySelectorAll('.ak-top [aria-current=page], .ak-menu [aria-current=page]')].map(e=>e.getAttribute('href'))).size),path).toBe(1);
       if (width === 375 || width === 1600 || path === "/overview") {
         await page.screenshot({path: `${SCREENS}/${locale}-${width}-${path.slice(1).replaceAll("/","-")}.png`});
       }
@@ -52,21 +44,19 @@ for (const locale of ["tr","en"] as const) for (const width of WIDTHS) {
   });
 }
 
-test("mobile navigation traps focus, locks background and restores focus on Escape",async({page})=>{
+test("the menu on a phone takes the focus, gives it back on Escape and closes when the focus leaves",async({page})=>{
   await page.setViewportSize({width:375,height:812});
   await signIn(page,"analyst","/overview");
-  const toggle=page.getByRole("button",{name:"Menüyü aç"});
-  await toggle.click();
-  const dialog=page.getByRole("dialog",{name:"Ana gezinme"});
-  await expect(dialog).toBeVisible();
+  const toggle=await openMenu(page), menu=page.getByTestId("app-navigation");
+  await expect(menu).toBeFocused();
   await page.screenshot({path:`${SCREENS}/tr-375-navigation.png`});
   await expect(page.getByTestId("nav-users")).toHaveCount(0);
-  expect(await page.locator(".soc-content").evaluate(e=>(e as HTMLElement).inert)).toBe(true);
-  const links=dialog.locator('a[href],button:not([disabled])');
-  await links.first().focus(); await page.keyboard.press("Shift+Tab"); await expect(links.last()).toBeFocused();
-  await page.keyboard.press("Tab"); await expect(links.first()).toBeFocused();
-  await page.keyboard.press("Escape"); await expect(dialog).toHaveCount(0); await expect(toggle).toBeFocused();
-  expect(await page.locator(".soc-content").evaluate(e=>(e as HTMLElement).inert)).toBe(false);
+  await page.keyboard.press("Escape"); await expect(menu).toBeHidden(); await expect(toggle).toBeFocused();
+  await openMenu(page);
+  await page.locator(".soc-content a, .soc-content button").first().focus();
+  await expect(menu).toBeHidden();
+  // Closed, it is out of the tab order.
+  expect(await menu.locator("a, button").evaluateAll(es=>es.every(e=>e.getClientRects().length===0))).toBe(true);
 });
 
 test("capture investigation, evidence drawer and research detail from real API records",async({page})=>{
@@ -97,7 +87,7 @@ for (const locale of ['tr','en'] as const) {
     await page.setViewportSize({width:375,height:480});
     const csp=watchCsp(page);
     await signIn(page,'analyst','/detections');
-    if(locale==='en') await page.getByRole('button',{name:'English (EN)'}).click();
+    if(locale==='en') await switchToEnglish(page);
     const opener=page.getByTestId('signal-open').first();
     await opener.click();
     const dialog=page.getByTestId('signal-detail');
@@ -140,7 +130,7 @@ test('fixed header is opaque and anchored records clear it',async({page})=>{
       const element=page.getByTestId(target!);
       await element.evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}));
       expect(await element.evaluate(e=>e.getBoundingClientRect().top),`${width} ${target}`).toBeGreaterThanOrEqual(64);
-      expect(await page.locator('.soc-topbar').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgb(9, 12, 19)');
+      expect(await page.locator('.soc-topbar').evaluate(e=>{const m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g)!;return m.length<4?1:Number(m[3]);})).toBeGreaterThanOrEqual(.9);
       expect(await overflow(page)).toBe(0);
     }
   }

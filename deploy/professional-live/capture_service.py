@@ -264,7 +264,7 @@ class SpoolService:
             self._audit(user, "capture.spool_finalize", "success", {"discarded": len(discarded), **result})
             return 200, {"discarded": discarded} | result
 
-    def shutdown(self):
+    def shutdown(self) -> None:
         """Server shutdown: stop and seal, never analyse; what remains is recovered (unarmed) on next start."""
         with self.lock:
             if self.pipeline.dirs is None or self.pipeline.state == "finalized":

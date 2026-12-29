@@ -7,12 +7,11 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import ipaddress
 import json
-from pathlib import Path
 import struct
 import time
 
 import capture
-from pcap_features import FEATURES, MICROSECONDS, SCHEMA, ActiveFlow, CompletedFlow, FlowExtractor
+from pcap_features import MICROSECONDS, SCHEMA, ActiveFlow, FlowExtractor
 
 CEST = timezone(timedelta(hours=2))
 

@@ -1,0 +1,310 @@
+{
+ "package": "Agnobet-2.0.0-rc.10-Windows.zip",
+ "sha256": "359d048f7774dae0533c419ced27d647f925f043ee517be9e99fa9591d8f64a5",
+ "source": "7218ceb",
+ "date": "2026-12-26",
+ "note": "The protection and its limits were not changed. A stopped check is not counted as passed.",
+ "checks": {
+  "trial": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:23",
+     "exit": 0,
+     "seconds": 40
+    }
+   ]
+  },
+  "backend": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:23",
+     "exit": 0,
+     "seconds": 24
+    }
+   ]
+  },
+  "restart": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:24",
+     "exit": 0,
+     "seconds": 7
+    }
+   ]
+  },
+  "smoke": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:24",
+     "exit": 0,
+     "seconds": 11
+    }
+   ]
+  },
+  "synthetic": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:25",
+     "exit": 0,
+     "seconds": 15
+    }
+   ]
+  },
+  "link": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:26",
+     "exit": 0,
+     "seconds": 64
+    }
+   ]
+  },
+  "entry": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:28",
+     "exit": 1,
+     "seconds": 98,
+     "stoppedByTheProductsOwnProtection": "sustained CPU"
+    },
+    {
+     "at": "18:10",
+     "exit": 0,
+     "seconds": 157
+    }
+   ]
+  },
+  "source": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:29",
+     "exit": 0,
+     "seconds": 46
+    }
+   ]
+  },
+  "codes": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:32",
+     "exit": 1,
+     "seconds": 94,
+     "stoppedByTheProductsOwnProtection": "memory reserve"
+    },
+    {
+     "at": "18:12",
+     "exit": 1,
+     "seconds": 79,
+     "stoppedByTheProductsOwnProtection": "sustained CPU"
+    },
+    {
+     "at": "18:20",
+     "exit": 1,
+     "seconds": 45,
+     "stoppedByTheProductsOwnProtection": "memory reserve"
+    },
+    {
+     "at": "18:30",
+     "exit": 0,
+     "seconds": 213
+    }
+   ]
+  },
+  "tablet": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:36",
+     "exit": 1,
+     "seconds": 60,
+     "stoppedByTheProductsOwnProtection": "memory reserve"
+    },
+    {
+     "at": "17:39",
+     "exit": 0,
+     "seconds": 125
+    }
+   ]
+  },
+  "shadow": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:41",
+     "exit": 1,
+     "seconds": 72,
+     "stoppedByTheProductsOwnProtection": "memory reserve"
+    },
+    {
+     "at": "18:07",
+     "exit": 0,
+     "seconds": 123
+    }
+   ]
+  },
+  "stops": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:43",
+     "exit": 0,
+     "seconds": 99
+    }
+   ]
+  },
+  "touch": {
+   "passed": true,
+   "runs": [
+    {
+     "at": "17:44",
+     "exit": 1,
+     "seconds": 62,
+     "stoppedByTheProductsOwnProtection": "sustained CPU"
+    },
+    {
+     "at": "18:14",
+     "exit": 1,
+     "seconds": 151,
+     "stoppedByTheProductsOwnProtection": "memory reserve"
+    },
+    {
+     "at": "18:44",
+     "exit": 1,
+     "seconds": 172,
+     "stoppedByTheProductsOwnProtection": "memory reserve"
+    },
+    {
+     "at": "19:08",
+     "exit": 1,
+     "seconds": 36,
+     "stoppedByTheProductsOwnProtection": "sustained CPU"
+    },
+    {
+     "at": "11:49",
+     "date": "2026-12-27",
+     "width": 360,
+     "exit": 0,
+     "seconds": 90
+    },
+    {
+     "at": "11:51",
+     "date": "2026-12-27",
+     "width": 390,
+     "exit": 0,
+     "seconds": 98,
+     "note": "one page was measured before its controls came; measured again below with the stricter check"
+    },
+    {
+     "at": "11:56",
+     "date": "2026-12-27",
+     "width": 820,
+     "exit": 0,
+     "seconds": 97
+    },
+    {
+     "at": "11:58",
+     "date": "2026-12-27",
+     "width": 1440,
+     "exit": 0,
+     "seconds": 85
+    },
+    {
+     "at": "12:00",
+     "date": "2026-12-27",
+     "width": 390,
+     "exit": 0,
+     "seconds": 64
+    }
+   ]
+  }
+ },
+ "touch": {
+  "note": "The four widths ran one after another in four sessions of the same package, each with the finger taps near an edge and the keyboard. `small` at 1440 px is counted, not judged: that width is used with a mouse.",
+  "states": 256,
+  "totals": {
+   "360x800 tr": {
+    "targets": 362,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "360x800 en": {
+    "targets": 362,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "820x1180 tr": {
+    "targets": 366,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "820x1180 en": {
+    "targets": 366,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "1440x900 tr": {
+    "targets": 361,
+    "small": 216,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "1440x900 en": {
+    "targets": 361,
+    "small": 216,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "390x844 tr": {
+    "targets": 362,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   },
+   "390x844 en": {
+    "targets": 362,
+    "small": 0,
+    "covered": 0,
+    "overlap": 0,
+    "over": 0
+   }
+  },
+  "findings": 0
+ },
+ "serverEdition": {
+  "date": "2026-12-27",
+  "browserTests": {
+   "passed": 190,
+   "failed": 0,
+   "runs": 1
+  },
+  "databaseTests": {
+   "passed": 269,
+   "failed": 0
+  },
+  "services": "own temporary PostgreSQL and Redis containers, removed afterwards",
+  "notRun": [
+   "test_encrypted_synthetic_database_and_evidence_restore: it starts Docker itself and the repository's guard forbids that",
+   "tests marked engines or live"
+  ]
+ }
+}

@@ -2,6 +2,11 @@
 @import "./landing.css";
 @import "./soc.css";
 @import "./orbital.css";
+@import "./v2.css";
+@import "./entry.css";
+@import "./akis.css";
+@import "./surface.css";
+@import "./network-map.css";
 
 /*
  * AğNöbet design tokens. Canonical reference: docs/design/design-tokens.md.
@@ -9,19 +14,19 @@
  * (e.g. bg-surface, text-muted, font-display).
  */
 @theme {
-  --color-bg: #000000;
-  --color-surface: #151515;
-  --color-surface-2: #1b1b1b;
-  --color-fg: #e4e8ec;
-  --color-muted: #9a9aa6;
-  --color-primary: #5b78ff;
-  --color-cyan: #3a9bff;
-  --color-violet: #9b54ff;
-  --color-success: #37e0a6;
-  --color-danger: #ff6b81;
-  --color-warning: #ffc062;
-  --color-line: rgb(228 232 236 / 0.09);
-  --color-line-strong: rgb(228 232 236 / 0.2);
+  --color-bg: #090e1a;
+  --color-surface: #0f1628;
+  --color-surface-2: #121b2e;
+  --color-fg: #eef3fb;
+  --color-muted: #94a4be;
+  --color-primary: #4fe8d8;
+  --color-cyan: #4fe8d8;
+  --color-violet: #74b6ff;
+  --color-success: #5fe3b2;
+  --color-danger: #ff6b7a;
+  --color-warning: #ffc473;
+  --color-line: rgb(165 187 220 / 0.12);
+  --color-line-strong: rgb(165 187 220 / 0.24);
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), var(--font-poppins), ui-sans-serif, sans-serif;
@@ -64,7 +69,7 @@
   }
 
   ::selection {
-    background: rgb(91 120 255 / 0.35);
+    background: rgb(79 232 216 / 0.3);
   }
 
   :focus-visible {
@@ -90,66 +95,12 @@
 
   .grid-backdrop {
     background-image:
-      linear-gradient(to right, rgb(228 232 236 / 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(228 232 236 / 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgb(227 231 237 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(227 231 237 / 0.04) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
   }
 
-  .text-gradient {
-    background: linear-gradient(100deg, var(--color-fg) 20%, var(--color-cyan) 60%, var(--color-violet));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-@keyframes orbit-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-pulse {
-  50% {
-    stroke-opacity: 0.25;
-  }
-}
-
-.orbit-spin,
-.orbit-spin-slow {
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-  animation: orbit-spin 24s linear infinite;
-}
-
-.orbit-spin-slow {
-  animation-duration: 140s;
-}
-
-.orbit-pulse {
-  animation: orbit-pulse 6s ease-in-out infinite;
-}
-
-@keyframes net-flow {
-  to {
-    stroke-dashoffset: -72;
-  }
-}
-
-@keyframes net-twinkle {
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.net-flow {
-  stroke-dasharray: 3 15;
-  animation: net-flow 9s linear infinite;
-}
-
-.net-twinkle {
-  animation: net-twinkle 5.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

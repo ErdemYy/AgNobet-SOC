@@ -1,0 +1,211 @@
+{
+ "schema": "agnobet-deviation-plan-v2",
+ "id": "m09-deviation-2",
+ "follows": "m07-deviation-1",
+ "development": [
+  "A",
+  "C",
+  "E",
+  "G",
+  "I"
+ ],
+ "confirmation": [
+  "B",
+  "D",
+  "F",
+  "H",
+  "J",
+  "K"
+ ],
+ "trainDay": "wednesday",
+ "testDay": "friday",
+ "inputs": [
+  [
+   "packets_per_second",
+   "log1p"
+  ],
+  [
+   "ip_bytes_per_second",
+   "log1p"
+  ],
+  [
+   "peak_second_packet_share",
+   "as_is"
+  ],
+  [
+   "inbound_packet_share",
+   "as_is"
+  ],
+  [
+   "inbound_byte_share",
+   "as_is"
+  ],
+  [
+   "udp_packet_share",
+   "as_is"
+  ],
+  [
+   "active_flows",
+   "log1p"
+  ],
+  [
+   "new_flow_share",
+   "as_is"
+  ],
+  [
+   "tcp_attempts_out",
+   "log1p"
+  ],
+  [
+   "tcp_reset_packet_share",
+   "as_is"
+  ],
+  [
+   "remote_hosts",
+   "log1p"
+  ],
+  [
+   "remote_ports_contacted",
+   "log1p"
+  ],
+  [
+   "remote_host_entropy_bits",
+   "as_is"
+  ],
+  [
+   "attempts_answered_share_1m",
+   "as_is"
+  ],
+  [
+   "attempts_out_unanswered_share",
+   "as_is"
+  ],
+  [
+   "attempts_out_refused_share",
+   "as_is"
+  ],
+  [
+   "syn_repeat_share",
+   "as_is"
+  ],
+  [
+   "one_way_peer_share",
+   "as_is"
+  ],
+  [
+   "attempt_targets_1m",
+   "log1p"
+  ],
+  [
+   "long_flow_share",
+   "as_is"
+  ],
+  [
+   "mean_ip_packet_bytes",
+   "log1p"
+  ],
+  [
+   "top_remote_packet_share",
+   "as_is"
+  ]
+ ],
+ "quiet": {
+  "new_flow_share": [
+   "no_tcp_or_udp_flow"
+  ],
+  "tcp_reset_packet_share": [
+   "no_tcp"
+  ],
+  "attempts_answered_share_1m": [
+   "no_connection_attempt"
+  ],
+  "attempts_out_unanswered_share": [
+   "no_connection_attempt"
+  ],
+  "attempts_out_refused_share": [
+   "no_connection_attempt"
+  ],
+  "syn_repeat_share": [
+   "no_syn"
+  ],
+  "long_flow_share": [
+   "no_tcp_or_udp_flow"
+  ]
+ },
+ "unusable": [
+  "sensor_loss",
+  "timestamp_regression",
+  "state_capacity",
+  "partial_window"
+ ],
+ "forest": {
+  "n_estimators": 100,
+  "max_samples": 256,
+  "max_features": 1.0,
+  "bootstrap": false
+ },
+ "seeds": [
+  20261224,
+  20261225,
+  20261226
+ ],
+ "reference": "robust: mean of the three largest",
+ "score": {
+  "meanOverSeconds": 60,
+  "leastWindows": 3
+ },
+ "threshold": {
+  "blocks": 6,
+  "guardSeconds": 610,
+  "flagShare": 0.01
+ },
+ "secondary": {
+  "sessions": 8,
+  "sessionSeconds": 1800
+ },
+ "malware": {
+  "families": [
+   "hakai",
+   "hide_and_seek",
+   "mirai",
+   "muhstik",
+   "torii"
+  ],
+  "halfHoursAfterSeconds": [
+   0,
+   21600
+  ],
+  "segmentStarts": [
+   1499437800,
+   1499448600
+  ],
+  "noticedWindows": 3,
+  "spreadRule": [
+   86.0,
+   0.2
+  ]
+ },
+ "minimum": {
+  "train": 720,
+  "calibration": 300,
+  "test": 360
+ },
+ "limits": {
+  "devices": 6,
+  "medianShare": 0.02,
+  "worstShare": 0.05,
+  "medianEpisodesPerHour": 2.0,
+  "spearman": 0.9,
+  "winShare": 0.6666666666666666,
+  "medianAucGain": 0.02,
+  "controlNoticedShare": 0.1,
+  "silentRuleNoticed": 0.8,
+  "silentRuleAlerts": 0.2
+ },
+ "code": {
+  "deviation2.py": "c15558654e8ce9c2dcddae2799eb732bf6f0e69d4d4a5b74aec5bce38c28a7ec",
+  "deviation_mix.py": "a5ae41b9f3bf7c30cbfcb0a47794e7be153f09a63c81ce6022830f69fcff2a30",
+  "deviation.py": "f3602f0fba6aa1580779b2a8890788a7507e732b2104e775b147c31792f89c42"
+ },
+ "evenIfItPasses": "no live use without independent labelled data and the user's decision"
+}

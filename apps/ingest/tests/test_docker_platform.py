@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import json
 import os
+import selectors
 import subprocess
+import sys
 import time
 from collections import deque
 from dataclasses import replace
 from pathlib import Path, PurePosixPath
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -60,7 +63,7 @@ class FakeTransport:
         self.last: tuple[str, ...] = ()
         self.waits = 0
 
-    def _json(self, data: dict) -> DockerReply:
+    def _json(self, data: dict[str, Any]) -> DockerReply:
         return DockerReply(0, json.dumps(data).encode())
 
     def execute(self, command: tuple[str, ...], *, timeout: float, max_bytes: int) -> DockerReply:
@@ -187,7 +190,7 @@ class FakeStorage:
     def __init__(self, endpoint: FakeTransport) -> None:
         self.endpoint = endpoint
 
-    def verify(self, request, sensors, limits) -> platform.MountProof:
+    def verify(self, request: Any, sensors: Any, limits: Any) -> platform.MountProof:
         src = self.endpoint.docker.prepare_mounts(request, sensors, limits)
         return platform.MountProof(
             src,
@@ -198,7 +201,7 @@ class FakeStorage:
             limits.scratch_bytes,
         )
 
-    def released(self, request, container_id: str) -> bool:
+    def released(self, request: Any, container_id: str) -> bool:
         return self.endpoint.fault != "mount_residue"
 
 
@@ -214,7 +217,7 @@ def workspace(tmp_path: Path) -> Path:
 
 
 def _provider(root: Path, wire: FakeTransport) -> platform.DockerPlatformProvider:
-    def resources():
+    def resources() -> Any:
         host, vm = samples()
         current = wire.docker.container
         active = current is not None and current["State"]["Running"]
@@ -238,7 +241,7 @@ def _provider(root: Path, wire: FakeTransport) -> platform.DockerPlatformProvide
     )
 
 
-def _run(root: Path, provider: platform.DockerPlatformProvider):
+def _run(root: Path, provider: platform.DockerPlatformProvider) -> Any:
     return analyze_sequential(
         root / "synthetic.pcap",
         Origin.LAB_SIMULATION,
@@ -257,7 +260,7 @@ def test_plat01_absolute_path_and_pin(workspace: Path, monkeypatch: pytest.Monke
         transport._trusted_path(Path("docker"))
     executable = workspace / "docker"
     executable.write_bytes(b"synthetic docker executable")
-    monkeypatch.setattr(transport.sys, "platform", "linux")
+    monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setattr(
         transport.LocalDockerTransport,
         "_paths",
@@ -293,21 +296,21 @@ def test_plat03_04_pins_argv_and_blocks_live_mutations(
 ) -> None:
     executable = workspace / "docker"
     executable.write_bytes(b"docker")
-    monkeypatch.setattr(transport.sys, "platform", "linux")
+    monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setattr(transport, "_safe_environment", lambda: {"LANG": "C"})
     monkeypatch.setattr(
         transport.LocalDockerTransport,
         "_paths",
         lambda _: (_descriptor_stamp(executable), (0, 1, 0, 0, 0)),
     )
-    paths = [[], []]
+    paths: list[list[Any]] = [[], []]
 
     def fake_popen(args: list[str], **kwargs: Any) -> object:
         paths[0].extend(args)
         paths[1].append(kwargs)
         return object()
 
-    monkeypatch.setattr(transport.subprocess, "Popen", fake_popen)
+    monkeypatch.setattr(subprocess, "Popen", fake_popen)
     monkeypatch.setattr(transport, "_collect", lambda *args: DockerReply(0, b"{}"))
     binary = transport.LocalDockerTransport(
         executable, hashlib.sha256(b"docker").hexdigest(), DAEMON, workspace
@@ -338,7 +341,7 @@ def test_plat03_04_pins_argv_and_blocks_live_mutations(
 )
 def test_plat05_06_07_collect_guard(monkeypatch: pytest.MonkeyPatch, fault: str) -> None:
     stops, closed = [], []
-    proc = SimpleNamespace(
+    proc: Any = SimpleNamespace(
         stdout=SimpleNamespace(fileno=lambda: 11, close=lambda: closed.append(11)),
         stderr=SimpleNamespace(fileno=lambda: 12, close=lambda: closed.append(12)),
         wait=lambda timeout: 0,
@@ -349,33 +352,33 @@ def test_plat05_06_07_collect_guard(monkeypatch: pytest.MonkeyPatch, fault: str)
         data[12] = deque([b"secret-long-error"])
     if fault == "combined_limit":
         data[12] = deque([b"err"])
-    monkeypatch.setattr(transport.os, "read", lambda fd, n: data[fd].popleft()[:n])
+    monkeypatch.setattr(os, "read", lambda fd, n: data[fd].popleft()[:n])
 
     class Selector:
         def __init__(self) -> None:
-            self.entries = {}
+            self.entries: dict[Any, Any] = {}
 
-        def __enter__(self):
+        def __enter__(self) -> Any:
             return self
 
-        def __exit__(self, *args):
+        def __exit__(self, *args: Any) -> None:
             return None
 
-        def register(self, stream, events, captures):
+        def register(self, stream: Any, events: Any, captures: Any) -> None:
             self.entries[stream.fileno()] = SimpleNamespace(fileobj=stream, data=captures)
 
-        def unregister(self, stream):
+        def unregister(self, stream: Any) -> None:
             self.entries.pop(stream.fileno())
 
-        def get_map(self):
+        def get_map(self) -> Any:
             return self.entries
 
-        def select(self, remaining):
+        def select(self, remaining: Any) -> Any:
             if fault == "cancel":
                 raise KeyboardInterrupt
             return [] if fault == "timeout" else [(item, 1) for item in self.entries.values()]
 
-    monkeypatch.setattr(transport.selectors, "DefaultSelector", Selector)
+    monkeypatch.setattr(selectors, "DefaultSelector", Selector)
     if fault == "success":
         assert transport._collect(proc, 1, 4) == DockerReply(0, b"ok")
         assert stops == []
@@ -421,15 +424,16 @@ def test_plat11_12_13_14_resource_snapshots() -> None:
     assert decision.runtime_enabled is False
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="the host probe exists only on Windows")
 def test_plat11_windows_counter_units(workspace: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     ticks = iter(((500, 900, 100), (550, 1000, 150)))
 
-    def times(idle, kernel, user):
+    def times(idle: Any, kernel: Any, user: Any) -> int:
         for pointer, count in zip((idle, kernel, user), next(ticks), strict=True):
             pointer._obj.dwLowDateTime = count
         return 1
 
-    def memory(out, _size):
+    def memory(out: Any, _size: Any) -> int:
         data = out._obj
         data.page_size = 4096
         data.physical = 4_194_304
@@ -438,18 +442,18 @@ def test_plat11_windows_counter_units(workspace: Path, monkeypatch: pytest.Monke
         data.commit_limit = 3_145_728
         return 1
 
-    def working_set(_handle, out, _size):
+    def working_set(_handle: Any, out: Any, _size: Any) -> int:
         out._obj.ws = 65 * MIB
         return 1
 
-    def get_handle():
+    def get_handle() -> int:
         return -1
 
     libraries = {
         "kernel32": SimpleNamespace(GetSystemTimes=times, GetCurrentProcess=get_handle),
         "psapi": SimpleNamespace(GetPerformanceInfo=memory, GetProcessMemoryInfo=working_set),
     }
-    monkeypatch.setattr(platform.ctypes, "WinDLL", lambda name, **_: libraries[name], raising=False)
+    monkeypatch.setattr(ctypes, "WinDLL", lambda name, **_: libraries[name], raising=False)
     result = platform.WindowsHostProbe(workspace).snapshot()
     assert result.total_memory_bytes == 16 * GIB
     assert result.available_memory_bytes == 5 * GIB
@@ -563,22 +567,22 @@ def test_plat30_to_35_cgroup_readback(workspace: Path, fault: str) -> None:
 
 def test_plat35_nofollow_components(monkeypatch: pytest.MonkeyPatch) -> None:
     opened = []
-    monkeypatch.setattr(platform.os, "O_DIRECTORY", 0x1000, raising=False)
-    monkeypatch.setattr(platform.os, "O_NOFOLLOW", 0x2000, raising=False)
-    monkeypatch.setattr(platform.os, "O_CLOEXEC", 0x4000, raising=False)
+    monkeypatch.setattr(os, "O_DIRECTORY", 0x1000, raising=False)
+    monkeypatch.setattr(os, "O_NOFOLLOW", 0x2000, raising=False)
+    monkeypatch.setattr(os, "O_CLOEXEC", 0x4000, raising=False)
 
-    def open_stub(path: str, flags: int, *, dir_fd=None):
+    def open_stub(path: str, flags: int, *, dir_fd: Any = None) -> Any:
         assert flags & 0x2000
         opened.append((str(path), dir_fd))
         if path == "redirect":
             raise OSError("synthetic link refusal")
         return len(opened) + 100
 
-    monkeypatch.setattr(platform.os, "open", open_stub)
-    monkeypatch.setattr(platform.os, "close", lambda _: None)
+    monkeypatch.setattr(os, "open", open_stub)
+    monkeypatch.setattr(os, "close", lambda _: None)
     with (
         pytest.raises(OSError, match="synthetic link refusal"),
-        platform._directory(PurePosixPath("/fake"), ("redirect",)),
+        platform._directory(cast(Path, PurePosixPath("/fake")), ("redirect",)),
     ):
         pytest.fail("a redirected cgroup component opened")
     assert opened[-1] == ("redirect", 102)
@@ -587,7 +591,7 @@ def test_plat35_nofollow_components(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_plat35_noncanonical_cgroup_never_opens_host_file(monkeypatch: pytest.MonkeyPatch) -> None:
     files = object.__new__(platform.NativeCgroupFiles)
 
-    def forbidden(*args):
+    def forbidden(*args: Any) -> None:
         pytest.fail("arbitrary cgroup path reached filesystem")
 
     monkeypatch.setattr(platform, "_read_file", forbidden)
@@ -705,7 +709,7 @@ def test_plat47_rejects_changed_first_engine_output(workspace: Path) -> None:
 def test_plat48_50_no_cli_provider_or_live_dependencies(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    def forbidden(*args, **kwargs):
+    def forbidden(*args: Any, **kwargs: Any) -> None:
         pytest.fail("live function reached")
 
     for name in ("get_settings", "get_ingest_settings", "_redis", "create_engine"):

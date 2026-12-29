@@ -1,0 +1,504 @@
+{
+ "runs": [
+  {
+   "engine": "old",
+   "recording": "hide_and_seek",
+   "packets": 1686291,
+   "windows": 40285,
+   "packetsPerSecond": 23093,
+   "meanAddedMiB": 20.4,
+   "peakAddedMiB": 21.7,
+   "peakProcessMiB": 58,
+   "points": [
+    {
+     "packets": 50000,
+     "addedMiB": 13.6,
+     "stateItems": 66
+    },
+    {
+     "packets": 100000,
+     "addedMiB": 15.0,
+     "stateItems": 44
+    },
+    {
+     "packets": 150000,
+     "addedMiB": 17.0,
+     "stateItems": 38
+    },
+    {
+     "packets": 200000,
+     "addedMiB": 16.0,
+     "stateItems": 108
+    },
+    {
+     "packets": 250000,
+     "addedMiB": 18.8,
+     "stateItems": 119
+    },
+    {
+     "packets": 300000,
+     "addedMiB": 17.0,
+     "stateItems": 110
+    },
+    {
+     "packets": 350000,
+     "addedMiB": 21.0,
+     "stateItems": 83
+    },
+    {
+     "packets": 400000,
+     "addedMiB": 18.0,
+     "stateItems": 83
+    },
+    {
+     "packets": 450000,
+     "addedMiB": 21.0,
+     "stateItems": 85
+    },
+    {
+     "packets": 500000,
+     "addedMiB": 20.0,
+     "stateItems": 41
+    },
+    {
+     "packets": 550000,
+     "addedMiB": 20.5,
+     "stateItems": 93
+    },
+    {
+     "packets": 600000,
+     "addedMiB": 20.0,
+     "stateItems": 84
+    },
+    {
+     "packets": 650000,
+     "addedMiB": 20.8,
+     "stateItems": 48
+    },
+    {
+     "packets": 700000,
+     "addedMiB": 21.0,
+     "stateItems": 43
+    },
+    {
+     "packets": 750000,
+     "addedMiB": 21.0,
+     "stateItems": 49
+    },
+    {
+     "packets": 800000,
+     "addedMiB": 21.0,
+     "stateItems": 102
+    },
+    {
+     "packets": 850000,
+     "addedMiB": 21.7,
+     "stateItems": 60
+    },
+    {
+     "packets": 900000,
+     "addedMiB": 21.7,
+     "stateItems": 77
+    },
+    {
+     "packets": 950000,
+     "addedMiB": 21.7,
+     "stateItems": 46
+    },
+    {
+     "packets": 1000000,
+     "addedMiB": 21.7,
+     "stateItems": 72
+    },
+    {
+     "packets": 1050000,
+     "addedMiB": 21.7,
+     "stateItems": 49
+    },
+    {
+     "packets": 1100000,
+     "addedMiB": 21.7,
+     "stateItems": 37
+    },
+    {
+     "packets": 1150000,
+     "addedMiB": 21.7,
+     "stateItems": 80
+    },
+    {
+     "packets": 1200000,
+     "addedMiB": 21.7,
+     "stateItems": 78
+    },
+    {
+     "packets": 1250000,
+     "addedMiB": 21.7,
+     "stateItems": 65
+    },
+    {
+     "packets": 1300000,
+     "addedMiB": 21.7,
+     "stateItems": 76
+    },
+    {
+     "packets": 1350000,
+     "addedMiB": 21.6,
+     "stateItems": 51
+    },
+    {
+     "packets": 1400000,
+     "addedMiB": 21.6,
+     "stateItems": 41
+    },
+    {
+     "packets": 1450000,
+     "addedMiB": 21.6,
+     "stateItems": 90
+    },
+    {
+     "packets": 1500000,
+     "addedMiB": 21.6,
+     "stateItems": 106
+    },
+    {
+     "packets": 1550000,
+     "addedMiB": 21.7,
+     "stateItems": 68
+    },
+    {
+     "packets": 1600000,
+     "addedMiB": 21.7,
+     "stateItems": 50
+    },
+    {
+     "packets": 1650000,
+     "addedMiB": 21.7,
+     "stateItems": 57
+    },
+    {
+     "packets": 1686291,
+     "addedMiB": 21.7,
+     "stateItems": 30
+    }
+   ]
+  },
+  {
+   "engine": "new",
+   "recording": "hide_and_seek",
+   "packets": 1686291,
+   "windows": 40285,
+   "packetsPerSecond": 37896,
+   "meanAddedMiB": 34.7,
+   "peakAddedMiB": 37.6,
+   "peakProcessMiB": 79,
+   "points": [
+    {
+     "packets": 50000,
+     "addedMiB": 17.9,
+     "stateItems": 66,
+     "flows": 65,
+     "peersOnce": 18321,
+     "peersReturning": 25,
+     "targets10m": 332
+    },
+    {
+     "packets": 100000,
+     "addedMiB": 19.8,
+     "stateItems": 44,
+     "flows": 59,
+     "peersOnce": 32582,
+     "peersReturning": 39,
+     "targets10m": 331
+    },
+    {
+     "packets": 150000,
+     "addedMiB": 25.0,
+     "stateItems": 38,
+     "flows": 63,
+     "peersOnce": 44604,
+     "peersReturning": 56,
+     "targets10m": 303
+    },
+    {
+     "packets": 200000,
+     "addedMiB": 25.2,
+     "stateItems": 108,
+     "flows": 60,
+     "peersOnce": 57900,
+     "peersReturning": 60,
+     "targets10m": 327
+    },
+    {
+     "packets": 250000,
+     "addedMiB": 28.1,
+     "stateItems": 119,
+     "flows": 61,
+     "peersOnce": 65536,
+     "peersReturning": 73,
+     "targets10m": 309
+    },
+    {
+     "packets": 300000,
+     "addedMiB": 32.6,
+     "stateItems": 110,
+     "flows": 54,
+     "peersOnce": 65536,
+     "peersReturning": 84,
+     "targets10m": 320
+    },
+    {
+     "packets": 350000,
+     "addedMiB": 35.4,
+     "stateItems": 83,
+     "flows": 68,
+     "peersOnce": 65536,
+     "peersReturning": 95,
+     "targets10m": 306
+    },
+    {
+     "packets": 400000,
+     "addedMiB": 34.1,
+     "stateItems": 83,
+     "flows": 115,
+     "peersOnce": 65536,
+     "peersReturning": 106,
+     "targets10m": 319
+    },
+    {
+     "packets": 450000,
+     "addedMiB": 36.6,
+     "stateItems": 85,
+     "flows": 54,
+     "peersOnce": 65536,
+     "peersReturning": 118,
+     "targets10m": 322
+    },
+    {
+     "packets": 500000,
+     "addedMiB": 36.0,
+     "stateItems": 41,
+     "flows": 65,
+     "peersOnce": 65536,
+     "peersReturning": 131,
+     "targets10m": 305
+    },
+    {
+     "packets": 550000,
+     "addedMiB": 36.6,
+     "stateItems": 93,
+     "flows": 58,
+     "peersOnce": 65536,
+     "peersReturning": 141,
+     "targets10m": 322
+    },
+    {
+     "packets": 600000,
+     "addedMiB": 37.0,
+     "stateItems": 84,
+     "flows": 73,
+     "peersOnce": 65536,
+     "peersReturning": 163,
+     "targets10m": 309
+    },
+    {
+     "packets": 650000,
+     "addedMiB": 37.0,
+     "stateItems": 48,
+     "flows": 61,
+     "peersOnce": 65536,
+     "peersReturning": 176,
+     "targets10m": 315
+    },
+    {
+     "packets": 700000,
+     "addedMiB": 37.0,
+     "stateItems": 43,
+     "flows": 58,
+     "peersOnce": 65536,
+     "peersReturning": 191,
+     "targets10m": 314
+    },
+    {
+     "packets": 750000,
+     "addedMiB": 37.0,
+     "stateItems": 49,
+     "flows": 104,
+     "peersOnce": 65536,
+     "peersReturning": 205,
+     "targets10m": 320
+    },
+    {
+     "packets": 800000,
+     "addedMiB": 37.0,
+     "stateItems": 102,
+     "flows": 76,
+     "peersOnce": 65536,
+     "peersReturning": 228,
+     "targets10m": 318
+    },
+    {
+     "packets": 850000,
+     "addedMiB": 37.0,
+     "stateItems": 60,
+     "flows": 66,
+     "peersOnce": 65536,
+     "peersReturning": 253,
+     "targets10m": 307
+    },
+    {
+     "packets": 900000,
+     "addedMiB": 37.0,
+     "stateItems": 77,
+     "flows": 65,
+     "peersOnce": 65536,
+     "peersReturning": 281,
+     "targets10m": 320
+    },
+    {
+     "packets": 950000,
+     "addedMiB": 37.0,
+     "stateItems": 46,
+     "flows": 63,
+     "peersOnce": 65536,
+     "peersReturning": 299,
+     "targets10m": 283
+    },
+    {
+     "packets": 1000000,
+     "addedMiB": 37.0,
+     "stateItems": 72,
+     "flows": 81,
+     "peersOnce": 65536,
+     "peersReturning": 326,
+     "targets10m": 296
+    },
+    {
+     "packets": 1050000,
+     "addedMiB": 37.0,
+     "stateItems": 49,
+     "flows": 58,
+     "peersOnce": 65536,
+     "peersReturning": 355,
+     "targets10m": 308
+    },
+    {
+     "packets": 1100000,
+     "addedMiB": 37.0,
+     "stateItems": 37,
+     "flows": 57,
+     "peersOnce": 65536,
+     "peersReturning": 378,
+     "targets10m": 298
+    },
+    {
+     "packets": 1150000,
+     "addedMiB": 37.0,
+     "stateItems": 80,
+     "flows": 70,
+     "peersOnce": 65536,
+     "peersReturning": 407,
+     "targets10m": 293
+    },
+    {
+     "packets": 1200000,
+     "addedMiB": 37.1,
+     "stateItems": 78,
+     "flows": 64,
+     "peersOnce": 65536,
+     "peersReturning": 429,
+     "targets10m": 268
+    },
+    {
+     "packets": 1250000,
+     "addedMiB": 37.3,
+     "stateItems": 65,
+     "flows": 62,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 266
+    },
+    {
+     "packets": 1300000,
+     "addedMiB": 37.4,
+     "stateItems": 76,
+     "flows": 64,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 263
+    },
+    {
+     "packets": 1350000,
+     "addedMiB": 37.4,
+     "stateItems": 51,
+     "flows": 57,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 264
+    },
+    {
+     "packets": 1400000,
+     "addedMiB": 36.3,
+     "stateItems": 41,
+     "flows": 56,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 267
+    },
+    {
+     "packets": 1450000,
+     "addedMiB": 37.3,
+     "stateItems": 90,
+     "flows": 53,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 264
+    },
+    {
+     "packets": 1500000,
+     "addedMiB": 37.5,
+     "stateItems": 106,
+     "flows": 56,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 264
+    },
+    {
+     "packets": 1550000,
+     "addedMiB": 37.6,
+     "stateItems": 68,
+     "flows": 61,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 263
+    },
+    {
+     "packets": 1600000,
+     "addedMiB": 37.2,
+     "stateItems": 50,
+     "flows": 58,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 264
+    },
+    {
+     "packets": 1650000,
+     "addedMiB": 36.1,
+     "stateItems": 57,
+     "flows": 61,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 265
+    },
+    {
+     "packets": 1686291,
+     "addedMiB": 37.0,
+     "stateItems": 30,
+     "flows": 53,
+     "peersOnce": 65536,
+     "peersReturning": 446,
+     "targets10m": 262
+    }
+   ]
+  }
+ ]
+}

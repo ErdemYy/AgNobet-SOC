@@ -1,0 +1,270 @@
+{
+ "schema": "agnobet-explain-audit-v1",
+ "note": "Seen data, taken apart to understand a kept result. The sixth check of MASTER-14C stays failed; nothing here is a test.",
+ "fastScoreDiffersAtMost": 0.0,
+ "sixthCheckAgain": {
+  "markedWindows": 707,
+  "named": 0.3473,
+  "random": 0.0927
+ },
+ "sets": {
+  "personalOnOffice": {
+   "marked": 707,
+   "looked": 700,
+   "usable": 700,
+   "window": {
+    "named": 0.3471,
+    "random": 0.0959,
+    "best": 0.3611,
+    "windowsWhereAnyThreeReachForty": 0.4043,
+    "ordinaryPartOfTheRise": 0.2976,
+    "silentInputNamed": 5
+   },
+   "minute": {
+    "named": 0.2883,
+    "random": 0.0941,
+    "best": 0.2957,
+    "windowsWhereAnyThreeReachForty": 0.0429,
+    "ordinaryPartOfTheRise": 0.2872,
+    "silentInputNamed": 0
+   },
+   "windowItselfUnderTheThreshold": 0.1171
+  },
+  "personalOnOwnSecondDay": {
+   "marked": 2099,
+   "looked": 700,
+   "usable": 700,
+   "window": {
+    "named": 0.4127,
+    "random": 0.0833,
+    "best": 0.4175,
+    "windowsWhereAnyThreeReachForty": 0.5829,
+    "ordinaryPartOfTheRise": 0.2797,
+    "silentInputNamed": 2
+   },
+   "minute": {
+    "named": 0.4006,
+    "random": 0.0831,
+    "best": 0.4034,
+    "windowsWhereAnyThreeReachForty": 0.5729,
+    "ordinaryPartOfTheRise": 0.2771,
+    "silentInputNamed": 0
+   },
+   "windowItselfUnderTheThreshold": 0.03
+  },
+  "office-isolation-forest": {
+   "marked": 238,
+   "looked": 238,
+   "usable": 238,
+   "window": {
+    "named": 0.4391,
+    "random": 0.093,
+    "best": 0.4731,
+    "windowsWhereAnyThreeReachForty": 0.6681,
+    "ordinaryPartOfTheRise": 0.0464,
+    "silentInputNamed": 1
+   },
+   "minute": {
+    "named": 0.4059,
+    "random": 0.0938,
+    "best": 0.4294,
+    "windowsWhereAnyThreeReachForty": 0.5336,
+    "ordinaryPartOfTheRise": 0.0451,
+    "silentInputNamed": 0
+   },
+   "windowItselfUnderTheThreshold": 0.084
+  },
+  "office-autoencoder": {
+   "marked": 193,
+   "looked": 193,
+   "usable": 193,
+   "window": {
+    "named": 0.634,
+    "random": 0.1106,
+    "ordinaryPartOfTheRise": 0.0052,
+    "silentInputNamed": 0
+   },
+   "minute": {
+    "named": 0.6295,
+    "random": 0.1342,
+    "ordinaryPartOfTheRise": 0.0043,
+    "silentInputNamed": 0
+   },
+   "windowItselfUnderTheThreshold": 0.0829
+  },
+  "office-lightgbm": {
+   "marked": 381,
+   "looked": 381,
+   "usable": 363,
+   "window": {
+    "named": 1.463,
+    "random": 0.2169,
+    "ordinaryPartOfTheRise": 0.0,
+    "silentInputNamed": 4
+   },
+   "minute": {
+    "named": 1.4491,
+    "random": 0.2132,
+    "ordinaryPartOfTheRise": 0.0,
+    "silentInputNamed": 6
+   },
+   "windowItselfUnderTheThreshold": 0.0165
+  },
+  "office-median": {
+   "marked": 181,
+   "looked": 181,
+   "usable": 181,
+   "window": {
+    "named": 0.753,
+    "random": 0.0937,
+    "ordinaryPartOfTheRise": 0.32,
+    "silentInputNamed": 0
+   },
+   "minute": {
+    "named": 0.7704,
+    "random": 0.0992,
+    "ordinaryPartOfTheRise": 0.2773,
+    "silentInputNamed": 0
+   },
+   "windowItselfUnderTheThreshold": 0.2486
+  }
+ },
+ "reference": {
+  "scoreOfAllMediansOverTheThreshold": 0.7005,
+  "ordinaryWindows": 2393,
+  "lowestMedianHighestOverTheThreshold": [
+   0.6945,
+   0.8097,
+   1.1487
+  ],
+  "ordinaryWindowsBelowTheReference": 0.0008
+ },
+ "relatedInputs": {
+  "pairsOverSeventy": [
+   [
+    "packets_per_second",
+    "ip_bytes_per_second",
+    0.98
+   ],
+   [
+    "remote_host_entropy_bits",
+    "top_remote_packet_share",
+    -0.94
+   ],
+   [
+    "ip_bytes_per_second",
+    "mean_ip_packet_bytes",
+    0.93
+   ],
+   [
+    "inbound_packet_share",
+    "inbound_byte_share",
+    0.91
+   ],
+   [
+    "packets_per_second",
+    "mean_ip_packet_bytes",
+    0.85
+   ],
+   [
+    "active_flows",
+    "remote_hosts",
+    0.84
+   ],
+   [
+    "new_flow_share",
+    "tcp_attempts_out",
+    0.78
+   ],
+   [
+    "attempts_out_unanswered_share",
+    "syn_repeat_share",
+    0.7
+   ]
+  ],
+  "inputsWithSuchAPartner": 13,
+  "of": 22
+ },
+ "officeIsForeign": {
+  "inputsOutsideTheOwnRangePerWindow": {
+   "ownTraining": 0.31,
+   "cleanOffice": 6.66
+  },
+  "mostForeign": [
+   {
+    "input": "long_flow_share",
+    "shareOutside": 0.762,
+    "medianOwnAndOffice": [
+     0.476,
+     0.0
+    ]
+   },
+   {
+    "input": "udp_packet_share",
+    "shareOutside": 0.708,
+    "medianOwnAndOffice": [
+     0.059,
+     0.0
+    ]
+   },
+   {
+    "input": "ip_bytes_per_second",
+    "shareOutside": 0.689,
+    "medianOwnAndOffice": [
+     10.302,
+     5.262
+    ]
+   },
+   {
+    "input": "packets_per_second",
+    "shareOutside": 0.648,
+    "medianOwnAndOffice": [
+     4.165,
+     1.411
+    ]
+   },
+   {
+    "input": "attempt_targets_1m",
+    "shareOutside": 0.634,
+    "medianOwnAndOffice": [
+     2.079,
+     0.693
+    ]
+   },
+   {
+    "input": "mean_ip_packet_bytes",
+    "shareOutside": 0.601,
+    "medianOwnAndOffice": [
+     6.267,
+     4.118
+    ]
+   },
+   {
+    "input": "active_flows",
+    "shareOutside": 0.544,
+    "medianOwnAndOffice": [
+     2.996,
+     2.079
+    ]
+   },
+   {
+    "input": "remote_hosts",
+    "shareOutside": 0.454,
+    "medianOwnAndOffice": [
+     2.303,
+     1.386
+    ]
+   }
+  ]
+ },
+ "cleanOfficeMarked": {
+  "normal-1": [
+   109,
+   208
+  ],
+  "normal-2": [
+   65,
+   125
+  ]
+ }
+}

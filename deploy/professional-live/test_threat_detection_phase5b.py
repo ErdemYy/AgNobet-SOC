@@ -1,4 +1,4 @@
-"""Faz 5B: offline tests for the UDP/ICMP flood shadow detector.
+"""Faz 5B: offline tests for the UDP/ICMP flood candidate detector.
 
 Deterministic byte fixtures only. No packet is sent, no capture is started and no raw PCAP is written.
 """
@@ -36,12 +36,13 @@ def udp_flood(n=N, sources=10, start=FLOOD_AT):
             for i, t in enumerate(spread(n, start))]
 
 
-def test_unanswered_udp_flood_is_a_shadow_signal_without_tcp_syn():
+def test_unanswered_udp_flood_is_an_unverified_candidate_without_tcp_syn() -> None:
     signals, _ = run(history() + udp_flood())
     assert [(s["rule"], s["gate"]) for s in signals] == [("unanswered_udp_rate", "live_candidate")]
     s = signals[0]
     assert s["_raw"]["dst"] == TARGET and s["metrics"]["visibleSources"] == 10 and s["metrics"]["udpReplies"] == 0
-    assert s["metrics"]["shadowOnly"] is True and s["mitre"] == ["T1498.001"]
+    assert s["metrics"]["shadowOnly"] is False
+    assert s["mitre"] == ["T1498.001"]
     assert {c["metric"]: c["met"] for c in s["conditions"]} == {
         "packets_per_second": True, "protocol_share": True, "reply_ratio": True, "distinct_source_tuples": True}
 
@@ -106,7 +107,7 @@ def test_abstains_on_incomplete_udp_headers():
     assert any("incomplete" in "".join(reasons) for _, _, reasons in flood.abstentions)
 
 
-def test_single_source_flood_still_needs_tcp_syn_and_matrix_stays_shadow():
+def test_single_source_flood_still_needs_tcp_syn_and_matrix_stays_candidate() -> None:
     p = LiveIdsPipeline(source="offline_replay", mask=str, evidence={}, keep_raw=True)
     for record in kit.records(sorted(history() + udp_flood(sources=1), key=lambda r: r[0])):
         p.observe(record)

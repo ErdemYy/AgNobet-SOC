@@ -5,13 +5,16 @@ from datetime import UTC, datetime, timedelta
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hashlib
+import hmac
 import contextlib
+import functools
 import json
 import os
 from pathlib import Path
 import secrets
 import select
 import socket
+import subprocess
 import tempfile
 import threading
 import time
@@ -24,19 +27,37 @@ from live_alerts import AlertEngine
 from live_measurement import LAB_PURPOSES, ConsentError, ConsentStore, ValidationStore, adapter_tag
 from live_ids import DETECTORS as IDS_DETECTORS, GATES as IDS_GATES, hmac_mask, matrix as ids_matrix, run_replay
 from attack_lab import AttackLab, AttackLabError
+import lab_preregistration
+import lab_timing
+from lab_reference import ReferenceLog
+from lab_run_archive import RunArchive
 from model_lab import ROOT, ModelError, inputs, ml_evaluations, ml_model_detail, ml_models, registry, validate_fixture
+import ai_lesson
+import ai_research
+import ai_shadow
+import ai_replay_run
+import ai_trial_run
+import device_kinds
+import device_memory
+import network_inventory
+import network_watch
 from model_runtime import ModelRuntime, RuntimeFailure
 from pcap_features import FEATURES as PCAP_FEATURES, SCHEMA as PCAP_SCHEMA
 from showcase import NOT_DISTRIBUTED, case_file as showcase_case_file, catalog as showcase_catalog
 from soc_api import RESPONSES
+from live_measurement import IDS_WINDOWS, DDOS
+from runtime_contracts import measurement_v3, research_model_v1
+from model_lab import PINS
 from soc_contract import build_soc_event, resolve_detection_conflicts
 from soc_engine import LocalSocStore, USERNAME_RE
 from account_store import AccountStore
-from tablet_bridge import BridgeError, TabletBridge
+from tablet_link import LinkError, TabletLink
 import capture_pipeline
 import capture_service
 import secure_profile
+import threat_coverage
 import release_version
+import resource_state
 import demo_studio
 import ids_engines
 import live_network
@@ -58,6 +79,16 @@ REPLAY = "/windows/replay"
 DEMO = "/demo"
 SHOW_RECORDED_RUNS = False
 IDS = "/windows/ids"
+INVENTORY = "/network/inventory"
+DEVICES = "/network/devices"
+# What a tablet may not change: accounts, tablets, its own sign-in, and whether AgNobet runs.
+TRIALS = "/ml/trials"
+PLAYBACK = "/ml/replay"
+LESSON = "/ml/lesson"  # MASTER-15: only for an administrator at the computer, reading included
+ON_THE_PC = ("/admin/users", "/admin/tablet", "/auth/login", "/auth/logout", "/windows/shutdown",
+             TRIALS + "/run", TRIALS + "/cancel", PLAYBACK + "/start",
+             PLAYBACK + "/control", "/ml/shadow/research/start", LESSON,
+             DEVICES + "/settings", DEVICES + "/forget")
 IDS_REPLAY_CASES = ("portscan", "dos", "ddos")
 
 
@@ -137,7 +168,37 @@ class LabServer(ThreadingHTTPServer):
         self.last_replay = None
         self.lock = threading.RLock()
         self.clients = threading.BoundedSemaphore(16)
+        # MASTER-18: fed by the launcher, told to the pages.
+        self.resources = resource_state.Governor()
+        self.resource_step = resource_state.NORMAL  # the last step that the launcher acted on
         self.model_runtime = ModelRuntime()
+        self.shadow = self.capture.shadow = ai_shadow.ShadowAnalysis(self.reserve)
+        # MASTER-14C: a permission with an end for one unaccepted model. Closed at every start.
+        release = release_version.runtime_version(APP_DIR, APP_DIR.parents[1])
+        self.research = ai_research.Research(profile.parent / "research-live", self.shadow, release=release)
+        # MASTER-15: a lesson demonstration on the running session, for one sign-in. Every start
+        # closes it.
+        self.lesson = ai_lesson.Lesson(
+            source=self.capture.lesson_source, tap=self.lesson_tap, reserve=self.reserve,
+            room=self.room_for, other=self.shadow.enabled, loss=self.capture.loss_of)
+        # MASTER-13: a model on a stored recording, for one sign-in; it knows no object here.
+        for_trials, for_replays = ai_replay_run.beside(
+            self.reserve, lambda: self.trials, lambda: self.replays)
+        self.trials = ai_trial_run.TrialRuntime(for_trials)
+        self.replays = ai_replay_run.ReplayRuntime(for_replays)
+        # MASTER-07: device inventory. Its own thread makes the snapshots; both optional sources
+        # are off on every start and end with the sign-in that opened them.
+        # MASTER-12: what an administrator lets it remember about devices, off until turned on.
+        self.memory = device_memory.DeviceMemory(
+            profile / "device-memory.json", live_network.load_key(profile / "device-memory.key"))
+        # MASTER-12B: how this computer is connected; read only while somebody looks or monitors.
+        self.network_watch = network_watch.NetworkWatch()
+        self.inventory = network_inventory.Inventory(
+            lambda: device_kinds.observed(self.capture), self.inventory_permit,
+            marker=self.memory.mark,
+            gateways=self.network_watch.gateways,
+            makers=device_kinds.Makers(), printers=device_kinds.printers)
+        self.inventory_error: str | None = None
         self.inference_slot = threading.Lock()
         self.stop_requested = threading.Event()
         self.sessions = {}
@@ -152,12 +213,17 @@ class LabServer(ThreadingHTTPServer):
         # The screens show this profile's own data only; the recorded reference runs stay out (owner decision,
         # 2026-12-14: no demo data on the screens).
         self.soc = LocalSocStore(profile, ROOT, self.users, recorded=SHOW_RECORDED_RUNS)
+        self.soc.zeek_installed = ids_engines.zeek_installed
         # Older audit entries kept the adapter GUID; mask them with the same profile-keyed tag new entries use.
         with contextlib.suppress(OSError):
             self.soc.mask_audit_interfaces(lambda interface: adapter_tag(self.capture.network_key, interface))
-        # Read-only tablet bridge (off on every start; the admin turns it on for the session).
-        self.tablet = TabletBridge(profile, WEB_PORT, WEB_ORIGIN, audit=lambda action, **details: self.soc.record_audit(
-            actor_type="system", actor_id=None, action=action, outcome="success", details=details))
+        # The owner's tablet over their own Tailscale network. Nothing listens until one is added.
+        self.tablet_tokens = {}  # tablet id -> token of its own sign-in; never leaves this process
+        self.tablet = TabletLink(profile, WEB_PORT, WEB_ORIGIN, session=self.tablet_session,
+                                 ended=self.end_tablet_sessions,
+                                 audit=lambda action, **details: self.soc.record_audit(
+                                     actor_type="system", actor_id=None, action=action,
+                                     outcome="success", details=details))
         self.ids = AlertEngine(profile / "live-alerts.json", on_alert=self.soc.ingest_live_alert,
                                on_merge=self.soc.refresh_live_alert)
         self.capture.ids_sink = self.ids.ingest
@@ -174,13 +240,20 @@ class LabServer(ThreadingHTTPServer):
                                            engines_health=self.engines_status, adapters=lambda: self.capture.adapters)
         self.spool_stop = threading.Event()
         self.spool_tick_error = None
-        threading.Thread(target=self.spool_loop, daemon=True).start()
+        self.spool_worker = threading.Thread(target=self.spool_loop, daemon=True)
         self.validation = ValidationStore(profile / "validation")
         # Attack Test Lab: one consented isolated-lab session per scenario; the same capture, detectors and alerts.
+        # DETECT-02A.2: runs stay bound to the starting admin session, each run seals an independent reference
+        # record and one immutable evaluation record (no packets, no raw signals).
         self.attack_lab = AttackLab(profile / "attack-lab.json", start_capture=self.start_attack_capture,
                                     stop_capture=self.stop_attack_capture,
                                     capture_state=lambda: self.capture.status()["state"],
-                                    session_signals=self.attack_session_signals)
+                                    session_signals=self.attack_session_signals,
+                                    owner_alive=self.attack_owner_alive,
+                                    capture_reason=lambda: self.capture.status().get("reason"),
+                                    reference_log=ReferenceLog(profile / "attack-lab-reference.jsonl"),
+                                    archive=RunArchive(profile / "attack-lab-runs"),
+                                    preregistration=lab_preregistration.current())
         # Live Network Studio (Phase 4K): views over the same capture, alerts and engine health; it starts nothing.
         self.authorizations = live_network.NetworkAuthorizationStore(profile / "network-authorizations.json",
                                                                      key=self.capture.network_key)
@@ -190,7 +263,12 @@ class LabServer(ThreadingHTTPServer):
             accepted=self.physical_setting.enabled)
         self.network_checked = -1e18        # monotonic time of the last running-capture network probe
         self.live_guard_stop = threading.Event()
-        threading.Thread(target=self.live_guard_loop, daemon=True).start()
+        self.guard_worker = threading.Thread(target=self.live_guard_loop, daemon=True)
+        self.guard_error: str | None = None
+        # Its own thread: the guard's network check takes seconds and must not delay the sensor reading.
+        self.quality_error: str | None = None
+        self.quality_worker = threading.Thread(target=self.quality_loop, daemon=True)
+        self.inventory_worker = threading.Thread(target=self.inventory_loop, daemon=True)
         self.capture.session_sink = self.finish_session
         self.ids_slot = threading.Lock()
         self.ids_cancel = threading.Event()
@@ -202,6 +280,15 @@ class LabServer(ThreadingHTTPServer):
         except FileExistsError:
             pass
         self.replay_mask = hmac_mask(key_path.read_bytes())
+        try:
+            self.spool_worker.start()
+            self.guard_worker.start()
+            self.quality_worker.start()
+            self.inventory_worker.start()
+            self.tablet.begin()
+        except RuntimeError:
+            self.server_close()
+            raise
 
     def spool_loop(self):
         while not self.spool_stop.wait(5):
@@ -260,16 +347,50 @@ class LabServer(ThreadingHTTPServer):
                               details={"purpose": consent["purpose"], "scenario": scenario, "consentId": consent["id"],
                                        "grantedSeconds": consent["grantedSeconds"]})
 
+    def attack_end_reason(self):
+        """Why the Attack Lab ends its capture, from what the run itself recorded.
+
+        ``attack_lab_done`` (the only code before 2.0.0-rc.1) stays for an end whose reason is not certain."""
+        lab = self.attack_lab
+        with lab.lock:
+            current, cancel, batch, log = dict(lab.current or {}), dict(lab.cancel_info or {}), lab.batch, lab.reference_log
+        with self.lock:
+            owner = self.live_owner
+        # The application's own stop is named like every other capture it ends.
+        requested = {"application_shutdown": "server_shutdown"}.get(cancel.get("reason"), cancel.get("reason"))
+        if current.get("phase") == "evaluating":
+            if not cancel:
+                return "attack_lab_completed"
+            # A stop can arrive after the traffic ended. The sealed reference record says which came first.
+            try:
+                record = json.loads(log.path.read_text(encoding="utf-8").splitlines()[-1])
+                if (record["runGroup"], record["scenarioId"]) == (batch, f"attack_lab/{current['scenario']}"):
+                    return {"completed": "attack_lab_completed", "cancelled": requested}.get(
+                        record["completion"], "attack_lab_done")
+            except (AttributeError, OSError, ValueError, LookupError, TypeError):
+                pass
+            return "attack_lab_done"
+        if owner is not None and not self.attack_owner_alive(owner):
+            return "session_ended"
+        return requested or "attack_lab_failed"
+
     def stop_attack_capture(self):
         was = self.capture.status()["state"]
-        self.capture.stop("attack_lab_done")
+        self.capture.stop(self.attack_end_reason())
         deadline = time.monotonic() + 15
         while self.capture.status()["state"] in ("starting", "running", "stopping") and time.monotonic() < deadline:
             time.sleep(0.1)
         if was in ("starting", "running"):
-            self.studio.record("session_stopped", reason="attack_lab_done")
+            # The capture keeps the reason that stopped it first; the timeline must not name another one.
+            self.studio.record("session_stopped", reason=self.capture.status()["reason"])
         with self.lock:
             self.live_owner = None
+
+    def attack_owner_alive(self, token):
+        """True while the administrator session that started the Attack Lab run is still signed in."""
+        with self.lock:
+            entry = self.sessions.get(token)
+            return entry is not None and entry[0] > time.monotonic()
 
     def attack_session_signals(self):
         """The finished lab session's live IDS signals, whether each detector alerts live, and the packet count."""
@@ -279,12 +400,179 @@ class LabServer(ThreadingHTTPServer):
         alerts = {s["detector"]: int(bool(IDS_DETECTORS.get(s["detector"], {}).get("liveAlert"))) for s in signals}
         return signals, alerts, packets
 
-    def live_guard_loop(self):
+    def quality_loop(self):
         while not self.live_guard_stop.wait(1):
             try:
+                self.capture.quality_tick()        # a failed reading is counted there; nothing while no capture runs
+            except Exception as exc:  # noqa: BLE001 - as in the guard: never leave a capture unsupervised
+                self.quality_error = type(exc).__name__
+                self.capture.stop("guard_unavailable")
+
+    def inventory_loop(self):
+        while not self.live_guard_stop.wait(1):
+            self.inventory_step()
+
+    def inventory_step(self):
+        """One snapshot. A fault costs the inventory its snapshot, never the capture."""
+        try:
+            self.network_watch.tick(self.capture.state in network_inventory.ACTIVE)
+            self.inventory.signed_out(self.signed_in)
+            self.inventory.tick()
+            sight = self.inventory.sightings()
+            if sight:
+                sight["link"] = self.network_watch.link(self.capture.selected)
+            self.memory.observe(self.admin_of(sight["owner"]) if sight else None, sight)
+            for ended in self.inventory.take_ended():
+                self.soc.record_audit(actor_type="system", actor_id=None, action="inventory.ended",
+                                      outcome="success", details=ended)
+            self.inventory_error = None
+        except Exception as exc:  # as in the guard; the last snapshot then expires by itself
+            self.inventory_error = type(exc).__name__
+
+    def admin_of(self, token):
+        """The account behind a sign-in, while it is an administrator's."""
+        with self.lock:
+            entry = self.sessions.get(token)
+            alive = entry is not None and entry[0] > time.monotonic()
+            user = entry[1]["user"] if alive else None
+            return user["id"] if user and user["role"] == "admin" else None
+
+    def inventory_permit(self):
+        """Why the adapter's neighbour cache may not be read now, or None. The same facts that keep
+        a physical capture running; the inventory's own switch comes on top of them."""
+        status = self.capture.state
+        if status not in network_inventory.ACTIVE or self.capture.lab:
+            return "no_authorized_session"
+        if not self.physical_setting.enabled():
+            return "physical_live_not_accepted"
+        auth_id = self.live_authorization
+        state = self.authorizations.status(auth_id) if auth_id else "expired"
+        return None if state == "active" else "authorization_" + state
+
+    def live_guard_loop(self):
+        while not self.live_guard_stop.wait(1):
+            self.shadow.signed_out(self.signed_in)
+            self.trials.signed_out(self.signed_in)
+            self.replays.signed_out(self.signed_in)
+            self.lesson_guard()
+            self.research_guard()
+            try:
                 self.live_guard()
-            except Exception:  # noqa: BLE001 - the guard never stops the server; the next tick retries
-                pass
+                self.guard_error = None
+            except Exception as exc:
+                # A guard failure must never leave a running acquisition unsupervised.
+                self.guard_error = type(exc).__name__
+                self.capture.stop("guard_unavailable")
+
+    def research_guard(self):
+        """Ends a research permission whose time is over. Its faults stay its own."""
+        try:
+            for why in self.research.ended():
+                self.soc.record_audit(actor_type="system", actor_id=None, outcome="success",
+                                      action="ml.research_ended", details={"reason": why})
+        except Exception as exc:  # the monitoring's own guard has to go on
+            self.shadow.close_research("time_ended")
+            self.research_error = type(exc).__name__
+
+    def lesson_tap(self, listener):
+        self.capture.lesson_tap = listener
+
+    def room_for(self, mib):
+        """Whether the application's own memory limit is still at least this far away."""
+        try:
+            current = snapshot(self.profile)
+        except (OSError, ValueError):
+            return False
+        need = mib * MIB
+        return current.ram >= HOST_RESERVE + need and current.commit >= COMMIT_RESERVE + need
+
+    def lesson_guard(self):
+        """Ends a lesson demonstration that has lost what it stands on. Its faults stay its own."""
+        try:
+            self.lesson.signed_out(self.signed_in)
+            for why, fault in self.lesson.ended():
+                self.soc.record_audit(actor_type="system", actor_id=None, outcome="success",
+                                      action="ml.lesson_ended", details={"reason": why} | ({"fault": fault} if fault else {}))
+        except Exception as exc:  # the monitoring's own guard has to go on
+            self.lesson.stop("processor_failed")
+            self.lesson_error = type(exc).__name__
+
+    def signed_in(self, token):
+        with self.lock:
+            entry = self.sessions.get(token)
+            return entry is not None and entry[0] > time.monotonic()
+
+    def owns_capture(self, tokens):
+        """Whether the running capture ends with these sign-ins: it lives as long as the one that
+        started it, and an unknown owner counts as theirs. The PC and a tablet are signed in side by
+        side; one of them signing out or expiring must not stop what the other started."""
+        with self.lock:
+            return self.live_owner is None or self.live_owner in tokens
+
+    def tablet_session(self, device):
+        """The token of a paired tablet's own sign-in, opened when needed. It works as the
+        administrator who added the tablet, ends an hour after the last request, and is marked so
+        that some actions stay on the PC."""
+        now = time.monotonic()
+        expiry = (datetime.now(UTC) + timedelta(seconds=SESSION_SECONDS)).isoformat()
+        with self.lock:
+            token = self.tablet_tokens.get(device["id"])
+            entry = self.sessions.get(token)
+            if entry is not None and entry[0] > now:
+                entry[1].update(idle_expires_at=expiry, absolute_expires_at=expiry)
+                self.sessions[token] = now + SESSION_SECONDS, entry[1]
+                return token
+            user = next((u for u in self.users.values() if u["id"] == device["userId"]), None)
+            if user is None or user["role"] != "admin" or not user.get("is_active", True):
+                return None
+            token = secrets.token_urlsafe(32)
+            self.tablet_tokens[device["id"]] = token
+            # The same for every sign-in of this tablet: a page that is still open there goes on
+            # working after AgNobet was restarted. The link checks the Origin as well.
+            csrf = hmac.new(device["tokenSha256"].encode(), b"agnobet.tablet.csrf", hashlib.sha256)
+            self.sessions[token] = now + SESSION_SECONDS, {
+                "user": user, "csrf_token": csrf.hexdigest(), "idle_expires_at": expiry,
+                "absolute_expires_at": expiry, "device": "tablet"}
+        self.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                              action="auth.tablet_session", outcome="success",
+                              details={"tablet": device["id"]})
+        return token
+
+    def end_tablet_sessions(self, ids):
+        with self.lock:
+            tokens = {self.tablet_tokens.pop(i) for i in ids if i in self.tablet_tokens}
+            for token in tokens:
+                self.sessions.pop(token, None)
+            ends = bool(tokens) and self.live_owner in tokens
+        if ends:
+            self.capture.stop("session_ended")
+
+    def rule_times(self, session):
+        """The times at which any of the eight rules raised an alert in a capture session."""
+        with self.ids.lock:
+            kept = [(a["detector"], a["createdAt"], a["lastSeen"]) for a in self.ids.alerts
+                    if a["evidence"].get("captureSession") == session]
+        out = []
+        for detector, created, seen in kept:
+            spoke, last = (datetime.fromisoformat(t).timestamp() for t in (created, seen))
+            out.append({"detector": detector, "from": min(spoke, last), "to": last})
+        return sorted(out, key=lambda p: p["from"])
+
+    def shadow_status(self):
+        """AI-03: the shadow store beside a count of V1's own scan windows, and (MASTER-14C) beside
+        the times at which any rule raised an alert in the same session. Changes none of them."""
+        def v1(session):
+            ids = self.capture.ids
+            if ids is None or ids.evidence.get("captureSession") != session:
+                return None
+            windows = set()
+            for signal in list(ids.signals):
+                if signal["detector"] == ai_shadow.SCAN_DETECTOR:
+                    window = signal["window"]
+                    begin = int(datetime.fromisoformat(window["start"]).timestamp()) // 10 * 10
+                    windows.update(range(begin, begin + max(10, int(window["seconds"])), 10))
+            return windows
+        return self.shadow.status(v1, self.rule_times) | {"research": self.research.state()}
 
     def live_guard(self):
         """A capture lives only as long as the administrator session that started it (logout, expiry, revocation).
@@ -348,13 +636,32 @@ class LabServer(ThreadingHTTPServer):
         return live_network.running_physical_check({"networkFingerprint": self.authorizations.fingerprint(auth_id)},
                                                    network)
 
-    def server_close(self):
-        self.tablet.stop("server_shutdown")
+    def server_close(self) -> None:
+        self.stop_requested.set()
+        # A running lab stops first and gets time to seal its cancelled record; nothing new starts.
+        self.attack_lab.stop("application_shutdown")
+        self.attack_lab.join(8)
+        self.tablet.close()
         self.live_guard_stop.set()
-        self.capture.stop("server_shutdown")
         self.spool_stop.set()
-        self.spool.shutdown()
-        super().server_close()
+        self.capture.stop("server_shutdown")
+        self.lesson.close()
+        self.shadow.close()
+        self.trials.close()
+        self.replays.close()
+        self.inventory.close()
+        for worker in (self.guard_worker, self.quality_worker, self.spool_worker,
+                       self.inventory_worker):
+            if worker.is_alive() and worker is not threading.current_thread():
+                worker.join(timeout=5)
+        self.memory.close()
+        try:
+            self.model_runtime.close()
+        finally:
+            try:
+                self.spool.shutdown()
+            finally:
+                super().server_close()
 
     @staticmethod
     def user(role):
@@ -385,10 +692,44 @@ class LabServer(ThreadingHTTPServer):
             self.clients.release()
 
     def reserve(self, memory):
+        if self.resources.refuses(memory):
+            raise ValueError("resource_pressure")
         current = snapshot(self.profile)
         keep_running(current)
         if current.ram < HOST_RESERVE + memory * MIB or current.commit < COMMIT_RESERVE + memory * MIB:
             raise ValueError("resource_pressure")
+
+    def shed(self):
+        """The critical step: everything experimental ends in order and gives its memory back.
+        Monitoring, the eight rules, the alerts and the records go on. Returns what was running."""
+        ended = []
+        for name, running, end in (
+            ("lesson", self.lesson.session is not None,
+             lambda: self.lesson.stop("resource_pressure")),
+            ("research", self.shadow.grant is not None,
+             lambda: self.shadow.close_research("resource_pressure")),
+            ("shadow", self.shadow.enabled() and self.shadow.grant is None,
+             lambda: self.shadow.switch({"enabled": False}, None)),
+            ("trial", any(t.state == ai_trial_run.RUNNING for t in list(self.trials.trials.values())), self.trials.shed),
+            ("replay", self.replays.running() is not None, self.replays.shed),
+            ("model", self.model_runtime.process is not None, self.model_runtime.release),
+        ):  # fmt: skip
+            if not running:
+                continue
+            try:
+                end()
+                ended.append(name)
+            except Exception as exc:  # one that fails must not keep the others from ending
+                ended.append(f"{name}:{type(exc).__name__}")
+        with contextlib.suppress(OSError):
+            self.soc.record_audit(actor_type="system", actor_id=None, outcome="success",
+                                  action="resources.critical",
+                                  details={"reason": self.resources.reason, "ended": ended})
+        return ended
+
+    def runtime_quality(self) -> dict[str, object]:
+        """Read the last capture quality sample without updating the monitor."""
+        return self.capture.quality_snapshot()
 
     def live_status(self):
         return self.capture.status() | {"cicidsEvaluation": self.cicids}
@@ -436,7 +777,7 @@ class LabServer(ThreadingHTTPServer):
                 "version": release_version.runtime_version(APP_DIR, APP_DIR.parents[1]),
                 "checks": {"database": {"status": "up" if store_ok else "down", "kind": "local_json_store"},
                            "redis": {"status": "not_used", "kind": "not_used"}},
-                "restrictions": restrictions}
+                "restrictions": restrictions, "resources": self.resources.public()}
         # Npcap preflight (read-only, Phase 4F): a missing or non-reviewed install is a visible warning. It blocks
         # only the isolated lab capture (SpoolService.decision); offline analysis and Demo Studio stay available.
         npcap = self.spool.npcap_gate()
@@ -470,7 +811,8 @@ class LabServer(ThreadingHTTPServer):
         with self.soc.lock:
             sensors = [{"sensor_id": s["id"], "name": s["name"], "kind": s["kind"],
                         "engine_version": s.get("engine_version"), "observation_count": s["observation_count"],
-                        "last_run": s.get("last_run")}
+                        "last_run": s.get("last_run"),
+                        "source_health": self.soc.source_health(s["id"])}
                        for s in self.soc.sensors_by_id.values() if s.get("mode") == "offline_pcap"]
         return ids_engines.health() | {"sensors": sorted(sensors, key=lambda x: x["name"])}
 
@@ -524,7 +866,7 @@ class LabServer(ThreadingHTTPServer):
             result = {
                 "source": "offline_replay", "case": case, "id": replay_id, "time": now,
                 "input": {"sha256": digest, "packets": info.get("packets"), "captureMd5": info.get("captureMd5")},
-                "pipeline": pipe.status(), "signals": len(pipe.signals), "decisions": decisions,
+                "pipeline": pipe.status(), "signals": pipe.signal_count, "decisions": decisions,
                 "alertIds": sorted({r["alertId"] for r in outcomes if r["decision"] == "alerted"}),
                 "incidentIds": sorted({r["incidentId"] for r in outcomes if r.get("incidentId")}),
                 "liveCounted": False,
@@ -604,6 +946,22 @@ class LabServer(ThreadingHTTPServer):
             self.inference_slot.release()
 
 
+def survives_low_memory(answer):
+    """One request that gets no memory is refused; the server and every other request go on."""
+    @functools.wraps(answer)
+    def guarded(self):
+        self.answering = False
+        try:
+            return answer(self)
+        except MemoryError:
+            self.server.resources.alarm()
+            self.close_connection = True
+        if not self.answering:
+            return self.error(503, "resource_pressure")
+        return None
+    return guarded
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "AgnobetLocalSOC"
     sys_version = ""
@@ -623,6 +981,7 @@ class Handler(BaseHTTPRequestHandler):
             raise ClientDisconnected() from exc
 
     def _write_reply(self, code, payload, cookie):
+        self.answering = True
         self.send_response(code)
         self.send_header("Content-Length", str(len(payload)))
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -640,6 +999,8 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(code, {"error": name})
 
     def route(self):
+        # A kept connection serves the PC and the tablet in turn.
+        self.server.soc.request.device = None
         if self.headers.get_all("Host") not in ([API_HOST], [WEB_HOST]):
             self.error(403, "local_only")
             return None
@@ -669,14 +1030,26 @@ class Handler(BaseHTTPRequestHandler):
             if expires <= time.monotonic():
                 del self.server.sessions[token]
                 return token, None
+            self.server.soc.request.device = session.get("device")
             return token, session
+
+    def refused_on_tablet(self, path, session):
+        """True after refusing what stays on the PC, whatever else a tablet may do."""
+        if "device" not in session or not path.startswith(ON_THE_PC):
+            return False
+        user = session["user"]
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                     action="access.computer_only", outcome="denied",
+                                     details={"path": path})
+        self.error(403, "computer_only")
+        return True
 
     def query_params(self):
         parsed = parse_qs(urlsplit(self.path).query, keep_blank_values=False)
         single = {k: v[0] for k, v in parsed.items() if v}
         return single, parsed
 
-    def body(self):
+    def body(self, limit=8192):
         if self.headers.get_all("Transfer-Encoding"):
             raise ValueError("invalid_input")
         fields = self.headers.get_all("Content-Length") or []
@@ -687,7 +1060,7 @@ class Handler(BaseHTTPRequestHandler):
             return {}
         ct_values = self.headers.get_all("Content-Type") or []
         ct_ok = len(ct_values) == 1 and ct_values[0].split(";", 1)[0].strip().lower() == "application/json"
-        if not 0 < length <= 8192 or not ct_ok:
+        if not 0 < length <= limit or not ct_ok:
             raise ValueError("invalid_input")
         return json.loads(self.rfile.read(length))
 
@@ -741,6 +1114,10 @@ class Handler(BaseHTTPRequestHandler):
         return self.demo_result(user, "upload", lambda: self.server.demo.analyze_upload(data, name))
 
     def login(self, body):
+        # From a tablet it would replace the sign-in on the PC; no password is guessed there.
+        _, current = self.session()
+        if current is not None and self.refused_on_tablet("/auth/login", current):
+            return None
         if not isinstance(body, dict) or set(body) != {"username", "password"}:
             return self.error(422, "invalid_input")
         username, password = body["username"], body["password"]
@@ -763,13 +1140,15 @@ class Handler(BaseHTTPRequestHandler):
                                              outcome="failure", details={"reason": "invalid_credentials"})
                 return self.error(401, "invalid_credentials")
             expiry = (datetime.now(UTC) + timedelta(seconds=SESSION_SECONDS)).isoformat()
+            first = user_obj.get("last_login_at") is None
             user_obj["last_login_at"] = datetime.now(UTC).isoformat().replace("+00:00", "Z")
             with contextlib.suppress(OSError):
                 self.server.accounts.save()
-            previous = [key for key, (_, value) in self.server.sessions.items() if value["user"]["username"] == username]
+            previous = [key for key, (_, value) in self.server.sessions.items()
+                        if value["user"]["username"] == username and "device" not in value]
             for key in previous:
                 del self.server.sessions[key]
-            if previous and user_obj["role"] == "admin":
+            if previous and user_obj["role"] == "admin" and self.server.owns_capture(previous):
                 self.server.capture.stop("session_ended")
             session = {"user": user_obj, "csrf_token": secrets.token_urlsafe(32),
                        "idle_expires_at": expiry, "absolute_expires_at": expiry}
@@ -777,8 +1156,11 @@ class Handler(BaseHTTPRequestHandler):
             self.server.sessions[token] = now + SESSION_SECONDS, session
         self.server.soc.record_audit(actor_type=user_obj["role"], actor_id=user_obj["id"], action="auth.login",
                                      outcome="success", details={"username": username})
-        self.reply(200, session, token)
+        # Only this reply says so (UI-03): the interface may offer its introduction once.
+        # It grants nothing.
+        self.reply(200, session | {"first_login": first}, token)
 
+    @survives_low_memory
     def do_GET(self):
         path = self.route()
         if path is None:
@@ -808,6 +1190,35 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, {"items": self.server.consents.list()})
             if path == LIVE + "/attack-lab":
                 return self.reply(200, self.server.attack_lab.status())
+            if path == "/windows/measurement/v3":
+                if user["role"] not in ("admin", "analyst"):
+                    return self.error(403, "forbidden")
+                detector = params.get("detector")
+                if detector not in {*IDS_WINDOWS, DDOS} or len(multi["detector"]) != 1:
+                    return self.error(400, "invalid_detector")
+                if "report" in params:
+                    report = self.server.validation.get(params["report"])
+                else:
+                    report = max(self.server.validation.reports(), key=lambda r: r["endedAt"], default=None)
+                if not report:
+                    return self.error(404, "no_measurement")
+                if report.get("schema") != "agnobet-benign-ledger-v3":
+                    return self.error(409, "requires_v3")
+                try:
+                    projection = measurement_v3(report, detector)
+                except (KeyError, TypeError, AttributeError, ValueError):
+                    return self.error(503, "invalid_measurement")
+                return self.reply(200, projection)
+            if path == "/windows/research/v1":
+                if user["role"] not in ("admin", "analyst"):
+                    return self.error(403, "forbidden")
+                models = []
+                for name in PINS:
+                    detail = ml_model_detail(name)
+                    models.append(research_model_v1(detail) | {"id": name,
+                        "testPrAuc": detail["summary"]["pr_auc"] if detail else None})
+                return self.reply(200, {"schema": "agnobet-research-v1", "models": models,
+                                        "llmAnalyst": "unavailable"})
             if path == "/windows/validation":
                 if user["role"] not in ("admin", "analyst"):
                     return self.error(403, "forbidden")
@@ -815,7 +1226,8 @@ class Handler(BaseHTTPRequestHandler):
             if path.startswith("/windows/validation/"):
                 if user["role"] not in ("admin", "analyst"):
                     return self.error(403, "forbidden")
-                report = self.server.validation.get(unquote(path.removeprefix("/windows/validation/")))
+                report_id = unquote(path.removeprefix("/windows/validation/"))
+                report = self.server.validation.public_report(report_id)
                 return self.reply(200, report) if report else self.error(404, "not_found")
             if path == IDS:
                 return self.reply(200, self.server.ids_status())
@@ -849,7 +1261,9 @@ class Handler(BaseHTTPRequestHandler):
                     limit = int(params.get("limit") or 100)
                 except ValueError:
                     return self.error(422, "invalid_input")
-                return self.reply(200, self.server.ids.list(source=source, status=status, limit=limit))
+                page = self.server.ids.list(source=source, status=status, limit=limit)
+                # DETECT-02A.2: when this page left the server (latency contract, transport stage). Additive.
+                return self.reply(200, page | {"timing": lab_timing.stamp("alert_served")})
             if path.startswith(IDS + "/alerts/"):
                 alert = self.server.ids.get(unquote(path.removeprefix(IDS + "/alerts/")))
                 return self.reply(200, alert) if alert else self.error(404, "not_found")
@@ -897,7 +1311,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/detections/summary":
                 return self.reply(200, soc.detections_summary())
             if path == "/detections/detectors":
-                return self.reply(200, soc.detections_catalog())
+                return self.reply(200, soc.detections_catalog(admin=user["role"] == "admin"))
+            if path == "/detections/coverage":
+                return self.reply(200, threat_coverage.coverage())
             # Incidents
             if path == "/incidents":
                 return self.reply(200, soc.incidents_list(params, multi.get("status", []), user))
@@ -939,10 +1355,39 @@ class Handler(BaseHTTPRequestHandler):
             # ML health
             if path == "/ml/health":
                 try:
-                    n_models = len(registry()["models"])
+                    n_models = len(ml_models()["items"])
                 except Exception:
                     n_models = 0
                 return self.reply(200, soc.ml_health(n_models))
+            if path == "/ml/shadow":
+                return self.reply(200, self.server.shadow_status())
+            if path == LESSON:
+                if self.refused_on_tablet(path, session):
+                    return None
+                if user["role"] != "admin":
+                    return self.error(403, "forbidden")
+                return self.reply(200, self.server.lesson.view(token, self.server.rule_times))
+            if path == TRIALS:
+                return self.reply(200, self.server.trials.view(token))
+            if path == PLAYBACK:
+                return self.reply(*self.server.replays.view(
+                    token, params.get("replay", ""), params.get("after", "0")))
+            if path == INVENTORY:
+                if user["role"] not in ("admin", "analyst"):
+                    return self.error(403, "forbidden")
+                if not self.server.studio.rate.allow(hashlib.sha256(token.encode()).hexdigest()):
+                    return self.error(429, "rate_limited")
+                view = self.server.inventory.view(
+                    user["role"], self.server.capture.inventory_session, self.server.signed_in)
+                watched = self.server.capture.selected if view["session"] else None
+                return self.reply(200, view | {
+                    "environment": self.server.network_watch.view(user["role"], watched)})
+            if path == DEVICES:
+                if user["role"] != "admin":
+                    return self.error(403, "forbidden")
+                if not self.server.studio.rate.allow(hashlib.sha256(token.encode()).hexdigest()):
+                    return self.error(429, "rate_limited")
+                return self.reply(200, self.server.memory.view(user["id"]))
             if path == "/admin/tablet":
                 return self.reply(200, self.server.tablet.status())
             # Admin users & audit
@@ -958,18 +1403,25 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, soc.audit_list(params))
             if path in RESPONSES:
                 return self.reply(200, RESPONSES[path])
+            if path.startswith("/intelligence/"):
+                return self.error(404, "not_in_this_edition")
         except (ValueError, OSError):
             return self.error(503, "local_evidence_unavailable")
         self.error(404, "not_found")
 
     def live_get(self, path, token, user):
         """agnobet.live.v1 read views (any signed-in role; detail is role-based) and the SSE stream."""
+        if user["role"] not in ("admin", "analyst"):
+            return self.error(403, "forbidden")
         studio = self.server.studio
         key = hashlib.sha256(token.encode()).hexdigest()
         if not studio.rate.allow(key):
             return self.error(429, "rate_limited")
+        views = parse_qs(urlsplit(self.path).query, keep_blank_values=True).get("view")
+        if views is not None and (views != ["runtime-v2"] or path not in ("/live/stream", "/live/snapshot")):
+            return self.error(400, "unsupported_view")
         if path == "/live/stream":
-            return self.live_stream(token, key, user)
+            return self.live_stream(token, key, user, runtime=bool(views))
         if path == "/live/authorizations":
             if user["role"] != "admin":
                 return self.error(403, "forbidden")
@@ -980,18 +1432,20 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, {"contract": live_network.CONTRACT} | self.server.physical_setting.public())
         if path == "/live/snapshot" or path in live_network.LiveNetworkStudio.VIEWS:
             try:
-                return self.reply(200, studio.view(path, user["role"]))
+                view = studio.snapshot(user["role"], runtime=True) if views else studio.view(path, user["role"])
+                return self.reply(200, view)
             except (ValueError, OSError):
                 return self.error(503, "local_evidence_unavailable")
         return self.error(404, "not_found")
 
-    def live_stream(self, token, key, user):
+    def live_stream(self, token, key, user, *, runtime=False):
         """Server-sent events: one snapshot per second for at most STREAM_MAX_SECONDS. The session is checked before
         every event, so a logout, expiry or revocation ends the stream; connection counts are capped."""
         studio = self.server.studio
         if not studio.streams.acquire(key):
             return self.error(429, "stream_limit")
         try:
+            self.answering = True
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
             self.send_header("Cache-Control", "no-store, no-transform")
@@ -1004,16 +1458,19 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.flush()
             deadline = time.monotonic() + live_network.STREAM_MAX_SECONDS
             while time.monotonic() < deadline and not self.server.stop_requested.is_set():
+                view = studio.snapshot(user["role"], runtime=True) if runtime else studio.snapshot(user["role"])
+                data = json.dumps(view, allow_nan=False, ensure_ascii=False)
+                # Re-check after slow engine calls, immediately before delivery.
                 with self.server.lock:
                     entry = self.server.sessions.get(token)
-                    alive = entry is not None and entry[0] > time.monotonic()
+                    alive = entry is not None and entry[0] > time.monotonic() and entry[1]["user"] == user
                 if not alive:
                     self.wfile.write(b"event: end\ndata: {\"reason\": \"session_ended\"}\n\n")
                     break
-                data = json.dumps(studio.snapshot(user["role"]), allow_nan=False, ensure_ascii=False)
                 self.wfile.write(b"event: snapshot\ndata: " + data.encode() + b"\n\n")
                 self.wfile.flush()
-                if self.peer_closed(live_network.STREAM_INTERVAL_S):
+                calm = 1 if self.server.resources.state == resource_state.NORMAL else 3
+                if self.peer_closed(live_network.STREAM_INTERVAL_S * calm):
                     # The client left (page change, tab closed): free the stream slot now, not after the next
                     # failed write (Phase 4K: transient 429 stream_limit on fast navigation).
                     self.client_gone = True
@@ -1058,12 +1515,13 @@ class Handler(BaseHTTPRequestHandler):
                 return None, None
             return token, session
 
+    @survives_low_memory
     def do_PATCH(self):
         path = self.route()
         if path is None:
             return
         _, session = self._require_csrf_session()
-        if session is None:
+        if session is None or self.refused_on_tablet(path, session):
             return
         user = session["user"]
         if user["role"] != "admin":
@@ -1109,33 +1567,59 @@ class Handler(BaseHTTPRequestHandler):
                                      details={"username": username, "role": role})
         return self.reply(201, new_user)
 
+    def revoke_sessions(self, uid):
+        """End every session of one account; the caller holds the server lock. Returns how many
+        ended. Its tablets are forgotten too: they would sign in again by themselves."""
+        tokens = [key for key, (_, value) in self.server.sessions.items() if value["user"]["id"] == uid]
+        for key in tokens:
+            del self.server.sessions[key]
+        self.server.tablet.remove(uid)
+        return len(tokens)
+
     def admin_patch_user(self, uid, body, actor):
+        """Change a user. Everything is checked before anything is changed (same rules as the main API)."""
         if not isinstance(body, dict):
             return self.error(422, "invalid_input")
+        changes = {}
+        if "display_name" in body:
+            changes["display_name"] = str(body["display_name"] or "").strip()
+            if not 1 <= len(changes["display_name"]) <= 128:
+                return self.error(422, "invalid_input")
+        if "role" in body:
+            if body["role"] not in ("admin", "analyst"):
+                return self.error(422, "invalid_input")
+            changes["role"] = body["role"]
+        if "is_active" in body:
+            if not isinstance(body["is_active"], bool):
+                return self.error(422, "invalid_input")
+            changes["is_active"] = body["is_active"]
         with self.server.lock:
             target = next((u for u in self.server.users.values() if u["id"] == uid), None)
             if not target:
                 return self.error(404, "not_found")
-            if "display_name" in body:
-                dn = str(body["display_name"] or "").strip()
-                if not 1 <= len(dn) <= 128:
-                    return self.error(422, "invalid_input")
-                target["display_name"] = dn
-            if "role" in body:
-                if body["role"] not in ("admin", "analyst"):
-                    return self.error(422, "invalid_input")
-                target["role"] = body["role"]
-            if "is_active" in body:
-                target["is_active"] = bool(body["is_active"])
-                if not target["is_active"]:
-                    for tok in [k for k, (_, s) in self.server.sessions.items() if s["user"]["id"] == uid]:
-                        del self.server.sessions[tok]
-        self.server.accounts.save()
+            before = dict(target)
+            after = before | changes
+            admins = [u for u in self.server.users.values() if u["role"] == "admin" and u["is_active"]]
+            if admins == [target] and not (after["role"] == "admin" and after["is_active"]):
+                refused = True
+            else:
+                refused = False
+                target.update(changes)
+                try:
+                    self.server.accounts.save()
+                except OSError:
+                    target.update(before)
+                    return self.error(503, "local_evidence_unavailable")
+                # A session carries the privileges it was opened with: a changed role ends it.
+                if after["role"] != before["role"] or (before["is_active"] and not after["is_active"]):
+                    self.revoke_sessions(uid)
         self.server.soc.record_audit(actor_type=actor["role"], actor_id=actor["id"], action="user.update",
-                                     outcome="success", target_type="user", target_id=uid,
-                                     details={"is_active": target["is_active"], "role": target["role"]})
-        return self.reply(200, target)
+                                     outcome="denied" if refused else "success", target_type="user", target_id=uid,
+                                     details={"reason": "last_admin"} if refused else
+                                     {"is_active": after["is_active"], "role": after["role"]})
+        return self.error(409, "last_admin") if refused else self.reply(200, after)
 
+    @survives_low_memory
     def do_POST(self):
         path = self.route()
         if path is None:
@@ -1145,7 +1629,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == DEMO + "/pcap":
             return self.demo_upload()
         try:
-            body = self.body()
+            # A client list of 256 devices is the only larger body; it is checked field by field.
+            body = self.body(network_inventory.MAX_LIST_BYTES) \
+                if path == INVENTORY + "/client-list" else self.body()
         except (ValueError, OSError):
             return self.error(422, "invalid_input")
         if path == "/auth/login":
@@ -1157,13 +1643,21 @@ class Handler(BaseHTTPRequestHandler):
             csrf = self.headers.get("X-CSRF-Token", "").encode()
             if not secrets.compare_digest(csrf, session["csrf_token"].encode()):
                 return self.error(403, "csrf_failed")
+            if self.refused_on_tablet(path, session):
+                return None
             user = session["user"]
             if path == "/auth/logout":
                 del self.server.sessions[token]
+                self.server.shadow.signed_out(self.server.signed_in)
+                self.server.trials.signed_out(self.server.signed_in)
+                self.server.replays.signed_out(self.server.signed_in)
+                self.server.lesson.signed_out(self.server.signed_in)
+                self.server.inventory.signed_out(self.server.signed_in)
                 if user["role"] == "admin":
                     if self.server.spool.pipeline.state == "capturing":
                         self.server.spool.stop(user, "session_ended")
-                    self.server.capture.stop("session_ended")
+                    if self.server.owns_capture([token]):
+                        self.server.capture.stop("session_ended")
                 self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="auth.logout", outcome="success")
                 return self.reply(204, cookie="")
         # Live alert workflow (analyst + admin)
@@ -1258,19 +1752,58 @@ class Handler(BaseHTTPRequestHandler):
                         return self.error(422, "invalid_input")
                     target["password_changed_at"] = datetime.now(UTC).isoformat().replace("+00:00", "Z")
                     self.server.accounts.set_password(target["username"], pwd)
+                    self.revoke_sessions(uid)      # an old sign-in must not outlive the old password
                 self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="user.password_reset",
                                              outcome="success", target_type="user", target_id=uid)
                 return self.reply(204)
             if path.startswith("/admin/users/") and path.endswith("/sessions/revoke"):
                 uid = unquote(path.removeprefix("/admin/users/").removesuffix("/sessions/revoke"))
                 with self.server.lock:
-                    toks = [k for k, (_, s) in self.server.sessions.items() if s["user"]["id"] == uid]
-                    for k in toks:
-                        del self.server.sessions[k]
+                    revoked = self.revoke_sessions(uid)
                 self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="user.sessions_revoke",
-                                             outcome="success", target_type="user", target_id=uid, details={"revoked": len(toks)})
-                return self.reply(200, {"revoked": len(toks)})
+                                             outcome="success", target_type="user", target_id=uid, details={"revoked": revoked})
+                return self.reply(200, {"revoked": revoked})
             return self.error(404, "not_found")
+        if path == "/ml/shadow/switch":
+            # AI-03: opens or closes the shadow path for this sign-in. It activates no model and
+            # starts no capture.
+            on = isinstance(body, dict) and body.get("enabled") is True
+            wanted = "enable" if on else "disable"
+            code, payload = (403, {"error": "forbidden"}) if user["role"] != "admin" \
+                else self.server.shadow.switch(body, token)
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                         action="ml.shadow_" + wanted,
+                                         outcome="success" if code == 200 else "denied",
+                                         details={"error": payload["error"]} if code != 200 else {})
+            return self.reply(code, payload)
+        if path in ("/ml/shadow/research/start", "/ml/shadow/research/stop"):
+            # MASTER-14C: accepts no model and starts no capture; see ai_research.
+            begin = path.endswith("start")
+            if user["role"] != "admin":
+                code, payload = 403, {"error": "forbidden"}
+            else:
+                code, payload = self.server.research.start(body, token) if begin \
+                    else self.server.research.stop()
+            asked = body if begin and isinstance(body, dict) else {}
+            said = {k: asked.get(k) for k in ("purpose", "minutes")}
+            details = {k: v for k, v in said.items() if isinstance(v, (str, int))}
+            if code != 200:
+                details = {k: v for k, v in payload.items() if k in ("error", "reason")}
+            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                         action="ml.research_" + ("start" if begin else "stop"),
+                                         outcome="success" if code == 200 else "denied",
+                                         details=details)
+            return self.reply(code, payload)
+        if path in (LESSON + "/start", LESSON + "/stop"):
+            return self.lesson_action(path.endswith("/start"), body, user, token)
+        if path in (INVENTORY + "/switch", INVENTORY + "/client-list"):
+            return self.inventory_action(path, body, user, token)
+        if path.startswith(DEVICES + "/"):
+            return self.device_action(path.removeprefix(DEVICES + "/"), body, user)
+        if path in (TRIALS + "/run", TRIALS + "/cancel"):
+            return self.trial_action(path, body, user, token)
+        if path in (PLAYBACK + "/start", PLAYBACK + "/control"):
+            return self.playback_action(path, body, user, token)
         # Windows capture & shutdown (admin only)
         if path not in (MODELS + "/infer", REPLAY):
             if user["role"] != "admin":
@@ -1298,6 +1831,94 @@ class Handler(BaseHTTPRequestHandler):
             self.error(409 if str(exc) in ("model_busy", NOT_DISTRIBUTED) else 422, str(exc))
         except RuntimeFailure as exc:
             self.reply(503, {"error": str(exc), "stage": exc.stage})
+
+    def trial_action(self, path, body, user, token):
+        """MASTER-13: starts or stops this sign-in's own model trial on a stored recording. Both
+        roles may, as with the other research examples; it changes nothing outside the trial."""
+        if user["role"] not in ("admin", "analyst"):
+            return self.error(403, "forbidden")
+        starts = path.endswith("/run")
+        trials = self.server.trials
+        code, payload = trials.start(body, token) if starts else trials.cancel(token)
+        done = code in (200, 202)
+        kept = {k: payload[k] for k in ("model", "recording") if k in payload}
+        details = kept if done else payload
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                     action="ml.trial_" + ("run" if starts else "cancel"),
+                                     outcome="success" if done else "denied", details=details)
+        return self.reply(code, payload)
+
+    def lesson_action(self, begin, body, user, token):
+        """MASTER-15: opens or ends the lesson demonstration. It starts and stops no monitoring; the
+        audit keeps the minutes, the models and codes, never a score."""
+        if user["role"] != "admin":
+            code, payload = 403, {"error": "forbidden"}
+        elif begin:
+            code, payload = self.server.lesson.start(body, token)
+        else:
+            code, payload = self.server.lesson.stop()
+        if code != 200:
+            details = {k: payload[k] for k in ("error", "reason") if k in payload}
+        else:
+            details = {"minutes": body["minutes"], "models": payload["models"]} if begin else {}
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                     action="ml.lesson_" + ("start" if begin else "stop"),
+                                     outcome="success" if code == 200 else "denied", details=details)
+        return self.reply(code, payload)
+
+    def playback_action(self, path, body, user, token):
+        """MASTER-14D: starts or steers this sign-in's own playback of a stored recording. The
+        roles are those of a model trial; it changes nothing outside the playback."""
+        if user["role"] not in ("admin", "analyst"):
+            return self.error(403, "forbidden")
+        starts, replays = path.endswith("/start"), self.server.replays
+        code, payload = replays.start(body, token) if starts else replays.control(body, token)
+        done = code in (200, 202)
+        what = "start" if starts else body["do"] if code != 422 else "control"
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="ml.replay_" + what,
+                                     outcome="success" if done else "denied",
+                                     details={k: payload[k] for k in ("recording", "error")
+                                              if k in payload})
+        return self.reply(code, payload)
+
+    def inventory_action(self, path, body, user, token):
+        """MASTER-07: opens or closes the optional sources, or takes one exported client list. It
+        starts no capture and reads nothing itself. The audit keeps source names, counts, codes."""
+        inventory = self.server.inventory
+        listing = path.endswith("/client-list")
+        on = isinstance(body, dict) and body.get("enabled") is True
+        action = "inventory." + ("client_list" if listing else "enable" if on else "disable")
+        if user["role"] != "admin":
+            code, payload = 403, {"error": "forbidden"}
+        else:
+            code, payload = (inventory.import_clients if listing else inventory.switch)(body, token)
+        details = {"error": payload["error"]} if code != 200 else \
+            {"accepted": payload["accepted"]} if listing else {"sources": payload["sources"]}
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action=action,
+                                     outcome="success" if code == 200 else "denied",
+                                     details=details)
+        return self.reply(code, payload)
+
+    def device_action(self, action, body, user):
+        """MASTER-12: what an administrator writes about devices of their own memory. The audit
+        keeps the action and a count, never a name or a note."""
+        memory = self.server.memory
+        work = {"settings": memory.settings, "describe": memory.describe,
+                "review": memory.review, "forget": memory.forget,
+                "network": memory.network}.get(action)
+        if work is None:
+            return self.error(404, "not_found")
+        if user["role"] != "admin":
+            code, payload = 403, {"error": "forbidden"}
+        else:
+            code, payload = work(user["id"], body)
+        details = {"error": payload["error"]} if code != 200 else \
+            {k: payload[k] for k in ("remember", "notify", "reviewed", "forgotten") if k in payload}
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                     action="devices." + action,
+                                     outcome="success" if code == 200 else "denied",
+                                     details=details)
+        return self.reply(code, payload)
 
     def live_authorization(self, path, body, user):
         store = self.server.authorizations
@@ -1328,32 +1949,30 @@ class Handler(BaseHTTPRequestHandler):
         return self.error(404, "not_found")
 
     def tablet_action(self, action, body, user):
-        """Admin control of the read-only tablet bridge: start, stop, pairing code, revoke paired devices."""
+        """The administrator on the PC adds a tablet, takes the code back or removes every tablet."""
         tablet = self.server.tablet
-        if action not in ("start", "stop", "pair", "revoke"):
+        if action not in ("add", "cancel", "remove"):
             return self.error(404, "not_found")
         if body != {}:
             return self.error(422, "invalid_input")
+        error = None
         try:
-            if action == "start":
-                payload = tablet.start()
-            elif action == "stop":
-                tablet.stop("admin_stopped")
-                payload = tablet.status()
-            elif action == "pair":
-                payload = tablet.new_code()
+            if action == "add":
+                payload = tablet.add(user["id"])
+            elif action == "cancel":
+                payload = tablet.cancel()
             else:
-                tablet.revoke()
+                tablet.remove()
                 payload = tablet.status()
-        except BridgeError as exc:
-            self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="tablet." + action,
-                                         outcome="denied", details={"error": exc.code})
-            return self.error(409, exc.code)
-        except (OSError, ImportError, ValueError):
-            return self.error(503, "tablet_bridge_unavailable")
-        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"], action="tablet." + action,
-                                     outcome="success")
-        return self.reply(200, payload)
+        except LinkError as exc:
+            error = exc.code
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+            error = "tablet_link_unavailable"
+        self.server.soc.record_audit(actor_type=user["role"], actor_id=user["id"],
+                                     action="tablet." + action,
+                                     outcome="denied" if error else "success",
+                                     details={"error": error} if error else {})
+        return self.error(409, error) if error else self.reply(200, payload)
 
     def physical_setting_change(self, body, user):
         """Administrator opt-in / opt-out of physical live monitoring. Audited; turning it off stops a running
@@ -1501,6 +2120,7 @@ class Handler(BaseHTTPRequestHandler):
             elif path == LIVE + "/adapters" and body == {}:
                 capture.refresh()
             elif path == "/windows/shutdown" and body == {}:
+                self.server.attack_lab.stop("application_shutdown")
                 self.server.ids_cancel.set()
                 self.server.stop_requested.set()
                 return self.reply(204)

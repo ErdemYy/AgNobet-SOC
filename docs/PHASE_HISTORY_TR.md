@@ -7,12 +7,12 @@
 > bounded Redis relay ve gerçek authenticated heartbeat temeli eklenmiştir.
 > **Genel uzak alım, gerçek trafik yakalama ve üretim ML kapalıdır. Üretim
 > deployment onayı verilmez; fazı kabul edecek kişi kullanıcıdır.**
-> [Teknik rapor](docs/reports/phase-5b-technical-report.md) ·
-> [Güvenlik](docs/reports/phase-5b-security-review.md) ·
-> [ADR-013](docs/adr/ADR-013-controlled-mtls-sensor-ingestion.md) ·
-> [Enrollment](docs/architecture/sensor-connectivity-and-enrollment.md) ·
-> [Kabul/heartbeat](docs/architecture/sensor-ingestion-and-heartbeat.md) ·
-> [Backup/retention](docs/architecture/backup-restore-and-retention.md).
+> Teknik rapor ·
+> Güvenlik ·
+> ADR-013 ·
+> Enrollment ·
+> Kabul/heartbeat ·
+> Backup/retention.
 > Aşağıdaki eski faz başlıkları tarihsel kayıtları korur.
 
 **Ağını izle. Tehditleri keşfet. Güvende kal.**
@@ -38,29 +38,29 @@ into incidents mapped to MITRE ATT&CK, and support analyst-approved response.
 > **Latest frontend: Phase 4B — authenticated SOC workspace, visual acceptance pending.**
 > Responsive sidebar/topbar, protected `/overview` composed from real APIs,
 > shared operational styling and preserved investigation workflows.
-> [Phase 4B report](docs/reports/phase-4b-dashboard.md) ·
-> [visual QA](docs/reports/phase-4b-visual-qa.md) ·
-> [frontend architecture](docs/architecture/frontend.md).
+> Phase 4B report ·
+> visual QA ·
+> frontend architecture.
 >
 > Historical Phase 2B description (accepted):
 > Six explainable detectors turn persisted Suricata/Zeek observations into
 > **signals**: hypotheses with evidence, thresholds and ATT&CK rationale.
 > Signals are not incidents, nothing is blocked, and validation so far uses
-> synthetic lab traffic only. See [ADR-005](docs/adr/ADR-005-behavioral-detection.md)
-> and the [Phase 2B report](docs/reports/phase-2b-detection.md).
+> synthetic lab traffic only. See ADR-005
+> and the Phase 2B report.
 >
 > **Phase 2A (authentication, authorization, sensor registry; accepted).** Every
 > telemetry, detection, sensor and admin API requires a signed-in ADMIN or
-> ANALYST (see [API security](docs/security/api-security.md) and the
-> [Phase 2A report](docs/reports/phase-2a-security.md)).
+> ANALYST (see API security and the
+> Phase 2A report).
 >
 > **Phase 1 (offline telemetry pipeline, accepted).**
 > Explicitly selected PCAP files are analysed by the **real** Suricata 8.0.8 and
 > Zeek 9.0.1 engines; their output is normalised, queued through Redis Streams,
 > stored in PostgreSQL and shown read-only. There is **no live capture** and
 > **no incident correlation** yet. See [What works today](#what-works-today),
-> the [Phase 0 report](docs/reports/phase-0-foundation.md) and the
-> [Phase 1 report](docs/reports/phase-1-telemetry.md).
+> the Phase 0 report and the
+> Phase 1 report.
 
 ## Architecture
 
@@ -76,13 +76,13 @@ docker-compose.yml PostgreSQL 17 + Redis 8 (loopback only, password-protected)
 docs/             Architecture, ADRs, design, security, roadmap, reports
 ```
 
-Details: [system overview](docs/architecture/system-overview.md) ·
-[event pipeline & data model](docs/architecture/event-pipeline.md) ·
-[ADR-001](docs/adr/ADR-001-architecture.md) · [ADR-002](docs/adr/ADR-002-backend-stack.md) ·
-[ADR-003](docs/adr/ADR-003-telemetry-pipeline.md) · [ADR-004](docs/adr/ADR-004-authentication-authorization.md) ·
-[API security](docs/security/api-security.md) ·
-[design reference](docs/design/design-reference.md) · [design tokens](docs/design/design-tokens.md) ·
-[threat model](docs/security/threat-model.md) · [roadmap](docs/roadmap/development-phases.md)
+Details: system overview ·
+event pipeline & data model ·
+ADR-001 · ADR-002 ·
+ADR-003 · ADR-004 ·
+API security ·
+design reference · design tokens ·
+threat model · roadmap
 
 ## Requirements
 
@@ -155,7 +155,7 @@ bileşenleri, köken, replay, kuyruk ve Orbital kanıtları kalır.
   için `--phase0-images` kullanın. Bu seçenekte iki yerel aday önceden
   denetlenmiş arşivden `docker load -i <arşiv>` ile yüklenir. Komut,
   beklenen kimlik ve binary sürümünü kontrol eder. Digest'ler
-  [Faz 1A raporunda](docs/reports/V1_PHASE_1A_REPORT.md).
+  Faz 1A raporunda.
 - `PASSED` kabul kontrollerinin geçtiğini, `REVIEW_REQUIRED` tutarlı
   zincirin referans sayaçlardan ayrıldığını, `FAILED` bir kontrolün
   geçmediğini gösterir. Farkta önce JSON'daki imajları, motor
@@ -168,7 +168,7 @@ Redis başlangıç yolunu izleyin. Bu kabul profili çevrimdışı laboratuvar
 kapsamındadır.
 
 Phase 5C security acceptance remains **BLOCKED**: Zeek still reports 5 CRITICAL /
-150 HIGH package findings. See the [remediation report](docs/reports/phase-5c-remediation.md).
+150 HIGH package findings. See the remediation report.
 
 ```powershell
 # 1. Deterministic synthetic lab PCAP (36 packets: DNS v4/v6, HTTP, TLS, SSH, ICMP)
@@ -243,7 +243,7 @@ uv run agnobet-correlate run --until-idle
 Rules, entity lists (e.g. NAT/proxy `shared_addresses`) and score weights live
 in the versioned `apps/correlator/config/correlation.toml`. An incident is an
 investigation case, never proof of compromise, and AğNöbet takes no
-containment action. Design: [ADR-006](docs/adr/ADR-006-incident-correlation.md).
+containment action. Design: ADR-006.
 Benchmark: `uv run python scripts/bench_correlation.py`.
 
 ## Threat intelligence (Phase 3A)
@@ -266,8 +266,8 @@ ThreatFox and OTX are optional and need keys in `.env.local`
 (`AGNOBET_INTEL_ABUSECH_AUTH_KEY`, `AGNOBET_INTEL_OTX_API_KEY`); without them
 they stay `unconfigured` and are never contacted. The API never connects to
 providers: an admin refresh from the UI is queued for the worker. A match is
-reputation context, never proof. Design: [ADR-007](docs/adr/ADR-007-threat-intelligence.md);
-licensing: [sources and licensing](docs/security/intel-sources-and-licensing.md).
+reputation context, never proof. Design: ADR-007;
+licensing: sources and licensing.
 Benchmark: `uv run python scripts/bench_intel.py`. Opt-in live provider tests:
 `$env:AGNOBET_LIVE_TESTS = "1"; uv run pytest -m live`.
 
@@ -285,9 +285,9 @@ scroll-driven (no WebGL/GSAP) and fully disabled under reduced motion.
 uv run --with pillow python scripts/render_landing_assets.py
 ```
 
-Design: [ADR-009](docs/adr/ADR-009-landing-design-system.md), reference
-audit: [phase-4a-reference-audit](docs/design/phase-4a-reference-audit.md),
-visual QA: [phase-4a-visual-qa](docs/reports/phase-4a-visual-qa.md).
+Design: ADR-009, reference
+audit: phase-4a-reference-audit,
+visual QA: phase-4a-visual-qa.
 
 ## Machine learning research pipeline (Phase 3B)
 
@@ -310,11 +310,11 @@ incidents or blocks, and the scores come from a 2015 testbed dataset
 (held-out PR-AUC 0.774 for the Zeek-field model, below its own gate).
 `/ml` in the web app shows the registry, metrics, calibration, SHAP
 explanations, inferences, host baselines and drift. Design:
-[ADR-008](docs/adr/ADR-008-machine-learning.md); data:
-[dataset catalog](docs/ml/dataset-catalog.md),
-[feature contract](docs/ml/feature-contract.md),
-[evaluation protocol](docs/ml/evaluation-protocol.md),
-[model card](docs/ml/model-card.md).
+ADR-008; data:
+dataset catalog,
+feature contract,
+evaluation protocol,
+model card.
 
 ## Tests and quality gates
 
@@ -470,13 +470,13 @@ loopback only, and on Windows `localhost` resolves to `::1` first.
   procedural hero, CSS scroll-driven motion, session-aware entry point,
   real application previews, TR/EN, reduced-motion support).
 
-* **Phase 4B:** authenticated SOC sidebar/topbar, real-API `/overview`, shared operational design system, responsive records, modal isolation and copyable telemetry identifiers. See [ADR-010](docs/adr/ADR-010-soc-design-system.md). Visual acceptance pending.
+* **Phase 4B:** authenticated SOC sidebar/topbar, real-API `/overview`, shared operational design system, responsive records, modal isolation and copyable telemetry identifiers. See ADR-010. Visual acceptance pending.
 
 Phase 4C adds the protected `/orbital` workspace: evidence-backed abstract 3D
 topology, incident scope, illustrative globe and static/semantic alternatives.
 Geography is unavailable; endpoints are never placed on the globe. See
-[ADR-011](docs/adr/ADR-011-orbital-visualization.md) and the
-[Phase 4C report](docs/reports/phase-4c-orbital.md). Visual acceptance pending.
+ADR-011 and the
+Phase 4C report. Visual acceptance pending.
 
 ## Planned (not implemented)
 
@@ -499,7 +499,7 @@ automatic incident merging, geographic enrichment, ClickHouse.
 * Engines are launched through the Docker daemon (root-equivalent on the host, R-14).
 * No TLS or edge rate limiting yet. Nonce CSP and login throttling are implemented. Local development only.
 * The API connects to PostgreSQL as the schema owner; least-privilege runtime role pending (R-10).
-* Full list: [docs/security/threat-model.md](docs/security/threat-model.md).
+* Full list: docs/security/threat-model.md.
 
 ## License
 

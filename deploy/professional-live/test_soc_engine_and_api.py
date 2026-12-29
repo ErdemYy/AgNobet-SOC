@@ -7,11 +7,11 @@ from uuid import UUID
 
 import pytest
 
-from ddos_relative_window import DdosShadowDetector, FIXED_DDOS_THRESHOLD, MIN_WARMUP_WINDOWS
+from ddos_relative_window import DdosShadowDetector, MIN_WARMUP_WINDOWS
 from model_lab import ModelError
 import showcase
 from soc_contract import CAPABILITY_STATES, build_soc_event, infer_capability_status
-from soc_engine import LocalSocStore, SENSOR_SURICATA_ID, SENSOR_ZEEK_ID
+from soc_engine import LocalSocStore, SENSOR_SURICATA_ID
 
 
 def _make_users():
@@ -380,13 +380,19 @@ def test_http_server_soc_endpoints_rbac_csrf_and_workflows(tmp_path, monkeypatch
         # /ml page panels: drift must be an honest empty report, not a 404 load error
         st, drift, _ = req("GET", "/api/v1/ml/drift", cookie=an_cookie)
         assert st == 200 and drift == {"items": [], "overall": "insufficient_data"}
+        # No indicator database in this edition: the answer says so and is not "0 indicators"
+        st, intel, _ = req("GET", "/api/v1/intelligence/summary", cookie=an_cookie)
+        assert (st, intel["error"]) == (404, "not_in_this_edition")
         st, ml_health, _ = req("GET", "/api/v1/ml/health", cookie=an_cookie)
         assert st == 200 and ml_health["operational_inference"] == "disabled"
         # The registry lists the verified research models with their held-out test accuracy, never as active
         st, models, _ = req("GET", "/api/v1/ml/models", cookie=an_cookie)
         assert st == 200 and isinstance(models["items"], list)
         for model in models["items"]:
-            assert model["status"] == "validated" and model["research_only"] is True and model["activated_at"] is None
+            assert model["status"] == "experimental"
+            assert not model["dataset_gates_passed"]
+            assert model["research_only"] is True
+            assert model["activated_at"] is None
             assert 0 < model["summary"]["roc_auc"] <= 1
             st, detail, _ = req("GET", f"/api/v1/ml/models/{model['id']}", cookie=an_cookie)
             assert st == 200 and "research_only" in detail["activation_blockers"]

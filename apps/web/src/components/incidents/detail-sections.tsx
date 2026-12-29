@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { codeText } from "@/lib/code-text";
 import { format, formatDateTime } from "@/lib/format";
 import { detectionKind, signatureId } from "@/lib/detections";
 import { ENTITY_ROLES, mitreUrl, titleOf, type EntityRole, type IncidentDetail, type MemberSignal } from "@/lib/incidents";
@@ -12,8 +13,6 @@ export function SignalsSection({ detail, labels, locale }: { detail: IncidentDet
   const t = labels.signals;
   const scored = new Map(detail.score_breakdown.signals.map((s) => [s.signal_id, s]));
   const roles = t.roles as Record<string, string>;
-  const rules = labels.rules as Record<string, string>;
-  const relations = labels.relations as Record<string, string>;
 
   const columns: Column<MemberSignal>[] = [
     {
@@ -47,8 +46,8 @@ export function SignalsSection({ detail, labels, locale }: { detail: IncidentDet
           <Chip tone={s.role === "duplicate" ? "muted" : "primary"}>{roles[s.role] ?? s.role}</Chip>
           {s.rule_id ? (
             <>
-              <span className="block text-fg">{rules[s.rule_id] ?? s.rule_id}</span>
-              {s.relation && <span className="block text-muted">{relations[s.relation] ?? s.relation}</span>}
+              <span className="block text-fg" data-code={s.rule_id}>{codeText(labels.rules, s.rule_id, labels.unknownValue)}</span>
+              {s.relation && <span className="block text-muted" data-code={s.relation}>{codeText(labels.relations, s.relation, labels.unknownValue)}</span>}
             </>
           ) : (
             <span className="text-muted">{t.noRelation}</span>
@@ -72,7 +71,7 @@ export function SignalsSection({ detail, labels, locale }: { detail: IncidentDet
       key: "flow",
       header: t.columns.flow,
       className: "font-mono text-xs",
-      cell: (s) => <span className="min-w-0 text-right break-all md:text-left">{flowText(s)}</span>,
+      cell: (s) => <span className="min-w-0 text-right break-all md:text-left">{flowText(s, locale)}</span>,
     },
     {
       key: "independence",
@@ -97,8 +96,8 @@ export function SignalsSection({ detail, labels, locale }: { detail: IncidentDet
   ];
 
   return (
-    <CardSection title={t.title} lead={t.lead} testId="incident-signals">
-      <DataTable
+    <CardSection title={t.title} lead={t.lead} testId="incident-signals" id="incident-signals">
+      <div className="cc-datatable cc-bleed"><DataTable
         columns={columns}
         rows={detail.signals}
         rowKey={(s) => s.id}
@@ -106,7 +105,7 @@ export function SignalsSection({ detail, labels, locale }: { detail: IncidentDet
         label={t.title}
         testId="incident-signals-table"
         rowAttrs={(s) => ({ "data-signal-id": s.id, "data-role": s.role, "data-detector": s.detector })}
-      />
+      /></div>
       {detail.duplicate_count > 0 && (
         <p className="mt-3 text-xs text-muted" data-testid="incident-duplicates">
           {format(labels.detail.duplicates, { n: detail.duplicate_count })}

@@ -17,7 +17,7 @@ export default async function IncidentsPage({searchParams}: {searchParams: Promi
   const path = incidentPath(filters);
   return (
     <ProtectedFrame path={path}>
-      <PageHeading eyebrowIndex={t.eyebrow} eyebrow={t.eyebrowLabel} title={t.title} lead={t.lead} />
+      <PageHeading title={t.title} lead={t.lead} />
       <div className="mt-10">
         <IncidentsView key={path} labels={t} locale={locale} initialFilters={filters} />
       </div>

@@ -1,0 +1,155 @@
+{
+ "observed": {
+  "start": 0,
+  "end": 7200
+ },
+ "events": [
+  {
+   "id": "e1",
+   "label": "scan",
+   "start": 100,
+   "end": 160,
+   "status": "confirmed"
+  },
+  {
+   "id": "e2",
+   "label": "scan",
+   "start": 1000,
+   "end": 1010,
+   "status": "confirmed"
+  },
+  {
+   "id": "e3",
+   "label": "flood",
+   "start": 2000,
+   "end": 2060,
+   "status": "confirmed"
+  },
+  {
+   "id": "e4",
+   "label": "scan",
+   "start": 6900,
+   "end": 6960,
+   "status": "confirmed"
+  },
+  {
+   "id": "e5",
+   "label": "scan",
+   "start": 5000,
+   "end": 5030,
+   "status": "uncertain"
+  }
+ ],
+ "normal": [
+  {
+   "start": 2400,
+   "end": 4200
+  }
+ ],
+ "signals": [
+  {
+   "id": "s1",
+   "detector": "portscan_behavior",
+   "start": 100,
+   "end": 110,
+   "decision": "alerted"
+  },
+  {
+   "id": "s2",
+   "detector": "portscan_behavior",
+   "start": 130,
+   "end": 140,
+   "decision": "alerted"
+  },
+  {
+   "id": "s3",
+   "detector": "portscan_behavior",
+   "start": 2000,
+   "end": 2010,
+   "decision": "alerted"
+  },
+  {
+   "id": "s4",
+   "detector": "single_source_flood",
+   "start": 3000,
+   "end": 3010,
+   "decision": "alerted"
+  },
+  {
+   "id": "s5",
+   "detector": "portscan_behavior",
+   "start": 5000,
+   "end": 5010,
+   "decision": "alerted"
+  },
+  {
+   "id": "s6",
+   "detector": "single_source_flood",
+   "start": 6000,
+   "end": 6010,
+   "decision": "alerted"
+  }
+ ],
+ "alerts": [
+  {
+   "id": "a1",
+   "detector": "portscan_behavior",
+   "start": 100,
+   "end": 110,
+   "decidedAt": 110,
+   "direction": "both"
+  },
+  {
+   "id": "a2",
+   "detector": "portscan_behavior",
+   "start": 130,
+   "end": 140,
+   "decidedAt": 140,
+   "direction": "both"
+  },
+  {
+   "id": "a3",
+   "detector": "portscan_behavior",
+   "start": 2000,
+   "end": 2010,
+   "decidedAt": 2010,
+   "direction": "both"
+  },
+  {
+   "id": "a4",
+   "detector": "single_source_flood",
+   "start": 3000,
+   "end": 3010,
+   "decidedAt": 3010,
+   "direction": "both"
+  },
+  {
+   "id": "a5",
+   "detector": "portscan_behavior",
+   "start": 5000,
+   "end": 5010,
+   "decidedAt": 5010,
+   "direction": "both"
+  },
+  {
+   "id": "a6",
+   "detector": "single_source_flood",
+   "start": 6000,
+   "end": 6010,
+   "decidedAt": 6010,
+   "direction": "unknown"
+  }
+ ],
+ "visibility": [
+  {
+   "start": 0,
+   "end": 6900,
+   "state": "ok"
+  },
+  {
+   "start": 6900,
+   "end": 7000,
+   "state": "lost"
+  }
+ ]
+}

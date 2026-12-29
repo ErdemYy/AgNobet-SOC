@@ -1,0 +1,88 @@
+{
+ "schema": "agnobet-backend-package-check-v1",
+ "note": "Temporary copy of a finished package with this source's runtime. No release, no archive, no capture, no neighbour cache read.",
+ "commit": "a7f14aadfd69c11c41dee180c49eb3b2410a273c",
+ "runtimeModules": 53,
+ "packagedScores": {
+  "isolation_forest": {
+   "state": "finished",
+   "queueLoss": 0,
+   "modulesFrom": [
+    "app"
+   ],
+   "windows": 239,
+   "scored": 226,
+   "sameAsSource": true,
+   "scoresSha256": "442d68503afec5ad174201410b67ba45edc8a1f354f84177f2f5f68236159afb"
+  },
+  "robust": {
+   "state": "finished",
+   "queueLoss": 0,
+   "modulesFrom": [
+    "app"
+   ],
+   "windows": 239,
+   "scored": 226,
+   "sameAsSource": true,
+   "scoresSha256": "50df4fe75652ed07be6ff71aac32811856fd1948dec01cdb6621277c00c370cc"
+  }
+ },
+ "routes": {
+  "shadowOff": [
+   "off",
+   "setting",
+   "switch_off"
+  ],
+  "inventoryIdle": [
+   "idle",
+   null,
+   null,
+   false
+  ],
+  "analystReads": [
+   200,
+   200
+  ],
+  "analystRestricted": true,
+  "analystSwitch": 403,
+  "withoutSignIn": 401,
+  "withoutCsrf": 403,
+  "otherHostOnApiPort": 403,
+  "otherHostOnWebPort": 200,
+  "foreignPageReads": 401,
+  "foreignPagePosts": 403,
+  "adminSwitch": 200,
+  "listWithoutSession": 422,
+  "noModelRoutes": [
+   404,
+   404,
+   404
+  ],
+  "switchedOnButIdle": [
+   "idle",
+   true,
+   null
+  ],
+  "packagedTree": [
+   "conhost.exe",
+   "node.exe",
+   "python.exe"
+  ],
+  "analystShutdown": 403,
+  "shutdown": 204,
+  "exit": 0,
+  "closeSeconds": 0.55
+ },
+ "checks": {
+  "scores": true,
+  "shadowSaysWhy": true,
+  "idleIsNotEmpty": true,
+  "roles": true,
+  "guards": true,
+  "switch": true,
+  "listNeedsSession": true,
+  "noModelRoute": true,
+  "close": true
+ },
+ "ok": true
+}

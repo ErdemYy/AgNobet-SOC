@@ -1,0 +1,130 @@
+{
+ "schema": "agnobet-three-cost-v1",
+ "note": "Unpaced offline replay on this computer, far faster than a real network. Not the capacity of a live capture.",
+ "physicalNetwork": null,
+ "driverLoss": null,
+ "inputs": [
+  {
+   "input": "mixed-hide-and-seek",
+   "packets": 55487,
+   "pairs": 3,
+   "sameDecisions": true,
+   "captureThreadCpuMicrosecondsPerPacket": {
+    "off": 95.18,
+    "on": 93.77
+   },
+   "batchOf256Ms": {
+    "off": {
+     "p50": 22.34,
+     "p95": 36.445,
+     "p99": 44.793,
+     "max": 222.703
+    },
+    "on": {
+     "p50": 23.586,
+     "p95": 28.569,
+     "p99": 31.045,
+     "max": 64.281
+    }
+   },
+   "serverMemoryMiB": 91,
+   "sideProcessPeakCommitMiB": [
+    50.2,
+    49.8,
+    49.9
+   ],
+   "windows": [
+    263,
+    263,
+    263
+   ],
+   "scores": [
+    1004,
+    1004,
+    1004
+   ],
+   "sidePathQueueLoss": [
+    0,
+    0,
+    0
+   ],
+   "offered": [
+    55487,
+    55487,
+    55487
+   ],
+   "fourModelsOneWindowMs": {
+    "p50": 0.56,
+    "p95": 0.796,
+    "p99": 0.929,
+    "max": 1.133
+   },
+   "closeSeconds": [
+    0.024,
+    0.03,
+    0.009
+   ]
+  },
+  {
+   "input": "spoofed_udp",
+   "packets": 60000,
+   "pairs": 3,
+   "sameDecisions": true,
+   "captureThreadCpuMicrosecondsPerPacket": {
+    "off": 107.29,
+    "on": 123.96
+   },
+   "batchOf256Ms": {
+    "off": {
+     "p50": 23.509,
+     "p95": 28.316,
+     "p99": 148.506,
+     "max": 413.245
+    },
+    "on": {
+     "p50": 28.458,
+     "p95": 32.401,
+     "p99": 156.779,
+     "max": 377.321
+    }
+   },
+   "serverMemoryMiB": 132,
+   "sideProcessPeakCommitMiB": [
+    126.7,
+    126.6,
+    126.5
+   ],
+   "windows": [
+    1,
+    1,
+    1
+   ],
+   "scores": [
+    0,
+    0,
+    0
+   ],
+   "sidePathQueueLoss": [
+    0,
+    0,
+    0
+   ],
+   "offered": [
+    60000,
+    60000,
+    60000
+   ],
+   "fourModelsOneWindowMs": {
+    "p50": 0.074,
+    "p95": 0.084,
+    "p99": 0.085,
+    "max": 0.086
+   },
+   "closeSeconds": [
+    0.094,
+    0.123,
+    0.136
+   ]
+  }
+ ]
+}

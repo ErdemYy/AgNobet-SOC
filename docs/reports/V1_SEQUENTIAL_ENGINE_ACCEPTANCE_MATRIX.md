@@ -1,6 +1,6 @@
 # AğNöbet v1.0 — Ardışık motor kabul matrisi
 
-3 Aralık 2026 · **134 PASS, 0 FAIL, 0 SKIP**. 40 yeni sentetik koşum, 38 runner/PCAP regresyonu ve 56 Phase 4M-B regresyonu. Test seçimi açık düğüm listesi, fixture bağımlılığı izin listesi ve dış servis işaretleri kontrolüyle yapıldı. [Nihai pytest çıktısı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/final-console.txt) · [Düğüm başına JSON](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/result.json) · [Vaka bazında CSV](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/acceptance-cases.csv) · [Test yürütücüsü](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/run.py)
+3 Aralık 2026 · **134 PASS, 0 FAIL, 0 SKIP**. 40 yeni sentetik koşum, 38 runner/PCAP regresyonu ve 56 Phase 4M-B regresyonu. Test seçimi açık düğüm listesi, fixture bağımlılığı izin listesi ve dış servis işaretleri kontrolüyle yapıldı. Nihai pytest çıktısı (yerel dosya) · Düğüm başına JSON (yerel dosya) · Vaka bazında CSV (yerel dosya) · Test yürütücüsü (yerel dosya)
 
 ## Sentetik vakalar
 
@@ -30,7 +30,7 @@ SEQ-15 dışındaki satırlar `apps/ingest/tests/test_ingest_sequential.py` dosy
 | Ek | `test_rejects_traversal_and_bad_pcap` | `..` ve geçersiz PCAP | Motor rezervasyonu öncesi ret | `unsafe_local_path` ve `invalid_sequential_pcap` | 1 PASS | 0,000 sn / 82,53 MiB |
 | Ek | `test_rejects_link_ancestor` | Mock symlink ve Windows reparse metadata | Üst dizinde bağ/yönlendirme reddi | Her ikisi `unsafe_local_path`. Motor yok | 2 PASS | 0,031 sn / 82,53 MiB |
 
-SEQ-16 için test sürecinin tamamında socket, subprocess ve izin dışı dosya girişimi sayaçları **0 / 0 / 0**. Ayrı dört `sys.audit` canary’si, gerçek işlem yapmadan socket, subprocess, dotenv okuma ve QA dışı yazma denemelerinin reddini doğruladı. [Guard sayaçları](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/result.json)
+SEQ-16 için test sürecinin tamamında socket, subprocess ve izin dışı dosya girişimi sayaçları **0 / 0 / 0**. Ayrı dört `sys.audit` canary’si, gerçek işlem yapmadan socket, subprocess, dotenv okuma ve QA dışı yazma denemelerinin reddini doğruladı. Guard sayaçları (yerel dosya)
 
 ## Regresyon grupları ve kaynak ölçümü
 
@@ -49,4 +49,4 @@ SEQ-16 için test sürecinin tamamında socket, subprocess ve izin dışı dosya
 - Tepe working set **84,01 MiB**, tepe private commit **69,13 MiB**. Host kullanılabilir RAM açılışta **4,57 GiB**, kapanışta **4,54 GiB**. QA diski son koruma kontrolünde **184,13 GiB** boş.
 - Job Object geri okuması **768 MiB** süreç/job commit, **1** etkin süreç ve **%6,25** host CPU hard cap. Ön kabul **2,5 GiB** host RAM, çalışma rezervi **1,5 GiB**. Watchdog **45 sn** ve örneklemeli **128 MiB** QA denetimi. Son örnek QA ağacı **587 dosya / 40,02 MiB**, hazırlık kayıtları dahil. Ürün motoru için ölçüm sonucu beklemede.
 - Native symlink oluşturan eski PCAP testi allowlist’ten çıkarıldı. Yeni iki mock koşul symlink ve reparse üst dizin kontrolünü kapsar. Dış servis isteyen gerçek motor, DB/stream, canlı API ve RC2 E2E grupları **BLOCKED**. Normalizer regresyonu arşivlenmiş metin çıktıları ve sentetik nesneler okudu. Golden PCAP yalnız koruma hash’inde okundu.
-- İlk fixture-closure önkoşulu, parametrik testin `text` fixture adı izne eklenene kadar yürütmeyi durdurdu. Windows dosya stat uyuşmazlığı ilk hedefli çalışmada yakalandı ve giderildi. Son kabul, ayrı kanıt dosyalarıyla tamamlandı. [Hazırlık fixture kaydı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/prep-fixture-closure.json) · [Windows stat denemesi](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/prep-windows-stat.json)
+- İlk fixture-closure önkoşulu, parametrik testin `text` fixture adı izne eklenene kadar yürütmeyi durdurdu. Windows dosya stat uyuşmazlığı ilk hedefli çalışmada yakalandı ve giderildi. Son kabul, ayrı kanıt dosyalarıyla tamamlandı. Hazırlık fixture kaydı (yerel dosya) · Windows stat denemesi (yerel dosya)
