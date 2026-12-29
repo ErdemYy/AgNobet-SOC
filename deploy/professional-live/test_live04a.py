@@ -206,6 +206,19 @@ def test_direction_parts_add_up_to_the_session_total(cap):
     assert capture.Capture().telemetry(True)["direction"] is None
 
 
+def test_each_measured_second_says_how_much_came_in_and_went_out(cap):
+    at = time.monotonic() - 3
+    see(cap, OWN, PEER, now=at)
+    see(cap, PEER, OWN, now=at)
+    see(cap, PEER, OWN, now=at)
+    view = cap.telemetry(True)
+    second = view["series"][0]
+    way = view["bucketWays"][second["t"]]
+    assert way["inboundBytes"] == 2 * way["outboundBytes"] > 0
+    assert way["inboundBytes"] + way["outboundBytes"] == second["bytes"]
+    assert set(second) == {"t", "packets", "bytes", "offset"}  # version 1 stays as it was
+
+
 def test_exactly_256_addresses_are_a_total_and_the_257th_makes_it_a_lower_bound(cap):
     """The real limit. Full is not the same as refused: only an entry that had to leave makes the
     total unknown."""

@@ -5,7 +5,7 @@ const assert=require('assert/strict'),fs=require('fs'),path=require('path'),{set
 const {chromium}=require(require.resolve('@playwright/test',{paths:[path.resolve(__dirname,'../../apps/web')]}));
 const origin='http://127.0.0.1:47631',out=process.argv[2],before=process.argv[3]==='touch-before';
 const SIZES=[[360,800],[390,844],[820,1180],[1440,900]],LABEL='TEST / OFFLINE · kurgulanmış ortam, gerçek ağ trafiği değil';
-const PAGES=['overview','command-center','live','telemetry','orbital','sensors','detections','incidents','intelligence','ml','model-lab','demo','admin/users','admin/audit','admin/tablet'];
+const PAGES=['overview','command-center','live','live/traffic','live/lab','devices','threats','telemetry','orbital','sensors','detections','incidents','intelligence','ml','model-lab','demo','admin/users','admin/audit','admin/tablet'];
 const PICTURES=new Set(['home','overview','live','sensors','intelligence','ml','demo']);
 const report={before,target:44,shots:0,errors:[],external:0,pages:{},totals:{},taps:{},keyboard:{}};
 const audit=async()=>{
@@ -40,12 +40,14 @@ async function main(){
     const page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(String(e.message).slice(0,160)));return {ctx,page}};
   const first=await open(1440,900,'tr');
   await first.page.goto(origin+'/login');await first.page.getByTestId('login-username').fill('admin');await first.page.getByTestId('login-password').fill(passwords.admin);await first.page.getByTestId('login-password').press('Enter');
-  await first.page.waitForURL(u=>!u.pathname.startsWith('/login'),{timeout:30000});if(first.page.url().includes('/welcome')){await first.page.getByTestId('welcome-later').click();await first.page.waitForURL('**/command-center')}
+  await first.page.waitForURL(u=>!u.pathname.startsWith('/login'),{timeout:30000});if(first.page.url().includes('/welcome')){await first.page.getByTestId('welcome-later').click();await first.page.waitForURL(process.argv[3]==='touch-before'?'**/command-center':'**/live')}
   const cookies=(await first.ctx.cookies()).filter(c=>c.name!=='agnobet-locale');
   const measure=async([width,height],locale)=>{const {ctx,page}=await open(width,height,locale);
     for(const u of ['home',...PAGES]){
       if(u!=='home')await ctx.addCookies(cookies);
       await page.goto(origin+'/'+(u==='home'?'':u));await page.locator('h1').first().waitFor({timeout:15000});await delay(u==='home'?2200:1100);
+      // The heading comes before the data: a page whose controls have not come yet must not pass as measured.
+      await page.locator('main :is(a[href],button,summary,select,input,textarea)').filter({visible:true}).first().waitFor({timeout:15000});
       const states=[[u,await page.evaluate(audit)]];
       if(await page.evaluate(unfold)){await delay(400);states.push([u+'+open',await page.evaluate(audit)])}
       for(const [state,a] of states){report.pages[`${state} ${width}x${height} ${locale}`]=a;
@@ -54,15 +56,18 @@ async function main(){
       if(PICTURES.has(u)&&locale==='tr'&&[390,820].includes(width)){await page.reload();await page.locator('h1').first().waitFor();await delay(1100);const h=Math.min(5000,a.height);await save(`${u}-${width}x${height}.png`,await page.screenshot({fullPage:true,clip:{x:0,y:0,width,height:h}}),width,h)}
     }
     await ctx.close()};
-  // Four windows at a time: the server is one small local process.
-  const jobs=SIZES.flatMap(s=>['tr','en'].map(l=>[s,l]));await Promise.all([0,1,2,3].map(async()=>{for(let j;(j=jobs.shift());)await measure(...j)}));
+  // Four windows at a time: the server is one small local process. TOUCH_WINDOWS=2 when memory is short, and TOUCH_SIZES=360,390
+  // measures only these widths: the four widths may be measured in several short runs, each with every condition below.
+  const only=process.env.TOUCH_SIZES?.split(',').map(Number),sizes=SIZES.filter(s=>!only||only.includes(s[0]));assert(sizes.length===(only??SIZES).length,'an unknown width');report.sizes=sizes.map(s=>s[0]);
+  const jobs=sizes.flatMap(s=>['tr','en'].map(l=>[s,l]));await Promise.all(Array.from({length:Number(process.env.TOUCH_WINDOWS||4)},async()=>{for(let j;(j=jobs.shift());)await measure(...j)}));
 
   // A finger near the edge of the area, and the keyboard. Nothing is saved or started here.
   const {ctx,page}=await open(390,844,'tr');await ctx.addCookies(cookies);
   const edge=async(box,place)=>{const e=page.locator(box).first();await e.scrollIntoViewIfNeeded();const r=await e.evaluate(n=>{(n.closest('label')??n).scrollIntoView({block:'center'});const b=(n.closest('label')??n).getBoundingClientRect();return {x:b.left,y:b.top,w:b.width,h:b.height}});await page.touchscreen.tap(r.x+Math.min(12,r.w/2),place==='top'?r.y+3:r.y+r.h-3)};
-  for(const [u,box] of [['ml','main input[type=checkbox]:enabled'],['live','[data-testid^=ack-]:enabled'],['live','[data-testid=ids-notify]:enabled']]){
-    await page.goto(origin+'/'+u);await page.locator('h1').first().waitFor();await delay(1500);await page.evaluate(unfold);await delay(300);const e=page.locator(box).first(),key=`${u} ${box}`;
-    if(!await e.count()){report.taps[key]='not on the page';continue}
+  // Since MASTER-08 the permission boxes are in the window that the power button opens, and the notice switch is on the threats page.
+  for(const [u,box,opener] of [['ml','main input[type=checkbox]:enabled'],['live','[data-testid^=ack-]:enabled',before?null:'[data-testid=monitor-action]'],[before?'live':'threats','[data-testid=ids-notify]:enabled']]){
+    await page.goto(origin+'/'+u);await page.locator('h1').first().waitFor();await delay(1500);if(opener){await page.locator(opener).click();await delay(700)}await page.evaluate(unfold);await delay(300);const e=page.locator(box).first(),key=`${u} ${box}`;
+    if(!await e.count()){report.taps[key]=opener?false:'not on the page';continue}
     if(box.includes('notify')){report.taps[key]='measured only: it asks the browser for a permission';continue}
     const was=await e.isChecked();await edge(box,'top');const one=await e.isChecked();await edge(box,'bottom');const two=await e.isChecked();report.taps[key]=was!==one&&one!==two;
     await e.focus();await page.keyboard.press('Space');const three=await e.isChecked();await page.keyboard.press('Space');
@@ -76,7 +81,7 @@ async function main(){
   report.shutdown=(await ctx.request.post(origin+'/api/v1/windows/shutdown',{data:{},headers:{'X-CSRF-Token':csrf,Origin:origin}})).status();
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,1));await browser.close();
   console.log(JSON.stringify({totals:report.totals,taps:report.taps,keyboard:report.keyboard,errors:report.errors,external:report.external}).replace(/[^\x20-\x7e]/g,'?'));
-  if(!before){assert.deepEqual([report.errors,report.external],[[],0]);for(const [id,a] of Object.entries(report.pages)){assert.deepEqual([id,a.covered,a.overlap,Math.max(0,a.over)],[id,[],[],0]);if(!id.includes('1440'))assert.deepEqual([id,a.small],[id,[]])}
+  if(!before){assert.deepEqual([report.errors,report.external],[[],0]);for(const [id,a] of Object.entries(report.pages)){assert(a.targets>0,`${id}: no control was measured`);assert.deepEqual([id,a.covered,a.overlap,Math.max(0,a.over)],[id,[],[],0]);if(!id.includes('1440'))assert.deepEqual([id,a.small],[id,[]])}
     for(const v of Object.values(report.taps))assert(v!==false)}
 }
 main().then(()=>process.exit(0),e=>{fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,1));console.log(String(e?.stack??e).slice(0,1800));process.exit(1)});

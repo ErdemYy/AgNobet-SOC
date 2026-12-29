@@ -14,25 +14,25 @@ import { StopButton, StopNotice, stoppingText } from "./stop-control";
 
 const L = {
   tr: {
-    title: "Saldırı Test Laboratuvarı",
-    isolated: "İzole laboratuvar · ağa paket çıkmaz",
-    lead: "Normal trafik senaryosu yalnız olağan istekler üretir; saldırı içermez ve yanlış alarmı denetler. Diğer senaryolar seçilen saldırının trafiğini üretir. Hepsi bu bilgisayarın izole loopback adreslerinde (127.77.0.0/24) kalır; gerçek ağa veya başka cihazlara trafik gitmez. Sonucu Npcap yakalaması ve canlı dedektörler belirler.",
+    title: "Güvenli saldırı denemesi",
+    isolated: "Güvenli deneme · ağa paket çıkmaz",
+    lead: "Normal trafik senaryosu yalnız olağan istekler üretir; saldırı içermez ve yanlış uyarı çıkıp çıkmadığını denetler. Diğer senaryolar seçilen saldırının trafiğini üretir. Hepsi bu bilgisayarın izole loopback adreslerinde (127.77.0.0/24) kalır; gerçek ağa veya başka cihazlara trafik gitmez. Sonucu Npcap izlemesi ve canlı kontroller belirler.",
     sec: "sn", verifying: "Sürüyor", runAll: "Tümünü çalıştır (~6 dk)", stop: "Durdur", run: "Çalıştır", report: "Raporu indir (.md)",
-    scenario: "Senaryo", expected: "Beklenen tespit", result: "Son sonuç", noAlert: "Alarm beklenmez",
+    scenario: "Senaryo", expected: "Beklenen tespit", result: "Son sonuç", noAlert: "Uyarı beklenmez",
     detectedOf: (a: number, b: number) => b ? `Tespit edilen saldırı: ${a}/${b}` : "Saldırı senaryosu çalıştırılmadı", scenarios: "Senaryolar", otherError: "Beklenmeyen hata",
-    falsePositives: (n: number | null) => `Normal trafikte yanlış alarm: ${n ?? "—"}`,
+    falsePositives: (n: number | null) => `Normal trafikte yanlış uyarı: ${n ?? "—"}`,
     notRun: "Çalıştırılmadı", queued: (n: number) => `${n} senaryo sırada`,
     after: (s: number | null) => s == null ? "tespit edildi" : `${s} sn içinde tespit`,
     verdicts: { pass: "Tespit edildi", pass_with_extra: "Tespit edildi + ek sinyal", fail: "Kaçırıldı", error: "Hata", cancelled: "Durduruldu" },
-    clean: "Alarm yok ✓", falseAlarm: (n: number) => `${n} yanlış alarm`,
-    phases: { queued: "Sırada", isolation: "İzolasyon doğrulanıyor", starting_capture: "Laboratuvar yakalaması başlıyor",
+    clean: "Uyarı yok ✓", falseAlarm: (n: number) => `${n} yanlış uyarı`,
+    phases: { queued: "Sırada", isolation: "İzolasyon doğrulanıyor", starting_capture: "Deneme izlemesi başlıyor",
               attacking: "Saldırı trafiği gönderiliyor", normal: "Normal test trafiği oluşturuluyor", evaluating: "Sonuç değerlendiriliyor" },
     analystNote: "Senaryoları yalnız yönetici çalıştırabilir; sonuçlar herkese görünür.",
-    alertsNote: "Tespit edilen her saldırı Alarmlar bölümünde \"İzole laboratuvar\" kaynağıyla da görünür.",
+    alertsNote: "Tespit edilen her saldırı Uyarılar bölümünde \"Güvenli deneme\" kaynağıyla da görünür.",
     errors: { attack_lab_busy: "Bir test zaten çalışıyor.", capture_busy: "Önce çalışan canlı izlemeyi durdurun.",
-              lab_capture_blocked: "Lab yakalaması kullanılamıyor (Npcap loopback doğrulanmadı).",
-              lab_not_isolated: "Lab ağının yalnız loopback'te olduğu doğrulanamadı; trafik gönderilmedi.",
-              lab_capture_not_running: "Lab yakalaması başlamadı.",
+              lab_capture_blocked: "Deneme izlemesi kullanılamıyor (Npcap loopback doğrulanmadı).",
+              lab_not_isolated: "Deneme ağının yalnız loopback'te olduğu doğrulanamadı; trafik gönderilmedi.",
+              lab_capture_not_running: "Deneme izlemesi başlamadı.",
               owner_session_ended: "Testi başlatan yönetici oturumu kapandı; kalan senaryolar çalıştırılmadı.",
               lab_budget_exceeded: "Test başlatılmadı: en az 10 GB boş disk gerekir. Yer yeterliyse test kayıtları sınırına ulaşmıştır.",
               preregistration_unavailable: "Ön kayıt doğrulanamadı; test başlatılmadı.",
@@ -40,8 +40,8 @@ const L = {
   },
   en: {
     title: "Attack Test Lab",
-    isolated: "Isolated lab · no packet leaves",
-    lead: "The normal traffic scenario generates ordinary requests only; it contains no attack and checks for false alarms. Every other scenario generates the traffic of the attack it names. All of it stays on this computer's isolated loopback addresses (127.77.0.0/24); nothing goes to the real network or other devices. The Npcap capture and the live detectors give the result.",
+    isolated: "Safe test · no packet leaves",
+    lead: "The normal traffic scenario generates ordinary requests only; it contains no attack and checks for false alarms. Every other scenario generates the traffic of the attack it names. All of it stays on this computer's isolated loopback addresses (127.77.0.0/24); nothing goes to the real network or other devices. The Npcap capture and the live checks give the result.",
     sec: "s", verifying: "In progress", runAll: "Run all (~6 min)", stop: "Stop", run: "Run", report: "Download report (.md)",
     scenario: "Scenario", expected: "Expected detection", result: "Last result", noAlert: "No alert expected",
     detectedOf: (a: number, b: number) => b ? `Attacks detected: ${a}/${b}` : "No attack scenario was run", scenarios: "Scenarios", otherError: "Unexpected error",
@@ -50,14 +50,14 @@ const L = {
     after: (s: number | null) => s == null ? "detected" : `detected within ${s} s`,
     verdicts: { pass: "Detected", pass_with_extra: "Detected + extra signal", fail: "Missed", error: "Error", cancelled: "Stopped" },
     clean: "No alert ✓", falseAlarm: (n: number) => `${n} false alarm(s)`,
-    phases: { queued: "Queued", isolation: "Verifying isolation", starting_capture: "Starting lab capture",
+    phases: { queued: "Queued", isolation: "Verifying isolation", starting_capture: "Starting test capture",
               attacking: "Sending attack traffic", normal: "Generating normal test traffic", evaluating: "Evaluating" },
     analystNote: "Only an administrator can run scenarios; results are visible to everyone.",
-    alertsNote: "Every detected attack also appears in the Alerts section with the \"Isolated lab\" source.",
+    alertsNote: "Every detected attack also appears in the Alerts section with the \"Safe test\" source.",
     errors: { attack_lab_busy: "A test is already running.", capture_busy: "Stop the running live monitoring first.",
-              lab_capture_blocked: "Lab capture is unavailable (Npcap loopback not verified).",
-              lab_not_isolated: "Could not prove the lab network stays on loopback; no traffic was sent.",
-              lab_capture_not_running: "The lab capture did not start.",
+              lab_capture_blocked: "Test capture is unavailable (Npcap loopback not verified).",
+              lab_not_isolated: "Could not prove the test network stays on loopback; no traffic was sent.",
+              lab_capture_not_running: "The test capture did not start.",
               owner_session_ended: "The administrator session that started the test ended; the remaining scenarios were not run.",
               lab_budget_exceeded: "The test was not started: it needs at least 10 GB of free disk space. If there is enough, the limit of stored test runs was reached.",
               preregistration_unavailable: "The preregistration could not be verified; the test was not started.",
@@ -129,15 +129,15 @@ export function AttackLab({ locale }: { locale: Locale }) {
     </Notice>}
     {!compact && <StopNotice stop={stop} known={active !== null} locale={locale} testId="attack-lab-stop-note" />}
     {error && <Notice tone="danger" live>{error}</Notice>}
-    {/* On phones and tablets a starting test folds the list away; it can be opened again. The end brings the choice back. */}
-    <Fold key={compact && running ? "test" : "list"} {...(compact && running ? {} : { anchor: "lab" })} title={t.scenarios} aside={status.scenarios.length} open={!!running && !compact} testId="attack-lab-scenarios">
-    <p className="text-sm text-muted">{t.lead}</p>
     <div className="flex flex-wrap gap-2">
       {isAdmin && !running && <Button variant="primary" loading={busy} data-testid="attack-lab-run-all"
         onClick={() => void run(status.scenarios.map(x => x.id))}>{t.runAll}</Button>}
-      <Button disabled={!s.run} onClick={download} data-testid="attack-lab-report">{t.report}</Button>
+      {!!s.run && <Button onClick={download} data-testid="attack-lab-report">{t.report}</Button>}
     </div>
-    {!isAdmin && <p className="text-xs text-muted">{t.analystNote}</p>}
+    {!isAdmin && <p className="ak-fine">{t.analystNote}</p>}
+    {/* On phones and tablets a starting test folds the list away; it can be opened again. The end brings the choice back. */}
+    <Fold key={compact && running ? "test" : "list"} {...(compact && running ? {} : { anchor: "lab" })} title={t.scenarios} aside={status.scenarios.length} open={!!running && !compact} testId="attack-lab-scenarios">
+    <p className="text-sm text-muted">{t.lead}</p>
 
     <div className="overflow-x-auto">
       <table className="w-full text-sm" data-testid="attack-lab-table">

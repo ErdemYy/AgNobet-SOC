@@ -68,6 +68,21 @@ describe("shared live feed", () => {
     expect(Source.open).toHaveLength(1);
   });
 
+  it("a page that was frozen while hidden does not bring its old numbers back as current", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("EventSource", Source);
+    let answers = true;
+    render(<User id="a" request={(async () => (answers ? { ok: true, data: SNAPSHOT_IDLE } : new Promise(() => {}))) as never} />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    expect(screen.getByTestId("a")).toHaveAttribute("data-snap", "true");
+    hide(true);
+    vi.setSystemTime(Date.now() + 600_000);   // ten minutes pass, but no timer of the page runs
+    answers = false;
+    await act(async () => { hide(false); });
+    expect(screen.getByTestId("a")).toHaveAttribute("data-snap", "false");
+    expect(screen.getByTestId("a")).toHaveAttribute("data-state", "connecting");
+  });
+
   it("polls at once when the stream is refused, drops the snapshot when polling fails and counts the recovery", async () => {
     vi.useFakeTimers();
     vi.stubGlobal("EventSource", Source);

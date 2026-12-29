@@ -1,0 +1,72 @@
+/* The network map (components/devices/device-map.tsx). Only measured traffic moves here. */
+.nm { position: relative; overflow: hidden; border: 1px solid var(--sf-line); border-radius: var(--r-panel); background: radial-gradient(60% 70% at 50% 46%, rgb(40 78 128 / .26), transparent 72%), linear-gradient(180deg, #0f1729, #0a101e); box-shadow: var(--sf-edge), var(--sf-lift); }
+.nm-stage { position: relative; height: clamp(440px, 68vh, 760px); overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; background-image: radial-gradient(rgb(165 187 220 / .09) 1px, transparent 1.3px); background-size: 26px 26px; mask-image: radial-gradient(120% 120% at 50% 50%, #000 62%, rgb(0 0 0 / .35)); }
+.nm-stage[data-dragging] { cursor: grabbing; }
+.nm-layer { position: absolute; top: 0; left: 0; width: 0; height: 0; transform-origin: 0 0; transition: transform .62s var(--ak-ease); will-change: transform; }
+.nm-stage[data-dragging] .nm-layer { transition: none; }
+.nm-ground { position: absolute; width: 1px; height: 1px; overflow: visible; }
+.nm-ground ellipse { fill: none; stroke: rgb(165 187 220 / .075); }
+.nm-sector { fill: none; stroke: rgb(116 182 255 / .26); stroke-width: 1.5; stroke-linecap: round; }
+.nm-line { fill: none; stroke: rgb(133 168 216 / .3); stroke-width: 1.2; transition: d .62s var(--ak-ease), stroke .2s, opacity .2s; }
+.nm [data-live] .nm-line { stroke: rgb(79 232 216 / .42); }
+.nm [data-chosen] .nm-line { stroke: var(--color-primary); stroke-width: 2; }
+.nm-light { fill: none; stroke: var(--color-primary); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 5 95; stroke-dashoffset: 5; filter: drop-shadow(0 0 5px rgb(79 232 216 / .9)); transition: d .62s var(--ak-ease); animation: nm-in 3s linear infinite; }
+.nm-light[data-way=out] { stroke: var(--ak-blue); filter: drop-shadow(0 0 5px rgb(116 182 255 / .9)); animation-name: nm-out; }
+@keyframes nm-in { from { stroke-dashoffset: -95; } to { stroke-dashoffset: 5; } }
+@keyframes nm-out { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -95; } }
+.nm-glow { fill: none; stroke: var(--color-primary); stroke-width: 2.4; animation: nm-glow 2.6s ease-in-out infinite; }
+@keyframes nm-glow { 50% { opacity: .25; } }
+.nm[data-still] :is(.nm-light, .nm-glow) { animation: none; stroke-dasharray: none; stroke-width: 1.8; opacity: .55; filter: none; }
+.nm [data-dim] { opacity: .22; }
+.nm-self { position: absolute; left: -39px; top: -39px; display: grid; justify-items: center; gap: 8px; width: 78px; }
+.nm-self > span { position: relative; display: grid; place-items: center; width: 78px; height: 78px; border: 1px solid rgb(79 232 216 / .7); border-radius: 50%; background: radial-gradient(circle at 50% 30%, #1a3950, #0c1628 75%); color: var(--color-primary); box-shadow: 0 0 0 10px rgb(79 232 216 / .05), 0 0 44px rgb(79 232 216 / .22); }
+.nm-self strong { padding: 1px 9px; border-radius: 99px; background: rgb(9 14 26 / .85); font: 500 14px/1.5 var(--font-sans); color: var(--color-fg); white-space: nowrap; }
+.nm li { position: absolute; top: 0; left: 0; width: 0; height: 0; transition: transform .62s var(--ak-ease); animation: nm-come .4s ease-out backwards; }
+@keyframes nm-come { from { opacity: 0; } }
+.nm-mark { position: absolute; top: -26px; left: -56px; display: grid; justify-items: center; gap: 5px; width: 112px; min-height: 52px; padding: 0; color: var(--cc-text-2); font-size: 13.5px; transition: color .15s, opacity .25s; }
+.nm-icon { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #33466a; border-radius: 50%; background: linear-gradient(180deg, #17233d, #0e1729); box-shadow: inset 0 1px 0 rgb(198 218 250 / .08), 0 10px 24px -10px #000; transition: border-color .2s, background .2s, color .2s, transform .25s var(--ak-ease), box-shadow .25s; }
+.nm-mark:is([data-state=connected_confirmed], [data-state=observed_recently]) .nm-icon { color: #dbe8fb; border-color: #47629a; }
+.nm-mark[data-state=historical] .nm-icon { border-style: dashed; }
+.nm-icon .ak-device-mark { position: absolute; right: 0; bottom: 1px; width: 12px; height: 12px; background-color: #0d1526; box-shadow: 0 0 0 3px #0d1526; }
+.nm-icon .ak-device-mark:is([data-state=connected_confirmed], [data-state=observed_recently]) { background-color: var(--color-primary); }
+.nm-name { display: block; max-width: var(--label); padding: 0 7px; overflow: hidden; border-radius: 99px; background: rgb(9 14 26 / .72); line-height: 20px; text-align: center; text-overflow: ellipsis; white-space: nowrap; transition: opacity .2s; }
+.nm-name small { display: block; font-size: 12px; line-height: 15px; color: var(--color-muted); }
+.nm-stage:not([data-names]) .nm-mark:not([data-kind=group], [data-kind=internet], [aria-pressed=true], :hover, :focus-visible) .nm-name { opacity: 0; }
+.nm-mark .ak-tag { position: absolute; top: -9px; margin: 0; background: #0f2c3b; }
+.nm-mark:hover, .nm-mark[aria-pressed=true] { z-index: 2; color: #fff; }
+.nm-mark:hover .nm-icon { border-color: #86a5d6; transform: scale(1.06); }
+.nm-mark[data-fresh] .nm-icon { border-color: var(--color-primary); }
+.nm-mark[aria-pressed=true] .nm-icon { border-color: var(--color-primary); background: #113245; color: var(--color-primary); box-shadow: 0 0 0 6px rgb(79 232 216 / .1), 0 0 34px rgb(79 232 216 / .28); }
+.cc-app .nm-mark:focus-visible { outline: 0; } .nm-mark:focus-visible .nm-icon { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+.nm-mark[data-kind=group] { top: -33px; } .nm-mark[data-kind=group] .nm-icon { width: 66px; height: 66px; border-color: #3c557f; font: 300 24px var(--font-display); font-variant-numeric: tabular-nums; color: var(--color-fg); box-shadow: 0 0 0 7px rgb(116 182 255 / .055), inset 0 1px 0 rgb(198 218 250 / .08); }
+.nm-mark[data-kind=group] .nm-name { max-width: 124px; }
+.nm-mark[data-kind=internet] { top: -32px; } .nm-mark[data-kind=internet] .nm-icon { width: 64px; height: 64px; border-color: rgb(116 182 255 / .5); background: radial-gradient(circle at 50% 30%, #1b3560, #0d1629 78%); color: #b6d6ff; }
+.nm-mark[data-kind=internet] .nm-name { border-radius: 12px; font-size: 14px; color: var(--color-fg); }
+.nm-mark[data-kind=endpoint] { top: -19px; } .nm-mark[data-kind=endpoint] .nm-icon { width: 38px; height: 38px; color: #b6d6ff; } .nm-mark[data-kind=endpoint] .nm-name { border-radius: 10px; }
+.nm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 12px 14px; border-bottom: 1px solid var(--sf-line); }
+.nm-body { position: relative; min-height: 0; }
+.nm-view { display: flex; flex-shrink: 0; align-items: center; gap: 10px 14px; }
+.nm-groups { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.cc-app .nm-groups button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px 0 10px; border: 1px solid var(--sf-line); border-radius: 99px; background: rgb(15 23 41 / .88); font-size: 13.5px; color: var(--color-muted); transition: color .15s, border-color .15s; }
+.cc-app .nm-groups button:hover { color: var(--color-fg); } .cc-app .nm-groups button[aria-pressed=true] { background: #17233d; font-weight: 400; border-color: rgb(116 182 255 / .36); color: var(--color-fg); }
+.nm-groups b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ak-blue); }
+.nm-tools { position: absolute; right: 14px; top: 14px; display: grid; overflow: hidden; border: 1px solid var(--sf-line); border-radius: 14px; background: rgb(15 23 41 / .92); transition: right .4s var(--ak-ease); }
+.nm-tools button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--cc-text-2); } .nm-tools button + button { border-top: 1px solid var(--sf-line); }
+.nm-tools button:hover:not(:disabled) { background: var(--cc-hover); color: var(--color-fg); } .nm-tools button:disabled { opacity: .35; cursor: default; }
+.nm:has(> .nm-panel) .nm-tools { right: calc(min(400px, 42%) + 12px); }
+.nm-panel { position: absolute; inset: 14px 14px 14px auto; z-index: 3; width: calc(min(400px, 42%) - 14px); overflow-y: auto; padding: 20px 22px; border: 1px solid var(--sf-line); border-radius: 16px; background: rgb(17 26 46 / .97); box-shadow: 0 30px 70px -20px #000; animation: nm-panel .34s var(--ak-ease); scrollbar-width: thin; scrollbar-color: #2b3d62 transparent; }
+@keyframes nm-panel { from { opacity: 0; transform: translateX(18px); } }
+.nm-hint { position: absolute; bottom: 12px; left: 50%; padding: 4px 13px; border-radius: 99px; background: rgb(15 23 41 / .9); font-size: 13px; color: var(--color-muted); transform: translateX(-50%); pointer-events: none; }
+.nm figcaption { display: flex; flex-wrap: wrap; gap: 5px 22px; padding: 12px 18px 14px; border-top: 1px solid var(--sf-line); font-size: 13.5px; color: var(--color-muted); }
+.nm figcaption span { display: inline-flex; align-items: center; gap: 8px; } .nm figcaption p { flex: 1 1 320px; }
+.nm figcaption i { width: 22px; height: 2px; border-radius: 2px; background: rgb(133 168 216 / .55); }
+.nm figcaption i[data-way] { height: 3px; background: linear-gradient(90deg, transparent, var(--color-primary)); } .nm figcaption i[data-way=out] { background: linear-gradient(90deg, transparent, var(--ak-blue)); }
+.nm[data-full] { position: fixed; inset: 0; z-index: 48; display: flex; flex-direction: column; border: 0; border-radius: 0; } .nm[data-full] .nm-body { flex: 1; } .nm[data-full] .nm-stage { height: 100%; }
+@media (max-width: 767px) {
+  .nm-stage { height: clamp(400px, 60vh, 560px); }
+  .nm-head { flex-direction: column-reverse; align-items: stretch; } .nm-groups { flex-wrap: nowrap; margin: 0 -14px; padding: 0 14px; overflow-x: auto; scrollbar-width: none; } .cc-app .nm-groups button { flex-shrink: 0; min-height: 44px; }
+  .cc-app .nm-view .ak-segment { flex-wrap: nowrap; } .nm-view .ak-filter { flex: 1; } .nm-view { justify-content: space-between; }
+  .nm-tools { position: static; display: flex; justify-content: center; border-width: 1px 0 0; border-radius: 0; } .nm-tools button + button { border-top: 0; } .nm-tools button { width: 25%; height: 48px; }
+  .nm[data-full] { z-index: 60; } .nm[data-full] .nm-body { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .nm[data-full] figcaption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nm :is(.nm-light, .nm-glow) { animation: none; } }

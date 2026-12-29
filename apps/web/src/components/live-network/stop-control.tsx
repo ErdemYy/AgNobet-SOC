@@ -38,6 +38,7 @@ export function StopNotice({ stop, known, locale, testId, stopped }: {
   const t = L[locale];
   const phase = stop.phase === "stopping" && !known ? "lost" : stop.phase;
   if (phase === "idle") return null;
-  const text = phase === "stopping" ? `${t.stopping} ${t.waiting}` : phase === "stopped" ? stopped ?? t.stopped : t[phase];
+  const text = phase === "stopping" ? `${t.stopping} ${t.waiting}` : phase === "stopped" ? stopped ?? t.stopped
+    : t[phase];
   return <Notice tone={phase === "stopping" || phase === "stopped" ? "info" : "warning"} live><span data-testid={testId} data-phase={phase} data-code={phase === "refused" ? stop.code : undefined}>{text}</span></Notice>;
 }

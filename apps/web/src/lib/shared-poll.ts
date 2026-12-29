@@ -85,5 +85,10 @@ export function sharedPoll<T>(read: (request: RequestFn, signal: AbortSignal) =>
     useEffect(() => (enabled ? join(request) : undefined), [request, enabled]);
     return enabled ? shown : EMPTY;
   }
-  return { usePoll, refresh };
+  /** The answer that some component already keeps current; asks for nothing itself. */
+  const usePassive = (): Poll<T> => {
+    const shown = useSyncExternalStore(subscribe, () => value, () => EMPTY as Poll<T>);
+    return users > 0 ? shown : EMPTY;
+  };
+  return { usePoll, usePassive, refresh };
 }

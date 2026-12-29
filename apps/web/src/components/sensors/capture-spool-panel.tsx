@@ -13,7 +13,7 @@ import { MetricCard } from "../ui/soc";
 import type { SensorLabels } from "./sensor-status";
 
 type State = { status: "loading" } | { status: "ready"; spool: SpoolStatus; engines: EnginesStatus } | { status: "error" };
-const ENGINE_TONE = { ready: "success", unavailable: "muted", blocked: "warning" } as const;
+const ENGINE_TONE = { ready: "success", unavailable: "muted", blocked: "warning", unknown: "warning" } as const;
 
 /** Read-only status of the consented capture pipeline. It has no controls: nothing here starts a capture. */
 export function CaptureSpoolPanel({ labels, never, locale }: { labels: SensorLabels; never: string; locale: string }) {

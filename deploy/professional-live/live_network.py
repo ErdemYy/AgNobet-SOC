@@ -7,8 +7,8 @@ What this module adds on top of the existing single capture (``capture.Capture``
   ``isolated_lab`` (the Npcap loopback lab, source ``lab_live``) and ``recorded_demo`` (earlier recorded engine
   analyses, served by Demo Studio and never by this module). ``idle`` means nothing is being observed.
 * **Physical adapter gates, all fail-closed and all evaluated before any consent token is spent:** an explicitly
-  selected, ready physical adapter from the latest explicit refresh; a network that Windows reports as *Private*
-  with a readable identity (a domain / campus network or an unknown network is refused); a written, expiring
+  selected, ready physical adapter from the latest explicit refresh; a network with a Windows
+  profile and a readable identity (an unknown network is refused); a written, expiring
   network authorization bound to that adapter *and* that network identity (another network, e.g. a school or
   campus Wi-Fi, no longer matches); Npcap preflight PASS (AdminOnly); a separate single-use capture consent; and
   the product switch ``PHYSICAL_LIVE_ACCEPTED``. The switch is False until the separate, user-approved physical
@@ -141,6 +141,23 @@ def network_identity(raw: dict | None, guid: str, key: bytes | None) -> dict:
         material = json.dumps([guid.upper(), name, gateway.upper(), prefixes], ensure_ascii=False).encode()
         fingerprint = hmac.new(key, material, hashlib.sha256).hexdigest()[:32]
     return {"category": category, "fingerprint": fingerprint}
+
+
+def gateway_tag(key: bytes | None, mac) -> str | None:
+    """A keyed tag of the gateway's hardware address: enough to recognise it, not to read it."""
+    digits = mac.replace("-", "").replace(":", "").strip().upper() if isinstance(mac, str) else ""
+    if not key or len(digits) != 12 or digits in ("0" * 12, "F" * 12):
+        return None
+    return hmac.new(key, b"gateway|" + digits.encode(), hashlib.sha256).hexdigest()
+
+
+def reduce_network(adapter: dict, key: bytes | None) -> dict:
+    """The raw network facts of a discovery stop here. What stays: the identity, the adapter's own
+    prefixes (in memory, beside its own addresses) and a keyed tag of its gateway."""
+    raw = adapter.get("network") or {}
+    return adapter | {"network": network_identity(raw, adapter["id"], key),
+                      "prefixes": network_prefixes(raw.get("prefixes")),
+                      "gatewayTag": gateway_tag(key, raw.get("gatewayMac"))}
 
 
 def address_class(ip) -> str:
@@ -525,6 +542,7 @@ class LiveNetworkStudio:
         self.rate = RateLimiter()
         self._engines = (None, -1e18)
         self._engines_busy = threading.Lock()
+        self._engines_read = threading.Lock()
 
     def engines(self) -> dict:
         cached, at = self._engines
@@ -533,9 +551,16 @@ class LiveNetworkStudio:
             return cached
         if cached is not None and age < 2 * ENGINE_HEALTH_TTL_S:
             if self._engines_busy.acquire(blocking=False):
-                threading.Thread(target=self._refresh_engines, daemon=True).start()
+                try:
+                    threading.Thread(target=self._refresh_engines, daemon=True).start()
+                except RuntimeError:  # no memory for a thread: the next asker tries again
+                    self._engines_busy.release()
             return cached
-        return self._read_engines()
+        with self._engines_read:  # pages that ask together share one look
+            cached, at = self._engines
+            if cached is not None and time.monotonic() - at < ENGINE_HEALTH_TTL_S:
+                return cached
+            return self._read_engines()
 
     def _refresh_engines(self):
         try:
@@ -547,7 +572,7 @@ class LiveNetworkStudio:
         now = time.monotonic()
         try:
             value = self.engines_health().get("engines", {})
-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        except (OSError, ValueError, RuntimeError, MemoryError, subprocess.SubprocessError):
             value = {name: {"state": "unknown", "live": "blocked"} for name in ("suricata", "zeek")}
         self._engines = (value, now)
         return value
@@ -593,9 +618,10 @@ class LiveNetworkStudio:
         view = self._render(role, status, telemetry)
         # runtime-v2 only. Timestamp is the first captured packet in the processing bucket.
         if "bucketTimes" in telemetry:
-            times = telemetry["bucketTimes"]
-            view["traffic"]["series"] = [row | {"measuredAt": times[row["t"]]}
-                                         for row in telemetry["series"] if row["t"] in times]
+            times, ways = telemetry["bucketTimes"], telemetry["bucketWays"]
+            view["traffic"]["series"] = [
+                row | {"measuredAt": times[row["t"]]} | ways[row["t"]]
+                for row in telemetry["series"] if row["t"] in times]
             # Last completed second. The capture ran through every second up to it, so a second without a row is a
             # measured zero (no packet reached the sensor), not a missing reading.
             view["traffic"]["seriesThrough"] = telemetry["seriesThrough"]
@@ -729,5 +755,6 @@ class LiveNetworkStudio:
 
 __all__ = ["CONTRACT", "LiveNetworkStudio", "MODES", "NetworkAuthorizationStore", "PHYSICAL_LIVE_ACCEPTED",
            "PHYSICAL_PURPOSE", "RateLimiter", "SCHEMA_VERSION", "StreamSlots", "address_class", "lab_decision",
+           "gateway_tag", "reduce_network",
            "load_key", "network_identity", "network_prefixes", "physical_decision", "running_physical_check",
            "PhysicalLiveSetting", "redact_dns_content", "ATTESTATIONS", "SETTING_ACKNOWLEDGEMENTS", "STOP_REASONS"]

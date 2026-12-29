@@ -163,7 +163,7 @@ describe("TelemetryView states", () => {
 
     const source = screen.getByTestId("source-status");
     expect(source).toHaveAttribute("data-state", "connected");
-    expect(screen.getByTestId("source-mode")).toHaveTextContent("Çevrimdışı PCAP analizi");
+    expect(screen.getByTestId("source-mode")).toHaveTextContent("Kayıt dosyası analizi");
 
     const run = screen.getByTestId("last-run");
     expect(within(run).getByTestId("run-pcap-name")).toHaveTextContent(RUN.pcap_name);
@@ -177,8 +177,8 @@ describe("TelemetryView states", () => {
     expect(screen.getByTestId("count-suricata")).toHaveTextContent("13");
     expect(screen.getByTestId("count-ids_alert")).toHaveTextContent("1");
 
-    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("Laboratuvar / PCAP Kaydı");
-    expect(screen.getByTestId("provenance-note")).toHaveTextContent("sentetik laboratuvar trafiğinin");
+    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("Deneme / Paket kaydı");
+    expect(screen.getByTestId("provenance-note")).toHaveTextContent("sentetik deneme trafiğinin");
     expect(screen.getAllByTestId("event-row")).toHaveLength(2);
     expect(screen.getByTestId("event-alert-signature")).toHaveTextContent(EVENT_ALERT.alert_signature!);
     expect(screen.getByTestId("events-count")).toHaveTextContent("2");
@@ -202,7 +202,7 @@ describe("TelemetryView states", () => {
     mockApi(readyRoutes());
     ui(en.telemetry);
     await waitFor(() => expect(state()).toHaveAttribute("data-state", "ready"));
-    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("Lab / PCAP Recording");
+    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("Test / PCAP Recording");
   });
 });
 
@@ -330,7 +330,7 @@ describe("TelemetryView detail drawer", () => {
     expect(screen.getByTestId("detail-source")).toHaveTextContent("8.0.8");
     expect(screen.getByTestId("detail-attributes")).toHaveTextContent("alert.signature_id");
     expect(screen.getByTestId("detail-attributes")).toHaveTextContent("9000001");
-    expect(screen.getByTestId("detail-provenance")).toHaveTextContent("Laboratuvar / PCAP Kaydı");
+    expect(screen.getByTestId("detail-provenance")).toHaveTextContent("Deneme / Paket kaydı");
     expect(screen.getByTestId("detail-provenance-fields")).toHaveTextContent("suricata-offline");
 
     fireEvent.keyDown(document, { key: "Escape" });

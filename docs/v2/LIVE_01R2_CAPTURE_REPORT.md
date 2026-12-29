@@ -14,7 +14,7 @@ Yalnız `physical_live_monitoring`, yerel IPv4/IPv6 filtresi, promiscuous kapal�
 
 ## Ayrı denemeler
 
-1. **12:02:30 UTC · erken duruş.** Geçici doğrulama betiği normal `starting` aşamasını bitiş saydı ve 0,1 saniyede durdurdu. 0 paket işlendi. Bu sonuç ağ sessizliği kanıtı değildir. İzinler iptal edildi ve profil silindi. [İlk kayıt](LIVE_01R2_ATTEMPT_01.json) · Kapanış *(görsel yerel arşivde)*.
+1. **12:02:30 UTC · erken duruş.** Geçici doğrulama betiği normal `starting` aşamasını bitiş saydı ve 0,1 saniyede durdurdu. 0 paket işlendi. Bu sonuç ağ sessizliği kanıtı değildir. İzinler iptal edildi ve profil silindi. [İlk kayıt](LIVE_01R2_ATTEMPT_01.json) · Kapanış (yalnız yerelde).
 2. **12:05:13.138–12:05:43.252 UTC · planlı duruş.** Kullanıcı yeni bir denemeyi ayrıca onayladı. Geçici betik başlangıcı en çok beş saniye bekleyecek şekilde düzeltildi. Yedi durum geçişi kontrol edildi. Ürün kodu değişmedi. Tek kullanımlık izin 12:05:09.144 UTC'de oluşturuldu ve 59 saniye verildi. Ek zamanlayıcı izin sonundan dokuz saniye önce durdurmaya ayarlandı. Planlı durdurma daha erken gerçekleşti. Aşağıdaki ölçümler yalnız ikinci denemeye aittir.
 
 ## Trafik ve ölçüm kalitesi
@@ -43,7 +43,7 @@ Protokoller ve saniyelik seri kapanış toplamlarıyla eşleşti. Seride 27. san
 
 İki sayfanın her birinde SSE üzerinden 1 başlangıç, 28 çalışma ve 4 kapanış güncellemesi görüldü. En uzun aralık Canlı Trafik'te 1,847 sn, Komuta Merkezi'nde 1,845 sn. Her ikisinde de son sayaç 7.379 oldu. Canlı Trafik paket göstergesinde 28 farklı değer okundu. Sayfa hatası görülmedi. HTTP anlık görüntü medyanı 10 ms, en yüksek 784 ms. Ekrana çizim gecikmesi ayrıca ölçülmedi.
 
-**Grafik saati hatası.** Trafik grafiğinde *(görsel yerel arşivde)* 00:31 civarı etiketler varken sensör *(görsel yerel arşivde)* yerel saati 15:05 olarak gösteriyor. [Yakalama serisi](../../deploy/professional-live/capture.py) monoton saniye üretiyor. [Grafik](../../apps/web/src/components/command-center/panels.tsx) bu değeri Unix zamanı gibi biçimlendiriyor. Rapor UTC oturum kayıtlarını kullanır.
+**Grafik saati hatası.** Trafik grafiğinde (yalnız yerelde) 00:31 civarı etiketler varken sensör (yalnız yerelde) yerel saati 15:05 olarak gösteriyor. [Yakalama serisi](../../deploy/professional-live/capture.py) monoton saniye üretiyor. [Grafik](../../apps/web/src/components/command-center/panels.tsx) bu değeri Unix zamanı gibi biçimlendiriyor. Rapor UTC oturum kayıtlarını kullanır.
 
 Windows'ta psutil ile başlatıcı ve altındaki Python, Node ve dumpcap süreçleri yaklaşık 0,46 sn aralıkla örneklendi. Tarayıcı hariç 65 örnekte mantıksal işlemci sayısına bölünmüş CPU ortalaması %0,597, tepe %2,514. Toplam çalışma kümesi ortalama 146,12 MiB, tepe 149,12 MiB. Paylaşılan bellek birden fazla sayılabilir.
 
@@ -64,7 +64,7 @@ Yakalama izni ve ağ yetkisi iptal edildi. Fiziksel izleme kapatıldı. Yönetic
 
 ## Anonim kanıtlar
 
-Canlı özet *(görsel yerel arşivde)* · Protokoller *(görsel yerel arşivde)* · Topoloji *(görsel yerel arşivde)* · Tehditler *(görsel yerel arşivde)* · Kapanış *(görsel yerel arşivde)*. Canlı görüntüler ara örneklerdir.
+Canlı özet (yalnız yerelde) · Protokoller (yalnız yerelde) · Topoloji (yalnız yerelde) · Tehditler (yalnız yerelde) · Kapanış (yalnız yerelde). Canlı görüntüler ara örneklerdir.
 
 - [Deneme 1](LIVE_01R2_ATTEMPT_01.json) SHA-256 `bd75a76fafa91ceb963ecd15ecd0cae8f82bc098b96e0b884db77a67ca873364`
-- Deneme 2 *(yerel arşivde)* SHA-256 `8041c127788b59bd681e3bc8521240c19182ba0422e819f4866a3f7fa79f24fc`
+- Deneme 2 SHA-256 `8041c127788b59bd681e3bc8521240c19182ba0422e819f4866a3f7fa79f24fc`

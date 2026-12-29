@@ -28,7 +28,7 @@ async function main(){
     const page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(String(e.message).slice(0,160)));return {ctx,page}};
   const first=await open(1440,900,'tr');
   await first.page.goto(origin+'/login');await first.page.getByTestId('login-username').fill('admin');await first.page.getByTestId('login-password').fill(passwords.admin);await first.page.getByTestId('login-password').press('Enter');
-  await first.page.waitForURL(u=>!u.pathname.startsWith('/login'),{timeout:30000});if(first.page.url().includes('/welcome')){await first.page.getByTestId('welcome-later').click();await first.page.waitForURL('**/command-center')}
+  await first.page.waitForURL(u=>!u.pathname.startsWith('/login'),{timeout:30000});if(first.page.url().includes('/welcome')){await first.page.getByTestId('welcome-later').click();await first.page.waitForURL(before?'**/command-center':'**/live')}
   cookies=(await first.ctx.cookies()).filter(c=>c.name!=='agnobet-locale');
   const alerts=async()=>JSON.stringify(await first.page.evaluate(async()=>{const r=await fetch('/api/v1/windows/unified/summary');return {status:r.status,body:r.ok?await r.json():null}}));
   const quiet=await alerts();

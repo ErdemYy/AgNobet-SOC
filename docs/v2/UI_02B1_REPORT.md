@@ -4,7 +4,7 @@
 
 Arayüz üç soruyu ilk satırda yanıtlıyor: izleme çalışıyor mu, tehdit var mı, açık olay var mı? 17 bulgunun 14'ü kapandı, ikisi kısmen kapandı, sürüm değişikliği planlandı. Tespit motoru, eşikler ve alarm politikası değişmedi.
 
-[Önce ve sonra](UI_02B1_VISUAL_COMPARISON.md) · [Testler](UI_02B1_TEST_REPORT.md) · [Ekran boyutları](UI_02B1_RESPONSIVE_REPORT.md) · Görüntüler *(görsel yerel arşivde)*
+[Önce ve sonra](UI_02B1_VISUAL_COMPARISON.md) · [Testler](UI_02B1_TEST_REPORT.md) · [Ekran boyutları](UI_02B1_RESPONSIVE_REPORT.md) · Görüntüler (yalnız yerelde)
 
 ## Ne değişti
 

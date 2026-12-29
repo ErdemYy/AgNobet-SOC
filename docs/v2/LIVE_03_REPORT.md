@@ -70,4 +70,4 @@ Olası neden: Son paketin zaman damgası ölçüm anından milisaniyeler ileride
 
 ## Belgeler
 
-[Dedektörler](LIVE_03_DETECTOR_HEALTH.md) · [Performans](LIVE_03_PERFORMANCE.md) · [Gizlilik](LIVE_03_PRIVACY_REPORT.md) · [Arayüz](LIVE_03_UI_VALIDATION.md) · [Ölçümler](LIVE_03_METRICS.json) · Toplu görsel *(görsel yerel arşivde)*
+[Dedektörler](LIVE_03_DETECTOR_HEALTH.md) · [Performans](LIVE_03_PERFORMANCE.md) · [Gizlilik](LIVE_03_PRIVACY_REPORT.md) · [Arayüz](LIVE_03_UI_VALIDATION.md) · [Ölçümler](LIVE_03_METRICS.json) · Toplu görsel (yalnız yerelde)

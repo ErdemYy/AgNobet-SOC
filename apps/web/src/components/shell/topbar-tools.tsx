@@ -6,7 +6,10 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 
 import { useSession } from "@/components/auth/session-provider";
 import { fill, type CommandLabels } from "@/i18n/command-center";
+import type { Locale } from "@/i18n/config";
+import { deviceLabels } from "@/i18n/device-inventory";
 import { resolveSource, TIME_RANGES, type DataSource, type TimeRange } from "@/lib/command-center";
+import type { DeviceRecord } from "@/lib/device-memory";
 import { EMPTY_FILTERS, getSummary, listSignals, titleOf, type SignalItem } from "@/lib/detections";
 import { useOpenFeed, type Feed } from "@/lib/live-feed";
 import { feedUrl, parseFeed } from "@/lib/live-network";
@@ -27,7 +30,8 @@ function useDismiss(open: boolean, close: () => void, root: React.RefObject<HTML
 }
 
 /** Module search (combobox + listbox). Ctrl/⌘+K focuses it from anywhere in the app. */
-export function ModuleSearch({ items, labels }: { items: { href: string; label: string }[]; labels: CommandLabels["search"] }) {
+export function ModuleSearch({ items, labels, onShortcut }: { items: { href: string; label: string }[]; labels: CommandLabels["search"];
+  /** Makes the field visible; it is focused in the next frame. */ onShortcut?: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -41,11 +45,11 @@ export function ModuleSearch({ items, labels }: { items: { href: string; label: 
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); input.current?.focus(); setOpen(true); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); onShortcut?.(); requestAnimationFrame(() => { input.current?.focus(); setOpen(true); }); }
     };
     document.addEventListener("keydown", key);
     return () => document.removeEventListener("keydown", key);
-  }, []);
+  }, [onShortcut]);
 
   const go = (href: string) => { setOpen(false); setQuery(""); router.push(href); };
   const optionId = (i: number) => `${listId}-${i}`;
@@ -105,12 +109,13 @@ export function useDataSource(windowsLive: boolean): DataSource {
   return windowsLive && feed ? feedSource(feed) : source;
 }
 
-export function DataSourceBadge({ source, labels }: { source: DataSource; labels: CommandLabels["source"] }) {
-  return <span className="cc-source" data-testid="data-source-badge" data-source={source} title={labels.hint[source]}>
+export function DataSourceBadge({ source, labels, href }: { source: DataSource; labels: CommandLabels["source"]; href?: string | undefined }) {
+  const shared = { className: "cc-source", "data-testid": "data-source-badge", "data-source": source, title: labels.hint[source] };
+  const text = <>
     <span className="cc-source-dot" aria-hidden />
     <span className="sr-only">{labels.label}: </span><span className="cc-source-text">{labels[source]}</span>
-    <span className="sr-only"> — {labels.hint[source]}</span>
-  </span>;
+    <span className="sr-only"> — {labels.hint[source]}</span></>;
+  return href ? <Link href={href} {...shared}>{text}</Link> : <span {...shared}>{text}</span>;
 }
 
 export function DemoBadge({ label, hint }: { label: string; hint: string }) {
@@ -151,8 +156,12 @@ export function RangeSelect({ value, onChange, labels }: { value: TimeRange; onC
   </label>;
 }
 
-/** High-priority signals (critical, high) from the detections API; the badge counts them, the panel lists the newest. */
-export function NotificationBell({ labels, locale }: { labels: CommandLabels["notifications"]; locale: string }) {
+/**
+ * High-priority signals (critical, high) from the detections API; the badge counts them, the panel lists the newest.
+ * `fresh`: devices that were not seen before, listed apart because a new device is not a signal. Each stays here until
+ * the person has looked at it, and never comes back.
+ */
+export function NotificationBell({ labels, locale, fresh = [] }: { labels: CommandLabels["notifications"]; locale: Locale; fresh?: DeviceRecord[] }) {
   const { request } = useSession();
   const [count, setCount] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
@@ -161,6 +170,7 @@ export function NotificationBell({ labels, locale }: { labels: CommandLabels["no
   const root = useRef<HTMLDivElement>(null);
   const panelId = useId();
   const close = useCallback(() => setOpen(false), []);
+  const d = deviceLabels[locale].fresh, total = (count ?? 0) + fresh.length;
   useDismiss(open, close, root, button);
 
   useEffect(() => {
@@ -186,11 +196,13 @@ export function NotificationBell({ labels, locale }: { labels: CommandLabels["no
 
   return <div className="cc-notify" ref={root}>
     <button ref={button} type="button" className="cc-icon-button" aria-expanded={open} aria-controls={panelId}
-      data-testid="notifications" aria-label={`${labels.label}${count ? ` (${count})` : ""}`} onClick={() => setOpen(v => !v)}>
+      data-testid="notifications" aria-label={`${labels.label}${total ? ` (${total})` : ""}`} onClick={() => setOpen(v => !v)}>
       <Icon name="bell" />
-      {count !== null && count > 0 && <span className="cc-badge" aria-hidden>{count > 99 ? "99+" : count}</span>}
+      {total > 0 && <span className="cc-badge" aria-hidden>{total > 99 ? "99+" : total}</span>}
     </button>
     {open && <div id={panelId} className="cc-popover cc-notify-panel" role="region" aria-label={labels.title}>
+      {fresh.length > 0 && <><p className="cc-popover-title">{d.bell}</p>
+        <Link className="cc-popover-link" href="/devices" data-testid="bell-new-device" onClick={close}>{fresh.length === 1 ? d.title : fill(d.titleMany, { n: fresh.length })}</Link></>}
       <p className="cc-popover-title">{labels.title}</p>
       {items === null ? <div className="cc-skeleton h-16" role="status"><span className="sr-only">…</span></div>
         : items === "error" ? <p className="cc-popover-empty" role="alert">{labels.unavailable}</p>

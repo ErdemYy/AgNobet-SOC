@@ -2,7 +2,7 @@
 
 23 Aralık 2026 · Başlangıç `278d497`
 
-Görüntüler: kurgulanmış veriyle dört ekran *(görsel yerel arşivde)*, TEST / OFFLINE etiketli.
+Görüntüler: kurgulanmış veriyle dört ekran (yalnız yerelde), TEST / OFFLINE etiketli.
 
 Beş bulgu kaynak kodda düzeltildi. B14 **UNRESOLVED**. Yeni yakalama, paket veya etiket yok.
 

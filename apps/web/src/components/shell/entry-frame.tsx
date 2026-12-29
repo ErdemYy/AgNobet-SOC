@@ -5,12 +5,14 @@ import type { Locale } from "@/i18n/config";
 
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
+import { NetBackdrop } from "./net-backdrop";
 
 /** Frame of the screens outside the application: sign-in, not found, error. No request, no session, no live data. */
 export function EntryFrame({ locale, language, home, skip, split = false, children }: {
   locale: Locale; language: { label: string } & Record<Locale, string>; home: string; skip: string; split?: boolean; children: ReactNode;
 }) {
   return <div className="cc-app auth-screen">
+    <NetBackdrop />
     <a href="#icerik" className="sr-only z-[60] rounded-md bg-fg px-3 py-2 text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3">{skip}</a>
     <header className="auth-bar">
       <Link href="/" aria-label={`AğNöbet · ${home}`}><Logo /></Link>

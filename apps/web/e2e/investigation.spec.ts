@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 
 import { account } from "./accounts";
-import { overflow, signIn } from "./helpers";
+import { openMenu, overflow, signIn } from "./helpers";
 
 type Observation = { id: string; engine: string; observed_at: string; record_sha256: string };
 
@@ -123,7 +123,7 @@ for (const [slot, width] of [1440, 390].entries()) {
     await page.getByTestId("action-release").click();
     await expect.poll(async () => (await get<{ assignee: unknown }>(page, `/incidents/${item.id}`)).assignee).toBeNull();
     expect(await overflow(page)).toBe(0);
-    if (width < 768) await page.locator(".soc-topbar .soc-menu-toggle").click();
+    await openMenu(page);
     await page.getByRole("button", { name: "Çıkış yap", exact: true }).last().click();
     await expect(page).toHaveURL(/\/login$/);
     await page.goto(`/incidents/${item.id}`);

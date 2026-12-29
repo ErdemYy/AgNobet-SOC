@@ -5,7 +5,6 @@ import { SNAPSHOT_IDLE } from "@/lib/live-feed.fixtures";
 import { json, renderWithSession, stubFetch } from "@/test-utils";
 import { AttackLab } from "./attack-lab";
 import { LiveNetworkStudio } from "./live-network-studio";
-import { SectionNav } from "./section-nav";
 import { SessionBar } from "./session-bar";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/live" }));
@@ -33,9 +32,9 @@ describe("session bar", () => {
     expect(bar).toHaveTextContent("İzleme sürüyor");
     expect(screen.getByTestId("bar-rate")).toHaveTextContent("123 paket/sn");
     expect(screen.getByTestId("bar-packets")).toHaveTextContent("4.512 paket");
-    expect(screen.getByTestId("bar-health")).toHaveAttribute("href", "#quality");
+    expect(screen.getByTestId("bar-health")).toHaveAttribute("href", "/live/traffic#quality");
     // The alert status is not readable here: unknown, never zero.
-    expect(screen.getByTestId("bar-alerts")).toHaveTextContent("Alarm sayısı bilinmiyor");
+    expect(screen.getByTestId("bar-alerts")).toHaveTextContent("Uyarı sayısı bilinmiyor");
     fireEvent.click(screen.getByTestId("session-bar-stop"));
     expect(screen.getByTestId("session-bar-stop")).toHaveTextContent("Durduruluyor…");
     expect(bar).not.toHaveTextContent("Durduruldu");
@@ -60,6 +59,7 @@ describe("session bar", () => {
     const at = () => ({ generatedAt: new Date().toISOString() });
     const f = stubFetch({ "GET /api/v1/live/snapshot": () => json(200, state === "running" ? { ...active, ...at() } : { ...SNAPSHOT_IDLE, ...at() }),
       [`GET ${LAB}`]: () => json(200, lab(false)), "POST /api/v1/live/session/stop": () => { state = "stopped"; return json(200, {}); } });
+    narrow(false);                                                       // both buttons exist on a wide window only
     renderWithSession(<><LiveNetworkStudio locale="tr" /><SessionBar locale="tr" /></>, "admin", f);
     await screen.findByTestId("session-bar");
     fireEvent.click(await screen.findByTestId("stop-capture"));
@@ -67,7 +67,6 @@ describe("session bar", () => {
     await waitFor(() => expect(screen.getByTestId("session-bar-note")).toHaveAttribute("data-phase", "stopped"));
     expect(screen.getByTestId("live-network-studio")).toHaveAttribute("data-mode", "idle");
     expect(screen.getByTestId("session-bar-note")).toHaveTextContent("Durduruldu.");
-    expect(screen.queryByTestId("stop-capture-note")).toBeNull();      // said once on a phone
     expect(screen.getByTestId("bar-facts")).toHaveTextContent("Oturum bitti");
     expect(screen.getByTestId("session-bar")).not.toHaveTextContent("sürüyor");
     expect(screen.queryByTestId("session-bar-stop")).toBeNull();
@@ -154,22 +153,16 @@ describe("live page on a phone", () => {
     await waitFor(() => expect(list()).toHaveAttribute("open"));
   });
 
-  it("marks the section that is being read", async () => {
-    const top = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-      return { top: this.id === "a" ? -900 : this.id === "b" ? 40 : 800 } as DOMRect; });
-    const items = [{ id: "a", text: "A" }, { id: "b", text: "B" }, { id: "c", text: "C" }];
-    renderWithSession(<><SectionNav label="Bölümler" items={items} />{items.map(i => <div key={i.id} id={i.id} />)}</>, "admin", stubFetch({}));
-    await waitFor(() => expect(screen.getByText("B")).toHaveAttribute("aria-current", "true"));
-    expect(screen.getByText("A")).not.toHaveAttribute("aria-current");
-    top.mockRestore();
-  });
-
-  it("puts sensor health and alarms before the charts and removes nothing", async () => {
+  it("answers how much traffic first, then how good the reading is, then the checks; one view of the tables at a time", async () => {
     renderWithSession(<LiveNetworkStudio locale="tr" />, "admin", routes(false));
     const health = await screen.findByTestId("runtime-health");
-    const order = [health, screen.getByTestId("security-events"), screen.getByTestId("chart-pps"), screen.getByTestId("connections")];
+    const order = [screen.getByTestId("panel-ways"), screen.getByTestId("kpis"), screen.getByTestId("connections"), health, screen.getByTestId("engine-status")];
     order.slice(1).forEach((e, i) => expect(order[i]!.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy());
-    for (const id of ["protocols", "devices", "pairs", "panel-bps", "engine-status", "stop-capture", "adapters-fold"]) expect(screen.getAllByTestId(id)).toHaveLength(1);
+    expect(screen.queryByTestId("stop-capture")).toBeNull();                                     // the bar has the only stop button here
+    for (const [tab, ids] of [["protocols", ["protocols"]], ["endpoints", ["devices"]], ["rates", ["panel-pps", "panel-bps"]], ["session", ["timeline"]], ["flows", ["connections"]]] as const) {
+      fireEvent.click(screen.getByTestId(`tab-${tab}`));
+      for (const id of ids) expect(screen.getAllByTestId(id)).toHaveLength(1);
+    }
     expect(screen.getAllByTestId("runtime-health")).toHaveLength(1);
   });
 });

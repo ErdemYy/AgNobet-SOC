@@ -26,6 +26,7 @@ let users = 0;
 let access: Access | null = null;
 let stop: (() => void) | null = null;
 let hiddenTimer: ReturnType<typeof setTimeout> | undefined;
+let hiddenAt: number | null = null;
 const listeners = new Set<() => void>();
 
 function set(next: Partial<Feed>) {
@@ -65,8 +66,11 @@ function disconnect() {
 
 function onVisibility() {
   clearTimeout(hiddenTimer);
-  if (document.hidden) hiddenTimer = setTimeout(disconnect, HIDDEN_RELEASE_MS);
-  else if (!stop) { set({ snap: null, state: "connecting" }); connect(); }
+  if (document.hidden) { hiddenAt = Date.now(); hiddenTimer = setTimeout(disconnect, HIDDEN_RELEASE_MS); return; }
+  // A tablet freezes a hidden page together with its timers. The old numbers must not come back as current ones.
+  if (hiddenAt !== null && Date.now() - hiddenAt >= HIDDEN_RELEASE_MS) disconnect();
+  hiddenAt = null;
+  if (!stop) { set({ snap: null, state: "connecting" }); connect(); }
 }
 
 function join(next: Access): () => void {

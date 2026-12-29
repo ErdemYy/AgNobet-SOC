@@ -37,9 +37,9 @@ describe("Attack Test Lab", () => {
   it("shows expected vs detected, the false-alarm control and the isolation note to analysts without run buttons", async () => {
     renderWithSession(<AttackLab locale="tr" />, "analyst", stubFetch({ "GET /api/v1/windows/live/attack-lab": () => json(200, lab()) }));
     const panel = await screen.findByTestId("attack-lab");
-    expect(within(panel).getByText("İzole laboratuvar · ağa paket çıkmaz")).toBeInTheDocument();
+    expect(within(panel).getByText("Güvenli deneme · ağa paket çıkmaz")).toBeInTheDocument();
     expect(screen.getByTestId("attack-result-ddos")).toHaveTextContent("Tespit edildi · 2.9 sn içinde tespit");
-    expect(screen.getByTestId("attack-result-normal")).toHaveTextContent("Alarm yok ✓");
+    expect(screen.getByTestId("attack-result-normal")).toHaveTextContent("Uyarı yok ✓");
     expect(screen.getByTestId("attack-result-udp_flood")).toHaveTextContent("Çalıştırılmadı");
     expect(screen.getByTestId("attack-lab-summary")).toHaveTextContent("Tespit edilen saldırı: 1/1");
     expect(screen.queryByTestId("attack-lab-run-all")).toBeNull();
@@ -120,8 +120,8 @@ describe("Attack Test Lab", () => {
   it("writes a readable validation report", () => {
     const md = reportMarkdown(parseAttackLab(lab())!, "tr", DETECTOR_NAMES.tr, new Date("2026-12-14T16:00:00Z"));
     expect(md).toContain("Tespit edilen saldırı: 1/1 · Normal trafikte yanlış alarm: 0");
-    expect(md).toContain("| TR ddos | Dağıtık flood (DDoS) | pass | 2.9 | 33094 |");
-    expect(md).toContain("| TR udp_flood | UDP/ICMP flood | çalıştırılmadı |");
+    expect(md).toContain("| TR ddos | Çok kaynaktan yoğun paket (DDoS) | pass | 2.9 | 33094 |");
+    expect(md).toContain("| TR udp_flood | Yoğun UDP/ICMP paketi | çalıştırılmadı |");
     expect(md).toContain("gerçek ağa paket çıkmadı");
   });
 });

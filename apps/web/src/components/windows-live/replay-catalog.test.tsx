@@ -24,7 +24,7 @@ describe("Offline replay catalogue availability", () => {
   it("keeps the generic warning for a real load failure", async () => {
     const fetch = stubFetch({ "GET /api/v1/windows/replay": () => json(503, { error: "local_evidence_unavailable" }) });
     renderWithSession(<ReplayPanel locale="en" />, "admin", fetch);
-    expect(await screen.findByText("Previous replay evidence could not be loaded.")).toBeVisible();
+    expect(await screen.findByText("Previous recorded test evidence could not be loaded.")).toBeVisible();
     expect(screen.queryByText(/no offline recording catalogue/)).toBeNull();
   });
 });

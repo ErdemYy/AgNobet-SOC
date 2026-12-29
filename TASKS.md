@@ -1,5 +1,134 @@
 # TASKS
 
+## MASTER-FINAL · 29 Aralık 2026
+
+- [x] Son düzeltmeler, rc.17 paketi ve [rapor](docs/v2/MASTER_FINAL_2027_REPORT.md).
+- [x] README (İngilizce ve Türkçe), kapak ve ekran görüntüleri.
+- [ ] Çekme isteğinin `main` ile birleştirilmesi (proje sahibi).
+- [ ] Kuralların bağımsız etiketli trafikle ölçülmesi.
+
+## MASTER-18 · 29 Aralık 2026
+
+- [x] Kapanmanın nedeni, düzeltmesi ve kaynak durumu; [rapor](docs/v2/MASTER_18_REPORT.md).
+- [x] rc.15 ile karşılaştırma, testler ve rc.16 paketi.
+- [ ] Yönetici olarak ve gerçek ağda uzun süreli kullanım (kullanıcı başlatır).
+
+## MASTER-16 ve 17 · 29 Aralık 2026
+
+- [x] MASTER-12, 12B, 13, 14, 14D, 15 ve 15B tek dalda.
+- [x] Ortak tasarım, ana ekran, ağ haritası, trafik, yapay zekâ, uyarılar, giriş ve tanıtım.
+- [x] Testler, rc.15 paketi ve tablet uygulaması; [rapor](docs/v2/MASTER_16_17_REPORT.md).
+- [ ] Gerçek ağda kısa doğrulama ve gerçek tablette deneme (kullanıcı başlatır).
+- [ ] MASTER-FINAL: masaüstü kısayolu, son sürüm ve sunum provası.
+
+## MASTER-15B · 28 Aralık 2026
+
+- [x] Proje sahibinin kararı, izin listesi ve son gün; [karar](docs/v2/MASTER_15B_KARAR.md).
+- [x] Ölçülen özellikler, karşılaştırma ve kısa doğrulama ekranı.
+- [x] Testler ve rc.14 paketi; [rapor](docs/v2/MASTER_15B_REPORT.md).
+- [ ] Gerçek ağda kısa doğrulama (kullanıcı başlatır); [adımlar](docs/v2/MASTER_15B_PROVA.md).
+
+## MASTER-15 · 28 Aralık 2026
+
+- [x] Hangi kuralın canlı puanı engellediği ve üç modelin uygunluğu; [rapor](docs/v2/MASTER_15_REPORT.md).
+- [x] Deneysel canlı analiz: ayrı izin listesi, süre, oturum, ayrı süreç, ekran.
+- [x] Kayıtlı analizde üç model aynı zaman ekseninde.
+- [x] Çevrimdışı puan eşitliği, kural eşitliği ve yük ölçümü.
+- [x] Testler ve rc.13 paketi; [sonuç](docs/v2/MASTER_15_TEST_REPORT.md).
+- [x] Üç genel modelin derste canlı puan göstermesi: evet (kullanıcı kararı, MASTER-15B).
+- Ders provası rc.14 ile yapılacak; adımlar MASTER-15B'de.
+
+## MASTER-14D · 28 Aralık 2026
+
+- [x] Açıklama koşulunun neden kaldığı ve on ölçümlü ikinci aday; [ayrıntı](docs/v2/MASTER_14D_EXPLAINABILITY.md).
+- [x] Üç model, kısa olaylar ve kurallarla birlikte kullanım; [ayrıntı](docs/v2/MASTER_14D_MODEL_COMPARISON.md).
+- [x] Gerçek hızında [kayıtlı oynatma](docs/v2/MASTER_14D_REPLAY.md).
+- [x] Testler ve rc.12 paketi; [sonuç](docs/v2/MASTER_14D_TEST_REPORT.md).
+- Dördüncü gün kaydı ve ikinci adayın sınaması yapılmayacak (kullanıcı kararı, 28 Aralık). Ona bağlı bir saatlik gerçek ölçüm de bu yüzden açılmaz.
+- [ ] MASTER-12 ile birleştirme: sunumdan sonra önerilir (kullanıcı kararı).
+
+## MASTER-14B ve 14C · 27 Aralık 2026
+
+- [x] Bağımsız veri kümeleri [incelemesi](docs/v2/MASTER_14B_DATASET_REVIEW.md) ve doğrulama kodu; [plan](docs/v2/MASTER_14B_VALIDATION_PLAN.md).
+- [x] Canlı gölge altyapısı ve beş kayıtla çevrimdışı doğrulama; [ayrıntı](docs/v2/MASTER_14C_SHADOW_RUNTIME.md).
+- [x] Canlı ve kayıtlı analiz ekranı; [ayrıntı](docs/v2/MASTER_14C_UI_REPORT.md).
+- [x] Bütün test takımları, rc.11 paketi, tarayıcı ve dokunma testleri, performans; [sonuç](docs/v2/MASTER-14_FINAL_REPORT.md).
+- [x] CTU-SME-11 `Windows7AD-1` ve `Windows7full-1`: indirme ve lisans onayı (kullanıcı, 27 Aralık; kayıt bittikten sonrası için).
+- [x] Korumalı indirme aracı, altı bilgisayarın ortak kararı ve kayıt sonrası sıra.
+- [x] [Altı bilgisayar ve işletim sistemi](docs/v2/MASTER_14B_ALTI_BILGISAYAR.md), [sunumda canlı gölge koşulları](docs/v2/MASTER_14C_AKADEMIK_GOLGE.md).
+- [x] İki dosyanın indirilmesi ve birer kez ölçülmesi. Birincide üç model de kabul koşullarını geçemedi; ikincide etiketli süre yetmedi, karar verilemedi.
+- [ ] Diğer dört CTU-SME-11 dosyası (47,6 GB): ayrı onay ister, şimdi önerilmiyor.
+- [ ] Gölge yolunun gerçek yakalamayla ilk denemesi (kullanıcı izni).
+- [x] Süreli araştırma izni: [yalnız altyapı](docs/v2/MASTER_14C_ARASTIRMA_IZNI.md), kapalı (kullanıcı onayı, 27 Aralık).
+- [x] Araştırma izninin pakette ve tarayıcıda denenmesi.
+- [ ] Gerçek izlemede bir saatlik ölçüm ve gösterim: **bu modelle açılamaz**, 6. koşul kaldı. Yeni bir model veya önceden yazılmış yeni bir deney gerekir (kullanıcı kararı).
+
+## MASTER-14 · Üçüncü gün ve bağımsız kayıt · 27 Aralık 2026
+
+- [x] Son tarihin doğrulanması, disk, bellek ve işlemci denetimi, geçerli süre sayacı; ayrıntı.
+- [x] Önerilen 1,58 GB'lık kaydın [raporu](docs/v2/MASTER_14B_VERI_RAPORU.md).
+- [x] Üçüncü gün kaydı (kullanıcı, 27 Aralık) ve tek sınama: geçti.
+- [x] Bağımsız kaydın indirme ve lisans onayı (kullanıcı, 27 Aralık).
+
+## MASTER-13 · Üç model adayı ve kayıt üzerinde deneme · 26 Aralık 2026
+
+- [x] Isolation Forest, LightGBM ve autoencoder eğitildi, aynı bölmelerde ölçüldü; [sonuç](docs/v2/MASTER_13_REPORT.md). Hiçbiri kabul edilmedi.
+- [x] Model denemeleri sayfasında **Kayıt üzerinde dene** ve aynı işi yapan komut.
+- [x] Sekiz kural, kişisel 40 karışımda ve temiz ikizlerinde.
+- [x] Bağımsız kaynak araştırması ve salt okunur bağdaştırıcı.
+- [x] Paketin `touch` denemesi (dört genişlik) ve sunucu sürümünün 190 tarayıcı, 269 veritabanı testi.
+- [x] Yeni bir normal gün: MASTER-14'te alındı.
+- [ ] Bağımsız etiketli kayıt: indirme ve lisans onayı (kullanıcı).
+
+## MASTER-11 · Tablet Tailscale ile bağlanır · 26 Aralık 2026
+
+- [x] Bağlantı, tabletin oturumu ve bilgisayarda kalan işlemler; [karar](docs/v2/MASTER_11_TABLET.md).
+- [x] Tablet sayfası, tablet uygulaması, kılavuzlar.
+- [x] Yerel rc.9 paketi ve tablet uygulaması.
+- [x] Sunucu sürümünün tarayıcı testleri: 190 / 190.
+- [ ] Tailscale açıkken `whois`, adres ve güvenlik duvarı (kullanıcı Tailscale'i açınca).
+- [ ] Gerçek tablette ilk deneme (kullanıcı).
+
+## 2.0.0-rc.8 · Üst çubukta altı bölüm · 25 Aralık 2026
+
+- [x] Üç bölüm üst çubukta, sayfaları sekme; [işlev haritası](docs/v2/MASTER_08_FUNCTION_MAP.md).
+- [x] Yerel rc.8 paketi.
+- [x] Paketin 12 denemesi ve sunucu sürümünün 190 tarayıcı testi (birden çok koşuda; ayrıntı `PROJECT_STATE.md`).
+- [ ] Görsel kabul (kullanıcı).
+
+## MASTER-09 · İkinci model denemesi · 25 Aralık 2026
+
+- [x] Neden reddedildiğinin incelenmesi ve yeni yöntem; [plan](docs/v2/MASTER_09_DENEY_PLANI.md).
+- [x] Zararlı yazılım bindirilmiş kayıtlarla kaçırma ölçümü (`research/ai/deviation_mix.py`).
+- [x] Altı onay bilgisayarında tek koşu: **NO_ADDED_VALUE**; [sonuç](docs/v2/MASTER_09_MODEL_SONUCU.md).
+- [x] Kayıt dosyası ve kısa kayıtları kabul eden eğitim aracı; kılavuz.
+- [x] Kullanıcının ilk gün kaydı ve eğitim.
+- [ ] Başka bir günün kaydı (en geç 7 Ocak 2027) ve sınama.
+
+## MASTER-08 · Yeni arayüz ve 2.0.0-rc.7 · 25 Aralık 2026
+
+- [x] Yeni görünüm, üç ana yer, tek menü; [işlev haritası](docs/v2/MASTER_08_FUNCTION_MAP.md).
+- [x] Cihazlar sayfası ve yapay zekâ tanısı; [API alanları](docs/v2/MASTER_08_API_READINESS.md).
+- [x] Web kapısında `Host` denetimi, geniş pencerede gölge, gölge yükü, 34 girdide V1 eşliği.
+- [x] Gerçek yerel API ile Windows tarayıcı testleri; [komutlar](apps/web/WINDOWS_E2E.md).
+- [x] rc.6 ile performans karşılaştırması; [rapor](docs/v2/MASTER_08_REPORT.md).
+- [x] Yerel rc.7 paketi; [paketleme](docs/v2/MASTER_08_PACKAGING.md). Paket denemeleri: **12 / 12 PASS**.
+- [ ] Yeni arayüzün görsel kabulü (kullanıcı).
+- [ ] Gerçek tablet ve ekran okuyucuyla deneme.
+- [ ] Açık cihaz panelinin performansı (cihaz içeren oturum ister).
+- [ ] Güvenlik laboratuvarının kilidindeki dosya özeti ve commit (incelemeyle yenilenmeli).
+
+## MASTER-07 · Backend · 24 Aralık 2026
+
+- [x] Ön kayıtlı sapma deneyi, 11 cihaz; [model kartı](docs/v2/MASTER_07_MODEL_CARD.md).
+- [x] Gölgede sapma görevi ve katmanlı "neden puan yok" cevabı.
+- [x] Yerel cihaz envanteri ve iki DEMO cevap; [API](docs/v2/MASTER_07_INVENTORY_API.md).
+- [x] Tek komutluk doğrulama, 34 girdide V1 eşliği, maliyet, geçici paket denetimi; [rapor](docs/v2/MASTER_07_BACKEND_REPORT.md).
+- [x] Yeni arayüzde envanter ve `diagnosis` (MASTER-08).
+- [ ] Windows komşu önbelleğinin gerçek ağda denenmesi (ayrı izin).
+- [x] `Host` denetimi web kapısında; `tablet_bridge.py` uzun satırları (MASTER-08).
+- [ ] Bağımsız etiketli veri; modelin gölgeye alınması buna bağlı.
+
 ## MASTER FINAL ve 2.0.0-rc.5 · 24 Aralık 2026
 
 - [x] Kaynak denetimi, backend düzeltmeleri, 13 sınıf için ikinci denetim; [rapor](docs/v2/MASTER_FINAL_REPORT.md).
@@ -16,7 +145,7 @@
 
 - [x] AI-02B kök neden, AIT pilotu, özellik eşliği, ön kayıtlı deney; [rapor](docs/v2/MASTER_06_REPORT.md).
 - [x] AI-02C değerlendirme aracı; [hazırlık](docs/v2/AI_02C_READINESS_M06.md).
-- [x] B17 ve B18, kaynak kodda; görseller *(görsel yerel arşivde)*.
+- [x] B17 ve B18, kaynak kodda; görseller (yalnız yerelde).
 - [x] B17 ve B18'in pakete girmesi (rc.5, yukarıda).
 - [ ] Bağımsız etiketli yeni veri ailesi (kullanıcı kararı).
 
@@ -26,7 +155,7 @@
 - [x] 13 sınıf matrisi, çevrimdışı olay denetimi, karar eşliği, motorlar, geri yükleme provası.
 - [x] Tam test, rc.4 paketi, yakalamasız paket kabulü; [matris](docs/v2/RC4_TEST_MATRIX.md).
 - [x] rc.4 ile en fazla üç normal loopback koşusu; [kabul](docs/v2/RC4_ACCEPTANCE_REPORT.md).
-- [ ] rc.4 görsel kabulü (kullanıcı); toplu inceleme *(görsel yerel arşivde)*.
+- [ ] rc.4 görsel kabulü (kullanıcı); toplu inceleme (yalnız yerelde).
 - [ ] B13 fiziksel gözlem (ayrı izin); [kart](docs/v2/B13_PHYSICAL_OBSERVATION_CARD.md).
 - [ ] Bağımsız etiketli veri (kullanıcı kararı).
 - [x] B17, B18: kaynakta tamam, pakette değil (yukarıda).
@@ -36,7 +165,7 @@
 - [x] DETECT-03B, UI-03, ENGINE-01, RECOVERY-01, AI-02B eğitimi, AI-03 gölge yolu; [rapor](docs/v2/MASTER_AI03_REPORT.md).
 - [x] Tam test, rc.3 paketi, paket duman testi; [matris](docs/v2/RC3_TEST_MATRIX.md).
 - [x] rc.3 ile üç normal loopback koşusu; [kabul](docs/v2/RC3_ACCEPTANCE_REPORT.md).
-- [x] rc.3 görsel kabulü (kullanıcı, 23 Aralık 2026); toplu inceleme *(görsel yerel arşivde)*.
+- [x] rc.3 görsel kabulü (kullanıcı, 23 Aralık 2026); toplu inceleme (yalnız yerelde).
 - [x] B15 ve B16 (rc.4, yukarıda); [liste](docs/v2/RC2_BACKLOG.md).
 - [ ] AI-02C bağımsız doğrulama (veri yok).
 
@@ -306,7 +435,7 @@
 ## INTEG-01 · 21 Aralık 2026
 
 - [x] Kontrollü merge, canlı kalite ve oturum, V3, model durumu, kaynak ve rol kontrolleri
-- [x] [Test raporu](docs/v2/INTEGRATION_TEST_REPORT.md), görsel matris *(görsel yerel arşivde)* ve taşınabilir paket
+- [x] [Test raporu](docs/v2/INTEGRATION_TEST_REPORT.md), görsel matris (yalnız yerelde) ve taşınabilir paket
 - [x] İzole Redis ve geri yükleme koşullarında 7 API başarısızlığı ve 2 kapanış hatasını yeniden incele (INTEG-02, geri yükleme engeli sürüyor)
 - [ ] Kullanıcı görsel değerlendirmesi ve temiz ikinci Windows cihazında doğrulama
 - [ ] Fiziksel ağ izni, PAR-009A politika kararı, ayrı ML ve üretim kabulü

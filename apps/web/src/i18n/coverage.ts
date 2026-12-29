@@ -22,28 +22,28 @@ const tr = {
   stateHint: {
     supported: "Etkin kural bu olayı doğrudan arar.",
     partial: "Etkin kural olayın yalnız bir belirtisini görür.",
-    research: "Kod var; bu kurulumda alarm üretmez.",
+    research: "Kod var; bu kurulumda uyarı üretmez.",
     unsupported: "Kural veya gerekli görünürlük yok.",
   },
-  columns: { name: "Sınıf", state: "Durum", rule: "Alarm üreten kural", sees: "Neye bakar" },
+  columns: { name: "Sınıf", state: "Durum", rule: "Uyarı üreten kural", sees: "Neye bakar" },
   noRule: "Kural yok",
   indirect: "Dolaylı belirti (sayılmaz)",
   shares: "Aynı sinyali paylaşır; iki ayrı bulgu değildir",
   blind: "Göremediği",
   normal: "Aynı görünen normal etkinlik",
   details: "Sınırlar",
-  noAlarm: "Alarm olmaması, olayın yaşanmadığını göstermez.",
+  noAlarm: "Uyarı olmaması, olayın yaşanmadığını göstermez.",
   classes: {
     dos: {
       name: "DoS", sees: "Tek adresten çok yoğun trafik ve bağlantı denemesi; yanıtsız UDP/ICMP yoğunluğu.",
-      blind: "Hizmetin gerçekten aksayıp aksamadığı; düşük hızlı uygulama saldırıları.", normal: "Büyük indirme, yedekleme, görüntülü görüşme.",
+      blind: "Hizmetin gerçekten aksayıp aksamadığı; düşük hızlı uygulama saldırıları.", normal: "Aynı adrese çok sayıda yeni bağlantı açan programlar, yanıt beklemeyen tek yönlü akış.",
     },
     ddos: {
       name: "DDoS", sees: "Tek hedefe, daha önce konuşmadığı çok sayıda kaynaktan gelen istenmeyen trafik.",
       blind: "Tek gözlem noktası bütün kaynakları görmez; NAT ve sahte adres kaynak sayısını bozar.", normal: "Aniden kalabalıklaşan yayın veya etkinlik.",
     },
     port_scan: {
-      name: "Port taraması", sees: "10 saniyede en az 20 port veya 20 uca hızlı TCP yoklaması.",
+      name: "Port taraması", sees: "10 saniyede en az 20 port veya 20 adrese hızlı TCP yoklaması.",
       blind: "Yavaş tarama, UDP taraması.", normal: "İzinli envanter ve zafiyet taraması.",
     },
     auth_abuse: {
@@ -55,7 +55,7 @@ const tr = {
       blind: "Şifreli DNS (DoH, DoT) içeriği; kesilmiş adlar.", normal: "Bulut ve CDN hizmetlerinin uzun adları.",
     },
     dga: {
-      name: "DGA", sees: "60 saniyede en az 10 farklı, var olmayan alan adı (genel DNS anomalisi).",
+      name: "DGA", sees: "60 saniyede en az 10 farklı, var olmayan alan adı (olağan dışı DNS soruları).",
       blind: "Zararlı yazılım ailesi. Kural aile adı veremez.", normal: "Yanlış yazılmış arama son eki, kapanmış hizmet adları.",
     },
     botnet: {
@@ -71,7 +71,7 @@ const tr = {
       blind: "Gönderilen içerik ve izin durumu.", normal: "Bulut yedeklemesi, video yükleme.",
     },
     arp_spoofing: {
-      name: "ARP sahteciliği", sees: "Yakalama süzgeci yalnız IP trafiğini alır; ARP çerçeveleri görülmez.",
+      name: "ARP sahteciliği", sees: "İzleme süzgeci yalnız IP trafiğini alır; ARP çerçeveleri görülmez.",
       blind: "Bu sınıfın tamamı.", normal: "DHCP yenilemesi, yedek ağ geçidine geçiş.",
     },
     mitm: {
@@ -113,7 +113,7 @@ const en: typeof tr = {
   classes: {
     dos: {
       name: "DoS", sees: "Very heavy traffic and connection attempts from one address; unanswered UDP/ICMP volume.",
-      blind: "Whether the service really suffered; slow application-level attacks.", normal: "Large downloads, backups, video calls.",
+      blind: "Whether the service really suffered; slow application-level attacks.", normal: "Programs that open very many connections to one address; one-way streams that expect no answer.",
     },
     ddos: {
       name: "DDoS", sees: "Unrequested traffic to one target from many sources it has not talked to before.",
@@ -124,7 +124,7 @@ const en: typeof tr = {
       blind: "Slow scans, UDP scans.", normal: "Permitted inventory and vulnerability scans.",
     },
     auth_abuse: {
-      name: "Authentication abuse", sees: "At least 10 connections to one service in 60 seconds; at least 5 refusals on clear-text FTP.",
+      name: "Repeated sign-in attempts", sees: "At least 10 connections to one service in 60 seconds; at least 5 refusals on clear-text FTP.",
       blind: "SSH and RDP login results are encrypted. Connections are counted, not failed logins.", normal: "Scripts, monitoring tools, file sync.",
     },
     dns_tunnel: {
@@ -132,7 +132,7 @@ const en: typeof tr = {
       blind: "Encrypted DNS (DoH, DoT) content; truncated names.", normal: "Long names of cloud and CDN services.",
     },
     dga: {
-      name: "DGA", sees: "At least 10 different non-existent names in 60 seconds (a general DNS anomaly).",
+      name: "DGA", sees: "At least 10 different non-existent names in 60 seconds (unusual DNS questions).",
       blind: "The malware family. The rule cannot name one.", normal: "A mistyped search suffix, names of retired services.",
     },
     botnet: {

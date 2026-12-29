@@ -6,7 +6,7 @@
 
 Sonuç üretim onayı veya görsel kabul değildir. Tespit başarısı ölçülmedi; kayıtlar DETECT-02B örneklemine girmez.
 
-[Ölçümler](UI_02A_RUNTIME_METRICS.json) · [Görsel inceleme](UI_02A_VISUAL_REVIEW.md) · [UI-02B planı](UI_02B_DESIGN_PLAN.md) · [LIVE-03 hazırlığı](LIVE_03_READINESS.md) · Görüntüler *(görsel yerel arşivde)*
+[Ölçümler](UI_02A_RUNTIME_METRICS.json) · [Görsel inceleme](UI_02A_VISUAL_REVIEW.md) · [UI-02B planı](UI_02B_DESIGN_PLAN.md) · [LIVE-03 hazırlığı](LIVE_03_READINESS.md) · Görüntüler (yalnız yerelde)
 
 ## Ön kontroller
 

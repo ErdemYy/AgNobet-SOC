@@ -26,17 +26,21 @@ export async function signIn(page: Page, role: E2ERole, next = "/telemetry") {
   await expect(page).toHaveURL(new RegExp(`${next.replace(/[/]/g, "\\/")}$`), { timeout: 20_000 });
 }
 
-/** The mobile language control is inside the navigation drawer. */
+/** The one menu of the application: opened from the top bar, or from the bottom bar on a phone. */
+export async function openMenu(page: Page) {
+  const more = page.locator("[data-testid=nav-more]:visible, [data-testid=nav-more-bottom]:visible").first();
+  if (await more.getAttribute("aria-expanded") !== "true") await more.click();
+  await expect(page.getByTestId("app-navigation")).toBeVisible();
+  return more;
+}
+
+/** Inside the application the language is chosen in the menu. */
 export async function switchToEnglish(page: Page) {
-  const toggle = page.locator(".soc-topbar .soc-menu-toggle");
-  const mobile = await page.evaluate(() => matchMedia("(max-width: 639px)").matches);
-  if (mobile) await toggle.click();
+  const more = await openMenu(page);
   await page.getByRole("button", { name: "English (EN)" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  if (mobile && await toggle.getAttribute("aria-expanded") === "true") {
-    await page.keyboard.press("Escape");
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  }
+  if (await more.getAttribute("aria-expanded") === "true") await page.keyboard.press("Escape");
+  await expect(page.getByTestId("app-navigation")).toBeHidden();
 }
 
 /** Collects Content-Security-Policy violations reported to the console / as page errors. */

@@ -21,7 +21,7 @@ export const CANDIDATES = {
 
 const L = {
   tr: {
-    title: "Canlı model neden yok?", state: "Üründe çalışan model yok",
+    title: "Onaylı model neden yok?", state: "Üründe onaylı model yok",
     lead: "Bütün alarmları kurallar üretir. Denenen dört model ve bir kural, sonuç görülmeden yazılan kabul koşullarını geçemedi.",
     groups: { packets: "Paket kayıtlarıyla ölçülenler", flows: "Akış özetleriyle ölçülenler" },
     candidate: "Aday", events: "Normal kayıtta işaretlenen olay", limit: "İzin verilen", why: "Neden elendi",
@@ -30,7 +30,7 @@ const L = {
     lab: "Model kayıtlarını aç", coverage: "13 sınıfın kapsamını gör",
   },
   en: {
-    title: "Why is there no live model?", state: "No model runs in the product",
+    title: "Why is there no approved model?", state: "There is no approved model in the product",
     lead: "Rules raise every alert. Four models and one rule were tried; none met the acceptance conditions written before the results were seen.",
     groups: { packets: "Measured on packet recordings", flows: "Measured on flow summaries" },
     candidate: "Candidate", events: "Events marked in normal recordings", limit: "Allowed", why: "Why it was rejected",

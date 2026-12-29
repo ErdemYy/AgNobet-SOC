@@ -1,0 +1,150 @@
+{
+ "schema": "agnobet-deviation-plan-v1",
+ "id": "m07-deviation-1",
+ "task": "own_behaviour_deviation",
+ "use": "development; seen recordings; no validation",
+ "featureSchema": "agnobet-live-window-v2",
+ "featureSchemaSha256": "a16424f79a5e5b297eef1b3be892e47e654786429107e7e5edb162cb682f3b96",
+ "contract": "agnobet-deviation-input-v1",
+ "contractSha256": "10a6f0ed358ba1b7b8e2a08f8974837ba7ec77403d227c4047fcae2e7ed8f0d5",
+ "inputs": [
+  [
+   "packets_per_second",
+   "log1p"
+  ],
+  [
+   "ip_bytes_per_second",
+   "log1p"
+  ],
+  [
+   "peak_second_packet_share",
+   "as_is"
+  ],
+  [
+   "inbound_packet_share",
+   "as_is"
+  ],
+  [
+   "inbound_byte_share",
+   "as_is"
+  ],
+  [
+   "udp_packet_share",
+   "as_is"
+  ],
+  [
+   "active_flows",
+   "log1p"
+  ],
+  [
+   "new_flow_share",
+   "as_is"
+  ],
+  [
+   "tcp_attempts_out",
+   "log1p"
+  ],
+  [
+   "tcp_reset_packet_share",
+   "as_is"
+  ],
+  [
+   "remote_hosts",
+   "log1p"
+  ],
+  [
+   "remote_ports_contacted",
+   "log1p"
+  ],
+  [
+   "remote_host_entropy_bits",
+   "as_is"
+  ],
+  [
+   "attempt_targets_10m",
+   "log1p"
+  ],
+  [
+   "attempts_answered_share_1m",
+   "as_is"
+  ],
+  [
+   "log_packets_1m_vs_10m",
+   "as_is"
+  ]
+ ],
+ "groups": {
+  "unit": "device",
+  "devices": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K"
+  ],
+  "pooled": false
+ },
+ "days": {
+  "trainAndCalibration": "wednesday",
+  "test": "friday"
+ },
+ "trainShare": 0.7,
+ "purgeSeconds": 600,
+ "minimum": {
+  "train": 720,
+  "calibration": 300,
+  "test": 360
+ },
+ "forest": {
+  "n_estimators": 100,
+  "max_samples": 256,
+  "max_features": 1.0,
+  "bootstrap": false
+ },
+ "seeds": [
+  20261224,
+  20261225,
+  20261226
+ ],
+ "robust": {
+  "top": 3,
+  "minPresent": 10
+ },
+ "threshold": "score exceeded by at most 0.01 of the calibration windows",
+ "episodeGapSeconds": 60,
+ "scoreTolerance": 1e-09,
+ "limits": {
+  "devices": 6,
+  "medianShare": 0.02,
+  "worstShare": 0.05,
+  "medianEpisodesPerHour": 2.0,
+  "spearman": 0.9,
+  "winShare": 0.6666666666666666,
+  "medianAucGain": 0.02
+ },
+ "scheduleContext": {
+  "devices": [
+   "B",
+   "C",
+   "D",
+   "F",
+   "G"
+  ],
+  "utc": [
+   1499432520,
+   1499436120
+  ]
+ },
+ "withheld": [
+  "precision",
+  "recall",
+  "f1",
+  "prAuc"
+ ]
+}

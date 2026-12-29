@@ -64,4 +64,4 @@ Telefonda durum ve ana sayılar ilk ekranda. İkincil tablolar kapalı bölümde
 
 Yerleşim denetimi artık üst öğenin kestiği metni ve dedektör adıyla durumun çakışmasını da ölçer. Bu çakışma UI-02B.1'in telefon görünümünde vardı, orada raporlanmamıştı.
 
-Önce/sonra görüntüleri *(görsel yerel arşivde)*
+Önce/sonra görüntüleri (yalnız yerelde)

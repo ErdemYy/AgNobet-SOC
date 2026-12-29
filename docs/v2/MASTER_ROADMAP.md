@@ -2,7 +2,7 @@
 
 ## INTEG-01 · 21 Aralık 2026
 
-[Foundation ve Detection entegrasyonu](INTEG_01_REPORT.md) yerel `integration/v2` dalında tamamlandı. V2-01C arayüzü Windows çalışma zamanı ile paketlendi. Görsel kabul *(görsel yerel arşivde)*, tam API doğrulaması, gerçek ağ, ML ve üretim kapıları açık. Öncelikler [devir raporunda](NEXT_PHASE_HANDOFF.md).
+[Foundation ve Detection entegrasyonu](INTEG_01_REPORT.md) yerel `integration/v2` dalında tamamlandı. V2-01C arayüzü Windows çalışma zamanı ile paketlendi. Görsel kabul (yalnız yerelde), tam API doğrulaması, gerçek ağ, ML ve üretim kapıları açık. Öncelikler [devir raporunda](NEXT_PHASE_HANDOFF.md).
 
 ## AI araştırma hattı · 22 Aralık 2026
 

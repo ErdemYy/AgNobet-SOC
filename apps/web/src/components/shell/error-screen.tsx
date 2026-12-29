@@ -4,6 +4,7 @@
 
 import { entryStates } from "@/i18n/entry-states";
 import { isLocale, type Locale } from "@/i18n/config";
+import { DEFAULT_AFTER_LOGIN } from "@/lib/safe-redirect";
 import { StatePage } from "./entry-frame";
 import { Logo } from "./logo";
 
@@ -22,7 +23,7 @@ export function ErrorScreen({ error, retry, locale }: { error: unknown; retry: (
     <main id="icerik" className="auth-main" role="alert">
       <StatePage testId="error-screen" tone="danger" title={t.error.title} {...(digest ? { code: `${t.error.code}: ${digest}` } : {})} actions={<>
         <button type="button" className="auth-button" onClick={() => retry()}>{t.retry}</button>
-        <a className="auth-button" data-kind="quiet" href="/command-center">{t.center}</a></>}>
+        <a className="auth-button" data-kind="quiet" href={DEFAULT_AFTER_LOGIN}>{t.center}</a></>}>
         <p>{t.error.body}</p><p>{t.error.note}</p>
       </StatePage>
     </main>

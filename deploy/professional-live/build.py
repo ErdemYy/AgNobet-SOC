@@ -37,10 +37,14 @@ RUNTIME_MODULES = (
     "live_ids.py", "threat_coverage.py", "live_alerts.py", "live_measurement.py", "live_validation.py", "live_network.py",
     "ids_engines.py", "native_suricata.py", "wsl_zeek.py", "capture_spool.py", "capture_pipeline.py",
     "disk_encryption.py", "capture_service.py", "demo_studio.py", "npcap_preflight.py",
-    "secure_profile.py", "release_version.py", "account_store.py", "shortcut.py", "tablet_bridge.py",
+    "secure_profile.py", "release_version.py", "account_store.py", "shortcut.py", "tablet_link.py",
     "attack_lab.py", "virtual_lab.py", "lab_reference.py", "lab_run_archive.py", "lab_timing.py",
-    "lab_preregistration.py", "least_privilege.py", "reply_observation.py",
-    "ai_shadow.py", "ai_shadow_worker.py", "ai_shadow_models.py",
+    "lab_preregistration.py", "least_privilege.py", "resource_state.py", "reply_observation.py",
+    "ai_shadow.py", "ai_shadow_worker.py", "ai_shadow_models.py", "ai_deviation.py",
+    "ai_research.py", "ai_lesson.py", "ai_lesson_models.py", "ai_lesson_worker.py",
+    "ai_explain.py", "ai_periods.py", "ai_replay.py", "ai_replay_run.py", "ai_replay_worker.py", "ai_trial.py", "ai_trial_catalog.py", "ai_trial_models.py", "ai_trial_run.py", "ai_trial_worker.py",
+    "network_inventory.py", "device_memory.py", "router_clients.py", "network_watch.py",
+    "device_kinds.py",
 )
 # AI-03: the shadow process computes its windows with the research extractor itself, not with a
 # copy of it.

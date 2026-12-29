@@ -5,6 +5,7 @@ import math
 import random
 import re
 import struct
+import subprocess
 import sys
 from io import BytesIO
 from ipaddress import ip_address
@@ -334,13 +335,38 @@ def test_the_research_component_stands_apart() -> None:
         *(ROOT / "deploy/professional-live").glob("*.py"),
         *folder.parent.glob("validation/*.py"),
     ]
-    # AI-03: one product file, the shadow process, uses the extractor and its schema. Nothing else
-    # of the research reaches the product, and no other product file knows it.
+    # The extractor and its schema are all of the research that reaches the product, and only four
+    # side processes use them: the shadow process (AI-03), the trial on a stored recording
+    # (MASTER-13), that recording's playback (MASTER-14D) and the lesson demonstration (MASTER-15).
+    # The catalogue names one command as text for the page; it imports nothing.
     named = {p.name: p.read_text(encoding="utf-8") for p in users if not p.name.startswith("test_")}
-    assert [n for n, text in named.items() if "research.ai" in text] == ["ai_shadow_worker.py"]
-    found = set(re.findall(r"research\.ai[.\w]*", named["ai_shadow_worker.py"]))
-    assert found == {"research.ai.fast", "research.ai.features2"}
+    found = {n: set(re.findall(r"research\.ai[.\w]*", text)) for n, text in named.items()}
+    assert {n: f for n, f in found.items() if f} == EXTRACTOR_USERS | {
+        "ai_trial_catalog.py": {"research.ai.trials"}
+    }
     assert pr.seal_problems() == []
+
+
+EXTRACTOR_USERS = {
+    "ai_lesson_worker.py": {"research.ai.features2"},
+    "ai_replay_worker.py": {"research.ai.features2"},
+    "ai_shadow_worker.py": {"research.ai.fast", "research.ai.features2"},
+    "ai_trial.py": {"research.ai.fast"},
+    "ai_trial_worker.py": {"research.ai.features2"},
+}
+
+
+def test_the_server_itself_never_loads_research() -> None:
+    """What a server process imports must not bring the extractor or a training library along."""
+    code = (
+        "import sys; sys.path[:0] = ['deploy/professional-live', 'deploy/professor-demo']; "
+        "import ai_lesson, ai_replay_run, ai_shadow, ai_trial, ai_trial_run, server; "
+        "print([m for m in sys.modules if m.split('.')[0] in ('research', 'numpy', 'sklearn')])"
+    )
+    told = subprocess.run(  # noqa: S603 - this interpreter with fixed code
+        [sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True
+    )
+    assert told.stdout.strip() == "[]"
 
 
 def research_imports(text: str) -> set[str]:
@@ -367,7 +393,7 @@ def test_no_product_file_imports_research_in_another_spelling() -> None:
         if not p.name.startswith("test_")
         and (found := research_imports(p.read_text(encoding="utf-8")))
     }
-    assert used == {"ai_shadow_worker.py": {"research.ai.fast", "research.ai.features2"}}
+    assert used == EXTRACTOR_USERS
 
 
 def test_preregistered_lab_material_is_refused(tmp_path: Path) -> None:

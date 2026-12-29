@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { apiFetch, overflow, randomPassword, signIn, uniqueName, watchCsp } from "./helpers";
+import { apiFetch, openMenu, overflow, randomPassword, signIn, uniqueName, watchCsp } from "./helpers";
 
 /** UI-03 introduction against the real stack: only a new account's first sign-in opens it, and it only reads. */
 async function enter(page: Page, username: string, password: string, next: string) {
@@ -40,6 +40,7 @@ test("a new account sees the introduction once and keeps its deep link", async (
   await p.setViewportSize({ width: 1440, height: 900 });
 
   // Interrupted by a sign-out: it goes on at the same step.
+  await openMenu(p);
   await p.getByRole("button", { name: "Çıkış yap" }).click();
   await expect(p).toHaveURL(/\/login$/, { timeout: 20_000 });
   await enter(p, username, password, "/sensors");
@@ -66,7 +67,8 @@ test("a new account sees the introduction once and keeps its deep link", async (
 test("existing users are not interrupted and can open the introduction from settings", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await signIn(page, "analyst", "/command-center");
-  await page.locator("[data-testid=nav-welcome]:visible").click();
+  await openMenu(page);
+  await page.getByTestId("nav-welcome").click();
   await expect(page.getByTestId("welcome")).toHaveAttribute("data-step", "1");
   await page.getByTestId("welcome-later").click();
   await expect(page).toHaveURL(/\/command-center$/);

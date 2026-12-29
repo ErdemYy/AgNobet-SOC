@@ -387,6 +387,32 @@ def test_a_full_queue_is_counted_marks_a_gap_and_starts_history_again(monkeypatc
     assert not view["queue"]["full"]
 
 
+def test_a_window_with_too_many_targets_is_given_up_and_the_session_goes_on(monkeypatch):
+    """It used to fill the memory of the process, which ended the analysis of the whole session."""
+    code = f"""
+import sys
+sys.path[:0] = [{str(HERE)!r}, {str(HERE.parents[1])!r}]
+import ai_shadow_worker as w
+w.MAX_OPEN = 1000
+raise SystemExit(w.serve(sys.stdin.buffer, sys.stdout.buffer))
+"""
+    wide = [
+        (
+            T0 + 60 + i * 9 / 900,
+            kit.frame(HOST, f"10.{30 + i // 250}.4.{i % 250 + 1}", 3000, 23, flags=SYN),
+        )
+        for i in range(900)
+    ]
+    records = [*slow_scan(seconds=60), *kit.records(wide), *slow_scan(T0 + 120, 150)]
+    view = run(session(command=[sys.executable, "-c", code]), records)
+    assert view["state"] == "finished"
+    assert view["coverage"]["gaps"] == {"window_too_wide": 1}
+    assert view["coverage"]["reasons"]["sensor_loss"] >= 1
+    assert view["coverage"]["candidate"] > 0
+    assert view["latest"][0]["segment"] == 1
+    assert view["coverage"]["observations"] == view["coverage"]["accepted"] == len(records)
+
+
 def test_a_clock_step_starts_history_again_and_the_open_window_is_not_judged():
     records = slow_scan(seconds=60)
     tap = session()

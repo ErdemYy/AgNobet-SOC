@@ -25,6 +25,7 @@ import {
   type Summary,
 } from "@/lib/detections";
 import { errorMessage, failureDiagnostic } from "@/lib/error-messages";
+import { fromControl, toControl } from "@/lib/clock-zone";
 import { format, formatDateTime } from "@/lib/format";
 
 import { Icon } from "@/components/shell/icons";
@@ -34,7 +35,13 @@ import { DataTable, type Column } from "../ui/data-table";
 import { Chip, SelectField, TextField } from "../ui/primitives";
 import { DetectorCatalogView } from "./detector-catalog";
 import { detectorName, KindBadge, OriginBadge } from "./shared";
+import { Tabs } from "../ui/tabs";
 import { CoverageSection } from "./threat-coverage";
+
+const TABS = {
+  tr: { label: "Sinyal bölümleri", signals: "Sinyaller", coverage: "Hangi kontroller çalışıyor?", rules: "Kayıt inceleme kuralları" },
+  en: { label: "Signal sections", signals: "Signals", coverage: "Which checks are running?", rules: "Rules for recordings" },
+} as const;
 import { SignalDetailDialog, type DetectionLabels } from "./signal-detail";
 
 type Load<T> = { status: "loading" } | { status: "ready"; data: T } | { status: "error"; failure: ApiFailure };
@@ -171,11 +178,8 @@ export function DetectionsView({
       header: t.columns.detector,
       cell: (s) => (
         <span className="min-w-0 text-right md:text-left">
-          <span className="block text-sm text-fg" data-testid="signal-title">{titleOf(s, locale)}</span>
+          <span className="block text-sm text-fg" data-testid="signal-title" title={`${s.detector}.${s.rule}`}>{titleOf(s, locale)}</span>
           <span className="mt-0.5 flex flex-wrap items-center justify-end gap-1.5 md:justify-start">
-            <span className="font-mono text-[11px] text-muted [overflow-wrap:anywhere]">
-              {s.detector}.{s.rule}
-            </span>
             <KindBadge detector={s.detector} labels={t} />
             <OriginBadge origin={s.origin} labels={t} />
           </span>
@@ -235,7 +239,8 @@ export function DetectionsView({
   ];
 
   const noMatch = filtered || offset > 0;
-  return (
+  const rules = catalog.status === "ready" ? <DetectorCatalogView catalog={catalog.data} labels={t} locale={locale} /> : null;
+  const list = (
     <div className="cc-module" data-testid="detections-state" data-state={page.status}>
       <div className="cc-banner">
         <Icon name="info" size={20} />
@@ -265,10 +270,10 @@ export function DetectionsView({
         more={<>
         <SelectField label={t.filters.origin} value={draft.origin} options={options(SIGNAL_ORIGINS, (o) => t.origin[o])}
           onChange={(e) => setDraft({ ...draft, origin: e.target.value as SignalFilters["origin"] })} data-testid="filter-origin" />
-        <TextField label={t.filters.since} type="datetime-local" value={draft.since}
-          onChange={(e) => setDraft({ ...draft, since: e.target.value })} data-testid="filter-since" />
-        <TextField label={t.filters.until} type="datetime-local" value={draft.until}
-          onChange={(e) => setDraft({ ...draft, until: e.target.value })} data-testid="filter-until" />
+        <TextField label={t.filters.since} type="datetime-local" value={toControl(draft.since)}
+          onChange={(e) => setDraft({ ...draft, since: fromControl(e.target.value) })} data-testid="filter-since" />
+        <TextField label={t.filters.until} type="datetime-local" value={toControl(draft.until)}
+          onChange={(e) => setDraft({ ...draft, until: fromControl(e.target.value) })} data-testid="filter-until" />
         </>}>
         <SelectField label={t.filters.severity} value={draft.severity} options={options(SEVERITIES, (s) => t.severity[s])}
           onChange={(e) => setDraft({ ...draft, severity: e.target.value as SignalFilters["severity"] })} data-testid="filter-severity" />
@@ -333,8 +338,7 @@ export function DetectionsView({
         </section>
       )}
 
-      {windows && <CoverageSection locale={locale} />}
-      {catalog.status === "ready" && <DetectorCatalogView catalog={catalog.data} labels={t} locale={locale} />}
+      {!windows && rules}
 
       {openId && <SignalDetailDialog key={openId} id={openId} labels={t} locale={locale} onClose={() => {
         setOpenId(null);
@@ -346,4 +350,9 @@ export function DetectionsView({
       }} />}
     </div>
   );
+  if (!windows) return list;
+  const w = TABS[locale === "en" ? "en" : "tr"];
+  return <Tabs label={w.label} testId="detection-tabs" tabs={[
+    { id: "signals", label: w.signals, aside: page.status === "ready" ? page.data.total : undefined, content: list },
+    { id: "coverage", label: w.coverage, content: <CoverageSection locale={locale} /> }, { id: "rules", label: w.rules, content: rules }]} />;
 }

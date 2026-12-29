@@ -1,5 +1,185 @@
 # HANDOFF
 
+## MASTER-FINAL · Teslim · 29 Aralık 2026
+
+[Rapor](docs/v2/MASTER_FINAL_2027_REPORT.md).
+
+- Yerel geliştirme geçmişi GitHub'a gönderilmez: eski commit'ler yerel yol ve kişisel e-posta içerir. Yayım dalı, aynı dosyaların özet commit'idir. `docs/v2/screenshots` yalnız yerelde durur.
+- README ekranları kurgulanmış veriyle çekilir; `scripts/make_cover.cjs` kapağı bu ekranlardan yeniden çizer.
+- Model dosyaları ve örnek kayıtlar yayımlanmaz.
+
+## MASTER-18 · Bellek ve kararlılık · 29 Aralık 2026
+
+[Rapor](docs/v2/MASTER_18_REPORT.md). Dal `integration/master-16-17`, yerel; push, birleştirme, yayın yok.
+
+- Uygulamanın açtığı her süreç ortak bellek sınırındadır; tarayıcı hariç (`least_privilege.open_url`, `outside=True`). Yeni bir süreç eklerken bunu hesaba katın.
+- Ağır işler `LabServer.reserve` ile izin ister; kritik durumda 128 MB ve üstü reddedilir. Yeni bir deneysel analiz `LabServer.shed` listesine eklenmeli.
+- Kaynak durumu `/health/ready` yanıtındadır; ekran tarafı `src/lib/resource-state.ts`. Uyarı sorgularında `calmer` kullanılmaz.
+- Yönetici olarak açılış ve gerçek varsayılan tarayıcı bu görevde denenmedi; kullanıcı açtığında görülecek.
+
+## MASTER-16 ve 17 · Birleşme ve yeni görünüm · 29 Aralık 2026
+
+[Rapor](docs/v2/MASTER_16_17_REPORT.md). Dal `integration/master-16-17`, yerel; push, `main` birleştirmesi, yayın yok.
+
+- Sıradaki iş kullanıcınındır: gerçek ağda [kısa doğrulama](docs/v2/MASTER_15B_PROVA.md) (rc.15 ile) ve gerçek tablette deneme. Sonuçlar gelmeden "gerçek ağda çalışıyor" yazılmaz.
+- Masaüstü kısayolu bilerek değişmedi; MASTER-FINAL'de yapılacak.
+- `src/lib/clock-zone.ts`: Windows sürümü saatleri bilgisayarın saatiyle, sunucu sürümü UTC ile yazar. "(UTC)" sözünü Windows sürümünde `clockWords` kaldırır; saat yazan yeni bir metin `formatDateTime` kullanmalı.
+- `surface.css` son sözü söyler. Yeni sayfa `.sf` ve `--r-*` değerlerini kullanmalı; panel içine panel konmaz.
+- Tablet uygulamasının sürüm numarası artık `2.0.0-rc.15 → 20015`. Eski hesap iki haneli `rc` sayısında duruyordu.
+- Haritadaki ışık `traffic.sentBytes` ile ölçülür. Görülmeyen bağlantı çizilmez.
+
+## MASTER-15B · Üç modelin canlı puanı · 28 Aralık 2026
+
+[Rapor](docs/v2/MASTER_15B_REPORT.md) · [Karar](docs/v2/MASTER_15B_KARAR.md). Dal `master-15/experimental-live`, yerel; push, birleştirme, yayın yok.
+
+- Paket gelmeyince ölçümü saat kapatır (`ai_lesson.LessonSession.mark`); dedektörlere dokunmaz. Değişirse `python -m research.ai.lesson_offline clock` de `PASS` vermelidir.
+- Sıradaki iş kullanıcınındır: [gerçek ağda kısa doğrulama](docs/v2/MASTER_15B_PROVA.md). Sonuçlar gelmeden "canlı çalışıyor" yazılmaz.
+- İzin 7 Ocak 2027 23.59'da (`ai_lesson_models.DECISION`) kendiliğinden biter. Uzatma yeni bir yazılı karar ister. Kişisel model bu listeye girmez.
+- Sürücünün paket kaybı `dumpcap`'in son sözünden okunur (`capture.loss_of`). Yalnız izleme kendi süresiyle bitince vardır; elle durdurulunca "ölçülemedi" doğru cevaptır.
+- Kısa doğrulamanın sınırları (30 puan, 5 sn, 0 kayıp, 384 MB, 1,5 çekirdek) sonucu iyileştirmek için gevşetilmez.
+- Tarayıcı ve paket denemeleri ürünün kendi izniyle çalışır. 7 Ocak'tan sonra üç puan testi bu yüzden kalır; `lesson-three` komutu teste özel izin verir.
+
+## MASTER-15 · Deneysel canlı analiz · 28 Aralık 2026
+
+[Rapor](docs/v2/MASTER_15_REPORT.md) · [Prova](docs/v2/MASTER_15_REHEARSAL.md). Dal `master-15/experimental-live`, yerel; push, birleştirme, yayın yok.
+
+- *(Karar verildi, bkz. MASTER-15B.)* Bekleyen tek karar kullanıcınındır: üç genel model yalnız ders gösteriminde canlı puan gösterebilir mi? Evetse önce `MASTER_14C_AKADEMIK_GOLGE.md` içindeki kural değişir, sonra `ai_lesson_models.PERMITTED` içine `approval` ve `notAfter` (en geç 7 Ocak 2027 sonu) olan satırlar yazılır, paket yeniden üretilip denenir. Kişisel model bu listeye girmez.
+- Puan değişirse `python -m research.ai.lesson_offline equal` ve `parity` yine `PASS` vermelidir. İzin yalnız o sürecin komut satırındadır.
+- `ai_research.py` içindeki `CODE` dosyalarına dokunulmadı. `research-live\checks.json` rc.12'ye bağlıdır; rc.13'te altı koşul bu yüzden "bu sürümde sınanmadı" görünür. Gerekirse `research_permit tests` ve `make` yinelenir.
+- Gösterim açılmak için sınırın üstünde 640 MB boş bellek ister (toplam yaklaşık 2,7 GB). Tarayıcı testleri bu yüzden bellek azken "Yeterli boş bellek yok" ile kalabilir; korumayı değiştirme.
+- Dördüncü gün kaydı yapılmayacak (kullanıcı kararı).
+
+## MASTER-14D · Yapay zekâ geliştirmeleri · 28 Aralık 2026
+
+[Rapor](docs/v2/MASTER_14D_REPORT.md) · [Birleştirme notu](docs/v2/MASTER_14D_INTEGRATION_HANDOFF.md). Dal `master-14d/ai-improvements`, yerel; push, birleştirme, yayın yok.
+
+- Sıradaki iş kullanıcınındır: `AgNobet-kits/MASTER-14D/1_DORDUNCU_GUN_KAYDI.cmd`, sonra `2_KAYITTAN_SONRA_SINA.cmd`. Sınama **bir kez** yapılır; sonuç ne olursa olsun saklanır.
+- `docs/evidence/master-14d/*-plan.json` planları ölçümden önce kaydedildi; sonuçtan sonra değiştirilmez. Bu turdaki karşılaştırmaların verisi görülmüştür, kabul kanıtı sayılmaz.
+- İki davranışlı açıklama ve modellerin birleşimi kabul koşulunun yerine geçmez; birleşim yalnız araştırma kodundadır.
+- Oynatma puanı değişirse hız, duraklatma ve atlama yine tek seferlik hesapla aynı çıkmalıdır (`test_ai_replay.py`).
+- Paket denemeleri aynı portları kullanır: tek tek, en az 3,3 GB boş bellekle ve yanında ağır iş olmadan çalıştır. Bellek korumasını değiştirme.
+- `ai_research.py` içindeki `CODE` listesinden bir dosya değişirse `research_permit tests` ve `make` yinelenir.
+
+## MASTER-14 · Sonuç ve devir · 27 Aralık 2026
+
+[Nihai rapor](docs/v2/MASTER-14_FINAL_REPORT.md). Dal `master-14/bc-shadow`, yerel; push, birleştirme, yayın yok.
+
+- Üçüncü gün ve iki bağımsız kaynak **birer kez** ölçüldü, yinelenmez. Sonuç dosyaları (`docs/evidence/master-14/independent-*-result.json`) değiştirilmez. Görülmüş veride yeni eşik veya model ayarı aranmaz.
+- Araştırma izni açılamaz: 6. koşul kaldı (`explanation`, %34,7 < %40). Sınırı, adı verilen ölçüm sayısını veya deneme kayıtlarını bu model için değiştirme. Nedeni: `python -m research.ai.research_permit why`.
+- Koşulların kanıtı `%LOCALAPPDATA%\AgNobet\research-live` içindedir, hiçbir şey açmaz. `CODE` listesindeki bir dosya değişirse yeniden toplanır; `remove` siler.
+- Kuralların saldırı dönemi sayımı uyarının **kanıt aralığını** kullanır; konuştuğu ana göre sayım `independent_after` ile yapılır. İkisini birlikte söyle.
+- Kalan dört CTU-SME-11 dosyası (47,6 GB) onaylı değil. Altı bilgisayar kararı onlar olmadan verilemez.
+- Ham kişisel kayıtlar ve indirilen arşivler kullanıcı söyleyene kadar durur (`%LOCALAPPDATA%\AgNobet`).
+
+## MASTER-14C süreli araştırma izni · 27 Aralık 2026
+
+Altyapı tamam, izin kapalı; model onaylanmadı, `PINNED_MODELS` boş. Belge: `docs/v2/MASTER_14C_ARASTIRMA_IZNI.md`. Bekleyen: pakette ve gerçek tarayıcıda
+deneme, 7. koşulun ölçümü (iznini kullanıcı açar), üçüncü gün geçilirse `python -m research.ai.research_permit make`. `CODE` listesindeki bir dosya değişirse
+kanıtlar yeniden toplanır. Kayıt sonrası sıra: `docs/v2/MASTER_14_KAYIT_SONRASI.md`; kullanıcı "kayıt tamamlandı" yazmadan başlanmaz.
+
+## MASTER-14B ve 14C · Bağımsız doğrulama ve canlı gölge altyapısı · 27 Aralık 2026
+
+Durum · [Altyapı](docs/v2/MASTER_14C_SHADOW_RUNTIME.md) · [Ekran](docs/v2/MASTER_14C_UI_REPORT.md) · [Veri kümeleri](docs/v2/MASTER_14B_DATASET_REVIEW.md) · [Doğrulama planı](docs/v2/MASTER_14B_VALIDATION_PLAN.md). Dal `master-14/bc-shadow` (`master-14/recording-day` üstünde, yerel).
+
+- `PINNED_MODELS` boş kalır. Dosya yolundan model yükleme ekleme. `research/ai/shadow_offline.py` modelleri yalnız kendi denemesinde, elle verir.
+- Açıklama `ai_explain.py` içindedir ve **modeli** anlatır, trafiğin nedenini değil. Bir fark ancak `clear` ise cümle olur. Yöntemi değiştirirsen `python -m research.ai.shadow_offline explain` ile yeniden sına.
+- Puan veya işaret değişirse `python -m research.ai.shadow_offline run` `PASS` vermelidir: canlı yol ile kayıtlı analiz bire bir aynı.
+- Bağımsız kaynakta her kaynağa bir kez bakılır (`independent_eval`). Şablon ve plan Git'e girmeden ölçüm başlamaz; `ai_trial*.py`, `ai_shadow_models.py` veya özellik kodu değişirse o kaynağın planı yeniden yazılır, sonuç görüldükten sonra yazılmaz.
+- Kullanıcı "kayıt tamamlandı" yazana kadar indirme, model ölçümü, Docker, ağır test ve paket yok. Sonrası: kayıt sonrası sıra.
+- İndirme onayı yalnız `Windows7AD-1` ve `Windows7full-1` içindir; `independent_fetch.SOURCES` içinde başka dosyayı onaylı yapma. Altılı kararın şablonu (`independent_set`) veri gelmeden kaydedildi, sonuçtan sonra değiştirilmez: [altı bilgisayar](docs/v2/MASTER_14B_ALTI_BILGISAYAR.md).
+- Sunumda canlı araştırma gösteriminin [koşulları](docs/v2/MASTER_14C_AKADEMIK_GOLGE.md).
+
+## MASTER-14A · Üçüncü gün kaydına hazırlık · 27 Aralık 2026
+
+Hazırlık ve doğrulama · [MASTER-14B veri raporu](docs/v2/MASTER_14B_VERI_RAPORU.md). Dal `master-14/recording-day` (`master-13/ai` üstünde, yerel).
+
+- Kaydı yalnız kullanıcı başlatır: `AgNobet-kits/MASTER-14/UCUNCU_GUN_KAYDI.cmd`. `prova` ile çağrılırsa yalnız bakar.
+- Kayıt sürerken test, derleme, indirme veya AğNöbet çalıştırma. Canlı izleme de `dumpcap` kullanır.
+- Kayıt bitince sıra: `own_training prepare`, `own_three check`, `own_three evaluate` (bir kez). Son tarih **8 Ocak 2027 20.19**.
+- Kayıt düşük bellekle çalışır (0,5 GB boş ve 0,3 GB ayrılabilir yeter); işlemci yüzdesi yerine `own_day rehearse` karar verir. Kaçan paket binde biri aşarsa veya sayısı yazılmamışsa parça sayılmaz (`own_training.LOST`); bu kuralı kayıttan sonra gevşetme.
+- `research/ai/own_day.py` puan üretmez ve bekleyen modeli yüklemez (`watch`). Bu sınırı koru.
+
+## MASTER-13 · Üç model adayı ve kayıt üzerinde deneme · 26 Aralık 2026
+
+[Sonuç](docs/v2/MASTER_13_REPORT.md) · [Plan](docs/v2/MASTER_13_DENEY_PLANI.md) · [Model kartları](docs/v2/MASTER_13_MODEL_KARTLARI.md) · [Veri uygunluğu](docs/v2/MASTER_13_VERI_UYGUNLUGU.md). Dal `master-13/ai` (`master-11/tablet` üstünde, yerel).
+
+- `m13-three-1` dondu: planı, `three.py`, `three_models.py`, `three_data.py`, sonucu ve sınırları değiştirilmez. Bir adayı yeniden üretmek için `python -m research.ai.three_again`; kanıt dosyasına yazmaz.
+- Üç aday da kabul edilmedi. `PINNED_MODELS` boştur ve boş kalır. Ofis verisinin tamamı görüldü; aynı veride yeni ayar aranmaz.
+- Deneme dosyaları pakette yoktur, bu bilgisayardadır: `%LOCALAPPDATA%\AgNobet\model-trials`. Eksikse `python -m research.ai.trials prepare`. Liste ve özetler `ai_trial_catalog.py` içinde sabittir.
+- Ürün araştırmadan doğrudan yalnız `fast` ve `features2` modüllerini (ikisi `features`'ı da yükler), yalnız iki yan süreçte kullanır; sunucu hiçbirini yüklemez (`test_ai_features.py`).
+- Kişisel aday `m13-own-1` yeni bir günü bekler; **8 Ocak 2027'den** sonra araç ilk çalıştığında silinir. Kaydı yalnız kullanıcı başlatır. Adımlar: kılavuz. Geçerli süre dolmadan sonuç gösterilmez; bir kez ölçülür.
+- Bağımsız kaynak için `python -m research.ai.independent layout` ve `check`. İndirme ve lisans kararı kullanıcınındır; hiçbir şey indirilmedi.
+- Kilit sırası: `signed_out` içinde `alive`, nesnenin kendi kilidi tutulmadan sorulur. Çıkış önce sunucunun kilidini alır; tersi sunucuyu kilitler (MASTER-13'te düzeltildi).
+- Paket denemelerine `trial` eklendi: paketteki deneme ile komut satırının sayılarını karşılaştırır.
+- Ham kayıtları **kullanıcı söyleyene kadar silme** (`purge raw` yok).
+
+## MASTER-11 · Tablet Tailscale ile bağlanır · 26 Aralık 2026
+
+[Karar, sözleşme ve testler](docs/v2/MASTER_11_TABLET.md). Dal `master-11/tablet` (`master-10/menu` üstünde, yerel). rc.9 paketi `f77bb46` kaynağından üretildi ve 12 / 12 denendi: `AgNobet-kits/MASTER-11` (`AGNOBETI_AC.cmd`, `tablet/`).
+
+**Kalan:**
+1. Tailscale bu bilgisayarda açılınca (ad ve adres yazdırmadan): `whois` cevabı, adres ve güvenlik duvarı. Kapalıyken yalnız `Tailscale-Process` kuralı var; rc.9'un kendi Python'ı için kural yok, Windows ilk açılışta sorabilir.
+2. Kullanıcının gerçek tablette ilk denemesi. Android ekranları hiçbir cihazda çalıştırılmadı.
+
+**Bilinenler:** Tailscale kurulu, ama tepsi programı kapalıyken durum `NoState`. Yeni bir ağ kaydı alınırken kapalı olmalı (günlerin koşulu aynı kalsın). `build_apk.py` Pillow ister; `.venv-agnobet` içinde yoktur, bilgisayarın kendi Python'ı ile çalışır. Uygulama eski anahtarla imzalıdır, eskisinin üzerine kurulur. Sunucu testleri yan yana en çok iki parça koşulmalı; üç parça ve dolu bilgisayar zamana bağlı testleri takar.
+
+## 2.0.0-rc.8 · Üst çubukta altı bölüm · 25 Aralık 2026
+
+- Bölümler `apps/web/src/lib/navigation.ts` içinde: `daily` olanlar her genişlikte, ötekiler 1.200 pikselden itibaren çubukta. Menü aynı bölümleri yalnız dar pencerede gösterir (`data-in-bar`).
+- Sunucu sürümünün tarayıcı testlerinden önce test veritabanında `agnobet_ml.cli infer` de koşmalı; yoksa `ml.spec.ts` içindeki iki test atlanır. Bilgisayar doluyken testler yanıt beklerken takılabilir: `PW_WORKERS=1` ve `TOUCH_WINDOWS=2` kullan, sınırları gevşetme.
+- Kullanıcı açılışı: `AgNobet-kits/MASTER-10/YENI_TASARIMI_AC.cmd`; rc.7 ile aynı deneme profilini kullanır.
+
+## MASTER-09 · İkinci model denemesi · 25 Aralık 2026
+
+[Sonuç](docs/v2/MASTER_09_MODEL_SONUCU.md) · [Plan](docs/v2/MASTER_09_DENEY_PLANI.md)
+
+- `m09-deviation-2` planı, kodu ve sonucu dondu; yeniden çalıştırılmaz, sınırları değiştirilmez. Koşan kod `4b6fc75` içindedir; `deviation2.py` sonradan yalnız biçimlendirildi (sözdizimi ağacı aynı), bu yüzden planın kod özeti o commit'teki dosyayı gösterir.
+- Aynı 11 bilgisayarda yeni ayar arama: temiz onay grubu kalmadı. Sıradaki deneme kullanıcının kendi kayıtlarını ister.
+- Yeni yöntem kısa oturumlarla da öğrenebildi (ikincil ölçüm). Ürünün model okuyucusu bu girdileri ve bir dakikalık ortalamayı bilmez.
+- Kullanıcı kendi trafiğiyle eğitimi seçti. Kaydı yalnız kullanıcı başlatır (`scripts/kendi_kaydim.ps1`); sonra `python -m research.ai.own_training prepare` ve `train`. Kılavuz ve kurallar.
+- İki günün özeti hazır, model sınandı ve kabul edilmedi. Özetler 8 ve 9 Ocak 2027'de kendiliğinden silinir. Bekleyen karar: başka bir gün en az 10 geçerli yarım saatle (yaklaşık 6 saat) son bir sınama veya model çalışmasını bitirmek.
+- Ham kaydı **kullanıcı söyleyene kadar silme** (`purge raw` yok).
+
+## MASTER-08 · Yeni arayüz · 25 Aralık 2026
+
+[Sonuç](docs/v2/MASTER_08_REPORT.md) · [Hangi işlev nereye gitti?](docs/v2/MASTER_08_FUNCTION_MAP.md) · [API alanları](docs/v2/MASTER_08_API_READINESS.md) · [Tasarım sistemi](docs/v2/DESIGN_SYSTEM.md) · [Paketleme](docs/v2/MASTER_08_PACKAGING.md)
+
+**Durum:** Arayüz, testler ve yerel rc.7 paketi hazır (`d8c3ff2`); sıradaki adım kullanıcıda.
+
+- Görünümün son katmanı `apps/web/src/app/akis.css`; en son yüklenir. Renkler `v2.css` içinde. Renk değişirse `node scripts/v2_contrast.mjs` koş.
+- Windows tarayıcı testleri gerçek yerel API ve kurmaca kayıtla koşar: [komutlar](apps/web/WINDOWS_E2E.md). Kurulu uygulama kapalı olmalı.
+- Pakete, içinden sunucu çalıştırılmamış yeni bir web derlemesi ver. Test için `static` ve `public` kopyalanmış klasörde `build.py` `FileExistsError` ile durur.
+- Yönetici girişi süren oturumu bitirir. Performans ölçerken önce giriş yap, sonra oturum başlat.
+- Envanterde `null` hiçbir ekranda 0 olmaz; uç nokta sayısı cihaz sayısı diye yazılmaz.
+- Güvenlik laboratuvarının 11 testi kendi kilidiyle duruyor (dosya özeti ve eski commit). Kilidi testler geçsin diye gevşetme.
+- `AgNobet_MASTER_*` dosyaları ve tasarım referansları Git'e eklenmez. Yerel CICIDS2017 veri klasörü silinmez.
+
+Bekleyen kararlar:
+
+1. Yeni arayüzün görsel kabulü ve kısayolun rc.7'ye geçirilmesi.
+2. Gerçek ağda envanter ve B13 gözlemi (ayrı izin).
+3. Gerçek tablette deneme.
+4. Bağımsız etiketli veri.
+
+## MASTER-07 · Backend · 24 Aralık 2026
+
+[Sonuç](docs/v2/MASTER_07_BACKEND_REPORT.md) · [Model kartı](docs/v2/MASTER_07_MODEL_CARD.md) · [Envanter API'si](docs/v2/MASTER_07_INVENTORY_API.md) · [Deney planı](docs/v2/MASTER_07_EXPERIMENT_PLAN.md)
+
+**Durum:** Kod, eğitim, test ve belgeler bitti; sıradaki adım kullanıcıda.
+
+- Tek komut: `.\.venv-agnobet\Scripts\python.exe -m research.ai.deviation_check` (yaklaşık 45 sn, yakalama yok).
+- `m07-deviation-1` planı ve sınırları sonuçtan sonra değiştirilmez. Yeni deneme yeni kimlik ister.
+- Gölge süreci yönetici haksız çalışır. Model klasörünü `tempfile` veya `tmp_path` ile açma; yönetici kabukta süreç dosyayı okuyamaz (`deviation_check.scratch`).
+- Yeni arayüz envanterde `null` değerini 0 diye göstermemeli; metin önerileri API belgesinde.
+- Paket denetimi: `scripts/lab_session/backend_check.py <bitmiş kit> <yeni klasör> <yeni çıktı>`. Geçici kopya yapar ve siler.
+
+Bekleyen kararlar:
+
+1. Gerçek ağda envanter ve B13 gözlemi (ayrı izin).
+2. Kendi kaydından model (`research.ai.deviation_own`); kaydı kullanıcı verir.
+3. ~~`Host` denetiminin web kapısına da eklenmesi.~~ MASTER-08'de yapıldı (`b1a3e57`).
+4. ~~`tablet_bridge.py` içindeki üç uzun satır.~~ MASTER-08'de düzeltildi (`bc1c223`).
+
 ## MASTER FINAL ve 2.0.0-rc.5 · 24 Aralık 2026
 
 [Sonuç](docs/v2/MASTER_FINAL_REPORT.md) · [Test matrisi](docs/v2/TEST_MATRIX_FINAL.md) · [Sürüm notları](docs/v2/RC5_RELEASE_NOTES.md) · [13 sınıf](docs/v2/DETECTION_COVERAGE_MATRIX_FINAL.md) · [Model kararı](docs/v2/MODEL_DECISION_FINAL.md) · [Arayüz](docs/v2/UI_AUDIT_FINAL.md) · [İlerleme](docs/v2/MASTER_FINAL_PROGRESS.md)
@@ -48,7 +228,7 @@ Bekleyen kararlar:
 
 Bekleyen kararlar:
 
-1. rc.4 görsel kabulü: toplu inceleme *(görsel yerel arşivde)*.
+1. rc.4 görsel kabulü: toplu inceleme (yalnız yerelde).
 2. Bağımsız veri: önce AIT V2.0 belgelerinin incelenmesi ([öneri](docs/v2/DETECTION_VALIDATION_RC4.md)). İndirme ayrı izin ister.
 3. B13 için tek fiziksel gözlem ([kart](docs/v2/B13_PHYSICAL_OBSERVATION_CARD.md)). Ayrı izin ister.
 
@@ -56,7 +236,7 @@ Bekleyen kararlar:
 
 [Sonuç](docs/v2/MASTER_AI03_REPORT.md) · [Kabul](docs/v2/RC3_ACCEPTANCE_REPORT.md) · [Test matrisi](docs/v2/RC3_TEST_MATRIX.md) · [Sürüm notları](docs/v2/RC3_RELEASE_NOTES.md) · [İlerleme](docs/v2/MASTER_AI03_PROGRESS.md)
 
-**Durum:** Ana görevin uygulanabilir aşamaları bitti. rc.3 loopback kabulü geçti; `LAB_NORMAL_3` bütçesi 3 / 3 doldu, yeni koşu yeni izin ister. Sıradaki adım kullanıcının görsel kabulü: toplu inceleme *(görsel yerel arşivde)*. Eğitim, geri yükleme provası, tam test ve paketleme tamamlandı; tekrarlama.
+**Durum:** Ana görevin uygulanabilir aşamaları bitti. rc.3 loopback kabulü geçti; `LAB_NORMAL_3` bütçesi 3 / 3 doldu, yeni koşu yeni izin ister. Sıradaki adım kullanıcının görsel kabulü: toplu inceleme (yalnız yerelde). Eğitim, geri yükleme provası, tam test ve paketleme tamamlandı; tekrarlama.
 
 - `session.py stop` kipini kullanma: altı koşuya kadar başlatır ve bütçeyi aşar.
 - Ayrılmış IoT-23 kayıtları (21-1, 42-1, 7-1) açılmadı; açma.
@@ -196,7 +376,7 @@ Profil `AgNobet-kits\UI-02A\acceptance-profile` kanıttır; üzerine yazılmaz. 
 
 ## UI-02A dedektör ve sensör sağlığı · 22 Aralık 2026
 
-[Rapor](docs/v2/UI_02A_REPORT.md) · [Testler](docs/v2/UI_02A_TEST_REPORT.md) · [API](docs/v2/UI_02A_API_CHANGES.md) · [Paket](docs/v2/WINDOWS_UI_02A_RELEASE_CANDIDATE.md) · Görüntüler *(görsel yerel arşivde)*. Kullanıcı kararı bekleyenler:
+[Rapor](docs/v2/UI_02A_REPORT.md) · [Testler](docs/v2/UI_02A_TEST_REPORT.md) · [API](docs/v2/UI_02A_API_CHANGES.md) · [Paket](docs/v2/WINDOWS_UI_02A_RELEASE_CANDIDATE.md) · Görüntüler (yalnız yerelde). Kullanıcı kararı bekleyenler:
 
 1. Görsel kabul.
 2. UI-02A paketiyle kısa normal trafik kabulü: yapıldı (yukarıda).

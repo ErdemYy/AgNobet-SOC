@@ -27,27 +27,26 @@
 
   .lp-display {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.035em;
-    text-transform: uppercase;
+    font-weight: 300;
+    letter-spacing: -0.025em;
     color: var(--color-fg-strong);
     text-wrap: balance;
   }
 
   .lp-h1 {
-    font-size: clamp(2.55rem, 7.4vw, 7.4rem);
+    font-size: clamp(2.5rem, 5.9vw, 5.75rem);
     line-height: 1.02;
   }
 
   .lp-h2 {
-    font-size: clamp(1.85rem, 4.3vw, 4.1rem);
+    font-size: clamp(1.8rem, 3.5vw, 3.3rem);
     line-height: 1.06;
   }
 
   .lp-lead {
     font-size: clamp(1rem, 0.55vw + 0.82rem, 1.18rem);
     line-height: 1.65;
-    color: rgb(228 232 236 / 0.74);
+    color: rgb(227 231 237 / 0.74);
   }
 
   .lp-mono {
@@ -67,7 +66,7 @@
     font-size: 11px;
     letter-spacing: 0.08em;
     color: var(--color-fg-strong);
-    background: rgb(7 12 20 / 0.35);
+    background: rgb(9 14 26 / 0.35);
   }
 
   .lp-chip {
@@ -159,7 +158,7 @@
     text-transform: uppercase;
     color: var(--color-fg-strong);
     text-decoration: underline;
-    text-decoration-color: rgb(228 232 236 / 0.35);
+    text-decoration-color: rgb(227 231 237 / 0.35);
     text-underline-offset: 6px;
     transition:
       text-decoration-color 0.25s,
@@ -200,6 +199,7 @@
 }
 
 .lp-stage-img {
+  filter: hue-rotate(-38deg) saturate(.72);
   position: absolute;
   top: -4%;
   left: -4%;
@@ -214,7 +214,7 @@
 .lp-stage-atmo {
   position: absolute;
   inset: 0;
-  background: radial-gradient(60% 45% at 78% 52%, rgb(55 198 223 / 0.16), transparent 70%);
+  background: radial-gradient(60% 45% at 78% 52%, rgb(79 232 216 / 0.16), transparent 70%);
   opacity: 0.6;
   will-change: opacity;
 }
@@ -222,15 +222,15 @@
 .lp-stage-dim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(7 12 20 / 0.55), rgb(7 12 20 / 0.86));
+  background: linear-gradient(180deg, rgb(9 14 26 / 0.55), rgb(9 14 26 / 0.86));
   opacity: 0;
 }
 
 /* Hero legibility: a soft shade behind the bottom-left headline. */
 .lp-hero-shade {
   background:
-    radial-gradient(70% 60% at 0% 100%, rgb(7 12 20 / 0.72), transparent 70%),
-    linear-gradient(0deg, rgb(7 12 20 / 0.55), transparent 45%);
+    radial-gradient(70% 60% at 0% 100%, rgb(9 14 26 / 0.72), transparent 70%),
+    linear-gradient(0deg, rgb(9 14 26 / 0.55), transparent 45%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -254,13 +254,13 @@
    framing; content sections carry their own shade so text stays legible. */
 @supports not (animation-timeline: scroll()) {
   .lp-section {
-    background: rgb(7 12 20 / 0.74);
+    background: rgb(9 14 26 / 0.74);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lp-section {
-    background: rgb(7 12 20 / 0.78);
+    background: rgb(9 14 26 / 0.78);
   }
 }
 
@@ -316,14 +316,14 @@
 
 @supports not (animation-timeline: scroll()) {
   .lp-header {
-    background: rgb(7 12 20 / 0.82);
+    background: rgb(9 14 26 / 0.82);
     backdrop-filter: blur(12px);
   }
 }
 
 @keyframes lp-header-solid {
   to {
-    background: rgb(7 12 20 / 0.86);
+    background: rgb(9 14 26 / 0.86);
     border-bottom-color: var(--color-line);
     backdrop-filter: blur(12px);
   }
@@ -378,7 +378,7 @@
   width: min(360px, 60vw);
   height: 1px;
   translate: -50% 0;
-  background: rgb(228 232 236 / 0.12);
+  background: rgb(227 231 237 / 0.12);
   overflow: hidden;
 }
 
@@ -386,7 +386,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(55 198 223 / 0.6), var(--color-fg-strong) 70%, rgb(242 243 248 / 0.4));
+  background: linear-gradient(90deg, rgb(79 232 216 / 0.6), var(--color-fg-strong) 70%, rgb(242 243 248 / 0.4));
   transform-origin: left;
   animation: lp-pre-bar 1s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
@@ -442,6 +442,9 @@
 /* Headline lines: revealed by an animated mask wipe, never by opacity or
    clipping, so the text is painted (and counted for LCP) on the first frame. */
 .lp-line {
+  /* The mask ends at the box: room for the tails of ğ, ş, g and y, without moving the next line. */
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
   mask-image: linear-gradient(to bottom, #000 48%, transparent 52%);
   mask-size: 100% 220%;
   mask-repeat: no-repeat;
@@ -567,11 +570,11 @@
  * data-fade blends a toned section into a planet-visible neighbour instead of
  * cutting hard; data-glow adds a restrained light field. */
 .lp-section[data-tone="void"] {
-  --lp-tone: #070c14;
+  --lp-tone: #090e1a;
 }
 
 .lp-section[data-tone="ink"] {
-  --lp-tone: #09111b;
+  --lp-tone: #070b15;
 }
 
 .lp-section[data-tone="void"],
@@ -600,21 +603,21 @@
 
 .lp-section[data-tone="ink"]::before {
   background-image:
-    linear-gradient(rgb(228 232 236 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(228 232 236 / 0.04) 1px, transparent 1px);
+    linear-gradient(rgb(227 231 237 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(227 231 237 / 0.04) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(75% 60% at 50% 45%, #000, transparent 78%);
 }
 
 .lp-section[data-glow="violet"]::before {
   background:
-    radial-gradient(38% 34% at 16% 64%, rgb(93 143 230 / 0.11), transparent 70%),
-    radial-gradient(30% 28% at 88% 26%, rgb(55 198 223 / 0.07), transparent 70%);
+    radial-gradient(38% 34% at 16% 64%, rgb(116 182 255 / 0.11), transparent 70%),
+    radial-gradient(30% 28% at 88% 26%, rgb(79 232 216 / 0.07), transparent 70%);
 }
 
 /* Preview: a soft horizon glow behind the framed application. */
 .lp-preview-glow {
-  background: radial-gradient(55% 45% at 50% 60%, rgb(55 198 223 / 0.18), transparent 72%);
+  background: radial-gradient(55% 45% at 50% 60%, rgb(79 232 216 / 0.18), transparent 72%);
 }
 
 /* ---------------------------------------------------------- headline lines */
@@ -636,8 +639,8 @@
 
 .lp-finale-shade {
   background:
-    radial-gradient(55% 45% at 50% 48%, rgb(7 12 20 / 0.62), transparent 78%),
-    linear-gradient(0deg, rgb(7 12 20 / 0.5), transparent 40%);
+    radial-gradient(55% 45% at 50% 48%, rgb(9 14 26 / 0.62), transparent 78%),
+    linear-gradient(0deg, rgb(9 14 26 / 0.5), transparent 40%);
 }
 
 /* Horizontal chip strips: fade the trailing edge so overflow reads as "more". */

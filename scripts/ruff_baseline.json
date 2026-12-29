@@ -342,14 +342,6 @@
   "FORMAT": 1,
   "I001": 1
  },
- "deploy/professional-live/tablet_bridge.py": {
-  "E501": 53,
-  "FORMAT": 1,
-  "N815": 4,
-  "RUF001": 2,
-  "S603": 2,
-  "S607": 2
- },
  "deploy/professional-live/test_account_store.py": {
   "E501": 8,
   "FORMAT": 1,
@@ -827,15 +819,6 @@
   "PT018": 9,
   "S101": 24,
   "S603": 1
- },
- "deploy/professional-live/test_tablet_bridge.py": {
-  "E501": 22,
-  "FORMAT": 1,
-  "I001": 1,
-  "PT001": 1,
-  "PT018": 15,
-  "RUF012": 1,
-  "S101": 43
  },
  "deploy/professional-live/test_threat_coverage.py": {
   "E501": 8,

@@ -1,5 +1,5 @@
 import {expect,test} from "@playwright/test";
-import {apiFetch,signIn,overflow,switchToEnglish, watchCsp} from "./helpers";
+import { apiFetch,signIn,overflow,switchToEnglish, watchCsp } from "./helpers";
 import {buildGraph,type EvidencePage} from "../src/lib/orbital";
 
 test('orbital is protected and topology is never public',async({page})=>{
@@ -33,7 +33,7 @@ for(const locale of ['tr','en'] as const) for(const width of [375,390,768,1024,1
     expect(await overflow(page)).toBe(0);
     await page.getByTestId('orbital-stage').scrollIntoViewIfNeeded();
     await page.screenshot({path:info.outputPath(`orbital-${locale}-${width}.png`)});
-    await page.getByRole('button',{name:locale==='tr'?'İllüstratif küre':'Illustrative globe',exact:true}).click();
+    await page.getByRole('button',{name:locale==='tr'?'Temsili küre':'Illustrative globe',exact:true}).click();
     await expect(page.getByTestId('orbital-canvas')).toHaveAttribute('data-hosts','0');
     await expect(page.getByTestId('orbital-canvas')).toHaveAttribute('data-edges','0');
     await expect(page.locator('.orb-stage-caption')).toContainText(locale==='tr'?'konumlandırılmaz':'never placed');
@@ -64,13 +64,13 @@ test('filters, incident membership, evidence and static fallback retain traceabi
   await expect(page.getByTestId('detail-source')).toBeVisible();
   await page.goBack();
   await expect(page.getByTestId('orbital-case-link')).toHaveAttribute('href',`/incidents/${incident}`);
-  await page.getByRole('combobox',{name:'Uç veya ilişki seçin',exact:true}).selectOption({index:1});
-  const chosen=await page.getByRole('combobox',{name:'Uç veya ilişki seçin',exact:true}).inputValue();
+  await page.getByRole('combobox',{name:'Adres veya ilişki seçin',exact:true}).selectOption({index:1});
+  const chosen=await page.getByRole('combobox',{name:'Adres veya ilişki seçin',exact:true}).inputValue();
   await page.getByRole('button',{name:'Ağ topolojisi',exact:true}).click();
   await page.getByRole('button',{name:'Olay incelemesi',exact:true}).click();
   await expect(page.getByTestId('orbital-view')).toHaveAttribute('data-state','ready');
   await expect(page.getByRole('combobox',{name:'İnceleme vakası',exact:true})).toHaveValue(incident);
-  await expect(page.getByRole('combobox',{name:'Uç veya ilişki seçin',exact:true})).toHaveValue(chosen);
+  await expect(page.getByRole('combobox',{name:'Adres veya ilişki seçin',exact:true})).toHaveValue(chosen);
   await page.getByRole('button',{name:'Statik görünüm',exact:true}).click();
   await expect(page.getByTestId('orbital-canvas')).toHaveCount(0);
   await expect(page.getByTestId('orbital-static')).toBeVisible();
@@ -113,7 +113,7 @@ test('context loss, retry, reduced motion and leaving the route release the scen
     await page.getByRole('button',{name:'Tam ekrandan çık',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(false);
   }
-  await page.getByTestId('nav-telemetry').click();await expect(page.getByTestId('orbital-canvas')).toHaveCount(0);
+  await page.getByTestId('view-telemetry').click();await expect(page.getByTestId('orbital-canvas')).toHaveCount(0);
   const disposals=await page.evaluate(()=>(window as unknown as {orbitalDisposals:{resources:number;geometries:number;textures:number}[]}).orbitalDisposals);
   expect(disposals.length).toBeGreaterThan(0);expect(disposals.every(d=>d.resources>0&&d.geometries===0&&d.textures===0)).toBe(true);
 });
@@ -187,10 +187,10 @@ for(const locale of ['tr','en'] as const) for(const width of [375,1600]) {
     const before=await canvas.getAttribute('data-camera');await page.getByRole('button',{name:locale==='tr'?'Yakınlaş':'Zoom in',exact:true}).click();
     await expect(canvas).not.toHaveAttribute('data-camera',before!);
     const camera=await canvas.getAttribute('data-camera');
-    const picker=page.getByRole('combobox',{name:locale==='tr'?'Uç veya ilişki seçin':'Choose a host or relationship',exact:true});
+    const picker=page.getByRole('combobox',{name:locale==='tr'?'Adres veya ilişki seçin':'Choose a host or relationship',exact:true});
     await picker.selectOption({index:1});const selected=await picker.inputValue();
-    await expect(page.getByTestId('orbital-selection')).not.toContainText(locale==='tr'?'Bir uç veya ilişki seçin':'Select a host or relationship');
-    await page.getByRole('button',{name:locale==='tr'?'İllüstratif küre':'Illustrative globe',exact:true}).click();
+    await expect(page.getByTestId('orbital-selection')).not.toContainText(locale==='tr'?'Bir adres veya ilişki seçin':'Select a host or relationship');
+    await page.getByRole('button',{name:locale==='tr'?'Temsili küre':'Illustrative globe',exact:true}).click();
     await expect(canvas).toHaveAttribute('data-hosts','0');
     await expect(picker).toHaveValue(selected);await expect(canvas).toHaveAttribute('data-camera',camera!);
     await page.getByRole('button',{name:locale==='tr'?'Ağ topolojisi':'Network topology',exact:true}).click();
@@ -228,7 +228,7 @@ test('unavailable graphics and API errors retain an honest usable fallback',asyn
   await page.unroute('**/api/v1/visualization/observations**');
   await page.getByRole('button',{name:'Yenile',exact:true}).click();
   await expect(page.getByTestId('orbital-view')).toHaveAttribute('data-state','ready');
-  const picker=page.getByRole('combobox',{name:'Uç veya ilişki seçin',exact:true});
+  const picker=page.getByRole('combobox',{name:'Adres veya ilişki seçin',exact:true});
   await picker.focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.locator('.orb-evidence li').first()).toBeVisible();

@@ -1,8 +1,9 @@
 """AI-03. Shadow analysis in its own process: masked header fields in, opinions about 10 s windows
 out.
 
-Standard input carries length-prefixed messages (S start, P packets, G gap, F finish), standard
-output one JSON line for each answer. The process has no address, no payload, no file of the profile
+Standard input carries length-prefixed messages (M the bytes of a research model, S start, P
+packets, G gap, F finish), standard output one JSON line for each answer. The process has no
+address, no payload, no file of the profile
 and no network use, and nothing it prints can reach an alert: the server keeps the answers in a
 store of their own."""
 
@@ -29,6 +30,12 @@ ITEM = struct.Struct(
 )  # stamp, IP bytes, ports, protocol, TCP flags, marks, masked addresses
 PORTS, SIZE, FLAGS, WHOLE, V6, NO_HEADER, UNREADABLE, OUTSIDE = (1 << i for i in range(8))
 MAX_MESSAGE = 1024 * 1024
+# Flows followed plus entries of the open windows. Each pair costs about 2 KiB, so this stays near
+# 220 MiB, well below the 384 MiB at which Windows would end the process for the whole session.
+MAX_OPEN = 200_000
+# An evaluator that fails, or takes longer than this for one window, this many times in a row is not
+# asked again in this session. The other evaluators, and the session, go on.
+SLOW_MS, STRIKES = 500.0, 6
 NAMES = {1: "ICMP", 6: "TCP", 17: "UDP", 58: "ICMPv6"}
 UNREADABLE_IP = (
     b"\0" * 12 + b"\x08\x00"
@@ -91,23 +98,19 @@ class Analysis:
             [ip_address(bytes.fromhex(a)) for a in scope], lambda _, header: header
         )
         self.evaluators, self.windows, self.segment = evaluators, self.make(), 0
+        self.strikes, self.suspended = [0] * len(evaluators), {}
+        self.ends = {}  # evaluator -> last moment of its permission, on two clocks
+        self.wide = 0  # windows given up since the last answer because they held too much
 
     def judge(self, pair):
         _, vector = pair
         started = time.perf_counter()
         results = []
-        for e in self.evaluators:
-            try:
-                result = e.evaluate(vector)
-            except (ArithmeticError, LookupError, TypeError, ValueError) as exc:
-                result = models.opinion(
-                    "error",
-                    reason=str(exc)
-                    if isinstance(exc, models.ShadowModelError)
-                    else "evaluation_failed",
-                )
+        for i, e in enumerate(self.evaluators):
+            result = self.ask(i, e, vector)
             results.append(
                 {"id": e.id, "version": e.version, "kind": e.kind, "scoreType": e.score_type}
+                | {"task": e.task}
                 | result
             )
         quality = vector.quality
@@ -124,15 +127,44 @@ class Analysis:
             "evaluationMs": round((time.perf_counter() - started) * 1000, 4),
         }
 
+    def ask(self, i, e, vector):
+        if i in self.ends and (
+            time.monotonic() >= self.ends[i][0] or time.time() >= self.ends[i][1]
+        ):  # the server ends the whole session as well; neither waits for the other
+            self.suspended[i] = "permission_ended"
+        if i in self.suspended:
+            return models.opinion("abstained", reason=self.suspended[i])
+        begun = time.perf_counter()
+        try:
+            result = e.evaluate(vector)
+        except (ArithmeticError, LookupError, TypeError, ValueError) as exc:
+            known = isinstance(exc, models.ShadowModelError)
+            result = models.opinion("error", reason=str(exc) if known else "evaluation_failed")
+        slow = (time.perf_counter() - begun) * 1000 > SLOW_MS
+        failed = result["state"] == "error"
+        self.strikes[i] = self.strikes[i] + 1 if failed or slow else 0
+        if self.strikes[i] >= STRIKES:
+            self.suspended[i] = "suspended_after_errors" if failed else "suspended_too_slow"
+        return result
+
     def packets(self, body):
         for pair in self.windows.run(records(body)):
             yield self.judge(pair)
+        w = self.windows
+        if (
+            w.slots + sum(len(h.parts) for o in w.open.values() for h in o.hosts.values())
+            > MAX_OPEN
+        ):
+            self.wide += 1
+            yield from self.gap(1)
 
     def gap(self, lost):
         """Something was not seen: what is open cannot be trusted, and history starts again."""
         self.windows.report_loss(max(1, lost))
         yield from self.finish()
         self.windows, self.segment = self.make(), self.segment + 1
+        for e in self.evaluators:
+            getattr(e, "restart", lambda: None)()  # nor may a score lean on what came before
 
     def finish(self):
         for pair in self.windows.finish_pairs():
@@ -154,22 +186,38 @@ def serve(stdin, stdout, pins=None, folder=ROOT / "shadow-models", evaluators=No
         stdout.write(json.dumps(line, allow_nan=False, separators=(",", ":")).encode() + b"\n")
         stdout.flush()
 
-    analysis = None
+    analysis, given = None, bytearray()
     try:
         while True:
             kind, size = HEAD.unpack(read(stdin, HEAD.size))
             if size > MAX_MESSAGE:
                 raise ValueError("message_too_large")
             body = read(stdin, size)
+            if kind == b"M" and analysis is None:  # a part of the research model, before the start
+                given += body
+                if len(given) > models.MAX_MODEL_BYTES:
+                    raise ValueError("model_too_large")
+                say(ack="M")
+                continue
             if kind == b"S":
                 from research.ai.features2 import FEATURES, SCHEMA, SCHEMA_SHA256
 
+                asked = json.loads(body)
+                research = asked.get("research")
                 usable, rows = models.evaluators(
-                    folder, schema_sha256=SCHEMA_SHA256, features=FEATURES, pins=pins
+                    folder,
+                    schema_sha256=SCHEMA_SHA256,
+                    features=FEATURES,
+                    pins=pins,
+                    research=None if research is None else (research["pin"], bytes(given)),
                 )
+                given.clear()
                 if evaluators is not None:
                     usable, rows = evaluators, [models.describe(e) for e in evaluators]
-                analysis = Analysis(json.loads(body)["scope"], usable)
+                analysis = Analysis(asked["scope"], usable)
+                if research is not None and rows[-1]["state"] == "ready":
+                    left = float(research["seconds"])
+                    analysis.ends[len(usable) - 1] = time.monotonic() + left, time.time() + left
                 say(
                     ready={
                         "schema": SCHEMA,
@@ -191,10 +239,12 @@ def serve(stdin, stdout, pins=None, folder=ROOT / "shadow-models", evaluators=No
             for row in found:
                 say(window=row)
                 count += 1
+            wide, analysis.wide = analysis.wide, 0
             say(
                 ack=kind.decode(),
                 windows=count,
                 ms=round((time.perf_counter() - started) * 1000, 3),
+                **({"wide": wide} if wide else {}),
             )
             if kind == b"F":
                 return 0

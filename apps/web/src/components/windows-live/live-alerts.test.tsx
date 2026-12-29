@@ -155,25 +155,26 @@ describe("LiveAlerts", () => {
 
   it("shows the real live alert with evidence, incident link, gates and Shadow rows kept apart", async () => {
     renderWithSession(<LiveAlerts locale="en" />, "analyst", routes());
-    const row = within(await screen.findByTestId("ids-alert"));
-    expect(row.getByTestId("ids-alert-severity")).toHaveTextContent("High");
+    const row = within(await screen.findByTestId("ids-alert-detail"));
+    expect(screen.getByTestId("ids-alert-severity")).toHaveTextContent("High");
+    for (const heading of ["What happened, and when?", "Which traffic?", "Which rule marked it, on what evidence?", "Why is it suspicious?", "What should be checked?"]) expect(row.getByText(heading)).toBeInTheDocument();
     expect(row.getByTestId("ids-alert-gate")).toHaveTextContent("Live candidate");
     expect(row.getByTestId("ids-alert-incident")).toHaveAttribute("href", "/incidents/inc-9");
     expect(row.getByTestId("ids-alert-fingerprint")).toHaveTextContent(SHA);
-    expect(row.getByText("portscan_behavior v1.0.0")).toBeInTheDocument();
-    expect(screen.getByTestId("ids-shadow")).toHaveTextContent("Shadow observations (not alerts)");
+    expect(row.getByText("portscan_behavior 1.0.0")).toBeInTheDocument();
+    expect(screen.getByTestId("ids-shadow")).toHaveTextContent("Observations that are only noted (not alerts)");
     expect(within(screen.getByTestId("ids-alert-list")).queryByText(/single_source_flood/)).toBeNull();
     expect(screen.getAllByTestId("ids-gate-row").map((r) => r.dataset.gate)).toEqual(["live_candidate", "shadow_ready", "blocked"]);
     expect(screen.queryByTestId("ids-replay")).toBeNull(); // analyst: no replay control
   });
 
   it.each([
-    ["offline_replay", "tr", "Çevrimdışı kayıt", "Dedektör doğrulama kapısı", "Canlı aday"],
-    ["offline_replay", "en", "Offline recording", "Detector validation gate", "Live candidate"],
-    ["lab_live", "tr", "İzole laboratuvar", "Dedektör doğrulama kapısı", "Canlı aday"],
-    ["lab_live", "en", "Isolated lab", "Detector validation gate", "Live candidate"],
-    ["live", "tr", "Canlı ağ", "Dedektör doğrulama kapısı", "Canlı aday"],
-    ["live", "en", "Live network", "Detector validation gate", "Live candidate"],
+    ["offline_replay", "tr", "Kayıttan deneme", "Kontrolün kabul durumu", "Canlı aday"],
+    ["offline_replay", "en", "Recorded test", "Acceptance state of the check", "Live candidate"],
+    ["lab_live", "tr", "Güvenli deneme", "Kontrolün kabul durumu", "Canlı aday"],
+    ["lab_live", "en", "Safe test", "Acceptance state of the check", "Live candidate"],
+    ["live", "tr", "Gerçek ağ", "Kontrolün kabul durumu", "Canlı aday"],
+    ["live", "en", "Real network", "Acceptance state of the check", "Live candidate"],
   ] as const)("labels a %s alert (%s) by its source and keeps the detector gate out of the badges", async (source, locale, badgeText, gateLabel, gate) => {
     const fetch = stubFetch({
       "GET /api/v1/windows/ids": () => json(200, status()),
@@ -184,14 +185,12 @@ describe("LiveAlerts", () => {
     fireEvent.click(await screen.findByTestId(`ids-source-${source}`));
     const card = await screen.findByTestId("ids-alert");
     expect(card).toHaveAttribute("data-source", source);
-    const row = within(card);
+    const row = within(screen.getByTestId("ids-alert-detail"));
     const badge = row.getByTestId("ids-alert-source");
     expect(badge).toHaveAttribute("data-value", source);
     expect(badge.textContent).toBe(badgeText);
     // A detector not yet verified on a real network says so on every alert.
     expect(row.getByTestId("ids-alert-unverified").textContent).toBe(locale === "tr" ? "Doğrulanmamış" : "Unverified");
-    // Only a physical live capture gets the live (primary) tone.
-    expect(badge.className.includes("text-[var(--soc-chip-primary,#8299ff)]")).toBe(source === "live");
     // The detector gate is a labelled detail field, never a badge beside the source.
     const gateField = row.getByTestId("ids-alert-gate");
     expect(gateField.tagName).toBe("DD");
@@ -208,10 +207,12 @@ describe("LiveAlerts", () => {
     renderWithSession(<LiveAlerts locale={locale} />, "analyst", routes({
       "GET /api/v1/windows/ids/alerts": (url) => json(200, url.searchParams.get("source") === "live" ? { items: [flood], total: 1 } : { items: [], total: 0 }),
     }));
-    const row = within(await screen.findByTestId("ids-alert"));
-    expect(row.getByText(locale === "tr" ? "Kaynağı doğrulanmamış flood adayı" : "Flood candidate, sources unverified")).toBeInTheDocument();
-    expect(row.getByTestId("ids-alert-flood-attribution")).toHaveTextContent("single_source_dos_candidate");
-    expect(row.getByTestId("ids-alert-evidence-insufficient").textContent).toBe(locale === "tr" ? "Kanıt yetersiz" : "Insufficient evidence");
+    const row = within(await screen.findByTestId("ids-alert-detail"));
+    expect(row.getByTestId("ids-alert-unverified").textContent).toBe(locale === "tr" ? "Doğrulanmamış" : "Unverified");
+    expect(row.getByTestId("ids-alert-flood-attribution").querySelector("[data-code]")).toHaveAttribute("data-code", "single_source_dos_candidate");
+    expect(row.getByTestId("ids-alert-evidence-insufficient")).toHaveTextContent(locale === "tr" ? "Kanıt yetersiz" : "Insufficient evidence");
+    // Legitimate heavy traffic can look like this; the page says so instead of accusing an address.
+    expect(row.getByText(locale === "tr" ? "Ne kontrol edilmeli?" : "What should be checked?").nextElementSibling?.textContent).not.toMatch(/engellendi|blocked/i);
   });
 
   it.each([
@@ -225,7 +226,7 @@ describe("LiveAlerts", () => {
     renderWithSession(<LiveAlerts locale={locale} />, "analyst", routes({
       "GET /api/v1/windows/ids/alerts": (url) => json(200, url.searchParams.get("source") === "live" ? { items: [flood], total: 1 } : { items: [], total: 0 }),
     }));
-    const row = within(await screen.findByTestId("ids-alert"));
+    const row = within(await screen.findByTestId("ids-alert-detail"));
     expect(row.getByTestId("ids-alert-quality")).toHaveTextContent(quality);
     expect(row.getByTestId("ids-alert-quality")).toHaveAttribute("data-code", "degraded capacity_exceeded something_new");
     expect(row.getByTestId("ids-alert-replies-missing")).toHaveTextContent(replies);
@@ -242,7 +243,7 @@ describe("LiveAlerts", () => {
     renderWithSession(<LiveAlerts locale="tr" />, "analyst", routes({
       "GET /api/v1/windows/ids/alerts": (url) => json(200, url.searchParams.get("source") === "live" ? { items: [flood], total: 1 } : { items: [], total: 0 }),
     }));
-    const row = within(await screen.findByTestId("ids-alert"));
+    const row = within(await screen.findByTestId("ids-alert-detail"));
     expect(row.getByTestId("ids-alert-flood-state")).toHaveAttribute("data-schema", "agnobet-flood-classification-v1");
     expect(row.getByTestId("ids-alert-flood-quality").textContent).toBe("Yeterli");
     expect(row.getByTestId("ids-alert-flood-visible").textContent).toBe("40");
@@ -256,7 +257,7 @@ describe("LiveAlerts", () => {
       "GET /api/v1/windows/ids/alerts": () => json(200, { items: [], total: 0 }),
     });
     renderWithSession(<LiveAlerts locale="tr" />, "analyst", fetch);
-    expect(await screen.findByTestId("ids-empty")).toHaveTextContent("Canlı alarm üretilmedi");
+    expect(await screen.findByTestId("ids-empty")).toHaveTextContent("Gerçek ağdan uyarı yok");
     expect(screen.queryByTestId("ids-alert")).toBeNull();
   });
 
@@ -269,7 +270,7 @@ describe("LiveAlerts", () => {
       },
     });
     renderWithSession(<LiveAlerts locale="en" />, "analyst", fetch);
-    const row = within(await screen.findByTestId("ids-alert"));
+    const row = within(await screen.findByTestId("ids-alert-detail"));
     fireEvent.change(row.getByLabelText("Reason (optional)"), { target: { value: "lab printer" } });
     fireEvent.click(row.getByTestId("ids-alert-false_positive"));
     await waitFor(() => expect(screen.getByTestId("ids-alert-status")).toHaveAttribute("data-value", "false_positive"));
@@ -280,7 +281,7 @@ describe("LiveAlerts", () => {
   it("reports a version conflict instead of overwriting", async () => {
     const fetch = routes({ "POST /api/v1/windows/ids/alerts/al-1/status": () => json(409, { error: "alert_changed" }) });
     renderWithSession(<LiveAlerts locale="en" />, "analyst", fetch);
-    fireEvent.click(within(await screen.findByTestId("ids-alert")).getByTestId("ids-alert-acknowledged"));
+    fireEvent.click(await screen.findByTestId("ids-alert-acknowledged"));
     expect(await screen.findByTestId("ids-error")).toHaveTextContent("changed elsewhere");
   });
 
@@ -325,7 +326,7 @@ describe("LiveAlerts", () => {
     const card = await screen.findByTestId("ids-capture");
     expect(card).not.toHaveTextContent("running");
     expect(screen.getByTestId("ids-capture-source")).toHaveAttribute("data-source", "lab_live");
-    expect(screen.getByTestId("ids-capture-source")).toHaveTextContent("İzole laboratuvar");
+    expect(screen.getByTestId("ids-capture-source")).toHaveTextContent("Güvenli deneme");
     expect(screen.getByTestId("ids-capture-source")).not.toHaveTextContent("Fiziksel");
   });
 
@@ -387,8 +388,8 @@ describe("alert latency (DETECT-02A.2)", () => {
         ? { items: [alertFixture({ latency: lat })], total: 1, timing: served } : { items: [], total: 0 }),
     }));
     const row = await screen.findByTestId("ids-alert");
-    await waitFor(() => expect(row.closest("article")?.dataset.visibleClock).toMatch(/^browser\//));
-    const el = row.closest("article") as HTMLElement;
+    await waitFor(() => expect(row.dataset.visibleClock).toMatch(/^browser\//));
+    const el = row;
     expect(el.dataset.servedUtc).toBe(served.utc);
     expect(Number.isNaN(Date.parse(el.dataset.visibleUtc ?? ""))).toBe(false);
     expect(el.dataset.visibleState).toBe(document.visibilityState);

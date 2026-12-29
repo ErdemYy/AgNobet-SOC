@@ -21,7 +21,7 @@ type State =
   | { status: "ready"; engines: EnginesStatus; unified: UnifiedSummary }
   | { status: "error" };
 
-const TONE = { ready: "success", unavailable: "muted", blocked: "warning" } as const;
+const TONE = { ready: "success", unavailable: "muted", blocked: "warning", unknown: "warning" } as const;
 
 function reasonLabel(t: Labels, reason: string | null): string | null {
   if (reason === null) return null;

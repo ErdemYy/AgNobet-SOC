@@ -60,16 +60,16 @@ describe("detector health view", () => {
     expect(cell(row, "capacity")).toHaveTextContent("Ayrı tablo");
     expect(cell(row, "quality")).toHaveTextContent("—");
     expect(cell(row, "last")).toHaveTextContent("—");
-    expect(screen.getByTestId("detector-health")).toHaveTextContent("İzole laboratuvar");
+    expect(screen.getByTestId("detector-health")).toHaveTextContent("Güvenli deneme");
   });
 
   it("separates keeping records from a valid evaluation", () => {
     show(status([one({ windows: 0, lastWindowAt: null, lastReliableWindowAt: null, stateItems: 12 })]));
     const row = screen.getByTestId("detector-row");
-    expect(row).toHaveTextContent("İlk pencere bekleniyor");
+    expect(row).toHaveTextContent("İlk ölçüm bekleniyor");
     expect(row).toHaveTextContent("12 kayıt tutuluyor, ama henüz tamamlanan pencere yok");
     expect(row).not.toHaveTextContent("trafik bekleniyor");
-    expect(screen.getByTestId("detector-evaluation")).toHaveTextContent("Henüz tamamlanan pencere yok");
+    expect(screen.getByTestId("detector-evaluation")).toHaveTextContent("Henüz tamamlanan ölçüm yok");
   });
 
   it("shows the occupancy of an own table next to its loss, apart from the shared pool", () => {
@@ -112,7 +112,7 @@ describe("detector health view", () => {
     const [warm, loss] = screen.getAllByTestId("detector-row") as [HTMLElement, HTMLElement];
     expect(warm).toHaveAttribute("data-state", "warming");
     expect(warm).toHaveTextContent("12/30 sn gözlendi");
-    expect(loss).toHaveTextContent("Alarm olmaması tehdit olmadığını göstermez");
+    expect(loss).toHaveTextContent("Uyarı olmaması tehdit olmadığını göstermez");
     expect(within(loss).getByText("Ortak havuz: 7")).toBeInTheDocument();
     expect(loss).toHaveTextContent("Ortak havuz doldu.");
   });
@@ -120,7 +120,7 @@ describe("detector health view", () => {
   it("says that a detector's own limit can be reached while the shared pool looks empty", () => {
     show(status([one({ capacityEvents: 3, losses: { connection_history: 3 }, stateItems: null })]));
     const row = screen.getByTestId("detector-row");
-    expect(row).toHaveTextContent("Bu dedektörün kendi sınırı doldu; ortak havuz boş görünse de");
+    expect(row).toHaveTextContent("Bu kontrolün kendi sınırı doldu; ortak havuz boş görünse de");
     expect(row).not.toHaveTextContent("Ortak havuz doldu.");
     expect(row).toHaveTextContent("Doluluğu bu sürümde bildirilmiyor");
   });
@@ -146,7 +146,7 @@ describe("detector health view", () => {
     const f = stubFetch({ "GET /api/v1/windows/ids": () => json(503, { error: "x" }) });
     renderWithSession(<DetectorSummary locale="tr" unavailable={false} />, "analyst", f as unknown as typeof fetch);
     expect(await screen.findByText(/sıfır değil, bilinmiyor/)).toBeInTheDocument();
-    expect(screen.getByTestId("detector-summary")).toHaveAttribute("href", "/live#detectors");
+    expect(screen.getByTestId("detector-summary")).toHaveAttribute("href", "/live/traffic#detectors");
   });
 
   it("summary: reads the status again at once when the capture state changes", async () => {

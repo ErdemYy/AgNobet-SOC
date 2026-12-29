@@ -6,7 +6,7 @@
 
 **Görsel kabul: verilmedi, karar kullanıcının.** Sonuç üretim onayı değildir. Tespit başarısı ölçülmedi; kayıtlar DETECT-02B örneklemine girmez.
 
-[Ölçümler](UI_02B1_RUNTIME_METRICS.json) · [Görsel inceleme](UI_02B1_VISUAL_ACCEPTANCE.md) · Görüntüler *(görsel yerel arşivde)* · [Temizlik planı](RESOURCE_CLEANUP_PLAN.md) · [UI-02B.2 planı](UI_02B2_IMPLEMENTATION_PLAN.md)
+[Ölçümler](UI_02B1_RUNTIME_METRICS.json) · [Görsel inceleme](UI_02B1_VISUAL_ACCEPTANCE.md) · Görüntüler (yalnız yerelde) · [Temizlik planı](RESOURCE_CLEANUP_PLAN.md) · [UI-02B.2 planı](UI_02B2_IMPLEMENTATION_PLAN.md)
 
 ## Ön kontroller
 

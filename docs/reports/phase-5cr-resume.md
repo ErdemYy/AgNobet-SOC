@@ -2,7 +2,7 @@
 
 ## Phase 5C-R4 — 19 Kasım 2026, güncel karar
 
-**Development BLOCKED / production NO-GO. CREDENTIAL ROTATION PENDING.** [R4 sonuçları](phase-5cr-r4-results.md), [makine kanıtı](phase-5cr-r4-results.json), [çalıştırılabilir staged rotation ve tam-cluster cutover planı](phase-5cr-r4-operations.md). Aşağıdaki R3/R2 bölümleri tarihsel kanıt olarak korunur.
+**Development BLOCKED / production NO-GO. CREDENTIAL ROTATION PENDING.** [R4 sonuçları](phase-5cr-r4-results.md), makine kanıtı, [çalıştırılabilir staged rotation ve tam-cluster cutover planı](phase-5cr-r4-operations.md). Aşağıdaki R3/R2 bölümleri tarihsel kanıt olarak korunur.
 
 Etkilenen `agnobet` operator rolü SUPERUSER/CREATEROLE/CREATEDB/REPLICATION/BYPASSRLS yetkilidir. Gerçek exposure’daki parola hâlen aktif config ile eşleşir. Üç config kaynağı ve ayrı API runtime rolü envanterlendi. Gerçek plan yalnız PREPARED, approval=false; canlı parola/config/restart değişikliği yok. CLI33 hedefli test ve ayrı sentetik PostgreSQL’de gerçek new-accept/old-reject/config/data/audit provasıyla doğrulandı. Bu canlı rotation veya HTTP servis recovery kabulü değildir.
 
@@ -19,7 +19,7 @@ Development40 tablo/24 gözlem/2 analiz/27 audit/2 PCAP hash’i aynı. Geniş f
 
 ## Phase 5C-R3 ? 19 Kas?m 2026, g?ncel karar
 
-**Development Acceptance: BLOCKED. Production Readiness: NO-GO.** Bu b?l?m eski oturumlar?n durumlar?n? g?nceller; a?a??daki tarihsel kay?tlar korunur. [27 CVE k?k neden tablosu](phase-5cr-zeek-cve-analysis.md), [tam image/CVE/build/test envanteri](phase-5cr-r3-results.json), [PostgreSQL ve rotation runbook](phase-5cr-r3-operations-runbook.md).
+**Development Acceptance: BLOCKED. Production Readiness: NO-GO.** Bu b?l?m eski oturumlar?n durumlar?n? g?nceller; a?a??daki tarihsel kay?tlar korunur. [27 CVE k?k neden tablosu](phase-5cr-zeek-cve-analysis.md), tam image/CVE/build/test envanteri, [PostgreSQL ve rotation runbook](phase-5cr-r3-operations-runbook.md).
 
 Trivy0.69.3, pinned scanner `sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c`, ayn? DB Version2 / UpdatedAt2026-11-19 07:06:49 UTC ile **bu tur b?t?n a?a??daki image?ler yeniden tarand?**. Say?lar paket/advisory e?le?meleridir; Unique s?tunu yaln?z CVE-* kimliklerini b?t?n severity / HIGH+CRITICAL olarak sayar; CVE olmayan TEMP-* kay?tlar? hari?tir. HIGH/CRITICAL convert kap?s? de?i?medi; ignore/VEX/risk istisnas? yok.
 
@@ -47,7 +47,7 @@ Yeni **fiziksel cold-cluster recovery**: logical development DB+6 rol restore ed
 
 Development ba?lang??/sonu? **40 tablo hash?i /24 g?zlem /2 analiz /27 audit /2 PCAP hash?i /migration0011 ayn?**. Kullan?c? DB/volume?i yeniden olu?turulmad?; testler yeni label?l? izole volume?lerde, container?lar durdurulmu? ve kan?t/volume?ler korunmu? durumda. ?lgisiz projelere m?dahale yok.16 reporting/DB-boundary testi PASS; ?nceki ba?ar?lar yeni benzersiz say?ya eklenmedi. G?venlik kap?lar? ba?ar?s?z oldu?undan geni? final backend/frontend/E2E/engine regresyonu tekrarlanmad?. ?nceki Suricata/Redis/mTLS/frontend ba?ar?lar? tarihsel kan?tt?r, bu turun yeni testleri de?ildir.
 
-Git ba?lang?? main/79cc26c4262885b2e0171070c6e83d14624bcea8,35 modified/68 untracked, staging bo?. ?nceki ?al??ma korundu. Kabul commit?i, push/deploy, canl? rotation/upgrade veya Phase5D yok. Son Git say?lar? ve secret/integrity kontrolleri [makine raporunda](phase-5cr-r3-results.json).
+Git ba?lang?? main/79cc26c4262885b2e0171070c6e83d14624bcea8,35 modified/68 untracked, staging bo?. ?nceki ?al??ma korundu. Kabul commit?i, push/deploy, canl? rotation/upgrade veya Phase5D yok. Son Git say?lar? ve secret/integrity kontrolleri makine raporunda.
 
 ---
 
@@ -98,7 +98,7 @@ anlamına gelmez; upstream test execution PASS iddiası yoktur.
 Kalan HIGH: Kerberos paketlerinde56, util-linux ailesinde36, libpcap2, SQLite3,
 acl1, systemd/udev2, ncurses3 ve perl1 gibi paket eşleşmeleri vardır;
 kesin paket dağılımı ve **104 kaydın tamamı**
-[nihai makine raporundadır](phase-5cr-continuation2.json). Bu 27 CVE'nin
+nihai makine raporundadır. Bu 27 CVE'nin
 FixedVersion alanları mevcut Debian snapshot taramasında boştur. Bu alanın
 boşluğu hiçbir yerde düzeltme olmadığı anlamına gelmez. Uyumlu sonraki seçenek:
 vendor-yamalı runtime paketlerini doğrulayıp aynı digest'i yeniden taramak veya
@@ -221,7 +221,7 @@ CVE-2026-8643 ve CVE-2026-1703 artık bulunmuyor.
 | `zeek/zeek:9.0.1` | `sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0` |
 | `agnobet-zeek:9.0.1-runtime` (Node'lu) | `sha256:c3225841616bf2f6764c1b7fdeccf8cd639dcf133a3b88308d3c9580502317de` |
 
-[Makine raporu](phase-5cr-continuation-images.json) tam eşleşme listelerini,
+Makine raporu tam eşleşme listelerini,
 ayrı scanner artifact ID'lerini, rapor ve SBOM SHA-256 değerlerini içerir.
 Önceki etiketler/digest'ler korunur; yeni API/PG adayları ayrı etiketlerdedir.
 CI bu kaynak tariflerini mevcut etiket konvansiyonuyla build etmeye devam eder.
@@ -322,7 +322,7 @@ Sayılar paket/advisory eşleşmesidir. Önceki orijinal Zeek snapshot'ı
 | Development PG17.6 | `sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94` |
 | Mevcut Node'lu Zeek | `sha256:c3225841616bf2f6764c1b7fdeccf8cd639dcf133a3b88308d3c9580502317de` |
 
-[Tam kalan HIGH/CRITICAL CVE kayıtları, SBOM/rapor hash'leri ve veri kanıtı](phase-5cr-continuation2.json).
+Tam kalan HIGH/CRITICAL CVE kayıtları, SBOM/rapor hash'leri ve veri kanıtı.
 Development CRITICAL eşleşmeleri: CVE-2026-31789, libcrypto3 ve libssl3 üzerinde
 iki kayıt; CVE-2025-68121, Go stdlib üzerinde bir kayıt. Önceki Node'lu Zeek
 CRITICAL listesi değişmedi. Bu riskler güvenlik kapısından çıkarılmadı.

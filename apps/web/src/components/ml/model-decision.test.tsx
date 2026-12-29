@@ -28,7 +28,7 @@ describe("why no model is live", () => {
     render(<ModelDecision locale="tr" />);
     const panel = screen.getByTestId("model-decision"), tables = within(panel).getAllByRole("table");
     expect(tables.map(t => within(t).getAllByRole("rowheader").length)).toEqual([3, 2]);
-    expect(panel).toHaveTextContent("Üründe çalışan model yok");
+    expect(panel).toHaveTextContent("Üründe onaylı model yok");
     expect(panel).not.toHaveTextContent("%");
     expect(within(panel).getByRole("link", { name: "Model kayıtlarını aç" })).toHaveAttribute("href", "/model-lab");
   });

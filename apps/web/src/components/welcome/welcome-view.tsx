@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { useSession } from "@/components/auth/session-provider";
+import { Icon } from "@/components/shell/icons";
 import { LanguageSwitcher } from "@/components/shell/language-switcher";
 import type { Locale } from "@/i18n/config";
 import { welcomeLabels } from "@/i18n/welcome";
@@ -55,6 +56,7 @@ export function WelcomeView({ locale, language, step: rawStep, next: rawNext, wi
     <section className="wl-body" aria-labelledby="welcome-title">
       <h1 id="welcome-title" ref={heading} tabIndex={-1}>{title.title}</h1>
       <p>{title.lead}</p>
+      {id === "start" && <ul className="wl-cards" data-testid="welcome-answers">{t.answers.map(([icon, name, text]) => <li key={name}><Icon name={icon} size={24} /><h2>{name}</h2><p>{text}</p></li>)}</ul>}
       {id === "start" && <dl className="wl-rows">
         <div><dt>{t.start.language}</dt><dd><LanguageSwitcher current={locale} labels={language} /></dd></div>
         <div><dt>{t.start.role}</dt><dd data-testid="welcome-role">{isAdmin ? t.start.roles.admin : t.start.roles.analyst}</dd></div>
@@ -70,6 +72,7 @@ export function WelcomeView({ locale, language, step: rawStep, next: rawNext, wi
         <div data-testid="welcome-editable"><dt>{p.editable}</dt><dd>{!isAdmin ? p.editableAnalyst : windows ? p.editableAdmin : p.editableAdminServer}
           {settings.length > 0 && <span className="wl-links">{settings.map(([href, label]) => <Link key={href} href={href} className="cc-link">{label}</Link>)}</span>}</dd></div>
       </dl>}
+      {id === "finish" && windows && <ol className="wl-how" data-testid="welcome-how">{t.how.map(([name, text], i) => <li key={name}><b aria-hidden>{i + 1}</b><div><h2>{name}</h2><p>{text}</p></div></li>)}</ol>}
       {id === "finish" && <details className="wl-guide" data-testid="welcome-guide"><summary>{t.finishStep.guide}</summary>
         <ol>{t.finishStep.items.map(i => <li key={i.href}><Link href={i.href} className="cc-link">{i.name}</Link><br />{i.text}</li>)}</ol>
       </details>}

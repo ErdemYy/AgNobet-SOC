@@ -38,7 +38,7 @@ async function main(){
     await page.goto(origin+'/detections');await page.getByTestId('signal-open').first().click({timeout:20000});await page.getByTestId('detail-condition').first().waitFor({timeout:20000});await delay(600);await shot('07-alarm',l);
     await page.goto(origin+'/detections');await page.getByTestId('threat-coverage').waitFor({timeout:20000});await top(page,'[data-testid=threat-coverage]');await shot('10-kapsam',l);
     await page.goto(origin+'/sensors');await page.getByTestId('sensor-name-link').first().waitFor({timeout:20000});await delay(800);await shot('08-sensorler',l);
-    await page.goto(origin+'/ml');await page.getByTestId('shadow-panel').waitFor({timeout:20000});await delay(800);await top(page,'[data-testid=shadow-panel]');await shot('09-ai',l);
+    await page.goto(origin+'/ml#shadow');await page.getByTestId('shadow-panel').waitFor({timeout:20000});await delay(800);await top(page,'[data-testid=shadow-panel]');await shot('09-ai',l);
     await page.goto(origin+'/orbital');await delay(4000);await shot('13-yorunge',l);
     for(const [p,name] of [[phone,'11-mobil'],[tablet,'12-tablet']]){await to(l,p).catch(()=>{});await p.goto(origin+'/command-center');await delay(3500);await shot(name,l,{p})}
   }

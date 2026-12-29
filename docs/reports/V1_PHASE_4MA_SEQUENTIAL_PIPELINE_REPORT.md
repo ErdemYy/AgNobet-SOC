@@ -26,13 +26,13 @@ agnobet-ingest analyze .\capture.pcap --classification lab_fixture --engine-mode
 
 Başarılı akış, salt okunur kaynaktan sınırlı kopya ve SHA oluşturur, kopyanın biçimini doğrular, tek ortak scope ile Suricata’yı çalıştırır ve süreç boşluğu ile dosya manifestini doğrular. Zeek sonrasında aynı doğrulamalar yapılır. İlk motorun kanıtı da yeniden okunur. İki sonuç birlikte kabul edilince mevcut normalizer’lar çağrılır. Dosya ölçüleri ve hash’ler normalizasyon sonrasında yeniden doğrulanır. Dönüş değeri yerel gözlemler ve `handoff.json` yolu içerir. Kalıcı yayın bu yürütme yoluna bağlı değildir. [Ardışık yürütme](../../apps/ingest/src/agnobet_ingest/sequential.py)
 
-Run dizini UUID ile özel oluşturulur. `handoff.pending` aynı dizinde exclusive açılır, flush/fsync yapılır ve tek yeniden adlandırmayla görünür olur. Zorunlu dosya eksikliği, yanlış süreç sonucu, scope sapması, değişen veri, hatalı NDJSON/UTC, normalizer reddi, timeout veya belirsiz temizlik tamamlanmış teslimi engeller. Kalan ham çıktı denetim içindir. [Örnek atomik teslim](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/test-tmp/test_seq03_order0/runs/5a2cc586b15e42448631657837bf60d0/handoff.json) · [Güvenlik incelemesi](V1_SEQUENTIAL_PIPELINE_SECURITY_REVIEW.md)
+Run dizini UUID ile özel oluşturulur. `handoff.pending` aynı dizinde exclusive açılır, flush/fsync yapılır ve tek yeniden adlandırmayla görünür olur. Zorunlu dosya eksikliği, yanlış süreç sonucu, scope sapması, değişen veri, hatalı NDJSON/UTC, normalizer reddi, timeout veya belirsiz temizlik tamamlanmış teslimi engeller. Kalan ham çıktı denetim içindir. Örnek atomik teslim (yerel dosya) · [Güvenlik incelemesi](V1_SEQUENTIAL_PIPELINE_SECURITY_REVIEW.md)
 
 ## Run, capture ve olay kimliği
 
 `capture_id` manifestte PCAP SHA-256 değeridir. Korelasyon domain’i mevcut `lab|real:pcap:<sha256>` sözleşmesini izler. Normalize edilen her olay engine, sürüm, olay türü ve engine olay kimliği mevcutsa onu, run ID, dosya, satır, satır SHA, PCAP SHA ve Suricata ruleset bilgisini taşır. Zaman UTC’ye çevrilir. Dedup aynı motor dosyasında tam satır hash’ine göre oluşur. UUID5 girdisi `run_id|engine|log_file|record_sha256` olduğundan aynı run ve aynı kaynak satırı aynı ID’yi üretir. Ayrı paralel/ardışık run’lar ayrı UUID4 alır ve gözlem ID’leri farklı olur. Vaka üyeliği alanları mevcut normalizer çıktısıyla uyumludur. Canlı üyelik ve servis replay kabulü bekliyor. [Normalizer](../../apps/ingest/src/agnobet_ingest/normalize.py) · [Domain çözümleme](../../apps/correlator/src/agnobet_correlator/store.py)
 
-Sentetik PCAP **100 bayt, 1 paket**, SHA-256 `26c71b5d0fe938d841dc04927b7bb13d0fcd42af15f677456feb3ad16b44ac2a`. Her motorun iki aynı kayıt içeren dosyası bir gözlem ve bir duplicate üretti. Tekrar koşumunda dosya hash’leri ve satır pointer’ları eşleşti. Tarihsel RC2 referansı **711 Suricata / 619 Zeek / 1.330 gözlem / 16 tespit / 3 vaka**. [Sentetik manifest](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/test-tmp/test_seq03_order0/runs/5a2cc586b15e42448631657837bf60d0/handoff.json) · [RC2 matrisi](V1_RC2_TEST_MATRIX.md)
+Sentetik PCAP **100 bayt, 1 paket**, SHA-256 `26c71b5d0fe938d841dc04927b7bb13d0fcd42af15f677456feb3ad16b44ac2a`. Her motorun iki aynı kayıt içeren dosyası bir gözlem ve bir duplicate üretti. Tekrar koşumunda dosya hash’leri ve satır pointer’ları eşleşti. Tarihsel RC2 referansı **711 Suricata / 619 Zeek / 1.330 gözlem / 16 tespit / 3 vaka**. Sentetik manifest (yerel dosya) · [RC2 matrisi](V1_RC2_TEST_MATRIX.md)
 
 ## Koruma denetimi
 
@@ -46,6 +46,6 @@ Sentetik PCAP **100 bayt, 1 paket**, SHA-256 `26c71b5d0fe938d841dc04927b7bb13d0f
 | Golden PCAP | `c143271d65557502c896e52d9fb604efb24536084a4b9f76d37f5456045d02aa`. Yalnız hash kontrolü. |
 | Model ve yedekler | Sekiz model ve iki şifreli 4K/4K-T yedek SHA-256 özeti birebir eşleşti. |
 
-[Başlangıç kanıtı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/protection-before.json) · [Bitiş kanıtı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/protection-after.json) · [Eşitlik ve R9C mount kanıtı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/protection-comparison.json)
+Başlangıç kanıtı (yerel dosya) · Bitiş kanıtı (yerel dosya) · Eşitlik ve R9C mount kanıtı (yerel dosya)
 
 Çalışma ağacı teslimi bir izlenen CLI diff’i, yeni `sequential.py`, yeni `test_ingest_sequential.py` ve dört rapordan oluşur. CLI ve yeni mod için mypy, değişen Python dosyaları için Ruff ve format kontrolü geçti. Test, ürün ve altyapı kanıtı yukarıdaki repo dışı QA dizinindedir. [Kabul matrisi](V1_SEQUENTIAL_ENGINE_ACCEPTANCE_MATRIX.md)

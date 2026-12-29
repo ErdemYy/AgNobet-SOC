@@ -131,8 +131,8 @@ test("platform previews are real screenshots that load, one per module", async (
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
   }
   const caption = page.locator("#onizleme figcaption");
-  await expect(caption).toContainText("Laboratuvar ortamından arayüz görüntüsü.");
-  await expect(page.getByTestId("preview-source")).toContainText("sentetik laboratuvar PCAP");
+  await expect(caption).toContainText("Deneme ortamından arayüz görüntüsü.");
+  await expect(page.getByTestId("preview-source")).toContainText("sentetik deneme paket kaydı");
   // Screenshots are per interface language.
   const src = await page.getByRole("tabpanel").getByRole("img").getAttribute("src");
   expect(decodeURIComponent(src ?? "")).toContain("/landing/previews/tr/");
@@ -188,7 +188,7 @@ test("English landing mirrors the structure", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "English" }).first().click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("THE UNSEEN SIDE");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("the unseen side");
   await expect(page.getByTestId("ml-status")).toContainText("operational activation disabled");
   await page.getByRole("button", { name: "Türkçe" }).first().click();
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");

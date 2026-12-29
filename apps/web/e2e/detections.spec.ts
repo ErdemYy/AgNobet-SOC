@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { apiFetch, overflow, signIn, VIEWPORTS, watchCsp } from "./helpers";
+import { apiFetch, overflow, signIn, VIEWPORTS, watchCsp, switchToEnglish } from "./helpers";
 
 /**
  * Detections against the REAL stack (production build + API + PostgreSQL).
@@ -91,8 +91,8 @@ test("analysts see detections read-only, without detector thresholds", async ({ 
 
 test("switches to English", async ({ page }) => {
   await signIn(page, "admin", "/detections");
-  await page.getByRole("button", { name: "English" }).first().click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Detection signals");
+  await switchToEnglish(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Signals");
   await expect(page.getByTestId("detections-not-incident")).toContainText("A signal is not a confirmed incident");
 });
 

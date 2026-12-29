@@ -13,7 +13,7 @@ async function run(){
   await ctx.route('**/*',r=>{if(new URL(r.request().url()).hostname==='127.0.0.1')return r.continue();proof.checks.externalRequests++;return r.abort()});
   const page=await ctx.newPage();await page.goto(origin+'/login?next=%2Flive');await page.getByTestId('login-username').fill('admin');await page.getByTestId('login-password').fill(password);password=null;await page.getByTestId('login-password').press('Enter');
   await page.waitForURL(u=>!u.pathname.startsWith('/login'),{timeout:30000});if(page.url().includes('/welcome'))await page.getByTestId('welcome-later').click();   // a new account's introduction (UI-03)
-  await page.waitForURL('**/live',{timeout:30000});await page.getByTestId('attack-lab').waitFor({timeout:30000});csrf=(await get('/api/v1/auth/session')).csrf_token;assert(csrf);
+  await page.waitForURL('**/live',{timeout:30000});await page.goto(origin+'/live/lab');await page.getByTestId('attack-lab').waitFor({timeout:30000});csrf=(await get('/api/v1/auth/session')).csrf_token;assert(csrf);
   say({event:'browser_ready'});assert.equal((await lines.next()).value,'go');
   stage='gates';const lab=await get(LAB),live=await get('/api/v1/windows/live'),physical=await get('/api/v1/live/settings/physical'),snap=(await get('/api/v1/live/snapshot?view=runtime-v2')).snapshot,alerts=await get('/api/v1/windows/ids/alerts?source=live');
   Object.assign(proof.checks,{preregistration:lab.preregistration,archive:{ok:lab.archive.ok,runs:lab.archive.runs},labIdle:lab.running===null,capture:live.state,physicalEnabled:physical.enabled,autoStart:snap.authorization.autoStart,clockSource:alerts.timing.clockSource,alerts:alerts.total});
@@ -41,7 +41,7 @@ async function sessions(password){
   await second.close()}
 // Constructed records only: the parent tells the server to feed its own detector in memory.
 async function syntheticChain(page){
-  stage='synthetic';await page.getByTestId('ids-source-lab_live').click();await page.getByTestId('ids-empty').waitFor({timeout:15000});
+  stage='synthetic';await page.goto(origin+'/threats');await page.getByTestId('ids-source-lab_live').click();await page.getByTestId('ids-empty').waitFor({timeout:15000});
   say({event:'inject'});let a;
   for(let i=0;;i++){a=await get('/api/v1/windows/ids/alerts?source=lab_live&limit=200');if(a.items[0]?.occurrences===2)break;assert(i<150,'the constructed alert did not arrive');await delay(200)}
   assert.equal(a.total,1);const row=page.locator('[data-testid="ids-alert"][data-visible-utc]');await row.first().waitFor({timeout:20000});await delay(6000);assert.equal(await row.count(),1);

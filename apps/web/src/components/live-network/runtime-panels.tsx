@@ -44,7 +44,7 @@ export function QualityPanel({snap,locale}: {snap: LiveSnapshot; locale: string}
   const physicalLoss = drops.every(v => typeof v === "number") ? drops[0]! + drops[1]! : null;
   const uncertain = stale || q?.coverageUncertain || !!s?.resets?.length || (s?.intervalSeconds ?? 0) > 5;
   return <section className="lns-panel space-y-3" id="quality" data-testid="runtime-health">
-    <h2 className="lns-h2">{tr ? "Sensör sağlığı" : "Sensor health"}</h2>
+    <h2 className="lns-h2">{tr ? "Ölçüm durumu" : "Measurement status"}</h2>
     <Facts rows={[
       [tr ? "Windows yakalama" : "Windows capture", label(snap.session.state)],
       [tr ? "Kaynak" : "Source", !snap.session.captureSource ? unknown :
@@ -55,7 +55,7 @@ export function QualityPanel({snap,locale}: {snap: LiveSnapshot; locale: string}
       [tr ? "Son veri" : "Last data", time(s?.lastDataAt)],
     ]}/>
     {ongoing && q?.health === "unavailable" && !stale && <p className="text-sm" role="status" data-testid="reading-failed">{tr
-      ? "Yakalama sürüyor; yalnız son sağlık okuması alınamadı. Okuma her saniye yeniden denenir."
+      ? "İzleme sürüyor; yalnız son sağlık okuması alınamadı. Okuma her saniye yeniden denenir."
       : "The capture is still running; only the last health reading failed. It is tried again every second."}</p>}
     <details data-testid="runtime-health-details"><summary className="lns-more">{tr ? "Teknik ayrıntılar" : "Technical details"}</summary>
     <Facts rows={[
@@ -67,8 +67,8 @@ export function QualityPanel({snap,locale}: {snap: LiveSnapshot; locale: string}
       [tr ? "Sıfırlanan sayaçlar" : "Reset counters", s?.resets?.length ?? unknown],
       [tr ? "Okunan kayıt" : "Records read", counts?.recordsObserved ?? unknown],
       [tr ? "Giden / gelen paket" : "Packets sent / received", way ? `${way.outbound.packets.toLocaleString(locale)} / ${way.inbound.packets.toLocaleString(locale)}` : unknown],
-      [tr ? "Telemetri örnek kaybı" : "Telemetry samples lost", counts?.telemetrySamplesLost ?? unknown],
-      [tr ? "Dedektör doğruluğu" : "Detector accuracy", tr ? "Değerlendirilmedi" : "Not assessed"],
+      [tr ? "Kaydedilemeyen ölçüm" : "Measurements not recorded", counts?.telemetrySamplesLost ?? unknown],
+      [tr ? "Kontrol doğruluğu" : "Check accuracy", tr ? "Değerlendirilmedi" : "Not assessed"],
       [tr ? "Örnek zamanı" : "Sampled", time(s?.measuredAt)],
       [tr ? "Veri yaşı" : "Data age", s?.dataAgeSeconds != null ? s.dataAgeSeconds.toFixed(1) + " s" : "—"],
       ...counterKeys.map((key,i): [string,string|number] => [names[i]!, s?.counters[key] ??
@@ -87,16 +87,16 @@ export function Measurements({locale}: {locale:string}) {
   const [detector,setDetector] = useState(detectors[0]!);
   const result = useApi(useCallback((signal: AbortSignal) => request(`/api/v1/windows/measurement/v3?detector=${detector}`,
     {parse: v => parseMeasurement(v, detector), signal}), [request,detector]),0);
-  const names = tr ? ["Aday","İşaretli pencere","Epizot","Oluşan alarm","Birleştirilen sinyal","Değerlendirilmeyen pencere","Güvenilir gözlem (s)","Nominal süre (s)","Dışlanan nominal süre (s)"]
+  const names = tr ? ["Aday","İşaretli pencere","Epizot","Oluşan uyarı","Birleştirilen sinyal","Değerlendirilmeyen pencere","Güvenilir gözlem (s)","Nominal süre (s)","Dışlanan nominal süre (s)"]
     : ["Candidates","Flagged windows","Episodes","Alerts created","Merged signals","Unassessed windows","Reliable observation (s)","Nominal duration (s)","Excluded nominal duration (s)"];
   return <section className="lns-panel" data-testid="false-alert-measurement">
-    <Fold title={<h2 className="lns-h2">{tr ? "Son yanlış alarm ölçümü" : "Latest false-alert measurement"}</h2>} aside={result.status === "absent" ? (tr ? "Kayıt yok" : "No report") : undefined}>
-    <select className="rounded-md border border-line-strong bg-surface p-2" aria-label={tr ? "Dedektör" : "Detector"} value={detector} onChange={e=>setDetector(e.target.value)}>
+    <Fold title={<h2 className="lns-h2">{tr ? "Son yanlış uyarı ölçümü" : "Latest false-alert measurement"}</h2>} aside={result.status === "absent" ? (tr ? "Kayıt yok" : "No report") : undefined}>
+    <select className="rounded-md border border-line-strong bg-surface p-2" aria-label={tr ? "Kontrol" : "Check"} value={detector} onChange={e=>setDetector(e.target.value)}>
       {detectors.map(d=><option key={d} value={d}>{DETECTOR_NAMES[tr ? "tr" : "en"][d] ?? d}</option>)}</select>
     {result.status === "ready" ? <>
       <Facts rows={fields.map((k,i)=>[names[i]!,result.data[k] ?? "—"])}/>
       <p>{result.data.coverageUncertain && (tr ? "Kapsam belirsiz. " : "Coverage uncertain. ")}
-        {tr ? "Olağan trafik varsayımı. Bağımsız etiket ve doğrulanmış yanlış alarm oranı yok." : "Assumed benign. No independent labels or confirmed false alert rate."}</p>
+        {tr ? "Olağan trafik varsayımı. Bağımsız etiket ve doğrulanmış yanlış uyarı oranı yok." : "Assumed normal. No independent labels or confirmed false alert rate."}</p>
     </> : <p className="lns-muted">{result.status === "loading" ? "…" : result.status === "absent"
       ? (tr ? "Kayıt yok" : "No report") : (tr ? "Ölçüm alınamadı" : "Measurement unavailable")}</p>}
     </Fold>

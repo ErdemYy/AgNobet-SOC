@@ -219,7 +219,7 @@ describe("incident dictionaries", () => {
     expect(Object.keys(tr.incidents.status)).toEqual(["new", "triaged", "investigating", "resolved", "closed"]);
     expect(Object.keys(en.incidents.status)).toEqual(Object.keys(tr.incidents.status));
     expect(tr.incidents.dispositions.benign_authorized).toBe("Zararsız – yetkili etkinlik");
-    expect(en.incidents.dispositions.benign_authorized).toBe("Benign – authorized activity");
+    expect(en.incidents.dispositions.benign_authorized).toBe("Normal – authorized activity");
   });
 
   it("never offers a containment state or claims anything was blocked", () => {

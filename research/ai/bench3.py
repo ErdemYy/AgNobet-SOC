@@ -19,6 +19,7 @@ from concurrent.futures import ProcessPoolExecutor
 from importlib import import_module
 from ipaddress import ip_address
 from itertools import islice
+from pathlib import Path
 from typing import Any
 
 from research.ai import bench2, dataset2018, iot23, sensor, train2
@@ -41,12 +42,12 @@ def spread(values: list[float]) -> dict[str, float]:
             "max": round(max(values), 3)}  # fmt: skip
 
 
-def shadow(host: str, pins: dict[str, Any]) -> Any:
+def shadow(host: str, pins: dict[str, Any], models: Path | None = None) -> Any:
     """The product's session class with its real worker process; every answer is kept."""
     sensor.capture_module()
     sys.path.append(str(ROOT / "deploy/professor-demo"))  # as in the package
     base: Any = import_module("ai_shadow")
-    folder = str(train2.store() / "models")
+    folder = str(models or train2.store() / "models")
     code = (
         "import sys;from pathlib import Path;here=Path.cwd();"
         "sys.path[:0]=[str(here),str(here.parents[1])];"

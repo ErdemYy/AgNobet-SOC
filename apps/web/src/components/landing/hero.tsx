@@ -13,11 +13,11 @@ function OrbitTraces() {
       aria-hidden
     >
       <svg viewBox="0 0 1000 1000" className="lp-orbit absolute inset-0 size-full">
-        <ellipse cx="500" cy="500" rx="470" ry="150" fill="none" stroke="rgb(228 232 236 / 0.10)" strokeWidth="1" transform="rotate(-18 500 500)" />
+        <ellipse cx="500" cy="500" rx="470" ry="150" fill="none" stroke="rgb(227 231 237 / 0.10)" strokeWidth="1" transform="rotate(-18 500 500)" />
         <circle cx="30" cy="500" r="3" fill="var(--color-cyan)" transform="rotate(-18 500 500)" />
       </svg>
       <svg viewBox="0 0 1000 1000" className="lp-orbit lp-orbit-reverse absolute inset-0 size-full">
-        <ellipse cx="500" cy="500" rx="380" ry="96" fill="none" stroke="rgb(55 198 223 / 0.22)" strokeWidth="1" strokeDasharray="2 7" transform="rotate(-24 500 500)" />
+        <ellipse cx="500" cy="500" rx="380" ry="96" fill="none" stroke="rgb(55 223 206 / 0.22)" strokeWidth="1" strokeDasharray="2 7" transform="rotate(-24 500 500)" />
         <circle cx="880" cy="500" r="2.5" fill="var(--color-fg-strong)" transform="rotate(-24 500 500)" />
       </svg>
       <span className="lp-blink absolute top-[44%] left-[61%] block size-[18px] -translate-1/2 rounded-full border border-cyan/50">

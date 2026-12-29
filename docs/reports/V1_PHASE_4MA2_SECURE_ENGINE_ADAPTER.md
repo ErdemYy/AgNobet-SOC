@@ -35,6 +35,6 @@ Suricata doğrulanmış exit ve cleanup aşamalarını tamamlar. Adaptör mevcut
 | PostgreSQL ve Redis | Docker metadata’da aynı PostgreSQL 17.6 imajı ve aynı container başlangıcı görüldü. Redis 8.4.8 digest’i ve salt okunur R9C credential mount’u eşleşti. Alembic `0011` ve binary sürüm referansı önceki 4M-A salt okunur kanıtından gelir. Bu fazda servis içine sorgu gönderilmedi. |
 | Korunan dosyalar | RC2 ZIP ve Golden PCAP beklenen SHA-256 değerleriyle eşleşti. Sekiz model ve iki şifreli 4K/4K-T yedeğinin hash’i eşleşti. Golden PCAP yalnız hash doğrulamasında okundu. |
 
-[Başlangıç](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma2-90f818e1dc724fa1b61cefe977e76e1d/protection-before.json) · [Bitiş](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma2-90f818e1dc724fa1b61cefe977e76e1d/protection-after.json) · [Karşılaştırma](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma2-90f818e1dc724fa1b61cefe977e76e1d/protection-comparison.json) · [Önceki DB/binary kanıtı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/protection-after.json)
+Başlangıç (yerel dosya) · Bitiş (yerel dosya) · Karşılaştırma (yerel dosya) · Önceki DB/binary kanıtı (yerel dosya)
 
 Değişiklikler yeni `docker_sequential.py`, yeni `test_docker_sequential.py` ve dört Türkçe rapordan oluşur. Ruff ve biçim kontrolü iki Python dosyasında geçti. Yeni üretim modülü mypy kontrolünü geçti. Purge, migration, DB veya Redis yazısı, commit, tag ve push yapılmadı. [Güvenlik incelemesi](V1_DOCKER_ENGINE_ADAPTER_SECURITY_REVIEW.md)

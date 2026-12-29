@@ -50,8 +50,8 @@ describe("error texts", () => {
     expect(plainError("tr", "x_y", { x_y: "Metin." })).toBe("Metin.");
   });
   it("states what an alert means in both languages, without promising that there are no false ones", () => {
-    expect(liveNetworkLabels.tr.alertsMean).toBe("Alarmlar şüpheli davranışları bildirir. Yanlış pozitifler olabilir ve analist incelemesi gerekebilir.");
-    expect(liveNetworkLabels.en.alertsMean).toContain("False positives are possible");
+    expect(liveNetworkLabels.tr.alertsMean).toBe("Uyarılar şüpheli davranışları bildirir. Yanlış uyarı olabilir; bir kişinin incelemesi gerekebilir.");
+    expect(liveNetworkLabels.en.alertsMean).toContain("False alerts are possible");
     expect(JSON.stringify([liveNetworkLabels.tr.empty, liveNetworkLabels.en.empty])).not.toMatch(/saldırı yoksa|real attack/);
   });
 });

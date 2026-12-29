@@ -40,7 +40,7 @@ Belgeler ve ekran görüntüleri sonraki teslim commit'indedir. Son dal ucu `git
 
 ## Teslimat
 
-[Detaylı test raporu](INTEGRATION_TEST_REPORT.md) · Görüntü matrisi *(görsel yerel arşivde)* · [Windows çalıştırma ve SHA-256](WINDOWS_RELEASE_CANDIDATE.md) · [Sonraki aşama](NEXT_PHASE_HANDOFF.md)
+[Detaylı test raporu](INTEGRATION_TEST_REPORT.md) · Görüntü matrisi (yalnız yerelde) · [Windows çalıştırma ve SHA-256](WINDOWS_RELEASE_CANDIDATE.md) · [Sonraki aşama](NEXT_PHASE_HANDOFF.md)
 
 779 Vitest ve 187 Playwright geçti. Son CSS düzenlemesinin ardından 62 hedefli E2E testi tekrar geçti. Windows'ta 744 geçti, 21 atlandı ve bir trafik testi kapsam dışında kaldı. PAR ve ek sözleşme grubunda 107 geçti. API'de 262 geçti, 7 başarısız ve 2 kapanış hatası var. Öncelik izole Redis izinleri ve izinli geri yükleme sınamasıdır.
 

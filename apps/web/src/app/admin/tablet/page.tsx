@@ -11,12 +11,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function TabletPage() {
-  const t = tabletLabels[await getLocale()];
+  const locale = await getLocale(), t = tabletLabels[locale];
   return (
     <ProtectedFrame path="/admin/tablet" role="admin">
       <PageHeading title={t.title} lead={t.lead} />
       <div className="mt-10">
-        <TabletView labels={t} />
+        <TabletView locale={locale} />
       </div>
     </ProtectedFrame>
   );

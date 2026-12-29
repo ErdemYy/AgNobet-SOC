@@ -1,4 +1,4 @@
-// Read-only: the alert records and the browser stamps of the open /live page, as input for
+// Read-only: the alert records and the browser stamps of the open /threats page, as input for
 // `python -m research.validation.latency_traces`. It starts nothing. The page must have shown the lab source
 // (data-testid ids-source-lab_live) since before the run; call it before the page is reloaded or closed.
 module.exports=async page=>{

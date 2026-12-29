@@ -31,9 +31,9 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     "rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5 disabled:translate-y-0",
   secondary:
-    "rounded-md border border-line-strong px-3 py-1.5 font-mono text-xs tracking-wide text-fg uppercase transition-colors hover:border-primary hover:text-primary",
+    "min-h-[40px] rounded-lg border border-line-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-primary hover:text-primary",
   danger:
-    "rounded-md border border-danger/50 px-3 py-1.5 font-mono text-xs tracking-wide text-danger uppercase transition-colors hover:bg-danger/10",
+    "min-h-[40px] rounded-lg border border-danger/50 px-4 py-2 text-sm font-medium text-danger transition-colors hover:bg-danger/10",
 };
 
 export function Button({

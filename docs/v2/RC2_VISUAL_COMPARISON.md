@@ -2,15 +2,15 @@
 
 23 Aralık 2026 · **TEST / OFFLINE:** görüntüler kurgulanmış kayıtlardan, gerçek ağ trafiği değil. "Test sürüyor" durumu da taklit edildi. "Önce" rc.1, "sonra" rc.2 paketidir. Nihai görsel kabul kullanıcınındır.
 
-Toplu inceleme *(görsel yerel arşivde)*
+*Toplu inceleme (görüntü yalnız yerelde)*
 
 | Konu | Önce | Sonra |
 |---|---|---|
-| Komuta Merkezi, izleme sürerken | 1440 *(görsel yerel arşivde)* | 1440 *(görsel yerel arşivde)* · 1920 *(görsel yerel arşivde)* · 390 *(görsel yerel arşivde)* |
-| Dedektör sağlığı | 1440 *(görsel yerel arşivde)* | 1440 *(görsel yerel arşivde)* · 820 *(görsel yerel arşivde)* · 360 *(görsel yerel arşivde)* |
-| Beacon kapasitesi | 1440 *(görsel yerel arşivde)* | 1440 *(görsel yerel arşivde)* · 390 *(görsel yerel arşivde)* |
-| Canlı sayfa, test sürerken | 390 tam *(görsel yerel arşivde)* | 390 tam *(görsel yerel arşivde)* · 360 *(görsel yerel arşivde)* · 820 *(görsel yerel arşivde)* |
-| Durdurma | 390 *(görsel yerel arşivde)* | Durduruluyor *(görsel yerel arşivde)* · Durduruldu *(görsel yerel arşivde)* · Reddedildi *(görsel yerel arşivde)* · Bağlantı yok *(görsel yerel arşivde)* |
+| Komuta Merkezi, izleme sürerken | 1440 (yalnız yerelde) | 1440 (yalnız yerelde) · 1920 (yalnız yerelde) · 390 (yalnız yerelde) |
+| Dedektör sağlığı | 1440 (yalnız yerelde) | 1440 (yalnız yerelde) · 820 (yalnız yerelde) · 360 (yalnız yerelde) |
+| Beacon kapasitesi | 1440 (yalnız yerelde) | 1440 (yalnız yerelde) · 390 (yalnız yerelde) |
+| Canlı sayfa, test sürerken | 390 tam (yalnız yerelde) | 390 tam (yalnız yerelde) · 360 (yalnız yerelde) · 820 (yalnız yerelde) |
+| Durdurma | 390 (yalnız yerelde) | Durduruluyor (yalnız yerelde) · Durduruldu (yalnız yerelde) · Reddedildi (yalnız yerelde) · Bağlantı yok (yalnız yerelde) |
 
 ## Sayfa uzunluğu, test sürerken
 

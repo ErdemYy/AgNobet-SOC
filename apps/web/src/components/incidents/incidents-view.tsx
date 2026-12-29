@@ -7,6 +7,7 @@ import { useSession } from "@/components/auth/session-provider";
 import { codeText } from "@/lib/code-text";
 import { ALERT_ORIGINS } from "@/lib/detections";
 import { errorMessage, failureDiagnostic } from "@/lib/error-messages";
+import { fromControl, toControl } from "@/lib/clock-zone";
 import { format, formatDateTime } from "@/lib/format";
 import {
   DETECTOR_IDS,
@@ -263,8 +264,8 @@ export function IncidentsView({ labels, locale, initialFilters = EMPTY_FILTERS }
         <SelectField label={t.filters.detector} value={draft.detector} options={options(DETECTOR_IDS, (d) => t.detectors[d])} onChange={(e) => set("detector", e.target.value)} data-testid="filter-detector" />
         <SelectField label={t.filters.rule} value={draft.rule} options={options(RULE_IDS, (r) => t.rules[r])} onChange={(e) => set("rule", e.target.value)} data-testid="filter-rule" />
         <SelectField label={t.filters.origin} value={draft.origin} options={options(SIGNAL_ORIGINS, (o) => t.origin[o])} onChange={(e) => set("origin", e.target.value)} data-testid="filter-origin" />
-        <TextField label={t.filters.since} type="datetime-local" value={draft.since} onChange={(e) => set("since", e.target.value)} data-testid="filter-since" />
-        <TextField label={t.filters.until} type="datetime-local" value={draft.until} onChange={(e) => set("until", e.target.value)} data-testid="filter-until" />
+        <TextField label={t.filters.since} type="datetime-local" value={toControl(draft.since)} onChange={(e) => set("since", fromControl(e.target.value))} data-testid="filter-since" />
+        <TextField label={t.filters.until} type="datetime-local" value={toControl(draft.until)} onChange={(e) => set("until", fromControl(e.target.value))} data-testid="filter-until" />
         </>}>
         <SelectField
           label={t.filters.status}

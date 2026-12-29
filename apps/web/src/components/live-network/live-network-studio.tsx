@@ -1,63 +1,73 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { useSession } from "@/components/auth/session-provider";
+import { LastSession } from "@/components/command-center/monitoring";
 import { Endpoint } from "@/components/ui/endpoint";
 import { EndReason } from "@/components/ui/end-reason";
-import { Fold, useNarrow } from "@/components/ui/fold";
+import { Fold, useCompact } from "@/components/ui/fold";
 import { Chip, Notice } from "@/components/ui/primitives";
+import { Tabs } from "@/components/ui/tabs";
+import { DetectorHealth } from "@/components/windows-live/detector-health";
 import type { Locale } from "@/i18n/config";
-import { alertName } from "@/i18n/alert-names";
-import { profileLiveLabels } from "@/i18n/demo-profile";
+import { akisLabels } from "@/i18n/akis";
 import { commandLabels } from "@/i18n/command-center";
-import { DETECTOR_NAMES } from "./attack-lab";
-import { LastSession } from "@/components/command-center/monitoring";
+import { profileLiveLabels } from "@/i18n/demo-profile";
+import { DETECTOR_NAMES } from "@/i18n/detector-names";
 import { liveNetworkLabels, type LiveNetworkLabels } from "@/i18n/live-network";
 import { codeText } from "@/lib/code-text";
+import { useIdsStatus } from "@/lib/ids-feed";
 import { refreshLive, useLiveFeed } from "@/lib/live-feed";
 import { atLeast, connectionsCapped, endpointsCapped, staleSample, type LiveSnapshot, type ViewMode } from "@/lib/live-network";
+import { clockTime, monitorPhase } from "@/lib/monitor-state";
+import { useStop } from "@/lib/stop-session";
 import { QualityPanel, Measurements } from "./runtime-panels";
 import { SeriesChart } from "./series-chart";
-import { SessionControls } from "./session-controls";
+import { TrafficMix } from "./traffic-mix";
+import { SessionPermission } from "./session-controls";
+import { StopButton, StopNotice } from "./stop-control";
 
+/** Everything that is known about the running or the last session: how much traffic, from where to where, and how good the reading is. */
 export function LiveNetworkStudio({ locale }: { locale: Locale }) {
   const t = useMemo(() => profileLiveLabels(liveNetworkLabels[locale], locale), [locale]);
-  const { request, isAdmin, expire } = useSession();
+  const a = akisLabels[locale].traffic, m = akisLabels[locale].monitor;
+  const { request, expire, isAdmin } = useSession();
   const feed = useLiveFeed({ request, expire });
   const stream = feed.state === "absent" || feed.state === "restricted" ? "unavailable" : feed.state;
   const snap = feed.snap;
-
-  const narrow = useNarrow();
-  const quality = snap && <QualityPanel snap={snap} locale={locale} />;
-
+  const capturing = snap ? ["starting", "running", "stopping"].includes(snap.session.state) : null;
+  const stop = useStop("capture", request, capturing);
+  const compact = useCompact();
+  const phase = monitorPhase(feed, stop.phase);
   const mode: ViewMode = snap?.mode ?? "idle";
-  const shownMode = snap ? mode : "unknown";   // before an answer, and after a lost connection, "off" would be a guess
-  return <div className="lns" id="traffic" data-testid="live-network-studio" data-mode={shownMode}>
-    <header className="lns-banner" data-mode={shownMode}>
-      <div className="min-w-0">
-        <p className="lns-mode" data-testid="mode-badge" data-mode={shownMode}><span className="lns-dot" aria-hidden />{snap ? t.mode[mode] : stream === "unavailable" ? t.unknown : t.stream.connecting}</p>
-        {snap && <p className="lns-muted text-sm">{t.modeNote[mode]}</p>}
-      </div>
-      <div className="lns-banner-side">
-        <p className="lns-stream" data-testid="stream-state" data-state={stream}>{t.stream[stream]}</p>
-        {stream === "unavailable" && feed.readAt !== null && <p className="lns-muted text-xs">{t.stream.lastRead}: {new Date(feed.readAt).toLocaleTimeString(locale)}</p>}
-      </div>
-    </header>
-
-    <div className="lns-shell" data-idle={mode === "idle" || undefined}>
-        <div className="lns-main">
-          {!snap ? <Notice tone={stream === "unavailable" ? "warning" : "info"}>{stream === "unavailable" ? t.lost : t.stream.connecting}</Notice>
-            : <DataView snap={snap} t={t} locale={locale} mode={snap.mode} admin={isAdmin} quality={narrow ? quality : null} />}
-        </div>
-        <aside className="lns-aside">
-          {!narrow && quality}
-          {snap?.runtime && <Measurements locale={locale} />}
-          <div id="capture"><SessionControls snap={snap} t={t} locale={locale} onChanged={refreshLive} /></div>
-          {snap && <EnginePanel snap={snap} t={t} locale={locale} />}
-        </aside>
-      </div>
+  const s = snap?.session;
+  return <div className="lns" id="traffic" data-testid="live-network-studio" data-mode={snap ? mode : "unknown"}>
+    <section className="ak-session" aria-label={a.session} data-phase={phase}>
+      <p className="ak-status" data-testid="mode-badge" data-mode={snap ? mode : "unknown"}><span className="ak-status-dot" aria-hidden />{m.phase[phase]}</p>
+      <p className="ak-fine" data-testid="session-state" data-state={s?.state}>{snap && mode !== "idle" ? <>
+        {s!.captureSource && t.sourceLabel[s!.captureSource]}{s!.elapsedSeconds !== null && <> · <time>{clockTime(s!.elapsedSeconds)}</time>{s!.limitSeconds ? ` / ${clockTime(s!.limitSeconds)}` : ""}</>}</>
+        : m.note[phase]}</p>
+      <p className="ak-fine ak-stream" data-testid="stream-state" data-state={stream}>{stream === "stream" ? null : t.stream[stream]}
+        {stream === "unavailable" && feed.readAt !== null && ` · ${t.stream.lastRead}: ${new Date(feed.readAt).toLocaleTimeString(locale)}`}</p>
+      {isAdmin && capturing && !compact && <StopButton stop={stop} label={m.stop} locale={locale} testId="stop-capture" serverStopping={s?.state === "stopping"} onDone={refreshLive} />}
+      {!capturing && <Link className="cc-link" href="/live">{a.back}</Link>}
+    </section>
+    {!compact && <StopNotice stop={stop} known={snap !== null} locale={locale} testId="stop-capture-note" />}
+    {snap && <SessionPermission snap={snap} t={t} locale={locale} onChanged={refreshLive} />}
+    {!snap ? <Notice tone={stream === "unavailable" ? "warning" : "info"}>{stream === "unavailable" ? t.lost : t.stream.connecting}</Notice>
+      : <DataView snap={snap} t={t} locale={locale} mode={snap.mode} admin={isAdmin} />}
+    {snap && <section className="ak-block" aria-labelledby="ak-quality"><h2 id="ak-quality">{a.quality}</h2>
+      <div className="ak-two"><QualityPanel snap={snap} locale={locale} />{snap.runtime && <Measurements locale={locale} />}</div></section>}
+    <section className="ak-block" aria-labelledby="ak-checks"><h2 id="ak-checks">{a.checks}</h2>
+      <Checks locale={locale} />{snap && <EnginePanel snap={snap} t={t} locale={locale} />}</section>
   </div>;
+}
+
+function Checks({ locale }: { locale: Locale }) {
+  const { request } = useSession();
+  const { data, failed, stale, readAt } = useIdsStatus(request);
+  return <DetectorHealth status={data} failed={failed} stale={stale} readAt={readAt} locale={locale} />;
 }
 
 function useFormat(locale: Locale) {
@@ -74,31 +84,28 @@ function useFormat(locale: Locale) {
       const d = new Date(iso);
       return Number.isNaN(d.getTime()) ? iso : d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     };
-    return { n, bytes, rate: (v: number) => `${bytes(v)}/s`, time };
+    return { n, bytes, rate: (v: number) => `${bytes(v)}/${locale === "tr" ? "sn" : "s"}`, time };
   }, [locale]);
 }
 
-function DataView({ snap, t, locale, mode, admin, quality }: { snap: LiveSnapshot; t: LiveNetworkLabels; locale: Locale; mode: ViewMode; admin: boolean; quality: ReactNode }) {
-  const names = DETECTOR_NAMES[locale];
+function DataView({ snap, t, locale, mode, admin }: { snap: LiveSnapshot; t: LiveNetworkLabels; locale: Locale; mode: ViewMode; admin: boolean }) {
+  const names = DETECTOR_NAMES[locale], a = akisLabels[locale].traffic;
   const [all, setAll] = useState<Record<string, boolean>>({});
-  const [second, setSecond] = useState<number | null>(null);   // the second that both charts show
+  const [second, setSecond] = useState<number | null>(null);   // the second that every chart shows
   const f = useFormat(locale);
   const title = t.titles[mode];
   const s = snap.session;
   const idle = mode === "idle";
   const stale = staleSample(snap);
   const chart = stale ? [] : snap.traffic.series;
-  const chartEmpty = stale ? (locale === "tr" ? "Veri bayat" : "Stale data") : t.empty.noTraffic;
-  const verified = new Set(snap.events.liveDetectors.filter(d => d.gate === "live_verified").map(d => d.id));
-  const emptyTraffic = t.empty.noTraffic;
-  const narrow = useNarrow();
-  const few = 5, MOST = 24;
+  const chartEmpty = stale ? (locale === "tr" ? "Ölçüm gecikiyor; yeni sayı gelene kadar grafik gösterilmez." : "The measurement is late; the chart returns with the next reading.") : t.empty.noTraffic;
+  const few = 8, MOST = 24;
   const cut = <T,>(key: string, items: readonly T[], limit = few) => items.slice(0, all[key] ? MOST : limit);
-  const more = (key: string, count: number, limit = few) => count > limit && <button type="button" className="cc-link min-h-9" aria-expanded={!!all[key]}
+  const more = (key: string, count: number, limit = few) => count > limit && <button type="button" className="cc-link min-h-11" aria-expanded={!!all[key]}
     onClick={() => setAll(v => ({ ...v, [key]: !v[key] }))} data-testid={`${key}-more`}>{all[key] ? t.less : t.more.replace("{n}", f.n(Math.min(MOST, count) - limit))}</button>;
   const who = (tag: string, port: number | null = null) => <Endpoint tag={tag} port={port} locale={locale} />;
   const capped = endpointsCapped(snap.devices), manyFlows = connectionsCapped(snap);
-  const way = snap.traffic.direction;
+  const way = snap.traffic.direction, split = waysKnown(snap);
   const endpoints = atLeast(snap.devices.count, capped, locale), tableFull = t.kpi.tableFull;
   const kpis: [string, string, string, string][] = [
     [t.kpi.pps, f.n(snap.traffic.pps), t.kpi.window, "kpi-pps"],
@@ -108,105 +115,78 @@ function DataView({ snap, t, locale, mode, admin, quality }: { snap: LiveSnapsho
     [t.kpi.devices, endpoints, capped ? tableFull : t.kpi.masked, "kpi-devices"],
     [t.kpi.events, f.n(snap.events.items.length), t.kpi.detected, "kpi-events"],
   ];
-  const events = <div className="lns-grid-2" data-single={!snap.timeline.length || undefined}>
-      <section className="lns-panel" aria-labelledby="lns-events" data-testid="security-events"><h2 id="lns-events" className="lns-h2">{title.events}</h2>
-        <p className="lns-muted text-sm">{t.alertsMean} {locale === "tr"
-          ? "UDP istek yönü eksik olabilir. SYN tekrarları bağımsız bağlantı sayılmaz."
-          : "UDP requests may be unseen. Repeated SYNs do not establish distinct connections."}</p>
-        {snap.events.items.length ? <ul className="lns-list">{snap.events.items.slice(0, 12).map(e => <li key={e.id} className="lns-event" data-source={e.source}>
-          <span className="flex flex-wrap items-center gap-2"><Chip tone={e.severity === "high" || e.severity === "critical" ? "danger" : "warning"} {...(e.severity ? { data: e.severity } : {})}>{codeText(commandLabels[locale].cc.severities, e.severity, t.unknown)}</Chip>
-            <Chip tone={e.source === "live" ? "primary" : "muted"} data={e.source}>{t.sourceLabel[e.source]}</Chip>
-            <span className="font-medium" data-code={e.attackType ?? e.detector}>{e.attackType ? alertName(e.attackType, locale) : codeText(names, e.detector, t.unknown)}</span>
-            {!verified.has(e.detector) && <Chip tone="muted" data="unverified">{t.unverified}</Chip>}</span>
-          <span className="lns-muted text-xs" data-code={e.detector}>{codeText(names, e.detector, t.unknown)}{e.destinationPort !== null ? ` · ${e.destinationPort}` : ""} · {f.time(e.lastSeen ?? e.firstSeen)} · ×{e.occurrences}
-            {e.incidentId && <> · <Link className="lns-link" href={`/incidents/${e.incidentId}`}>{t.incident}</Link></>}</span></li>)}</ul>
-          : <p className="lns-empty" data-testid="no-events">{t.empty.noEvents}</p>}
-        <Fold className="mt-3 border-t border-line" title={t.shadow.title} aside={f.n((snap.events.shadow ?? []).length)} testId="shadow-observations">
-          <p className="lns-muted text-xs">{t.shadow.lead}</p>
-          <p className="text-xs" data-testid="detector-gates">
-            <span className="lns-muted">{t.shadow.liveDetectors}: </span>{snap.events.liveDetectors.filter(d => d.liveAlert).map(d => codeText(names, d.id, t.unknown)).join(", ") || "—"}
-            <span className="lns-muted"> · {t.shadow.shadowDetectors}: </span>{snap.events.liveDetectors.filter(d => !d.liveAlert && d.gate === "shadow_ready").length}</p>
-          {(snap.events.shadow ?? []).length ? <ul className="lns-list">{(snap.events.shadow ?? []).slice(0, 8).map(o => <li key={o.id} className="lns-event" data-testid="shadow-row" data-source={o.source}>
-            <span className="flex flex-wrap items-center gap-2"><Chip tone="muted">{t.shadow.shadowDetectors}</Chip>
-              <span className="font-medium" data-code={o.attackType ?? o.detector}>{o.attackType ? alertName(o.attackType, locale) : codeText(names, o.detector, t.unknown)}</span></span>
-            <span className="lns-muted text-xs">{codeText(names, o.detector, t.unknown)}{o.confidence !== null ? ` · ${t.shadow.confidence} ${o.confidence.toFixed(2)}` : ""} · {f.time(o.lastSeen ?? o.firstSeen)} · ×{o.occurrences}</span></li>)}</ul>
-            : <p className="lns-empty" data-testid="no-shadow">{t.empty.noShadow}</p>}
-        </Fold>
-      </section>
-      {snap.timeline.length > 0 && <section className="lns-panel" data-testid="timeline"><Fold open={!narrow} title={<h2 className="lns-h2">{title.timeline}</h2>} aside={f.n(snap.timeline.length)}>
-        <ol className="lns-timeline">{snap.timeline.slice(0, 14).map((r, i) => <li key={i} data-kind={r.kind}>
-          <time className="lns-muted text-xs" dateTime={r.at}>{f.time(r.at)}</time>
-          <span>{codeText(t.timeline, r.kind, t.otherEntry)}{r.source ? ` · ${codeText(t.sourceLabel, r.source, t.unknown)}` : ""}
-            {r.reason && <> · <EndReason code={r.reason} locale={locale} /></>}{r.detector ? ` · ${codeText(names, r.detector, t.unknown)}` : ""}</span></li>)}</ol>
-      </Fold></section>}
-  </div>;
-  return <>
-    <section aria-labelledby="lns-overview" className="space-y-3">
-      <div className="lns-section-head"><h2 id="lns-overview" className="lns-h2">{title.overview}</h2>
-        <span className="lns-muted text-xs" data-testid="session-state" data-state={s.state}>
-          {!idle && s.captureSource && <Chip tone={s.captureSource === "live" ? "primary" : "muted"} data={s.captureSource}>{t.sourceLabel[s.captureSource]}</Chip>}
-          {" "}{s.elapsedSeconds !== null && s.limitSeconds ? `${f.n(s.elapsedSeconds)} / ${f.n(s.limitSeconds)} ${t.chart.seconds}` : ""}
-          {s.reason && !["starting", "running"].includes(s.state) && <> · <EndReason code={s.reason} locale={locale} /></>}</span></div>
-      {idle ? <div className="lns-panel" data-testid="idle-state"><LastSession snap={snap} t={commandLabels[locale].cc} locale={locale} /></div> : <div className="lns-kpis">{kpis.map(([label, value, note, id]) => <div className="lns-kpi" key={id}>
-        <p className="lns-kpi-label">{label}</p><p className="lns-kpi-value" data-testid={id}>{stale ? "—" : value}</p><p className="lns-kpi-note">{note}</p></div>)}</div>}
-    </section>
+  const charts = { points: chart, now: snap.generatedAt, through: snap.traffic.seriesThrough, locale, cursor: second, onCursor: setSecond, empty: chartEmpty, windowSeconds: snap.traffic.seriesSeconds };
 
-    {/* Phone: sensor health and alarms come before the charts. */}
-    {quality}
-    {narrow && !idle && events}
+  const protocols = <section data-testid="protocols" aria-label={title.protocols}>
+    {snap.protocols.length ? <ul className="lns-bars">{snap.protocols.slice(0, 8).map(p => <li key={p.protocol}>
+      <span className="lns-bar-label">{p.protocol}</span>
+      <span className="lns-bar" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p.share * 100)} aria-label={p.protocol}>
+        <span style={{ width: `${Math.max(2, p.share * 100)}%` }} /></span>
+      <span className="lns-bar-value">{f.n(p.share * 100)}% · {f.n(p.packets)}</span></li>)}</ul>
+      : <p className="lns-empty">{t.empty.noTraffic}</p>}</section>;
 
-    {/* Nothing is measured while monitoring is off: no empty charts and tables. */}
-    {!idle && <><div className="lns-grid-2">
-      <section className="lns-panel" data-testid="panel-pps"><Fold open title={<h2 className="lns-h2">{title.pps}</h2>} >
-        <SeriesChart testId="chart-pps" points={chart} now={snap.generatedAt} through={snap.traffic.seriesThrough} locale={locale} value={p => p.packets} label={title.pps} cursor={second} onCursor={setSecond}
-          format={f.n} empty={chartEmpty} windowSeconds={snap.traffic.seriesSeconds} /></Fold></section>
-      <section className="lns-panel" data-testid="panel-bps"><Fold open={!narrow} title={<h2 className="lns-h2">{title.bps}</h2>} aside={stale || !narrow ? undefined : `${f.rate(snap.traffic.bps)} · ${t.kpi.window}`}>
-        <SeriesChart testId="chart-bps" points={chart} now={snap.generatedAt} through={snap.traffic.seriesThrough} locale={locale} value={p => p.bytes} tone="blue" label={title.bps} cursor={second} onCursor={setSecond}
-          format={f.bytes} empty={chartEmpty} windowSeconds={snap.traffic.seriesSeconds} /></Fold></section>
-    </div>
+  const devices = <section data-testid="devices" aria-label={title.devices}>
+    <EndpointSummary snap={snap} t={t} locale={locale} />
+    {!snap.devices.count ? <p className="lns-empty">{t.empty.noDevices}</p> : snap.devices.items ?
+      <div className="lns-table-wrap" tabIndex={0} role="region" aria-label={title.devices}><table className="lns-table"><thead><tr><th scope="col">{t.kpi.masked}</th><th scope="col">{t.cols.klass}</th><th scope="col" className="num">{t.cols.packets}</th></tr></thead>
+        <tbody>{cut("devices", snap.devices.items).map(d => <tr key={d.tag}><td className="mono">{who(d.tag)}</td>
+          <td>{codeText(t.classes, d.addressClass, t.unknown)}</td><td className="num">{f.n(d.packets)}</td></tr>)}</tbody></table>{more("devices", snap.devices.items.length)}</div> :
+      <p className="lns-muted text-sm" data-testid="devices-restricted">{t.restricted}</p>}</section>;
 
-    <div className="lns-grid-3">
-      <section className="lns-panel" data-testid="protocols"><Fold open={!narrow} title={<h2 className="lns-h2">{title.protocols}</h2>} aside={f.n(snap.protocols.length)}>
-        {snap.protocols.length ? <ul className="lns-bars">{snap.protocols.slice(0, 8).map(p => <li key={p.protocol}>
-          <span className="lns-bar-label">{p.protocol}</span>
-          <span className="lns-bar" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p.share * 100)} aria-label={p.protocol}>
-            <span style={{ width: `${Math.max(2, p.share * 100)}%` }} /></span>
-          <span className="lns-bar-value">{f.n(p.share * 100)}% · {f.n(p.packets)}</span></li>)}</ul>
-          : <p className="lns-empty">{emptyTraffic}</p>}
-      </Fold></section>
-      <section className="lns-panel" data-testid="devices"><Fold open={!narrow} title={<h2 className="lns-h2">{title.devices}</h2>} aside={endpoints}>
-        <EndpointSummary snap={snap} t={t} locale={locale} />
-        {!snap.devices.count ? <p className="lns-empty">{t.empty.noDevices}</p> : snap.devices.items ?
-          <div className="lns-table-wrap" tabIndex={0}><table className="lns-table"><thead><tr><th>{t.kpi.masked}</th><th>{t.cols.klass}</th><th className="num">{t.cols.packets}</th></tr></thead>
-            <tbody>{cut("devices", snap.devices.items).map(d => <tr key={d.tag}><td className="mono">{who(d.tag)}</td>
-              <td>{codeText(t.classes, d.addressClass, t.unknown)}</td><td className="num">{f.n(d.packets)}</td></tr>)}</tbody></table>{more("devices", snap.devices.items.length)}</div> :
-          <p className="lns-muted text-xs" data-testid="devices-restricted">{t.restricted}</p>}
-      </Fold></section>
-      <section className="lns-panel" data-testid="pairs"><Fold open={!narrow} title={<h2 className="lns-h2">{title.pairs}</h2>} aside={f.n(snap.pairs.length)}>
-        {snap.pairs.length ? <div className="lns-table-wrap" tabIndex={0}><table className="lns-table" data-fit><thead><tr><th>{t.cols.source}</th><th>{t.cols.destination}</th><th className="num">{t.cols.packets}</th></tr></thead>
-          <tbody>{cut("pairs", snap.pairs).map((p, i) => <tr key={i}><td className="mono">{who(p.source)}</td><td className="mono">{who(p.destination)}</td><td className="num">{f.n(p.packets)}</td></tr>)}</tbody></table>{more("pairs", snap.pairs.length)}</div>
-          : <p className="lns-empty">{t.empty.noConnections}</p>}
-      </Fold></section>
-    </div>
-
-    <section className="lns-panel" data-testid="connections"><Fold open={!narrow} title={<h2 className="lns-h2">{title.connections}</h2>} aside={atLeast(snap.connections.active, manyFlows, locale)}>
-      {snap.connections.restricted && <p className="lns-muted text-xs">{t.restricted}</p>}
-      {snap.connections.items.length ? <div className="lns-table-wrap" tabIndex={0}><table className="lns-table">
-        <thead><tr><th>{t.cols.protocol}</th><th>{t.cols.source}</th><th>{t.cols.destination}</th><th className="num">{t.cols.packets}</th>
-          <th className="num">{t.cols.bytes}</th><th className="num">{t.cols.duration}</th></tr></thead>
-        <tbody>{cut("connections", snap.connections.items, 5).map((c, i) => <tr key={i}><td>{c.protocol}</td>
+  const flows = <><section data-testid="connections" aria-label={title.connections}>
+      {snap.connections.restricted && <p className="lns-muted text-sm">{t.restricted}</p>}
+      {snap.connections.items.length ? <div className="lns-table-wrap" tabIndex={0} role="region" aria-label={title.connections}><table className="lns-table">
+        <thead><tr><th scope="col">{t.cols.protocol}</th><th scope="col">{t.cols.source}</th><th scope="col">{t.cols.destination}</th><th scope="col" className="num">{t.cols.packets}</th>
+          <th scope="col" className="num">{t.cols.bytes}</th><th scope="col" className="num">{t.cols.duration}</th></tr></thead>
+        <tbody>{cut("connections", snap.connections.items).map((c, i) => <tr key={i}><td>{c.protocol}</td>
           <td className="mono">{who(c.source, c.sourcePort)}</td>
           <td className="mono">{who(c.destination, c.destinationPort)}</td>
           <td className="num">{f.n(c.packets)}</td><td className="num">{f.bytes(c.bytes)}</td>
           <td className="num">{c.durationSeconds === null ? "—" : `${f.n(c.durationSeconds)} ${t.chart.seconds}`}</td></tr>)}</tbody></table>
-          {more("connections", snap.connections.items.length, 5)}</div>
-        : <p className="lns-empty">{t.empty.noConnections}</p>}
-    </Fold></section></>}
+          {more("connections", snap.connections.items.length)}</div>
+        : !snap.connections.restricted && <p className="lns-empty">{t.empty.noConnections}</p>}</section>
+    {snap.pairs.length > 0 && <section data-testid="pairs" aria-labelledby="lns-pairs"><h3 id="lns-pairs" className="lns-h2">{title.pairs}</h3>
+      <div className="lns-table-wrap" tabIndex={0} role="region" aria-labelledby="lns-pairs"><table className="lns-table" data-fit><thead><tr><th scope="col">{t.cols.source}</th><th scope="col">{t.cols.destination}</th><th scope="col" className="num">{t.cols.packets}</th></tr></thead>
+        <tbody>{cut("pairs", snap.pairs).map((p, i) => <tr key={i}><td className="mono">{who(p.source)}</td><td className="mono">{who(p.destination)}</td><td className="num">{f.n(p.packets)}</td></tr>)}</tbody></table>{more("pairs", snap.pairs.length)}</div></section>}</>;
 
-    {!(narrow && !idle) && events}
-    {!admin && <p className="lns-muted text-xs">{t.restricted}</p>}
+  const rates = <div className="ak-two">
+    <section data-testid="panel-pps"><h3 className="lns-h2">{title.pps}</h3><SeriesChart {...charts} testId="chart-pps" value={p => p.packets} label={title.pps} format={f.n} /></section>
+    <section data-testid="panel-bps"><h3 className="lns-h2">{title.bps}</h3><SeriesChart {...charts} testId="chart-bps" value={p => p.bytes} tone="blue" label={title.bps} format={f.bytes} /></section></div>;
+
+  const timeline = <section data-testid="timeline" aria-label={title.timeline}>{snap.timeline.length ? <ol className="lns-timeline">{snap.timeline.slice(0, 14).map((r, i) => <li key={i} data-kind={r.kind}>
+    <time className="lns-muted text-sm" dateTime={r.at}>{f.time(r.at)}</time>
+    <span>{codeText(t.timeline, r.kind, t.otherEntry)}{r.source ? ` · ${codeText(t.sourceLabel, r.source, t.unknown)}` : ""}
+      {r.reason && <> · <EndReason code={r.reason} locale={locale} /></>}{r.detector ? ` · ${codeText(names, r.detector, t.unknown)}` : ""}</span></li>)}</ol>
+    : <p className="lns-empty">{t.empty.noTimeline}</p>}</section>;
+
+  return <>
+    {idle ? <section className="ak-block" data-testid="idle-state"><h2>{a.none}</h2><p className="ak-fine">{a.noneBody}</p><LastSession snap={snap} t={commandLabels[locale].cc} locale={locale} /></section>
+      : <section className="ak-ways sf" data-testid="panel-ways" aria-label={a.chart}>
+        {split ? <SeriesChart {...charts} testId="chart-ways" label={a.chart} format={f.rate} value={p => p.bytes} lines={[
+          { id: "in", label: a.inbound, mark: "↓", tone: "primary", value: p => p.inboundBytes ?? 0 }, { id: "out", label: a.outbound, mark: "↑", tone: "blue", value: p => p.outboundBytes ?? 0 }]} />
+          : <><SeriesChart {...charts} testId="chart-ways" label={a.chart} format={f.rate} value={p => p.bytes} /><p className="ak-fine" data-testid="ways-unknown">{a.noWays}</p></>}
+      </section>}
+
+    {!idle && <dl className="lns-kpis" data-testid="kpis">{kpis.map(([label, value, note, id]) => <div className="lns-kpi" key={id}>
+      <dt>{label}</dt><dd data-testid={id}>{stale ? "—" : value}</dd><dd className="lns-kpi-note">{note}</dd></div>)}</dl>}
+    {!idle && <TrafficMix snap={snap} locale={locale} />}
+
+    <Tabs label={a.tabsLabel} testId="traffic-tabs" tabs={idle ? [{ id: "session", label: a.tabs.session, content: timeline }] : [
+      { id: "flows", label: a.tabs.flows, aside: atLeast(snap.connections.active, manyFlows, locale), content: flows },
+      { id: "protocols", label: a.tabs.protocols, aside: f.n(snap.protocols.length), content: protocols },
+      { id: "endpoints", label: a.tabs.endpoints, aside: endpoints, content: devices },
+      { id: "rates", label: a.tabs.rates, content: rates },
+      { id: "session", label: a.tabs.session, content: timeline }]} />
+    {!admin && <p className="lns-muted text-sm">{t.restricted}</p>}
   </>;
 }
+
+/** The server says which way each second went. Traffic that stays inside the computer has no direction. */
+const waysKnown = (snap: LiveSnapshot) => {
+  const d = snap.traffic.direction;
+  return snap.traffic.series.every(p => p.inboundBytes !== undefined && p.outboundBytes !== undefined)
+    && (!d || d.internal.packets === 0 || d.inbound.packets + d.outbound.packets > 0);
+};
 
 /** What the endpoint table holds, by address class, and what it cannot say. An address is not a device. */
 function EndpointSummary({ snap, t, locale }: { snap: LiveSnapshot; t: LiveNetworkLabels; locale: Locale }) {
@@ -232,7 +212,7 @@ function EnginePanel({ snap, t, locale }: { snap: LiveSnapshot; t: LiveNetworkLa
     <ul className="space-y-2">{Object.entries(snap.engines).map(([name, row]) => <li key={name} className="lns-engine">
       <span>{names[name] ?? name}</span>
       <Chip tone={row.state === "ready" ? "success" : row.state === "blocked" ? "warning" : "muted"} data={row.state ?? "unknown"}>
-        {row.state === "ready" ? e.ready : row.state === "blocked" ? e.blocked : row.state === "unavailable" ? e.unavailable : e.unknown}</Chip></li>)}</ul>
+        {row.state === "ready" ? e.ready : row.state === "blocked" ? e.blocked : row.state === "unavailable" ? e.unavailable : e.unverified}</Chip></li>)}</ul>
     <p className="lns-muted text-xs">{e.liveBlocked}</p>
     <p className="lns-label">{e.detectors}</p>
     <ul className="flex flex-wrap gap-1" data-testid="live-detectors">{snap.events.liveDetectors.filter(d => d.liveAlert).map(d =>

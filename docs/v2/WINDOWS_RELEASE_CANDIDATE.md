@@ -36,6 +36,6 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\delivery\Agnobet-INTEG-01-Windows
 
 Paketten çıkarılan gömülü Python ile `app/launch.py --no-browser --profile <yeni geçici dizin>` çalıştı. Başlatıcı paket içindeki Node ve standalone server.js dosyasını kullandı. Chromium ile yönetici girişi, Komuta Merkezi, V2 HTTP, SSE, canlı trafik ve model ekranı kontrol edildi. Durum `idle`, kalite örneği null, otomatik başlatma kapalı, fiziksel kapı `BLOCKED`. CSRF korumalı yönetici kapatma yanıtı 204 ve süreç çıkışı 0 oldu.
 
-Model ekranı *(görsel yerel arşivde)* iki deneysel modelin doğrulanmış dosyalarını, uyumsuz canlı özellik şemasını, geçilmeyen veri kapılarını ve aktivasyon engelini gösterir. Raporlardan okunan test PR-AUC değerleri bro için 0,77381 ve csv için 0,93341. Canlı veri başarımı ölçülmedi.
+Model ekranı (yalnız yerelde) iki deneysel modelin doğrulanmış dosyalarını, uyumsuz canlı özellik şemasını, geçilmeyen veri kapılarını ve aktivasyon engelini gösterir. Raporlardan okunan test PR-AUC değerleri bro için 0,77381 ve csv için 0,93341. Canlı veri başarımı ölçülmedi.
 
 Masaüstü kısayolu, sistem geneli kurulum, temiz ikinci cihaz, kod imzası, gerçek yakalama ve uzun süreli çalışma doğrulanmadı. Dağıtım veya üretim onayı verilmedi.

@@ -10,7 +10,7 @@ import type { RequestFn } from "./api";
 import { parseSourceHealth, type SourceHealth } from "./sensors";
 import { isRec, num, oneOf, str, strOrNull } from "./validate";
 
-export const ENGINE_STATES = ["ready", "unavailable", "blocked"] as const;
+export const ENGINE_STATES = ["ready", "unavailable", "blocked", "unknown"] as const;
 export const ENGINE_NAMES = ["suricata", "zeek"] as const;
 export const OFFLINE_ORIGINS = ["lab_simulation", "pcap_replay"] as const;
 export const RUN_STATUSES = ["succeeded", "failed", "not_run"] as const;

@@ -2,9 +2,9 @@
 
 22 Aralık 2026 · **Görsel kabul verilmedi.** Bu belge kararı kolaylaştırmak içindir, karar yerine geçmez.
 
-**Tek dosyada önce/sonra:** gorsel-inceleme.png *(görsel yerel arşivde)*. Altı ekran, solda UI-02A, sağda UI-02B.1. İki taraf da gerçek laboratuvar koşusu, 1920x1080.
+**Tek dosyada önce/sonra:** gorsel-inceleme.png (yalnız yerelde). Altı ekran, solda UI-02A, sağda UI-02B.1. İki taraf da gerçek laboratuvar koşusu, 1920x1080.
 
-Tek tek görüntüler: liste *(görsel yerel arşivde)*. Hepsi TEST / LAB; adresler maskeli.
+Tek tek görüntüler: liste (yalnız yerelde). Hepsi TEST / LAB; adresler maskeli.
 
 ## Gerçek koşuda ne değişti
 

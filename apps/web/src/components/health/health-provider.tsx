@@ -3,6 +3,7 @@
 import { createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { INITIAL_HEALTH, probeBackend, type BackendHealth } from "@/lib/health";
+import { setResourceState } from "@/lib/resource-state";
 
 const POLL_MS = 15_000;
 
@@ -25,7 +26,9 @@ export function HealthProvider({ apiUrl = "", children }: { apiUrl?: string; chi
     controller.current = ctrl;
     // State changes only when a real probe result arrives (initial state is "checking").
     void probeBackend(apiUrl, { signal: ctrl.signal }).then((result) => {
-      if (!ctrl.signal.aborted) setHealth(result);
+      if (ctrl.signal.aborted) return;
+      setHealth(result);
+      if (result.api === "up") setResourceState(result.resources); // an answer that is missing says nothing about memory
     });
   }, [apiUrl]);
 

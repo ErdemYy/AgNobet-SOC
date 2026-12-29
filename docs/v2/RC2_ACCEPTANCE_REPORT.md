@@ -71,9 +71,9 @@ Kritik değil; [iş listesine](RC2_BACKLOG.md) eklendi, yeni paket hazırlanmad�
 
 Gerçek laboratuvar oturumundan; adresler maskeli kodlarla görünür.
 
-Toplu inceleme *(görsel yerel arşivde)*
+*Toplu inceleme (görüntü yalnız yerelde)*
 
-Komuta Merkezi *(görsel yerel arşivde)* · Canlı trafik *(görsel yerel arşivde)* · Topoloji *(görsel yerel arşivde)* · Grafik *(görsel yerel arşivde)* · Dedektörler *(görsel yerel arşivde)* · Sensör *(görsel yerel arşivde)* · Telefon *(görsel yerel arşivde)* · Telefon, tam sayfa *(görsel yerel arşivde)* · Durduruluyor *(görsel yerel arşivde)* · Durduruldu *(görsel yerel arşivde)*
+Komuta Merkezi (yalnız yerelde) · Canlı trafik (yalnız yerelde) · Topoloji (yalnız yerelde) · Grafik (yalnız yerelde) · Dedektörler (yalnız yerelde) · Sensör (yalnız yerelde) · Telefon (yalnız yerelde) · Telefon, tam sayfa (yalnız yerelde) · Durduruluyor (yalnız yerelde) · Durduruldu (yalnız yerelde)
 
 ## Korunanlar
 

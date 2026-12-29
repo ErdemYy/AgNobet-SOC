@@ -1,0 +1,275 @@
+{
+ "schema": "agnobet-deviation-cost-v1",
+ "note": "Unpaced offline replay on this computer. Not the capacity of a live capture.",
+ "physicalNetwork": null,
+ "driverLoss": null,
+ "inputs": [
+  {
+   "input": "ordinary_day",
+   "packets": 60000,
+   "pairs": 3,
+   "sameDecisions": true,
+   "packetsPerSecond": {
+    "off": [
+     5575,
+     4963,
+     5450
+    ],
+    "on": [
+     5651,
+     5703,
+     5576
+    ]
+   },
+   "captureThreadCpuMicrosecondsPerPacket": {
+    "off": 182.81,
+    "on": 174.74
+   },
+   "batchOf256Ms": {
+    "off": {
+     "p50": 51.229,
+     "p95": 60.918,
+     "p99": 62.92,
+     "max": 66.098
+    },
+    "on": {
+     "p50": 45.461,
+     "p95": 55.11,
+     "p99": 59.33,
+     "max": 64.223
+    }
+   },
+   "serverMemoryMiB": {
+    "off": 63,
+    "on": 65
+   },
+   "shadowProcessPeakCommitMiB": [
+    47.4,
+    47.1,
+    47.1
+   ],
+   "windows": [
+    89,
+    89,
+    89
+   ],
+   "scores": [
+    152,
+    152,
+    152
+   ],
+   "queueLoss": [
+    0,
+    0,
+    0
+   ],
+   "queueHigh": [
+    539,
+    610,
+    540
+   ],
+   "evaluationMs": {
+    "p50": 0.237,
+    "p95": 0.44,
+    "p99": 0.503,
+    "max": 0.59
+   },
+   "closeSeconds": [
+    0.008,
+    0.007,
+    0.006
+   ],
+   "inventoryStepMs": {
+    "p50": 2.272,
+    "p95": 4.478,
+    "p99": 5.707,
+    "max": 6.143
+   },
+   "cancel": {
+    "queuedAtCancel": 12440,
+    "seconds": 0.002,
+    "state": "stopped",
+    "processGone": true,
+    "left": 0
+   }
+  },
+  {
+   "input": "mirai",
+   "packets": 60000,
+   "pairs": 3,
+   "sameDecisions": true,
+   "packetsPerSecond": {
+    "off": [
+     5026,
+     7124,
+     6374
+    ],
+    "on": [
+     5884,
+     6006,
+     5778
+    ]
+   },
+   "captureThreadCpuMicrosecondsPerPacket": {
+    "off": 155.73,
+    "on": 166.93
+   },
+   "batchOf256Ms": {
+    "off": {
+     "p50": 37.617,
+     "p95": 58.993,
+     "p99": 61.911,
+     "max": 76.288
+    },
+    "on": {
+     "p50": 41.616,
+     "p95": 57.792,
+     "p99": 62.699,
+     "max": 81.864
+    }
+   },
+   "serverMemoryMiB": {
+    "off": 68,
+    "on": 71
+   },
+   "shadowProcessPeakCommitMiB": [
+    47.1,
+    47.0,
+    47.0
+   ],
+   "windows": [
+    1734,
+    1734,
+    1734
+   ],
+   "scores": [
+    3444,
+    3444,
+    3444
+   ],
+   "queueLoss": [
+    0,
+    0,
+    0
+   ],
+   "queueHigh": [
+    3423,
+    4255,
+    2777
+   ],
+   "evaluationMs": {
+    "p50": 0.197,
+    "p95": 0.353,
+    "p99": 0.414,
+    "max": 0.772
+   },
+   "closeSeconds": [
+    0.005,
+    0.009,
+    0.008
+   ],
+   "inventoryStepMs": {
+    "p50": 1.96,
+    "p95": 2.84,
+    "p99": 3.03,
+    "max": 3.1
+   },
+   "cancel": {
+    "queuedAtCancel": 13976,
+    "seconds": 0.002,
+    "state": "stopped",
+    "processGone": true,
+    "left": 0
+   }
+  },
+  {
+   "input": "spoofed_udp",
+   "packets": 60000,
+   "pairs": 3,
+   "sameDecisions": true,
+   "packetsPerSecond": {
+    "off": [
+     6110,
+     4507,
+     4254
+    ],
+    "on": [
+     4340,
+     4184,
+     3780
+    ]
+   },
+   "captureThreadCpuMicrosecondsPerPacket": {
+    "off": 220.83,
+    "on": 226.3
+   },
+   "batchOf256Ms": {
+    "off": {
+     "p50": 42.608,
+     "p95": 69.386,
+     "p99": 190.01,
+     "max": 495.526
+    },
+    "on": {
+     "p50": 54.971,
+     "p95": 79.018,
+     "p99": 258.843,
+     "max": 542.936
+    }
+   },
+   "serverMemoryMiB": {
+    "off": 117,
+    "on": 118
+   },
+   "shadowProcessPeakCommitMiB": [
+    125.8,
+    125.4,
+    125.7
+   ],
+   "windows": [
+    1,
+    1,
+    1
+   ],
+   "scores": [
+    0,
+    0,
+    0
+   ],
+   "queueLoss": [
+    0,
+    0,
+    0
+   ],
+   "queueHigh": [
+    612,
+    713,
+    451
+   ],
+   "evaluationMs": {
+    "p50": 0.052,
+    "p95": 0.077,
+    "p99": 0.079,
+    "max": 0.08
+   },
+   "closeSeconds": [
+    0.058,
+    0.0,
+    0.0
+   ],
+   "inventoryStepMs": {
+    "p50": 6.46,
+    "p95": 22.034,
+    "p99": 321.393,
+    "max": 525.413
+   },
+   "cancel": {
+    "queuedAtCancel": 5784,
+    "seconds": 0.002,
+    "state": "stopped",
+    "processGone": true,
+    "left": 0
+   }
+  }
+ ]
+}

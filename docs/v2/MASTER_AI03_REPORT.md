@@ -9,7 +9,7 @@
 | Başlık | Durum | Dayanak |
 |---|---|---|
 | UI_03_LOGIN_ONBOARDING | PASS | [Denetim](UI_03_AUDIT.md) |
-| VISUAL_ACCEPTANCE | Kullanıcıda | Toplu inceleme *(görsel yerel arşivde)*, görseller *(görsel yerel arşivde)*, gölge *(görsel yerel arşivde)* |
+| VISUAL_ACCEPTANCE | Kullanıcıda | Toplu inceleme (yalnız yerelde), görseller (yalnız yerelde), gölge (yalnız yerelde) |
 | LIVE_04A_REGRESSION | PASS çevrimdışı ve loopback; B13 fiziksel ağda doğrulanmadı | [Matris](RC3_TEST_MATRIX.md), [kabul](RC3_ACCEPTANCE_REPORT.md) |
 | DETECT_03B | PASS; kararlar değişmedi | [Rapor](DETECT_03B_REPORT.md) |
 | B14 | UNRESOLVED | Bağımsız etiket yok |
@@ -44,7 +44,7 @@ Teslim belgeleri bunlardan sonraki commit'tedir.
 
 ## Öncelikli açık konular
 
-1. **Görsel kabul:** toplu inceleme dosyası *(görsel yerel arşivde)*.
+1. **Görsel kabul:** toplu inceleme dosyası (yalnız yerelde).
 2. **B15 ve B16:** AI Analisti'nde ham kod, tablette uzun sayfa ([liste](RC2_BACKLOG.md)). Yeni paket ister.
 3. **B14 ve bağımsız veri.** TCP 53 alarmı ve AI-02C aynı eksiğe takılıyor: etiketli, bağımsız, normal cihaz çeşitliliği olan kayıt. Yayılım kuralı geliştirme verisinde iyi göründü, bağımsız doğrulanmadı.
 4. **B13 ve gölge yolunun gerçek ağda doğrulanması.** Yeni fiziksel gözlem izni ister.

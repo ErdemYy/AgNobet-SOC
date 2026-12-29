@@ -65,4 +65,4 @@ Bozuk, büyük, tanınmayan veya şeması uymayan model · eksik özellik · yav
 - Sonuçlar bellektedir; ürün kapanınca silinir.
 - Kernel ve ağ kartı kaybı gölge tarafından ölçülemez.
 
-Görüntüler *(görsel yerel arşivde)* · [Eğitim](AI_02B_TRAINING_REPORT.md)
+Görüntüler (yalnız yerelde) · [Eğitim](AI_02B_TRAINING_REPORT.md)

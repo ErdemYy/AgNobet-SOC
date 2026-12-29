@@ -200,7 +200,7 @@ DETECTORS: dict[str, dict[str, Any]] = {
         "acceptance": {"basis": "blocked", "criteria": "hard byte/inode quota, guest identity, isolation and RAM gates", "liveVerified": False},
     },
     "zeek_live_engine": {
-        "kind": "ids_engine", "version": "9.0.1", "category": "protocol_analysis", "attackType": "protocol_logs",
+        "kind": "ids_engine", "version": "9.0.2", "category": "protocol_analysis", "attackType": "protocol_logs",
         "gate": "blocked", "liveAlert": False, "mitre": [],
         "dataNeeds": ["Full packets in an isolated guest"], "observability": "Offline PCAP analysis only.",
         "falsePositiveRisk": "n/a",

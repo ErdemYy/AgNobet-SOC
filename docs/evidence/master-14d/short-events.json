@@ -1,0 +1,1081 @@
+{
+ "schema": "agnobet-short-events-v1",
+ "seed": 20261224,
+ "product": "mean_60s",
+ "note": "Development on seen recordings. Same scores in every column, one threshold rule: 1 % of unseen ordinary training scores.",
+ "methods": {
+  "isolation_forest": {
+   "development": {
+    "single_10s": {
+     "markedShare": 0.0144,
+     "falseEventsPerHour": 2.7605,
+     "coverage": 0.7693,
+     "10s": {
+      "events": 163,
+      "noticed": 0.3681,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 225,
+      "noticed": 0.3467,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 225,
+      "noticed": 0.36,
+      "medianDelay": 7
+     }
+    },
+    "mean_30s": {
+     "markedShare": 0.0069,
+     "falseEventsPerHour": 1.1962,
+     "coverage": 0.7291,
+     "10s": {
+      "events": 177,
+      "noticed": 0.2373,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 245,
+      "noticed": 0.3714,
+      "medianDelay": 27
+     },
+     "60s": {
+      "events": 240,
+      "noticed": 0.3958,
+      "medianDelay": 27
+     }
+    },
+    "mean_60s": {
+     "markedShare": 0.0053,
+     "falseEventsPerHour": 0.5828,
+     "coverage": 0.7284,
+     "10s": {
+      "events": 177,
+      "noticed": 0.1017,
+      "medianDelay": 47
+     },
+     "30s": {
+      "events": 245,
+      "noticed": 0.2612,
+      "medianDelay": 37
+     },
+     "60s": {
+      "events": 240,
+      "noticed": 0.4,
+      "medianDelay": 37
+     }
+    },
+    "fading_mean": {
+     "markedShare": 0.0067,
+     "falseEventsPerHour": 0.9202,
+     "coverage": 0.7378,
+     "10s": {
+      "events": 177,
+      "noticed": 0.0904,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 245,
+      "noticed": 0.2367,
+      "medianDelay": 27
+     },
+     "60s": {
+      "events": 245,
+      "noticed": 0.3429,
+      "medianDelay": 27
+     }
+    },
+    "sudden_change": {
+     "markedShare": 0.0036,
+     "falseEventsPerHour": 0.7055,
+     "coverage": 0.7591,
+     "10s": {
+      "events": 175,
+      "noticed": 0.2514,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 245,
+      "noticed": 0.2327,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 245,
+      "noticed": 0.2449,
+      "medianDelay": 17
+     }
+    },
+    "two_of_three": {
+     "markedShare": 0.0056,
+     "falseEventsPerHour": 0.6748,
+     "coverage": 0.6404,
+     "10s": {
+      "events": 177,
+      "noticed": 0.2825,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 245,
+      "noticed": 0.3878,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 245,
+      "noticed": 0.4204,
+      "medianDelay": 17
+     }
+    },
+    "several_scales": {
+     "markedShare": 0.0115,
+     "falseEventsPerHour": 1.8403,
+     "coverage": 0.7693,
+     "10s": {
+      "events": 163,
+      "noticed": 0.2761,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 225,
+      "noticed": 0.2933,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 225,
+      "noticed": 0.3556,
+      "medianDelay": 17
+     }
+    },
+    "eight_rules": {
+     "10s": {
+      "events": 180,
+      "noticed": 0.0
+     },
+     "30s": {
+      "events": 245,
+      "noticed": 0.0
+     },
+     "60s": {
+      "events": 245,
+      "noticed": 0.0
+     }
+    }
+   },
+   "later": {
+    "single_10s": {
+     "markedShare": 0.0178,
+     "falseEventsPerHour": 2.8663,
+     "coverage": 0.6968,
+     "10s": {
+      "events": 199,
+      "noticed": 0.4824,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 275,
+      "noticed": 0.4909,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 275,
+      "noticed": 0.5527,
+      "medianDelay": 7
+     }
+    },
+    "mean_30s": {
+     "markedShare": 0.0136,
+     "falseEventsPerHour": 1.5269,
+     "coverage": 0.6314,
+     "10s": {
+      "events": 206,
+      "noticed": 0.3689,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 280,
+      "noticed": 0.4786,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 280,
+      "noticed": 0.5429,
+      "medianDelay": 17
+     }
+    },
+    "mean_60s": {
+     "markedShare": 0.0137,
+     "falseEventsPerHour": 1.0179,
+     "coverage": 0.6334,
+     "10s": {
+      "events": 213,
+      "noticed": 0.2207,
+      "medianDelay": 27
+     },
+     "30s": {
+      "events": 295,
+      "noticed": 0.4102,
+      "medianDelay": 27
+     },
+     "60s": {
+      "events": 295,
+      "noticed": 0.5695,
+      "medianDelay": 37
+     }
+    },
+    "fading_mean": {
+     "markedShare": 0.0145,
+     "falseEventsPerHour": 1.259,
+     "coverage": 0.6463,
+     "10s": {
+      "events": 213,
+      "noticed": 0.2676,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 295,
+      "noticed": 0.3932,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 295,
+      "noticed": 0.5186,
+      "medianDelay": 27
+     }
+    },
+    "sudden_change": {
+     "markedShare": 0.013,
+     "falseEventsPerHour": 1.9823,
+     "coverage": 0.6894,
+     "10s": {
+      "events": 206,
+      "noticed": 0.3447,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 285,
+      "noticed": 0.3228,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 285,
+      "noticed": 0.3298,
+      "medianDelay": 7
+     }
+    },
+    "two_of_three": {
+     "markedShare": 0.0115,
+     "falseEventsPerHour": 0.9376,
+     "coverage": 0.5353,
+     "10s": {
+      "events": 213,
+      "noticed": 0.3568,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 295,
+      "noticed": 0.4644,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 295,
+      "noticed": 0.5085,
+      "medianDelay": 27
+     }
+    },
+    "several_scales": {
+     "markedShare": 0.0196,
+     "falseEventsPerHour": 2.0894,
+     "coverage": 0.6968,
+     "10s": {
+      "events": 203,
+      "noticed": 0.4532,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 275,
+      "noticed": 0.4727,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 275,
+      "noticed": 0.5382,
+      "medianDelay": 7
+     }
+    },
+    "eight_rules": {
+     "10s": {
+      "events": 210,
+      "noticed": 0.0
+     },
+     "30s": {
+      "events": 280,
+      "noticed": 0.0
+     },
+     "60s": {
+      "events": 275,
+      "noticed": 0.0
+     }
+    }
+   }
+  },
+  "autoencoder": {
+   "development": {
+    "single_10s": {
+     "markedShare": 0.0177,
+     "falseEventsPerHour": 3.3126,
+     "coverage": 0.7693,
+     "10s": {
+      "events": 153,
+      "noticed": 0.2614,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 215,
+      "noticed": 0.2465,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 205,
+      "noticed": 0.2732,
+      "medianDelay": 7
+     }
+    },
+    "mean_30s": {
+     "markedShare": 0.009,
+     "falseEventsPerHour": 1.2882,
+     "coverage": 0.7291,
+     "10s": {
+      "events": 168,
+      "noticed": 0.1845,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 230,
+      "noticed": 0.2,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 225,
+      "noticed": 0.2178,
+      "medianDelay": 17
+     }
+    },
+    "mean_60s": {
+     "markedShare": 0.0064,
+     "falseEventsPerHour": 0.8895,
+     "coverage": 0.7284,
+     "10s": {
+      "events": 168,
+      "noticed": 0.1369,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 230,
+      "noticed": 0.1783,
+      "medianDelay": 27
+     },
+     "60s": {
+      "events": 230,
+      "noticed": 0.2087,
+      "medianDelay": 27
+     }
+    },
+    "fading_mean": {
+     "markedShare": 0.008,
+     "falseEventsPerHour": 1.2269,
+     "coverage": 0.7378,
+     "10s": {
+      "events": 168,
+      "noticed": 0.119,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 230,
+      "noticed": 0.1609,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 230,
+      "noticed": 0.187,
+      "medianDelay": 17
+     }
+    },
+    "sudden_change": {
+     "markedShare": 0.012,
+     "falseEventsPerHour": 2.4538,
+     "coverage": 0.7591,
+     "10s": {
+      "events": 162,
+      "noticed": 0.2284,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 230,
+      "noticed": 0.2043,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 215,
+      "noticed": 0.2372,
+      "medianDelay": 7
+     }
+    },
+    "two_of_three": {
+     "markedShare": 0.0089,
+     "falseEventsPerHour": 1.1042,
+     "coverage": 0.6404,
+     "10s": {
+      "events": 172,
+      "noticed": 0.2151,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 240,
+      "noticed": 0.325,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 240,
+      "noticed": 0.3583,
+      "medianDelay": 17
+     }
+    },
+    "several_scales": {
+     "markedShare": 0.0147,
+     "falseEventsPerHour": 2.0244,
+     "coverage": 0.7693,
+     "10s": {
+      "events": 163,
+      "noticed": 0.2025,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 225,
+      "noticed": 0.1822,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 225,
+      "noticed": 0.1911,
+      "medianDelay": 7
+     }
+    },
+    "eight_rules": {
+     "10s": {
+      "events": 180,
+      "noticed": 0.0
+     },
+     "30s": {
+      "events": 245,
+      "noticed": 0.0
+     },
+     "60s": {
+      "events": 245,
+      "noticed": 0.0
+     }
+    }
+   },
+   "later": {
+    "single_10s": {
+     "markedShare": 0.0734,
+     "falseEventsPerHour": 6.5094,
+     "coverage": 0.6968,
+     "10s": {
+      "events": 146,
+      "noticed": 0.4521,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 205,
+      "noticed": 0.522,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 200,
+      "noticed": 0.595,
+      "medianDelay": 7
+     }
+    },
+    "mean_30s": {
+     "markedShare": 0.0845,
+     "falseEventsPerHour": 4.42,
+     "coverage": 0.6314,
+     "10s": {
+      "events": 163,
+      "noticed": 0.4049,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 225,
+      "noticed": 0.4267,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 220,
+      "noticed": 0.4955,
+      "medianDelay": 17
+     }
+    },
+    "mean_60s": {
+     "markedShare": 0.1007,
+     "falseEventsPerHour": 2.6252,
+     "coverage": 0.6334,
+     "10s": {
+      "events": 177,
+      "noticed": 0.3164,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 245,
+      "noticed": 0.4082,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 235,
+      "noticed": 0.4596,
+      "medianDelay": 27
+     }
+    },
+    "fading_mean": {
+     "markedShare": 0.1254,
+     "falseEventsPerHour": 3.1609,
+     "coverage": 0.6463,
+     "10s": {
+      "events": 171,
+      "noticed": 0.345,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 235,
+      "noticed": 0.417,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 230,
+      "noticed": 0.4565,
+      "medianDelay": 17
+     }
+    },
+    "sudden_change": {
+     "markedShare": 0.0662,
+     "falseEventsPerHour": 6.2415,
+     "coverage": 0.6894,
+     "10s": {
+      "events": 154,
+      "noticed": 0.4545,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 215,
+      "noticed": 0.5163,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 215,
+      "noticed": 0.5814,
+      "medianDelay": 7
+     }
+    },
+    "two_of_three": {
+     "markedShare": 0.0827,
+     "falseEventsPerHour": 3.7235,
+     "coverage": 0.5353,
+     "10s": {
+      "events": 183,
+      "noticed": 0.3607,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 255,
+      "noticed": 0.5216,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 245,
+      "noticed": 0.5878,
+      "medianDelay": 27
+     }
+    },
+    "several_scales": {
+     "markedShare": 0.1016,
+     "falseEventsPerHour": 4.0717,
+     "coverage": 0.6968,
+     "10s": {
+      "events": 153,
+      "noticed": 0.3922,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 215,
+      "noticed": 0.4047,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 215,
+      "noticed": 0.4465,
+      "medianDelay": 7
+     }
+    },
+    "eight_rules": {
+     "10s": {
+      "events": 210,
+      "noticed": 0.0
+     },
+     "30s": {
+      "events": 280,
+      "noticed": 0.0
+     },
+     "60s": {
+      "events": 275,
+      "noticed": 0.0
+     }
+    }
+   }
+  },
+  "lightgbm": {
+   "later": {
+    "single_10s": {
+     "markedShare": 0.0252,
+     "falseEventsPerHour": 3.9807,
+     "coverage": 0.6968,
+     "10s": {
+      "events": 190,
+      "noticed": 0.7105,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 263,
+      "noticed": 0.8175,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 256,
+      "noticed": 0.8438,
+      "medianDelay": 7
+     }
+    },
+    "mean_30s": {
+     "markedShare": 0.0198,
+     "falseEventsPerHour": 2.1484,
+     "coverage": 0.6314,
+     "10s": {
+      "events": 208,
+      "noticed": 0.6202,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 287,
+      "noticed": 0.777,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 283,
+      "noticed": 0.8092,
+      "medianDelay": 17
+     }
+    },
+    "mean_60s": {
+     "markedShare": 0.0149,
+     "falseEventsPerHour": 1.1358,
+     "coverage": 0.6334,
+     "10s": {
+      "events": 212,
+      "noticed": 0.3443,
+      "medianDelay": 27
+     },
+     "30s": {
+      "events": 290,
+      "noticed": 0.6655,
+      "medianDelay": 27
+     },
+     "60s": {
+      "events": 290,
+      "noticed": 0.7862,
+      "medianDelay": 27
+     }
+    },
+    "fading_mean": {
+     "markedShare": 0.0156,
+     "falseEventsPerHour": 1.7626,
+     "coverage": 0.6463,
+     "10s": {
+      "events": 210,
+      "noticed": 0.5429,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 289,
+      "noticed": 0.7439,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 285,
+      "noticed": 0.8035,
+      "medianDelay": 17
+     }
+    },
+    "sudden_change": {
+     "markedShare": 0.0255,
+     "falseEventsPerHour": 4.0503,
+     "coverage": 0.6894,
+     "10s": {
+      "events": 194,
+      "noticed": 0.7423,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 268,
+      "noticed": 0.8097,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 263,
+      "noticed": 0.8099,
+      "medianDelay": 7
+     }
+    },
+    "two_of_three": {
+     "markedShare": 0.0227,
+     "falseEventsPerHour": 1.8644,
+     "coverage": 0.5353,
+     "10s": {
+      "events": 210,
+      "noticed": 0.5238,
+      "medianDelay": 17
+     },
+     "30s": {
+      "events": 288,
+      "noticed": 0.6979,
+      "medianDelay": 17
+     },
+     "60s": {
+      "events": 287,
+      "noticed": 0.7631,
+      "medianDelay": 17
+     }
+    },
+    "several_scales": {
+     "markedShare": 0.0209,
+     "falseEventsPerHour": 2.7698,
+     "coverage": 0.6968,
+     "10s": {
+      "events": 205,
+      "noticed": 0.6927,
+      "medianDelay": 7
+     },
+     "30s": {
+      "events": 283,
+      "noticed": 0.8163,
+      "medianDelay": 7
+     },
+     "60s": {
+      "events": 280,
+      "noticed": 0.8357,
+      "medianDelay": 7
+     }
+    },
+    "eight_rules": {
+     "10s": {
+      "events": 210,
+      "noticed": 0.0
+     },
+     "30s": {
+      "events": 280,
+      "noticed": 0.0
+     },
+     "60s": {
+      "events": 275,
+      "noticed": 0.0
+     }
+    }
+   }
+  }
+ },
+ "tenSecondsByMalware": {
+  "isolation_forest": {
+   "hakai": {
+    "events": 22,
+    "mean_60s": 1,
+    "single_10s": 5,
+    "rules": 0
+   },
+   "hide_and_seek": {
+    "events": 110,
+    "mean_60s": 43,
+    "single_10s": 95,
+    "rules": 0
+   },
+   "mirai": {
+    "events": 66,
+    "mean_60s": 6,
+    "single_10s": 17,
+    "rules": 0
+   },
+   "muhstik": {
+    "events": 88,
+    "mean_60s": 13,
+    "single_10s": 35,
+    "rules": 0
+   },
+   "torii": {
+    "events": 110,
+    "mean_60s": 2,
+    "single_10s": 4,
+    "rules": 0
+   }
+  },
+  "autoencoder": {
+   "hakai": {
+    "events": 22,
+    "mean_60s": 1,
+    "single_10s": 1,
+    "rules": 0
+   },
+   "hide_and_seek": {
+    "events": 110,
+    "mean_60s": 50,
+    "single_10s": 71,
+    "rules": 0
+   },
+   "mirai": {
+    "events": 66,
+    "mean_60s": 6,
+    "single_10s": 12,
+    "rules": 0
+   },
+   "muhstik": {
+    "events": 88,
+    "mean_60s": 16,
+    "single_10s": 20,
+    "rules": 0
+   },
+   "torii": {
+    "events": 110,
+    "mean_60s": 6,
+    "single_10s": 2,
+    "rules": 0
+   }
+  },
+  "lightgbm": {
+   "hakai": {
+    "events": 12,
+    "mean_60s": 6,
+    "single_10s": 11,
+    "rules": 0
+   },
+   "hide_and_seek": {
+    "events": 60,
+    "mean_60s": 37,
+    "single_10s": 52,
+    "rules": 0
+   },
+   "mirai": {
+    "events": 36,
+    "mean_60s": 1,
+    "single_10s": 20,
+    "rules": 0
+   },
+   "muhstik": {
+    "events": 48,
+    "mean_60s": 23,
+    "single_10s": 42,
+    "rules": 0
+   },
+   "torii": {
+    "events": 60,
+    "mean_60s": 6,
+    "single_10s": 10,
+    "rules": 0
+   }
+  }
+ },
+ "independentAgain": {
+  "lightgbm": {
+   "attacks": 22,
+   "ways": {
+    "single_10s": {
+     "noticed": 3,
+     "medianDelay": 20,
+     "falseEventsPerHour": 1.5375,
+     "markedShare": 0.0053
+    },
+    "mean_30s": {
+     "noticed": 3,
+     "medianDelay": 20,
+     "falseEventsPerHour": 1.0294,
+     "markedShare": 0.0051
+    },
+    "mean_60s": {
+     "noticed": 3,
+     "medianDelay": 20,
+     "falseEventsPerHour": 0.4691,
+     "markedShare": 0.0029
+    },
+    "fading_mean": {
+     "noticed": 3,
+     "medianDelay": 20,
+     "falseEventsPerHour": 0.5082,
+     "markedShare": 0.0031
+    },
+    "sudden_change": {
+     "noticed": 2,
+     "medianDelay": 40,
+     "falseEventsPerHour": 1.1987,
+     "markedShare": 0.0045
+    },
+    "two_of_three": {
+     "noticed": 4,
+     "medianDelay": 40,
+     "falseEventsPerHour": 1.6678,
+     "markedShare": 0.0101
+    },
+    "several_scales": {
+     "noticed": 3,
+     "medianDelay": 20,
+     "falseEventsPerHour": 1.1466,
+     "markedShare": 0.005
+    }
+   }
+  },
+  "isolation_forest": {
+   "attacks": 14,
+   "ways": {
+    "single_10s": {
+     "noticed": 1,
+     "medianDelay": 20,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    },
+    "mean_30s": {
+     "noticed": 1,
+     "medianDelay": 70,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    },
+    "mean_60s": {
+     "noticed": 1,
+     "medianDelay": 100,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    },
+    "fading_mean": {
+     "noticed": 1,
+     "medianDelay": 900,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    },
+    "sudden_change": {
+     "noticed": 4,
+     "medianDelay": 10,
+     "falseEventsPerHour": 8.0747,
+     "markedShare": 0.0333
+    },
+    "two_of_three": {
+     "noticed": 1,
+     "medianDelay": 70,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    },
+    "several_scales": {
+     "noticed": 1,
+     "medianDelay": 20,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    }
+   }
+  },
+  "autoencoder": {
+   "attacks": 14,
+   "ways": {
+    "single_10s": {
+     "noticed": 0,
+     "medianDelay": null,
+     "falseEventsPerHour": 0.019,
+     "markedShare": 0.0001
+    },
+    "mean_30s": {
+     "noticed": 0,
+     "medianDelay": null,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    },
+    "mean_60s": {
+     "noticed": 0,
+     "medianDelay": null,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    },
+    "fading_mean": {
+     "noticed": 0,
+     "medianDelay": null,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    },
+    "sudden_change": {
+     "noticed": 0,
+     "medianDelay": null,
+     "falseEventsPerHour": 0.019,
+     "markedShare": 0.0001
+    },
+    "two_of_three": {
+     "noticed": 0,
+     "medianDelay": null,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    },
+    "several_scales": {
+     "noticed": 0,
+     "medianDelay": null,
+     "falseEventsPerHour": 0.0,
+     "markedShare": 0.0
+    }
+   }
+  }
+ },
+ "microsecondsPerScore": {
+  "single_10s": 0.16,
+  "mean_30s": 1.33,
+  "mean_60s": 1.47,
+  "fading_mean": 0.6,
+  "sudden_change": 8.13,
+  "two_of_three": 1.14
+ },
+ "scoresKeptInMemory": {
+  "single_10s": 0,
+  "mean_30s": 3,
+  "mean_60s": 6,
+  "fading_mean": 3,
+  "sudden_change": 60,
+  "two_of_three": 3,
+  "several_scales": 6
+ },
+ "better": {
+  "isolation_forest": {
+   "groups": 2,
+   "single_10s": false,
+   "mean_30s": true,
+   "fading_mean": false,
+   "sudden_change": true,
+   "two_of_three": true,
+   "several_scales": false
+  },
+  "autoencoder": {
+   "groups": 2,
+   "single_10s": false,
+   "mean_30s": false,
+   "fading_mean": false,
+   "sudden_change": false,
+   "two_of_three": false,
+   "several_scales": false
+  },
+  "lightgbm": {
+   "groups": 1,
+   "single_10s": false,
+   "mean_30s": false,
+   "fading_mean": true,
+   "sudden_change": false,
+   "two_of_three": true,
+   "several_scales": false
+  }
+ }
+}

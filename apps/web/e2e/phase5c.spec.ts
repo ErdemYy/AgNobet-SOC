@@ -1,6 +1,6 @@
 import {expect,test} from "@playwright/test";
 import path from "node:path";
-import {signIn,overflow,watchCsp,apiFetch} from "./helpers";
+import {signIn,overflow,watchCsp,apiFetch, switchToEnglish } from "./helpers";
 
 const screens=process.env.PHASE5C_SCREEN_DIR;
 for(const locale of ["tr","en"] as const){
@@ -8,7 +8,7 @@ for(const locale of ["tr","en"] as const){
     const csp=watchCsp(page);
     await signIn(page,"admin","/sensors");
     if(locale==="en"){
-      await page.getByRole("button",{name:"English (EN)"}).click();
+      await switchToEnglish(page);
       await expect(page.getByTestId("operations-health")).toContainText("Remote ingestion disabled");
     }
     const sensorId=process.env.AGNOBET_PHASE5C_SENSOR_ID;
@@ -36,7 +36,7 @@ for(const locale of ["tr","en"] as const){
 for(const locale of ["tr","en"] as const){
 test(`phase5c unavailable dependencies and recovery remain explicit ${locale}`,async({page})=>{
   await signIn(page,"admin","/sensors");
-  if(locale==="en"){await page.getByRole("button",{name:"English (EN)"}).click();await expect(page.getByTestId("operations-health")).toContainText("Remote ingestion disabled");}
+  if(locale==="en"){await switchToEnglish(page);await expect(page.getByTestId("operations-health")).toContainText("Remote ingestion disabled");}
   const health=page.getByTestId("operations-health");
   await expect(health).toHaveAttribute("data-state","ready");
   const real=(await apiFetch(page,"/api/v1/admin/operations")).body as Record<string,unknown>;
@@ -68,7 +68,7 @@ test(`phase5c unavailable dependencies and recovery remain explicit ${locale}`,a
 
 test(`phase5c certificate warnings stay outside collapsed details ${locale}`,async({page})=>{
   await signIn(page,"admin","/sensors");
-  if(locale==="en"){await page.getByRole("button",{name:"English (EN)"}).click();await expect(page.getByTestId("operations-health")).toContainText("Remote ingestion disabled");}
+  if(locale==="en"){await switchToEnglish(page);await expect(page.getByTestId("operations-health")).toContainText("Remote ingestion disabled");}
   await page.locator('[data-mode="offline_pcap"]').getByTestId("sensor-name-link").first().click();
   const panel=page.getByTestId("sensor-operations");await expect(panel).toHaveAttribute("data-state","ready");
   const sensor=await page.evaluate(()=>location.pathname.split("/").pop());

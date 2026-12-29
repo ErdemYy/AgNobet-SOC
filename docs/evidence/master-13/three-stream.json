@@ -1,0 +1,206 @@
+{
+ "schema": "agnobet-three-stream-v1",
+ "verdict": "PASS",
+ "rows": [
+  {
+   "recording": "normal-1",
+   "model": "isolation-forest",
+   "state": "finished",
+   "scoredByTrial": 208,
+   "scoredBySidePath": 208,
+   "sameWindows": true,
+   "largestDifference": 4.988321267718199e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "normal-1",
+   "model": "autoencoder",
+   "state": "finished",
+   "scoredByTrial": 208,
+   "scoredBySidePath": 208,
+   "sameWindows": true,
+   "largestDifference": 4.995290514286932e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "normal-1",
+   "model": "lightgbm",
+   "state": "finished",
+   "scoredByTrial": 208,
+   "scoredBySidePath": 208,
+   "sameWindows": true,
+   "largestDifference": 4.980550510416681e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "normal-1",
+   "model": "median",
+   "state": "finished",
+   "scoredByTrial": 208,
+   "scoredBySidePath": 208,
+   "sameWindows": true,
+   "largestDifference": 4.925588261706082e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "normal-2",
+   "model": "isolation-forest",
+   "state": "finished",
+   "scoredByTrial": 125,
+   "scoredBySidePath": 125,
+   "sameWindows": true,
+   "largestDifference": 4.991775738316662e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "normal-2",
+   "model": "autoencoder",
+   "state": "finished",
+   "scoredByTrial": 125,
+   "scoredBySidePath": 125,
+   "sameWindows": true,
+   "largestDifference": 4.989117293741074e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "normal-2",
+   "model": "lightgbm",
+   "state": "finished",
+   "scoredByTrial": 125,
+   "scoredBySidePath": 125,
+   "sameWindows": true,
+   "largestDifference": 4.957567520669226e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "normal-2",
+   "model": "median",
+   "state": "finished",
+   "scoredByTrial": 125,
+   "scoredBySidePath": 125,
+   "sameWindows": true,
+   "largestDifference": 4.907412460841698e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-hide-and-seek",
+   "model": "isolation-forest",
+   "state": "finished",
+   "scoredByTrial": 251,
+   "scoredBySidePath": 251,
+   "sameWindows": true,
+   "largestDifference": 4.949583614077824e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-hide-and-seek",
+   "model": "autoencoder",
+   "state": "finished",
+   "scoredByTrial": 251,
+   "scoredBySidePath": 251,
+   "sameWindows": true,
+   "largestDifference": 4.963966041271473e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-hide-and-seek",
+   "model": "lightgbm",
+   "state": "finished",
+   "scoredByTrial": 251,
+   "scoredBySidePath": 251,
+   "sameWindows": true,
+   "largestDifference": 4.989148900680362e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-hide-and-seek",
+   "model": "median",
+   "state": "finished",
+   "scoredByTrial": 251,
+   "scoredBySidePath": 251,
+   "sameWindows": true,
+   "largestDifference": 4.965216913177528e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-hakai",
+   "model": "isolation-forest",
+   "state": "finished",
+   "scoredByTrial": 246,
+   "scoredBySidePath": 246,
+   "sameWindows": true,
+   "largestDifference": 4.941580960537983e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-hakai",
+   "model": "autoencoder",
+   "state": "finished",
+   "scoredByTrial": 246,
+   "scoredBySidePath": 246,
+   "sameWindows": true,
+   "largestDifference": 4.97258242582177e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-hakai",
+   "model": "lightgbm",
+   "state": "finished",
+   "scoredByTrial": 246,
+   "scoredBySidePath": 246,
+   "sameWindows": true,
+   "largestDifference": 4.977036492936904e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-hakai",
+   "model": "median",
+   "state": "finished",
+   "scoredByTrial": 246,
+   "scoredBySidePath": 246,
+   "sameWindows": true,
+   "largestDifference": 4.925588261706082e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-torii",
+   "model": "isolation-forest",
+   "state": "finished",
+   "scoredByTrial": 249,
+   "scoredBySidePath": 249,
+   "sameWindows": true,
+   "largestDifference": 4.982714542078881e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-torii",
+   "model": "autoencoder",
+   "state": "finished",
+   "scoredByTrial": 249,
+   "scoredBySidePath": 249,
+   "sameWindows": true,
+   "largestDifference": 4.996322310601986e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-torii",
+   "model": "lightgbm",
+   "state": "finished",
+   "scoredByTrial": 249,
+   "scoredBySidePath": 249,
+   "sameWindows": true,
+   "largestDifference": 4.975824465236478e-07,
+   "queueLoss": 0
+  },
+  {
+   "recording": "mixed-torii",
+   "model": "median",
+   "state": "finished",
+   "scoredByTrial": 249,
+   "scoredBySidePath": 249,
+   "sameWindows": true,
+   "largestDifference": 4.925588261706082e-07,
+   "queueLoss": 0
+  }
+ ]
+}

@@ -141,7 +141,7 @@ export function CommandCenterView({ locale, incidentHistory }: { locale: Locale;
     <Resource state={signals} t={t} onRetry={retry} skeleton="h-32" quiet={lost}>{() =>
       <ThreatList items={ranked.slice(0, 6)} reviewed={top?.id} t={t} locale={locale} selected={selected} onSelect={openSignal} empty={t.threats.empty} />}</Resource>
   </Panel>;
-  const traffic = <Panel title={t.traffic.title} testId="panel-traffic" className="cc-panel-traffic" demoLabel={L.demo} href="/live" linkLabel={L.modules.liveTraffic}
+  const traffic = <Panel title={t.traffic.title} testId="panel-traffic" className="cc-panel-traffic" demoLabel={L.demo} href="/live/traffic" linkLabel={L.modules.traffic}
         tools={<span className="cc-mono-muted">{snap ? fill(t.traffic.window, { n: snap.traffic.seriesSeconds }) : ""}</span>}>
         <div className="cc-panel-body">
           {liveActive ? <SeriesChart testId="chart-traffic" valueTestId={measure === "pps" ? "cc-pps" : "cc-bps"} locale={locale}
@@ -176,8 +176,7 @@ export function CommandCenterView({ locale, incidentHistory }: { locale: Locale;
         <p>{t.lead}</p>
       </div>
       <div className="cc-head-actions">
-        {/* The top bar hides its range selector on phones and tablets; the page offers it there instead. */}
-        <div className="cc-compact-only"><RangeSelect value={range} onChange={setRange} labels={L.range} /></div>
+        <RangeSelect value={range} onChange={setRange} labels={L.range} />
         <button type="button" className="cc-icon-button" onClick={retry} data-busy={refreshing} data-testid="cc-refresh"
           aria-label={refreshing ? t.refreshing : t.refresh} title={t.refresh}><Icon name="refresh" size={18} /></button>
       </div>
@@ -191,7 +190,7 @@ export function CommandCenterView({ locale, incidentHistory }: { locale: Locale;
     {live.state === "restricted" && <div className="cc-banner" data-tone="info"><Icon name="lock" size={20} /><strong>{t.monitor.restrictedTitle}</strong></div>}
 
     <section className="cc-status" aria-label={L.source.label} aria-live="polite">
-      {windowsLive() ? <StatusCell icon="sensor" label={t.kpi.capture} testId="kpi-sensors" href="/live#quality" loadingLabel={t.loading}
+      {windowsLive() ? <StatusCell icon="sensor" label={t.kpi.capture} testId="kpi-sensors" href="/live/traffic#quality" loadingLabel={t.loading}
         metric={snap ? { kind: "state", state: liveActive ? "running" : "idle", text: liveActive ? runtimeLabel(snap.runtime?.phase ?? "running", locale) : t.kpi.captureOff } : liveMetric(() => ({ kind: "loading" }))}
         note={liveActive && <><span className="block">{snap.session.captureSource && t.origins[snap.session.captureSource]}
             {snap.runtime?.sample?.lastDataAt && ` · ${t.kpi.lastData} ${new Date(snap.runtime.sample.lastDataAt).toLocaleTimeString(locale)}`}</span>
@@ -206,7 +205,7 @@ export function CommandCenterView({ locale, incidentHistory }: { locale: Locale;
       <StatusCell icon="clipboard" label={t.kpi.incidents} testId="kpi-incidents" note={scope} href={origin ? `/incidents?status=open&origin=${origin}` : "/incidents?status=open"} loadingLabel={t.loading}
         metric={origin ? apiMetric(scopedOpen, d => ({ kind: "value", value: n(d.total) }))
           : apiMetric(incSum, d => ({ kind: "value", value: n(d.open) }))} />
-      <StatusCell weight="secondary" icon="traffic" label={t.kpi.traffic} testId="kpi-throughput" href={windowsLive() ? "/live" : undefined} loadingLabel={t.loading}
+      <StatusCell weight="secondary" icon="traffic" label={t.kpi.traffic} testId="kpi-throughput" href={windowsLive() ? "/live/traffic" : undefined} loadingLabel={t.loading}
         metric={liveMetric(s => ({ kind: "value", value: n(Math.round(s.traffic.pps)), unit: t.kpi.trafficUnit }))}
         note={liveActive && !staleSample(snap) ? formatBits(snap.traffic.bps, locale) : undefined} />
       <StatusCell weight="secondary" icon="node" label={t.kpi.devices} testId="kpi-devices" loadingLabel={t.loading}

@@ -64,7 +64,7 @@ describe("states", () => {
   });
   it("a full queue is named", async () => {
     ui(() => json(200, { ...RUN, queue: { ...RUN.queue, full: true } }));
-    expect(await screen.findByTestId("shadow-queue-full")).toHaveTextContent("V1 etkilenmez");
+    expect(await screen.findByTestId("shadow-queue-full")).toHaveTextContent("Asıl izleme etkilenmez");
   });
 });
 

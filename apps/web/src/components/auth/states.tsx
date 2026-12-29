@@ -20,7 +20,8 @@ function StateCard({
 }) {
   return (
     <section role="alert" data-testid={testId} className="card-surface mx-auto max-w-2xl p-6 sm:p-8">
-      <h2 className="state-title" data-tone={tone}>{title}</h2>
+      {/* It stands in place of the page, so it carries the page's heading. */}
+      <h1 className="state-title" data-tone={tone}>{title}</h1>
       <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">{body}</p>
       <div className="mt-6">{children}</div>
     </section>

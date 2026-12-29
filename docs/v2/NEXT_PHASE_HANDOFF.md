@@ -17,7 +17,7 @@ Yerel dal `integration/v2`, çalışma alanı `%USERPROFILE%\Documents\AgNobet-I
 ## Önerilen sıra
 
 1. Ayrı test ortamında yalnız test anahtarları ve gerekli stream komutları için uygun Redis test hesabıyla API pytest koşusunu tekrarla. Geliştirme hesabının yetkilerini genişletme. Docker geri yükleme denemesini yalnız ayrıca izinli ve izole edilmiş ortamda, depo korumasına uygun şekilde çalıştır. Başarısızlık ve kapanış hatalarını ayrı izle.
-2. Boş profil ve DEMO matrisini *(görsel yerel arşivde)* ürün sahibiyle incele. Telefon başlıkları, yoğun listeler, tablet navigasyonu ve olay kanıt zincirini fiziksel hedeflerde doğrula. Görsel kabul açık.
+2. Boş profil ve DEMO matrisini (yalnız yerelde) ürün sahibiyle incele. Telefon başlıkları, yoğun listeler, tablet navigasyonu ve olay kanıt zincirini fiziksel hedeflerde doğrula. Görsel kabul açık.
 3. Windows paketini temiz bir ikinci Windows cihazında yeniden doğrula. Lisans envanteri, imzalama, farklı kullanıcı ve dizin izinleri, düşük kaynak koşulları ve yükseltme/geri dönüş ayrı dağıtım kontrolleridir.
 4. Gerçek ağ için ayrı izin, hedef ağ ve bağdaştırıcı kapsamı, süre, veri saklama sınırı ve durdurma prosedürü belirlenmeden yakalama yapma. İlk ölçümde örnek sürekliliği ve ölçülebilir kayıpları uygulama sayaçlarından ayrı doğrula.
 5. PAR-009A UDP yön çekimserliği, SYN tekrar sınıflaması, eşikler ve alarm kotası için kullanıcı kararını bekle. Kapsam ve bağımsız etiket olmadan yanlış alarm oranı yayımlama.

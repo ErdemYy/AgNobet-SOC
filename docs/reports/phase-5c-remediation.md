@@ -2,7 +2,7 @@
 
 ## Phase 5C-R3 ? 19 Kas?m 2026, g?ncel karar
 
-**Development Acceptance: BLOCKED. Production Readiness: NO-GO.** Bu b?l?m eski oturumlar?n durumlar?n? g?nceller; a?a??daki tarihsel kay?tlar korunur. [27 CVE k?k neden tablosu](phase-5cr-zeek-cve-analysis.md), [tam image/CVE/build/test envanteri](phase-5cr-r3-results.json), [PostgreSQL ve rotation runbook](phase-5cr-r3-operations-runbook.md).
+**Development Acceptance: BLOCKED. Production Readiness: NO-GO.** Bu b?l?m eski oturumlar?n durumlar?n? g?nceller; a?a??daki tarihsel kay?tlar korunur. [27 CVE k?k neden tablosu](phase-5cr-zeek-cve-analysis.md), tam image/CVE/build/test envanteri, [PostgreSQL ve rotation runbook](phase-5cr-r3-operations-runbook.md).
 
 Trivy0.69.3, pinned scanner `sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c`, ayn? DB Version2 / UpdatedAt2026-11-19 07:06:49 UTC ile **bu tur b?t?n a?a??daki image?ler yeniden tarand?**. Say?lar paket/advisory e?le?meleridir; Unique s?tunu yaln?z CVE-* kimliklerini b?t?n severity / HIGH+CRITICAL olarak sayar; CVE olmayan TEMP-* kay?tlar? hari?tir. HIGH/CRITICAL convert kap?s? de?i?medi; ignore/VEX/risk istisnas? yok.
 
@@ -30,7 +30,7 @@ Yeni **fiziksel cold-cluster recovery**: logical development DB+6 rol restore ed
 
 Development ba?lang??/sonu? **40 tablo hash?i /24 g?zlem /2 analiz /27 audit /2 PCAP hash?i /migration0011 ayn?**. Kullan?c? DB/volume?i yeniden olu?turulmad?; testler yeni label?l? izole volume?lerde, container?lar durdurulmu? ve kan?t/volume?ler korunmu? durumda. ?lgisiz projelere m?dahale yok.16 reporting/DB-boundary testi PASS; ?nceki ba?ar?lar yeni benzersiz say?ya eklenmedi. G?venlik kap?lar? ba?ar?s?z oldu?undan geni? final backend/frontend/E2E/engine regresyonu tekrarlanmad?. ?nceki Suricata/Redis/mTLS/frontend ba?ar?lar? tarihsel kan?tt?r, bu turun yeni testleri de?ildir.
 
-Git ba?lang?? main/79cc26c4262885b2e0171070c6e83d14624bcea8,35 modified/68 untracked, staging bo?. ?nceki ?al??ma korundu. Kabul commit?i, push/deploy, canl? rotation/upgrade veya Phase5D yok. Son Git say?lar? ve secret/integrity kontrolleri [makine raporunda](phase-5cr-r3-results.json).
+Git ba?lang?? main/79cc26c4262885b2e0171070c6e83d14624bcea8,35 modified/68 untracked, staging bo?. ?nceki ?al??ma korundu. Kabul commit?i, push/deploy, canl? rotation/upgrade veya Phase5D yok. Son Git say?lar? ve secret/integrity kontrolleri makine raporunda.
 
 ---
 
@@ -41,7 +41,7 @@ Node-free9.0.1 build yeniden başlatılmadan tamamlandı. OCI index
 `sha256:26778a6c0f8d036597f65d9519ae75a06463ed2330aa59f804c437eed44448b0`.
 Trivy0.69.3/aynı DB snapshot: **0 CRITICAL/104 HIGH/121 MEDIUM/86 LOW/10 UNKNOWN**,
 gate exit=1. HIGH kayıtları 27 ayrı CVE; tam CVE/paket/sürüm/SBOM hash'leri
-[nihai kanıtta](phase-5cr-continuation2.json). Node/JavaScript yok, version/ldd,
+nihai kanıtta. Node/JavaScript yok, version/ldd,
 gerçek PCAP/JSON/11 olay, attribute/semantik/zaman/source hash ve izolasyon PASS.
 İlk sıralı karşılaştırma farklı log sırası nedeniyle FAIL; olay çokluk kümesi
 ve bütün karşılaştırılan alanlar eşit. Aday güvenlik kapısını geçmediği için
@@ -55,7 +55,7 @@ API/PG0-bulgu adayları ve mantıksal klon/rollback sonuçları korunur.
 ## Continuation 2 — 19 Kasım 2026 güncellemesi
 
 **BLOCKED / production NO-GO** sürer. Önceki kayıtlar aşağıda korunur.
-[Yeni digest, paket/CVE listeleri, SBOM hash'leri ve klon veri kanıtı](phase-5cr-continuation2.json),
+Yeni digest, paket/CVE listeleri, SBOM hash'leri ve klon veri kanıtı,
 [ayrıntılı devam kaydı](phase-5cr-resume.md).
 
 API `sha256:c3cccf078e81809bcdfc927b5826c50844db1d446df3336e73ab46e6ea380358`
@@ -219,7 +219,7 @@ test job'u da aynı engine recipe/etiketlerini build eder. GitHub koşusu yapıl
 Başlangıç/base digest'leri, scanner artifact/config ID'leri, 84 API / 45 PG /
 106 Zeek / 193 Suricata / 22 Redis package kaydı, bütün sürümler, CVSS,
 fixed-version, vendor advisory ve hash'ler
-[makine envanterinde](phase-5cr-image-findings.json). Direct Python/JS bağımlılık
+makine envanterinde. Direct Python/JS bağımlılık
 beyanları `pyproject.toml`/`package.json`, transitif çözüm `uv.lock`/`pnpm-lock.yaml`
 ve CycloneDX SBOM'lardadır. Ham JSON, CycloneDX ve build logları yalnız
 SID/SYSTEM korumalı `data/phase5cr/20261119/` altında tutulur; kamuya açık
@@ -307,8 +307,8 @@ güvenli sayılmaz. Python pip-audit 2.10.1, 66 kilitli pakette 0 bilinen açık
 
 ## Gerçek test sonuçları
 
-[Makine özeti](phase-5cr-test-results.json), [ilk seçili backend koşusu](phase-5cr-regression.xml),
-[hedefli düzeltme tekrarı](phase-5cr-targeted.xml), [gerçek engines](phase-5cr-engines.xml).
+Makine özeti, ilk seçili backend koşusu,
+hedefli düzeltme tekrarı, gerçek engines.
 
 | Kontrol | Nihai durum | Kanıt / sınır |
 |---|---|---|
@@ -349,7 +349,7 @@ Bu kayıtlar silinmedi veya ürün hatası olmamasına rağmen başarılı sayı
 
 ## Veri, audit ve dosya bütünlüğü
 
-[Önce/sonra bütün tablo hash'leri](phase-5cr-data-integrity.json): **40/40 eşit**,
+Önce/sonra bütün tablo hash'leri: **40/40 eşit**,
 **24 gözlem / 2 analysis run / 27 audit** değişmedi; duplicate/veri kaybı yok.
 Salt okunur snapshot ve checkpoint kullanıldı; migration `0011`, doğrulanmamış
 foreign key 0. Audit SHA-256:
@@ -380,7 +380,7 @@ UTF-8/UTF-16 LE/BE bilinen credential taraması, UTF-16 BOM'lu rapor redaksiyonu
 ve PEM marker taraması eklenmiştir. XML failure sayıları korunur; gerçek ilk
 2 failure redakte XML'de hâlâ 2'dir. Reachable/reflog **1.171 Git blob** ve bu
 turun **71 özel log/XML** dosyasında bilinen runtime secret eşleşmesi yoktur.
-Son working-tree taraması [ayrı kanıtta](phase-5cr-secret-scan.json).
+Son working-tree taraması ayrı kanıtta.
 Bilinmeyen tarihsel parolalar veya unreachable/pruned Git nesneleri için
 eksiksiz garanti verilmez. CI artifact upload/deploy yapılmadı; image build
 context'ine env veya secret kaynağı konmadı. Özel DB dump/config/key/ham rapor

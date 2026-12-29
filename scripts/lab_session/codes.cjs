@@ -4,12 +4,12 @@
 const assert=require('assert/strict'),fs=require('fs'),path=require('path'),{setTimeout:delay}=require('timers/promises');
 const {chromium}=require(require.resolve('@playwright/test',{paths:[path.resolve(__dirname,'../../apps/web')]}));
 const origin='http://127.0.0.1:47631',out=process.argv[2],server=c=>process.stdout.write(`SERVER ${c}\n`);
-const PAGES=['/command-center','/live','/demo','/model-lab','/ml','/orbital','/sensors','/incidents','/detections','/telemetry','/intelligence','/overview','/admin/users','/admin/audit','/admin/tablet','/welcome','/no-such-page'];
+const PAGES=['/command-center','/live','/live/traffic','/live/lab','/devices','/threats','/demo','/model-lab','/ml','/orbital','/sensors','/incidents','/detections','/telemetry','/intelligence','/overview','/admin/users','/admin/audit','/admin/tablet','/welcome','/no-such-page'];
 const report={pages:0,found:{},intended:{},errors:[],external:0};
 // Runs in the page: visible words, headings, accessible names, titles and placeholders with a snake_case code.
 const look=()=>{const code=/(?<![\w/.-])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![\w/.-]*\.[a-z]{2,4}\b)/g,hits=[];
   const add=(e,kind,text)=>{for(const m of text.match(code)??[]){
-    const own=e.closest('code,[data-testid=ids-alert-fingerprint]')?'code element':e.closest('.font-mono')?'mono identity':null;
+    const own=e.closest('code,[data-testid=ids-alert-fingerprint]')?'code element':e.closest('.font-mono,.ak-code')?'mono identity':null;
     const at=e.closest('[data-testid]')?.dataset.testid??e.closest('section')?.id??e.tagName.toLowerCase();hits.push({code:m,kind,at,own:kind==='text'?own:null})}};
   const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   for(let n;(n=walk.nextNode());){const e=n.parentElement;if(!e||e.closest('script,style,noscript')||!e.checkVisibility?.({visibilityProperty:true}))continue;add(e,'text',n.data)}
@@ -30,12 +30,12 @@ async function main(){
       report.pages++;
       for(const h of await page.evaluate(look)){const box=h.own?report.intended:report.found,key=`${h.code} · ${h.kind} · ${h.at}`;(box[key]??=new Set()).add(`${state} ${role} ${lang} ${u}`)}}}}))};
   await sweep('idle');
-  server('normal');await delay(4000);await sweep('running',['/command-center','/live','/sensors','/overview']);
-  server('signal');await delay(4000);await sweep('signal',['/command-center','/live','/incidents','/detections','/ml','/demo']);
+  server('normal');await delay(4000);await sweep('running',['/command-center','/live','/live/traffic','/devices','/sensors','/overview']);
+  server('signal');await delay(4000);await sweep('signal',['/command-center','/live','/threats','/incidents','/detections','/ml','/demo']);
   // One incident and its evidence, opened as a user would.
   for(const {ctx,page} of Object.values(roles)){const list=await(await ctx.request.get(origin+'/api/v1/incidents')).json(),id=(list.items??[])[0]?.id;
     if(id){await page.goto(origin+'/incidents/'+encodeURIComponent(id));await delay(2000);for(const h of await page.evaluate(look)){const box=h.own?report.intended:report.found;(box[`${h.code} · ${h.kind} · ${h.at}`]??=new Set()).add('incident detail')}report.incident='seen'}}
-  server('stop');await delay(3000);await sweep('stopped',['/command-center','/live']);
+  server('stop');await delay(3000);await sweep('stopped',['/command-center','/live','/live/traffic']);
   assert.deepEqual([report.external,report.errors],[0,[]]);assert.deepEqual(Object.keys(report.found),[]);
   const {ctx}=roles.admin,csrf=(await(await ctx.request.get(origin+'/api/v1/auth/session')).json()).csrf_token;
   await ctx.request.post(origin+'/api/v1/windows/shutdown',{data:{},headers:{Origin:origin,'X-CSRF-Token':csrf}});await browser.close()}

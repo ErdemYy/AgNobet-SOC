@@ -1,0 +1,143 @@
+import type { Phase } from "@/lib/lesson";
+import type { Locale } from "./config";
+
+/** Several models under one time axis, live or recorded. */
+const rowsTr = {
+  time: "Ölçüm anı", pick: "Ölçüm anını seç", hint: "Bir ana dokunun; o andaki bütün değerler burada yazar.", noneYet: "Henüz ölçüm yok", nothing: "paket yok", rulesUnknown: "Kuralların uyarıları okunamadı.",
+  reading: "Her modelin ölçeği ayrıdır, puanlar birbiriyle karşılaştırılmaz. Kesikli çizgi o modelin eşiğidir. Taralı yerde puan yoktur, çizginin koptuğu yerde hiç paket geçmemiştir.",
+  readingPlain: "Çizginin koptuğu yerde hiç paket geçmemiştir.",
+  laid: "Dikey çizgide yapay karışımın zararlı trafiği başlar.",
+  reasons: { suspended_too_slow: "Model yavaş kaldığı için durduruldu.", suspended_after_errors: "Model hata verdiği için durduruldu.", worker_error: "Model bu ölçümde hata verdi.", permission_ended: "Kullanım süresi bitti." } as Record<string, string>,
+};
+const rowsEn: typeof rowsTr = {
+  time: "Time measured", pick: "Choose a moment", hint: "Touch a moment to read every value of it here.", noneYet: "Nothing measured yet", nothing: "no packet", rulesUnknown: "The alerts of the rules could not be read.",
+  reading: "Every model has its own scale; the scores are not compared with each other. The dashed line is that model's threshold. A shaded place has no score; where the line breaks, no packet passed.",
+  readingPlain: "Where the line breaks, no packet passed.",
+  laid: "The malicious traffic of the artificial mixture begins at the vertical line.",
+  reasons: { suspended_too_slow: "The model was too slow and was stopped.", suspended_after_errors: "The model failed and was stopped.", worker_error: "The model failed at this measurement.", permission_ended: "Its time of use is over." },
+};
+export const rowTexts: Record<Locale, typeof rowsTr> = { tr: rowsTr, en: rowsEn };
+
+/** MASTER-15: the lesson demonstration of the live traffic. */
+const tr = {
+  tab: "Deneysel canlı analiz", header: "Deneysel canlı analiz · Modeller alarm üretmez",
+  what: "Bu bilgisayarın o anki trafiğini 10 saniyelik ölçümlerle gösterir. Uyarıları yalnız sekiz kural üretir; buradaki hiçbir değer uyarıya, olaya veya bildirime dönüşmez.",
+  source: "Kaynak", sources: { live: "bu bilgisayarın canlı trafiği", lab_live: "güvenli test ağının trafiği" } as Record<string, string>, otherSource: "canlı izleme oturumu",
+  left: "Kalan süre", updated: "Son güncelleme", measuredCount: "Ölçüm", delay: "Gecikme", rowFacts: "{all} ölçümün {n} tanesinde puan var", stop: "Durdur", stopFailed: "Durdurulamadı. Yeniden deneyin veya izlemeyi durdurun.",
+  loading: "Okunuyor…", unreadable: "Gösterimin durumu okunamadı.", reload: "Yeniden oku", lost: "Bağlantı kesildi. Aşağıdaki değerler {time} anına ait, şu anı göstermez.",
+  elsewhere: "Gösterim başka bir yönetici oturumunda açık. Puanlar yalnız onu açan oturumda görünür.",
+  starting: "Hazırlanıyor. İlk ölçüm yaklaşık 15 saniye sonra gelir.",
+  chart: "Aynı zaman ekseninde ölçümler", traffic: "Trafik", trafficState: "saniyedeki paket", address: "İzlenen adres", addressOf: "{n}. adres · IPv{v}",
+  phases: {
+    waiting: "İlk ölçüm bekleniyor", warming: "Isınıyor: ilk puan yaklaşık iki dakika sonra gelir", current: "Canlı", missing: "Son ölçümde puan yok", late: "Veri gecikiyor: 30 saniyedir yeni ölçüm yok", failed: "Model durduruldu",
+  } as Record<Phase, string>,
+  over: "Canlı · eşiğin üstünde", under: "Canlı · eşiğin altında", unavailable: "Canlı kullanılamaz", ready: "Kullanıma hazır",
+  why: {
+    not_permitted: "Projenin yazılı kuralı bu modelin canlı trafikte puan göstermesine izin vermiyor: kabul edilmedi ve başka bir ağda öğrendi.",
+    model_expired: "Bu gösterim için verilen izin bitti.", not_prepared: "Model dosyası bu bilgisayarda yok.", file_changed: "Model dosyası beklenen dosya değil; açılmadı.",
+  } as Record<string, string>, otherWhy: "Model dosyası güvenle açılamadı.",
+  tryIt: "Kayıtlı veride dene",
+  home: { one_office_computer: "Kayıttaki bir ofis bilgisayarının normal gününü öğrendi. Bu bilgisayarın normalini bilmez.", five_office_computers: "Beş ofis bilgisayarının temiz trafiğini ve etiketli zararlı trafiği öğrendi. Bu bilgisayarı tanımaz." } as Record<string, string>,
+  asks: { distance: "Puan yükseldikçe trafik öğrendiği normale daha az benzer.", likeness: "Puan yükseldikçe trafik eğitimdeki zararlı trafiğe daha çok benzer." },
+  threshold: "Eşik, eğitim gününde puanların yalnız %1'inin geçtiği değerdir. Puan saldırı olasılığı veya yüzde değildir.",
+  now: "Son bir dakika",
+  saw: { distance: "{names} olağandan farklı bir hareket gördü.", likeness: "{names} eğitimindeki zararlı trafiğe benzeyen bir hareket gördü." },
+  noneOver: "Puan veren modellerin hiçbiri eşiğini aşmadı. Bu, trafiğin güvenli olduğunu göstermez.", noModel: "Canlı puan yok, çünkü izinli model yok. Aşağıda yalnız ölçülen trafik görünür.", noScore: "Bu aralıkta puan yok.",
+  rulesQuiet: "Bu aralıkta kurallar alarm üretmedi.", rulesSpoke: "Bu aralıkta kurallar da alarm üretti: {names}.", rulesOnly: "Bu aralıkta kurallar alarm üretti: {names}.", rulesUnknown: "Bu aralıktaki kural uyarıları okunamadı.",
+  rules: "Kural uyarıları", rulesNone: "Gösterim başladığından beri kurallar alarm üretmedi.", rulesNote: "Bunları modeller değil, sekiz kural üretir.",
+  measured: "Ölçülen trafik özellikleri", measuredCols: ["Ölçüm", "Son 10 saniye", "Bu gösterimde olağan"], differs: "belirgin farklı",
+  changedNone: "Son ölçüm, bu gösterimin önceki ölçümlerinden belirgin biçimde farklı değil.", changedSome: "Önceki ölçümlerden en çok ayrılanlar işaretli.", changedWait: "Olağan değer için en az yedi ölçüm gerekir.",
+  changedNote: "Modeller bunlarla birlikte toplam 22 ölçüm kullanır. İşaretli bir fark, puanın nedeni olarak okunmaz.",
+  compare: "Karşılaştırma", compareModels: "Modeller birbirleriyle", modelCols: ["Model", "Puan", "Eşiğin üstünde", "Yalnız bu model", "Bir kural uyarısıyla aynı anda"],
+  together: "Modellerin hepsinin puan verdiği {all} ölçüm: {none} ölçümde hepsi eşiğin altında, {over} ölçümde hepsi üstünde, {mixed} ölçümde ayrıldılar.", togetherNone: "Modellerin hepsinin puan verdiği bir ölçüm henüz yok.",
+  compareRules: "Modeller sekiz kuralla", ruleCols: ["Kural", "Uyarı"], notJudged: "puan yoktu",
+  ruleReading: "Model sütunları, kural uyardığında o modelin eşiğinin üstünde olup olmadığını sayar. “2 / 3”: puanı olan üç uyarının ikisinde üstteydi.",
+  compareNote: "Aynı anda olmaları birinin diğerini doğruladığını göstermez. Bu sayılar başarı veya saldırı yakalama oranı değildir.",
+  check: "Kısa doğrulama", checkDone: "{n} / {all} tamam", checkCols: ["Denetim", "Ölçülen", "Sonuç"], checkStates: { ok: "Tamam", waiting: "Bekleniyor", failed: "Tutmadı", unknown: "Ölçülemedi" },
+  checks: { source: "Kaynak gerçek ağ", scores: "{model}: yeterli puan", delay: "Sonuç gecikmesi, en yavaş %5", queue: "Analize alınamayan paket", memory: "En yüksek bellek", cpu: "İşlemci kullanımı", driver: "Yakalamada kaybolan paket" } as Record<string, string>, otherCheck: "Diğer denetim",
+  cores: "{n} çekirdek", ofLimit: "{value} (en çok {limit})", yes: "Evet", no: "Hayır, test trafiği",
+  checkNote: "Bu denetim modellerin canlı trafikte çalışıp çalışmadığını gösterir, doğru karar verip vermediğini göstermez. Yakalama kaybı, bütün izleme oturumu için, izleme kendi süresiyle bitince gelir. İzlemeyi elle durdurursanız ölçülemez.",
+  until: "Üç modele yalnız bu gösterim için izin verildi. İzin {date} tarihinde kendiliğinden biter. Modeller kabul edilmiş değildir.",
+  models: "Modeller", open: "Başlat", openTraffic: "Yalnız canlı ölçümü başlat", duration: "Süre", minutes: "{n} dakika",
+  agree: "Bunun deneme olduğunu, saldırı tespiti olmadığını ve hiçbir değerin kaydedilmeyeceğini anladım.", trafficOnly: "İzinli model olmadığı için gösterimde puan çizilmez; yalnız canlı trafik ölçülür.",
+  notStarted: "İzlemeyi başlatmaz ve durdurmaz. Süre dolunca, izleme bitince veya oturum kapanınca kendiliğinden kapanır ve değerler silinir.",
+  may: {
+    monitoring_not_running: "Önce izlemeyi başlatın.", monitoring_ends_soon: "İzleme oturumunun bitmesine üç dakikadan az kaldı. Yeni bir izleme başlatın.",
+    other_analysis_open: "Başka bir canlı deneme analizi açık. Önce onu kapatın.", model_expired: "Bir modelin kullanım süresi bitmek üzere.",
+  } as Record<string, string>, otherMay: "Gösterim şu an başlatılamıyor.", toMonitoring: "Canlı izlemeyi aç", toOther: "Doğrulama durumunu aç",
+  errors: { lesson_open: "Gösterim zaten açık.", resource_pressure: "Yeterli boş bellek yok. Başka programları kapatıp yeniden deneyin.", closing: "Uygulama kapanıyor." } as Record<string, string>, otherError: "Başlatılamadı. Yeniden deneyin.",
+  ended: {
+    stopped: "Siz durdurdunuz.", time_ended: "Süresi dolduğu için kapandı.", sign_in_ended: "Oturum bittiği için kapandı.", monitoring_ended: "İzleme bittiği için kapandı.", network_changed: "Ağ veya bağdaştırıcı değiştiği için kapandı.",
+    model_expired: "Bir modelin kullanım süresi dolduğu için kapandı.", processor_failed: "Deneysel analiz hata verdiği için kapandı. İzleme ve kurallar bundan etkilenmedi.", resource_pressure: "Bellek azaldığı için kapandı. İzleme ve kurallar bundan etkilenmedi.", closing: "Uygulama kapanırken kapandı.",
+  } as Record<string, string>, otherEnd: "Gösterim kapandı.",
+  lastTitle: "Son gösterim", lastSum: "{minutes} dakikada {windows} ölçüm tamamlandı. Değerler silindi, yalnız sayılar kaldı.", lastModel: "{n} puan", enough: "yeterli gözlem", notEnough: "yetersiz gözlem", least: "Yeterli sayılması için bir modelin en az {n} puan üretmesi gerekir.",
+  lastNone: "Hiçbir model çalışmadı; yalnız trafik ölçüldü.",
+  detail: "Ayrıntılar",
+  facts: {
+    windows: "Tamamlanan ölçüm", packets: "Ölçülen paket", delay: "Sonuç gecikmesi, orta / en yavaş %5", each: "Bir ölçümün hesabı, orta / en yavaş %5", skipped: "Atlanan ölçüm aralığı", quiet: "Paket geçmeyen aralık", lost: "Analize alınamayan paket",
+    driver: "Yakalamada kaybolan paket", queue: "Bekleyen / en çok bekleyen", memory: "En yüksek bellek", cpu: "İşlemci süresi",
+  }, unknown: "Şu an ölçülemiyor", driverNote: "Yakalama sürücüsü kaybı, izleme kendi süresiyle bitince bildirir. Sayı o zaman bu sayfada, Son gösterim bölümünde yazar.",
+  limits: "Yalnız paket başlıkları ölçülür, içerik okunmaz. Adres ve site adı gösterilmez. Puanlar ve ölçümler bellekte tutulur, dosyaya yazılmaz.",
+};
+const en: typeof tr = {
+  tab: "Experimental live analysis", header: "Experimental live analysis · The models raise no alarm",
+  what: "Shows the traffic of this computer as it is now, in measurements of 10 seconds. Only the eight rules raise alerts; no value here becomes an alert, an incident or a notification.",
+  source: "Source", sources: { live: "live traffic of this computer", lab_live: "traffic of the safe test network" }, otherSource: "the live monitoring session",
+  left: "Time left", updated: "Last update", measuredCount: "Measurements", delay: "Delay", rowFacts: "A score in {n} of {all} measurements", stop: "Stop", stopFailed: "It could not be stopped. Try again or stop monitoring.",
+  loading: "Reading…", unreadable: "The state of the demonstration could not be read.", reload: "Read again", lost: "The connection was lost. The values below are of {time} and do not show the present.",
+  elsewhere: "The demonstration is open in another administrator's sign-in. Only the sign-in that opened it sees the scores.",
+  starting: "Getting ready. The first measurement comes after about 15 seconds.",
+  chart: "Measurements on one time axis", traffic: "Traffic", trafficState: "packets per second", address: "Monitored address", addressOf: "Address {n} · IPv{v}",
+  phases: {
+    waiting: "Waiting for the first measurement", warming: "Warming up: the first score comes after about two minutes", current: "Live", missing: "No score for the last measurement", late: "The data is late: no new measurement for 30 seconds", failed: "The model was stopped",
+  },
+  over: "Live · above the threshold", under: "Live · below the threshold", unavailable: "Not available live", ready: "Ready",
+  why: {
+    not_permitted: "The written rule of the project does not let this model show scores on live traffic: it was not accepted, and it learned on another network.",
+    model_expired: "The permission given for this demonstration has ended.", not_prepared: "The model file is not on this computer.", file_changed: "The model file is not the expected one; it was not opened.",
+  }, otherWhy: "The model file could not be opened safely.",
+  tryIt: "Try it on a recording",
+  home: { one_office_computer: "Learned the normal day of one office computer in a recording. It does not know what is normal for this computer.", five_office_computers: "Learned clean traffic of five office computers and labelled malicious traffic. It does not know this computer." },
+  asks: { distance: "The higher the score, the less the traffic is like the normal it learned.", likeness: "The higher the score, the more the traffic is like the malicious traffic of its training." },
+  threshold: "The threshold is the value that only 1% of the scores passed on the training day. The score is neither the chance of an attack nor a percentage.",
+  now: "The last minute",
+  saw: { distance: "{names} saw activity that differs from the usual.", likeness: "{names} saw activity like the malicious traffic of its training." },
+  noneOver: "None of the models with a score passed its threshold. This does not show that the traffic is safe.", noModel: "There is no live score, because no model is permitted. Only the measured traffic is shown below.", noScore: "There is no score for this time.",
+  rulesQuiet: "The rules raised no alarm in this time.", rulesSpoke: "The rules raised an alarm in this time too: {names}.", rulesOnly: "The rules raised an alarm in this time: {names}.", rulesUnknown: "The alerts of the rules in this time could not be read.",
+  rules: "Alerts of the rules", rulesNone: "The rules have raised no alarm since the demonstration began.", rulesNote: "These come from the eight rules, not from the models.",
+  measured: "Measured features of the traffic", measuredCols: ["Measurement", "Last 10 seconds", "Usual in this demonstration"], differs: "clearly different",
+  changedNone: "The last measurement does not clearly differ from the earlier ones of this demonstration.", changedSome: "Those that differ most from the earlier measurements are marked.", changedWait: "At least seven measurements are needed for a usual value.",
+  changedNote: "The models use 22 measurements, these among them. A marked difference is not the reason of a score.",
+  compare: "Comparison", compareModels: "The models with each other", modelCols: ["Model", "Scores", "Above threshold", "This model alone", "Beside an alert of a rule"],
+  together: "{all} measurements with a score of every model: all below the threshold in {none}, all above it in {over}, divided in {mixed}.", togetherNone: "There is no measurement yet with a score of every model.",
+  compareRules: "The models with the eight rules", ruleCols: ["Rule", "Alerts"], notJudged: "no score then",
+  ruleReading: "The columns of the models count whether the model was above its threshold when the rule raised an alert. “2 / 3”: above it in two of three alerts that had a score beside them.",
+  compareNote: "That they come at the same time does not show that one confirms the other. These numbers are neither a success rate nor a rate of attacks caught.",
+  check: "Short check", checkDone: "{n} / {all} done", checkCols: ["Check", "Measured", "Result"], checkStates: { ok: "Done", waiting: "Waiting", failed: "Not met", unknown: "Not measured" },
+  checks: { source: "The source is a real network", scores: "{model}: enough scores", delay: "Result delay, slowest 5%", queue: "Packets the analysis could not take", memory: "Highest memory", cpu: "Processor use", driver: "Packets lost by the capture" }, otherCheck: "Another check",
+  cores: "{n} cores", ofLimit: "{value} (at most {limit})", yes: "Yes", no: "No, test traffic",
+  checkNote: "This shows whether the models work on live traffic, not whether they are right. The loss of the capture is told for the whole monitoring session, when monitoring ends with its own time. It cannot be measured if you stop monitoring by hand.",
+  until: "The three models are permitted for this demonstration only. The permission ends by itself on {date}. The models are not accepted ones.",
+  models: "Models", open: "Start", openTraffic: "Start the live measurement only", duration: "Length", minutes: "{n} minutes",
+  agree: "I understand that this is an experiment, that it does not detect attacks and that no value is stored.", trafficOnly: "No model is permitted, so no score is drawn; only the live traffic is measured.",
+  notStarted: "It neither starts nor stops monitoring. It closes by itself when the time, the monitoring or the sign-in ends, and the values are deleted.",
+  may: {
+    monitoring_not_running: "Start monitoring first.", monitoring_ends_soon: "The monitoring session ends in less than three minutes. Start a new one.",
+    other_analysis_open: "Another live trial analysis is switched on. Switch it off first.", model_expired: "The time of use of a model is about to end.",
+  }, otherMay: "The demonstration cannot be started now.", toMonitoring: "Open live monitoring", toOther: "Open the validation state",
+  errors: { lesson_open: "The demonstration is already open.", resource_pressure: "There is not enough free memory. Close other programs and try again.", closing: "The application is closing." }, otherError: "It could not be started. Try again.",
+  ended: {
+    stopped: "You stopped it.", time_ended: "It closed because its time was over.", sign_in_ended: "It closed because the sign-in ended.", monitoring_ended: "It closed because monitoring ended.", network_changed: "It closed because the network or the adapter changed.",
+    model_expired: "It closed because the time of use of a model was over.", processor_failed: "It closed because the experimental analysis failed. Monitoring and the rules were not affected.", resource_pressure: "It closed because memory ran low. Monitoring and the rules were not affected.", closing: "It closed with the application.",
+  }, otherEnd: "The demonstration has closed.",
+  lastTitle: "Last demonstration", lastSum: "{windows} measurements were completed in {minutes} minutes. The values are deleted; only the counts remain.", lastModel: "{n} scores", enough: "enough to observe", notEnough: "too little to observe", least: "It counts as enough when a model has given at least {n} scores.",
+  lastNone: "No model ran; only the traffic was measured.",
+  detail: "Details",
+  facts: {
+    windows: "Completed measurements", packets: "Packets measured", delay: "Result delay, median / slowest 5%", each: "Time for one measurement, median / slowest 5%", skipped: "Intervals skipped", quiet: "Intervals without a packet", lost: "Packets the analysis could not take",
+    driver: "Packets lost by the capture", queue: "Waiting / most waiting", memory: "Highest memory", cpu: "Processor time",
+  }, unknown: "Cannot be measured now", driverNote: "The capture driver reports its loss when monitoring ends with its own time. The number is then shown on this page, under Last demonstration.",
+  limits: "Only packet headers are measured; contents are not read. No address or site name is shown. Scores and measurements are kept in memory and are not written to a file.",
+};
+export type LessonText = typeof tr;
+export const lessonTexts: Record<Locale, LessonText> = { tr, en };

@@ -13,16 +13,16 @@ const refreshHint = (prefix: string) => process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_
 export const intelTr = {
   intelligence: {
     unknownValue: "Tanımlanmamış değer",
-    metaTitle: "Tehdit istihbaratı",
+    metaTitle: "Bilinen tehditler",
     metaDescription:
       "Genel tehdit kaynaklarından gelen göstergeler, ağ gözlemleriyle eşleşmeler ve CISA KEV zafiyet kataloğu: sağlayıcı, lisans ve köken bilgisiyle.",
-    title: "Tehdit istihbaratı merkezi",
+    title: "Bilinen tehditler",
     lead: "Genel tehdit kaynaklarındaki göstergeler ve bunların ağ gözlemlerinizle eşleşmeleri. Her kayıt sağlayıcısını, lisansını ve gözlem kaynağını taşır.",
     notProof:
       "Bir eşleşme itibar bağlamıdır; doğrulanmış bir ele geçirilme değildir. Listelenen bir gösterge eski, paylaşılan (NAT, CDN, bulut) ya da hatalı olabilir. AğNöbet hiçbir şeyi engellemez; yalnızca gözlemleri ve analist kararlarını kaydeder.",
     labNote:
-      "Laboratuvar sağlayıcıları ve eşleşmeleri sentetik test verisidir; gerçek dünya tespit başarısının kanıtı değildir.",
-    labBadge: "Laboratuvar / sentetik",
+      "Deneme sağlayıcıları ve eşleşmeleri sentetik test verisidir; gerçek dünya tespit başarısının kanıtı değildir.",
+    labBadge: "Deneme / sentetik",
     notMatchable: "Eşleştirilemez",
     none: "—",
     never: "hiç",
@@ -53,7 +53,7 @@ export const intelTr = {
       threatfox: "IOC akışı",
       otx: "Topluluk pulse'ları",
       kev: "Zafiyet kataloğu",
-      lab_fixture: "Laboratuvar verisi (sentetik)",
+      lab_fixture: "Deneme verisi (sentetik)",
     },
     providerStatus: {
       unconfigured: "Yapılandırılmamış",
@@ -241,7 +241,7 @@ export const intelTr = {
       methodNotes: {
         exact: "Gözlenen değer göstergeyle birebir aynı.",
         subdomain: "Gözlenen ad, göstergenin bir alt alanı; sağlayıcı alt alan anlamı tanımlıyor. Birebir eşleşme değildir.",
-        network: "Gözlenen adres, göstergenin CIDR aralığı içinde. Birebir eşleşme değildir.",
+        network: "Görülen adres, göstergenin CIDR aralığı içinde. Birebir eşleşme değildir.",
       },
       status: { active: "Etkin", withdrawn: "Geri çekildi" },
       withdrawnAt: "Geri çekilme: {when}",
@@ -252,7 +252,7 @@ export const intelTr = {
       logLine: "{file}:{line}",
       sha: "sha256 {hash}",
       run: "Çalıştırma {pcap}",
-      sensor: "Sensör {name}",
+      sensor: "Veri kaynağı {name}",
       flow: "{src} → {dst}",
       providers: "Sağlayıcılar",
       signalNone: "yok",
@@ -329,7 +329,7 @@ export const intelTr = {
       malformed_response: "Sunucudan beklenmeyen bir yanıt geldi.",
       not_found: "Kayıt bulunamadı ya da görüntüleme yetkiniz yok.",
       intelligence_unavailable: "İstihbarat verisine şu an ulaşılamıyor.",
-      telemetry_disabled: "Bu ortamda telemetri erişimi kapalı.",
+      telemetry_disabled: "Bu ortamda ağ kayıtlarına erişim kapalı.",
       local_access_only: "İstihbarat verisine yalnızca yerel olarak erişilebilir.",
       invalid_time_range: "Başlangıç, bitişten sonra olamaz.",
       validation_error: "Gönderilen değerler geçersiz.",

@@ -1,5 +1,6 @@
 """AI-03. What the shadow path may ask for an opinion: one frozen research rule and digest-pinned
-tree models.
+models: trees that vote on a class, or (MASTER-07, MASTER-13) a measure of deviation from the
+usual level.
 
 An evaluator reads one v2 feature window and returns an opinion or a reasoned abstention. It has no
 access to packets, addresses, alerts or the network. A tree model is a table of numbers in JSON, so
@@ -11,10 +12,13 @@ import hashlib
 import json
 import math
 import struct
+from datetime import UTC, datetime
 from pathlib import Path
 
-# File name -> {"sha256", "id", "version", "task", "role": "shadow", "approval"}. Reviewed source,
-# not configuration.
+import ai_deviation as deviation
+
+# File name -> {"sha256", "id", "version", "task", "role": "shadow", "approval"} and, where the
+# approval ends by itself, "notAfter". Reviewed source, not configuration.
 PINNED_MODELS = {}
 MODEL_SCHEMA = "agnobet-tree-table-v1"
 MAX_MODEL_BYTES, MAX_TREES, MAX_NODES = 32 * 1024 * 1024, 2_000, 400_000
@@ -31,14 +35,15 @@ def quality_problem(vector):
     return next((f for f in INVALID if f in flags), None)
 
 
-def opinion(state, *, reason=None, score=None, threshold=None, values=None):
-    return {
+def opinion(state, *, reason=None, score=None, threshold=None, values=None, contributions=None):
+    out = {
         "state": state,
         "reason": reason,
         "score": score,
         "threshold": threshold,
         "values": values,
     }
+    return out if contributions is None else out | {"contributions": contributions}
 
 
 class SpreadRule:
@@ -168,18 +173,135 @@ class TreeTable:
         )
 
 
+class DeviationModel:
+    """An ``ai_deviation`` table in the place of an evaluator. Its candidate means "unusual for this
+    computer", never "attack"; ``task`` keeps it apart from the scan rule."""
+
+    kind = "model"
+
+    def __init__(self, table):
+        self.table = table
+        self.id, self.version, self.task = table.id, table.version, table.task
+        self.score_type = table.score_type
+
+    def evaluate(self, vector):
+        gap = quality_problem(vector)
+        if gap:
+            return opinion("abstained", reason=gap, threshold=self.table.threshold)
+        try:
+            state, reason, score = self.table.judge(
+                vector.named(), vector.missing, vector.quality["flags"]
+            )
+        except deviation.DeviationError as exc:
+            raise ShadowModelError(str(exc)) from exc
+        return opinion(state, reason=reason, score=score, threshold=self.table.threshold)
+
+
+class MinuteModel(DeviationModel):
+    """A MASTER-13 table (``ai_trial_models``): its threshold was set for the mean score of the last
+    minute, so one window alone is never compared with it. Each device has a minute of its own, and
+    it starts again where something was not seen."""
+
+    MINUTE = 60
+
+    def __init__(self, table, minute, explain=None):
+        super().__init__(table)
+        self.minute, self.minutes = minute, {}
+        self.explain, self.seen = explain, {}  # what the scores of each device's minute rest on
+
+    def restart(self):
+        self.minutes.clear()
+        self.seen.clear()
+
+    def told(self, vector, values):
+        """What raised the minute's score. An explanation that cannot be made is left out; it
+        never costs the score."""
+        if self.explain is None:
+            return None
+        seen = self.seen.setdefault(vector.host, [])
+        try:
+            seen.append((vector.start, values, self.explain.parts(self.table, values)))
+            while seen[0][0] <= vector.start - self.MINUTE:
+                seen.pop(0)
+            return self.explain.tell(self.table, [(v, p) for _, v, p in seen])
+        except (ArithmeticError, LookupError, ValueError):
+            seen.clear()
+            return None
+
+    def evaluate(self, vector):
+        limit = self.table.threshold
+        try:
+            values, reason = self.table.row(vector.named(), vector.missing, vector.quality["flags"])
+            if values is None:
+                return opinion("abstained", reason=reason, threshold=limit)
+            score = self.table.score(values)
+        except (deviation.DeviationError, ArithmeticError) as exc:
+            raise ShadowModelError("score_not_finite") from exc
+        if score is None:
+            return opinion("abstained", reason="too_few_usable_inputs", threshold=limit)
+        if not math.isfinite(score):
+            raise ShadowModelError("score_not_finite")
+        mean = self.minutes.setdefault(vector.host, self.minute()).add(vector.start, score)
+        told = self.told(vector, values)
+        if mean is None:
+            return opinion("abstained", reason="too_few_in_last_minute", threshold=limit)
+        over = mean > limit
+        return opinion(
+            "candidate" if over else "clear",
+            reason="deviation_over_threshold" if over else "deviation_under_threshold",
+            score=mean,
+            threshold=limit,
+            contributions=told,
+        )
+
+
+def expired(pin, now=None):
+    """A pin may carry ``notAfter``, the last moment of its approval or of the right to keep the
+    data behind it. A date that cannot be read counts as passed."""
+    if "notAfter" not in pin:
+        return False
+    try:
+        last = datetime.fromisoformat(pin["notAfter"])
+        return last.tzinfo is None or (now or datetime.now(UTC)) > last
+    except (TypeError, ValueError):
+        return True
+
+
+def sane(table):
+    """The model's first question is one with a known answer: its own usual level is not unusual."""
+    if set(table.usual) != set(table.names):
+        return
+    score = table.score([table.usual[name][0] for name in table.names])
+    if score is None or not math.isfinite(score):
+        raise deviation.DeviationError("score_not_finite")
+    if score > table.threshold:
+        raise deviation.DeviationError("model_selfcheck_failed")
+
+
 def load_model(folder, name, pin, *, schema_sha256, features):
     """One pinned file. Every check fails closed with a code; the file name, not a path, comes from
     the pin."""
     if Path(name).name != name or not name.endswith(".json"):
         raise ShadowModelError("model_name_invalid")
-    if pin.get("role") != "shadow" or not pin.get("approval"):
-        raise ShadowModelError("model_not_approved_for_shadow")
+    allowed(pin)
     try:
         with (Path(folder) / name).open("rb") as stream:
             raw = stream.read(MAX_MODEL_BYTES + 1)
     except OSError as exc:
         raise ShadowModelError("model_file_missing") from exc
+    return admit(raw, pin, schema_sha256=schema_sha256, features=features)
+
+
+def allowed(pin):
+    if pin.get("role") != "shadow" or not pin.get("approval"):
+        raise ShadowModelError("model_not_approved_for_shadow")
+    if expired(pin):
+        raise ShadowModelError("model_expired")
+
+
+def admit(raw, pin, *, schema_sha256, features):
+    """The bytes of a model against its pin."""
+    allowed(pin)
     if len(raw) > MAX_MODEL_BYTES:
         raise ShadowModelError("model_too_large")
     if hashlib.sha256(raw).hexdigest() != pin["sha256"]:
@@ -193,6 +315,24 @@ def load_model(folder, name, pin, *, schema_sha256, features):
         pin["version"],
     ):
         raise ShadowModelError("model_identity_mismatch")
+    if data.get("task") != pin.get("task"):
+        raise ShadowModelError("model_task_mismatch")
+    if "contractSha256" in data and data["contractSha256"] != deviation.CONTRACT_SHA256:
+        import ai_explain  # both import this module; only a pinned model needs them
+        import ai_trial_models as recent
+
+        try:
+            table = recent.read(raw, schema_sha256=schema_sha256)
+            sane(table)
+        except (deviation.DeviationError, ArithmeticError) as exc:
+            code = str(exc) if isinstance(exc, deviation.DeviationError) else "score_not_finite"
+            raise ShadowModelError(code) from exc
+        return MinuteModel(table, recent.Minute, ai_explain)
+    if data.get("schema") in deviation.TABLES:
+        try:
+            return DeviationModel(deviation.read_table(raw, schema_sha256=schema_sha256))
+        except deviation.DeviationError as exc:
+            raise ShadowModelError(str(exc)) from exc
     return TreeTable(data, schema_sha256=schema_sha256, features=features)
 
 
@@ -203,20 +343,26 @@ def describe(evaluator):
         "kind": evaluator.kind,
         "task": evaluator.task,
         "scoreType": evaluator.score_type,
+        "family": getattr(getattr(evaluator, "table", None), "family", None),
         "state": "ready",
         "reason": None,
     }
 
 
-def evaluators(folder, *, schema_sha256, features, pins=None):
+def evaluators(folder, *, schema_sha256, features, pins=None, research=None):
     """(usable evaluators, one status row for each slot). A refused model is reported, never
-    replaced."""
+    replaced. ``research``: (pin, bytes) of the one model of a permission with an end."""
     pins = PINNED_MODELS if pins is None else pins
     usable = [SpreadRule()]
     rows = [describe(usable[0])]
-    for name, pin in pins.items():
+    known = {"schema_sha256": schema_sha256, "features": features}
+    jobs = [(pin, lambda n=name, p=pin: load_model(folder, n, p, **known))
+            for name, pin in pins.items()]  # fmt: skip
+    if research is not None:
+        jobs.append((research[0], lambda: admit(research[1], research[0], **known)))
+    for pin, load in jobs:
         try:
-            model = load_model(folder, name, pin, schema_sha256=schema_sha256, features=features)
+            model = load()
         except ShadowModelError as exc:
             rows.append(
                 {
@@ -232,7 +378,7 @@ def evaluators(folder, *, schema_sha256, features, pins=None):
         else:
             usable.append(model)
             rows.append(describe(model))
-    if not pins:
+    if not jobs:
         rows.append(
             {
                 "id": None,

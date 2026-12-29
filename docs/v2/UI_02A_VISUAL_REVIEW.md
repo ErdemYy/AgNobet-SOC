@@ -1,6 +1,6 @@
 # UI-02A Görsel İnceleme
 
-22 Aralık 2026. Kaynak: gerçek lab koşusunun görüntüleri *(görsel yerel arşivde)*; mobil ve kalabalık topoloji için çevrimdışı durumlar *(görsel yerel arşivde)*. Kod değişmedi. Karar kullanıcınındır.
+22 Aralık 2026. Kaynak: gerçek lab koşusunun görüntüleri (yalnız yerelde); mobil ve kalabalık topoloji için çevrimdışı durumlar (yalnız yerelde). Kod değişmedi. Karar kullanıcınındır.
 
 ## İyi çalışanlar
 

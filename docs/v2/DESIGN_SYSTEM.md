@@ -1,62 +1,91 @@
-# AğNöbet 2.0 — Tasarım Sistemi (Cyber Command Center)
+# AğNöbet 2.0 — Tasarım Sistemi ("Akış")
 
-Kaynak: `apps/web/src/app/v2.css` (`globals.css` içinden içe aktarılır). Token'lar `.cc-app` kapsamındadır ve oturum açılmış bütün modüllerde geçerlidir. UI-03'ten beri giriş, tanıtım, 404 ve hata ekranları da bu kapsamı kullanır (`entry.css`); açılış sayfası kendi yerleşimini korur, renkleri `globals.css` üzerinden aynıdır.
+MASTER-08, 25 Aralık 2026; MASTER-17 ile yenilendi, 29 Aralık 2026 (lacivert zemin, turkuaz vurgu, tek yüzey biçimi).
 
-## 1. Renk token'ları (V2-01B)
+Kaynak: `apps/web/src/app`. `globals.css` katmanları şu sırayla alır: `soc.css`, `v2.css` (renk token'ları), `entry.css` (giriş, tanıtım, hata), `akis.css` (kabuk ve ana ekranlar), `surface.css` (ortak yüzey, köşe ve ışık; son söz), `network-map.css` (ağ haritası). Token'lar `.cc-app` kapsamındadır. Açılış sayfası kendi yerleşimini korur.
 
-Tailwind token'ları (`--color-*`) `.cc-app` içinde yeniden tanımlanır; böylece eski modüller de aynı paleti alır. Ek token'lar `--cc-*`.
+Görünümün kuralları:
+
+* Her ekranda tek güçlü merkez.
+* Bir panel (`.sf`) tek bir cevabı taşır. Liste, form ve metin zeminde durur, ince çizgiyle ayrılır. Panelin içine panel konmaz.
+* Turkuaz "akıyor", kehribar "bakılması gerekir", kırmızı yalnız ciddi durum demektir.
+* Renk hiçbir zaman tek başına bilgi vermez; aynı şeyi bir söz de söyler.
+
+## 1. Renk
 
 | Token | Değer | Kullanım |
 |---|---|---|
-| `--color-bg` | `#070c14` | Sayfa zemini |
-| `--color-surface` | `#0c1520` | Paneller, durum şeridi |
-| `--color-surface-2` | `#111c2a` | Yükseltilmiş yüzey |
-| kenar çubuğu | `#09111b` | Navigasyon zemini |
-| `--color-fg` | `#eef3f8` | Birincil metin |
-| `--color-muted` | `#93a1b5` | İkincil metin |
-| `--color-primary` | `#37c6df` | Tek vurgu: değerler, etkin öğe, odak, grafik |
-| `--cc-primary-soft` | `rgb(55 198 223 / .11)` | Etkin navigasyon / seçili zemin |
-| `--color-success` / `warning` / `danger` | `#36ba88` / `#e8ad53` / `#e75665` | Durum |
-| `--cc-sev-*` | critical `#e75665`, high `#ee8a4f`, medium `#e8ad53`, low `#6aa7e8`, info `#93a1b5` | Önem noktaları |
-| DEMO | metin `#f5cd8f`, kenar `rgb(232 173 83 / .45)` | Yalnız fixture profili |
+| `--color-bg` | `#090e1a` | Sayfa zemini |
+| `--color-surface` | `#0f1628` | Menü, panel, diyalog |
+| `--color-surface-2` | `#121b2e` | Yükseltilmiş yüzey |
+| `--color-fg` | `#eef3fb` | Ana metin |
+| `--cc-text-2` | `#adbbd1` | Sütun başlığı, not |
+| `--color-muted` | `#94a4be` | İkincil metin |
+| `--color-primary` | `#4fe8d8` | Ana düğme, etkin yer, gelen trafik |
+| `--soc-link` | `#8df0e6` | Bağlantı |
+| `--ak-blue`, `--color-violet` | `#74b6ff` | Giden trafik |
+| `--color-success` / `warning` / `danger` | `#5fe3b2` / `#ffc473` / `#ff6b7a` | Durum |
+| `--cc-sev-*` | critical `#ff6b7a`, high `#ff9a62`, medium `#ffc473`, low `#74b6ff`, info `#94a4be` | Önem |
+| `--ak-line` | `#1c2840` | İnce ayırıcı çizgi |
 
-Önem asla yalnız renkle verilmez: hap ve tablolarda metin etiketi vardır. Gradyan, neon, parıltı kullanılmaz.
+Yüzey: `--sf` (panel zemini), `--sf-line` (kenar), `--sf-edge` (üst ışık), `--r-control` 10 px, `--r-item` 14 px, `--r-panel` 20 px.
+
+Eski modüllerin `--soc-*` token'ları da bu palete bağlıdır.
 
 ## 2. Kontrast (WCAG 2.2) — `node scripts/v2_contrast.mjs`
 
-23 çift ölçülür, hepsi PASS. Metin çiftlerinde en düşük: eksen etiketi `#8191a7`/surface **5.72:1**; ikincil metin `#93a1b5`/surface 7.00:1; vurgu `#37c6df`/surface 9.01:1; birincil düğme metni `#04141a`/primary 9.20:1. Durum işaretleri (3:1 gerekli): danger/surface 5.17:1.
+25 çift ölçülür, hepsi PASS (29 Aralık 2026).
+
+| Çift | Oran | Gereken |
+|---|---:|---:|
+| Ana metin / zemin | 17,30:1 | 4,5:1 |
+| Vurgu / zemin | 12,73:1 | 4,5:1 |
+| Ana düğme metni / vurgu | 12,33:1 | 4,5:1 |
+| İkincil metin / yükseltilmiş yüzey | 6,80:1 | 4,5:1 |
+| Kritik / yüzey (metinlerde en düşük) | 6,55:1 | 4,5:1 |
+| Derecesiz nokta / yüzey | 4,24:1 | 3:1 |
+| Alan kenarı / alan zemini (en düşük) | 3,53:1 | 3:1 |
 
 ## 3. Tipografi
 
-* Metin: `"Inter", "Segoe UI Variable Text", "Segoe UI", system-ui`. Inter kendi barındırılmıyor (V2-08).
-* Sayısal/teknik: mono + `tabular-nums` (saatler, IP'ler, uç etiketleri).
-* Ölçek: 11–12 (eksen, ince not) · 13 (tablo başlığı, meta) · 14 (gövde, tablo) · 15 (navigasyon, hücre etiketi) · 17 (panel başlığı) · 28 (durum değeri, sayfa başlığı; mobilde 24).
+* Yazı tipi Outfit; uygulamanın içinde gelir, internetten alınmaz (`fonts.css`). Yedeği Segoe UI.
+* Sayfa başlığı 27–38 px, izleme süresi 46–82 px, durum sözü 20–25 px. Boyutlar pencereye göre değişir.
+* Saatler Windows sürümünde bu bilgisayarın saatidir, sunucu sürümünde UTC'dir ve öyle yazar (`lib/clock-zone.ts`). Süre ve sayılar eşit genişlikli rakamla yazılır (`tabular-nums`); değer değişince satır oynamaz.
 
 ## 4. Yerleşim
 
-* Kenar çubuğu 232 px (ray 72 px), üst çubuk 64 px. ≤1023 px kenar çubuğu çekmece olur.
-* Komuta Merkezi: başlık → (izleme bandı) → **durum şeridi** (5 hücre) → satır A `1.55fr | 1fr` (topoloji | tehditler + AI) → satır B `1.15fr | 1fr` (trafik | son olaylar).
-* Satırlar **container query** ile kırılır: içerik ≥ 960 px iki sütun, altı tek sütun. Durum şeridi: 5 sütun; ≤860 px ikonlar gizlenir; ≤600 px 2 sütun (son hücre tam genişlik).
-* Üst çubuk: <1280 veri kaynağı yalnız nokta (metin ekran okuyucuda), <1024 zaman aralığı sayfa başlığına iner, <768 arama gizlenir, <640 dil seçimi çekmeceye taşınır.
-* Dokunma: kaba işaretçide filtre, segment ve tablo satırları ≥ 44 px.
+* Üst çubuk 68 px, telefonda 58 px. Ortada altı bölüm: İzleme, Cihazlar, Tehditler, Durum ve kayıtlar, Ölçüm ve analiz, Yönetim (yalnız yönetici). Bölümün sayfaları çubuğun altında sekmedir. 1.200 pikselin altında son üçü **Diğer** menüsüne geçer. Bütün sayfalar Ctrl K ile aranır. Yan menü yok.
+* 768 px altında üç yer ve Diğer, 64 px'lik alt çubuğa iner. Süren oturum şeridi onun üstünde durur ve içeriği örtmez.
+* İçerik en çok 1.320 px genişler. İzleme ekranı bütün genişliği kullanır.
+* Ana ekran bir soruyu cevaplar; ayrıntı sekmede veya katlanan bölümdedir.
+* Dokunmatik ekranda her hedef en az 44 px.
 
 ## 5. Bileşenler
 
 | Bileşen | Dosya | Not |
 |---|---|---|
-| `StatusCell` | `command-center/panels.tsx` | `Metric`: değer · yükleniyor · durum (`idle`, `unavailable`, `unsupported`, `error`, `restricted`) — eksik veri hiçbir zaman 0 değildir |
-| `Panel` | aynı | başlık, araçlar, "Tümünü gör" bağlantısı, fixture profilinde DEMO çipi |
-| `Resource` | aynı | yükleniyor / kısıtlı / desteklenmiyor / hata + yeniden dene |
-| `TopologyTree` | aynı | `buildTree` (lib/command-center.ts): merkez + komşular, şüpheli kenar kırmızı, "+n uç" Yörünge'ye; düğümler `aria-pressed` düğmeler |
-| `TrafficChart` | aynı | paket/sn ↔ bit/sn segment, HTML eksenler, SVG alan; `role="img"` + metin özeti |
-| `EventsTable` | aynı | sinyal (çekmece), olay (bağlantı), canlı oturum kayıtları |
-| `ThreatList` / `SignalDrawer` | `threats.tsx` | kompakt satır; modal çekmece, odak yönetimi, Escape |
-| `SensorStatus`, `DemoBadge`, `DataSourceBadge` | `shell/topbar-tools.tsx` | sensör sayısı okunamazsa "bilinmiyor", 0 değil |
-| Navigasyon | `shell/app-navigation.tsx` | grup = `button[aria-expanded]` + `ul[hidden]`; ray kipinde ikon bağlantı |
+| `MonitorView` | `akis/monitor-view.tsx` | Durum, süre, tek düğme, özet, uyarı satırı |
+| `HomePanels` | `akis/home-panels.tsx` | Düğmenin altındaki beş cevap: trafik, uyarılar, son hareketler, cihazlar, yapay zekâ |
+| `TrafficMix` | `live-network/traffic-mix.tsx` | Protokol halkası, yerel/internet payı, en çok konuşulan adresler |
+| `ModelRows` | `ml/model-rows.tsx` | Üç model, her biri kendi ölçeği ve eşiğiyle aynı zaman ekseninde |
+| `NetBackdrop` | `shell/net-backdrop.tsx` | Giriş ekranının çizilmiş ağı; ölçüm değildir |
+| `FlowRing` | `akis/flow-ring.tsx` | Canvas halka: kapalı, geçiş, açık, bilinmiyor. Işığın gücü ölçülen trafikle artar (`flowOf`); alarm çizimi değiştirmez |
+| `AppNavigation` | `shell/app-navigation.tsx` | Üst çubuk, Diğer menüsü, telefonda alt çubuk |
+| `SessionBar` | `live-network/session-bar.tsx` | 1.024 px altında süren oturum ve durdurma: Trafik ayrıntıları, Güvenli deneme, Cihazlar, Tehditler |
+| `Tabs` | `ui/tabs.tsx` | Klavyeyle gezilen sekmeler |
+| `DevicesView`, `DeviceMap`, `SourcePanel` | `devices/` | Liste ve harita aynı veriyi gösterir; `null` hiçbir zaman 0 olmaz |
+| `AiNow`, `SourcesNow` | `ml/ai-now.tsx`, `sensors/sources-now.tsx` | Sayfanın ilk cümlesi: bugün ne çalışıyor |
+| `StatusCell`, `Panel`, `Resource`, `EventsTable` | `command-center/panels.tsx` | Genel durum sayfasında; eksik veri 0 değildir |
+| `Topology` | `command-center/topology.tsx` | Genel durum sayfasındaki bağlantı çizimi |
+| `ThreatList`, `SignalDrawer` | `command-center/threats.tsx` | Çekmecede odak yönetimi ve Escape |
 
 ## 6. Hareket
 
-120 ms (renk/zemin) ve 180 ms (chevron, açılır pencere) — yalnız opaklık/dönüşüm/renk. `prefers-reduced-motion: reduce` altında iskelet, dönen yenile simgesi, çekmece ve geçişler kapanır.
+* Eğri `cubic-bezier(.2, .7, .2, 1)`. Sayfa girişi 280 ms, sekme 220 ms, menü 240 ms, ayrıntı paneli 260 ms.
+* Üst çubuktaki düğme süs hareketini durdurur; izlemeyi durdurmaz. Seçim yapılmadıysa sistemin "hareketi azalt" ayarı geçerlidir.
+* Çizgiler `lib/smooth-path.ts` ile yumuşar; eğri hiçbir noktada ölçülen değerlerin dışına taşmaz. Eksik ölçüm çizgiyi böler.
+* Halka saniyede en çok 30 kez çizilir. Gizli sekmede, ekran dışında ve izleme kapalıyken çizim durur.
+* Maliyeti: hareket açıkken İzleme ekranı ana iş parçacığının %5,69'unu, azaltılmışken %2,45'ini kullanır ([ölçüm](../evidence/master-08/performance.json)).
 
 ## 7. Yeni bağımlılık yok — gerekçe
 

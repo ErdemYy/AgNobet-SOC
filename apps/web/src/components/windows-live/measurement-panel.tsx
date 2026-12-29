@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSession } from "@/components/auth/session-provider";
 import { Button, CheckboxField, Chip, Notice, SelectField, TextField } from "@/components/ui/primitives";
+import { liveDetectorName } from "@/i18n/detector-names";
 import type { Locale } from "@/i18n/config";
 import { apiFailureCode } from "@/lib/api";
 import { plainError } from "@/lib/error-messages";
@@ -10,48 +11,53 @@ import {
   CONDITIONS, MAX_MINUTES, PURPOSES, createConsent, draftError, getValidation, listConsents, revokeConsent, startWithConsent,
   type Condition, type Consent, type ConsentDraft, type CreatedConsent, type Purpose, type ValidationStatus,
 } from "@/lib/live-measurement";
+import { calmer } from "@/lib/resource-state";
 import { isRec } from "@/lib/validate";
 
+const GATES: Record<Locale, Record<string, string>> = {
+  tr: { blocked: "Kapalı", shadow_ready: "Yalnız not eder", live_candidate: "Uyarı verebilir", unknown: "Bilinmiyor" },
+  en: { blocked: "Off", shadow_ready: "Only notes", live_candidate: "May alert", unknown: "Unknown" },
+};
 const POLL_MS = 5000;
 type Adapter = { id: string; name: string; description: string; ready: boolean };
 
 const L = {
   en: {
-    title: "Validation consent and benign measurement",
-    lead: "A capture beyond the plain 60-second observation needs a scoped, time-limited consent bound to one adapter. No capture file is written; benign measurements keep only per-window counts without addresses.",
-    purpose: { portscan_lab: "PortScan lab window (60 s sessions)", benign_measurement: "Benign Wi-Fi measurement (one session)", virtual_lab_portscan: "Isolated lab PortScan (loopback only, 90 s sessions)" },
+    title: "Validation consent and normal measurement",
+    lead: "A capture beyond the plain 60-second observation needs a scoped, time-limited consent bound to one network connection. No capture file is written; normal measurements keep only per-window counts without addresses.",
+    purpose: { portscan_lab: "PortScan test window (60 s sessions)", benign_measurement: "Normal Wi-Fi measurement (one session)", virtual_lab_portscan: "Safe test PortScan (loopback only, 90 s sessions)" },
     condition: { web: "Web browsing", file_transfer: "File transfer", media: "Media / calls", idle: "Idle / background", mixed: "Mixed" },
-    adapter: "Wi-Fi adapter", purposeLabel: "Purpose", conditionLabel: "Traffic condition", minutes: "Duration (minutes)", scope: "Scope: owned devices, network, purpose",
+    adapter: "Wi-Fi network connection", purposeLabel: "Purpose", conditionLabel: "Traffic condition", minutes: "Duration (minutes)", scope: "Scope: owned devices, network, purpose",
     noRawPcap: "I confirm: only my own or explicitly authorised devices and network; no raw capture file is stored.",
     create: "Record consent", start: "Start consented session", revoke: "Revoke",
     tokenNote: "This consent can start its session now. The token is held only on this page and is not shown again.",
-    errors: { interface: "Choose a ready Wi-Fi adapter.", duration: "Duration is outside the allowed range.", condition: "Choose the traffic condition.",
+    errors: { interface: "Choose a ready Wi-Fi network connection.", duration: "Duration is outside the allowed range.", condition: "Choose the traffic condition.",
       scope: "Describe the scope (1–200 characters).", noRawPcap: "Confirm the scope and storage terms." },
     consents: "Recorded consents", none: "No consent recorded.", sessions: "sessions",
     state: { active: "Active", expired: "Expired", exhausted: "Used", revoked: "Revoked" },
-    reports: "Benign measurement results", noReports: "No benign measurement has been recorded. Results appear after a consented measurement session ends.",
+    reports: "Normal measurement results", noReports: "No normal measurement has been recorded. Results appear after a consented measurement session ends.",
     warmup: "DDoS warm-up windows (excluded)", evaluated: "Evaluated windows", falseAlarms: "False alarms", effective: "Effective windows",
-    fpr: "FPR 95% CI", perHour: "False alarms/hour 95% CI", gate: "Supported gate", pending: "Open conditions",
-    gateNote: "Benign evidence only. A gate changes only through a separate, user-approved step.",
+    fpr: "False alarm rate (95% range)", perHour: "False alarms per hour (95% range)", gate: "What it may do", pending: "Open conditions",
+    gateNote: "Normal evidence only. The acceptance changes only through a separate, user-approved step.",
     started: "Consented session started.",
   },
   tr: {
-    title: "Doğrulama izni ve benign ölçüm",
-    lead: "Basit 60 saniyelik gözlemin ötesindeki yakalama için tek bir adaptöre bağlı, kapsamlı ve süreli izin gerekir. Yakalama dosyası yazılmaz; benign ölçüm yalnız adres içermeyen pencere sayılarını saklar.",
-    purpose: { portscan_lab: "PortScan laboratuvar penceresi (60 sn oturumlar)", benign_measurement: "Benign Wi-Fi ölçümü (tek oturum)", virtual_lab_portscan: "İzole laboratuvar PortScan (yalnız loopback, 90 sn oturumlar)" },
+    title: "Doğrulama izni ve normal ölçüm",
+    lead: "Basit 60 saniyelik gözlemin ötesindeki izleme için tek bir ağ bağlantısına bağlı, kapsamlı ve süreli izin gerekir. İzleme dosyası yazılmaz; normal ölçüm yalnız adres içermeyen pencere sayılarını saklar.",
+    purpose: { portscan_lab: "PortScan deneme penceresi (60 sn oturumlar)", benign_measurement: "Normal Wi-Fi ölçümü (tek oturum)", virtual_lab_portscan: "Güvenli deneme PortScan (yalnız loopback, 90 sn oturumlar)" },
     condition: { web: "Web gezintisi", file_transfer: "Dosya aktarımı", media: "Medya / görüşme", idle: "Boşta / arka plan", mixed: "Karışık" },
-    adapter: "Wi-Fi adaptörü", purposeLabel: "Amaç", conditionLabel: "Trafik koşulu", minutes: "Süre (dakika)", scope: "Kapsam: sahip olunan cihazlar, ağ, amaç",
-    noRawPcap: "Onaylıyorum: yalnız bana ait veya açıkça yetkilendirilmiş cihazlar ve ağ; ham yakalama dosyası saklanmaz.",
+    adapter: "Wi-Fi ağ bağlantısı", purposeLabel: "Amaç", conditionLabel: "Trafik koşulu", minutes: "Süre (dakika)", scope: "Kapsam: sahip olunan cihazlar, ağ, amaç",
+    noRawPcap: "Onaylıyorum: yalnız bana ait veya açıkça yetkilendirilmiş cihazlar ve ağ; ham izleme dosyası saklanmaz.",
     create: "İzni kaydet", start: "İzinli oturumu başlat", revoke: "İptal et",
     tokenNote: "Bu izin oturumunu şimdi başlatabilir. Belirteç yalnız bu sayfada tutulur ve tekrar gösterilmez.",
-    errors: { interface: "Hazır bir Wi-Fi adaptörü seçin.", duration: "Süre izin verilen aralığın dışında.", condition: "Trafik koşulunu seçin.",
+    errors: { interface: "Hazır bir Wi-Fi ağ bağlantısı seçin.", duration: "Süre izin verilen aralığın dışında.", condition: "Trafik koşulunu seçin.",
       scope: "Kapsamı yazın (1–200 karakter).", noRawPcap: "Kapsam ve saklama koşullarını onaylayın." },
     consents: "Kayıtlı izinler", none: "Kayıtlı izin yok.", sessions: "oturum",
     state: { active: "Etkin", expired: "Süresi doldu", exhausted: "Kullanıldı", revoked: "İptal edildi" },
-    reports: "Benign ölçüm sonuçları", noReports: "Kayıtlı benign ölçüm yok. Sonuçlar izinli bir ölçüm oturumu bittiğinde görünür.",
-    warmup: "DDoS ısınma pencereleri (hariç)", evaluated: "Değerlendirilen pencere", falseAlarms: "Yanlış alarm", effective: "Etkin pencere",
-    fpr: "FPR %95 GA", perHour: "Yanlış alarm/saat %95 GA", gate: "Desteklenen kapı", pending: "Açık koşullar",
-    gateNote: "Yalnız benign kanıt. Kapı yalnız ayrı ve kullanıcı onaylı bir adımla değişir.",
+    reports: "Normal ölçüm sonuçları", noReports: "Kayıtlı normal ölçüm yok. Sonuçlar izinli bir ölçüm oturumu bittiğinde görünür.",
+    warmup: "DDoS ısınma pencereleri (hariç)", evaluated: "Değerlendirilen pencere", falseAlarms: "Yanlış uyarı", effective: "Etkin pencere",
+    fpr: "Yanlış uyarı oranı (%95 aralık)", perHour: "Saatte yanlış uyarı (%95 aralık)", gate: "Ne yapabilir?", pending: "Açık koşullar",
+    gateNote: "Yalnız normal kanıt. Kabul durumu yalnız ayrı ve kullanıcı onaylı bir adımla değişir.",
     started: "İzinli oturum başlatıldı.",
   },
 } as const;
@@ -76,6 +82,7 @@ export function MeasurementPanel({ locale }: { locale: Locale }) {
     const stop = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     async function poll() {
+      if (document.hidden) { timer = setTimeout(() => void poll(), POLL_MS); return; }
       const [v, c, live] = await Promise.all([
         getValidation(request, stop.signal),
         isAdmin ? listConsents(request, stop.signal) : null,
@@ -85,7 +92,7 @@ export function MeasurementPanel({ locale }: { locale: Locale }) {
       if (v.ok) setValidation(v.data);
       if (c?.ok) setConsents(c.data);
       if (live?.ok) setAdapters(live.data);
-      timer = setTimeout(() => void poll(), POLL_MS);
+      timer = setTimeout(() => void poll(), calmer(POLL_MS));
     }
     void poll();
     return () => { stop.abort(); clearTimeout(timer); };
@@ -171,11 +178,11 @@ export function MeasurementPanel({ locale }: { locale: Locale }) {
       {!validation || validation.reports.length === 0 ? <Notice live={false} testId="measurement-empty">{t.noReports}</Notice> : <>
         <p className="text-sm">{validation.sessions} · {t.warmup}: <span className="font-mono">{validation.ddosWarmupWindows}</span></p>
         <div className="overflow-x-auto"><table className="w-full text-left text-xs">
-          <thead><tr><th>Detector</th><th>{t.evaluated}</th><th>{t.effective}</th><th>{t.falseAlarms}</th><th>{t.fpr}</th><th>{t.perHour}</th><th>{t.gate}</th><th>{t.pending}</th></tr></thead>
+          <thead><tr><th>{locale === "tr" ? "Kontrol" : "Check"}</th><th>{t.evaluated}</th><th>{t.effective}</th><th>{t.falseAlarms}</th><th>{t.fpr}</th><th>{t.perHour}</th><th>{t.gate}</th><th>{t.pending}</th></tr></thead>
           <tbody>{Object.entries(validation.detectors).map(([name, d]) => <tr key={name} data-testid="measurement-row" data-gate={d.gate}>
-            <td className="font-mono">{name}</td><td>{d.evaluatedWindows}</td><td>{d.effectiveWindows ?? "—"}</td><td>{d.falseAlarms}</td>
-            <td>{interval(d.fprInterval95)}</td><td>{interval(d.falseAlarmsPerHourInterval95)}</td><td>{d.gate}</td>
-            <td className="break-words text-muted">{d.reasons.join(", ")}</td>
+            <td data-code={name}>{liveDetectorName(name, locale) ?? name}</td><td>{d.evaluatedWindows}</td><td>{d.effectiveWindows ?? "—"}</td><td>{d.falseAlarms}</td>
+            <td>{interval(d.fprInterval95)}</td><td>{interval(d.falseAlarmsPerHourInterval95)}</td><td data-code={d.gate}>{GATES[locale][d.gate] ?? GATES[locale].unknown}</td>
+            <td className="text-muted">{d.reasons.length ? <details><summary className="cursor-pointer">{d.reasons.length}</summary><code className="break-words">{d.reasons.join(", ")}</code></details> : "—"}</td>
           </tr>)}</tbody>
         </table></div>
         <p className="text-xs text-muted">{t.gateNote}</p>

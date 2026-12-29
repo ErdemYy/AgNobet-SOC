@@ -9,16 +9,16 @@ const refreshHint = (prefix: string) => process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_
 export const intelEn: typeof intelTr = {
   intelligence: {
     unknownValue: "Unrecognized value",
-    metaTitle: "Threat intelligence",
+    metaTitle: "Known threats",
     metaDescription:
       "Indicators from public threat feeds, their matches against network observations and the CISA KEV vulnerability catalog, with provider, license and provenance.",
-    title: "Threat Intelligence Center",
+    title: "Known threats",
     lead: "Indicators from public threat feeds and how they match your network observations. Every record carries its provider, license and observation provenance.",
     notProof:
       "A match is reputation context, not a confirmed compromise. A listed indicator can be stale, shared (NAT, CDN, cloud) or wrong. AğNöbet blocks nothing; it only records observations and analyst decisions.",
     labNote:
-      "Laboratory providers and matches are synthetic test data; they are not evidence of real-world detection efficacy.",
-    labBadge: "Laboratory / synthetic",
+      "Safe test providers and matches are synthetic test data; they are not evidence of real-world detection efficacy.",
+    labBadge: "Safe test / synthetic",
     notMatchable: "Not matchable",
     none: "—",
     never: "never",
@@ -49,7 +49,7 @@ export const intelEn: typeof intelTr = {
       threatfox: "IOC feed",
       otx: "Community pulses",
       kev: "Vulnerability catalog",
-      lab_fixture: "Laboratory data (synthetic)",
+      lab_fixture: "Safe test data (synthetic)",
     },
     providerStatus: {
       unconfigured: "Unconfigured",
@@ -248,7 +248,7 @@ export const intelEn: typeof intelTr = {
       logLine: "{file}:{line}",
       sha: "sha256 {hash}",
       run: "Run {pcap}",
-      sensor: "Sensor {name}",
+      sensor: "Data source {name}",
       flow: "{src} → {dst}",
       providers: "Providers",
       signalNone: "none",
@@ -324,7 +324,7 @@ export const intelEn: typeof intelTr = {
       malformed_response: "The server returned an unexpected response.",
       not_found: "The record was not found or you are not allowed to view it.",
       intelligence_unavailable: "Intelligence data is currently unavailable.",
-      telemetry_disabled: "Telemetry access is disabled in this environment.",
+      telemetry_disabled: "Network records access is disabled in this environment.",
       local_access_only: "Intelligence data is only reachable locally.",
       invalid_time_range: "The start cannot be after the end.",
       validation_error: "The submitted values are invalid.",

@@ -24,5 +24,5 @@
 | Sekiz model | RC2 payload manifestinde dosya bazlı; mevcut SHA-256 değerleri önceki RC2/4M-A3.2-R eşlik zincirine bağlı. |
 | Şema ve Redis | Manifest head `0012`. RC2 izole `0012` ve 8.4.8/R9C. Ayrı canlı son referans `0011` ve 8.4.8/R9C. |
 
-Manifestteki `id` alanı ve repo digest kaydedildi. Son hedefte OCI manifest, config ID ve binary/version eşliği ayrı toplanmalı. [RC2 raporu](V1_PHASE_4D_REPORT.md) · [RC2 matrisi](V1_RC2_TEST_MATRIX.md) · [4M-A3.2-P](V1_PHASE_4MA32P_RUNTIME_PREPARATION.md) · [4M-A3.2-R](V1_PHASE_4MA32R_READONLY_ENVIRONMENT_AUDIT.md) · [Model SHA-256](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4p-master-19d57b37009444fa85ff4ac12ad839a4/before.json)
+Manifestteki `id` alanı ve repo digest kaydedildi. Son hedefte OCI manifest, config ID ve binary/version eşliği ayrı toplanmalı. [RC2 raporu](V1_PHASE_4D_REPORT.md) · [RC2 matrisi](V1_RC2_TEST_MATRIX.md) · [4M-A3.2-P](V1_PHASE_4MA32P_RUNTIME_PREPARATION.md) · [4M-A3.2-R](V1_PHASE_4MA32R_READONLY_ENVIRONMENT_AUDIT.md) · Model SHA-256 (yerel dosya)
 

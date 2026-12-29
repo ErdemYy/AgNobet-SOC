@@ -50,9 +50,9 @@ Diğer satırlar ve **Tümünü çalıştır**, bilgisayarın içinde saldırı 
 
 **Fiziksel canlı izleme** ayarını yalnız size ait veya yazılı izniniz olan bir ağda açın.
 
-## 5. Tabletten izleme (isteğe bağlı)
+## 5. Tablet bağlantısı (isteğe bağlı)
 
-Adımlar: [Windows kullanım kılavuzu, "Tablet ile takip"](../WINDOWS_KULLANIM_TR_EN.md). Tablet yalnız izler; köprü her açılışta kapalı gelir.
+Adımlar: [Windows kullanım kılavuzu, "Tablet bağlantısı"](../WINDOWS_KULLANIM_TR_EN.md). Tablet bir kez kodla eklenir, sonra simgesine basınca açılır ve işlem de yapabilir. İkisinde de Tailscale gerekir.
 
 ## 6. Kapatma
 

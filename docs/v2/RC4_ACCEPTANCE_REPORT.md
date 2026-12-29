@@ -6,7 +6,7 @@
 |---|---|
 | Yakalamasız paket kabulü | **PASS** |
 | Normal loopback | **PASS**, yalnız izole loopback: 2 tamamlandı, 1 arayüzden iptal. Başlatma 3 / 3 |
-| Görsel kabul | Kullanıcıda: toplu inceleme *(görsel yerel arşivde)* |
+| Görsel kabul | Kullanıcıda: toplu inceleme (yalnız yerelde) |
 | Fiziksel ağ | rc.4 ile NOT_DONE |
 | Üretim | Onay yok |
 

@@ -33,9 +33,10 @@ ICON_SIZES = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192
 
 
 def version_code(name: str) -> str:
-    """1.4.0 was 140, so 2.0.0 is 200 and its candidate rc.5 is 195: every step is an update."""
-    major, minor, patch, rc = re.fullmatch(r"(\d+)\.(\d)\.(\d)(?:-rc\.(\d))?", name).groups()
-    return str(int(major + minor + patch) - (10 - int(rc) if rc else 0))
+    """2.0.0-rc.15 is 20015 and 2.0.0 is 20099. Until rc.9 the numbers were 140 to 199, so every
+    step is an update."""
+    major, minor, patch, rc = re.fullmatch(r"(\d+)\.(\d)\.(\d)(?:-rc\.(\d{1,2}))?", name).groups()
+    return str(int(major + minor + patch) * 100 + (int(rc) if rc else 99))
 
 
 def sdk() -> Path:

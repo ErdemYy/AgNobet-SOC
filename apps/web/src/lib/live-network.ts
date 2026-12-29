@@ -16,7 +16,9 @@ export type LiveMode = "idle" | "real_live" | "isolated_lab";
 export type ViewMode = LiveMode | "recorded_demo";
 export type CaptureSource = "live" | "lab_live";
 
-export type SeriesPoint = { t: number; offset?: number; measuredAt?: string; packets: number; bytes: number };
+export type SeriesPoint = { t: number; offset?: number; measuredAt?: string; packets: number; bytes: number;
+  /** Sent by and received by this computer; absent from servers before 2.0.0-rc.6 and from traffic inside the computer. */
+  outboundBytes?: number; inboundBytes?: number };
 type Accounting = { recordsObserved: number | null; packetsProcessed: number | null;
   physicalDropCounters: "unsupported"; telemetrySamplesLost: number | null };
 
@@ -131,7 +133,8 @@ export function parseSnapshot(raw: unknown): LiveSnapshot | null {
   if (raw.mode === "isolated_lab" && s.captureSource !== "lab_live") return null;
   if (raw.mode === "real_live" && s.captureSource !== "live") return null;
   if (!isRec(t) || !num(t.pps) || !num(t.bps) || !arr(t.series)
-    || !t.series.every(p => isRec(p) && num(p.t) && num(p.packets) && num(p.bytes))) return null;
+    || !t.series.every(p => isRec(p) && num(p.t) && num(p.packets) && num(p.bytes)
+      && (p.outboundBytes === undefined || num(p.outboundBytes)) && (p.inboundBytes === undefined || num(p.inboundBytes)))) return null;
   if (!arr(raw.protocols) || !raw.protocols.every(p => isRec(p) && str(p.protocol) && num(p.packets) && num(p.share))) return null;
   if (!isRec(c) || !num(c.active) || !arr(c.items) || typeof c.restricted !== "boolean") return null;
   if (!isRec(d) || !num(d.count) || typeof d.restricted !== "boolean" || (d.items !== undefined && !arr(d.items))) return null;

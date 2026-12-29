@@ -54,4 +54,4 @@ Giriş uç noktasının hata yanıtları görüntü için tarayıcıda taklit ed
 - Eski modül sayfalarında (genel bakış, sensörler) bazı küçük bağlantılar telefonda 36 px'in altında. rc.2'den beri böyle.
 - Analistin Ayarlar bölümünde yalnız bu tanıtım var; kullanıcı kendi şifresini değiştiremez. Yeni uç eklenmedi.
 
-Görüntüler: screenshots/ui-03 *(görsel yerel arşivde)*
+Görüntüler: screenshots/ui-03 (yalnız yerelde)

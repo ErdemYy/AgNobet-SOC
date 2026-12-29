@@ -6,7 +6,7 @@
 |---|---|
 | Paket duman testi | **PASS** |
 | Normal loopback | **PASS**, yalnız izole loopback: 2 tamamlandı, 1 arayüzden iptal. Başlatma 3 / 3 |
-| Görsel kabul | Kullanıcıda: toplu inceleme *(görsel yerel arşivde)* |
+| Görsel kabul | Kullanıcıda: toplu inceleme (yalnız yerelde) |
 | B14 | **UNRESOLVED** |
 | Fiziksel ağ | rc.3 ile NOT_DONE |
 | Üretim | Onay yok |

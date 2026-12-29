@@ -1,0 +1,170 @@
+{
+ "schema": "agnobet-deviation-check-v1",
+ "dataKind": "SYNTHETIC_PIPELINE_ONLY",
+ "scoreMeaning": "distance from the usual level; no probability and no attack verdict",
+ "facts": {
+  "trainWindows": 998,
+  "calibrationWindows": 368,
+  "largestScoreGapToScikitLearn": 1.1102230246251565e-16
+ },
+ "models": {
+  "isolation_forest": {
+   "model": {
+    "id": "isolation-synthetic",
+    "version": "m07-deviation-1",
+    "sha256": "07a3c85643c1f760eb29e80c63076db1df161fee62b01c8b901234bcb06a61e0",
+    "bytes": 271001
+   },
+   "loadedInNewProcess": true,
+   "processState": "finished",
+   "windows": 271,
+   "scored": 258,
+   "flagged": 61,
+   "abstained": {
+    "partial_window": 2,
+    "history_too_short": 11
+   },
+   "sameAsDirectComputation": true,
+   "queueLoss": 0,
+   "typicalWindow": {
+    "window": 163,
+    "secondsFromStart": 1630,
+    "score": 0.4246104704060488,
+    "threshold": 0.6185769224901483,
+    "state": "clear",
+    "inputs": {
+     "packets_per_second": 4.8,
+     "ip_bytes_per_second": 184.8,
+     "peak_second_packet_share": 0.4167,
+     "inbound_packet_share": 0.5,
+     "inbound_byte_share": 0.5,
+     "udp_packet_share": 0.125,
+     "active_flows": 6.0,
+     "new_flow_share": 1.0,
+     "tcp_attempts_out": 3.0,
+     "tcp_reset_packet_share": 0.0,
+     "remote_hosts": 4.0,
+     "remote_ports_contacted": 2.0,
+     "remote_host_entropy_bits": 1.8648,
+     "attempt_targets_10m": 27.0,
+     "attempts_answered_share_1m": 1.0,
+     "log_packets_1m_vs_10m": -0.1933
+    }
+   },
+   "highestWindow": {
+    "window": 268,
+    "secondsFromStart": 2680,
+    "score": 0.6762300338506491,
+    "threshold": 0.6185769224901483,
+    "state": "candidate",
+    "inputs": {
+     "packets_per_second": 6.2,
+     "ip_bytes_per_second": 240.8,
+     "peak_second_packet_share": 0.4839,
+     "inbound_packet_share": 0.2097,
+     "inbound_byte_share": 0.201,
+     "udp_packet_share": 0.0968,
+     "active_flows": 42.0,
+     "new_flow_share": 1.0,
+     "tcp_attempts_out": 39.0,
+     "tcp_reset_packet_share": 0.0,
+     "remote_hosts": 39.0,
+     "remote_ports_contacted": 3.0,
+     "remote_host_entropy_bits": 4.5942,
+     "attempt_targets_10m": 1010.0,
+     "attempts_answered_share_1m": 0.0744,
+     "log_packets_1m_vs_10m": -0.796
+    }
+   }
+  },
+  "robust": {
+   "model": {
+    "id": "robust-synthetic",
+    "version": "m07-deviation-1",
+    "sha256": "56cd55435ba5031207d923a4593eccf10afcc44bb8d32e7e161634bcf6f91524",
+    "bytes": 1411
+   },
+   "loadedInNewProcess": true,
+   "processState": "finished",
+   "windows": 271,
+   "scored": 258,
+   "flagged": 60,
+   "abstained": {
+    "partial_window": 2,
+    "history_too_short": 11
+   },
+   "sameAsDirectComputation": true,
+   "queueLoss": 0,
+   "typicalWindow": {
+    "window": 191,
+    "secondsFromStart": 1910,
+    "score": 1.425498537995348,
+    "threshold": 4.941939584546397,
+    "state": "clear",
+    "inputs": {
+     "packets_per_second": 7.2,
+     "ip_bytes_per_second": 276.0,
+     "peak_second_packet_share": 0.5139,
+     "inbound_packet_share": 0.5,
+     "inbound_byte_share": 0.5,
+     "udp_packet_share": 0.1389,
+     "active_flows": 10.0,
+     "new_flow_share": 1.0,
+     "tcp_attempts_out": 5.0,
+     "tcp_reset_packet_share": 0.0,
+     "remote_hosts": 3.0,
+     "remote_ports_contacted": 2.0,
+     "remote_host_entropy_bits": 1.3297,
+     "attempt_targets_10m": 29.0,
+     "attempts_answered_share_1m": 1.0,
+     "log_packets_1m_vs_10m": -0.2149
+    }
+   },
+   "highestWindow": {
+    "window": 256,
+    "secondsFromStart": 2560,
+    "score": 13.043986827462142,
+    "threshold": 4.941939584546397,
+    "state": "candidate",
+    "inputs": {
+     "packets_per_second": 25.6,
+     "ip_bytes_per_second": 1000.0,
+     "peak_second_packet_share": 0.3984,
+     "inbound_packet_share": 0.2852,
+     "inbound_byte_share": 0.28,
+     "udp_packet_share": 0.0781,
+     "active_flows": 129.0,
+     "new_flow_share": 1.0,
+     "tcp_attempts_out": 119.0,
+     "tcp_reset_packet_share": 0.0,
+     "remote_hosts": 107.0,
+     "remote_ports_contacted": 3.0,
+     "remote_host_entropy_bits": 5.0578,
+     "attempt_targets_10m": 1000.0,
+     "attempts_answered_share_1m": 0.0808,
+     "log_packets_1m_vs_10m": 0.0212
+    }
+   }
+  }
+ },
+ "v1": {
+  "packets": 30867,
+  "signals": 57,
+  "alerts": 1,
+  "decisions": {
+   "alerted": 1,
+   "merged": 56,
+   "duplicate_evidence": 0,
+   "shadow": 0,
+   "abstained": 0,
+   "rate_limited": 0,
+   "suppressed_false_positive": 0,
+   "suppressed_cooldown": 0,
+   "rejected_source": 0
+  },
+  "sha256": "5f74c0fd9f435400ced5a3d4c2425ba8a8f7d89a772aaba089d748308476fa21",
+  "identicalWithModelAndInventory": true
+ },
+ "productPinsAModel": false,
+ "ok": true
+}

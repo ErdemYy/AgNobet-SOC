@@ -107,6 +107,16 @@ class ModelRuntime:
             finally:
                 self.lock.release()
 
+    def release(self):
+        """Gives the memory of a model back that nobody is using; a running one ends by itself."""
+        if self.lock.acquire(blocking=False):
+            try:
+                if self.process is not None:
+                    self._discard()
+                    self.state = "cold"
+            finally:
+                self.lock.release()
+
     def close(self) -> None:
         self.closed = True
         with self.lock:

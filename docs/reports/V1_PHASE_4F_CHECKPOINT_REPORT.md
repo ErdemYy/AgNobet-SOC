@@ -6,7 +6,7 @@
 
 ## Onay ve başlangıç
 
-Kullanıcı, Faz 4E’de kabul edilen 115 yol için doğrulama, kontrollü staging ve yerel commit oluşturmayı açıkça onayladı. Kaynak otoritesi Faz 4E’nin donmuş listesi ve dokuz gruplu planıydı. Repo kökü `C:/Users/Erdem/Documents/AgNobet`, branch `main`, başlangıç HEAD `c9b30d70e0fad51e467b359b6cd8d3ae2d1314f7`. Index boştu. Merge, rebase, cherry-pick veya başka bir Git işlemi aktif değildi. Etkin commit hook’u bulunmadı. [Onay planı](V1_FINAL_CHECKPOINT_APPROVAL_PLAN.md)
+Kullanıcı, Faz 4E’de kabul edilen 115 yol için doğrulama, kontrollü staging ve yerel commit oluşturmayı açıkça onayladı. Kaynak otoritesi Faz 4E’nin donmuş listesi ve dokuz gruplu planıydı. Repo kökü `%USERPROFILE%/Documents/AgNobet`, branch `main`, başlangıç HEAD `c9b30d70e0fad51e467b359b6cd8d3ae2d1314f7`. Index boştu. Merge, rebase, cherry-pick veya başka bir Git işlemi aktif değildi. Etkin commit hook’u bulunmadı. [Onay planı](V1_FINAL_CHECKPOINT_APPROVAL_PLAN.md)
 
 Başlangıçta 90 izlenen değişiklik ve 28 izlenmeyen dosya vardı. İzlenmeyenlerin 25’i checkpoint listesinde, üçü Faz 4E onay belgeleri kapsamındaydı. 115 yolun her biri Git durumu, grup, dosya tipi, boyut, gerçek yol ve SHA-256 ile doğrulandı. Tüm hash’ler Faz 4D ve Faz 4E ile eşleşti. Yönlendirilmiş veya repo sınırı dışında yol bulunmadı. Onay kapsamındaki en büyük dosya 626.134 bayttı ve tamamı metindi. `.gitignore` aynı kaldı.
 

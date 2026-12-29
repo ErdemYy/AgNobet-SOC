@@ -1,0 +1,1897 @@
+{
+ "schema": "agnobet-model-studies-v1",
+ "seeds": [
+  20261224,
+  20261225,
+  20261226
+ ],
+ "note": "Development on seen recordings; frozen models of MASTER-13.",
+ "forest": {
+  "medianShareOutsideTraining": {
+   "ip_bytes_per_second": 0.0196,
+   "mean_ip_packet_bytes": 0.0163,
+   "tcp_reset_packet_share": 0.016,
+   "packets_per_second": 0.0157,
+   "attempts_out_refused_share": 0.0154,
+   "inbound_byte_share": 0.0146,
+   "inbound_packet_share": 0.0134,
+   "remote_ports_contacted": 0.0095,
+   "tcp_attempts_out": 0.0094,
+   "remote_host_entropy_bits": 0.0091,
+   "active_flows": 0.0089,
+   "peak_second_packet_share": 0.0086,
+   "top_remote_packet_share": 0.0077,
+   "attempt_targets_1m": 0.0056,
+   "remote_hosts": 0.0052,
+   "udp_packet_share": 0.0,
+   "new_flow_share": 0.0,
+   "attempts_answered_share_1m": 0.0,
+   "attempts_out_unanswered_share": 0.0,
+   "syn_repeat_share": 0.0,
+   "one_way_peer_share": 0.0,
+   "long_flow_share": 0.0
+  },
+  "expectedOutside": 0.02,
+  "byComputer": {
+   "A": {
+    "outside": 0.0087,
+    "trainWindows": 2825,
+    "markedShare": 0.0,
+    "limit": 0.590967180223856,
+    "blockLimits": [
+     0.5322,
+     0.5496,
+     0.5401,
+     0.4983,
+     0.5124,
+     0.6541
+    ],
+    "markedWithoutOneBlock": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0263
+    ],
+    "markedAtShare": {
+     "0.002": 0.0,
+     "0.005": 0.0,
+     "0.01": 0.0,
+     "0.02": 0.0259
+    },
+    "halfDaySpearman": 0.9636
+   },
+   "C": {
+    "outside": 0.0303,
+    "trainWindows": 2158,
+    "markedShare": 0.011,
+    "limit": 0.5920796930716388,
+    "blockLimits": [
+     0.6091,
+     0.5814,
+     0.5342,
+     0.5378,
+     0.5946,
+     0.5067
+    ],
+    "markedWithoutOneBlock": [
+     0.0212,
+     0.011,
+     0.011,
+     0.011,
+     0.0594,
+     0.011
+    ],
+    "markedAtShare": {
+     "0.002": 0.0,
+     "0.005": 0.0042,
+     "0.01": 0.011,
+     "0.02": 0.0696
+    },
+    "halfDaySpearman": 0.981
+   },
+   "E": {
+    "outside": 0.009,
+    "trainWindows": 2321,
+    "markedShare": 0.0143,
+    "limit": 0.5542378158311815,
+    "blockLimits": [
+     0.543,
+     0.5723,
+     0.5211,
+     0.5694,
+     0.5487,
+     0.5287
+    ],
+    "markedWithoutOneBlock": [
+     0.0117,
+     0.0162,
+     0.0117,
+     0.0169,
+     0.0117,
+     0.0117
+    ],
+    "markedAtShare": {
+     "0.002": 0.0026,
+     "0.005": 0.0065,
+     "0.01": 0.0143,
+     "0.02": 0.0285
+    },
+    "halfDaySpearman": 0.9738
+   },
+   "G": {
+    "outside": 0.0236,
+    "trainWindows": 1894,
+    "markedShare": 0.0,
+    "limit": 0.5876373814960552,
+    "blockLimits": [
+     0.5917,
+     0.5951,
+     0.5205,
+     0.5372,
+     0.5418,
+     0.5688
+    ],
+    "markedWithoutOneBlock": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "markedAtShare": {
+     "0.002": 0.0,
+     "0.005": 0.0,
+     "0.01": 0.0,
+     "0.02": 0.0023
+    },
+    "halfDaySpearman": 0.8677
+   },
+   "I": {
+    "outside": 0.0075,
+    "trainWindows": 2306,
+    "markedShare": 0.0056,
+    "limit": 0.5608359847554368,
+    "blockLimits": [
+     0.5312,
+     0.5476,
+     0.5318,
+     0.5463,
+     0.6203,
+     0.5366
+    ],
+    "markedWithoutOneBlock": [
+     0.0056,
+     0.0056,
+     0.0056,
+     0.0056,
+     0.0089,
+     0.0056
+    ],
+    "markedAtShare": {
+     "0.002": 0.0,
+     "0.005": 0.0028,
+     "0.01": 0.0056,
+     "0.02": 0.0089
+    },
+    "halfDaySpearman": 0.9048
+   },
+   "B": {
+    "outside": 0.0576,
+    "trainWindows": 1856,
+    "markedShare": 0.0018,
+    "limit": 0.579217584904112,
+    "blockLimits": [
+     0.5737,
+     0.5119,
+     0.4989,
+     0.5564,
+     0.5903,
+     0.5081
+    ],
+    "markedWithoutOneBlock": [
+     0.0018,
+     0.0018,
+     0.0018,
+     0.0018,
+     0.0316,
+     0.0018
+    ],
+    "markedAtShare": {
+     "0.002": 0.0,
+     "0.005": 0.0009,
+     "0.01": 0.0018,
+     "0.02": 0.0199
+    },
+    "halfDaySpearman": 0.9595
+   },
+   "D": {
+    "outside": 0.0426,
+    "trainWindows": 2214,
+    "markedShare": 0.0299,
+    "limit": 0.544706482061897,
+    "blockLimits": [
+     0.5366,
+     0.5269,
+     0.5501,
+     0.5447,
+     0.5332,
+     0.6059
+    ],
+    "markedWithoutOneBlock": [
+     0.0267,
+     0.0267,
+     0.033,
+     0.0283,
+     0.0283,
+     0.0353
+    ],
+    "markedAtShare": {
+     "0.002": 0.0008,
+     "0.005": 0.0165,
+     "0.01": 0.0299,
+     "0.02": 0.0424
+    },
+    "halfDaySpearman": 0.9728
+   },
+   "F": {
+    "outside": 0.019,
+    "trainWindows": 2258,
+    "markedShare": 0.0033,
+    "limit": 0.5950916475102911,
+    "blockLimits": [
+     0.6064,
+     0.5067,
+     0.5348,
+     0.5451,
+     0.5277,
+     0.5301
+    ],
+    "markedWithoutOneBlock": [
+     0.0911,
+     0.0033,
+     0.0033,
+     0.0033,
+     0.0033,
+     0.0033
+    ],
+    "markedAtShare": {
+     "0.002": 0.0008,
+     "0.005": 0.0033,
+     "0.01": 0.0033,
+     "0.02": 0.0083
+    },
+    "halfDaySpearman": 0.9821
+   },
+   "H": {
+    "outside": 0.009,
+    "trainWindows": 2208,
+    "markedShare": 0.0211,
+    "limit": 0.5500793863952913,
+    "blockLimits": [
+     0.5646,
+     0.5366,
+     0.5393,
+     0.5469,
+     0.5299,
+     0.5464
+    ],
+    "markedWithoutOneBlock": [
+     0.0255,
+     0.0194,
+     0.0194,
+     0.0211,
+     0.0194,
+     0.0194
+    ],
+    "markedAtShare": {
+     "0.002": 0.0144,
+     "0.005": 0.0161,
+     "0.01": 0.0211,
+     "0.02": 0.0272
+    },
+    "halfDaySpearman": 0.9766
+   },
+   "J": {
+    "outside": 0.0099,
+    "trainWindows": 2343,
+    "markedShare": 0.0157,
+    "limit": 0.5479966914627629,
+    "blockLimits": [
+     0.5499,
+     0.5112,
+     0.5305,
+     0.5591,
+     0.5558,
+     0.5424
+    ],
+    "markedWithoutOneBlock": [
+     0.0162,
+     0.0152,
+     0.0157,
+     0.0162,
+     0.0182,
+     0.0157
+    ],
+    "markedAtShare": {
+     "0.002": 0.0074,
+     "0.005": 0.0138,
+     "0.01": 0.0157,
+     "0.02": 0.0246
+    },
+    "halfDaySpearman": 0.916
+   },
+   "K": {
+    "outside": 0.011,
+    "trainWindows": 1409,
+    "markedShare": 0.0027,
+    "limit": 0.5632821361539657,
+    "blockLimits": [
+     0.5604,
+     0.5674,
+     0.5457,
+     0.4999,
+     0.5752,
+     0.5414
+    ],
+    "markedWithoutOneBlock": [
+     0.0027,
+     0.0037,
+     0.0018,
+     0.0018,
+     0.0027,
+     0.0018
+    ],
+    "markedAtShare": {
+     "0.002": 0.0,
+     "0.005": 0.0009,
+     "0.01": 0.0027,
+     "0.02": 0.0055
+    },
+    "halfDaySpearman": 0.9885
+   }
+  },
+  "driftAgainstMarkedSpearman": -0.009,
+  "development": {
+   "seeds": [
+    {
+     "markedShare": 0.0053,
+     "worstComputer": 0.0143,
+     "falseEventsPerHour": 0.5828,
+     "noticed": [
+      63,
+      100
+     ],
+     "twinsMarked": [
+      0,
+      10
+     ]
+    },
+    {
+     "markedShare": 0.0084,
+     "worstComputer": 0.0357,
+     "falseEventsPerHour": 1.0429,
+     "noticed": [
+      63,
+      100
+     ],
+     "twinsMarked": [
+      1,
+      10
+     ]
+    },
+    {
+     "markedShare": 0.006,
+     "worstComputer": 0.0143,
+     "falseEventsPerHour": 0.5828,
+     "noticed": [
+      67,
+      100
+     ],
+     "twinsMarked": [
+      0,
+      10
+     ]
+    }
+   ],
+   "robust": {
+    "markedShare": 0.012,
+    "worstComputer": 0.0233,
+    "falseEventsPerHour": 1.0429,
+    "noticed": [
+     44,
+     100
+    ],
+    "twinsMarked": [
+     0,
+     10
+    ]
+   }
+  },
+  "later": {
+   "seeds": [
+    {
+     "markedShare": 0.0137,
+     "worstComputer": 0.0299,
+     "falseEventsPerHour": 1.0179,
+     "noticed": [
+      82,
+      120
+     ],
+     "twinsMarked": [
+      2,
+      12
+     ]
+    },
+    {
+     "markedShare": 0.0202,
+     "worstComputer": 0.0514,
+     "falseEventsPerHour": 1.7144,
+     "noticed": [
+      68,
+      120
+     ],
+     "twinsMarked": [
+      4,
+      12
+     ]
+    },
+    {
+     "markedShare": 0.0146,
+     "worstComputer": 0.029,
+     "falseEventsPerHour": 1.0715,
+     "noticed": [
+      69,
+      120
+     ],
+     "twinsMarked": [
+      3,
+      12
+     ]
+    }
+   ],
+   "robust": {
+    "markedShare": 0.0078,
+    "worstComputer": 0.0194,
+    "falseEventsPerHour": 0.6965,
+    "noticed": [
+     73,
+     120
+    ],
+    "twinsMarked": [
+     1,
+     12
+    ]
+   }
+  }
+ },
+ "boosted": {
+  "classWindows": {
+   "hakai": {
+    "clean": 11504,
+    "hide_and_seek": 3556,
+    "mirai": 1817,
+    "muhstik": 3556,
+    "torii": 3416
+   },
+   "hide_and_seek": {
+    "clean": 11504,
+    "hakai": 2890,
+    "mirai": 1817,
+    "muhstik": 3556,
+    "torii": 3416
+   },
+   "mirai": {
+    "clean": 11504,
+    "hakai": 2890,
+    "hide_and_seek": 3556,
+    "muhstik": 3556,
+    "torii": 3416
+   },
+   "muhstik": {
+    "clean": 11504,
+    "hakai": 2890,
+    "hide_and_seek": 3556,
+    "mirai": 1817,
+    "torii": 3416
+   },
+   "torii": {
+    "clean": 11504,
+    "hakai": 2890,
+    "hide_and_seek": 3556,
+    "mirai": 1817,
+    "muhstik": 3556
+   }
+  },
+  "as_before": {
+   "markedShare": 0.0064,
+   "worstComputer": 0.0181,
+   "falseEventsPerHour": 0.5465,
+   "noticed": [
+    71,
+    120
+   ],
+   "twinsMarked": [
+    17,
+    60
+   ],
+   "windowRecall": 0.6677,
+   "eventShare": 0.5917,
+   "byFamily": {
+    "hakai": {
+     "events": [
+      18,
+      24
+     ],
+     "windowRecall": 0.5849,
+     "trainAuc": 0.9857,
+     "newMalwareAuc": 0.987
+    },
+    "hide_and_seek": {
+     "events": [
+      18,
+      24
+     ],
+     "windowRecall": 0.9865,
+     "trainAuc": 0.988,
+     "newMalwareAuc": 0.9993
+    },
+    "mirai": {
+     "events": [
+      11,
+      24
+     ],
+     "windowRecall": 0.7828,
+     "trainAuc": 0.9887,
+     "newMalwareAuc": 0.9381
+    },
+    "muhstik": {
+     "events": [
+      18,
+      24
+     ],
+     "windowRecall": 0.9853,
+     "trainAuc": 0.9823,
+     "newMalwareAuc": 0.9992
+    },
+    "torii": {
+     "events": [
+      6,
+      24
+     ],
+     "windowRecall": 0.0148,
+     "trainAuc": 0.9977,
+     "newMalwareAuc": 0.6434
+    }
+   },
+   "markedShareByComputer": {
+    "B": 0.011,
+    "D": 0.0135,
+    "F": 0.002,
+    "H": 0.0036,
+    "J": 0.0029,
+    "K": 0.0093
+   },
+   "gain": {
+    "attempts_answered_share_1m": 0.3633,
+    "syn_repeat_share": 0.2369,
+    "long_flow_share": 0.0607,
+    "attempts_out_unanswered_share": 0.0579,
+    "mean_ip_packet_bytes": 0.0529,
+    "remote_ports_contacted": 0.0325,
+    "new_flow_share": 0.0237,
+    "inbound_byte_share": 0.0229
+   }
+  },
+  "no_weights": {
+   "markedShare": 0.0064,
+   "worstComputer": 0.0196,
+   "falseEventsPerHour": 0.6054,
+   "noticed": [
+    69,
+    120
+   ],
+   "twinsMarked": [
+    18,
+    60
+   ],
+   "windowRecall": 0.6609,
+   "eventShare": 0.575,
+   "byFamily": {
+    "hakai": {
+     "events": [
+      20,
+      24
+     ],
+     "windowRecall": 0.5402,
+     "trainAuc": 0.9859,
+     "newMalwareAuc": 0.9837
+    },
+    "hide_and_seek": {
+     "events": [
+      18,
+      24
+     ],
+     "windowRecall": 0.9865,
+     "trainAuc": 0.988,
+     "newMalwareAuc": 0.9993
+    },
+    "mirai": {
+     "events": [
+      10,
+      24
+     ],
+     "windowRecall": 0.7957,
+     "trainAuc": 0.9888,
+     "newMalwareAuc": 0.9388
+    },
+    "muhstik": {
+     "events": [
+      16,
+      24
+     ],
+     "windowRecall": 0.9853,
+     "trainAuc": 0.9823,
+     "newMalwareAuc": 0.999
+    },
+    "torii": {
+     "events": [
+      5,
+      24
+     ],
+     "windowRecall": 0.0153,
+     "trainAuc": 0.9975,
+     "newMalwareAuc": 0.6402
+    }
+   },
+   "markedShareByComputer": {
+    "B": 0.0108,
+    "D": 0.0137,
+    "F": 0.0025,
+    "H": 0.0032,
+    "J": 0.0029,
+    "K": 0.0093
+   },
+   "gain": {
+    "attempts_answered_share_1m": 0.3174,
+    "syn_repeat_share": 0.2339,
+    "attempts_out_unanswered_share": 0.0852,
+    "long_flow_share": 0.0736,
+    "mean_ip_packet_bytes": 0.0557,
+    "remote_ports_contacted": 0.0334,
+    "one_way_peer_share": 0.0265,
+    "new_flow_share": 0.0248
+   }
+  },
+  "small_trees": {
+   "markedShare": 0.0065,
+   "worstComputer": 0.0172,
+   "falseEventsPerHour": 0.5358,
+   "noticed": [
+    68,
+    120
+   ],
+   "twinsMarked": [
+    17,
+    60
+   ],
+   "windowRecall": 0.6659,
+   "eventShare": 0.5667,
+   "byFamily": {
+    "hakai": {
+     "events": [
+      18,
+      24
+     ],
+     "windowRecall": 0.5795,
+     "trainAuc": 0.9753,
+     "newMalwareAuc": 0.9865
+    },
+    "hide_and_seek": {
+     "events": [
+      18,
+      24
+     ],
+     "windowRecall": 0.9837,
+     "trainAuc": 0.9763,
+     "newMalwareAuc": 0.9991
+    },
+    "mirai": {
+     "events": [
+      10,
+      24
+     ],
+     "windowRecall": 0.7897,
+     "trainAuc": 0.9804,
+     "newMalwareAuc": 0.9371
+    },
+    "muhstik": {
+     "events": [
+      18,
+      24
+     ],
+     "windowRecall": 0.983,
+     "trainAuc": 0.9702,
+     "newMalwareAuc": 0.9989
+    },
+    "torii": {
+     "events": [
+      4,
+      24
+     ],
+     "windowRecall": 0.0129,
+     "trainAuc": 0.9951,
+     "newMalwareAuc": 0.6468
+    }
+   },
+   "markedShareByComputer": {
+    "B": 0.0121,
+    "D": 0.0135,
+    "F": 0.0007,
+    "H": 0.0033,
+    "J": 0.0028,
+    "K": 0.011
+   },
+   "gain": {
+    "attempts_answered_share_1m": 0.3871,
+    "syn_repeat_share": 0.2405,
+    "attempts_out_unanswered_share": 0.0721,
+    "long_flow_share": 0.066,
+    "mean_ip_packet_bytes": 0.0485,
+    "remote_ports_contacted": 0.0316,
+    "new_flow_share": 0.0254,
+    "one_way_peer_share": 0.0191
+   }
+  },
+  "shuffled": {
+   "markedShare": 0.0014,
+   "worstComputer": 0.0067,
+   "falseEventsPerHour": 0.1607,
+   "noticed": [
+    16,
+    120
+   ],
+   "twinsMarked": [
+    0,
+    60
+   ],
+   "windowRecall": 0.0069,
+   "eventShare": 0.1333,
+   "byFamily": {
+    "hakai": {
+     "events": [
+      0,
+      24
+     ],
+     "windowRecall": 0.0003,
+     "trainAuc": 0.5269,
+     "newMalwareAuc": 0.5961
+    },
+    "hide_and_seek": {
+     "events": [
+      9,
+      24
+     ],
+     "windowRecall": 0.0161,
+     "trainAuc": 0.5041,
+     "newMalwareAuc": 0.402
+    },
+    "mirai": {
+     "events": [
+      0,
+      24
+     ],
+     "windowRecall": 0.0,
+     "trainAuc": 0.5159,
+     "newMalwareAuc": 0.5559
+    },
+    "muhstik": {
+     "events": [
+      7,
+      24
+     ],
+     "windowRecall": 0.0131,
+     "trainAuc": 0.5308,
+     "newMalwareAuc": 0.4689
+    },
+    "torii": {
+     "events": [
+      0,
+      24
+     ],
+     "windowRecall": 0.0,
+     "trainAuc": 0.527,
+     "newMalwareAuc": 0.4875
+    }
+   },
+   "markedShareByComputer": {
+    "B": 0.0018,
+    "D": 0.0005,
+    "F": 0.001,
+    "H": 0.0019,
+    "J": 0.0018,
+    "K": 0.0009
+   },
+   "gain": {
+    "peak_second_packet_share": 0.0821,
+    "top_remote_packet_share": 0.077,
+    "inbound_packet_share": 0.0716,
+    "inbound_byte_share": 0.0684,
+    "mean_ip_packet_bytes": 0.0657,
+    "packets_per_second": 0.0583,
+    "remote_host_entropy_bits": 0.0534,
+    "new_flow_share": 0.0517
+   }
+  }
+ },
+ "reconstruction": {
+  "development": {
+   "robust": {
+    "markedShare": 0.012,
+    "worstComputer": 0.0233,
+    "falseEventsPerHour": 1.0429,
+    "noticed": [
+     44,
+     100
+    ],
+    "twinsMarked": [
+     0,
+     10
+    ]
+   },
+   "linear_reconstruction": {
+    "markedShare": 0.0123,
+    "worstComputer": 0.0416,
+    "falseEventsPerHour": 1.7176,
+    "noticed": [
+     37,
+     100
+    ],
+    "twinsMarked": [
+     3,
+     10
+    ]
+   },
+   "autoencoder": {
+    "markedShare": 0.0064,
+    "worstComputer": 0.0382,
+    "falseEventsPerHour": 0.8895,
+    "noticed": [
+     41,
+     100
+    ],
+    "twinsMarked": [
+     1,
+     10
+    ]
+   },
+   "cut": {
+    "markedShare": 0.0173,
+    "worstComputer": 0.1146,
+    "falseEventsPerHour": 1.871,
+    "noticed": [
+     48,
+     100
+    ],
+    "twinsMarked": [
+     2,
+     10
+    ]
+   },
+   "quartiles": {
+    "markedShare": 0.0105,
+    "worstComputer": 0.0361,
+    "falseEventsPerHour": 1.5336,
+    "noticed": [
+     63,
+     100
+    ],
+    "twinsMarked": [
+     2,
+     10
+    ]
+   },
+   "small": {
+    "markedShare": 0.0126,
+    "worstComputer": 0.0422,
+    "falseEventsPerHour": 1.7483,
+    "noticed": [
+     57,
+     100
+    ],
+    "twinsMarked": [
+     3,
+     10
+    ]
+   }
+  },
+  "later": {
+   "robust": {
+    "markedShare": 0.0078,
+    "worstComputer": 0.0194,
+    "falseEventsPerHour": 0.6965,
+    "noticed": [
+     73,
+     120
+    ],
+    "twinsMarked": [
+     1,
+     12
+    ]
+   },
+   "linear_reconstruction": {
+    "markedShare": 0.1008,
+    "worstComputer": 0.5217,
+    "falseEventsPerHour": 2.8395,
+    "noticed": [
+     41,
+     120
+    ],
+    "twinsMarked": [
+     6,
+     12
+    ]
+   },
+   "autoencoder": {
+    "markedShare": 0.1007,
+    "worstComputer": 0.5416,
+    "falseEventsPerHour": 2.6252,
+    "noticed": [
+     56,
+     120
+    ],
+    "twinsMarked": [
+     5,
+     12
+    ]
+   },
+   "cut": {
+    "markedShare": 0.0798,
+    "worstComputer": 0.3183,
+    "falseEventsPerHour": 3.911,
+    "noticed": [
+     59,
+     120
+    ],
+    "twinsMarked": [
+     5,
+     12
+    ]
+   },
+   "quartiles": {
+    "markedShare": 0.1016,
+    "worstComputer": 0.3861,
+    "falseEventsPerHour": 4.2592,
+    "noticed": [
+     51,
+     120
+    ],
+    "twinsMarked": [
+     6,
+     12
+    ]
+   },
+   "small": {
+    "markedShare": 0.0614,
+    "worstComputer": 0.2242,
+    "falseEventsPerHour": 3.5092,
+    "noticed": [
+     41,
+     120
+    ],
+    "twinsMarked": [
+     7,
+     12
+    ]
+   }
+  },
+  "whyFalse": {
+   "windows": 912,
+   "missFromValuesFurtherThanFive": 0.9185,
+   "medianShareOfTheLargestInput": 0.436,
+   "byInput": {
+    "attempts_out_refused_share": 0.6762,
+    "attempts_answered_share_1m": 0.104,
+    "long_flow_share": 0.0714,
+    "tcp_reset_packet_share": 0.0282,
+    "one_way_peer_share": 0.0274,
+    "inbound_packet_share": 0.0222,
+    "attempts_out_unanswered_share": 0.0196,
+    "inbound_byte_share": 0.0135
+   }
+  }
+ },
+ "together": {
+  "seeds": {
+   "20261224": {
+    "companies": {
+     "rules": {
+      "noticed": 72,
+      "of": 120,
+      "falseEventsPerHour": 1.768,
+      "besideNewAlertsPerHour": 0.188,
+      "twinsMarkedShare": 0.0,
+      "medianModelDelay": null
+     },
+     "forest": {
+      "noticed": 82,
+      "of": 120,
+      "falseEventsPerHour": 1.018,
+      "besideNewAlertsPerHour": 1.018,
+      "twinsMarkedShare": 0.1667,
+      "medianModelDelay": 60.0
+     },
+     "lightgbm": {
+      "noticed": 73,
+      "of": 120,
+      "falseEventsPerHour": 0.455,
+      "besideNewAlertsPerHour": 0.455,
+      "twinsMarkedShare": 0.2667,
+      "medianModelDelay": 40
+     },
+     "autoencoder": {
+      "noticed": 56,
+      "of": 120,
+      "falseEventsPerHour": 2.625,
+      "besideNewAlertsPerHour": 2.625,
+      "twinsMarkedShare": 0.4167,
+      "medianModelDelay": 145.0
+     },
+     "rules+forest": {
+      "noticed": 96,
+      "of": 120,
+      "falseEventsPerHour": 2.759,
+      "besideNewAlertsPerHour": 1.205,
+      "twinsMarkedShare": 0.1667,
+      "medianModelDelay": 60.0
+     },
+     "rules+lightgbm": {
+      "noticed": 96,
+      "of": 120,
+      "falseEventsPerHour": 2.143,
+      "besideNewAlertsPerHour": 0.616,
+      "twinsMarkedShare": 0.2667,
+      "medianModelDelay": 40
+     },
+     "rules+autoencoder": {
+      "noticed": 89,
+      "of": 120,
+      "falseEventsPerHour": 3.965,
+      "besideNewAlertsPerHour": 2.813,
+      "twinsMarkedShare": 0.4167,
+      "medianModelDelay": 145.0
+     },
+     "forest+lightgbm": {
+      "noticed": 98,
+      "of": 120,
+      "falseEventsPerHour": 1.313,
+      "besideNewAlertsPerHour": 1.313,
+      "twinsMarkedShare": 0.3667,
+      "medianModelDelay": 40.0
+     },
+     "forest+autoencoder": {
+      "noticed": 100,
+      "of": 120,
+      "falseEventsPerHour": 3.161,
+      "besideNewAlertsPerHour": 3.161,
+      "twinsMarkedShare": 0.5833,
+      "medianModelDelay": 75.0
+     },
+     "lightgbm+autoencoder": {
+      "noticed": 87,
+      "of": 120,
+      "falseEventsPerHour": 2.839,
+      "besideNewAlertsPerHour": 2.839,
+      "twinsMarkedShare": 0.5333,
+      "medianModelDelay": 40
+     },
+     "rules+forest+lightgbm": {
+      "noticed": 102,
+      "of": 120,
+      "falseEventsPerHour": 2.973,
+      "besideNewAlertsPerHour": 1.473,
+      "twinsMarkedShare": 0.3667,
+      "medianModelDelay": 40.0
+     },
+     "rules+forest+autoencoder": {
+      "noticed": 102,
+      "of": 120,
+      "falseEventsPerHour": 4.5,
+      "besideNewAlertsPerHour": 3.348,
+      "twinsMarkedShare": 0.5833,
+      "medianModelDelay": 75.0
+     },
+     "rules+lightgbm+autoencoder": {
+      "noticed": 101,
+      "of": 120,
+      "falseEventsPerHour": 4.125,
+      "besideNewAlertsPerHour": 3.0,
+      "twinsMarkedShare": 0.5333,
+      "medianModelDelay": 40
+     },
+     "forest+lightgbm+autoencoder": {
+      "noticed": 106,
+      "of": 120,
+      "falseEventsPerHour": 3.348,
+      "besideNewAlertsPerHour": 3.348,
+      "twinsMarkedShare": 0.6333,
+      "medianModelDelay": 40.0
+     },
+     "rules+forest+lightgbm+autoencoder": {
+      "noticed": 106,
+      "of": 120,
+      "falseEventsPerHour": 4.634,
+      "besideNewAlertsPerHour": 3.509,
+      "twinsMarkedShare": 0.6333,
+      "medianModelDelay": 40.0
+     },
+     "rules+two_agree": {
+      "noticed": 102,
+      "of": 120,
+      "falseEventsPerHour": 2.277,
+      "besideNewAlertsPerHour": 0.75,
+      "twinsMarkedShare": 0.0667,
+      "medianModelDelay": 50.0
+     },
+     "two_agree": {
+      "noticed": 96,
+      "of": 120,
+      "falseEventsPerHour": 0.563,
+      "besideNewAlertsPerHour": 0.563,
+      "twinsMarkedShare": 0.0667,
+      "medianModelDelay": 50.0
+     }
+    },
+    "whoNoticed": {
+     "rules+forest+lightgbm+autoencoder": 22,
+     "rules+forest+lightgbm": 17,
+     "rules+forest": 14,
+     "nobody": 14,
+     "forest+lightgbm+autoencoder": 10,
+     "forest+lightgbm": 8,
+     "rules+lightgbm+autoencoder": 8,
+     "rules+forest+autoencoder": 5,
+     "forest": 5,
+     "lightgbm": 4,
+     "autoencoder": 4,
+     "rules+autoencoder": 4,
+     "lightgbm+autoencoder": 2,
+     "rules+lightgbm": 2,
+     "forest+autoencoder": 1
+    }
+   },
+   "20261225": {
+    "companies": {
+     "rules": {
+      "noticed": 72,
+      "of": 120,
+      "falseEventsPerHour": 1.768,
+      "besideNewAlertsPerHour": 0.188,
+      "twinsMarkedShare": 0.0,
+      "medianModelDelay": null
+     },
+     "forest": {
+      "noticed": 68,
+      "of": 120,
+      "falseEventsPerHour": 1.714,
+      "besideNewAlertsPerHour": 1.714,
+      "twinsMarkedShare": 0.3333,
+      "medianModelDelay": 65.0
+     },
+     "lightgbm": {
+      "noticed": 66,
+      "of": 120,
+      "falseEventsPerHour": 0.455,
+      "besideNewAlertsPerHour": 0.455,
+      "twinsMarkedShare": 0.3167,
+      "medianModelDelay": 40.0
+     },
+     "autoencoder": {
+      "noticed": 48,
+      "of": 120,
+      "falseEventsPerHour": 3.054,
+      "besideNewAlertsPerHour": 3.054,
+      "twinsMarkedShare": 0.5,
+      "medianModelDelay": 60.0
+     },
+     "rules+forest": {
+      "noticed": 94,
+      "of": 120,
+      "falseEventsPerHour": 3.295,
+      "besideNewAlertsPerHour": 1.875,
+      "twinsMarkedShare": 0.3333,
+      "medianModelDelay": 65.0
+     },
+     "rules+lightgbm": {
+      "noticed": 93,
+      "of": 120,
+      "falseEventsPerHour": 2.143,
+      "besideNewAlertsPerHour": 0.616,
+      "twinsMarkedShare": 0.3167,
+      "medianModelDelay": 40.0
+     },
+     "rules+autoencoder": {
+      "noticed": 86,
+      "of": 120,
+      "falseEventsPerHour": 4.286,
+      "besideNewAlertsPerHour": 3.241,
+      "twinsMarkedShare": 0.5,
+      "medianModelDelay": 60.0
+     },
+     "forest+lightgbm": {
+      "noticed": 95,
+      "of": 120,
+      "falseEventsPerHour": 1.982,
+      "besideNewAlertsPerHour": 1.982,
+      "twinsMarkedShare": 0.5667,
+      "medianModelDelay": 40
+     },
+     "forest+autoencoder": {
+      "noticed": 86,
+      "of": 120,
+      "falseEventsPerHour": 3.911,
+      "besideNewAlertsPerHour": 3.911,
+      "twinsMarkedShare": 0.6667,
+      "medianModelDelay": 60.0
+     },
+     "lightgbm+autoencoder": {
+      "noticed": 81,
+      "of": 120,
+      "falseEventsPerHour": 3.268,
+      "besideNewAlertsPerHour": 3.268,
+      "twinsMarkedShare": 0.6333,
+      "medianModelDelay": 40
+     },
+     "rules+forest+lightgbm": {
+      "noticed": 104,
+      "of": 120,
+      "falseEventsPerHour": 3.509,
+      "besideNewAlertsPerHour": 2.143,
+      "twinsMarkedShare": 0.5667,
+      "medianModelDelay": 40
+     },
+     "rules+forest+autoencoder": {
+      "noticed": 100,
+      "of": 120,
+      "falseEventsPerHour": 5.009,
+      "besideNewAlertsPerHour": 4.072,
+      "twinsMarkedShare": 0.6667,
+      "medianModelDelay": 60.0
+     },
+     "rules+lightgbm+autoencoder": {
+      "noticed": 99,
+      "of": 120,
+      "falseEventsPerHour": 4.447,
+      "besideNewAlertsPerHour": 3.429,
+      "twinsMarkedShare": 0.6333,
+      "medianModelDelay": 40
+     },
+     "forest+lightgbm+autoencoder": {
+      "noticed": 104,
+      "of": 120,
+      "falseEventsPerHour": 4.045,
+      "besideNewAlertsPerHour": 4.045,
+      "twinsMarkedShare": 0.7333,
+      "medianModelDelay": 40.0
+     },
+     "rules+forest+lightgbm+autoencoder": {
+      "noticed": 108,
+      "of": 120,
+      "falseEventsPerHour": 5.116,
+      "besideNewAlertsPerHour": 4.206,
+      "twinsMarkedShare": 0.7333,
+      "medianModelDelay": 40.0
+     },
+     "rules+two_agree": {
+      "noticed": 103,
+      "of": 120,
+      "falseEventsPerHour": 2.625,
+      "besideNewAlertsPerHour": 1.125,
+      "twinsMarkedShare": 0.0667,
+      "medianModelDelay": 50
+     },
+     "two_agree": {
+      "noticed": 97,
+      "of": 120,
+      "falseEventsPerHour": 0.964,
+      "besideNewAlertsPerHour": 0.964,
+      "twinsMarkedShare": 0.0667,
+      "medianModelDelay": 50
+     }
+    },
+    "whoNoticed": {
+     "rules+forest+lightgbm+autoencoder": 18,
+     "rules+forest": 14,
+     "nobody": 12,
+     "rules+forest+lightgbm": 10,
+     "rules+lightgbm": 10,
+     "forest": 9,
+     "lightgbm": 8,
+     "rules+lightgbm+autoencoder": 7,
+     "forest+lightgbm+autoencoder": 6,
+     "forest+lightgbm": 5,
+     "rules+autoencoder": 5,
+     "rules": 4,
+     "autoencoder": 4,
+     "rules+forest+autoencoder": 4,
+     "lightgbm+autoencoder": 2,
+     "forest+autoencoder": 2
+    }
+   },
+   "20261226": {
+    "companies": {
+     "rules": {
+      "noticed": 72,
+      "of": 120,
+      "falseEventsPerHour": 1.768,
+      "besideNewAlertsPerHour": 0.188,
+      "twinsMarkedShare": 0.0,
+      "medianModelDelay": null
+     },
+     "forest": {
+      "noticed": 69,
+      "of": 120,
+      "falseEventsPerHour": 1.072,
+      "besideNewAlertsPerHour": 1.072,
+      "twinsMarkedShare": 0.25,
+      "medianModelDelay": 60
+     },
+     "lightgbm": {
+      "noticed": 70,
+      "of": 120,
+      "falseEventsPerHour": 0.455,
+      "besideNewAlertsPerHour": 0.455,
+      "twinsMarkedShare": 0.2833,
+      "medianModelDelay": 40.0
+     },
+     "autoencoder": {
+      "noticed": 64,
+      "of": 120,
+      "falseEventsPerHour": 2.331,
+      "besideNewAlertsPerHour": 2.331,
+      "twinsMarkedShare": 0.3333,
+      "medianModelDelay": 60.0
+     },
+     "rules+forest": {
+      "noticed": 94,
+      "of": 120,
+      "falseEventsPerHour": 2.786,
+      "besideNewAlertsPerHour": 1.259,
+      "twinsMarkedShare": 0.25,
+      "medianModelDelay": 60
+     },
+     "rules+lightgbm": {
+      "noticed": 93,
+      "of": 120,
+      "falseEventsPerHour": 2.143,
+      "besideNewAlertsPerHour": 0.616,
+      "twinsMarkedShare": 0.2833,
+      "medianModelDelay": 40.0
+     },
+     "rules+autoencoder": {
+      "noticed": 90,
+      "of": 120,
+      "falseEventsPerHour": 3.75,
+      "besideNewAlertsPerHour": 2.518,
+      "twinsMarkedShare": 0.3333,
+      "medianModelDelay": 60.0
+     },
+     "forest+lightgbm": {
+      "noticed": 95,
+      "of": 120,
+      "falseEventsPerHour": 1.393,
+      "besideNewAlertsPerHour": 1.393,
+      "twinsMarkedShare": 0.4667,
+      "medianModelDelay": 40
+     },
+     "forest+autoencoder": {
+      "noticed": 97,
+      "of": 120,
+      "falseEventsPerHour": 2.839,
+      "besideNewAlertsPerHour": 2.839,
+      "twinsMarkedShare": 0.5833,
+      "medianModelDelay": 70
+     },
+     "lightgbm+autoencoder": {
+      "noticed": 91,
+      "of": 120,
+      "falseEventsPerHour": 2.545,
+      "besideNewAlertsPerHour": 2.545,
+      "twinsMarkedShare": 0.5167,
+      "medianModelDelay": 40
+     },
+     "rules+forest+lightgbm": {
+      "noticed": 102,
+      "of": 120,
+      "falseEventsPerHour": 3.027,
+      "besideNewAlertsPerHour": 1.554,
+      "twinsMarkedShare": 0.4667,
+      "medianModelDelay": 40
+     },
+     "rules+forest+autoencoder": {
+      "noticed": 102,
+      "of": 120,
+      "falseEventsPerHour": 4.232,
+      "besideNewAlertsPerHour": 3.027,
+      "twinsMarkedShare": 0.5833,
+      "medianModelDelay": 70
+     },
+     "rules+lightgbm+autoencoder": {
+      "noticed": 101,
+      "of": 120,
+      "falseEventsPerHour": 3.911,
+      "besideNewAlertsPerHour": 2.706,
+      "twinsMarkedShare": 0.5167,
+      "medianModelDelay": 40
+     },
+     "forest+lightgbm+autoencoder": {
+      "noticed": 105,
+      "of": 120,
+      "falseEventsPerHour": 3.054,
+      "besideNewAlertsPerHour": 3.054,
+      "twinsMarkedShare": 0.7,
+      "medianModelDelay": 40
+     },
+     "rules+forest+lightgbm+autoencoder": {
+      "noticed": 106,
+      "of": 120,
+      "falseEventsPerHour": 4.393,
+      "besideNewAlertsPerHour": 3.215,
+      "twinsMarkedShare": 0.7,
+      "medianModelDelay": 40
+     },
+     "rules+two_agree": {
+      "noticed": 101,
+      "of": 120,
+      "falseEventsPerHour": 2.357,
+      "besideNewAlertsPerHour": 0.83,
+      "twinsMarkedShare": 0.0667,
+      "medianModelDelay": 50
+     },
+     "two_agree": {
+      "noticed": 93,
+      "of": 120,
+      "falseEventsPerHour": 0.643,
+      "besideNewAlertsPerHour": 0.643,
+      "twinsMarkedShare": 0.0667,
+      "medianModelDelay": 50
+     }
+    },
+    "whoNoticed": {
+     "rules+forest+lightgbm+autoencoder": 19,
+     "nobody": 14,
+     "rules+lightgbm+autoencoder": 14,
+     "rules+forest+lightgbm": 12,
+     "rules+forest": 9,
+     "forest+lightgbm": 7,
+     "rules+forest+autoencoder": 7,
+     "forest+lightgbm+autoencoder": 6,
+     "rules+autoencoder": 6,
+     "forest": 5,
+     "rules+lightgbm": 4,
+     "lightgbm": 4,
+     "forest+autoencoder": 4,
+     "lightgbm+autoencoder": 4,
+     "autoencoder": 4,
+     "rules": 1
+    }
+   }
+  },
+  "worthwhile": {
+   "rules+forest": false,
+   "rules+lightgbm": false,
+   "rules+autoencoder": false,
+   "rules+forest+lightgbm": false,
+   "rules+forest+autoencoder": false,
+   "rules+lightgbm+autoencoder": false,
+   "rules+forest+lightgbm+autoencoder": false,
+   "rules+two_agree": true
+  }
+ },
+ "again": [
+  {
+   "seed": 20261224,
+   "events": 14,
+   "hours": 52.63,
+   "windowsOfEvent": [
+    219,
+    7,
+    6,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rules": {
+    "episodes": 14,
+    "alreadyMarkedBefore": 0,
+    "noticed": 13,
+    "missed": 1,
+    "recall": 0.92857,
+    "recallInterval95": [
+     0.6853,
+     0.9873
+    ],
+    "delaySeconds": {
+     "median": 3073.9,
+     "p90": 3713.9,
+     "longest": 9812.3
+    },
+    "trueAlarms": 22,
+    "falseAlarms": 27,
+    "precision": 0.44898,
+    "f1": 0.60529,
+    "undecidedAlarms": 22,
+    "byDetector": {
+     "beacon_periodicity": 58,
+     "dns_anomaly": 7,
+     "portscan_behavior": 6
+    },
+    "falseAlarmsPerHour": 0.513
+   },
+   "models": {
+    "lightgbm": {
+     "windowRecall": 0.7004,
+     "windowPrecision": 1.0,
+     "eventsNoticed": 1,
+     "alreadyMarked": 0
+    },
+    "forest": {
+     "windowRecall": 0.11336,
+     "windowPrecision": 1.0,
+     "eventsNoticed": 1,
+     "alreadyMarked": 0
+    },
+    "autoencoder": {
+     "windowRecall": 0.0,
+     "windowPrecision": null,
+     "eventsNoticed": 0,
+     "alreadyMarked": 0
+    }
+   },
+   "companies": {
+    "rules": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    },
+    "forest": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.0
+    },
+    "lightgbm": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.076
+    },
+    "autoencoder": {
+     "noticed": 0,
+     "falseEventsPerHour": 0.0
+    },
+    "rules+forest": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    },
+    "rules+lightgbm": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.589
+    },
+    "rules+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    },
+    "forest+lightgbm": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.076
+    },
+    "forest+autoencoder": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.0
+    },
+    "lightgbm+autoencoder": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.076
+    },
+    "rules+forest+lightgbm": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.589
+    },
+    "rules+forest+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    },
+    "rules+lightgbm+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.589
+    },
+    "forest+lightgbm+autoencoder": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.076
+    },
+    "rules+forest+lightgbm+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.589
+    },
+    "rules+two_agree": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    }
+   }
+  },
+  {
+   "seed": 20261225,
+   "events": 14,
+   "hours": 52.63,
+   "windowsOfEvent": [
+    219,
+    7,
+    6,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rules": {
+    "episodes": 14,
+    "alreadyMarkedBefore": 0,
+    "noticed": 13,
+    "missed": 1,
+    "recall": 0.92857,
+    "recallInterval95": [
+     0.6853,
+     0.9873
+    ],
+    "delaySeconds": {
+     "median": 3073.9,
+     "p90": 3713.9,
+     "longest": 9812.3
+    },
+    "trueAlarms": 22,
+    "falseAlarms": 27,
+    "precision": 0.44898,
+    "f1": 0.60529,
+    "undecidedAlarms": 22,
+    "byDetector": {
+     "beacon_periodicity": 58,
+     "dns_anomaly": 7,
+     "portscan_behavior": 6
+    },
+    "falseAlarmsPerHour": 0.513
+   },
+   "models": {
+    "lightgbm": {
+     "windowRecall": 0.7004,
+     "windowPrecision": 1.0,
+     "eventsNoticed": 1,
+     "alreadyMarked": 0
+    },
+    "forest": {
+     "windowRecall": 0.4251,
+     "windowPrecision": 1.0,
+     "eventsNoticed": 1,
+     "alreadyMarked": 0
+    },
+    "autoencoder": {
+     "windowRecall": 0.0,
+     "windowPrecision": 0.0,
+     "eventsNoticed": 0,
+     "alreadyMarked": 0
+    }
+   },
+   "companies": {
+    "rules": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    },
+    "forest": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.0
+    },
+    "lightgbm": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.076
+    },
+    "autoencoder": {
+     "noticed": 0,
+     "falseEventsPerHour": 0.114
+    },
+    "rules+forest": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    },
+    "rules+lightgbm": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.589
+    },
+    "rules+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.627
+    },
+    "forest+lightgbm": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.076
+    },
+    "forest+autoencoder": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.114
+    },
+    "lightgbm+autoencoder": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.19
+    },
+    "rules+forest+lightgbm": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.589
+    },
+    "rules+forest+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.627
+    },
+    "rules+lightgbm+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.703
+    },
+    "forest+lightgbm+autoencoder": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.19
+    },
+    "rules+forest+lightgbm+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.703
+    },
+    "rules+two_agree": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    }
+   }
+  },
+  {
+   "seed": 20261226,
+   "events": 14,
+   "hours": 52.63,
+   "windowsOfEvent": [
+    219,
+    7,
+    6,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rules": {
+    "episodes": 14,
+    "alreadyMarkedBefore": 0,
+    "noticed": 13,
+    "missed": 1,
+    "recall": 0.92857,
+    "recallInterval95": [
+     0.6853,
+     0.9873
+    ],
+    "delaySeconds": {
+     "median": 3073.9,
+     "p90": 3713.9,
+     "longest": 9812.3
+    },
+    "trueAlarms": 22,
+    "falseAlarms": 27,
+    "precision": 0.44898,
+    "f1": 0.60529,
+    "undecidedAlarms": 22,
+    "byDetector": {
+     "beacon_periodicity": 58,
+     "dns_anomaly": 7,
+     "portscan_behavior": 6
+    },
+    "falseAlarmsPerHour": 0.513
+   },
+   "models": {
+    "lightgbm": {
+     "windowRecall": 0.7004,
+     "windowPrecision": 1.0,
+     "eventsNoticed": 1,
+     "alreadyMarked": 0
+    },
+    "forest": {
+     "windowRecall": 0.19838,
+     "windowPrecision": 1.0,
+     "eventsNoticed": 1,
+     "alreadyMarked": 0
+    },
+    "autoencoder": {
+     "windowRecall": 0.0,
+     "windowPrecision": 0.0,
+     "eventsNoticed": 0,
+     "alreadyMarked": 0
+    }
+   },
+   "companies": {
+    "rules": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    },
+    "forest": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.0
+    },
+    "lightgbm": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.076
+    },
+    "autoencoder": {
+     "noticed": 0,
+     "falseEventsPerHour": 0.114
+    },
+    "rules+forest": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    },
+    "rules+lightgbm": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.589
+    },
+    "rules+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.627
+    },
+    "forest+lightgbm": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.076
+    },
+    "forest+autoencoder": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.114
+    },
+    "lightgbm+autoencoder": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.19
+    },
+    "rules+forest+lightgbm": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.589
+    },
+    "rules+forest+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.627
+    },
+    "rules+lightgbm+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.703
+    },
+    "forest+lightgbm+autoencoder": {
+     "noticed": 1,
+     "falseEventsPerHour": 0.19
+    },
+    "rules+forest+lightgbm+autoencoder": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.703
+    },
+    "rules+two_agree": {
+     "noticed": 13,
+     "falseEventsPerHour": 0.513
+    }
+   }
+  }
+ ]
+}

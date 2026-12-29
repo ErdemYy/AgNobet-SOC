@@ -1,6 +1,6 @@
 # UI-02B.1 Görsel Karşılaştırma
 
-22 Aralık 2026 · Bulgular: [UI-02A incelemesi](UI_02A_VISUAL_REVIEW.md) · Görüntüler: önce ve sonra *(görsel yerel arşivde)* · **Görsel kabul kullanıcıda**
+22 Aralık 2026 · Bulgular: [UI-02A incelemesi](UI_02A_VISUAL_REVIEW.md) · Görüntüler: önce ve sonra (yalnız yerelde) · **Görsel kabul kullanıcıda**
 
 14 bulgu kapandı, ikisi (G16, G17) kısmen kapandı, biri (G14, sürüm) yalnız planlandı.
 

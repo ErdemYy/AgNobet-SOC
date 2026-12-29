@@ -78,9 +78,12 @@ def test_the_product_uses_it_for_the_web_server_the_model_worker_and_the_browser
     import inspect
 
     source = inspect.getsource(launch)
-    assert "least_privilege.Popen([str(ROOT / \"node\"" in source
-    assert "startfile" not in source and "subprocess.Popen" not in source
+    assert "least_privilege.Popen(self.command" in source
+    assert "WebServer([str(ROOT / \"node\"" in source
+    assert "startfile" not in source
+    assert "subprocess.Popen" not in source
     assert "least_privilege.Popen([sys.executable" in inspect.getsource(model_runtime.ModelRuntime._start)
     seen = []
     lp.open_url("http://127.0.0.1:47631/login", popen=lambda args, **k: seen.append(args))
-    assert seen[0][0].lower().endswith("system32\\rundll32.exe") and seen[0][2] == "http://127.0.0.1:47631/login"
+    assert seen[0][0].lower().endswith("system32\\rundll32.exe")
+    assert seen[0][2] == "http://127.0.0.1:47631/login"

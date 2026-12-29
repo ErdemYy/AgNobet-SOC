@@ -26,7 +26,7 @@ Ortak havuz en çok 1.807 / 120.000 kayıt tuttu (%1,5).
 | 11:20:50 | İlk güvenilir pencere |
 | Oturum sonu | 29 pencerenin 25'i güvenilir; düşük kaliteli 4 pencerenin tek nedeni ısınma |
 
-Görüntü *(görsel yerel arşivde)* ısınmanın bitip ilk tam pencerenin beklendiği andır. Çalışır durum dedektör tablosunda *(görsel yerel arşivde)*.
+Görüntü (yalnız yerelde) ısınmanın bitip ilk tam pencerenin beklendiği andır. Çalışır durum dedektör tablosunda (yalnız yerelde).
 
 ## Beacon tablosu
 

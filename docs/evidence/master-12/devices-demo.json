@@ -1,0 +1,150 @@
+{
+ "demo": true,
+ "label": "DEMO",
+ "about": "a device memory: one described device, one that was not there before",
+ "contract": "agnobet.devices.v1",
+ "schemaVersion": 1,
+ "generatedAt": "2030-01-01T12:01:00+00:00",
+ "settings": {
+  "remember": true,
+  "notify": true
+ },
+ "damaged": false,
+ "policy": {
+  "keepDays": 90,
+  "keepRandomizedDays": 14,
+  "keepDescribedDays": 365,
+  "keepEventsDays": 90,
+  "maxDevices": 512,
+  "maxName": 40,
+  "maxNote": 500,
+  "acknowledgements": [
+   "householdInformed",
+   "storedOnThisComputer"
+  ]
+ },
+ "network": {
+  "known": true,
+  "learning": false,
+  "id": "net-demo0"
+ },
+ "networks": [
+  {
+   "id": "net-demo0",
+   "name": "Demo network",
+   "place": "home",
+   "medium": null,
+   "firstSeenAt": "2030-01-01T12:00:00+00:00",
+   "lastSeenAt": "2030-01-01T12:01:00+00:00",
+   "devices": 4,
+   "current": true
+  }
+ ],
+ "events": [
+  {
+   "id": "evt-demo0",
+   "kind": "new_devices",
+   "network": "net-demo0",
+   "at": "2030-01-01T12:01:00+00:00",
+   "lastAt": "2030-01-01T12:01:00+00:00",
+   "count": 1,
+   "private": 0,
+   "devices": [
+    "rec-demo1"
+   ],
+   "seenAt": null,
+   "told": true
+  },
+  {
+   "id": "evt-demo1",
+   "kind": "network_first",
+   "network": "net-demo0",
+   "at": "2030-01-01T12:00:00+00:00",
+   "lastAt": "2030-01-01T12:00:00+00:00",
+   "count": 0,
+   "private": 0,
+   "devices": [],
+   "seenAt": "2030-01-01T12:00:00+00:00",
+   "told": false
+  }
+ ],
+ "counts": {
+  "remembered": 4,
+  "seenBefore": 0,
+  "new": 1
+ },
+ "items": [
+  {
+   "id": "rec-demo0",
+   "name": "",
+   "kind": "router",
+   "kindBasis": "gateway",
+   "kindConfidence": "certain",
+   "network": "net-demo0",
+   "known": false,
+   "note": "",
+   "randomized": false,
+   "review": "known_before",
+   "firstSeenAt": "2030-01-01T12:00:00+00:00",
+   "lastSeenAt": "2030-01-01T12:01:00+00:00",
+   "forgottenAfter": "2030-04-01T12:01:00+00:00",
+   "thisNetwork": true,
+   "present": true,
+   "current": "dev-3054c12e"
+  },
+  {
+   "id": "rec-demo1",
+   "name": "",
+   "kind": null,
+   "kindBasis": null,
+   "kindConfidence": null,
+   "network": "net-demo0",
+   "known": false,
+   "note": "",
+   "randomized": false,
+   "review": "new",
+   "firstSeenAt": "2030-01-01T12:01:00+00:00",
+   "lastSeenAt": "2030-01-01T12:01:00+00:00",
+   "forgottenAfter": "2030-04-01T12:01:00+00:00",
+   "thisNetwork": true,
+   "present": true,
+   "current": "dev-9ecbf4bf"
+  },
+  {
+   "id": "rec-demo2",
+   "name": "",
+   "kind": null,
+   "kindBasis": null,
+   "kindConfidence": null,
+   "network": "net-demo0",
+   "known": false,
+   "note": "",
+   "randomized": false,
+   "review": "known_before",
+   "firstSeenAt": null,
+   "lastSeenAt": null,
+   "forgottenAfter": "2030-04-01T12:00:00+00:00",
+   "thisNetwork": true,
+   "present": false,
+   "current": "dev-a653bfe7"
+  },
+  {
+   "id": "rec-demo3",
+   "name": "Demo phone",
+   "kind": "phone",
+   "kindBasis": "person",
+   "kindConfidence": "certain",
+   "network": "net-demo0",
+   "known": true,
+   "note": "",
+   "randomized": false,
+   "review": "known_before",
+   "firstSeenAt": "2030-01-01T12:00:00+00:00",
+   "lastSeenAt": "2030-01-01T12:01:00+00:00",
+   "forgottenAfter": "2031-01-01T12:01:00+00:00",
+   "thisNetwork": true,
+   "present": true,
+   "current": "dev-f43d1fef"
+  }
+ ]
+}

@@ -84,8 +84,8 @@ Yalnız laboratuvar paneli; hesap ya da ağ bilgisi içermez.
 
 | Oturum | Çalışırken | Sonuç |
 |---|---|---|
-| A | Görüntü *(görsel yerel arşivde)* | Alarm yok *(görsel yerel arşivde)* |
-| B | Görüntü *(görsel yerel arşivde)* | Durduruldu *(görsel yerel arşivde)* |
+| A | Görüntü (yalnız yerelde) | Alarm yok (yalnız yerelde) |
+| B | Görüntü (yalnız yerelde) | Durduruldu (yalnız yerelde) |
 
 ## 7. DETECT-02B hazırlığı
 

@@ -3,7 +3,8 @@ r"""Screenshots of a packaged candidate in offline states (UI-02A, UI-02B.1).
     python scripts/lab_session/states.py <kit> <new profile> <new output folder> [mode]
 
 Modes: baseline, fixes, fixes-before, entry, entry-before, shadow, tablet, tablet-before, stops,
-stops-before, codes, touch, touch-before, source, source-before, gallery, bridge.
+stops-before, codes, touch, touch-before, source, source-before, gallery, link, trial, replay,
+research, lesson.
 
 Starts the packaged server through ``state_server.py`` (no capture, no lab run, nothing sent) and an
 unprivileged browser. Every picture carries a TEST / OFFLINE strip below the page, outside its
@@ -18,7 +19,13 @@ same moments in rc.1.
 ``touch`` measures the real touch area of every control on every page (B17).
 ``source`` shows every state of the connection log on the sensor page (B18).
 ``gallery`` takes the README and slide pictures at twice the density.
-``bridge`` follows the application from a tablet-sized browser through the read-only bridge.
+``link`` adds a tablet-sized browser with the code and follows the application through the link.
+``trial`` runs real model files on the sample recordings and compares them with the command line.
+``replay`` plays two sample recordings, steers them and compares every model with the command line.
+``research`` opens the time-limited research permission on invented evidence and follows it to each
+of its ends (MASTER-14C).
+``lesson`` opens the lesson demonstration as delivered, then with a permission of the test server
+(MASTER-15).
 ``codes`` looks for server codes in visible text and accessible names on every page (B15).
 """
 
@@ -30,12 +37,13 @@ from pathlib import Path
 
 from session import HERE, ROOT, lp, start_product
 
-PLAIN = ("bridge", "codes", "entry", "fixes", "gallery", "shadow", "source", "tablet", "touch")
+PLAIN = ("codes", "entry", "fixes", "gallery", "lesson", "link", "replay", "research", "shadow",
+         "source", "tablet", "touch", "trial")  # fmt: skip
 SCRIPTS = {m: f"{m}.cjs" for m in PLAIN}
 SCRIPTS["stops"] = "stop.cjs"
 SCRIPTS["dry"] = "loopback.cjs"
 EARLIER = ("fixes", "entry", "tablet", "stops", "touch", "source")
-MODES = ("baseline", *SCRIPTS, *(f"{m}-before" for m in EARLIER))
+MODES = ("baseline", "lesson-long", *SCRIPTS, *(f"{m}-before" for m in EARLIER))
 
 
 def main(kit, profile, out, mode="check"):

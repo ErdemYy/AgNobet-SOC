@@ -4,7 +4,7 @@ import type { IconName } from "@/lib/navigation";
  * AğNöbet 2.0 line icon set: 24px grid, 1.6px stroke, round caps. Drawn for this product (no icon package): it keeps
  * the bundle free of a dependency and lets every icon share one visual weight.
  */
-type Extra = "menu" | "close" | "bell" | "chevron" | "collapse" | "refresh" | "clock" | "external" | "lock" | "traffic" | "user" | "logout" | "info" | "play" | "down" | "node" | "loop" | "unknown" | "link";
+type Extra = "expand" | "shrink" | "menu" | "close" | "bell" | "chevron" | "collapse" | "refresh" | "clock" | "external" | "lock" | "traffic" | "user" | "logout" | "info" | "play" | "down" | "node" | "pause" | "power" | "loop" | "unknown" | "link" | "motion" | "still" | "phone" | "tv" | "printer" | "laptop" | "question" | "plug" | "box" | "plus" | "minus" | "centre";
 const PATHS: Record<IconName | Extra, string> = {
   grid: "M4 4h6v7H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 15h6v5H4z",
   topology: "M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM19 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM12 7v5M12 12l-5.6 4.4M12 12l5.6 4.4",
@@ -29,6 +29,18 @@ const PATHS: Record<IconName | Extra, string> = {
   users: "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.4M15.5 4.2a3.5 3.5 0 0 1 0 6.6",
   audit: "M7 3h10v18H7zM10 7h4M10 11h4M10 15h2",
   tablet: "M6 3h12v18H6zM11 18h2",
+  phone: "M7.5 3h9v18h-9zM11 18h2",
+  tv: "M3 6h18v11H3zM8 20.5h8",
+  printer: "M7 8.5V3.5h10v5M7 17H4V8.5h16V17h-3M7 13.5h10v7H7z",
+  laptop: "M5.5 5h13v10h-13zM3 19h18",
+  plug: "M9 3v5M15 3v5M6 8h12v3.5a6 6 0 0 1-12 0zM12 17.5V21",
+  box: "M4 8l8-4.5L20 8v8l-8 4.5L4 16zM4 8l8 4.5L20 8M12 12.5v8",
+  question: "M9 9.3a3 3 0 1 1 4.4 2.6c-1 .5-1.4 1.2-1.4 2.3M12 17.6h.01",
+  plus: "M12 5v14M5 12h14",
+  minus: "M5 12h14",
+  expand: "M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5M4 4l6 6M20 4l-6 6M20 20l-6-6M4 20l6-6",
+  shrink: "M4 10h6V4M20 10h-6V4M20 14h-6v6M4 14h6v6M10 10 4 4M14 10l6-6M14 14l6 6M10 14l-6 6",
+  centre: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M12 11.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z",
   gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1",
   alert: "M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2h.01",
   clipboard: "M8 4.5H6v16h12v-16h-2M9 3h6v3H9zM9 11h6M9 15h4",
@@ -42,6 +54,10 @@ const PATHS: Record<IconName | Extra, string> = {
   logout: "M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10",
   info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5M12 7.8h.01",
   play: "M8 5.5v13l11-6.5z",
+  pause: "M9 5.5v13M15 5.5v13",
+  motion: "M3 9c3-4 6 4 9 0s6-4 9 0M3 15c3-4 6 4 9 0s6-4 9 0",
+  still: "M3 9h18M3 15h18",
+  power: "M12 3.5v8M7.2 6.6a7.5 7.5 0 1 0 9.6 0",
   down: "M6 9l6 6 6-6",
   node: "M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21",
   loop: "M7 7h9a4 4 0 0 1 0 10H6M9.5 13.5 6 17l3.5 3.5",

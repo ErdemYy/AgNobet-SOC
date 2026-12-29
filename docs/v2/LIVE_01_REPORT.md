@@ -24,7 +24,7 @@ Uygulama, yönetici oturumu, HTTP/SSE ve fiziksel veri hattı bu denemede açıl
 
 - [Fiziksel doğrulama ve paket bütünlüğü](PHYSICAL_CAPTURE_VALIDATION.md)
 - [Anonim ölçüm kaydı](LIVE_01_METRICS.json) · SHA-256 `2fc3a644a7f750fadc03d5bedea72d41d5054a21c4315052e3e6979566d5fde2`
-- Görsel kanıt durumu *(görsel yerel arşivde)*
+- Görsel kanıt durumu (yalnız yerelde)
 - [DETECT-01 ön koşulları](DETECT_01_READINESS.md)
 
 Sonraki adım yetkili Windows yönetici bağlamında LIVE-01 ön kontrolünü yeniden yapmaktır. Kullanıcıya tek bağdaştırıcı, süre ve durdurma kontrolü sunulup son manuel onay alınmadan gözlem başlatılamaz. Otomatik tekrar planlanmadı.

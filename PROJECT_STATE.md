@@ -1,5 +1,147 @@
 # PROJECT_STATE
 
+## MASTER-FINAL · Teslim ve 2.0.0-rc.17 · 29 Aralık 2026
+
+[Rapor](docs/v2/MASTER_FINAL_2027_REPORT.md)
+
+- Son sürüm adayı `Agnobet-2.0.0-rc.17-Windows.zip`; SHA-256 GitHub ön sürümünde. Üretim sürümü değildir.
+- GitHub dalı `release/agnobet-2-final`, `main` için açılan çekme isteğiyle bekler; birleştirme proje sahibinindir.
+- Sekiz kural, üç model, 7 Ocak 2027 sonunda biten izin ve saklama süreleri değişmedi. B14 çözülmedi.
+- Tablet uygulaması rc.15'tir ve geçerlidir.
+
+## MASTER-18 · Bellek, performans ve 2.0.0-rc.16 · 29 Aralık 2026
+
+[Rapor](docs/v2/MASTER_18_REPORT.md)
+
+- Kendiliğinden kapanmanın nedeni: açılan tarayıcı uygulamanın 1.152 MB'lık ortak bellek sınırının içindeydi. Artık dışında açılıyor.
+- Kaynak durumu normal, tasarruf ve kritik (`resource_state.py`). Kritikte deneysel modeller kapanır, izleme ve sekiz kural sürer.
+- Sekiz kural, üç model, izinleri ve saklama süreleri değişmedi.
+- Yerel aday `Agnobet-2.0.0-rc.16-Windows.zip`; SHA-256 raporda. **Yayımlanmadı.** Kısayol ve kurulu sürüm rc.6. Açılış: `AgNobet-kits/MASTER-18/AGNOBETI_AC.cmd`. rc.12–rc.15 duruyor.
+
+## MASTER-16 ve 17 · Birleşme, yeni görünüm ve 2.0.0-rc.15 · 29 Aralık 2026
+
+[Rapor](docs/v2/MASTER_16_17_REPORT.md) · [Tasarım sistemi](docs/v2/DESIGN_SYSTEM.md)
+
+- Dal `integration/master-16-17`, yerel; çalışma klasörü `AgNobet-MASTER-16-17`. Üstünde MASTER-12, 12B, 13, 14, 14D, 15 ve 15B birlikte. `main` ile birleştirilmedi.
+- Bütün sayfalar tek görünümde (`surface.css`); ana ekran beş soruyu cevaplar; ağ haritası gruplar ve ölçülen trafiği gösterir.
+- Sekiz kural, üç modelin izni (7 Ocak 2027 sonu) ve saklama süreleri değişmedi.
+- **Gerçek ağda ve gerçek tablette henüz denenmedi.** Bunu kullanıcı başlatır.
+- Yerel aday `Agnobet-2.0.0-rc.15-Windows.zip`; SHA-256 raporda. **Yayımlanmadı.** Kısayol ve kurulu sürüm rc.6. Açılış: `AgNobet-kits/MASTER-16-17/AGNOBETI_AC.cmd`. rc.12, rc.13 ve rc.14 duruyor.
+
+## MASTER-15B · Üç modelin canlı puanı ve 2.0.0-rc.14 · 28 Aralık 2026
+
+[Karar](docs/v2/MASTER_15B_KARAR.md) · [Rapor](docs/v2/MASTER_15B_REPORT.md) · [Gerçek ağda kısa doğrulama](docs/v2/MASTER_15B_PROVA.md)
+
+- Dal `master-15/experimental-live`, yerel. MASTER-12 ile birleştirilmedi.
+- Isolation Forest, LightGBM ve Autoencoder yalnız **Deneysel canlı analiz** ekranında, 7 Ocak 2027 sonuna kadar canlı puan verebilir (`ai_lesson_models.PERMITTED`, üç tarihli satır). Kabul edilmiş değiller; uyarı üretmezler.
+- Ekranda ölçülen özellikler, modellerin birbirleriyle ve sekiz kuralla karşılaştırması ve kısa doğrulama var.
+- **Gerçek ağda henüz puan gözlenmedi.** Bunu kullanıcı başlatır.
+- Yerel aday `Agnobet-2.0.0-rc.14-Windows.zip`; SHA-256 raporda. **Yayımlanmadı.** Kısayol ve kurulu sürüm rc.6. Açılış: `AgNobet-kits/MASTER-15B/AGNOBETI_AC.cmd`. rc.13 duruyor.
+
+## MASTER-15 · Deneysel canlı analiz ve 2.0.0-rc.13 · 28 Aralık 2026
+
+*(rc.13'ün durumu; izin kararı MASTER-15B'de verildi.)*
+
+[Rapor](docs/v2/MASTER_15_REPORT.md) · [Testler ve paket](docs/v2/MASTER_15_TEST_REPORT.md) · [Prova](docs/v2/MASTER_15_REHEARSAL.md)
+
+- Dal `master-15/experimental-live` (`37d2903` üstünde, yerel; ayrı çalışma klasörü `AgNobet-MASTER-15`). MASTER-12 ile birleştirilmedi.
+- **Yapay zekâ → Deneysel canlı analiz:** yalnız bilgisayardaki yönetici, 15 veya 30 dakika, varsayılan kapalı. Bugün yalnız canlı trafiği ölçer.
+- **Hiçbir modelin canlı puan izni yok** (`ai_lesson_models.PERMITTED` boş). Engelleyen kural: `docs/v2/MASTER_14C_AKADEMIK_GOLGE.md`, "Neden yalnız bu aday?". Karar kullanıcıda.
+- **Kayıtlı analiz → Üçü birlikte:** Isolation Forest, LightGBM ve Autoencoder aynı zaman ekseninde.
+- Çevrimdışı kanıt: akış puanı kayıtlı analizle aynı; 34 girdide sekiz kuralın kararı aynı. Fiziksel ağda ölçüm yapılmadı.
+- Yerel aday `Agnobet-2.0.0-rc.13-Windows.zip`; SHA-256 ve kaynak test raporunda. **Yayımlanmadı.** Kısayol ve kurulu sürüm rc.6. Açılış: `AgNobet-kits/MASTER-15/AGNOBETI_AC.cmd`.
+
+## MASTER-14D · Yapay zekâ geliştirmeleri ve 2.0.0-rc.12 · 28 Aralık 2026
+
+[Rapor](docs/v2/MASTER_14D_REPORT.md) · [Testler ve paket](docs/v2/MASTER_14D_TEST_REPORT.md)
+
+- Dal `master-14d/ai-improvements` (`7906343` üstünde, yerel). MASTER-12 ile birleştirilmedi.
+- **Yapay zekâ → Kayıtlı analiz:** kayıt 1x–10x hızda oynar; üç model ve sekiz kural o anda hesaplar. Canlı izlemeyi değiştirmez.
+- **Canlı araştırma gösterimi kapalı:** 11 koşulun 9'u tamam, 6 kaldı, 7 ölçülmedi. Canlı alarmı etkileyen model sayısı 0.
+- **İkinci kişisel aday** (`m14d-own-2`, 10 ölçüm) hazır; kararı yeni bir günlük kayda bağlı. Son tarih 8 Ocak 2027 20.19.
+- Yerel aday `Agnobet-2.0.0-rc.12-Windows.zip`, SHA-256 `90c3a2001b5ee42d3dd18e4f24faa6cbde7d51f85cac54e168a82a0a5feb67e0`, kaynak `f136362`. **Yayımlanmadı.** Kısayol ve kurulu sürüm rc.6. Açılış: `AgNobet-kits/MASTER-14D/AGNOBETI_AC.cmd`.
+
+## MASTER-14 · Üçüncü gün, bağımsız veri ve 2.0.0-rc.11 · 27 Aralık 2026
+
+[Nihai rapor](docs/v2/MASTER-14_FINAL_REPORT.md)
+
+- **Kişisel model** (`m13-own-1`) üçüncü günün tek sınamasını geçti: `RESEARCH_CANDIDATE`, onaylı model değil. 8 Ocak 2027 20.19'da silinir.
+- **Bağımsız veri:** CTU-SME-11 `Windows7AD-1` ve `Windows7full-1`, birer kez ölçüldü. Birincide üç model de kabul koşullarını geçemedi; ikincide etiketli süre yetmedi, karar verilemedi.
+- **Canlı araştırma gösterimi kapalı:** 11 koşulun 9'u tamam, açıklama koşulu (6) kaldı, gerçek izleme ölçümü (7) bu yüzden açılamıyor. Sınırlar değişmedi. Canlı alarmı etkileyen model sayısı 0.
+- Yerel aday `Agnobet-2.0.0-rc.11-Windows.zip`, SHA-256 `8cb541fc31bd1fa99898c55691def071c434fe4d3893985fa3d11d244d6a0320`, kaynak `7906343`. **Yayımlanmadı.** Kısayol ve kurulu sürüm rc.6. Açılış: `AgNobet-kits/MASTER-14/AGNOBETI_AC.cmd`.
+- Testler: Windows sunucusu 1.341 (24 atlandı), araştırma 941, web 1.143, Windows tarayıcı 47/47, sunucu sürümünün tarayıcı testleri 190/190, servisler 734 + veritabanı isteyen 269; paket denemelerinin hepsi.
+
+## MASTER-14B ve 14C · Bağımsız doğrulama ve canlı gölge altyapısı · 27 Aralık 2026
+
+Durum ve kalan işler
+
+- Dal `master-14/bc-shadow` (yerel). Gölge altyapısı ve yeni yapay zekâ ekranı hazır, çevrimdışı doğrulandı. **Onaylı model yok; canlı alarmı etkileyen model sayısı 0.** Veri indirilmedi.
+- Bu bölüm kayıttan önceki durumdur; paket, testler ve indirme yukarıdaki bölümdedir.
+- Kayıt sonrası için hazırlık bitti: onaylı iki dosyayı indirecek korumalı araç ve altı bilgisayarın ortak kararı, uydurma verilerle denendi. Sıra
+- [Süreli araştırma izni](docs/v2/MASTER_14C_ARASTIRMA_IZNI.md) altyapısı hazır ve kapalı; açılmasını sağlayacak kanıtlar henüz yok.
+
+## MASTER-14A · Üçüncü gün kaydına hazırlık · 27 Aralık 2026
+
+Hazırlık · [Bağımsız veri raporu](docs/v2/MASTER_14B_VERI_RAPORU.md)
+
+- Dal `master-14/recording-day` (`master-13/ai` üstünde, yerel). Kayıt aracı ve sayaç hazır; **kayıt alınmadı, veri indirilmedi.** Uygulama paketi değişmedi (rc.10).
+- Bekleyen model `m13-own-1` sağlam, 8 Ocak 2027 20.19'a kadar sınanabilir. Canlı alarmı etkileyen model sayısı 0.
+
+## MASTER-13 · Üç model adayı ve kayıt üzerinde deneme, 2.0.0-rc.10 · 26 Aralık 2026
+
+[Sonuç](docs/v2/MASTER_13_REPORT.md) · [Model kartları](docs/v2/MASTER_13_MODEL_KARTLARI.md) · [Veri uygunluğu](docs/v2/MASTER_13_VERI_UYGUNLUGU.md)
+
+- Dal `master-13/ai` (`master-11/tablet` üstünde, yerel; başlangıç `de09302`). Isolation Forest, LightGBM ve küçük bir autoencoder aynı bölmelerde eğitildi ve ölçüldü. **Hiçbiri kabul edilmedi; canlı alarmı etkileyen model sayısı 0.** Bağımsız etiketli sınama yok.
+- **Model denemeleri → Kayıt üzerinde dene:** gerçek model, hazır kayıt, sekiz kuralla yan yana. Aynı iş komutla da yapılır. Model ve kayıt dosyaları yalnız bu bilgisayardadır, pakette yoktur.
+- Yerel aday `Agnobet-2.0.0-rc.10-Windows.zip`, SHA-256 `359d048f7774dae0533c419ced27d647f925f043ee517be9e99fa9591d8f64a5`, kaynak `7218ceb`. **Yayımlanmadı.** Kısayol ve kurulu sürüm rc.6. Açılış: `AgNobet-kits/MASTER-13/AGNOBETI_AC.cmd`.
+- Son kodla: Windows sunucusu 1.221, araştırma 801, web 1.103, Windows tarayıcı 46/46, sunucu sürümünün tarayıcı testleri 190/190, servisler 690 + veritabanı isteyen 269 test; paketin 13 denemesi. Dokunma denemesi 27 Aralık'ta dört genişlikte bulgusuz tamamlandı.
+- Kapatılan hata: çıkış ile koruma döngüsü birbirini bekleyip sunucuyu kilitleyebiliyordu.
+
+## MASTER-11 · Tablet Tailscale ile bağlanır, 2.0.0-rc.9 · 26 Aralık 2026
+
+[Karar, sözleşme ve testler](docs/v2/MASTER_11_TABLET.md)
+
+- Dal `master-11/tablet` (`master-10/menu` üstünde, yerel). Eski Wi-Fi köprüsü kaldırıldı. Bir kez kodla eklenen tablet, AğNöbet açılınca kendiliğinden bağlanır ve ekleyen yönetici adına işlem yapar.
+- Yerel aday `Agnobet-2.0.0-rc.9-Windows.zip`, SHA-256 `34c84c2892590fe5e031e27e682f8ff8a6b253dbd1b593a0c559fecfda21109b`; tablet uygulaması `AgNobet-Tablet-v2.0.0-rc.9.apk`, SHA-256 `87df9ae356086c0f35d7b468aa794d388b636f0b4927278dcd5d80b8db1841f1`; kaynak `f77bb46`. **Yayımlanmadı.** Kısayol ve kurulu sürüm rc.6.
+- Testler: Windows sunucusu 1.195 (19 atlandı), web 1.068, Windows tarayıcı **37 / 37**, paket denemeleri **12 / 12**. Sunucu sürümünün tarayıcı testleri **190 / 190**, tek koşuda. Araştırma 729.
+- Gerçek Android cihaz ve gerçek Tailscale bağlantısı **denenmedi**.
+
+## 2.0.0-rc.8 · Üst çubukta altı bölüm · 25 Aralık 2026
+
+- Dal `master-10/menu` (`master-09/model` üstünde, yerel). Kullanıcının isteği: **Durum ve kayıtlar**, **Ölçüm ve analiz** ile **Yönetim** Diğer menüsünden üst çubuğa taşındı. Dar pencerede ve telefonda yine Diğer'dedir. Sunucu kodu değişmedi.
+- Yerel aday `Agnobet-2.0.0-rc.8-Windows.zip`, SHA-256 `9e6df768e09fbcdb4ae6a3a0a6b70d59d3d1ee6c7bf84683541c6151f919c333`, kaynak `f89de26`. **Yayımlanmadı.** Kısayol ve kurulu sürüm rc.6.
+- Testler: web 1.056, Windows tarayıcı **37 / 37**, paket denemeleri **12 / 12**. `touch` ilk iki denemede, bilgisayar doluyken, uygulamanın kaynak koruması yüzünden yarım kaldı; koruma değiştirilmeden, aynı anda dört yerine iki pencereyle (`TOUCH_WINDOWS=2`) geçti: telefon ve tablet boyutlarında küçük, örtülen veya çakışan alan 0.
+- Sunucu sürümünün 190 tarayıcı testinin her biri bu sürümde geçti, ama **tek koşuda değil**. İlk koşu 184 geçti, 4 takıldı, 2 atlandı (test verisinde model puanı eksikti). Beş dosyanın yinelemesinde o altısı geçti, daha önce geçmiş üç başka test takıldı; onlar da tek tek koşunca geçti. Aynı anda bilgisayarda büyük bir derleme vardı ve test API'si ara ara yanıt vermedi (sayfada "sunucu şu anda yanıt vermiyor").
+
+## MASTER-09 · İkinci model denemesi · 25 Aralık 2026
+
+[Sonuç](docs/v2/MASTER_09_MODEL_SONUCU.md) · [Plan](docs/v2/MASTER_09_DENEY_PLANI.md)
+
+- Dal `master-09/model` (`master-08/akis` üstünde, yerel). Yalnız araştırma kodu; ürün, paket ve `PINNED_MODELS` (boş) değişmedi.
+- `m09-deviation-2`: Isolation Forest yük sınırlarını geçti (ortanca %0,94, en kötü %3,27), V1'in sustuğu iki zararlı yazılım yarım saatini 12/12 işaretledi. K5 tutmadı (temiz yarım saatlerde 2/12): karar **NO_ADDED_VALUE**, ML **BLOCKED**.
+- 11 CICIDS2017 bilgisayarının tamamı kullanıldı; dürüst bir sonraki deneme yeni kayıt ister.
+- Kullanıcının kendi trafiği: ilk günle eğitildi, 26 Aralık'ın kaydıyla sınandı, **kabul edilmedi** (temiz yarım saatlerin 5'te 1'i işaretli, sınır %10); sonuç. Üründe onaylı model yok.
+
+## MASTER-08 · Yeni arayüz ve 2.0.0-rc.7 · 25 Aralık 2026
+
+[Sonuç](docs/v2/MASTER_08_REPORT.md) · [Hangi işlev nereye gitti?](docs/v2/MASTER_08_FUNCTION_MAP.md) · [API alanları](docs/v2/MASTER_08_API_READINESS.md) · [Tasarım sistemi](docs/v2/DESIGN_SYSTEM.md) · [Paketleme](docs/v2/MASTER_08_PACKAGING.md)
+
+- Dal `master-08/akis` (`4161c48` üstünde, yerel). Yerel aday `Agnobet-2.0.0-rc.7-Windows.zip`, SHA-256 `75e7693de3243be2e8904ea52dc6065c60eb1c0763fc761d104cdcfdc18eec64`, kaynak `d8c3ff2`. **Yayımlanmadı.** Kurulu sürüm ve masaüstü kısayolu rc.6.
+- Üç ana yer: İzleme, Cihazlar, Tehditler; kalanı **Diğer** menüsünde. Girişten sonra `/live` açılır. Eski adresler çalışır.
+- Web sunucusu yabancı `Host` başlığına 421 verir. Gölge, fazla geniş pencerede artık kapanmaz. V1 kararları 34 girdide aynı.
+- Testler: web 1.054, Windows sunucusu 1.154 (19 atlandı), araştırma 706; güvenlik laboratuvarında 11 test **BLOCKED**. Tarayıcı: Windows **36 / 36**, sunucu sürümü **190 / 190**. Paket denemeleri: **12 / 12 PASS**.
+- Görsel kabul kullanıcıda. ML **BLOCKED**, B13 fiziksel **NOT_STARTED**, B14 **UNRESOLVED**; gerçek tablet ve fiziksel ağ denenmedi.
+
+## MASTER-07 · Gerçek model puanı ve cihaz envanteri · 24 Aralık 2026
+
+[Sonuç](docs/v2/MASTER_07_BACKEND_REPORT.md) · [Model kartı](docs/v2/MASTER_07_MODEL_CARD.md) · [Envanter API'si](docs/v2/MASTER_07_INVENTORY_API.md) · [Deney planı](docs/v2/MASTER_07_EXPERIMENT_PLAN.md)
+
+- Dal `master-07/backend` (rc.6 üstünde, yerel). **Yeni paket yok**, kurulu uygulama değişmedi.
+- 11 bilgisayar için gerçek eğitim ve çevrimdışı puan. Isolation Forest **REJECTED_LOAD**; medyan/sapma yalnız araştırma referansı. `PINNED_MODELS` boş, ML **BLOCKED**.
+- `GET /api/v1/network/inventory` hazır; isteğe bağlı kaynaklar varsayılan kapalı. Windows komşu önbelleği gerçek ağda **NOT_RUN**.
+- V1 34 girdide model ve envanter açık/kapalı aynı. 3.936 test geçti, 29'u koşmadı.
+- B13 fiziksel **NOT_STARTED**, B14 **UNRESOLVED**. `final-2` ve ayrılmış kayıtlar açılmadı.
+
 ## MASTER FINAL ve 2.0.0-rc.5 · 24 Aralık 2026
 
 [Sonuç](docs/v2/MASTER_FINAL_REPORT.md) · [Test matrisi](docs/v2/TEST_MATRIX_FINAL.md) · [Sürüm notları](docs/v2/RC5_RELEASE_NOTES.md) · [13 sınıf](docs/v2/DETECTION_COVERAGE_MATRIX_FINAL.md) · [Model kararı](docs/v2/MODEL_DECISION_FINAL.md) · [Arayüz](docs/v2/UI_AUDIT_FINAL.md) · [İlerleme](docs/v2/MASTER_FINAL_PROGRESS.md)
@@ -131,7 +273,7 @@
 
 ## UI-02A dedektör ve sensör sağlığı · 22 Aralık 2026
 
-[Rapor](docs/v2/UI_02A_REPORT.md) · [Testler](docs/v2/UI_02A_TEST_REPORT.md) · [API](docs/v2/UI_02A_API_CHANGES.md) · [Paket](docs/v2/WINDOWS_UI_02A_RELEASE_CANDIDATE.md) · Görüntüler *(görsel yerel arşivde)*
+[Rapor](docs/v2/UI_02A_REPORT.md) · [Testler](docs/v2/UI_02A_TEST_REPORT.md) · [API](docs/v2/UI_02A_API_CHANGES.md) · [Paket](docs/v2/WINDOWS_UI_02A_RELEASE_CANDIDATE.md) · Görüntüler (yalnız yerelde)
 
 - Sekiz dedektörün sağlığı arayüzde; kapanış sonrası değerler "Bilinmiyor", Windows yakalama ile kayıtlı sensörler ayrı, sekme başına tek SSE akışı.
 - Güncel aday `Agnobet-UI-02A-Windows.zip` (`84dbf553…`), uygulama `3035060`. Tespit kararları DETECT-03A ile aynı. Loopback kabulü yukarıda.

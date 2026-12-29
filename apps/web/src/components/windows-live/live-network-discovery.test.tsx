@@ -33,7 +33,7 @@ describe("Live adapter discovery (Phase 4I-R)", () => {
     renderWithSession(<LiveNetwork locale="en" />, "admin", fetch);
     await screen.findByText(/Not scanned yet/);
     expect(posts(fetch)).toEqual([]);
-    fireEvent.click(screen.getByRole("button", { name: "Refresh adapters" }));
+    fireEvent.click(screen.getByRole("button", { name: "Refresh network connections" }));
     await waitFor(() => expect(posts(fetch)).toEqual(["/api/v1/windows/live/adapters"]));
   });
 });

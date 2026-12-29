@@ -28,6 +28,8 @@ export type AuditLabels = Dictionary["admin"]["audit"];
 
 type State = { status: "loading" } | { status: "ready"; page: AuditPage } | { status: "error"; failure: ApiFailure };
 
+/** Steering a playback has many words on the server and one here; a code without words is shown as it is. */
+const actionName = (names: Record<string, string>, code: string) => names[code] ?? (code.startsWith("ml.replay_") ? names["ml.replay_control"] : undefined) ?? code;
 const OUTCOME_TONE = { success: "success", failure: "danger", denied: "warning" } as const;
 
 function shortId(id: string): string {
@@ -100,11 +102,8 @@ export function AuditView({ labels }: { labels: AuditLabels }) {
       header: t.columns.action,
       cell: (i) => (
         <span className="min-w-0 text-right md:text-left">
-          <span className="block text-sm text-fg" data-testid="audit-action-label">
-            {(t.actions as Record<string, string>)[i.action] ?? i.action}
-          </span>
-          <span className="block font-mono text-[11px] text-muted [overflow-wrap:anywhere]" data-testid="audit-action">
-            {i.action}
+          <span className="block text-sm text-fg" data-testid="audit-action-label" title={i.action}>
+            {actionName(t.actions, i.action)}
           </span>
         </span>
       ),

@@ -5,6 +5,6 @@ import type { Locale } from "./config";
  * a technical value is not shown to the user. "Canlı" / "Live" belongs to the physical network only.
  */
 export const sourceNames: Record<Locale, { derived: string; lab_simulation: string; live: string; lab_live: string; offline_replay: string }> = {
-  tr: { derived: "Türetilmiş veri", lab_simulation: "Simülasyon", live: "Canlı ağ", lab_live: "İzole laboratuvar", offline_replay: "Çevrimdışı kayıt" },
-  en: { derived: "Derived data", lab_simulation: "Simulation", live: "Live network", lab_live: "Isolated lab", offline_replay: "Offline recording" },
+  tr: { derived: "Türetilmiş veri", lab_simulation: "Simülasyon", live: "Gerçek ağ", lab_live: "Güvenli deneme", offline_replay: "Kayıttan deneme" },
+  en: { derived: "Derived data", lab_simulation: "Simulation", live: "Real network", lab_live: "Safe test", offline_replay: "Recorded test" },
 };

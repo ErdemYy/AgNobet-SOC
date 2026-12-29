@@ -1,7 +1,7 @@
 import { expect, request as pwRequest, test } from "@playwright/test";
 
 import { account } from "./accounts";
-import { apiFetch, overflow, randomPassword, signIn, uniqueName, VIEWPORTS, watchCsp, expectRecordLayout } from "./helpers";
+import { apiFetch, openMenu, overflow, randomPassword, signIn, uniqueName, VIEWPORTS, watchCsp, expectRecordLayout } from "./helpers";
 
 /**
  * Authentication, RBAC, administration and CSP against the REAL stack
@@ -106,19 +106,18 @@ test.describe("login", () => {
     await expect(page.getByTestId("telemetry-state")).toHaveAttribute("data-state", "ready", { timeout: 20_000 });
     await expect(page.getByTestId("event-row").first()).toBeVisible({ timeout: 20_000 });
     await page.setViewportSize({ width: 1440, height: 900 });
+    // The sections are in the bar; the account and the remaining pages are in one menu, closed until it is opened.
+    for (const id of ["nav-status", "nav-analysis", "nav-admin"]) await expect(page.locator(`[data-testid=${id}]:visible`)).toHaveCount(1);
+    await expect(page.getByTestId("app-navigation")).toBeHidden();
+    await openMenu(page);
     await expect(page.getByTestId("user-name")).toHaveText("E2E Admin");
-    await expect(page.getByTestId("role-badge").first()).toHaveText(/admin/i);
-    for (const id of ["nav-telemetry", "nav-sensors"]) {
-      await expect(page.locator(`[data-testid=${id}]:visible`)).toHaveCount(1);
-    }
-    // V2-01B: administration lives in the collapsible "Settings" group, closed unless one of its pages is open.
-    const settings = page.getByTestId("nav-section-settings");
-    await expect(settings).toHaveAttribute("aria-expanded", "false");
-    await settings.click();
-    await expect(settings).toHaveAttribute("aria-expanded", "true");
-    for (const id of ["nav-users", "nav-audit"]) {
-      await expect(page.locator(`[data-testid=${id}]:visible`)).toHaveCount(1);
-    }
+    await expect(page.getByTestId("role-badge").first()).toHaveText(/admin|yönetici/i);
+    await page.keyboard.press("Escape");
+    // The pages of a section are tabs under the bar.
+    await page.getByTestId("nav-admin").click();
+    await expect(page).toHaveURL(/\/admin\/users$/);
+    await page.getByTestId("view-audit").click();
+    await expect(page).toHaveURL(/\/admin\/audit$/);
   });
 });
 
@@ -126,13 +125,14 @@ test.describe("analyst (read-only)", () => {
   test("has no admin navigation and cannot open /admin pages", async ({ page }) => {
     await signIn(page, "analyst");
     await page.setViewportSize({ width: 1440, height: 900 });
+    await openMenu(page);
     await expect(page.getByTestId("role-badge").first()).toHaveText(/analist/i);
-    await expect(page.locator("[data-testid=nav-telemetry]:visible")).toHaveCount(1);
-    await expect(page.locator("[data-testid=nav-sensors]:visible")).toHaveCount(1);
+    await expect(page.locator("[data-testid=nav-status]:visible")).toHaveCount(1);
+    await expect(page.locator("[data-testid=nav-analysis]:visible")).toHaveCount(1);
+    await expect(page.getByTestId("nav-admin")).toHaveCount(0);
     await expect(page.getByTestId("nav-users")).toHaveCount(0);
     await expect(page.getByTestId("nav-audit")).toHaveCount(0);
-    await expect(page.getByTestId("nav-section-settings")).toHaveCount(0);
-    // The only entry an analyst has under settings is the introduction.
+    // The introduction is there for every role.
     await expect(page.locator("[data-testid=nav-welcome]:visible")).toHaveCount(1);
 
     for (const path of ["/admin/users", "/admin/audit"]) {
@@ -306,7 +306,7 @@ test.describe("admin: sensors", () => {
     await expect(page.getByText("created by the e2e suite")).toBeVisible();
 
     // Disable from the list (with confirmation).
-    await page.getByRole("link", { name: /Sensörlere dön/ }).click();
+    await page.getByRole("link", { name: /Veri kaynaklarına dön/ }).click();
     const again = page.locator(`[data-testid=sensor-row][data-sensor-name="${name}"]`);
     await expect(again).toBeVisible({ timeout: 20_000 });
     await again.getByTestId("sensor-toggle-enabled").click();
@@ -395,6 +395,7 @@ test.describe("session lifecycle", () => {
     expect(await page.evaluate(() => document.cookie)).not.toContain("agnobet_session");
 
     await page.setViewportSize({ width: 1440, height: 900 });
+    await openMenu(page);
     await page.getByRole("button", { name: "Çıkış yap" }).click();
     await expect(page).toHaveURL(/\/login$/, { timeout: 20_000 });
     await expect(page.getByTestId("login-form")).toBeVisible();
@@ -560,15 +561,16 @@ test.describe("responsive layout (no horizontal overflow, cards on mobile)", () 
   test("the mobile menu shows the authorised modules and sign-out", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await signIn(page, "analyst");
-    await page.getByRole("button", { name: "Menüyü aç" }).click();
-    const menu = page.getByTestId("user-menu-mobile");
+    const more = await openMenu(page);
+    const menu = page.getByTestId("app-navigation");
     await expect(menu).toBeVisible();
     await expect(menu).toContainText("E2E Analyst");
-    await expect(page.getByRole("link", { name: "Sensörler" }).last()).toBeVisible();
+    await expect(page.getByTestId("nav-sensors")).toBeVisible();
     await expect(page.getByRole("link", { name: "Kullanıcılar" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Çıkış yap" }).last()).toBeVisible();
     await page.screenshot({ path: "test-results/screens/menu-analyst-375.png" });
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("button", { name: "Menüyü aç" })).toBeVisible();
+    await expect(menu).toBeHidden();
+    await expect(more).toBeFocused();
   });
 });

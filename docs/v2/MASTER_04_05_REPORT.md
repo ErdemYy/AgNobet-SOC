@@ -9,7 +9,7 @@
 - **En önemli engel:** bağımsız etiketli veri.
 - RC3 görsel kabulü verildi. RC4 görsel kabulü ve üretim onayı kullanıcıda.
 
-Belgeler: [kabul](RC4_ACCEPTANCE_REPORT.md) · görsel inceleme *(görsel yerel arşivde)* · [test matrisi](RC4_TEST_MATRIX.md) · [sürüm notları](RC4_RELEASE_NOTES.md) · [13 sınıf](DETECTION_COVERAGE_MATRIX_RC4.md) · [tespit doğrulaması](DETECTION_VALIDATION_RC4.md) · [ilerleme](MASTER_04_05_PROGRESS.md)
+Belgeler: [kabul](RC4_ACCEPTANCE_REPORT.md) · görsel inceleme (yalnız yerelde) · [test matrisi](RC4_TEST_MATRIX.md) · [sürüm notları](RC4_RELEASE_NOTES.md) · [13 sınıf](DETECTION_COVERAGE_MATRIX_RC4.md) · [tespit doğrulaması](DETECTION_VALIDATION_RC4.md) · [ilerleme](MASTER_04_05_PROGRESS.md)
 
 ## B9–B16
 

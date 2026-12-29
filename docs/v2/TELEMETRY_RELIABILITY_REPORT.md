@@ -4,11 +4,11 @@
 
 [İlk deneme](LIVE_01R2_ATTEMPT_01.json) 12:02:30.213 UTC'de başladı. İlk örnek ve iki SSE istemcisi `starting` gördü. Durdurma isteği 12:02:30.301, kapanış 12:02:30.308 UTC. Kaydedilen neden `observer_treated_starting_as_terminal`, ürün sonucu `user_stopped`. [Oturum raporu](LIVE_01R2_CAPTURE_REPORT.md) geçici gözlem betiğinin erken durdurduğunu doğruluyor. Yakalama işçisi PCAP başlığını okuyana kadar başlangıç aşaması normaldir. İlk betik silindiği için yeniden yürütülmedi. Sıfır paket ağın sessiz olduğunu göstermez.
 
-İkinci deneme *(yerel arşivde)* ayrı onayla 30,1 saniyede 7.379 paket ve 5.803.820 bayt işledi. Aynı oturumun 41 HTTP okumasında 23 farklı kalite zamanı vardı. Yinelenen okumalar yeni kalite ölçümü sayılmaz. Her iki SSE istemcisinin son sayacı 7.379 oldu. Bu sonuç INTEG-02'ye aittir. LIVE-02 fiziksel olarak denenmedi.
+İkinci deneme ayrı onayla 30,1 saniyede 7.379 paket ve 5.803.820 bayt işledi. Aynı oturumun 41 HTTP okumasında 23 farklı kalite zamanı vardı. Yinelenen okumalar yeni kalite ölçümü sayılmaz. Her iki SSE istemcisinin son sayacı 7.379 oldu. Bu sonuç INTEG-02'ye aittir. LIVE-02 fiziksel olarak denenmedi.
 
 ## Zaman ekseni
 
-Önceki grafik *(görsel yerel arşivde)* 00:31 gösterirken sensör *(görsel yerel arşivde)* 15:05 gösteriyordu. İşleme grubu `int(time.monotonic())` ile açılıyordu. Arayüz bu saniyeyi 1.000 ile çarpıp Unix milisaniyesi gibi yorumluyordu. Birim dönüşümü tek başına saatlerin başlangıç noktalarını eşitlemez.
+Önceki grafik (yalnız yerelde) 00:31 gösterirken sensör (yalnız yerelde) 15:05 gösteriyordu. İşleme grubu `int(time.monotonic())` ile açılıyordu. Arayüz bu saniyeyi 1.000 ile çarpıp Unix milisaniyesi gibi yorumluyordu. Birim dönüşümü tek başına saatlerin başlangıç noktalarını eşitlemez.
 
 | Alan | Anlam ve uygulama |
 |---|---|
@@ -31,8 +31,8 @@ Playwright ile gerçek pakette önce boşta oturum ve SSE kontrol edildi. Ardın
 
 | Chromium görünümü | Komuta Merkezi | Canlı Trafik | Sağlık |
 |---|---|---|---|
-| 1440 × 960 | Grafik *(görsel yerel arşivde)* | Seriler *(görsel yerel arşivde)* | Panel *(görsel yerel arşivde)* |
-| 820 × 1050 | Grafik *(görsel yerel arşivde)* | Seriler *(görsel yerel arşivde)* | Panel *(görsel yerel arşivde)* |
-| 390 × 844 | Grafik *(görsel yerel arşivde)* | Seriler *(görsel yerel arşivde)* | Panel *(görsel yerel arşivde)* |
+| 1440 × 960 | Grafik (yalnız yerelde) | Seriler (yalnız yerelde) | Panel (yalnız yerelde) |
+| 820 × 1050 | Grafik (yalnız yerelde) | Seriler (yalnız yerelde) | Panel (yalnız yerelde) |
+| 390 × 844 | Grafik (yalnız yerelde) | Seriler (yalnız yerelde) | Panel (yalnız yerelde) |
 
-Ölçülen yerleşim *(görsel yerel arşivde)* altı görünümde yatay sayfa taşması, hedef alanlarda taşma veya çakışan saat etiketi göstermedi. Europe/Istanbul için 15:05:13, 15:05:25 ve 15:05:42 okundu. İngilizce ve UTC birim testinde kontrol edildi. Fiziksel telefon, tablet ve kullanıcı görsel kabulü açık.
+Ölçülen yerleşim (yalnız yerelde) altı görünümde yatay sayfa taşması, hedef alanlarda taşma veya çakışan saat etiketi göstermedi. Europe/Istanbul için 15:05:13, 15:05:25 ve 15:05:42 okundu. İngilizce ve UTC birim testinde kontrol edildi. Fiziksel telefon, tablet ve kullanıcı görsel kabulü açık.

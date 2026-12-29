@@ -1,0 +1,221 @@
+{
+ "schema": "agnobet-shadow-cost-v1",
+ "release": "2.0.0-rc.11",
+ "note": "Unpaced offline replay on this computer, far faster than a real network. Not the capacity of a live capture.",
+ "physicalNetwork": null,
+ "driverLoss": null,
+ "runs": [
+  {
+   "at": "2026-12-27 20:46:17-20:47:27",
+   "note": "A page was drawn beside its last seconds.",
+   "inputs": [
+    {
+     "input": "mixed-hide-and-seek",
+     "packets": 55487,
+     "sameDecisions": true,
+     "captureThreadCpuMicrosecondsPerPacket": {
+      "off": 76.31,
+      "on": 83.35
+     },
+     "batchOf256Ms": {
+      "off": {
+       "p50": 19.109,
+       "p95": 22.799,
+       "p99": 24.169,
+       "max": 82.285
+      },
+      "on": {
+       "p50": 21.338,
+       "p95": 26.341,
+       "p99": 28.568,
+       "max": 74.062
+      }
+     },
+     "serverMemoryMiB": 93,
+     "sideProcessPeakCommitMiB": [
+      49.8,
+      49.8,
+      49.6
+     ],
+     "sidePathQueueLoss": [
+      0,
+      0,
+      0
+     ],
+     "scores": [
+      1004,
+      1004,
+      1004
+     ],
+     "fourModelsOneWindowMs": {
+      "p50": 3.006,
+      "p95": 3.734,
+      "p99": 4.15,
+      "max": 6.687
+     },
+     "closeSeconds": [
+      0.143,
+      0.042,
+      0.02
+     ]
+    },
+    {
+     "input": "spoofed_udp",
+     "packets": 60000,
+     "sameDecisions": true,
+     "captureThreadCpuMicrosecondsPerPacket": {
+      "off": 95.57,
+      "on": 114.06
+     },
+     "batchOf256Ms": {
+      "off": {
+       "p50": 20.891,
+       "p95": 24.467,
+       "p99": 121.975,
+       "max": 353.396
+      },
+      "on": {
+       "p50": 25.916,
+       "p95": 29.819,
+       "p99": 161.512,
+       "max": 357.086
+      }
+     },
+     "serverMemoryMiB": 131,
+     "sideProcessPeakCommitMiB": [
+      127.3,
+      127.3,
+      127.2
+     ],
+     "sidePathQueueLoss": [
+      0,
+      0,
+      0
+     ],
+     "scores": [
+      0,
+      0,
+      0
+     ],
+     "fourModelsOneWindowMs": {
+      "p50": 0.074,
+      "p95": 0.079,
+      "p99": 0.079,
+      "max": 0.079
+     },
+     "closeSeconds": [
+      0.13,
+      0.078,
+      0.074
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-12-27 20:49:53-20:52:05",
+   "note": "Nothing of ours beside it; the computer was about half as fast.",
+   "inputs": [
+    {
+     "input": "mixed-hide-and-seek",
+     "packets": 55487,
+     "sameDecisions": true,
+     "captureThreadCpuMicrosecondsPerPacket": {
+      "off": 144.74,
+      "on": 163.04
+     },
+     "batchOf256Ms": {
+      "off": {
+       "p50": 35.527,
+       "p95": 49.625,
+       "p99": 64.78,
+       "max": 132.526
+      },
+      "on": {
+       "p50": 40.502,
+       "p95": 57.681,
+       "p99": 69.128,
+       "max": 138.715
+      }
+     },
+     "serverMemoryMiB": 93,
+     "sideProcessPeakCommitMiB": [
+      49.7,
+      49.8,
+      50.6
+     ],
+     "sidePathQueueLoss": [
+      0,
+      0,
+      0
+     ],
+     "scores": [
+      1004,
+      1004,
+      1004
+     ],
+     "fourModelsOneWindowMs": {
+      "p50": 6.455,
+      "p95": 11.568,
+      "p99": 12.458,
+      "max": 13.073
+     },
+     "closeSeconds": [
+      0.022,
+      0.042,
+      0.035
+     ]
+    },
+    {
+     "input": "spoofed_udp",
+     "packets": 60000,
+     "sameDecisions": true,
+     "captureThreadCpuMicrosecondsPerPacket": {
+      "off": 172.92,
+      "on": 215.62
+     },
+     "batchOf256Ms": {
+      "off": {
+       "p50": 39.165,
+       "p95": 60.107,
+       "p99": 196.875,
+       "max": 502.126
+      },
+      "on": {
+       "p50": 49.665,
+       "p95": 67.086,
+       "p99": 246.071,
+       "max": 522.691
+      }
+     },
+     "serverMemoryMiB": 132,
+     "sideProcessPeakCommitMiB": [
+      127.5,
+      127.4,
+      127.3
+     ],
+     "sidePathQueueLoss": [
+      0,
+      0,
+      0
+     ],
+     "scores": [
+      0,
+      0,
+      0
+     ],
+     "fourModelsOneWindowMs": {
+      "p50": 0.106,
+      "p95": 0.124,
+      "p99": 0.126,
+      "max": 0.126
+     },
+     "closeSeconds": [
+      0.094,
+      0.108,
+      0.021
+     ]
+    }
+   ]
+  }
+ ]
+}

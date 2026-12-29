@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/tr";
 
 import { LanguageSwitcher } from "../shell/language-switcher";
+import { DEFAULT_AFTER_LOGIN } from "@/lib/safe-redirect";
 import { ArrowIcon, BrandMark, Wordmark } from "./brand";
 
 type NavLabels = Dictionary["landing"]["nav"];
@@ -109,7 +110,7 @@ export function LandingHeader({
 
   const cta = signedIn
     ? {
-        href: "/command-center",
+        href: DEFAULT_AFTER_LOGIN,
         label: labels.dashboard,
         testId: "landing-dashboard",
       }

@@ -4,6 +4,9 @@
 @import "./orbital.css";
 @import "./v2.css";
 @import "./entry.css";
+@import "./akis.css";
+@import "./surface.css";
+@import "./network-map.css";
 
 /*
  * AğNöbet design tokens. Canonical reference: docs/design/design-tokens.md.
@@ -11,19 +14,19 @@
  * (e.g. bg-surface, text-muted, font-display).
  */
 @theme {
-  --color-bg: #070c14;
-  --color-surface: #0c1520;
-  --color-surface-2: #111c2a;
-  --color-fg: #eef3f8;
-  --color-muted: #93a1b5;
-  --color-primary: #37c6df;
-  --color-cyan: #37c6df;
-  --color-violet: #5d8fe6;
-  --color-success: #36ba88;
-  --color-danger: #e75665;
-  --color-warning: #e8ad53;
-  --color-line: rgb(148 170 200 / 0.12);
-  --color-line-strong: rgb(148 170 200 / 0.24);
+  --color-bg: #090e1a;
+  --color-surface: #0f1628;
+  --color-surface-2: #121b2e;
+  --color-fg: #eef3fb;
+  --color-muted: #94a4be;
+  --color-primary: #4fe8d8;
+  --color-cyan: #4fe8d8;
+  --color-violet: #74b6ff;
+  --color-success: #5fe3b2;
+  --color-danger: #ff6b7a;
+  --color-warning: #ffc473;
+  --color-line: rgb(165 187 220 / 0.12);
+  --color-line-strong: rgb(165 187 220 / 0.24);
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), var(--font-poppins), ui-sans-serif, sans-serif;
@@ -66,7 +69,7 @@
   }
 
   ::selection {
-    background: rgb(55 198 223 / 0.3);
+    background: rgb(79 232 216 / 0.3);
   }
 
   :focus-visible {
@@ -92,8 +95,8 @@
 
   .grid-backdrop {
     background-image:
-      linear-gradient(to right, rgb(228 232 236 / 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(228 232 236 / 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgb(227 231 237 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(227 231 237 / 0.04) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
   }

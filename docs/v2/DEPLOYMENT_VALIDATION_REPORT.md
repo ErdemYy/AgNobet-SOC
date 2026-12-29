@@ -44,6 +44,6 @@ Sonuç yalnız bu iki aday, mevcut profil şeması ve giriş denetim kayıtları
 
 ### Görsel kanıt
 
-Komuta Merkezi *(görsel yerel arşivde)* · Canlı Trafik *(görsel yerel arşivde)* · Makine Öğrenmesi *(görsel yerel arşivde)*
+Komuta Merkezi (yalnız yerelde) · Canlı Trafik (yalnız yerelde) · Makine Öğrenmesi (yalnız yerelde)
 
 Test PR-AUC araştırma metriği olarak etiketli. “LLM etkin değil” görünür. Canlı doğruluk ölçülmedi. Küçük ekran görüntüleri Chromium görünüm alanından alındı. Görsel kabul kullanıcıya ait.

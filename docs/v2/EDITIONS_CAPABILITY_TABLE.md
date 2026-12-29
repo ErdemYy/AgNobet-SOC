@@ -15,7 +15,7 @@ AğNöbet'in iki ayrı çalışma biçimi vardır. **Masaüstü kısayolu yalnı
 | Canlı güncelleme | SSE (`/live/stream`), kopunca HTTP sorgusu | Yalnız HTTP sorgusu |
 | V1 kural motoru | Aynı süreçte 8 dedektör | Ayrı işçi süreçlerinde dedektör ve ilişkilendirme |
 | İzole laboratuvar | Var: yalnız loopback | Yok |
-| Tabletten izleme | Var: salt okunur köprü (`/admin/tablet`), her açılışta kapalı | Yok |
+| Tabletten kullanma | Var: sahibinin Tailscale ağı üzerinden, bir kez kodla eklenen tablet (`/admin/tablet`). Eklenmediyse dışarıya kapalı | Yok |
 | Suricata / Zeek | Yalnız kayıtlı dosyadan, canlı kapalı | Yalnız ağsız kapsayıcıda, kayıtlı dosyadan |
 | Olaylar (incident) | `/incidents`: not, durum, atama | `/incidents`: aynısı, ayrıca önem ve sonuç alanı |
 | Tehdit istihbaratı | **Yok.** `/intelligence/*` "bu sürümde yok" der (404) | Var: `/intelligence/indicators`, `/intelligence/matches` |

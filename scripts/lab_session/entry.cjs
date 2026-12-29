@@ -29,6 +29,8 @@ async function main(){
     await save(id+'.png',await page.screenshot(),width,height)}
     await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:false});await page.setViewportSize({width:1440,height:900})};
   const signIn=async(page,role)=>{await page.getByTestId('login-username').fill(role);await page.getByTestId('login-password').fill(passwords[role]);await page.getByTestId('login-password').press('Enter')};
+  const menu=async p=>{if(await p.getByTestId('nav-more').getAttribute('aria-expanded')!=='true')await p.getByTestId('nav-more').click()};
+  const signOut=async p=>{if(!before)await menu(p);await p.getByTestId('logout').first().click()};
   const english=ctx=>ctx.addCookies([{name:'agnobet-locale',value:'en',url:origin}]);
 
   // Before any sign-in
@@ -65,9 +67,9 @@ async function main(){
     await q.getByTestId('welcome-next').click();await q.waitForURL('**step=3**');await q.goBack();await q.waitForURL('**step=2**');
     assert.equal(await q.locator('.wl a[href^="/admin"]').count(),0);
     // Interrupted: sign out, sign in again, go on at step 2 with the same deep link.
-    await q.getByTestId('logout').first().click();await q.waitForURL('**/login');await signIn(q,'analyst');await q.waitForURL('**/welcome?step=2*',{timeout:20000});
+    await signOut(q);await q.waitForURL('**/login');await signIn(q,'analyst');await q.waitForURL('**/welcome?step=2*',{timeout:20000});
     await q.goto(origin+'/welcome?step=4&next=%2Fincidents%3Fstatus%3Dopen');await q.getByTestId('welcome-finish').click();await q.waitForURL('**/incidents?status=open');
-    await q.getByTestId('logout').first().click();await q.waitForURL('**/login');await signIn(q,'analyst');await q.waitForURL('**/command-center',{timeout:20000});   // finished: not opened again
+    await signOut(q);await q.waitForURL('**/login');await signIn(q,'analyst');await q.waitForURL('**/live',{timeout:20000});   // finished: not opened again
     report.checks.analyst='deep link, reload, back, interruption, finish, not reopened';
   }
   await q.goto(origin+'/admin/users');await q.getByTestId('forbidden').waitFor();await shot(b,'08-yetki-yok');
@@ -84,25 +86,25 @@ async function main(){
     report.checks.readiness=await p.locator('[data-testid=welcome-readiness] > div').evaluateAll(es=>es.map(e=>`${e.dataset.testid}: ${e.dataset.state}`));
     await shot(c,'12-tanitim-2',ALL);await p.getByTestId('welcome-next').click();await p.waitForURL('**step=3**');await shot(c,'13-tanitim-3',ALL);
     await p.getByTestId('welcome-next').click();await p.waitForURL('**step=4**');await p.locator('.wl-guide summary').click();await shot(c,'14-tanitim-4',ALL);
-    await p.goto(origin+'/welcome?step=2');await p.getByTestId('welcome-later').click();await p.waitForURL('**/command-center');
-    const settings=p.getByTestId('nav-section-settings');if(await settings.getAttribute('aria-expanded')==='false')await settings.click();await p.locator('[data-testid=nav-welcome]:visible').click();await p.waitForURL('**/welcome');
+    await p.goto(origin+'/welcome?step=2');await p.getByTestId('welcome-later').click();await p.waitForURL('**/live');
+    await menu(p);await p.locator('[data-testid=nav-welcome]:visible').click();await p.waitForURL('**/welcome');
     await english(c.ctx);await p.goto(origin+'/welcome?step=2');await p.waitForFunction(()=>!document.querySelector('[data-testid=welcome-readiness] [data-state=checking]'));await shot(c,'12b-tanitim-2-en');
     await c.ctx.addCookies([{name:'agnobet-locale',value:'tr',url:origin}]);
     const kept=await p.evaluate(()=>JSON.stringify({...localStorage,...sessionStorage}));assert(!Object.values(passwords).some(x=>kept.includes(x)));assert(!/admin|csrf/i.test(kept));report.checks.storage=Object.keys(JSON.parse(kept)).map(k=>k.replace(/[0-9a-f-]{20,}/,'<id>'));
     const known=report.errors.length;await p.goto(origin+'/telemetry');await p.getByTestId('telemetry-state').waitFor();
-    await p.evaluate(()=>{window.__map=Array.prototype.map;Array.prototype.map=()=>{throw new Error('test')}});await p.locator('[data-testid=nav-sensors]').first().click().catch(()=>{});
+    await p.evaluate(()=>{window.__map=Array.prototype.map;Array.prototype.map=()=>{throw new Error('test')}});await p.getByTestId('nav-devices').click().catch(()=>{});
     const broken=await p.getByTestId('error-screen').waitFor({timeout:6000}).then(()=>true,()=>false);await p.evaluate(()=>{Array.prototype.map=window.__map});if(broken){await shot(c,'15-hata');report.checks.errorScreen='shown'}else report.checks.errorScreen='not triggered';
     report.errors.length=known;
     assert.deepEqual(report.writes,[],'the introduction only reads');
   }
   // The same screens as the analyst sees them; what only an administrator may open is refused above (08).
-  if(!before){const d=await open();await d.page.goto(origin+'/login');await signIn(d.page,'analyst');await d.page.waitForURL('**/command-center',{timeout:20000});
-    for(const u of ['command-center','live','telemetry','orbital','sensors','detections','incidents','intelligence','ml','model-lab','demo']){
+  if(!before){const d=await open();await d.page.goto(origin+'/login');await signIn(d.page,'analyst');await d.page.waitForURL('**/live',{timeout:20000});
+    for(const u of ['command-center','live','live/traffic','live/lab','devices','threats','telemetry','orbital','sensors','detections','incidents','intelligence','ml','model-lab','demo']){
       await d.page.goto(origin+'/'+u);await d.page.locator('h1').first().waitFor({timeout:15000});await delay(900);
-      if(await d.page.getByTestId('forbidden').count())(report.checks.analystRefused??=[]).push(u);await shot(d,'21-analist-'+u)}
+      if(await d.page.getByTestId('forbidden').count())(report.checks.analystRefused??=[]).push(u);await shot(d,'21-analist-'+u.replace('/','-'))}
     await d.ctx.close()}
   // Every other screen once, to look for remains of the earlier interface.
-  for(const u of ['overview','command-center','live','telemetry','orbital','sensors','detections','incidents','intelligence','ml','model-lab','demo','admin/users','admin/audit','admin/tablet']){
+  for(const u of ['overview','command-center','live','live/traffic','live/lab','devices','threats','telemetry','orbital','sensors','detections','incidents','intelligence','ml','model-lab','demo','admin/users','admin/audit','admin/tablet']){
     await p.goto(origin+'/'+u);await p.locator('h1').first().waitFor({timeout:15000});await delay(900);await shot(c,'20-'+u.replace('/','-'))}
   const csrf=(await (await c.ctx.request.get(origin+'/api/v1/auth/session')).json()).csrf_token;
   report.checks.shutdown=(await c.ctx.request.post(origin+'/api/v1/windows/shutdown',{data:{},headers:{'X-CSRF-Token':csrf,Origin:origin}})).status();

@@ -97,8 +97,8 @@ const LIVE_CASE = {
 describe("B15: a case opened from an alert is told in words", () => {
   const CODE = /[a-z]+(?:_[a-z0-9]+)+/;
   it.each([
-    ["tr", "İzole laboratuvar: 10.30.0.66 kaynağından Dağıtık DoS adayı", "Bir uyarıdan açıldı. Önem: Yüksek · Kaynak: İzole laboratuvar · Dedektör: Dağıtık flood (DDoS) 1.1.0", "En yüksek önem", "en yüksek önem: Yüksek"],
-    ["en", "Isolated lab: Distributed DoS candidate from 10.30.0.66", "Opened from an alert. Severity: High · Source: Isolated lab · Detector: Distributed flood (DDoS) 1.1.0", "Highest severity", "highest severity: High"],
+    ["tr", "Güvenli deneme: 10.30.0.66 kaynağından Çok kaynaktan yoğun paket (DDoS adayı)", "Bir uyarıdan açıldı. Önem: Yüksek · Kaynak: Güvenli deneme · Kontrol: Çok kaynaktan yoğun paket (DDoS) 1.1.0", "En yüksek önem", "en yüksek önem: Yüksek"],
+    ["en", "Safe test: Many packets from many sources (DDoS candidate) from 10.30.0.66", "Opened from an alert. Severity: High · Source: Safe test · Check: Many packets from many sources (DDoS) 1.1.0", "Highest severity", "highest severity: High"],
   ] as const)("%s", async (locale, title, summary, component, input) => {
     ui(routes({ [`GET ${BASE}`]: () => json(200, detail(LIVE_CASE)) }), { locale });
     const header = await ready();
@@ -338,7 +338,7 @@ describe("IncidentDetailView: evidence and provenance", () => {
     expect(within(hash).getByRole("button")).toHaveAccessibleName(expect.stringContaining("cd".repeat(32)));
     expect(hash).toHaveAttribute("title", "cd".repeat(32));
     expect(run).toHaveTextContent("Suricata 7.0.8 · Zeek 7.0.4");
-    expect(run).toHaveTextContent("Laboratuvar kaydı");
+    expect(run).toHaveTextContent("Deneme kaydı");
     expect(within(box).getByTestId("evidence-sensors")).toHaveTextContent("lab-sensor-1");
     expect(within(box).getByTestId("evidence-count")).toHaveTextContent("1 / 80 listelenen gözlem");
     expect(within(box).getByTestId("evidence-unavailable")).toHaveTextContent("2 gözlem artık mevcut değil");
@@ -515,12 +515,12 @@ describe("IncidentDetailView: analyst actions are gated by `allowed`", () => {
     expect(screen.getByTestId("action-transition-submit")).toBeEnabled();
   });
 
-  it("records an analyst disposition with a mandatory reason and says it is not a detector conclusion", async () => {
+  it("records an analyst disposition with a mandatory reason and says it is not a check conclusion", async () => {
     const f = ui(routes({ [`POST ${BASE}/disposition`]: () => json(200, detail({ disposition: "benign_authorized", disposition_by: ANALYST_REF, disposition_at: "2026-11-15T09:00:00Z", version: 4, allowed: allowed({ resolve_requires_disposition: false }) })) }));
     const block = await screen.findByTestId("action-disposition");
-    expect(block).toHaveTextContent("dedektörün sonucu değildir");
+    expect(block).toHaveTextContent("kontrolün sonucu değildir");
     const options = within(screen.getByTestId("action-disposition-select")).getAllByRole("option").map((o) => o.textContent);
-    expect(options.slice(1)).toEqual(["Doğru pozitif", "Yanlış pozitif", "Zararsız – yetkili etkinlik", "Belirsiz"]);
+    expect(options.slice(1)).toEqual(["Doğru pozitif", "Yanlış uyarı", "Zararsız – yetkili etkinlik", "Belirsiz"]);
 
     fireEvent.click(screen.getByTestId("action-disposition-submit"));
     expect(await screen.findByText(tr.incidents.actions.selectRequired)).toBeInTheDocument();
@@ -695,9 +695,9 @@ describe("IncidentDetailView: failures, conflicts and idempotent notes", () => {
     ui(routes(), { locale: "en" });
     await screen.findByTestId("action-transition-select");
     expect(screen.getByTestId("action-note")).toHaveTextContent("Add a note");
-    expect(screen.getByTestId("action-disposition")).toHaveTextContent("not a detector conclusion");
+    expect(screen.getByTestId("action-disposition")).toHaveTextContent("not a check conclusion");
     expect(screen.getByTestId("action-severity-select")).toHaveTextContent("Computed (High)");
     const options = within(screen.getByTestId("action-disposition-select")).getAllByRole("option").map((o) => o.textContent);
-    expect(options.slice(1)).toEqual(["True positive", "False positive", "Benign – authorized activity", "Inconclusive"]);
+    expect(options.slice(1)).toEqual(["True positive", "False alert", "Normal – authorized activity", "Inconclusive"]);
   });
 });

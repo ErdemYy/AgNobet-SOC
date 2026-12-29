@@ -18,27 +18,27 @@ const TONE: Record<DetectorState, "success" | "warning" | "danger" | "muted" | "
 
 const L = {
   tr: {
-    title: "Dedektör sağlığı", details: "Ayrıntılar", unmeasured: "Ölçülmüyor", none: "—", noDetail: "Bu sürüm nedeni bildirmiyor.",
-    cols: { detector: "Dedektör", state: "Durum", quality: "Güvenilir pencere", capacity: "Tutulan kayıt", loss: "Kapasite kaybı", abstained: "Çekimser", last: "Son geçerli ölçüm" },
-    states: { ok: "Çalışıyor", warming: "Isınıyor", waiting: "İlgili trafik bekleniyor", first: "İlk pencere bekleniyor", limited: "Kanıt yetersiz", loss: "Kapasite kaybı" },
-    ended: { ok: "Kayıp yok", warming: "Isınma bitmedi", waiting: "İlgili trafik yok", first: "Pencere tamamlanmadı", limited: "Kanıt yetersiz", loss: "Kapasite kaybı" },
+    title: "Kontrollerin durumu", details: "Ayrıntılar", unmeasured: "Ölçülmüyor", none: "—", noDetail: "Bu sürüm nedeni bildirmiyor.",
+    cols: { detector: "Kontrol", state: "Durum", quality: "Güvenilir ölçüm", capacity: "Tutulan kayıt", loss: "Sığmayan kayıt", abstained: "Karar verilmeyen", last: "Son geçerli ölçüm" },
+    states: { ok: "Çalışıyor", warming: "Isınıyor", waiting: "İlgili trafik bekleniyor", first: "İlk ölçüm bekleniyor", limited: "Kanıt yetersiz", loss: "Kapasite kaybı" },
+    ended: { ok: "Kayıp yok", warming: "Isınma bitmedi", waiting: "İlgili trafik yok", first: "Ölçüm tamamlanmadı", limited: "Kanıt yetersiz", loss: "Kapasite kaybı" },
     warming: (seen: number, all: number) => `İlk ${all} saniyede konuşma geçmişi toplanır; bu sürede UDP/ICMP kararı verilmez. ${seen}/${all} sn gözlendi.`,
     warmed: (all: number) => `${all} saniyelik geçmiş toplandı; ilk tam pencere bekleniyor.`,
-    loss: "Trafiğin bir kısmı değerlendirilemedi. Alarm olmaması tehdit olmadığını göstermez.",
-    lossShared: "Ortak havuz doldu.", lossOwn: "Bu dedektörün kendi sınırı doldu; ortak havuz boş görünse de bu olabilir.",
-    ownTable: "Ayrı tablo", capacityKind: "Kayıt yeri", inPool: "Ortak havuz ve dedektörün kendi sınırları", inOwn: "Dedektörün kendi tablosu. Ortak havuzdan ayrıdır.", ownUnknown: "Dedektörün kendi tablosu. Doluluğu bu sürümde bildirilmiyor.", ownUnreadable: "Dedektörün kendi tablosu. Doluluğu okunamadı.",
+    loss: "Trafiğin bir kısmı değerlendirilemedi. Uyarı olmaması tehdit olmadığını göstermez.",
+    lossShared: "Ortak havuz doldu.", lossOwn: "Bu kontrolün kendi sınırı doldu; ortak havuz boş görünse de bu olabilir.",
+    ownTable: "Ayrı tablo", capacityKind: "Kayıt yeri", inPool: "Ortak havuz ve kontrolün kendi sınırları", inOwn: "Kontrolün kendi tablosu. Ortak havuzdan ayrıdır.", ownUnknown: "Kontrolün kendi tablosu. Doluluğu bu sürümde bildirilmiyor.", ownUnreadable: "Kontrolün kendi tablosu. Doluluğu okunamadı.",
     updated: "Güncellendi", stale: "Veri bayat",
     ownShort: "kendi tablosu", ownFull: "Kendi tablosu dolu: yeni bağlantı en eski kaydın yerini alır. Değerlendirme kaybı henüz ölçülmedi.",
     held: (n: string) => `${n} kayıt tutuluyor, ama henüz tamamlanan pencere yok. Bu yüzden geçerli bir değerlendirme de yok.`,
-    evaluation: "Değerlendirme", evalNone: "Henüz tamamlanan pencere yok", evalPoor: "Tamamlanan pencerelerin hiçbiri güvenilir değil", evalAt: (at: string) => `Son geçerli değerlendirme: ${at}`,
-    limited: "Son pencere güvenilir değil.",
+    evaluation: "Değerlendirme", evalNone: "Henüz tamamlanan ölçüm yok", evalPoor: "Tamamlanan ölçümlerin hiçbiri güvenilir değil", evalAt: (at: string) => `Son geçerli değerlendirme: ${at}`,
+    limited: "Son ölçüm güvenilir değil.",
     sources: sourceNames.tr, off: "İzleme kapalı", unknownShort: "Bilinmiyor",
     lastSession: "Son oturumun kaydı", running: "İzleme sürüyor", budget: "Ortak havuz",
-    idle: "Dedektörler yalnız izleme sürerken ölçülür.", unknown: "Dedektör durumu alınamadı. Değerler sıfır değil, bilinmiyor.",
-    unsupported: "Bu sürüm dedektörleri ayrı ayrı bildirmiyor.", loading: "Yükleniyor",
+    idle: "Kontroller yalnız izleme sürerken ölçülür.", unknown: "Kontrol durumu alınamadı. Değerler sıfır değil, bilinmiyor.",
+    unsupported: "Bu sürüm kontrolleri ayrı ayrı bildirmiyor.", loading: "Yükleniyor",
     note: "Sayaçlar yalnız ne kadar veri işlendiğini gösterir; tespit doğruluğunu ölçmez.",
-    otherReason: "Diğer neden", reasons: "Düşük kalite nedenleri", losses: "Kayıp türleri", limits: "Ayrıntı sınırları (kararı etkilemez)", lastWindow: "Son pencere", id: "Kimlik", windows: "pencere",
-    summary: (n: number) => `${n} dedektör`, see: "Dedektör sağlığını aç",
+    otherReason: "Diğer neden", reasons: "Düşük kalite nedenleri", losses: "Kayıp türleri", limits: "Ayrıntı sınırları (kararı etkilemez)", lastWindow: "Son ölçüm", id: "Kimlik", windows: "pencere",
+    summary: (n: number) => `${n} kontrol`, see: "Kontrolleri aç",
     reason: {
       capacity_exceeded: "Kapasite doldu", conversation_table_full: "Konuşma tablosu doldu", timestamp_regression: "Zaman damgası geriye gitti",
       incomplete_transport_headers: "Eksik paket başlığı", conversation_history_warmup: "Isınma süresi", dns_names_truncated: "DNS adları kesik",
@@ -47,15 +47,15 @@ const L = {
     } as Record<string, string>,
   },
   en: {
-    title: "Detector health", details: "Details", unmeasured: "Not measured", none: "—", noDetail: "This version does not report the reason.",
-    cols: { detector: "Detector", state: "State", quality: "Reliable windows", capacity: "Records held", loss: "Capacity loss", abstained: "Abstained", last: "Last valid measurement" },
+    title: "Check status", details: "Details", unmeasured: "Not measured", none: "—", noDetail: "This version does not report the reason.",
+    cols: { detector: "Check", state: "State", quality: "Reliable readings", capacity: "Records held", loss: "Did not fit", abstained: "No decision", last: "Last valid measurement" },
     states: { ok: "Running", warming: "Warming up", waiting: "Waiting for relevant traffic", first: "Waiting for the first window", limited: "Insufficient evidence", loss: "Capacity loss" },
     ended: { ok: "No loss", warming: "Warm-up not finished", waiting: "No relevant traffic", first: "No window completed", limited: "Insufficient evidence", loss: "Capacity loss" },
     warming: (seen: number, all: number) => `Conversation history is collected for the first ${all} seconds; no UDP/ICMP decision is made in that time. ${seen}/${all} s observed.`,
     warmed: (all: number) => `${all} seconds of history collected; waiting for the first full window.`,
     loss: "Part of the traffic could not be judged. No alert does not mean no threat.",
-    lossShared: "The shared pool was full.", lossOwn: "This detector's own limit was reached; that can happen while the shared pool looks empty.",
-    ownTable: "Own table", capacityKind: "Where records are kept", inPool: "Shared pool and the detector's own limits", inOwn: "The detector's own table, separate from the shared pool.", ownUnknown: "The detector's own table. This version does not report how full it is.", ownUnreadable: "The detector's own table. Its occupancy could not be read.",
+    lossShared: "The shared pool was full.", lossOwn: "This check's own limit was reached; that can happen while the shared pool looks empty.",
+    ownTable: "Own table", capacityKind: "Where records are kept", inPool: "Shared pool and the check's own limits", inOwn: "The check's own table, separate from the shared pool.", ownUnknown: "The check's own table. This version does not report how full it is.", ownUnreadable: "The check's own table. Its occupancy could not be read.",
     updated: "Updated", stale: "Data out of date",
     ownShort: "own table", ownFull: "Its own table is full: a new connection replaces the oldest record. No loss of evaluation has been measured yet.",
     held: (n: string) => `${n} records are held, but no window has been completed. There is no valid evaluation yet.`,
@@ -63,11 +63,11 @@ const L = {
     limited: "The last window is not reliable.",
     sources: sourceNames.en, off: "Monitoring off", unknownShort: "Unknown",
     lastSession: "Record of the last session", running: "Monitoring running", budget: "Shared pool",
-    idle: "Detectors are measured only while monitoring runs.", unknown: "Detector status could not be read. The values are unknown, not zero.",
-    unsupported: "This version does not report detectors separately.", loading: "Loading",
+    idle: "Checks are measured only while monitoring runs.", unknown: "Check status could not be read. The values are unknown, not zero.",
+    unsupported: "This version does not report checks separately.", loading: "Loading",
     note: "The counters only show how much data was processed; they do not measure detection accuracy.",
     otherReason: "Another reason", reasons: "Reasons for low quality", losses: "Kinds of loss", limits: "Detail limits (no effect on decisions)", lastWindow: "Last window", id: "Identifier", windows: "windows",
-    summary: (n: number) => `${n} detectors`, see: "Open detector health",
+    summary: (n: number) => `${n} checks`, see: "Open the checks",
     reason: {
       capacity_exceeded: "Capacity exceeded", conversation_table_full: "Conversation table full", timestamp_regression: "Timestamp went backwards",
       incomplete_transport_headers: "Incomplete packet headers", conversation_history_warmup: "Warm-up time", dns_names_truncated: "DNS names cut",
@@ -196,7 +196,7 @@ export function DetectorSummary({ locale, unavailable, capture = "" }: { locale:
   const count = (s: DetectorState) => rows?.filter((d) => detectorState(d) === s).length ?? 0;
   // The page's own alert already explains a lost connection.
   const message = unavailable ? t.unknownShort : failed ? t.unknown : !ids ? t.loading : !ids.liveCapture.pipeline ? t.off : !rows ? t.unsupported : null;
-  return <Link href="/live#detectors" className="dh-summary" data-testid="detector-summary" data-state={failed ? "unknown" : !ids ? "loading" : running ? "running" : "ended"} title={t.see}>
+  return <Link href="/live/traffic#detectors" className="dh-summary" data-testid="detector-summary" data-state={failed ? "unknown" : !ids ? "loading" : running ? "running" : "ended"} title={t.see}>
     <strong>{t.title}</strong>
     {message ? <span className="dh-summary-text">{message}</span> : <>
       <span className="dh-summary-text">{t.summary(rows!.length)}{running ? "" : ` · ${t.lastSession}`}</span>

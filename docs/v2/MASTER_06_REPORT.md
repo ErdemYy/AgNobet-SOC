@@ -10,7 +10,7 @@
 - **Bağımsız etiketle desteklenen sonuç: yok.** Oranların hepsi `null`.
 - **B17 ve B18** kaynak kodda düzeltildi. Kurulu paket hâlâ **2.0.0-rc.4**; RC5 yapılmadı.
 
-Belgeler: [model karşılaştırması](AI_06_MODEL_COMPARISON.md) · [veri ve özellikler](AI_06_DATA_AND_FEATURES.md) · [deney planı](MASTER_06_EXPERIMENT_PLAN.md) · [AI-02C hazırlığı](AI_02C_READINESS_M06.md) · görseller *(görsel yerel arşivde)* · [ilerleme](MASTER_06_PROGRESS.md)
+Belgeler: [model karşılaştırması](AI_06_MODEL_COMPARISON.md) · [veri ve özellikler](AI_06_DATA_AND_FEATURES.md) · [deney planı](MASTER_06_EXPERIMENT_PLAN.md) · [AI-02C hazırlığı](AI_02C_READINESS_M06.md) · görseller (yalnız yerelde) · [ilerleme](MASTER_06_PROGRESS.md)
 
 ## Durumlar
 
@@ -127,6 +127,6 @@ Yeni veri gerekmez. `syn_repeat_share` tek sütunu, eski modeller kadar tarama b
 
 ## Kullanıcı kararları
 
-1. **rc.4 görsel kabulü** (inceleme *(görsel yerel arşivde)*).
+1. **rc.4 görsel kabulü** (inceleme (yalnız yerelde)).
 2. **B17/B18 için yeni paket (RC5):** düzeltmeler ancak yeni paketle kullanıcıya ulaşır.
 3. **Araştırma yönü:** önerilen küçük deney mi, yoksa AI hattını bağımsız veri bulunana kadar bekletmek mi?

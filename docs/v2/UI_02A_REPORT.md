@@ -2,7 +2,7 @@
 
 22 Aralık 2026. Başlangıç `40f0229`, uygulama `3035060`. Üretim onayı veya görsel kabul değildir.
 
-[Testler](UI_02A_TEST_REPORT.md) · [API](UI_02A_API_CHANGES.md) · [Windows paketi](WINDOWS_UI_02A_RELEASE_CANDIDATE.md) · Görüntüler *(görsel yerel arşivde)*
+[Testler](UI_02A_TEST_REPORT.md) · [API](UI_02A_API_CHANGES.md) · [Windows paketi](WINDOWS_UI_02A_RELEASE_CANDIDATE.md) · Görüntüler (yalnız yerelde)
 
 ## Yapılanlar
 

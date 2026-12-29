@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { apiFetch, signIn, VIEWPORTS, expectRecordLayout } from "./helpers";
+import { apiFetch, signIn, switchToEnglish, VIEWPORTS, expectRecordLayout } from "./helpers";
 
 /**
  * Telemetry page against the REAL API and REAL database rows (offline Suricata +
@@ -26,18 +26,18 @@ async function overflow(page: Page) {
 test("renders the Turkish telemetry page with real data and provenance", async ({ page }) => {
   await page.goto("/telemetry");
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
-  await expect(page).toHaveTitle(/Telemetri/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Telemetri");
+  await expect(page).toHaveTitle(/Ağ kayıtları/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ağ kayıtları");
   await expect(page.getByTestId("telemetry-state")).toHaveAttribute("data-state", "ready", { timeout: 20_000 });
 
-  await expect(page.getByTestId("provenance-badge")).toHaveText("Laboratuvar / PCAP Kaydı");
+  await expect(page.getByTestId("provenance-badge")).toHaveText("Deneme / Paket kaydı");
   await expect(page.getByTestId("provenance-note")).toContainText("gerçek Suricata ve Zeek");
 
   const source = page.getByTestId("source-status");
   await page.getByTestId("telemetry-processing-details").locator("summary").click();
   await expect(source).toBeVisible();
   await expect(source).toHaveAttribute("data-state", "connected");
-  await expect(page.getByTestId("source-mode")).toHaveText("Çevrimdışı PCAP analizi");
+  await expect(page.getByTestId("source-mode")).toHaveText("Kayıt dosyası analizi");
 
   // The newest analysis run in the database (the lab fixture, or a later lab
   // scenario such as the Phase 2B detection PCAP): exactly what the API reports.
@@ -49,7 +49,7 @@ test("renders the Turkish telemetry page with real data and provenance", async (
   await expect(run).toContainText("Zeek");
 
   // Never presented as a live feed.
-  await expect(page.getByText(/canlı bir ağ akışı değildir/i).first()).toBeVisible();
+  await expect(page.getByText(/canlı ağ akışı değildir/i).first()).toBeVisible();
 });
 
 test("totals shown match the real API summary", async ({ page }) => {
@@ -71,7 +71,7 @@ test("lists real event rows from the database", async ({ page }) => {
   const rows = page.getByTestId("event-row");
   expect(await rows.count()).toBe(Math.min(50, events.items.length));
   await expect(page.getByTestId("events-table")).toBeVisible();
-  await expect(page.getByTestId("event-provenance").first()).toHaveText("Laboratuvar / PCAP Kaydı");
+  await expect(page.getByTestId("event-provenance").first()).toHaveText("Deneme / Paket kaydı");
 });
 
 test("filters engine=suricata + kind=ids_alert to the fixture alert, and opens its detail", async ({ page }) => {
@@ -96,7 +96,7 @@ test("filters engine=suricata + kind=ids_alert to the fixture alert, and opens i
   await expect(page.getByTestId("detail-log-file")).toContainText("eve.json");
   await expect(page.getByTestId("detail-source")).toContainText("8.0.8");
   await expect(page.getByTestId("detail-attributes")).toContainText("9000001");
-  await expect(page.getByTestId("detail-provenance")).toHaveText("Laboratuvar / PCAP Kaydı");
+  await expect(page.getByTestId("detail-provenance")).toHaveText("Deneme / Paket kaydı");
 
   // Focus management: focus starts on Close, Esc closes and restores focus to the opener.
   await expect(page.getByTestId("event-detail-close")).toBeFocused();
@@ -130,11 +130,11 @@ test("protocol and time-range filters work against the real API", async ({ page 
 test("switches to English", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openReady(page);
-  await page.getByRole("button", { name: "English" }).first().click();
+  await switchToEnglish(page);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Telemetry");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Network records");
   await expect(page.getByTestId("telemetry-state")).toHaveAttribute("data-state", "ready", { timeout: 20_000 });
-  await expect(page.getByTestId("provenance-badge")).toHaveText("Lab / PCAP Recording");
+  await expect(page.getByTestId("provenance-badge")).toHaveText("Test / PCAP Recording");
   await expect(page.getByTestId("provenance-note")).toContainText("real Suricata and Zeek engines");
   await expect(page.getByText(/not a live network feed/i).first()).toBeVisible();
 });
@@ -143,7 +143,7 @@ test("shows a disconnected state when the telemetry API cannot be reached", asyn
   await page.route("**/api/v1/telemetry/**", (route) => route.abort("connectionrefused"));
   await page.goto("/telemetry");
   await expect(page.getByTestId("telemetry-state")).toHaveAttribute("data-state", "disconnected", { timeout: 20_000 });
-  await expect(page.getByTestId("telemetry-disconnected")).toContainText("API'ye ulaşılamıyor");
+  await expect(page.getByTestId("telemetry-disconnected")).toContainText("Sunucuya ulaşılamıyor");
   await expect(page.getByTestId("event-row")).toHaveCount(0);
 });
 
@@ -153,7 +153,7 @@ test("the home page links signed-in users to the command center", async ({ page 
   await expect(page.getByTestId("landing-signin")).toHaveCount(0);
   await page.getByTestId("landing-dashboard").click();
   await expect(page).toHaveURL(/\/command-center$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Komuta Merkezi");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Genel durum");
 });
 
 for (const vp of VIEWPORTS) {

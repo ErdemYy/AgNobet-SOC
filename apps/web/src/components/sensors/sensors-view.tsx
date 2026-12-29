@@ -17,9 +17,13 @@ import { OperationsHealthPanel } from "./sensor-operations";
 import { IdsEnginesPanel } from "./ids-engines-panel";
 import { CaptureSpoolPanel } from "./capture-spool-panel";
 import {MetricCard} from "../ui/soc";
+import { Fold } from "../ui/fold";
+import { Tabs } from "../ui/tabs";
+import { SourcesNow, sourcesNow } from "./sources-now";
 import { reasonText, SensorCapabilities, SensorStatusChip, SourceHealthNote, type SensorLabels } from "./sensor-status";
 
 const PAGE_SIZE = 25;
+const WINDOWS = process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1";
 
 type State =
   | { status: "loading" }
@@ -192,12 +196,17 @@ export function SensorsView({ labels, locale }: { labels: SensorLabels; locale: 
       : []),
   ];
 
-  return (
+  const engines = <IdsEnginesPanel labels={t.engines} source={t.sourceHealth} never={t.never} />;
+  const spool = <CaptureSpoolPanel labels={t} never={t.never} locale={locale} />;
+  const register = <SensorForm labels={t} onSaved={(saved) => {
+    replace(saved);
+    setReload((n) => n + 1);
+  }} />;
+  const list = (
     <div className="space-y-6" data-testid="sensors-state" data-state={state.status}>
       <p className="max-w-3xl text-sm leading-relaxed text-muted">{t.evidenceNote}</p>
       {state.status==="ready"&&<div className="soc-metric-grid"><MetricCard label={t.operations.inventory} value={state.list.items.length} note={t.operations.lead}/><MetricCard label={t.operations.offline} value={state.list.items.filter(s=>s.mode==="offline_pcap").length} note={t.operations.heartbeatNote}/><MetricCard label={t.operations.remote} value={state.list.items.filter(s=>s.mode==="remote").length} note={t.operations.disabled}/></div>}
-      <IdsEnginesPanel labels={t.engines} source={t.sourceHealth} never={t.never} />
-      <CaptureSpoolPanel labels={t} never={t.never} locale={locale} />
+      {!WINDOWS && <>{engines}{spool}</>}
 
       {state.status === "loading" && (
         <div role="status" data-testid="sensors-loading" className="space-y-2">
@@ -279,20 +288,15 @@ export function SensorsView({ labels, locale }: { labels: SensorLabels; locale: 
       )}
 
       {/* Admin-only controls: not rendered at all for analysts (the API enforces it as well). */}
-      {isAdmin && process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE !== "1" && <OperationsHealthPanel labels={t.operations}/>}
-      {isAdmin && (
+      {isAdmin && !WINDOWS && <OperationsHealthPanel labels={t.operations}/>}
+      {isAdmin && WINDOWS && <Fold title={t.form.registerTitle} testId="sensor-register"><p className="ak-fine">{t.form.registerLead}</p>{register}</Fold>}
+      {isAdmin && !WINDOWS && (
         <section aria-labelledby="register-sensor" className="card-surface p-5 sm:p-7" data-testid="sensor-register">
           <h2 id="register-sensor" className="font-display text-2xl font-semibold tracking-tight text-fg">
             {t.form.registerTitle}
           </h2>
           <p className="mt-1 mb-6 max-w-2xl text-sm leading-relaxed text-muted">{t.form.registerLead}</p>
-          <SensorForm
-            labels={t}
-            onSaved={(saved) => {
-              replace(saved);
-              setReload((n) => n + 1);
-            }}
-          />
+          {register}
         </section>
       )}
 
@@ -317,4 +321,10 @@ export function SensorsView({ labels, locale }: { labels: SensorLabels; locale: 
       )}
     </div>
   );
+  if (!WINDOWS) return list;
+  // The Windows page answers "where does the data come from?" first; inventory and engines follow, one at a time.
+  const s = sourcesNow(locale).tabs;
+  return <div><SourcesNow locale={locale} /><Tabs label={s.label} testId="sensor-tabs" tabs={[
+    { id: "list", label: s.list, aside: state.status === "ready" ? state.list.items.length : undefined, content: list },
+    { id: "engines", label: s.engines, content: engines }, { id: "spool", label: s.spool, content: spool }]} /></div>;
 }

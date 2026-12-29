@@ -2,11 +2,11 @@
 
 **GOLDEN PCAP RESTORED — HASH VERIFIED**
 
-1 Aralık 2026, 20:22:02 TRT. Mevcut AğNöbet fixture üreticisi çevrimdışı çalıştı. Bağımsız SHA-256 hesabı, ürünün biçim doğrulayıcısı ve nihai dosya hash’i beklenen Golden kimliğiyle eşleşti. [Golden PCAP](C:/Users/Erdem/AppData/Local/AgNobet/golden-pcap-restoration/4mq-e6ce96bf2d6a46a192ff5f38fe2e00cd/golden-correlation.pcap) · [Kanıt manifesti](C:/Users/Erdem/AppData/Local/AgNobet/golden-pcap-restoration/4mq-e6ce96bf2d6a46a192ff5f38fe2e00cd/manifest.json)
+1 Aralık 2026, 20:22:02 TRT. Mevcut AğNöbet fixture üreticisi çevrimdışı çalıştı. Bağımsız SHA-256 hesabı, ürünün biçim doğrulayıcısı ve nihai dosya hash’i beklenen Golden kimliğiyle eşleşti. Golden PCAP (yerel dosya) · Kanıt manifesti (yerel dosya)
 
 | Alan | Doğrulanan değer |
 | --- | --- |
-| Dosya | `C:/Users/Erdem/AppData/Local/AgNobet/golden-pcap-restoration/4mq-e6ce96bf2d6a46a192ff5f38fe2e00cd/golden-correlation.pcap` |
+| Dosya | `%LOCALAPPDATA%/AgNobet/golden-pcap-restoration/4mq-e6ce96bf2d6a46a192ff5f38fe2e00cd/golden-correlation.pcap` |
 | SHA-256 | `c143271d65557502c896e52d9fb604efb24536084a4b9f76d37f5456045d02aa` |
 | Dosya boyutu | 13.951.135 bayt |
 | Biçim ve paket sayısı | PCAP · **19.259 paket** |
@@ -18,7 +18,7 @@
 
 Repo kökü, HEAD ve boş index doğrulandı. Kabul betiği, fixture yazıcısı, correlator CLI, detector fixture yardımcıları, PCAP serileştiricisi ve doğrulayıcı HEAD’deki blob’larla eşleşti. Dosya SHA-256 değerleri manifestte kayıtlıdır. Mevcut proje venv’i ile Python 3.12.16, `agnobet-correlator` 0.1.0, `agnobet-ingest` 0.1.0 ve diğer kullanılan paket sürümleri doğrulandı. Yeni paket kurulmadı. Ön kontrolde 3.222.614.016 bayt kullanılabilir RAM ve QA diskinde 233.271.709.696 bayt boş alan vardı. Bu ölçüm yalnız çevrimdışı işlem için değerlendirildi. [Kaynak denetimi](V1_GOLDEN_PCAP_PROVENANCE_AUDIT.md) · [Kabul betiği](../../scripts/v1_local_acceptance.py)
 
-Kayıtlı `agnobet-correlate` giriş noktası mevcut venv altında `scenario --out <QA dizini>/correlation.pending.pcap` argümanlarıyla çağrıldı. İşlem düzeyinde socket, alt süreç ve dotenv erişimi engellendi. Ayar doğrulaması için bağlantı içermeyen yerel yer tutucu değerler kullanıldı. Benzersiz QA dizini mevcut Windows kullanıcısı ve SYSTEM ile sınırlı NTFS ACL ile oluşturuldu. Üst yol, koşum dizini ve dosya için reparse point kontrolleri uygulandı. Beklenen hash ve 19.259 paket birlikte doğrulandıktan sonra geçici dosya aynı dizinde `golden-correlation.pcap` olarak yeniden adlandırıldı. Nihai dosya hash’i bağımsız olarak tekrar kontrol edildi. [CLI](../../apps/correlator/src/agnobet_correlator/cli.py) · [Biçim doğrulayıcısı](../../apps/ingest/src/agnobet_ingest/pcap.py) · [Kanıt manifesti](C:/Users/Erdem/AppData/Local/AgNobet/golden-pcap-restoration/4mq-e6ce96bf2d6a46a192ff5f38fe2e00cd/manifest.json)
+Kayıtlı `agnobet-correlate` giriş noktası mevcut venv altında `scenario --out <QA dizini>/correlation.pending.pcap` argümanlarıyla çağrıldı. İşlem düzeyinde socket, alt süreç ve dotenv erişimi engellendi. Ayar doğrulaması için bağlantı içermeyen yerel yer tutucu değerler kullanıldı. Benzersiz QA dizini mevcut Windows kullanıcısı ve SYSTEM ile sınırlı NTFS ACL ile oluşturuldu. Üst yol, koşum dizini ve dosya için reparse point kontrolleri uygulandı. Beklenen hash ve 19.259 paket birlikte doğrulandıktan sonra geçici dosya aynı dizinde `golden-correlation.pcap` olarak yeniden adlandırıldı. Nihai dosya hash’i bağımsız olarak tekrar kontrol edildi. [CLI](../../apps/correlator/src/agnobet_correlator/cli.py) · [Biçim doğrulayıcısı](../../apps/ingest/src/agnobet_ingest/pcap.py) · Kanıt manifesti (yerel dosya)
 
 ## Önce ve sonra koruma kontrolleri
 

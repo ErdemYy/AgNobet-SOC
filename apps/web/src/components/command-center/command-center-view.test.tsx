@@ -225,7 +225,7 @@ describe("Command Center (Windows live API)", () => {
     windows();
     await load({ "GET /api/v1/live/snapshot": () => json(200, { ...base, devices: { ...base.devices, count: 256, evicted: 31, unique: null, capacity: 256 } }) });
     await waitFor(() => expect(screen.getByTestId("kpi-devices")).toHaveTextContent("256+"));
-    expect(screen.getByTestId("command-center")).toHaveTextContent("Gözlemlenen uç nokta");
+    expect(screen.getByTestId("command-center")).toHaveTextContent("Görülen adres");
     expect(screen.getByTestId("command-center")).toHaveTextContent("Tablo doldu; toplam bilinmiyor");
     expect(screen.getByTestId("command-center")).not.toHaveTextContent(/Gözlemlenen cihaz/);
     expect(screen.getByTestId("panel-topology")).toHaveTextContent("256+ uçtan");
@@ -258,7 +258,7 @@ describe("Command Center (Windows live API)", () => {
     // One band replaces the empty panels.
     expect(screen.queryByTestId("panel-topology")).toBeNull();
     expect(screen.queryByTestId("panel-traffic")).toBeNull();
-    expect(within(banner).getByTestId("readiness")).toHaveTextContent("Canlı ağ izleme ayarıKapalı");
+    expect(within(banner).getByTestId("readiness")).toHaveTextContent("Gerçek ağ izleme ayarıKapalı");
     expect(within(banner).getByTestId("last-session")).toHaveTextContent(T.last.none);
     expect(screen.getByTestId("panel-threats")).toBeInTheDocument();
   });
@@ -269,7 +269,7 @@ describe("Command Center (Windows live API)", () => {
       devices: { ...base.devices, count: 2 } };
     await load({ "GET /api/v1/live/snapshot": () => json(200, ended) }, "admin");
     const last = await screen.findByTestId("last-session");
-    expect(last).toHaveTextContent("KaynakİzoleLaboratuvar".replace("İzoleL", "İzole l"));
+    expect(last).toHaveTextContent("KaynakGüvenli deneme");
     expect(last).toHaveTextContent("Süre60 sn");
     expect(last).toHaveTextContent("Paket281");
     expect(last).toHaveTextContent("BaşlangıçBilinmiyor");                    // not reported by this server: unknown, not empty

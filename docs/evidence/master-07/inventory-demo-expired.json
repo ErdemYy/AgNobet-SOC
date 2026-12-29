@@ -1,0 +1,515 @@
+{
+ "demo": true,
+ "label": "DEMO",
+ "about": "the same network when the evidence has expired: no total, no departure",
+ "contract": "agnobet.inventory.v1",
+ "schemaVersion": 1,
+ "generatedAt": "2030-01-01T12:03:00+00:00",
+ "state": "ready",
+ "reason": null,
+ "role": "admin",
+ "restricted": false,
+ "access": {
+  "enabled": true,
+  "sources": [
+   "router_client_list",
+   "windows_neighbors"
+  ],
+  "available": [
+   "windows_neighbors",
+   "router_client_list"
+  ],
+  "default": "off",
+  "closedBy": null,
+  "acknowledgements": [
+   "ownOrPermittedNetwork",
+   "householdInformed",
+   "readOnlyNoScan"
+  ]
+ },
+ "limits": {
+  "itemsPerSection": 256,
+  "recentSeconds": 60,
+  "cacheReadSeconds": 10,
+  "cacheValidSeconds": 30,
+  "listValidSeconds": 120
+ },
+ "session": {
+  "id": "demo000000000000",
+  "source": "live",
+  "startedAt": "2030-01-01T11:55:00+00:00"
+ },
+ "sources": {
+  "traffic": {
+   "state": "ok",
+   "reason": null,
+   "readAt": "2030-01-01T12:03:00+00:00",
+   "validUntil": null,
+   "scope": "packets_of_this_computer",
+   "unit": "address",
+   "complete": false,
+   "listed": 5,
+   "left": 0
+  },
+  "windows_neighbors": {
+   "state": "unavailable",
+   "reason": "read_failed",
+   "readAt": "2030-01-01T12:00:00+00:00",
+   "validUntil": "2030-01-01T12:00:30+00:00",
+   "scope": "cache_of_the_authorized_adapter",
+   "unit": "cache_entry",
+   "complete": false,
+   "listed": 4,
+   "left": 0,
+   "unresolved": 0,
+   "outsideThisNetwork": 0
+  },
+  "router_client_list": {
+   "state": "expired",
+   "reason": "list_expired",
+   "readAt": "2030-01-01T11:59:40+00:00",
+   "validUntil": "2030-01-01T12:01:40+00:00",
+   "scope": "wifi_clients_of_one_access_point",
+   "unit": "client_record",
+   "complete": true,
+   "listed": 1,
+   "left": 0
+  }
+ },
+ "connectedClients": {
+  "total": null,
+  "unit": "client_record",
+  "scope": "wifi_clients_of_one_access_point",
+  "asOf": "2030-01-01T11:59:40+00:00",
+  "reason": "list_expired"
+ },
+ "counts": {
+  "unit": "hardware_address",
+  "confirmed": 0,
+  "present": 0,
+  "unclear": 4,
+  "listed": 4
+ },
+ "onlyGateway": null,
+ "thisComputer": {
+  "id": "this-computer",
+  "roles": [
+   "this_computer"
+  ],
+  "addresses": [
+   {
+    "tag": "5df7aad1",
+    "version": 6,
+    "scope": "on_link"
+   },
+   {
+    "tag": "6788f6fa",
+    "version": 4,
+    "scope": "on_link"
+   }
+  ],
+  "evidence": [
+   {
+    "source": "own_adapter",
+    "state": null,
+    "readAt": "2030-01-01T12:03:00+00:00"
+   }
+  ],
+  "traffic": {
+   "packets": 940,
+   "bytes": 512000,
+   "sentBytes": null,
+   "scope": "packets_of_this_computer"
+  },
+  "trafficReason": null,
+  "inClientList": false
+ },
+ "sections": {
+  "networkDevices": {
+   "listed": 4,
+   "shown": 4,
+   "left": 0,
+   "tableEvicted": 0,
+   "complete": false,
+   "unit": "one_hardware_address_or_client_record",
+   "byState": {
+    "historical": 4
+   },
+   "items": [
+    {
+     "id": "dev-3054c12e",
+     "kind": "device",
+     "roles": [
+      "gateway"
+     ],
+     "addresses": [
+      {
+       "tag": "a878f265",
+       "version": 4,
+       "scope": "on_link"
+      }
+     ],
+     "identity": {
+      "basis": "hardware_address",
+      "randomized": false,
+      "ambiguity": null,
+      "conflict": null
+     },
+     "evidence": [
+      {
+       "source": "windows_neighbors",
+       "state": "historical",
+       "detail": "reading_expired",
+       "observedAt": null,
+       "observedAtReason": "source_gives_no_time",
+       "readAt": "2030-01-01T12:00:00+00:00",
+       "validUntil": "2030-01-01T12:00:30+00:00"
+      },
+      {
+       "source": "traffic",
+       "state": "historical",
+       "detail": "packet_seen_earlier",
+       "observedAt": "2030-01-01T11:59:56+00:00",
+       "observedAtReason": null,
+       "readAt": "2030-01-01T12:03:00+00:00",
+       "validUntil": "2030-01-01T12:00:56+00:00"
+      }
+     ],
+     "firstListedAt": "2030-01-01T12:00:00+00:00",
+     "addressChanged": false,
+     "traffic": {
+      "packets": 60,
+      "bytes": 7000,
+      "sentBytes": null,
+      "scope": "packets_of_this_computer"
+     },
+     "trafficReason": null,
+     "state": "historical",
+     "stateReason": "reading_expired",
+     "validUntil": "2030-01-01T12:00:30+00:00",
+     "lastObservedAt": "2030-01-01T11:59:56+00:00",
+     "lastObservedAtReason": null,
+     "maker": null,
+     "classification": {
+      "kind": "router",
+      "confidence": "certain",
+      "basis": [
+       "gateway"
+      ],
+      "conflict": false,
+      "guess": null
+     }
+    },
+    {
+     "id": "dev-f43d1fef",
+     "kind": "device",
+     "roles": [],
+     "addresses": [
+      {
+       "tag": "255d3393",
+       "version": 4,
+       "scope": "on_link"
+      },
+      {
+       "tag": "a1575806",
+       "version": 6,
+       "scope": "on_link"
+      }
+     ],
+     "identity": {
+      "basis": "hardware_address",
+      "randomized": false,
+      "ambiguity": null,
+      "conflict": null
+     },
+     "evidence": [
+      {
+       "source": "windows_neighbors",
+       "state": "historical",
+       "detail": "reading_expired",
+       "observedAt": null,
+       "observedAtReason": "source_gives_no_time",
+       "readAt": "2030-01-01T12:00:00+00:00",
+       "validUntil": "2030-01-01T12:00:30+00:00"
+      },
+      {
+       "source": "windows_neighbors",
+       "state": "historical",
+       "detail": "reading_expired",
+       "observedAt": null,
+       "observedAtReason": "source_gives_no_time",
+       "readAt": "2030-01-01T12:00:00+00:00",
+       "validUntil": "2030-01-01T12:00:30+00:00"
+      },
+      {
+       "source": "traffic",
+       "state": "historical",
+       "detail": "packet_seen_earlier",
+       "observedAt": "2030-01-01T11:59:48+00:00",
+       "observedAtReason": null,
+       "readAt": "2030-01-01T12:03:00+00:00",
+       "validUntil": "2030-01-01T12:00:48+00:00"
+      }
+     ],
+     "firstListedAt": "2030-01-01T12:00:00+00:00",
+     "addressChanged": false,
+     "traffic": {
+      "packets": 180,
+      "bytes": 96000,
+      "sentBytes": null,
+      "scope": "packets_of_this_computer"
+     },
+     "trafficReason": null,
+     "state": "historical",
+     "stateReason": "reading_expired",
+     "validUntil": "2030-01-01T12:00:30+00:00",
+     "lastObservedAt": "2030-01-01T11:59:48+00:00",
+     "lastObservedAtReason": null,
+     "maker": null,
+     "classification": {
+      "kind": null,
+      "confidence": null,
+      "basis": [],
+      "conflict": false,
+      "guess": null
+     }
+    },
+    {
+     "id": "dev-9ecbf4bf",
+     "kind": "device",
+     "roles": [],
+     "addresses": [
+      {
+       "tag": "9e85643f",
+       "version": 4,
+       "scope": "on_link"
+      }
+     ],
+     "identity": {
+      "basis": "hardware_address",
+      "randomized": false,
+      "ambiguity": null,
+      "conflict": null
+     },
+     "evidence": [
+      {
+       "source": "router_client_list",
+       "state": "historical",
+       "detail": "list_expired",
+       "observedAt": "2030-01-01T11:59:40+00:00",
+       "observedAtReason": null,
+       "readAt": "2030-01-01T11:59:40+00:00",
+       "validUntil": "2030-01-01T12:01:40+00:00"
+      }
+     ],
+     "firstListedAt": null,
+     "addressChanged": false,
+     "traffic": null,
+     "trafficReason": "none_seen_by_this_computer",
+     "state": "historical",
+     "stateReason": "list_expired",
+     "validUntil": "2030-01-01T12:01:40+00:00",
+     "lastObservedAt": "2030-01-01T11:59:40+00:00",
+     "lastObservedAtReason": null,
+     "maker": null,
+     "classification": {
+      "kind": null,
+      "confidence": null,
+      "basis": [],
+      "conflict": false,
+      "guess": null
+     }
+    },
+    {
+     "id": "dev-a653bfe7",
+     "kind": "device",
+     "roles": [],
+     "addresses": [
+      {
+       "tag": "5f383aa2",
+       "version": 4,
+       "scope": "on_link"
+      }
+     ],
+     "identity": {
+      "basis": "hardware_address",
+      "randomized": false,
+      "ambiguity": null,
+      "conflict": null
+     },
+     "evidence": [
+      {
+       "source": "windows_neighbors",
+       "state": "historical",
+       "detail": "reading_expired",
+       "observedAt": null,
+       "observedAtReason": "source_gives_no_time",
+       "readAt": "2030-01-01T12:00:00+00:00",
+       "validUntil": "2030-01-01T12:00:30+00:00"
+      }
+     ],
+     "firstListedAt": "2030-01-01T12:00:00+00:00",
+     "addressChanged": false,
+     "traffic": null,
+     "trafficReason": "none_seen_by_this_computer",
+     "state": "historical",
+     "stateReason": "reading_expired",
+     "validUntil": "2030-01-01T12:00:30+00:00",
+     "lastObservedAt": null,
+     "lastObservedAtReason": "source_gives_no_time",
+     "maker": null,
+     "classification": {
+      "kind": null,
+      "confidence": null,
+      "basis": [],
+      "conflict": false,
+      "guess": null
+     }
+    }
+   ]
+  },
+  "localEndpoints": {
+   "listed": 1,
+   "shown": 1,
+   "left": 0,
+   "tableEvicted": 0,
+   "complete": false,
+   "unit": "address",
+   "byState": {
+    "historical": 1
+   },
+   "items": [
+    {
+     "id": "ep-f62e822d",
+     "kind": "endpoint",
+     "roles": [],
+     "addresses": [
+      {
+       "tag": "f62e822d",
+       "version": 4,
+       "scope": "on_link"
+      }
+     ],
+     "identity": {
+      "basis": "address",
+      "randomized": null,
+      "ambiguity": null,
+      "conflict": null
+     },
+     "evidence": [
+      {
+       "source": "traffic",
+       "state": "historical",
+       "detail": "packet_seen_earlier",
+       "observedAt": "2030-01-01T11:59:51+00:00",
+       "observedAtReason": null,
+       "readAt": "2030-01-01T12:03:00+00:00",
+       "validUntil": "2030-01-01T12:00:51+00:00"
+      }
+     ],
+     "firstListedAt": null,
+     "traffic": {
+      "packets": 6,
+      "bytes": 480,
+      "sentBytes": null,
+      "scope": "packets_of_this_computer"
+     },
+     "trafficReason": null,
+     "maker": null,
+     "classification": {
+      "kind": null,
+      "confidence": null,
+      "basis": [],
+      "conflict": false,
+      "guess": null
+     },
+     "state": "historical",
+     "stateReason": "packet_seen_earlier",
+     "validUntil": "2030-01-01T12:00:51+00:00",
+     "lastObservedAt": "2030-01-01T11:59:51+00:00",
+     "lastObservedAtReason": null
+    }
+   ]
+  },
+  "internetEndpoints": {
+   "listed": 1,
+   "shown": 1,
+   "left": 0,
+   "tableEvicted": 0,
+   "complete": false,
+   "unit": "address",
+   "byState": {
+    "historical": 1
+   },
+   "items": [
+    {
+     "id": "ep-ea087cb1",
+     "kind": "endpoint",
+     "roles": [],
+     "addresses": [
+      {
+       "tag": "ea087cb1",
+       "version": 4,
+       "scope": "internet"
+      }
+     ],
+     "identity": {
+      "basis": "address",
+      "randomized": null,
+      "ambiguity": null,
+      "conflict": null
+     },
+     "evidence": [
+      {
+       "source": "traffic",
+       "state": "historical",
+       "detail": "packet_seen_earlier",
+       "observedAt": "2030-01-01T11:59:58+00:00",
+       "observedAtReason": null,
+       "readAt": "2030-01-01T12:03:00+00:00",
+       "validUntil": "2030-01-01T12:00:58+00:00"
+      }
+     ],
+     "firstListedAt": null,
+     "traffic": {
+      "packets": 700,
+      "bytes": 408000,
+      "sentBytes": null,
+      "scope": "packets_of_this_computer"
+     },
+     "trafficReason": null,
+     "maker": null,
+     "classification": {
+      "kind": null,
+      "confidence": null,
+      "basis": [],
+      "conflict": false,
+      "guess": null
+     },
+     "state": "historical",
+     "stateReason": "packet_seen_earlier",
+     "validUntil": "2030-01-01T12:00:58+00:00",
+     "lastObservedAt": "2030-01-01T11:59:58+00:00",
+     "lastObservedAtReason": null
+    }
+   ]
+  },
+  "otherNetworks": {
+   "listed": 0,
+   "shown": 0,
+   "left": 0,
+   "tableEvicted": 0,
+   "complete": false,
+   "unit": "address",
+   "byState": {},
+   "items": []
+  }
+ },
+ "notDevices": {
+  "multicast": 0,
+  "broadcast": 0,
+  "loopback": 0
+ },
+ "addressesOfUnknownScope": 0,
+ "observedAt": "2030-01-01T12:03:00+00:00"
+}

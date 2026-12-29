@@ -16,6 +16,7 @@ const feed = sharedPoll<IdsStatus>(getIdsStatus,
   (s) => (CAPTURING.includes(capture) || CAPTURING.includes(s?.liveCapture.state ?? "") ? IDS_ACTIVE_MS : IDS_IDLE_MS));
 
 export const refreshIds = feed.refresh;
+export const usePassiveIds = feed.usePassive;
 
 /**
  * The detector status, one source for the Command Center and the live page. `session` is the capture state that the

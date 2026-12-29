@@ -11,6 +11,8 @@ import {
   formatBytes, labConsentBody, parseAnalysis, parseCatalog, parseHealth, parseRecorded, shortSha, spoolConsentBody,
   type AnalysisResult, type Catalog, type Health, type Recorded, type Recording, type Scenario,
 } from "@/lib/demo-studio";
+import { plainError } from "@/lib/error-messages";
+import { useTabletDevice } from "@/lib/tablet-device";
 import { isRec } from "@/lib/validate";
 import { Presentation } from "./presentation";
 
@@ -195,14 +197,16 @@ function PcapCentre({ t, locale, catalog, isAdmin, busy, result, error, onFile, 
   error: string | null; onFile: (f: File) => void; onRecording: (id: string) => void; recorded: Recorded | null;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  const tablet = useTabletDevice();
   return <div className="space-y-5">
     <div className="space-y-2">
       <label htmlFor="demo-pcap-file" className="soc-metric-label block">{t.pcap.choose}</label>
-      <input id="demo-pcap-file" ref={input} type="file" accept=".pcap,.pcapng,.cap" disabled={!isAdmin || busy}
+      <input id="demo-pcap-file" ref={input} type="file" accept=".pcap,.pcapng,.cap" disabled={!isAdmin || busy || tablet}
         data-testid="pcap-input" aria-describedby="demo-pcap-hint" className="block text-sm file:mr-3 file:rounded-md file:border file:border-line-strong file:bg-transparent file:px-3 file:py-1.5 file:text-fg disabled:cursor-not-allowed disabled:opacity-50 disabled:file:cursor-not-allowed"
         onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
       <p id="demo-pcap-hint" className="text-xs text-muted">{t.pcap.hint} {t.pcap.neverLive}</p>
       {!isAdmin && <p className="text-xs text-muted">{t.pcap.adminOnly}</p>}
+      {tablet && <p className="text-xs text-muted" data-testid="pcap-on-pc">{plainError(locale, "computer_only")}</p>}
     </div>
     {busy && <Notice testId="pcap-busy" live>{t.pcap.analysing}</Notice>}
     {error && <Notice tone="danger" testId="pcap-error" live>{error}</Notice>}

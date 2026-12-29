@@ -221,7 +221,7 @@ describe("Demo Studio isolated live lab", () => {
     expect(order).toEqual([]);
     fireEvent.click(within(dialog).getByTestId("live-agree"));
     fireEvent.click(within(dialog).getByTestId("live-confirm-start"));
-    expect(await screen.findByTestId("live-message")).toHaveTextContent("Live lab started.");
+    expect(await screen.findByTestId("live-message")).toHaveTextContent("Live test started.");
     expect(order).toEqual(["lab", "spool", "start"]);
     expect(startBody[0]).toMatchObject({ interface: "AGNOBET-VIRTUAL-LAB-LOOPBACK", consent: "lab-token", spoolConsent: "spool-token" });
     expect((startBody[0] as { requestId: string }).requestId).toMatch(/^[0-9a-f-]{36}$/);

@@ -5,7 +5,8 @@ import { LoginForm } from "@/components/auth/login-form";
 import { SessionProvider } from "@/components/auth/session-provider";
 import { EntryFrame } from "@/components/shell/entry-frame";
 import { Icon } from "@/components/shell/icons";
-import { EntryNetwork } from "@/components/visual/entry-network";
+import { LogoMark } from "@/components/shell/logo";
+import { FlowRing } from "@/components/akis/flow-ring";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { sanitizeNext } from "@/lib/safe-redirect";
 import { getServerSession } from "@/lib/server-session";
@@ -32,7 +33,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return <SessionProvider initialSession={null}>
     <EntryFrame locale={locale} language={language} home={t.home} skip={nav.skipToContent} split>
       <section className="auth-brand">
-        <EntryNetwork />
+        {/* The mark of the product, at rest: before sign-in nothing is known about monitoring, so nothing may look as if it runs. */}
+        <div className="auth-ring" aria-hidden><FlowRing mode="off" moving={false} /><LogoMark /></div>
         <div className="auth-brand-text">
           <h2>{t.brandLine}</h2>
           <ul>{t.points.map(p => <li key={p}><Icon name="shield" size={18} />{p}</li>)}</ul>

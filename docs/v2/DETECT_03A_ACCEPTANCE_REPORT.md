@@ -83,12 +83,12 @@ Değerler ürünün süreç ağacına aittir; bilgisayarda 16 mantıksal işlemc
 
 | Görüntü | Oturum |
 |---|---|
-| Komuta Merkezi *(görsel yerel arşivde)* | A, koşu sürerken |
-| Sensör sağlığı *(görsel yerel arşivde)* | A |
-| Canlı trafik *(görsel yerel arşivde)* | A |
-| Laboratuvar, normal trafik *(görsel yerel arşivde)* | A |
-| Durdur'a basıldı *(görsel yerel arşivde)* | B |
-| Durdurulan koşu *(görsel yerel arşivde)* | B |
-| Kapanış sonrası *(görsel yerel arşivde)* | B |
+| Komuta Merkezi (yalnız yerelde) | A, koşu sürerken |
+| Sensör sağlığı (yalnız yerelde) | A |
+| Canlı trafik (yalnız yerelde) | A |
+| Laboratuvar, normal trafik (yalnız yerelde) | A |
+| Durdur'a basıldı (yalnız yerelde) | B |
+| Durdurulan koşu (yalnız yerelde) | B |
+| Kapanış sonrası (yalnız yerelde) | B |
 
 Uç noktalar uygulamanın maskeli etiketleriyle görünüyor; tek açık adres laboratuvar aralığı `127.77.0.0/24`. Canlı trafik görüntüsünün alt bölümü, gerçek ağın özetini içerdiği için kesildi. Diğer kesintiler yalnız boş alandır. Kapanış sonrası görüntüde uygulamaya ulaşılamadığı için laboratuvar etiketi yok; kökeni bu tablodadır.

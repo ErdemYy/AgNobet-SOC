@@ -32,7 +32,7 @@ Win32 host ölçümünü Windows performans sayaçları sağlar. Linux controlle
 | Golden PCAP | `c143271d65557502c896e52d9fb604efb24536084a4b9f76d37f5456045d02aa` |
 | Diğer dosyalar | Sekiz model artefaktı ve 4K/4K-T şifreli yedekler başlangıç/bitiş SHA-256 karşılaştırmasını geçti. |
 
-[Başlangıç](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma31-0bb07fc0cf3248e59c5e3a5241a4a8b1/protection-before.json) · [Bitiş](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma31-0bb07fc0cf3248e59c5e3a5241a4a8b1/protection-after.json) · [Eşitlik ve yeni dosya hash’leri](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma31-0bb07fc0cf3248e59c5e3a5241a4a8b1/protection-comparison.json) · [Önceki canlı servis kanıtı](C:/Users/Erdem/AppData/Local/AgNobet/low-memory-lab/4ma-69eaa7d1ab994213a92b67ccd5d967f2/protection-after.json)
+Başlangıç (yerel dosya) · Bitiş (yerel dosya) · Eşitlik ve yeni dosya hash’leri (yerel dosya) · Önceki canlı servis kanıtı (yerel dosya)
 
 ## Çalışma ağacı teslimi
 

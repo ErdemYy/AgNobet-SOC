@@ -1,0 +1,134 @@
+{
+ "schema": "agnobet-independent-plan-v1",
+ "id": "m14-independent-1",
+ "candidates": [
+  "lightgbm",
+  "isolation_forest",
+  "autoencoder"
+ ],
+ "references": {
+  "lightgbm": "target_count",
+  "isolation_forest": "robust",
+  "autoencoder": "robust",
+  "allOwn": [
+   "robust",
+   "linear_reconstruction"
+  ]
+ },
+ "seeds": [
+  20261224,
+  20261225,
+  20261226
+ ],
+ "inputs": [
+  "packets_per_second",
+  "ip_bytes_per_second",
+  "peak_second_packet_share",
+  "inbound_packet_share",
+  "inbound_byte_share",
+  "udp_packet_share",
+  "active_flows",
+  "new_flow_share",
+  "tcp_attempts_out",
+  "tcp_reset_packet_share",
+  "remote_hosts",
+  "remote_ports_contacted",
+  "remote_host_entropy_bits",
+  "attempts_answered_share_1m",
+  "attempts_out_unanswered_share",
+  "attempts_out_refused_share",
+  "syn_repeat_share",
+  "one_way_peer_share",
+  "attempt_targets_1m",
+  "long_flow_share",
+  "mean_ip_packet_bytes",
+  "top_remote_packet_share"
+ ],
+ "score": {
+  "meanOverSeconds": 60,
+  "leastWindows": 3
+ },
+ "lightgbm": "frozen in MASTER-13 with all five families; no fit, no new threshold; judged on the whole recording, compared on the test part of the others",
+ "own": {
+  "trainsOn": "the computer's earliest clean usable windows",
+  "leastWindows": 1000,
+  "mostWindows": 8640,
+  "shareOfCleanWindows": 0.3333,
+  "guardSeconds": 610,
+  "threshold": {
+   "blocks": 6,
+   "flagShare": 0.01,
+   "from": "training part only, each block by a model that did not see it"
+  },
+  "forest": {
+   "n_estimators": 100,
+   "max_samples": 256,
+   "max_features": 1.0,
+   "bootstrap": false
+  },
+  "autoencoder": {
+   "hidden": [
+    12,
+    4,
+    12
+   ],
+   "activation": "tanh",
+   "solver": "adam",
+   "learningRate": 0.001,
+   "batch": 64,
+   "l2": 0.0001,
+   "maxEpochs": 400,
+   "patience": 15,
+   "validationShare": 0.15,
+   "purgeWindows": 61
+  }
+ },
+ "labels": {
+  "malicious": "a window with a packet of a flow the publisher calls malicious",
+  "benign": "every labelled packet benign, none unknown, none without a label",
+  "unknown": "counted, never benign, never judged",
+  "aScoreIsBenign": "when every window of its minute is benign",
+  "cleanTime": "benign windows at least 610 s away from a malicious one"
+ },
+ "episode": {
+  "joinSeconds": 60,
+  "noticedWindows": 3,
+  "sensitivity": [
+   1,
+   3,
+   6
+  ]
+ },
+ "rulesBeside": "an alert counts for an episode when its evidence overlaps it (kind to the rules); shadow and kept-back signals do not count",
+ "least": {
+  "windowsOfAClass": 30,
+  "episodes": 5,
+  "cleanHalfHours": 10,
+  "episodesInAGroup": 5
+ },
+ "coverageOfMaliciousWindows": 0.8,
+ "limits": {
+  "devices": 6,
+  "medianShare": 0.02,
+  "medianEpisodesPerHour": 2.0,
+  "spearman": 0.9,
+  "controlNoticedShare": 0.1,
+  "silentRuleNoticed": 0.8,
+  "silentRuleAlerts": 0.2
+ },
+ "conditions": {
+  "K1": "at least six independent computers; one source never meets it",
+  "K2": "marked share of clean scores <= 2 % and false alarms <= 2 an hour of clean time",
+  "K3": "rank agreement between seeds >= 0.90",
+  "K4": "needs other computers of the same source; null with one",
+  "K5": "at most 10 % of the clean half hours marked (K5b is the same here)",
+  "K6": "a kind of attack that the rules meet in <= 20 % of its episodes, noticed in >= 80 %",
+  "K7": "more episodes noticed than by the plain reference",
+  "A1": "autoencoder: more episodes than linear, not fewer than the forest",
+  "A2": "autoencoder: not more marked clean half hours than the forest",
+  "N1": "enough labelled windows, episodes and clean half hours (least)",
+  "N2": "enough malicious windows with a score (coverage)"
+ },
+ "everySeedMustMeetThem": true,
+ "evenIfItPasses": "no live use; more independent computers and the user's decision first"
+}

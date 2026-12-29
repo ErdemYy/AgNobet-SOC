@@ -12,9 +12,9 @@ import { runtimeLabel } from "./runtime-panels";
 import { StopButton, StopNotice, stoppingText } from "./stop-control";
 
 const L = {
-  tr: { label: "Süren oturum", rate: "paket/sn", packets: "paket", health: "Sensör", alerts: (n: string) => `${n} açık alarm`, unknown: "Bilinmiyor",
-    unknownAlerts: "Alarm sayısı bilinmiyor", on: "İzleme sürüyor", test: "Test sürüyor", ended: "Oturum bitti", lost: "Durum bilinmiyor", stop: "Durdur" },
-  en: { label: "Running session", rate: "packets/s", packets: "packets", health: "Sensor", alerts: (n: string) => `${n} open alert${n === "1" ? "" : "s"}`, unknown: "Unknown",
+  tr: { label: "Süren oturum", rate: "paket/sn", packets: "paket", health: "Ölçüm", alerts: (n: string) => `${n} açık uyarı`, unknown: "Bilinmiyor",
+    unknownAlerts: "Uyarı sayısı bilinmiyor", on: "İzleme sürüyor", test: "Test sürüyor", ended: "Oturum bitti", lost: "Durum bilinmiyor", stop: "Durdur" },
+  en: { label: "Running session", rate: "packets/s", packets: "packets", health: "Measurement", alerts: (n: string) => `${n} open alert${n === "1" ? "" : "s"}`, unknown: "Unknown",
     unknownAlerts: "Alert count unknown", on: "Monitoring", test: "Test running", ended: "Session ended", lost: "State unknown", stop: "Stop" },
 };
 
@@ -52,8 +52,8 @@ export function SessionBar({ locale }: { locale: Locale }) {
       <p className="sb-state"><span className="lns-dot" aria-hidden />{waiting ? stoppingText(locale) : on === null ? t.lost : !on ? t.ended : isLab ? t.test : t.on}{source && <span> · {sourceNames[locale][source]}</span>}</p>
       <p className="sb-row"><span data-testid="bar-rate">{capturing && !stale ? n(snap!.traffic.pps) : "—"} {t.rate}</span>
         <span data-testid="bar-packets">{snap ? n(snap.session.packets) : "—"} {t.packets}</span></p>
-      <p className="sb-row"><a href="#quality" data-testid="bar-health" data-state={health}>{t.health}: {runtimeLabel(health, locale)}</a>
-        <a href="#alerts" data-testid="bar-alerts" data-alarm={!!open || undefined}>{open === null ? t.unknownAlerts : t.alerts(n(open))}</a></p>
+      <p className="sb-row"><a href="/live/traffic#quality" data-testid="bar-health" data-state={health}>{t.health}: {runtimeLabel(health, locale)}</a>
+        <a href="/threats" data-testid="bar-alerts" data-alarm={!!open || undefined}>{open === null ? t.unknownAlerts : t.alerts(n(open))}</a></p>
     </div>
     {isAdmin && (on !== false || settling) && <StopButton stop={stop} label={t.stop} locale={locale} testId="session-bar-stop" serverStopping={waiting} />}
     {!waiting && <div className="sb-note"><StopNotice stop={stop} known={on !== null} locale={locale} testId="session-bar-note" /></div>}

@@ -17,7 +17,7 @@ Başlangıç `integration/v2` · `78469b2e0f39a53a76aee234973f069235c648b7` · t
 
 ## Arayüz ve kapanış
 
-11:44:30–11:46:52 UTC arasında Komuta Merkezi 140, Canlı Trafik 139 SSE güncellemesi aldı. Tümü idle durumundaydı. İki sayfada yakalanan JavaScript hatası 0. Anonim sensör ekranı *(görsel yerel arşivde)* fiziksel izleme ayarı kapalıyken alındı.
+11:44:30–11:46:52 UTC arasında Komuta Merkezi 140, Canlı Trafik 139 SSE güncellemesi aldı. Tümü idle durumundaydı. İki sayfada yakalanan JavaScript hatası 0. Anonim sensör ekranı (yalnız yerelde) fiziksel izleme ayarı kapalıyken alındı.
 
 Yönetici kapanış isteği HTTP 204, başlatıcı çıkış kodu 0. 47631 ve 47632 üzerinde dinleyici kalmadı. Önce ve sonra dumpcap süreç sayısı 0. Profilde PCAP bulunmadı. Geçici profil ve ölçüm dosyaları silindi.
 

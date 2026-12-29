@@ -12,22 +12,22 @@ import type { LiveNetworkLabels } from "./live-network";
 
 const words = {
   tr: {
-    fromRecords: "Demo kaydı", record: "Demo kaydı", live: "Demo oynatımı (canlı değil)", lab: "Demo lab kaydı", replay: "Demo tekrar",
-    capture: "Demo verisi (yakalama değil)", session: "Demo oturumu", started: "Demo oturumu başladı", stopped: "Demo oturumu durdu", alert: "Demo uyarı",
+    fromRecords: "Demo kaydı", record: "Demo kaydı", live: "Demo oynatımı (canlı değil)", lab: "Demo deneme kaydı", replay: "Demo tekrar",
+    capture: "Demo verisi (izleme değil)", session: "Demo oturumu", started: "Demo oturumu başladı", stopped: "Demo oturumu durdu", alert: "Demo uyarı",
     mode: "DEMO OYNATIMI", note: "İzole test fixture'ı oynatılıyor. Fiziksel ağ gözlemi değildir; hiçbir paket yakalanmıyor.",
     source: "Demo fixture (fiziksel izleme değil)", sourceLabel: "Demo · fiziksel değil",
-    liveNote: "İzole test fixture'ından üretildi. Fiziksel ağ yakalaması değildir.",
+    liveNote: "İzole test fixture'ından üretildi. Fiziksel ağ izlemesi değildir.",
     titles: { overview: "Demo trafik özeti", pps: "Demo paket/s", bps: "Demo bayt/s", connections: "Demo bağlantılar", protocols: "Demo protokol dağılımı",
-      devices: "Demo uç noktalar", pairs: "Demo kaynak → hedef bağlantıları", events: "Demo güvenlik olayları", timeline: "Demo olay zaman çizelgesi" },
+      devices: "Demo adresler", pairs: "Demo kaynak → hedef bağlantıları", events: "Demo güvenlik olayları", timeline: "Demo olay zaman çizelgesi" },
   },
   en: {
-    fromRecords: "Demo records", record: "Demo record", live: "Demo playback (not live)", lab: "Demo lab record", replay: "Demo replay",
+    fromRecords: "Demo records", record: "Demo record", live: "Demo playback (not live)", lab: "Demo test record", replay: "Demo recorded test",
     capture: "Demo data (not a capture)", session: "Demo session", started: "Demo session started", stopped: "Demo session stopped", alert: "Demo alert",
     mode: "DEMO PLAYBACK", note: "An isolated test fixture is playing. This is not an observation of a physical network; no packet is captured.",
     source: "Demo fixture (not physical monitoring)", sourceLabel: "Demo · not physical",
     liveNote: "Produced from an isolated test fixture. Not a physical network capture.",
     titles: { overview: "Demo traffic overview", pps: "Demo packets/s", bps: "Demo bytes/s", connections: "Demo connections", protocols: "Demo protocol distribution",
-      devices: "Demo endpoints", pairs: "Demo source → destination connections", events: "Demo security events", timeline: "Demo incident timeline" },
+      devices: "Demo addresses", pairs: "Demo source → destination connections", events: "Demo security events", timeline: "Demo incident timeline" },
   },
 } as const;
 

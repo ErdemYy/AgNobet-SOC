@@ -22,8 +22,9 @@ import release_version
 import secure_profile
 import shortcut
 from server import LabServer, WEB_ORIGIN, WEB_PORT
+import resource_state
 from windows_budget import BudgetError, MIB, HOST_RESERVE, COMMIT_RESERVE, cpu_between, keep_running, startup_window, snapshot
-from windows_job import bind_launcher
+from windows_job import API, LAUNCHER_MIB, WEB_MIB, assign, bind_launcher, create
 
 ROOT = Path(__file__).resolve().parent
 
@@ -86,7 +87,7 @@ def show_running(wait=40, opener=None, show=None, pause=time.sleep):
         if (version := running_version(opener)) is not None:
             if version != own:
                 return False                 # an older or newer copy: say so instead of opening it
-            (show or least_privilege.open_url)(f"{WEB_ORIGIN}/login?next=%2Fcommand-center")
+            (show or least_privilege.open_url)(f"{WEB_ORIGIN}/login?next=%2Flive")
             return True
         pause(1)
     return False
@@ -96,7 +97,7 @@ def failure_text(exc):
     """What went wrong at start and what to do, in both languages.
 
     ASCII only: the console code page is unknown."""
-    if isinstance(exc, BudgetError):
+    if isinstance(exc, (BudgetError, MemoryError)):
         what = ("Bos bellek veya islemci yetersiz. Baska programlari kapatip yeniden acin.",
                 "Not enough free memory or CPU. Close other programs and start again.")
     elif isinstance(exc, OSError) and getattr(exc, "winerror", None) in (10013, 10048):
@@ -120,7 +121,7 @@ def await_ui(web):
     opener = build_opener(ProxyHandler({}))
     for _ in range(100):
         if web.poll() is not None:
-            break
+            raise RuntimeError(f"web server exited with code {web.returncode}")
         try:
             with opener.open(f"{WEB_ORIGIN}/login", timeout=1) as response:
                 if response.status == 200 and b'id="login-title"' in response.read(512 * 1024):
@@ -135,31 +136,129 @@ def stopped(reason):
     print(f"AgNobet durduruldu / stopped: {reason}", file=sys.stderr, flush=True)
 
 
-def monitor(server, web, initial):
-    high_cpu = 0
-    previous = initial
+class WebServer:
+    """The web server under a memory limit of its own, so that it can never use up what the
+    monitoring needs. If it ends by itself, it is started again, at most twice in ten minutes."""
+
+    RESTARTS, WITHIN = 2, 600
+
+    def __init__(self, command, cwd, env, clock=time.monotonic):
+        self.command, self.cwd, self.env, self.clock = command, cwd, env, clock
+        self.process = self.job = None
+        self.restarts = []
+
+    def start(self):
+        self.release()
+        # It needs no administrator rights; only the API and the capture keep them.
+        self.process = least_privilege.Popen(self.command, cwd=self.cwd, stdin=subprocess.DEVNULL, env=self.env)
+        try:
+            self.job = create(WEB_MIB)
+            assign(self.job, int(self.process._handle))
+        except OSError:
+            self.process.kill()
+            self.process.wait(5)
+            raise
+        return self.process
+
+    def release(self):
+        job, self.job = self.job, None
+        if job is not None:
+            API.CloseHandle(job)
+
+    def poll(self):
+        return self.process.poll()
+
+    @property
+    def returncode(self):
+        return self.process.returncode
+
+    def restart(self):
+        now = self.clock()
+        self.restarts = [at for at in self.restarts if now - at < self.WITHIN]
+        if len(self.restarts) >= self.RESTARTS:
+            return False
+        self.restarts.append(now)
+        try:
+            self.start()
+        except (OSError, MemoryError):
+            return False
+        return True
+
+    def close(self):
+        if self.process is not None and self.process.poll() is None:
+            self.process.terminate()
+            self.process.wait(5)
+        self.release()
+
+
+UNREADABLE = 5  # readings in a row that failed: what cannot be measured cannot be guarded
+STEP_TEXT = {
+    resource_state.NORMAL: "normal",
+    resource_state.SAVING:
+        "tasarruf: ekran daha seyrek yenilenir / saving: the screens refresh less often",
+    resource_state.CRITICAL: "kritik: deneysel modeller kapatildi, izleme suruyor / "
+                             "critical: experimental models were ended, monitoring goes on",
+}
+
+
+def monitor(server, web, initial, job=None):
+    """Every two seconds: the room that is left, the web server, and what has expired."""
+    unreadable, previous = 0, initial
     while not server.stop_requested.wait(2):
-        if web.poll() is not None:
-            stopped(f"web server exited with code {web.returncode}")
-            break
         try:
             current = snapshot(server.profile)
-            keep_running(current)
-            high_cpu = high_cpu + 1 if cpu_between(previous, current) > 95 else 0
+            unreadable = 0
+        except (OSError, BudgetError, MemoryError) as exc:
+            unreadable += 1
+            if unreadable >= UNREADABLE:
+                stopped(f"resource safety gate: {exc}")
+                server.capture.stop("resource_pressure")
+                break
+        else:
+            try:
+                cpu = cpu_between(previous, current)
+            except BudgetError:
+                cpu = 0.0
             previous = current
-            if high_cpu >= 3:
-                raise BudgetError("Sustained CPU pressure")
-        except (OSError, BudgetError) as exc:
-            stopped(f"resource safety gate: {exc}")
-            server.capture.stop("resource_pressure")
-            break
+            reading = resource_state.Reading(current.ram, current.commit, current.disk,
+                                             resource_state.own_use(job, LAUNCHER_MIB), cpu)
+            step, _ = server.resources.feed(reading)
+            if (why := server.resources.over(reading)) is not None:
+                stopped(f"resource safety gate: {why}")
+                server.capture.stop("resource_pressure")
+                break
+            # Also after a failed allocation, which no reading shows.
+            if step != server.resource_step:
+                print(f"Kaynak durumu / Resources: {STEP_TEXT[step]}", flush=True)
+                if step == resource_state.CRITICAL:
+                    server.shed()
+                server.resource_step = step
+        if web.poll() is not None:
+            code = web.returncode
+            if not web.restart():
+                stopped(f"web server exited with code {code}")
+                break
+            print("Web sunucusu yeniden baslatildi / "
+                  f"Web server restarted (code {code})", flush=True)
         server.model_runtime.expire_idle()
         with server.lock:
             expired = [key for key, (expires, _) in server.sessions.items() if expires <= time.monotonic()]
             for key in expired:
                 _, session = server.sessions.pop(key)
-                if session["user"]["role"] == "admin":
+                if session["user"]["role"] == "admin" and server.owns_capture([key]):
                     server.capture.stop("session_ended")
+
+
+def check_start(first, initial, startup_mib):
+    """Enough room to open, or the numbers that say what is missing."""
+    ram, commit = min(first.ram, initial.ram), min(first.commit, initial.commit)
+    for name, free, need in (("Bos RAM / free RAM", ram, HOST_RESERVE + startup_mib * MIB),
+                             ("Ayrilabilir bellek / free commit", commit, COMMIT_RESERVE + startup_mib * MIB)):
+        if free < need:
+            raise BudgetError(f"{name}: {free // MIB} MB; gereken / needed: {need // MIB} MB")
+    if (cpu := cpu_between(first, initial)) > 90:
+        raise BudgetError(f"CPU: %{cpu:.0f}; en cok / at most: %90")
+    keep_running(initial)
 
 
 def reset_password(profile, username):
@@ -175,12 +274,7 @@ def reset_password(profile, username):
 def main(profile, open_browser):
     with profile_lock(profile):
         first, initial = startup_window(profile)
-        keep_running(initial)
-        startup_mib = 896 if open_browser else 384
-        if min(first.ram, initial.ram) < HOST_RESERVE + startup_mib * MIB or (
-            min(first.commit, initial.commit) < COMMIT_RESERVE + startup_mib * MIB
-        ) or cpu_between(first, initial) > 90:
-            raise BudgetError("Insufficient Windows RAM / commit / CPU reserve")
+        check_start(first, initial, 896 if open_browser else 384)
         verify_web_port()
         job = bind_launcher()
         with LabServer(profile) as server:
@@ -196,14 +290,12 @@ def main(profile, open_browser):
                 }
                 for key in ("NODE_PATH", "NODE_EXTRA_CA_CERTS", "NODE_COMPILE_CACHE", "NEXT_PRIVATE_STANDALONE_CONFIG"):
                     env.pop(key, None)
-                # The web server needs no administrator rights; only the API and the capture keep them.
-                web = least_privilege.Popen([str(ROOT / "node" / "node.exe"), str(webroot / "server.js")],
-                                            cwd=webroot, stdin=subprocess.DEVNULL, env=env)
-                await_ui(web)
+                web = WebServer([str(ROOT / "node" / "node.exe"), str(webroot / "server.js")], webroot, env)
+                await_ui(web.start())
                 # No adapter discovery at startup (Phase 4I-R, B2): tshark/dumpcap run only on the admin's explicit
                 # "Refresh" (POST /windows/live/adapters). Until then the adapter list is empty and start is refused.
                 print(f"AgNobet {release_version.runtime_version(ROOT) or '(surum bilinmiyor / version unknown)'}", flush=True)
-                print(f"URL: {WEB_ORIGIN}/login?next=%2Fcommand-center", flush=True)
+                print(f"URL: {WEB_ORIGIN}/login?next=%2Flive", flush=True)
                 if server.credentials:
                     print("Ilk acilis: parolalar bir kez gosterilir, saklayin / First start: shown once, keep them",
                           flush=True)
@@ -215,18 +307,19 @@ def main(profile, open_browser):
                 print("Kapatmak icin / To stop: Ctrl+C", flush=True)
                 if open_browser:
                     try:
-                        least_privilege.open_url(f"{WEB_ORIGIN}/login?next=%2Fcommand-center")
+                        least_privilege.open_url(f"{WEB_ORIGIN}/login?next=%2Flive", outside=True)
                     except OSError:
-                        pass                     # the address is printed above; never fall back to an elevated browser
-                monitor(server, web, initial)
+                        # Never an elevated browser, and never one inside the memory limit of the application.
+                        print("Tarayici acilamadi; yukaridaki adresi tarayiciniza yazin / "
+                              "The browser was not opened; type the address above into it.", flush=True)
+                monitor(server, web, initial, job)
             finally:
                 server.capture.stop("server_shutdown")
                 server.model_runtime.close()
                 server.shutdown()
                 serve.join(2)
-                if web is not None and web.poll() is None:
-                    web.terminate()
-                    web.wait(5)
+                if web is not None:
+                    web.close()
         # The launcher remains in its job until its last handle is closed by Windows.
         return job
 
@@ -260,7 +353,7 @@ if __name__ == "__main__":
         main(profile, not arguments.no_browser)
     except KeyboardInterrupt:
         pass
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, MemoryError) as exc:
         if arguments.desktop and profile_is_open(exc) and show_running():
             print("AgNobet zaten acik; giris sayfasi gosterildi / already running, page opened.")
             sys.exit(0)

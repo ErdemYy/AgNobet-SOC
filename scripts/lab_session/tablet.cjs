@@ -1,5 +1,6 @@
 // Browser side of `states.py ... tablet`: how long the live page is while a test runs, for an old and a new package alike (B16, B9).
 // Same constructed records, role, language, window and user path on both. The lab's answers are given here; no test is started.
+// Since MASTER-08 the readings are on /live/traffic and the test on /live/lab; both are measured, an earlier package only on /live.
 // Nothing is folded or opened by this script except what a user's click does; every section keeps the product's own default.
 const assert=require('assert/strict'),fs=require('fs'),path=require('path'),{setTimeout:delay}=require('timers/promises');
 const {chromium}=require(require.resolve('@playwright/test',{paths:[path.resolve(__dirname,'../../apps/web')]}));
@@ -38,27 +39,33 @@ async function main(){
   const size=async(width,height)=>{await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:width<=1024,maxTouchPoints:width<=1024?5:1});await page.setViewportSize({width,height})};
   const note=async(id,touch)=>{const m=await page.evaluate(measure),a=await page.evaluate(audit,touch);report.heights[id]=m.height;report.sections[id]=m.sections;report.rows[id]=m.rows;report.first[id]={controls:m.first,readings:m.firstReadings};
     if(a.over>0)report.overflow.push(`${id}: ${a.over}`);if(a.clipped.length)report.clipped[id]=a.clipped.slice(0,8);if(a.small.length)report.small[id]=[...new Set(a.small)].slice(0,8);return m};
-  server('normal');await page.locator('[data-testid=kpi-packets]').waitFor({timeout:30000});await delay(20000);   // charts and tables are filled
+  const READ=before?'/live':'/live/traffic',LABPAGE=before?'/live':'/live/lab';
+  server('normal');if(!before)await page.goto(origin+READ);await page.locator(before?'[data-testid=kpi-packets]':'[data-testid=mode-badge][data-mode=isolated_lab]').waitFor({timeout:30000});await delay(20000);   // charts and tables are filled
   const scenarios=page.getByTestId('attack-lab-scenarios'),open=()=>scenarios.evaluate(e=>e.open);
   for(const [locale,sizes] of [['tr',SIZES],['en',[[390,844],[820,1180],[1440,900]]]]){
     await ctx.addCookies([{name:'agnobet-locale',value:locale,url:origin}]);
     for(const [width,height,suffix] of sizes){const id=`${locale}-${suffix??`${width}x${height}`}`,compact=width<1024;testing=false;await size(width,height);
-      await page.goto(origin+'/live');await page.getByTestId('attack-lab').waitFor({timeout:20000});await page.locator('[data-testid=detector-row]').first().waitFor({timeout:20000});await delay(900);
+      const stopInReach=async at=>{for(const part of [0,.5,1]){await page.evaluate(p=>scrollTo(0,document.documentElement.scrollHeight*p),part);await delay(120);
+          if(!await page.evaluate(()=>{const e=document.querySelector('[data-testid=session-bar-stop]'),b=e.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight&&e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))}))report.covered.push(`${at}@${part}`)}
+        const under=await page.evaluate(()=>document.querySelector('.soc-footer p:last-child').getBoundingClientRect().bottom-document.querySelector('.sb').getBoundingClientRect().top);if(under>0)report.covered.push(`${at} footer ${Math.round(under)}`)};
+      await page.goto(origin+READ);await page.locator('[data-testid=detector-row]').first().waitFor({timeout:20000});await delay(900);
       await note(`${id} izleme`,compact);
+      if(!before&&compact){await page.getByTestId('session-bar-stop').waitFor({timeout:10000});await stopInReach(`${id} izleme`);await page.evaluate(()=>scrollTo(0,0))}
+      if(!before)await page.goto(origin+LABPAGE);await page.getByTestId('attack-lab').waitFor({timeout:20000});await delay(500);
       await scenarios.locator('> summary').click();assert(await open());await page.getByTestId('attack-run-normal').click();   // the real path: open, start
       await page.getByTestId('attack-lab-running').waitFor({timeout:10000});await delay(700);
       if(compact)assert.equal(await open(),false,`${id}: the list did not fold`);
       await page.evaluate(()=>scrollTo(0,0));await delay(400);const m=await note(id,compact);report.reach[id]={closedSections:m.closed,clicksToAnyDetail:1};
       if(width===820&&!suffix||width===390||width===1440){await save(`${id}-ilk-ekran.png`,await page.screenshot(),width,height);const h=await page.evaluate(()=>document.documentElement.scrollHeight);await save(`${id}-tam.png`,await page.screenshot({fullPage:true}),width,h)}
       if(compact){   // stop is in reach everywhere and hides nothing at the end
-        for(const part of [0,.5,1]){await page.evaluate(p=>scrollTo(0,document.documentElement.scrollHeight*p),part);await delay(120);
-          if(!await page.evaluate(()=>{const e=document.querySelector('[data-testid=session-bar-stop]'),b=e.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight&&e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))}))report.covered.push(`${id}@${part}`)}
-        const under=await page.evaluate(()=>document.querySelector('.soc-footer p:last-child').getBoundingClientRect().bottom-document.querySelector('.sb').getBoundingClientRect().top);if(under>0)report.covered.push(`${id} footer ${Math.round(under)}`);
+        await stopInReach(id);
         // The user opens the list again: it stays open through the next readings, and the last row can be reached.
         await scenarios.locator('> summary').focus();await page.keyboard.press('Enter');assert(await open());await delay(3500);assert(await open(),`${id}: a reading closed it`);
         report.focus[id]=await scenarios.locator('> summary').evaluate(e=>e===document.activeElement);
         await note(`${id} yeniden açık`,compact);
-        const last=scenarios.locator('tbody tr').last();await last.scrollIntoViewIfNeeded();if(!await last.evaluate(e=>{const r=e.getBoundingClientRect(),b=document.querySelector('.sb').getBoundingClientRect();return r.bottom<=b.top+1||r.top<b.top}))report.covered.push(`${id} last row`)}
+        const last=scenarios.locator('tbody tr').last(),free=()=>last.evaluate(e=>{const r=e.getBoundingClientRect(),b=document.querySelector('.sb').getBoundingClientRect();return r.bottom<=b.top+1||r.top<b.top});await last.scrollIntoViewIfNeeded();
+        // A short page counts the row as visible behind the bar and does not move; the reader then scrolls on.
+        if(!await free()){await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await delay(150);if(!await free())report.covered.push(`${id} last row`)}}
     }}
   const csrf=(await(await ctx.request.get(origin+'/api/v1/auth/session')).json()).csrf_token;server('stop');
   assert.equal((await ctx.request.post(origin+'/api/v1/windows/shutdown',{data:{},headers:{Origin:origin,'X-CSRF-Token':csrf}})).status(),204);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { MlView } from "@/components/ml/ml-view";
 import { PageHeading, ProtectedFrame } from "@/components/shell/page-frame";
+import { aiNow } from "@/i18n/ai-now";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { isModelId } from "@/lib/ml";
 
@@ -17,8 +18,9 @@ export default async function MlPage({ searchParams }: { searchParams: Promise<{
   const initialModel = typeof model === "string" && isModelId(model) ? model : "";
   return (
     <ProtectedFrame path={initialModel ? `/ml?model=${encodeURIComponent(initialModel)}` : "/ml"}>
-      <PageHeading title={t.title} lead={t.lead} />
-      <div className="mt-10">
+      {/* The Windows page answers its question in the first line, so its title is the question itself. */}
+      <PageHeading title={process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1" ? aiNow[locale].title : t.title} {...(process.env.NEXT_PUBLIC_AGNOBET_WINDOWS_LIVE === "1" ? {} : { lead: t.lead })} />
+      <div className="mt-6">
         <MlView key={initialModel} labels={t} locale={locale} initialModel={initialModel} />
       </div>
     </ProtectedFrame>

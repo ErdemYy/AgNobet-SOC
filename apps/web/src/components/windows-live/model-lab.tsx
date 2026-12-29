@@ -91,9 +91,11 @@ export function ModelLab({locale}: {locale: Locale}) {
     const stop = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     async function refresh() {
-      const res = await request(`${PATH}/runtime`, {parse: parseWorker, signal: stop.signal});
-      if (stop.signal.aborted) return;
-      if (res.ok) setWorker(res.data);
+      if (!document.hidden) {
+        const res = await request(`${PATH}/runtime`, {parse: parseWorker, signal: stop.signal});
+        if (stop.signal.aborted) return;
+        if (res.ok) setWorker(res.data);
+      }
       timer = setTimeout(() => void refresh(), 3000);
     }
     void refresh();
@@ -153,7 +155,7 @@ export function ModelLab({locale}: {locale: Locale}) {
         </dl>
         {!!worker?.recent.length && <details className="mt-3 text-sm"><summary>{l ? "Son çalışma zamanı durumları" : "Recent runtime states"}</summary>
           <ul>{worker.recent.map((event, index) => <li className="break-words font-mono text-xs" key={`${event.time}-${index}`}>
-            {event.time} · {windowsState(locale, event.status)} · {event.stage}
+            {formatDateTime(event.time)} · {windowsState(locale, event.status)} · {event.stage}
           </li>)}</ul>
         </details>}
       </Panel>
@@ -206,7 +208,7 @@ export function ModelLab({locale}: {locale: Locale}) {
             <Detail label={t.score}>{n(result.probability)}</Detail>
             <Detail label={t.margin}>{n(result.rawMargin)}</Detail>
             <Detail label={t.threshold}>{n(result.threshold)}</Detail>
-            <Detail label={t.time}>{result.time}</Detail>
+            <Detail label={t.time}>{formatDateTime(result.time)}</Detail>
             <Detail label={t.latency}>{n(result.elapsedMs)} ms</Detail>
             {result.workerMs !== undefined && <Detail label={l ? "Yerel işlem süresi" : "Local worker elapsed"}>
               {n(result.workerMs)} ms · {result.cacheHit ? (l ? "önbellekten" : "cached") : (l ? "ilk model yükleme" : "model loaded")}
@@ -220,7 +222,7 @@ export function ModelLab({locale}: {locale: Locale}) {
             {result.explanation.top.map(entry => <Detail key={entry.feature} code label={entry.feature}>{t.contribution} {n(entry.value)}</Detail>)}</dl>
         </div>}
       </Panel>
-      <Panel title={l ? "Tehdit Doğrulama Laboratuvarı" : "Threat Validation Lab"}>
+      <Panel title={l ? "Tehdit Doğrulama Denemesi" : "Threat Validation Lab"}>
         <p className="text-sm text-muted">{l
           ? "Yukarıdaki model ve örnek seçimiyle aynı tahmini yeniden çalıştırın. Sentetik regresyon sonucu model davranışını sınar. Ocak test tablosundaki saldırı ailesi, veri setinin etiketidir."
           : "Repeat the prediction using the model and sample selected above. The synthetic regression verifies model behavior. Attack families in the January table are dataset labels."}</p>
@@ -248,7 +250,7 @@ export function ModelLab({locale}: {locale: Locale}) {
             </summary>
             <dl className="mt-2">
               <Detail label={t.provenance}>UNSW-NB15 · {row.datasetLabel} · {row.schema}</Detail>
-              <Detail label={t.time}>{row.time}</Detail>
+              <Detail label={t.time}>{formatDateTime(row.time)}</Detail>
               <Detail label={t.model}>{row.model}</Detail>
               <Detail label={t.score}>{n(row.probability)} · {row.calibration}</Detail>
               <Detail label={t.threshold}>{n(row.threshold)}</Detail>
@@ -297,7 +299,7 @@ export function ModelLab({locale}: {locale: Locale}) {
       {history.length > 0 && <Panel title={t.history}>
         <ul className="text-sm">{history.slice(0, 10).map(row => <li key={row.id} className="soc-system-row flex-wrap">
           <CapabilityBadge value={eventCapability(row.socEvent)} locale={locale} />
-          <span className="break-all font-mono">{row.time} · {row.model} · {row.sample}</span>
+          <span className="break-all font-mono">{formatDateTime(row.time)} · {row.model} · {row.sample}</span>
           <span>{row.prediction} · {n(row.probability)}</span>
         </li>)}</ul>
       </Panel>}

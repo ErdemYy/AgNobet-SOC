@@ -1,0 +1,36 @@
+{
+ "demo": true,
+ "label": "DEMO",
+ "about": "a computer on Wi-Fi with a VPN that carries everything; before that it had a cable",
+ "state": "ok",
+ "reason": null,
+ "readAt": "2030-01-01T12:00:45+00:00",
+ "links": [
+  {
+   "name": "Wi-Fi",
+   "medium": "wifi",
+   "mediumBasis": "stated",
+   "hotspot": null,
+   "sharing": false,
+   "gateway": true,
+   "ipv4": true,
+   "ipv6": false,
+   "internet": false,
+   "watched": true
+  }
+ ],
+ "vpn": {
+  "seen": true,
+  "carries": "all"
+ },
+ "changes": [
+  {
+   "at": "2030-01-01T12:00:40+00:00",
+   "what": "vpn_on"
+  },
+  {
+   "at": "2030-01-01T12:00:25+00:00",
+   "what": "network_changed"
+  }
+ ]
+}

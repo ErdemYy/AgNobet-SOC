@@ -1,0 +1,61 @@
+{
+ "schema": "agnobet-independent-set-v1",
+ "id": "m14-independent-set-1",
+ "computers": {
+  "ctu-sme-11-win7ad-1": "windows",
+  "ctu-sme-11-win7full-1": "windows",
+  "ctu-sme-11-win7full-2": "windows",
+  "ctu-sme-11-win7full-3": "windows",
+  "ctu-sme-11-ubuntu2204-1": "linux",
+  "ctu-sme-11-macbook-1": "macos"
+ },
+ "networks": 1,
+ "publishers": 1,
+ "single": "m14-independent-1",
+ "limits": {
+  "controlNoticedShare": 0.1,
+  "devices": 6,
+  "medianAucGain": 0.02,
+  "medianEpisodesPerHour": 2.0,
+  "medianShare": 0.02,
+  "silentRuleAlerts": 0.2,
+  "silentRuleNoticed": 0.8,
+  "spearman": 0.9,
+  "winShare": 0.6666666666666666,
+  "worstShare": 0.05
+ },
+ "least": {
+  "windowsOfAClass": 30,
+  "episodes": 5,
+  "cleanHalfHours": 10,
+  "episodesInAGroup": 5
+ },
+ "coverageOfMaliciousWindows": 0.8,
+ "whoCounts": {
+  "K1": "computers with enough labelled time (N1); operating system does not matter, as in MASTER-13",
+  "load": "every computer with measurable clean time, also one that K1 does not count",
+  "detection": "every computer with a labelled episode"
+ },
+ "conditions": {
+  "K1": "at least six computers",
+  "K2": "marked share of clean scores: median <= 2 %, worst <= 5 %; median of false alarms an hour <= 2",
+  "K3": "worst rank agreement between seeds >= 0.90",
+  "K4": "own behaviour only: better than the plain reference on >= 2/3 of the computers, median gain >= 0.02",
+  "K5": "at most 10 % of all clean half hours marked",
+  "K6": "a kind of attack that the rules meet in <= 20 % of its episodes, noticed in >= 80 %",
+  "K7": "more episodes noticed than by the plain reference",
+  "A1": "autoencoder: more episodes than linear, not fewer than the forest",
+  "A2": "autoencoder: not more marked clean half hours than the forest",
+  "N2": "enough malicious windows with a score (coverage), over all computers",
+  "W1": "K2 and K5 once more on the Windows computers alone; new, only tightens"
+ },
+ "everySeedMustMeetThem": true,
+ "accepted": false,
+ "stillMissing": [
+  "another_publisher",
+  "windows_10_or_11",
+  "six_windows_computers",
+  "user_decision"
+ ],
+ "sameNetwork": "one event can reach several of these computers: they are six computers, but not six independent networks"
+}

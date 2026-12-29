@@ -13,6 +13,7 @@ import type { Dictionary } from "@/i18n/dictionaries/tr";
 import { listSensors } from "@/lib/sensors";
 import { listIncidents, EMPTY_FILTERS as CASE_FILTERS, titleOf, isUuid } from "@/lib/incidents";
 import { endpointName } from "@/lib/command-center";
+import { fromControl, toControl } from "@/lib/clock-zone";
 import { formatDateTime } from "@/lib/format";
 import { buildGraph, COLORS, EMPTY_FILTERS, getObservations, isAlertEvidence, ORBITAL_PROTOCOLS, validOrbitalRange, writeOrbitalFilters, type Filters, type Graph, type EvidencePage } from "@/lib/orbital";
 import type { CameraAction } from "./orbital-scene";
@@ -26,9 +27,9 @@ function StaticGraph({graph,globe,label,selected,detailed,onSelect}:{graph:Graph
   const xy=(id:string):[number,number]=>{const [x,y,z]=nodes.get(id)!.position;return [400+(x*.85-z*.53)*55,245+y*43+(x*.53+z*.85)*18];};
   const activeEdge=graph.edges.find(e=>e.id===selected);
   return <svg viewBox="0 0 800 490" className="orb-static" role="img" aria-label={label} data-testid="orbital-static">
-    {globe?<><defs><radialGradient id="orb-planet" cx="30%" cy="25%"><stop stopColor="#4271a4"/><stop offset=".5" stopColor="#102b4c"/><stop offset=".9" stopColor="#050e1d"/><stop offset="1" stopColor="#2e5596"/></radialGradient></defs>
-      <ellipse cx="400" cy="245" rx="270" ry="90" fill="none" stroke="#214065"/><circle cx="400" cy="245" r="116" fill="url(#orb-planet)" stroke="#3966a3"/>
-      {Array.from({length:5},(_,i)=><ellipse key={i} cx="400" cy="245" rx={20+i*21} ry="116" fill="none" stroke="#244c74" opacity=".4"/>)}</>:<>
+    {globe?<><defs><radialGradient id="orb-planet" cx="30%" cy="25%"><stop stopColor="#365d98"/><stop offset=".5" stopColor="#0e1d39"/><stop offset=".9" stopColor="#060c18"/><stop offset="1" stopColor="#274989"/></radialGradient></defs>
+      <ellipse cx="400" cy="245" rx="270" ry="90" fill="none" stroke="#1c2f52"/><circle cx="400" cy="245" r="116" fill="url(#orb-planet)" stroke="#325a95"/>
+      {Array.from({length:5},(_,i)=><ellipse key={i} cx="400" cy="245" rx={20+i*21} ry="116" fill="none" stroke="#233c6c" opacity=".4"/>)}</>:<>
       <defs><marker id="orb-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke"/></marker></defs>
       {graph.edges.map(e=>{
         const [x,y]=xy(e.source),[x2,y2]=xy(e.target);
@@ -38,7 +39,7 @@ function StaticGraph({graph,globe,label,selected,detailed,onSelect}:{graph:Graph
       })}
       {graph.nodes.map(n=>{
         const [x,y]=xy(n.id),focus=selected===n.id||activeEdge?.source===n.id||activeEdge?.target===n.id;
-        return <g key={n.id} onClick={()=>onSelect(n.id)}>{focus&&<circle cx={x} cy={y} r="10" fill="none" stroke="#dce7ff"/>}<circle cx={x} cy={y} r="5" fill={COLORS[n.severity]}/><title>{n.ip}</title></g>;
+        return <g key={n.id} onClick={()=>onSelect(n.id)}>{focus&&<circle cx={x} cy={y} r="10" fill="none" stroke="#dffbf8"/>}<circle cx={x} cy={y} r="5" fill={COLORS[n.severity]}/><title>{n.ip}</title></g>;
       })}
     </>}
   </svg>;
@@ -139,7 +140,7 @@ export function OrbitalView({labels,locale,initial}:{labels:Dictionary;locale:st
       <Select label={t.protocol} value={draft.protocol} onChange={protocol=>setDraft(f=>({...f,protocol}))}><option value="">{t.all}</option>{ORBITAL_PROTOCOLS.map(p=><option key={p}>{p}</option>)}</Select>
       <Select label={t.sensor} value={draft.sensor_id} onChange={sensor_id=>setDraft(f=>({...f,sensor_id}))}><option value="">{t.all}</option>{draft.sensor_id&&!(sensors.status==="ready"&&sensors.data.items.some(s=>s.id===draft.sensor_id))&&<option value={draft.sensor_id}>{draft.sensor_id}</option>}{sensors.status==="ready"&&sensors.data.items.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</Select>
       <Select label={t.severity} value={draft.severity} onChange={severity=>setDraft(f=>({...f,severity}))}><option value="">{t.all}</option>{Object.keys(labels.detections.severity).map(s=><option key={s} value={s}>{labels.detections.severity[s as keyof typeof labels.detections.severity]}</option>)}</Select>
-      {(["since","until"] as const).map(key=><label key={key} className="orb-field"><span>{t[key]}</span><input type="datetime-local" step="any" value={draft[key]} onChange={e=>setDraft(f=>({...f,[key]:e.target.value}))}/></label>)}
+      {(["since","until"] as const).map(key=><label key={key} className="orb-field"><span>{t[key]}</span><input type="datetime-local" step="any" value={toControl(draft[key])} onChange={e=>setDraft(f=>({...f,[key]:fromControl(e.target.value)}))}/></label>)}
       <Button type="submit">{t.apply}</Button><Button onClick={()=>{setDraft({...EMPTY_FILTERS});updateScope({...EMPTY_FILTERS});setCursor("");setSelected("");setInvalid(false);}}>{t.reset}</Button>
       {mode==="incident"&&<div className="orb-case-picker"><Select label={t.cases} value={draft.incident_id} onChange={incident_id=>{setDraft(f=>({...f,incident_id}));updateScope({...filters,incident_id});setCursor("");setSelected("");setInvalid(false);}}><option value="">{t.choose}</option>{isUuid(draft.incident_id)&&!(cases.status==="ready"&&cases.data.items.some(i=>i.id===draft.incident_id))&&<option value={draft.incident_id}>{scopedCase?titleOf(scopedCase,locale):draft.incident_id}</option>}{cases.status==="ready"&&cases.data.items.map(i=><option key={i.id} value={i.id}>{titleOf(i,locale)}</option>)}</Select><label className="orb-field"><span>{t.cases} ID</span><input value={draft.incident_id} onChange={e=>setDraft(f=>({...f,incident_id:e.target.value}))} placeholder="UUID"/></label><p>{t.caseHint}</p></div>}
       {(sensors.status==="error"||cases.status==="error")&&<p role="status">{t.error}</p>}

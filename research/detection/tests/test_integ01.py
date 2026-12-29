@@ -29,7 +29,8 @@ def test_runtime_views_and_revocation(local: SimpleNamespace, win: SimpleNamespa
         capture.state = "stopped"
         capture.packets = 1
         capture.records_observed = 2
-        capture.series.append([int(capture.started), 1, 380, 1797854713.125])
+        # One outgoing packet of 380 bytes, in the form in which the capture keeps a second.
+        capture.series.append([int(capture.started), 1, 380, 1797854713.125, 380, 0])
         capture.quality_tick()
     code, view, _ = local.request(url, cookie)
     assert code == 200 and view["role"] == role
@@ -42,6 +43,8 @@ def test_runtime_views_and_revocation(local: SimpleNamespace, win: SimpleNamespa
     assert point["measuredAt"] != view["snapshot"]["generatedAt"]
     legacy = local.request("/live/snapshot", cookie)[1]["traffic"]
     assert "accounting" not in legacy and "measuredAt" not in legacy["series"][0]
+    assert (point["outboundBytes"], point["inboundBytes"], point["bytes"]) == (380, 0, 380)
+    assert not {"outboundBytes", "inboundBytes"} & legacy["series"][0].keys()
     assert view["quality"]["phase"] == "stopped"
     assert view["quality"]["sample"]["counters"]["kernelDropped"] is None
     assert view["snapshot"]["authorization"]["canStart"] == (role == "admin")

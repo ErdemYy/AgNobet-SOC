@@ -1,45 +1,48 @@
 import type { RequestFn } from "./api";
-import { bool, isRec, num, str } from "./validate";
+import { bool, isRec, num, oneOf, str } from "./validate";
 
-/** `PORT` in deploy/professional-live/tablet_bridge.py. The PC itself is always on loopback, so this address means a paired tablet. */
+/** `PORT` in deploy/professional-live/tablet_link.py. The PC itself is always on loopback, so this address means a paired tablet. */
 export const TABLET_PORT = "47643";
 export const isTabletAddress = ({ protocol, port }: Pick<Location, "protocol" | "port">): boolean => protocol === "https:" && port === TABLET_PORT;
 
-/** Status of the read-only tablet bridge (GET /api/v1/admin/tablet). */
-export interface TabletStatus {
-  running: boolean;
-  port: number;
-  pairedDevices: number;
-  address: string | null;
-  certificate: string | null;
-  stoppedReason: string | null;
-  /** `code` is present only in the answer to "new pairing code"; later reads show only the countdown. */
-  pairing: { code: string | null; expiresInSeconds: number } | null;
+export const TABLET_STATES = ["none", "opening", "open", "tailscale_missing", "tailscale_off", "port_in_use"] as const;
+export type TabletState = (typeof TABLET_STATES)[number];
+
+export interface PairedTablet {
+  id: string;
+  /** Unix seconds. */
+  pairedAt: number;
+  lastSeen: number;
+  online: boolean;
 }
 
-export type TabletAction = "start" | "stop" | "pair" | "revoke";
+/** The link to the owner's tablets (GET /api/v1/admin/tablet). */
+export interface TabletStatus {
+  state: TabletState;
+  tablets: PairedTablet[];
+  /** `digits` are present only in the answer to "add"; later reads show only that a code is waiting. */
+  code: { digits: string | null; expiresInSeconds: number } | null;
+}
 
-const CERT = /^[0-9A-F]{4}(?:-[0-9A-F]{4}){3}$/;
+export type TabletAction = "add" | "cancel" | "remove";
+
+function parseTablet(v: unknown): PairedTablet | null {
+  if (!isRec(v)) return null;
+  const id = str(v.id), pairedAt = num(v.pairedAt), lastSeen = num(v.lastSeen), online = bool(v.online);
+  return id === null || pairedAt === null || lastSeen === null || online === null ? null : { id, pairedAt, lastSeen, online };
+}
 
 export function parseTabletStatus(v: unknown): TabletStatus | null {
   if (!isRec(v)) return null;
-  const running = bool(v.running);
-  const port = num(v.port);
-  const paired = num(v.pairedDevices);
-  if (running === null || port === null || paired === null) return null;
-  const address = v.address === null ? null : str(v.address);
-  const certificate = v.certificate === null ? null : str(v.certificate);
-  const stoppedReason = v.stoppedReason === null || v.stoppedReason === undefined ? null : str(v.stoppedReason);
-  if (running && (!address || !certificate || !CERT.test(certificate))) return null;
-  let pairing: TabletStatus["pairing"] = null;
-  if (v.pairing !== null && v.pairing !== undefined) {
-    if (!isRec(v.pairing)) return null;
-    const code = v.pairing.code === null ? null : str(v.pairing.code);
-    const left = num(v.pairing.expiresInSeconds);
-    if (left === null || (code !== null && !/^\d{8}$/.test(code))) return null;
-    pairing = { code, expiresInSeconds: left };
-  }
-  return { running, port, pairedDevices: paired, address, certificate, stoppedReason, pairing };
+  const state = oneOf(v.state, TABLET_STATES);
+  if (!state || !Array.isArray(v.tablets)) return null;
+  const tablets = v.tablets.map(parseTablet).filter(t => t !== null);
+  if (tablets.length !== v.tablets.length) return null;
+  if (v.code === null) return { state, tablets, code: null };
+  if (!isRec(v.code)) return null;
+  const digits = v.code.digits === null ? null : str(v.code.digits), left = num(v.code.expiresInSeconds);
+  if (left === null || (v.code.digits !== null && !/^\d{16}$/.test(digits ?? ""))) return null;
+  return { state, tablets, code: { digits, expiresInSeconds: left } };
 }
 
 export const getTabletStatus = (request: RequestFn, signal?: AbortSignal) =>

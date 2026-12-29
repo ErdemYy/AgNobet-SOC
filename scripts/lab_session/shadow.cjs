@@ -13,7 +13,7 @@ async function main(){
     const p=await ctx.newPage();p.on('pageerror',e=>report.errors.push(String(e.message).slice(0,160)));
     await p.goto(origin+'/login?next='+encodeURIComponent(next));await p.getByTestId('login-username').fill(role);await p.getByTestId('login-password').fill(passwords[role]);await p.getByTestId('login-submit').click();
     await p.waitForURL(u=>!u.pathname.startsWith('/login'),{timeout:30000});await p.goto(origin+next);return p};
-  const page=await signIn('admin','/ml'),analyst=await signIn('analyst','/ml');
+  const page=await signIn('admin','/ml#shadow'),analyst=await signIn('analyst','/ml#shadow');
   const frame=await (await browser.newContext()).newPage();
   const shot=async(name,sizes=[[1440,900],[390,844]])=>{for(const [width,height] of sizes){await page.setViewportSize({width,height});await page.getByTestId('shadow-panel').evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-76));await delay(300);
       const a=await page.evaluate(touch=>({over:document.documentElement.scrollWidth-innerWidth,small:touch?[...document.querySelectorAll('[data-testid=shadow-panel] :is(button,summary,label)')].filter(e=>e.getBoundingClientRect().height<43.5).map(e=>`${e.textContent.slice(0,30)} ${Math.round(e.getBoundingClientRect().height)}`):[]}),width<821);
@@ -42,14 +42,16 @@ async function main(){
   cut=true;await page.getByTestId('shadow-unreadable').waitFor({timeout:12000});assert.equal(await page.getByTestId('shadow-latest').count(),0);await shot('05-okunamadi',[[1440,900]]);cut=false;await state('running');step('connection lost and back');
   server('stop');while((await view()).state!=='finished')await delay(50);const told=performance.now();await state('finished');report.uiAfterApiMs=Math.round(performance.now()-told);step('finished');
   // A test model, handed in from outside the product.
-  server('shadow-model');server('spread');await page.getByTestId('shadow-score').first().waitFor({timeout:45000});
-  assert.match(await page.getByTestId('shadow-evaluators').textContent(),/TEST-ONLY/);await shot('06-test-modeli',[[1440,900],[390,844]]);step('test model');
+  // Its score stands in the live part of the page (MASTER-14C), and the older panel folds away: both have to show it.
+  server('shadow-model');server('spread');await page.getByTestId('live-line').waitFor({timeout:120000});assert.match(await page.getByTestId('live-line').innerText(),/\d,\d+/);
+  await page.getByTestId('ai-settings').locator('summary').first().click();await page.getByTestId('shadow-score').first().waitFor({timeout:15000});
+  assert.ok((await view()).evaluators.some(e=>e.id==='TEST-ONLY'&&e.kind==='model'),'not the test model');assert.match(await page.getByTestId('shadow-evaluators').textContent(),/Hazır/);await shot('06-test-modeli',[[1440,900],[390,844]]);step('test model');
   // The worker dies; the capture and V1 go on.
   server('stop');await state('finished');server('shadow-broken');server('spread');await state('failed',page,45000);const n=(await ids()).liveCapture.pipeline.packets;await delay(2500);
   assert.ok((await ids()).liveCapture.pipeline.packets>n,'V1 stopped with the shadow');await shot('07-durdu',[[1440,900],[390,844]]);step('worker died, V1 went on');
   // The switch belongs to the administrator's sign-in.
-  await page.getByRole('button',{name:'Çıkış yap'}).first().click();await page.waitForURL('**/login**',{timeout:20000});await state('off',analyst,12000);step('signed out');
-  const again=await signIn('admin','/ml'),csrf=(await(await again.context().request.get(origin+'/api/v1/auth/session')).json()).csrf_token;
+  await page.getByTestId('nav-more').click();await page.getByRole('button',{name:'Çıkış yap'}).first().click();await page.waitForURL('**/login**',{timeout:20000});await state('off',analyst,12000);step('signed out');
+  const again=await signIn('admin','/ml#shadow'),csrf=(await(await again.context().request.get(origin+'/api/v1/auth/session')).json()).csrf_token;
   await state('off',again);const denied=await analyst.evaluate(async u=>{const s=await(await fetch('/api/v1/auth/session')).json();return (await fetch(u+'/switch',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':s.csrf_token},body:'{"enabled":true,"acknowledged":true}'})).status},API);assert.equal(denied,403);step('analyst refused');
   assert.deepEqual(report.overflow,[]);assert.deepEqual(report.errors,[]);assert.equal(report.external,0);
   const down=await again.context().request.post(origin+'/api/v1/windows/shutdown',{data:{},headers:{Origin:origin,'X-CSRF-Token':csrf}});report.shutdown=down.status();

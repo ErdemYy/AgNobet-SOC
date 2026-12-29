@@ -18,6 +18,7 @@ _ACCESS = 0x0001 | 0x0002 | 0x0008 | 0x0080       # assign primary, duplicate, q
 _USER, _OWNER, _DEFAULT_DACL, _INTEGRITY = 1, 4, 6, 25
 _UNICODE_ENV, _EXTENDED = 0x400, 0x80000
 _HANDLE_LIST = 0x00020002
+_BREAKAWAY = 0x01000000       # CREATE_BREAKAWAY_FROM_JOB
 K = c.WinDLL("kernel32", use_last_error=True)
 A = c.WinDLL("advapi32", use_last_error=True)
 
@@ -169,8 +170,18 @@ class Popen(subprocess.Popen):
             self._close_pipe_fds(p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite)
 
 
-def open_url(url, *, popen=None):
-    """Open the default browser without administrator rights. The address is ours, never user input."""
+def open_url(url, *, popen=None, outside=False):
+    """Open the default browser without administrator rights. The address is ours, never user input.
+
+    The browser leaves the job of the application, so that it neither uses up the memory limit nor
+    ends with the application. With ``outside`` it is not opened at all if Windows refuses that;
+    the caller then shows the address. Without it there is no such job to leave."""
     system = os.path.join(os.environ["SYSTEMROOT"], "System32", "rundll32.exe")
     null = subprocess.DEVNULL
-    return (popen or Popen)([system, "url.dll,FileProtocolHandler", url], stdin=null, stdout=null, stderr=null)
+    start, asked = popen or Popen, [system, "url.dll,FileProtocolHandler", url]
+    try:
+        return start(asked, stdin=null, stdout=null, stderr=null, creationflags=_BREAKAWAY)
+    except PermissionError:
+        if outside:
+            raise
+        return start(asked, stdin=null, stdout=null, stderr=null)

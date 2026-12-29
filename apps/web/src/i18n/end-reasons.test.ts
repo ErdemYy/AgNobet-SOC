@@ -35,7 +35,7 @@ describe("end reasons", () => {
   });
 
   it("claims no reason for an old record and none for an unknown code", () => {
-    expect(endReason("attack_lab_done", "tr")).toEqual({ category: "unspecified", text: "Laboratuvar koşusu bitti; nedeni kaydedilmemiş" });
+    expect(endReason("attack_lab_done", "tr")).toEqual({ category: "unspecified", text: "Deneme koşusu bitti; nedeni kaydedilmemiş" });
     for (const code of ["something_new", "constructor", ""]) expect(endReason(code, "tr")).toEqual({ category: "other", text: "Diğer neden" });
   });
 });

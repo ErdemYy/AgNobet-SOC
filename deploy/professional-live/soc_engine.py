@@ -1234,6 +1234,7 @@ class LocalSocStore:
         self.profile = profile
         self.root = root
         self.lock = threading.RLock()
+        self.request = threading.local()  # .device: set while a tablet's request is handled
         self.state_path = profile / "soc-state.json"
         self.audit_path = profile / "audit-log.json"
         self.preserved_corrupt_files = []
@@ -1566,6 +1567,7 @@ class LocalSocStore:
             return masked
 
     def record_audit(self, *, actor_type, actor_id, action, outcome, target_type=None, target_id=None, details=None):
+        device = getattr(self.request, "device", None)
         with self.lock:
             entry = {
                 "id": str(uuid4()),
@@ -1577,7 +1579,7 @@ class LocalSocStore:
                 "target_id": target_id,
                 "outcome": str(outcome),
                 "request_id": str(uuid4()),
-                "details": dict(details or {}),
+                "details": dict(details or {}) | ({"device": device} if device else {}),
             }
             self.audit_entries.insert(0, entry)
             self.audit_entries = self.audit_entries[:500]

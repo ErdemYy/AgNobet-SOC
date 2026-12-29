@@ -48,7 +48,7 @@ describe("ThreatCoverage", () => {
     ui(COVERAGE, "en");
     const botnet = (await screen.findAllByTestId("coverage-row")).find((r) => r.dataset.class === "botnet")!;
     expect(within(botnet).getByTestId("coverage-rule")).toHaveTextContent("No rule");
-    expect(within(botnet).getByTestId("coverage-indirect")).toHaveTextContent("Beacon / C2");
+    expect(within(botnet).getByTestId("coverage-indirect")).toHaveTextContent("Connections at regular intervals");
   });
 
   it("says that tunneling and DGA share one signal", async () => {

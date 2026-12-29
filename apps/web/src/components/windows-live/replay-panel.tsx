@@ -5,6 +5,7 @@ import { useSession } from "@/components/auth/session-provider";
 import { Button, Notice } from "@/components/ui/primitives";
 import { ddosShadowLabels } from "@/i18n/ddos-shadow";
 import { readDdosShadow, type TargetWindow } from "@/lib/ddos-shadow";
+import { formatDateTime } from "@/lib/format";
 import { isRec } from "@/lib/validate";
 import { DdosShadowCard, TargetWindows } from "./ddos-shadow-card";
 import { EvidenceReferences } from "./evidence-references";
@@ -95,7 +96,7 @@ export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
   const stamp = (seconds: number) => new Date(seconds * 1000).toISOString();
   const [negative, positive] = published?.confusion_matrix ?? [];
   return <section className="soc-panel card-surface space-y-3" data-testid="showcase-replay">
-    <div className="soc-panel-heading"><h2>{tr ? "Çevrimdışı kayıt" : "Offline recording"}</h2></div>
+    <div className="soc-panel-heading"><h2>{tr ? "Kayıttan deneme" : "Recorded test"}</h2></div>
     <p>{tr ? "CICIDS2017 kayıt kesitlerini ve katalogdaki hedef pencere kanıtlarını çevrimdışı değerlendirin. Sonuçlar oturumun inceleme kaydına eklenir."
       : "Evaluate CICIDS2017 excerpts and catalogued target window evidence offline. Results appear in the session evidence."}</p>
     <div className="flex flex-wrap gap-2">
@@ -104,23 +105,23 @@ export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
           data-testid={`replay-${key}`} onClick={() => void run(key as ReplayCase)}>{label}</Button>)}
     </div>
     {unavailable.length > 0 && <Notice tone="warning" testId="replay-not-distributed">{tr
-      ? "Bu kayıtlar dağıtıma dahil değil: CIC-IDS2017 kesitleri bu pakette yok (yayıncı yeniden dağıtım şartı belirtmiyor). Katalog, hash'ler ve geçmiş araştırma sonuçları korunur; ilgili replay'ler burada çalışmaz."
+      ? "Bu kayıtlar dağıtıma dahil değil: CIC-IDS2017 kesitleri bu pakette yok (yayıncı yeniden dağıtım şartı belirtmiyor). Katalog, hash'ler ve geçmiş araştırma sonuçları korunur; ilgili kayıttan denemeler burada çalışmaz."
       : "These recordings are not distributed: the CIC-IDS2017 excerpts are not in this package (the publisher states no redistribution terms). The catalogue, hashes and past research results are kept; those replays cannot run here."}</Notice>}
     {catalogLoading && <Notice>{tr ? "Önceki kanıt yükleniyor." : "Loading previous evidence."}</Notice>}
     {catalogMissing && <Notice tone="warning">{tr
       ? "Bu kurulumda çevrimdışı kayıt kataloğu yok; inceleme çalıştırılamaz. Doğrulanmış paketten bütünlük kontrolüyle eklenebilir (stage_showcase.py)."
       : "This installation has no offline recording catalogue, so none can be analysed. It can be added from a verified package with integrity checks (stage_showcase.py)."}</Notice>}
-    {catalogFailed && <Notice tone="warning">{tr ? "Önceki replay kanıtı yüklenemedi." : "Previous replay evidence could not be loaded."}</Notice>}
-    {busy && <Notice>{tr ? "Çevrimdışı kayıt inceleniyor." : "Analysing the offline recording."}</Notice>}
+    {catalogFailed && <Notice tone="warning">{tr ? "Önceki kayıttan deneme kanıtı yüklenemedi." : "Previous recorded test evidence could not be loaded."}</Notice>}
+    {busy && <Notice>{tr ? "Kayıttan deneme inceleniyor." : "Analysing the offline recording."}</Notice>}
     {pressure && <Notice tone="warning">{tr
-      ? "Replay başlatılmadı: Windows bellek rezervi yetersiz (güvenlik kapısı). Diğer uygulamaları kapatıp yeniden deneyin."
-      : "Replay not started: the Windows memory reserve is too low (safety gate). Close other applications and retry."}</Notice>}
-    {failed && <Notice tone="warning">{tr ? "Kayıt çalıştırılamadı." : "Replay failed."}</Notice>}
+      ? "Kayıttan deneme başlatılmadı: Windows bellek rezervi yetersiz (güvenlik kapısı). Diğer uygulamaları kapatıp yeniden deneyin."
+      : "Recorded test not started: the Windows memory reserve is too low (safety gate). Close other applications and retry."}</Notice>}
+    {failed && <Notice tone="warning">{tr ? "Kayıt çalıştırılamadı." : "Recorded test failed."}</Notice>}
     {result && <details open key={result.id} className="space-y-3" data-testid="showcase-evidence">
       <summary className="wrap-anywhere">{tr ? "Son kanıt" : "Latest evidence"} · {cases[result.case] || result.case}</summary>
       <CapabilityBadge value={eventCapability(result.socEvent)} locale={locale} />
       <p className="wrap-anywhere text-sm">
-        <time dateTime={result.time}>{result.time}</time> · {n(result.input.packets)} {tr ? "paket" : "packets"} · {n(result.elapsedMs)} ms
+        <time dateTime={result.time}>{formatDateTime(result.time)}</time> · {n(result.input.packets)} {tr ? "paket" : "packets"} · {n(result.elapsedMs)} ms
       </p>
       <EvidenceReferences locale={locale} fields={[
         { label: t.replayId, value: result.id },
@@ -133,7 +134,7 @@ export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
           {" · "}{tr ? "Kalibre eşik" : "Calibrated threshold"} {n(result.threshold ?? 0)}</p>
         <p className="wrap-anywhere text-sm">LightGBM · {result.schema}</p>
         <ul className="text-sm">{result.predictions.map((row, i) => <li key={row.startUs + "-" + i}>
-          {stamp(row.startUs / 1e6)} · {row.portscanLike ? "PortScan-like" : "Benign-like"} · {n(row.score)}
+          {stamp(row.startUs / 1e6)} · {row.portscanLike ? "PortScan-like" : "Normal-like"} · {n(row.score)}
           {" · "}{n(row.durationUs)} µs · {row.ending}
         </li>)}</ul>
       </div>}
@@ -143,7 +144,7 @@ export function ReplayPanel({ locale }: {locale: "tr" | "en"}) {
     </details>}
     {published && negative && positive && <details className="space-y-2" data-testid="showcase-matrix">
       <summary>RESEARCH · {tr ? "Önceki PortScan kampanya testi" : "Prior PortScan campaign test"}</summary>
-      <p>{tr ? "Aynı laboratuvarda ayrılmış tarama kampanyaları" : "Held-out scan campaigns in the same laboratory"}
+      <p>{tr ? "Aynı denemede ayrılmış tarama kampanyaları" : "Held-out scan campaigns in the same test"}
         {" · "}{positive[1]}/{published.classes.attack.support} · F1 {published.classes.attack.f1.toLocaleString(locale, {minimumFractionDigits: 4, maximumFractionDigits: 4})}
         {" · Macro F1 "}{n(published.macro_f1)}{" · FPR "}{n(100 * published.false_positive_rate)}%</p>
       <table className="w-full text-left text-sm"><thead><tr>

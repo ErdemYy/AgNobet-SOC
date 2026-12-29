@@ -17,7 +17,7 @@ export function DdosShadowCard({ data, locale, capacity }: {
   const t = ddosShadowLabels[locale];
   if (!data) return <section className="soc-panel card-surface" data-testid="ddos-shadow-empty">
     <div className="soc-panel-heading"><h2>DDoS Shadow Mode</h2></div>
-    <Notice>{tr ? "API bu işlem için Shadow Mode özeti döndürmedi." : "The API returned no Shadow Mode summary for this operation."}</Notice>
+    <Notice>{tr ? "Sunucu bu işlem için özet vermedi." : "The server gave no summary for this operation."}</Notice>
   </section>;
 
   const n = (value: number | null, digits?: number) => formatNumber(value, locale, digits);
@@ -26,7 +26,7 @@ export function DdosShadowCard({ data, locale, capacity }: {
   const explanation = insufficient
     ? t.insufficient(data.minWarmupWindows)
     : candidate
-      ? tr ? "Araştırma gölge adayı. Canlı alarm üretimi kapalı." : "Research shadow candidate. Live alerting is disabled."
+      ? tr ? "Araştırma sonucu. Uyarı üretmez." : "Research result. It raises no alerts."
       : data.evaluationState === "ready_awaiting_evaluation" || data.evaluatedWindows === 0
         ? t.pendingScore
         : data.evaluatedWindows === null ? t.unknownWindowCount : t.noCandidate;
@@ -40,7 +40,7 @@ export function DdosShadowCard({ data, locale, capacity }: {
   ];
   const capacityMetrics: [string, number][] = capacity ? [
     [tr ? "Akış sınırı" : "Flow limit", capacity.maxFlows],
-    [tr ? "Tablodan çıkarılan akış" : "Flow table evictions", capacity.flowTableEvicted],
+    [tr ? "Tablodan çıkarılan akış" : "Connection table evictions", capacity.flowTableEvicted],
     [tr ? "Kapasite nedeniyle bırakılan akış" : "Feature capacity drops", capacity.featureCapacityDrops],
   ] : [];
   return <section className="soc-panel card-surface min-w-0 space-y-4" data-testid="ddos-shadow" data-source={data.source}>
@@ -49,10 +49,10 @@ export function DdosShadowCard({ data, locale, capacity }: {
       <div className="flex flex-wrap gap-2 font-mono text-xs">
         <span className="rounded border border-line px-2 py-1">{tr ? "ARAŞTIRMA" : "RESEARCH"}</span>
         {data.source === "live"
-          ? <span className="rounded border border-primary/40 bg-primary/10 px-2 py-1 text-primary">{tr ? "Canlı ağ" : "Live network"}</span>
+          ? <span className="rounded border border-primary/40 bg-primary/10 px-2 py-1 text-primary">{tr ? "Gerçek ağ" : "Real network"}</span>
           : data.source === "lab_live"
-            ? <span className="rounded border border-line-strong bg-surface px-2 py-1" data-testid="ddos-shadow-lab">{tr ? "İzole laboratuvar" : "Isolated lab"}</span>
-            : <span className="rounded border border-line-strong bg-surface px-2 py-1">{tr ? "Çevrimdışı kayıt" : "Offline recording"}</span>}
+            ? <span className="rounded border border-line-strong bg-surface px-2 py-1" data-testid="ddos-shadow-lab">{tr ? "Güvenli deneme" : "Safe test"}</span>
+            : <span className="rounded border border-line-strong bg-surface px-2 py-1">{tr ? "Kayıttan deneme" : "Recorded test"}</span>}
       </div>
     </div>
     <CapabilityBadge value={data.capability} locale={locale} />
@@ -64,7 +64,7 @@ export function DdosShadowCard({ data, locale, capacity }: {
       </Notice>
     </div>
     <p className="text-sm text-muted">
-      {tr ? "Üretilen alarm" : "Alerts generated"} <strong className="text-fg">{n(data.alertsGenerated)}</strong>
+      {tr ? "Üretilen uyarı" : "Alerts generated"} <strong className="text-fg">{n(data.alertsGenerated)}</strong>
       {" · "}{tr ? "Üretilen olay (incident)" : "Incidents generated"} <strong className="text-fg">{n(data.incidentsGenerated)}</strong>
     </p>
     <dl className="grid grid-cols-2 gap-2 lg:grid-cols-3">

@@ -8,9 +8,14 @@ a capacity loss can be shown; it says nothing about the real capacity. ``signal`
 records to a packaged detector in memory, so that the review panels have one alert to show.
 ``spread`` adds unanswered attempts to ever new addresses, for the shadow path (AI-03). The two
 ``shadow-`` commands replace the worker of the next session from outside the product: with one that
-holds a model named TEST-ONLY, or with one that stops at its first window. The tablet bridge can
-only listen on loopback here, never on a network; ``emulator`` lets it answer to 10.0.2.2, the
-address under which an Android emulator reaches this computer's loopback. The profile must be new.
+holds a model named TEST-ONLY, or with one that stops at its first window. Tailscale is a double
+that names loopback as its address, so the tablet link never listens on a network here and the
+real Tailscale is not asked. The ``research-`` commands (MASTER-14C) put a table named TEST-ONLY and
+invented evidence beside the new profile, see ``research_state.py``. The ``lesson-`` commands
+(MASTER-15) change the permission of the lesson demonstration in this process only: ``lesson-none``
+and ``lesson-expired`` take it away, ``lesson-usual`` is the product's own dated list. ``ending``
+closes the pipe as a capture does whose time is over, with constructed last words of the driver:
+nothing lost. The profile must be new.
 """
 
 import argparse
@@ -25,11 +30,14 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path.cwd() / "app"))
+sys.path.append(str(Path(__file__).resolve().parent))
+import ai_lesson_models
 import attack_lab
 import capture
 import launch
 import live_ids
-import tablet_bridge
+import research_state
+import tablet_link
 
 TESTKIT = Path(__file__).resolve().parents[2] / "deploy/professional-live/ids_testkit.py"
 LOCAL, DNS = "10.9.0.20", "10.9.0.53"
@@ -53,11 +61,21 @@ def refuse(*_args, **_kwargs):
 capture.Capture.start = refuse
 capture.discover = refuse
 attack_lab.AttackLab.start = refuse
-private_lan = tablet_bridge.is_private_lan
-tablet_bridge.is_private_lan = lambda address: address == "127.0.0.1" or private_lan(address)
-tablet_bridge.TabletBridge.__init__.__kwdefaults__.update(
-    lan=lambda: "127.0.0.1", category=lambda _address: "Private"
-)
+
+
+class Loopback:
+    """Tailscale as the tablet link knows it."""
+
+    def address(self):
+        return "127.0.0.1"
+
+    def is_mine(self, address):
+        return address == "127.0.0.1"
+
+
+code_for = tablet_link.setup_code
+tablet_link.setup_code = lambda _address, secret: code_for("100.64.0.1", secret)
+tablet_link.Tailscale = Loopback
 
 
 SHADOW_TEST = """
@@ -79,6 +97,31 @@ raise SystemExit(w.serve(sys.stdin.buffer, sys.stdout.buffer, evaluators=[TestOn
 """
 
 
+LESSON_TEST = """
+import sys
+sys.path[:0] = {paths!r}
+import ai_lesson_worker as w
+{change}
+raise SystemExit(w.main(sys.argv[1:], permitted={permitted!r}))
+"""
+LESSON_CHANGES = {
+    "lesson-crash": """
+import os
+real, seen = w.Measured.evaluate, []
+def evaluate(self, vector):
+    seen.append(1)
+    return os._exit(3) if len(seen) > 2 else real(self, vector)
+w.Measured.evaluate = evaluate""",
+    "lesson-hang": """
+import time
+real, seen = w.Measured.evaluate, []
+def evaluate(self, vector):
+    seen.append(1)
+    return time.sleep(60) if len(seen) > 2 else real(self, vector)
+w.Measured.evaluate = evaluate""",
+}
+
+
 class Feed:
     """Stands in for the dumpcap process: a pipe that this process fills."""
 
@@ -98,6 +141,12 @@ class Feed:
     def wait(self, timeout=None):
         self.ended.wait(timeout)
         return 0
+
+    def over(self, words):
+        if words is not None:
+            words.write(b"Packets received/dropped on interface 'constructed': 1/0 (pcap:0)")
+            words.flush()
+        self.ended.set()
 
     def run(self):
         pick, n = random.Random(7), 0  # noqa: S311 - repeatable, not a secret
@@ -141,30 +190,70 @@ class StateServer(launch.LabServer):
         spec = importlib.util.spec_from_file_location("ids_testkit", TESTKIT)
         self.testkit = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.testkit)
+        self.beside, self.usual = profile.parent, self.shadow.command
+        self.lesson_usual = self.lesson.command
+        self.made = research_state.Constructed(
+            self, self.testkit, not self.research.folder.exists()
+        )
         threading.Thread(target=self.listen, daemon=True).start()
 
     def listen(self):
         for line in sys.stdin:
-            if line.strip() == "stop":
-                self.capture.stop()
-            elif line.strip() in ("normal", "pressure"):
-                if line.strip() == "pressure":
-                    live_ids.MAX_BEACON_KEYS = 4
-                    capture.MAX_DEVICES = 8
-                self.begin()
-            elif line.strip() == "spread":
-                self.begin(spread=True)
-            elif line.strip() in ("shadow-model", "shadow-broken"):
-                broken = "os._exit(3)" if line.strip() == "shadow-broken" else "pass"
-                code = SHADOW_TEST.replace("{broken}", broken)
-                self.shadow.command = [sys.executable, "-B", "-c", code]
-            elif line.strip() == "signal":
-                self.signal()
-            elif line.strip() == "emulator":
-                self.tablet.lan = lambda: "10.0.2.2"
-                self.tablet.address = "10.0.2.2"
+            self.obey(line.strip())
 
-    def signal(self):
+    def obey(self, line):
+        if line == "stop":
+            self.capture.stop()
+        elif line in ("normal", "pressure"):
+            if line == "pressure":
+                live_ids.MAX_BEACON_KEYS = 4
+                capture.MAX_DEVICES = 8
+            self.begin()
+        elif line == "spread":
+            self.begin(spread=True)
+        elif line in ("shadow-model", "shadow-broken"):
+            broken = "os._exit(3)" if line == "shadow-broken" else "pass"
+            code = SHADOW_TEST.replace("{broken}", broken)
+            self.shadow.command = [sys.executable, "-B", "-c", code]
+        elif line == "shadow-usual":
+            self.shadow.command = self.usual
+        elif line in ("research-ready", "research-no-hour"):
+            self.made.ready(hour=line == "research-ready")
+        elif line == "research-late":  # both clocks of the permission, half a day further
+            self.made.shift += 12 * 3600
+        elif line == "research-compare":
+            self.made.compare(self.beside / "research-compare.json")
+        elif line in ("signal", "lesson-signal"):  # the second belongs to the running session
+            source = self.capture.lesson_source() if line == "lesson-signal" else None
+            self.signal({"captureSession": source["session"]} if source else {})
+        elif line == "ending":
+            self.capture.proc.over(self.capture.own_words)
+        elif line == "lesson-none":
+            self.lesson.permitted = {}
+        elif line == "lesson-expired":
+            line = {"approval": "TEST / OFFLINE", "notAfter": "2026-01-01T00:00:00+00:00"}
+            self.lesson.permitted = dict.fromkeys(ai_lesson_models.FACTS, line)
+        elif line == "lesson-usual":
+            self.lesson.command, self.lesson.permitted = self.lesson_usual, None
+        elif line in ("lesson-three", "lesson-one", *LESSON_CHANGES):
+            self.permit(line)
+        elif line == "lesson-network":  # the running session now belongs to another adapter
+            with self.capture.lock:
+                self.capture.selected = "OTHER"
+
+    def permit(self, line):
+        """A permission of this test process for the real files; the product is not changed."""
+        names = list(ai_lesson_models.FACTS)[: 1 if line == "lesson-one" else None]
+        until = "2099-01-01T00:00:00+00:00"
+        given = {n: {"approval": "TEST / OFFLINE", "notAfter": until} for n in names}
+        app = Path(ai_lesson_models.__file__).resolve().parent
+        root = app if (app / "research" / "ai" / "fast.py").is_file() else app.parents[1]
+        code = LESSON_TEST.format(paths=[str(app), str(root)], permitted=given,
+                                  change=LESSON_CHANGES.get(line, ""))  # fmt: skip
+        self.lesson.permitted = given
+        self.lesson.command = [sys.executable, "-B", "-c", code]
+
+    def signal(self, evidence):
         base = (int(time.time()) // 10 - 2) * 10  # a complete window of the recent past
         rows = sorted(
             (base + 9 * i / 120 + s * 1e-4,
@@ -174,7 +263,7 @@ class StateServer(launch.LabServer):
         )  # fmt: skip
         pipe = live_ids.LiveIdsPipeline(
             source="lab_live", mask=live_ids.hmac_mask(b"offline-states"), sink=self.ids.ingest,
-            evidence={"captureSession": "offline", "captureScope": "synthetic_fixture"},
+            evidence={"captureSession": "offline", "captureScope": "synthetic_fixture"} | evidence,
         )  # fmt: skip
         for record in self.testkit.records(rows):
             pipe.observe(record)
@@ -188,6 +277,7 @@ class StateServer(launch.LabServer):
             cap.selected, cap.started, cap.state = ADAPTER["id"], time.monotonic(), "starting"
             cap.limit_seconds = 600
             cap.quality.start(cap.capture_source())
+            cap.own_words = capture.last_words()
             cap.proc = Feed(self.testkit, spread)
             cap.worker = threading.Thread(
                 target=cap.consume, args=(cap.proc, ADAPTER["addresses"]), daemon=True

@@ -1,0 +1,549 @@
+{
+ "schema": "agnobet-shadow-layers-v1",
+ "note": "Constructed packets, one computer, no capture. Neither accuracy nor V1.",
+ "secondsPerRun": 14,
+ "runs": [
+  {
+   "shape": "few_peers",
+   "packetsPerSecond": 500,
+   "packets": 7000,
+   "state": "finished",
+   "reason": null,
+   "handOverMicrosecondsPerPacket": {
+    "p50": 5.855,
+    "p95": 8.241,
+    "p99": 9.354,
+    "max": 40.03
+   },
+   "queue": {
+    "capacity": 20000,
+    "high": 70,
+    "waiting": {
+     "p50": 30.0,
+     "p95": 50.0,
+     "p99": 60.0,
+     "max": 60.0
+    },
+    "notHandedOver": {
+     "not_judged_after_failure": 0
+    },
+    "gapMarks": {}
+   },
+   "process": {
+    "batches": 137,
+    "extractionMsPerBatch": {
+     "p50": 1.669,
+     "p95": 2.605,
+     "p99": 7.474,
+     "max": 19.43
+    },
+    "extractionMicrosecondsPerPacket": 36.59,
+    "transportMsPerBatch": {
+     "p50": 0.267,
+     "p95": 0.392,
+     "p99": 0.47,
+     "max": 0.965
+    },
+    "peakCommitMiB": 47.2
+   },
+   "windows": 2,
+   "evaluationMsPerWindow": {
+    "p50": 0.036,
+    "p95": 0.037,
+    "p99": 0.037,
+    "max": 0.037
+   },
+   "storeMsPerWindow": {
+    "p50": 0.078,
+    "p95": 0.117,
+    "p99": 0.12,
+    "max": 0.121
+   },
+   "query": {
+    "answers": 54,
+    "ms": {
+     "p50": 0.154,
+     "p95": 0.267,
+     "p99": 0.317,
+     "max": 0.341
+    }
+   },
+   "closeSeconds": 0.02
+  },
+  {
+   "shape": "few_peers",
+   "packetsPerSecond": 2000,
+   "packets": 28000,
+   "state": "finished",
+   "reason": null,
+   "handOverMicrosecondsPerPacket": {
+    "p50": 3.423,
+    "p95": 6.23,
+    "p99": 6.601,
+    "max": 36.132
+   },
+   "queue": {
+    "capacity": 20000,
+    "high": 240,
+    "waiting": {
+     "p50": 80.0,
+     "p95": 200.0,
+     "p99": 240.0,
+     "max": 240.0
+    },
+    "notHandedOver": {
+     "not_judged_after_failure": 0
+    },
+    "gapMarks": {}
+   },
+   "process": {
+    "batches": 162,
+    "extractionMsPerBatch": {
+     "p50": 4.326,
+     "p95": 10.744,
+     "p99": 34.675,
+     "max": 43.318
+    },
+    "extractionMicrosecondsPerPacket": 29.89,
+    "transportMsPerBatch": {
+     "p50": 0.306,
+     "p95": 0.451,
+     "p99": 0.716,
+     "max": 0.747
+    },
+    "peakCommitMiB": 54.9
+   },
+   "windows": 3,
+   "evaluationMsPerWindow": {
+    "p50": 0.04,
+    "p95": 0.094,
+    "p99": 0.099,
+    "max": 0.101
+   },
+   "storeMsPerWindow": {
+    "p50": 0.043,
+    "p95": 0.053,
+    "p99": 0.054,
+    "max": 0.054
+   },
+   "query": {
+    "answers": 55,
+    "ms": {
+     "p50": 0.201,
+     "p95": 0.29,
+     "p99": 0.35,
+     "max": 0.392
+    }
+   },
+   "closeSeconds": 0.17
+  },
+  {
+   "shape": "few_peers",
+   "packetsPerSecond": 7991,
+   "packets": 112000,
+   "state": "finished",
+   "reason": null,
+   "handOverMicrosecondsPerPacket": {
+    "p50": 2.976,
+    "p95": 5.409,
+    "p99": 5.795,
+    "max": 11.078
+   },
+   "queue": {
+    "capacity": 20000,
+    "high": 1248,
+    "waiting": {
+     "p50": 448.0,
+     "p95": 800.0,
+     "p99": 873.6,
+     "max": 960.0
+    },
+    "notHandedOver": {
+     "not_judged_after_failure": 0
+    },
+    "gapMarks": {}
+   },
+   "process": {
+    "batches": 270,
+    "extractionMsPerBatch": {
+     "p50": 3.445,
+     "p95": 18.927,
+     "p99": 61.74,
+     "max": 122.335
+    },
+    "extractionMicrosecondsPerPacket": 15.78,
+    "transportMsPerBatch": {
+     "p50": 0.273,
+     "p95": 0.513,
+     "p99": 1.759,
+     "max": 2.954
+    },
+    "peakCommitMiB": 70.0
+   },
+   "windows": 2,
+   "evaluationMsPerWindow": {
+    "p50": 0.05,
+    "p95": 0.062,
+    "p99": 0.063,
+    "max": 0.063
+   },
+   "storeMsPerWindow": {
+    "p50": 0.043,
+    "p95": 0.05,
+    "p99": 0.051,
+    "max": 0.051
+   },
+   "query": {
+    "answers": 55,
+    "ms": {
+     "p50": 0.146,
+     "p95": 0.227,
+     "p99": 0.314,
+     "max": 0.369
+    }
+   },
+   "closeSeconds": 0.09
+  },
+  {
+   "shape": "few_peers",
+   "packetsPerSecond": 19977,
+   "packets": 280000,
+   "state": "finished",
+   "reason": null,
+   "handOverMicrosecondsPerPacket": {
+    "p50": 2.609,
+    "p95": 4.519,
+    "p99": 5.152,
+    "max": 5.504
+   },
+   "queue": {
+    "capacity": 20000,
+    "high": 3088,
+    "waiting": {
+     "p50": 800.0,
+     "p95": 1600.0,
+     "p99": 2204.48,
+     "max": 2576.0
+    },
+    "notHandedOver": {
+     "not_judged_after_failure": 0
+    },
+    "gapMarks": {}
+   },
+   "process": {
+    "batches": 591,
+    "extractionMsPerBatch": {
+     "p50": 3.097,
+     "p95": 13.022,
+     "p99": 23.279,
+     "max": 114.021
+    },
+    "extractionMicrosecondsPerPacket": 10.35,
+    "transportMsPerBatch": {
+     "p50": 0.195,
+     "p95": 3.329,
+     "p99": 4.147,
+     "max": 9.519
+    },
+    "peakCommitMiB": 70.7
+   },
+   "windows": 3,
+   "evaluationMsPerWindow": {
+    "p50": 0.064,
+    "p95": 0.07,
+    "p99": 0.071,
+    "max": 0.071
+   },
+   "storeMsPerWindow": {
+    "p50": 0.055,
+    "p95": 0.06,
+    "p99": 0.06,
+    "max": 0.06
+   },
+   "query": {
+    "answers": 55,
+    "ms": {
+     "p50": 0.166,
+     "p95": 0.262,
+     "p99": 0.343,
+     "max": 0.412
+    }
+   },
+   "closeSeconds": 0.21
+  },
+  {
+   "shape": "new_targets",
+   "packetsPerSecond": 500,
+   "packets": 7000,
+   "state": "finished",
+   "reason": null,
+   "handOverMicrosecondsPerPacket": {
+    "p50": 20.85,
+    "p95": 31.285,
+    "p99": 34.906,
+    "max": 43.06
+   },
+   "queue": {
+    "capacity": 20000,
+    "high": 60,
+    "waiting": {
+     "p50": 30.0,
+     "p95": 50.0,
+     "p99": 54.7,
+     "max": 60.0
+    },
+    "notHandedOver": {
+     "not_judged_after_failure": 0
+    },
+    "gapMarks": {}
+   },
+   "process": {
+    "batches": 138,
+    "extractionMsPerBatch": {
+     "p50": 1.755,
+     "p95": 2.763,
+     "p99": 7.912,
+     "max": 47.57
+    },
+    "extractionMicrosecondsPerPacket": 42.18,
+    "transportMsPerBatch": {
+     "p50": 0.28,
+     "p95": 0.38,
+     "p99": 0.664,
+     "max": 0.956
+    },
+    "peakCommitMiB": 47.0
+   },
+   "windows": 2,
+   "evaluationMsPerWindow": {
+    "p50": 0.042,
+    "p95": 0.048,
+    "p99": 0.049,
+    "max": 0.049
+   },
+   "storeMsPerWindow": {
+    "p50": 0.043,
+    "p95": 0.048,
+    "p99": 0.048,
+    "max": 0.049
+   },
+   "query": {
+    "answers": 54,
+    "ms": {
+     "p50": 0.155,
+     "p95": 0.247,
+     "p99": 0.277,
+     "max": 0.293
+    }
+   },
+   "closeSeconds": 0.02
+  },
+  {
+   "shape": "new_targets",
+   "packetsPerSecond": 2000,
+   "packets": 28000,
+   "state": "finished",
+   "reason": null,
+   "handOverMicrosecondsPerPacket": {
+    "p50": 17.612,
+    "p95": 27.71,
+    "p99": 31.565,
+    "max": 44.895
+   },
+   "queue": {
+    "capacity": 20000,
+    "high": 280,
+    "waiting": {
+     "p50": 80.0,
+     "p95": 200.0,
+     "p99": 218.4,
+     "max": 240.0
+    },
+    "notHandedOver": {
+     "not_judged_after_failure": 0
+    },
+    "gapMarks": {}
+   },
+   "process": {
+    "batches": 173,
+    "extractionMsPerBatch": {
+     "p50": 6.003,
+     "p95": 9.107,
+     "p99": 71.853,
+     "max": 102.584
+    },
+    "extractionMicrosecondsPerPacket": 42.79,
+    "transportMsPerBatch": {
+     "p50": 0.291,
+     "p95": 0.392,
+     "p99": 0.993,
+     "max": 1.897
+    },
+    "peakCommitMiB": 76.0
+   },
+   "windows": 2,
+   "evaluationMsPerWindow": {
+    "p50": 0.049,
+    "p95": 0.058,
+    "p99": 0.059,
+    "max": 0.059
+   },
+   "storeMsPerWindow": {
+    "p50": 0.052,
+    "p95": 0.057,
+    "p99": 0.057,
+    "max": 0.057
+   },
+   "query": {
+    "answers": 55,
+    "ms": {
+     "p50": 0.178,
+     "p95": 0.253,
+     "p99": 0.269,
+     "max": 0.282
+    }
+   },
+   "closeSeconds": 0.13
+  },
+  {
+   "shape": "new_targets",
+   "packetsPerSecond": 8000,
+   "packets": 112000,
+   "state": "finished",
+   "reason": null,
+   "handOverMicrosecondsPerPacket": {
+    "p50": 14.954,
+    "p95": 28.775,
+    "p99": 29.941,
+    "max": 33.408
+   },
+   "queue": {
+    "capacity": 20000,
+    "high": 7168,
+    "waiting": {
+     "p50": 448.0,
+     "p95": 2323.2,
+     "p99": 5404.8,
+     "max": 6528.0
+    },
+    "notHandedOver": {
+     "not_judged_after_failure": 0
+    },
+    "gapMarks": {
+     "window_too_wide": 1
+    }
+   },
+   "process": {
+    "batches": 284,
+    "extractionMsPerBatch": {
+     "p50": 12.905,
+     "p95": 23.491,
+     "p99": 180.506,
+     "max": 838.482
+    },
+    "extractionMicrosecondsPerPacket": 45.34,
+    "transportMsPerBatch": {
+     "p50": 0.246,
+     "p95": 3.077,
+     "p99": 3.537,
+     "max": 5.651
+    },
+    "peakCommitMiB": 227.0
+   },
+   "windows": 3,
+   "evaluationMsPerWindow": {
+    "p50": 0.038,
+    "p95": 0.058,
+    "p99": 0.06,
+    "max": 0.061
+   },
+   "storeMsPerWindow": {
+    "p50": 0.04,
+    "p95": 0.052,
+    "p99": 0.053,
+    "max": 0.054
+   },
+   "query": {
+    "answers": 55,
+    "ms": {
+     "p50": 0.134,
+     "p95": 0.201,
+     "p99": 0.263,
+     "max": 0.264
+    }
+   },
+   "closeSeconds": 0.11
+  },
+  {
+   "shape": "new_targets",
+   "packetsPerSecond": 19979,
+   "packets": 280000,
+   "state": "finished",
+   "reason": null,
+   "handOverMicrosecondsPerPacket": {
+    "p50": 19.437,
+    "p95": 28.386,
+    "p99": 28.987,
+    "max": 35.047
+   },
+   "queue": {
+    "capacity": 20000,
+    "high": 20000,
+    "waiting": {
+     "p50": 13096.0,
+     "p95": 18630.55,
+     "p99": 20000.0,
+     "max": 20000.0
+    },
+    "notHandedOver": {
+     "queue_full": 24865,
+     "not_judged_after_failure": 0
+    },
+    "gapMarks": {
+     "window_too_wide": 2,
+     "queue_full": 2
+    }
+   },
+   "process": {
+    "batches": 501,
+    "extractionMsPerBatch": {
+     "p50": 15.169,
+     "p95": 40.62,
+     "p99": 239.879,
+     "max": 833.098
+    },
+    "extractionMicrosecondsPerPacket": 50.38,
+    "transportMsPerBatch": {
+     "p50": 0.862,
+     "p95": 12.359,
+     "p99": 17.374,
+     "max": 33.81
+    },
+    "peakCommitMiB": 223.4
+   },
+   "windows": 6,
+   "evaluationMsPerWindow": {
+    "p50": 0.041,
+    "p95": 0.051,
+    "p99": 0.051,
+    "max": 0.051
+   },
+   "storeMsPerWindow": {
+    "p50": 0.045,
+    "p95": 0.056,
+    "p99": 0.057,
+    "max": 0.058
+   },
+   "query": {
+    "answers": 58,
+    "ms": {
+     "p50": 0.23,
+     "p95": 0.329,
+     "p99": 0.4,
+     "max": 0.469
+    }
+   },
+   "closeSeconds": 1.34
+  }
+ ]
+}

@@ -8,19 +8,19 @@ type SourceName = keyof (typeof sourceNames)["tr"];
 /** Readable names for the alert types of the Windows engine. A candidate stays a candidate: nothing here confirms an attack.
  * A type without a name is said to be another type; its code stays in the page's data. */
 const names: Record<string, { tr: string; en: string }> = {
-  PortScan: { tr: "TCP port taraması", en: "TCP port scan" },
-  suspected_auth_abuse: { tr: "Kimlik doğrulama kötüye kullanımı şüphesi", en: "Suspected authentication abuse" },
-  periodic_beacon_candidate: { tr: "Periyodik bağlantı (beacon) adayı", en: "Periodic beacon candidate" },
-  dns_anomaly: { tr: "DNS anomalisi", en: "DNS anomaly" },
-  large_outbound_transfer: { tr: "Büyük dışa veri aktarımı", en: "Large outbound transfer" },
-  single_source_dos_candidate: { tr: "Tek kaynaklı DoS adayı", en: "Single-source DoS candidate" },
-  udp_icmp_flood_candidate: { tr: "UDP/ICMP flood adayı", en: "UDP/ICMP flood candidate" },
+  PortScan: { tr: "Port taraması", en: "Port scan" },
+  suspected_auth_abuse: { tr: "Çok sayıda giriş denemesi şüphesi", en: "Many sign-in attempts" },
+  periodic_beacon_candidate: { tr: "Düzenli aralıklarla bağlantı", en: "Connections at regular intervals" },
+  dns_anomaly: { tr: "Olağan dışı DNS soruları", en: "Unusual DNS questions" },
+  large_outbound_transfer: { tr: "Dışarıya büyük veri aktarımı", en: "Large upload" },
+  single_source_dos_candidate: { tr: "Tek kaynaktan yoğun paket (DoS adayı)", en: "Many packets from one source (DoS candidate)" },
+  udp_icmp_flood_candidate: { tr: "Yoğun UDP/ICMP paketi", en: "Many UDP/ICMP packets" },
   DoS_DDoS_shadow_candidate: { tr: "DoS/DDoS araştırma adayı", en: "DoS/DDoS research candidate" },
   Botnet: { tr: "Botnet araştırma adayı", en: "Botnet research candidate" },
   signature: { tr: "İmza eşleşmesi", en: "Signature match" },
-  volumetric_flood: { tr: "Yoğun trafik (flood) adayı", en: "Volumetric flood candidate" },
+  volumetric_flood: { tr: "Yoğun trafik adayı", en: "Heavy traffic candidate" },
   protocol_logs: { tr: "Protokol kaydı", en: "Protocol record" },
-  distributed_dos_candidate: { tr: "Dağıtık DoS adayı", en: "Distributed DoS candidate" },
+  distributed_dos_candidate: { tr: "Çok kaynaktan yoğun paket (DDoS adayı)", en: "Many packets from many sources (DDoS candidate)" },
 };
 
 const categories: Record<string, { tr: string; en: string }> = {
@@ -76,7 +76,7 @@ export function caseSummary(text: string, locale: string): string {
   const { severity, source, detector, version } = m.groups as Record<"severity" | "source" | "detector" | "version", string>;
   const from = codeText(sourceNames[l], source, l === "tr" ? "diğer kaynak" : "another source");
   const level = severities[severity]?.[l] ?? (l === "tr" ? "bilinmeyen" : "unknown");
-  const by = `${liveDetectorName(detector, l) ?? (l === "tr" ? "Diğer dedektör" : "Another detector")} ${version}`;
-  return l === "tr" ? `Bir uyarıdan açıldı. Önem: ${level} · Kaynak: ${from} · Dedektör: ${by}`
-    : `Opened from an alert. Severity: ${level} · Source: ${from} · Detector: ${by}`;
+  const by = `${liveDetectorName(detector, l) ?? (l === "tr" ? "Diğer kontrol" : "Another check")} ${version}`;
+  return l === "tr" ? `Bir uyarıdan açıldı. Önem: ${level} · Kaynak: ${from} · Kontrol: ${by}`
+    : `Opened from an alert. Severity: ${level} · Source: ${from} · Check: ${by}`;
 }

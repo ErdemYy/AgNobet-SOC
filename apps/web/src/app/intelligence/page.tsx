@@ -22,7 +22,7 @@ export default async function IntelligencePage() {
               <strong>{locale === "tr" ? "Bu bölüm Windows sürümünde yok" : "This section is not in the Windows edition"}</strong>
               <p>{locale === "tr" ? "Tehdit göstergeleri sunucu kurulumundaki veritabanını kullanır. Canlı izleme ve alarmlar bundan etkilenmez."
                 : "Threat indicators use the database of the server installation. Live monitoring and alerts are not affected."}</p>
-              <Link href="/detections" className="cc-link touch-target">{locale === "tr" ? "Tehdit merkezini aç" : "Open the threat center"}</Link>
+              <Link href="/detections" className="cc-link touch-target">{locale === "tr" ? "Sinyalleri aç" : "Open signals"}</Link>
             </div></div>
           : <IntelligenceView labels={t} />}
       </div>
